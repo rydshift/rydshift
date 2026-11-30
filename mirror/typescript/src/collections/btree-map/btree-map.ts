@@ -3,7 +3,7 @@
 // is called exactly as Rust calls it.
 
 import type { Ord, PartialEq, PartialOrd } from "../../lang/traits.ts";
-import type { Option } from "../../option/index.ts";
+import type { Option } from "../../option/option.ts";
 import { some, unwrapSome } from "../../option/option.ts";
 import type { Ref } from "../../lang/ref.ts";
 import { ref } from "../../lang/ref.ts";

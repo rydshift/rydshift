@@ -3,7 +3,7 @@ source: tooling/cli/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
 import { I32, Isize, U8, U32, Usize, IntegerCrossing, Bool, Char, Str, RustString, Fmt, Formatter, print, Island, Vec, some, ok, err, panicArguments, panicLiteral, unwinding, continued, continueUnwinding, Option, Result, Tuple, RefRecord, deref, Rc, Weak, RefCell, BorrowRef, BorrowRefMut, BorrowError, BorrowMutError, Mutex, MutexGuard, PoisonError, Discriminant, Iter, Layouts, Location, RandomState, BuildHasherDefault, Browser } from "@rydshift/mirror";
-import type { DynBound, Arguments, Argument, Ref, SliceMut, FmtError, SortLayout } from "@rydshift/mirror";
+import type { DynBound, OptionType, ResultType, Arguments, Argument, Ref, RcType, WeakType, RefCellType, BorrowRefType, BorrowRefMutType, BorrowErrorType, BorrowMutErrorType, MutexType, MutexGuardType, PoisonErrorType, FormatterType, SliceMut, FmtErrorType, RustStringType, RandomStateType, BuildHasherDefaultType, SortLayout, LocationType } from "@rydshift/mirror";
 import { Loud, drop as drop_2, Brittle, drop_2 as drop_2_2 } from "./kit.ts";
 const panicSite0 = Location.at("tooling/testground/src/library.rs", 33, 9);
 const panicSite1 = Location.at("tooling/testground/src/library.rs", 54, 39);
@@ -33,43 +33,43 @@ const panicSite22 = Location.at("tooling/testground/src/library.rs", 318, 9);
 const panicSite23 = Location.at("tooling/testground/src/library.rs", 341, 9);
 const panicSite24 = Location.at("tooling/testground/src/library.rs", 343, 29);
 const panicSite25 = Location.at("tooling/testground/src/library.rs", 417, 13);
-function dropGlue0(value: PoisonError<MutexGuard<number>>): void {
+function dropGlue0(value: PoisonErrorType<MutexGuardType<number>>): void {
 	MutexGuard.drop(PoisonError.intoInner(value));
 }
-function dropGlue1(value: Result<MutexGuard<number>, PoisonError<MutexGuard<number>>>): void {
+function dropGlue1(value: ResultType<MutexGuardType<number>, PoisonErrorType<MutexGuardType<number>>>): void {
 	if (value.ok) {
 		MutexGuard.drop(value.value);
 	} else {
 		dropGlue0(value.error);
 	}
 }
-function dropGlue2(value: Rc<RustString>): void {
+function dropGlue2(value: RcType<RustStringType>): void {
 	Rc.drop(value);
 }
-function dropGlue3(value: Result<RustString, Rc<RustString>>): void {
+function dropGlue3(value: ResultType<RustStringType, RcType<RustStringType>>): void {
 	if (value.ok) {} else {
 		dropGlue2(value.error);
 	}
 }
-function dropGlue5(value: Rc<number>): void {
+function dropGlue5(value: RcType<number>): void {
 	Rc.drop(value);
 }
-function dropGlue4(value: Result<number, Rc<number>>): void {
+function dropGlue4(value: ResultType<number, RcType<number>>): void {
 	if (value.ok) {} else {
 		dropGlue5(value.error);
 	}
 }
-function dropGlue6(value: Option<Rc<number>>): void {
+function dropGlue6(value: OptionType<RcType<number>>): void {
 	if (value !== null) {
 		dropGlue5(value);
 	}
 }
-function dropGlue7(value: Result<BorrowRefMut<number>, BorrowMutError>): void {
+function dropGlue7(value: ResultType<BorrowRefMutType<number>, BorrowMutErrorType>): void {
 	if (value.ok) {
 		BorrowRefMut.drop(value.value);
 	} else {}
 }
-function dropGlue8(value: Result<BorrowRef<number>, BorrowError>): void {
+function dropGlue8(value: ResultType<BorrowRefType<number>, BorrowErrorType>): void {
 	if (value.ok) {
 		BorrowRef.drop(value.value);
 	} else {}
@@ -77,19 +77,19 @@ function dropGlue8(value: Result<BorrowRef<number>, BorrowError>): void {
 function dropGlue9(value: Loud): void {
 	drop_2(value);
 }
-function dropGlue10(value: Result<Loud, Loud>): void {
+function dropGlue10(value: ResultType<Loud, Loud>): void {
 	if (value.ok) {
 		dropGlue9(value.value);
 	} else {
 		dropGlue9(value.error);
 	}
 }
-function dropGlue11(value: Result<string, Loud>): void {
+function dropGlue11(value: ResultType<string, Loud>): void {
 	if (value.ok) {} else {
 		dropGlue9(value.error);
 	}
 }
-function dropGlue12(value: Option<Loud>): void {
+function dropGlue12(value: OptionType<Loud>): void {
 	if (value !== null) {
 		dropGlue9(value);
 	}
@@ -105,12 +105,12 @@ function dropGlue14(value: Logger): void {
 function dropGlue15(value: Brittle): void {
 	drop_2_2(value);
 }
-function dropGlue16(value: Option<Brittle>): void {
+function dropGlue16(value: OptionType<Brittle>): void {
 	if (value !== null) {
 		dropGlue15(value);
 	}
 }
-function dropGlue17(value: Result<Brittle, Brittle>): void {
+function dropGlue17(value: ResultType<Brittle, Brittle>): void {
 	if (value.ok) {
 		dropGlue15(value.value);
 	} else {
@@ -141,9 +141,9 @@ export function GREETINGS(): string[] {
 	return GREETINGSCell.v;
 }
 var VISITSCell: {
-	v: Mutex<number>;
+	v: MutexType<number>;
 } | undefined;
-export function VISITS(): Mutex<number> {
+export function VISITS(): MutexType<number> {
 	if (VISITSCell === void 0) {
 		VISITSCell = { v: Mutex.new(0) };
 	}
@@ -170,14 +170,14 @@ export function clone(self: Point): Point {
 		y: I32.Clone.clone(self.y)
 	} satisfies Point;
 }
-export function fmt(self: Point, f: Formatter): Result<undefined, FmtError> {
+export function fmt(self: Point, f: FormatterType): ResultType<undefined, FmtErrorType> {
 	return Fmt.debugStructFieldsFinish(f, "Point", ["x", "y"], [self.x, self.y], [I32.Debug, I32.Debug]);
 }
 export function eq(self: Point, other: Point): boolean {
 	return self.x === other.x && self.y === other.y;
 }
-export function fmt2(self: Point, formatter: Formatter): Result<undefined, FmtError> {
-	const s: Formatter = formatter;
+export function fmt2(self: Point, formatter: FormatterType): ResultType<undefined, FmtErrorType> {
+	const s: FormatterType = formatter;
 	let v!: Arguments;
 	const args: [number, number] = [self.x, self.y] satisfies [number, number];
 	const args2: Argument[] = [Fmt.arg(args[0], I32.Display.fmt), Fmt.arg(args[1], I32.Display.fmt)] satisfies Argument[];
@@ -231,7 +231,7 @@ export function clone2(self: Shape): Shape {
 		})[0]
 	} satisfies Shape : { tag: "Empty" } satisfies Shape;
 }
-export function fmt3(self: Shape, f: Formatter): Result<undefined, FmtError> {
+export function fmt3(self: Shape, f: FormatterType): ResultType<undefined, FmtErrorType> {
 	let matched: boolean = false;
 	let __self0!: number;
 	if (!matched && true && self.tag === "Circle" && (__self0 = self.radius, true)) {
@@ -294,13 +294,13 @@ export function eq2(self: Shape, other: Shape): boolean {
 	return b;
 }
 export function describe<Self>(self: Self, dictionary1: DynBound<Self, {
-	"area"(arg0: Self, caller0?: Location): number;
-	"describe"(arg0: Self, caller0?: Location): RustString;
+	"area"(arg0: Self, caller0?: LocationType): number;
+	"describe"(arg0: Self, caller0?: LocationType): RustStringType;
 }, {
-	"area"(arg0: Self, caller0?: Location): number;
-	"describe"(arg0: Self, caller0?: Location): RustString;
-}>, drop0?: (value: Self) => void): RustString {
-	let v!: RustString;
+	"area"(arg0: Self, caller0?: LocationType): number;
+	"describe"(arg0: Self, caller0?: LocationType): RustStringType;
+}>, drop0?: (value: Self) => void): RustStringType {
+	let v!: RustStringType;
 	let v2!: Arguments;
 	const args: [number] = [dictionary1.area(self, panicSite1)] satisfies [number];
 	const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt)] satisfies Argument[];
@@ -337,23 +337,23 @@ export function area(self: Shape): number {
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
 export function totalArea<T>(items: T[] | SliceMut<T>, dictionary1: {
-	"area"(arg0: T, caller0?: Location): number;
-	"describe"(arg0: T, caller0?: Location): RustString;
+	"area"(arg0: T, caller0?: LocationType): number;
+	"describe"(arg0: T, caller0?: LocationType): RustStringType;
 }, layout0: SortLayout, drop0?: (value: T) => void): number {
 	return Iter.sum(Iter.mapTracked(Vec.iter(items), (Island.instanceValue("[crate]:169269:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
 		return (argument0: T): number => {
 			return dictionary1.area(argument0, Location.stdAt(stdSite0));
 		};
 	}) as unknown) as {
-		"call"(arg0: T, caller0?: Location, traitCaller?: Location): number;
+		"call"(arg0: T, caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]), U32);
 }
 export type Logger = {
-	name: RustString;
+	name: RustStringType;
 };
 export function drop(self: Logger): undefined {
 	let v!: Arguments;
-	const args: [RustString] = [self.name] satisfies [RustString];
+	const args: [RustStringType] = [self.name] satisfies [RustStringType];
 	const args2: Argument[] = [Fmt.arg(args[0], RustString.Display.fmt)] satisfies Argument[];
 	v = Fmt.compose(["logger ", " closed\n"], args2, [{
 		arg: 0,
@@ -391,15 +391,15 @@ export function clampToLimit(value: number): number {
 	return U32.min(value, LIMIT());
 }
 export function visit(): number {
-	const held2: Result<MutexGuard<number>, PoisonError<MutexGuard<number>>> = Mutex.lock(VISITS());
+	const held2: ResultType<MutexGuardType<number>, PoisonErrorType<MutexGuardType<number>>> = Mutex.lock(VISITS());
 	let s!: {
-		"call"(arg0: PoisonError<MutexGuard<number>>, caller0?: Location, traitCaller?: Location): MutexGuard<number>;
+		"call"(arg0: PoisonErrorType<MutexGuardType<number>>, caller0?: LocationType, traitCaller?: LocationType): MutexGuardType<number>;
 	}["call"];
 	let live2 = true;
 	{
 		let unwound2 = false;
 		try {
-			s = (poisoned: PoisonError<MutexGuard<number>>): MutexGuard<number> => {
+			s = (poisoned: PoisonErrorType<MutexGuardType<number>>): MutexGuardType<number> => {
 				let live = true;
 				{
 					let unwound = false;
@@ -440,7 +440,7 @@ export function visit(): number {
 			}
 		}
 	}
-	let visits: MutexGuard<number> = Result.unwrapOrElse(held2, s, panicSite4);
+	let visits: MutexGuardType<number> = Result.unwrapOrElse(held2, s, panicSite4);
 	{
 		let unwound3 = false;
 		try {
@@ -463,7 +463,7 @@ export function produceAll<
 	T,
 	Associated0 = unknown
 >(items: T[] | SliceMut<T>, dictionary1: {
-	"produce"(arg0: T, caller0?: Location): Associated0;
+	"produce"(arg0: T, caller0?: LocationType): Associated0;
 	readonly Output_drop?: ((value: Associated0) => void) | undefined;
 }, layout0: SortLayout | undefined, layout1: SortLayout, drop0?: (value: T) => void): Associated0[] {
 	return Iter.collectVec(Iter.mapTracked(Vec.iter(items), (Island.instanceValue("[crate]:169364:" + Browser.instanceKey([Layouts.identityOf(layout1)], []), () => {
@@ -471,11 +471,11 @@ export function produceAll<
 			return dictionary1.produce(argument0, Location.stdAt(stdSite0));
 		};
 	}) as unknown) as {
-		"call"(arg0: T, caller0?: Location, traitCaller?: Location): Associated0;
+		"call"(arg0: T, caller0?: LocationType, traitCaller?: LocationType): Associated0;
 	}["call"]), dictionary1.Output_drop, layout0);
 }
 export function applyTwice<F extends {
-	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(function_: F, value: number, drop0?: (value: F) => void): number {
 	{
 		let unwound = false;
@@ -501,7 +501,7 @@ export function applyTwice<F extends {
 export type Countdown = {
 	from: number;
 };
-export function next(self: Countdown): Option<number> {
+export function next(self: Countdown): OptionType<number> {
 	if (self.from === 0) {
 		return null;
 	}
@@ -509,32 +509,32 @@ export function next(self: Countdown): Option<number> {
 	return some(self.from);
 }
 function sharedAndCells(): undefined {
-	const first: Rc<RustString> = Rc.new(RustString.from("rc"));
+	const first: RcType<RustStringType> = Rc.new(RustString.from("rc"));
 	let live = true;
 	{
 		let unwound17 = false;
 		try {
-			const second: Rc<RustString> = Rc.Clone<RustString>().clone(first);
+			const second: RcType<RustStringType> = Rc.Clone<RustStringType>().clone(first);
 			let live2 = true;
 			{
 				let unwound16 = false;
 				try {
-					let tmp!: Result<RustString, Rc<RustString>> | undefined;
-					let tmp2!: Result<number, Rc<number>> | undefined;
+					let tmp!: ResultType<RustStringType, RcType<RustStringType>> | undefined;
+					let tmp2!: ResultType<number, RcType<number>> | undefined;
 					{
 						let unwound3 = false;
 						try {
 							let v!: Arguments;
 							live = false;
-							const held2: Result<RustString, Rc<RustString>> = Rc.tryUnwrap(first);
+							const held2: ResultType<RustStringType, RcType<RustStringType>> = Rc.tryUnwrap(first);
 							let s!: {
-								"call"(arg0: Rc<RustString>, caller0?: Location, traitCaller?: Location): number | bigint;
+								"call"(arg0: RcType<RustStringType>, caller0?: LocationType, traitCaller?: LocationType): number | bigint;
 							}["call"];
 							let live3 = true;
 							{
 								let unwound2 = false;
 								try {
-									s = (kept: Rc<RustString>): number | bigint => {
+									s = (kept: RcType<RustStringType>): number | bigint => {
 										{
 											let unwound = false;
 											try {
@@ -569,19 +569,19 @@ function sharedAndCells(): undefined {
 									}
 								}
 							}
-							const s2: Result<RustString, number | bigint> = Result.mapErr(held2, s);
+							const s2: ResultType<RustStringType, number | bigint> = Result.mapErr(held2, s);
 							live2 = false;
-							const t: Result<RustString, Rc<RustString>> = Rc.tryUnwrap(second);
+							const t: ResultType<RustStringType, RcType<RustStringType>> = Rc.tryUnwrap(second);
 							tmp = t;
-							const s3: Result<RustString, number | bigint> = s2;
-							const s4: Result<RustString, Rc<RustString>> = t;
-							const t2: Result<number, Rc<number>> = Rc.tryUnwrap(Rc.new(5));
+							const s3: ResultType<RustStringType, number | bigint> = s2;
+							const s4: ResultType<RustStringType, RcType<RustStringType>> = t;
+							const t2: ResultType<number, RcType<number>> = Rc.tryUnwrap(Rc.new(5));
 							tmp2 = t2;
-							const args: [Result<RustString, number | bigint>, Result<RustString, Rc<RustString>>, Result<number, Rc<number>>] = [
+							const args: [ResultType<RustStringType, number | bigint>, ResultType<RustStringType, RcType<RustStringType>>, ResultType<number, RcType<number>>] = [
 								s3,
 								s4,
 								t2
-							] satisfies [Result<RustString, number | bigint>, Result<RustString, Rc<RustString>>, Result<number, Rc<number>>];
+							] satisfies [ResultType<RustStringType, number | bigint>, ResultType<RustStringType, RcType<RustStringType>>, ResultType<number, RcType<number>>];
 							const args2: Argument[] = [
 								Fmt.arg(args[0], Result.Debug(RustString.Debug, Usize.Debug).fmt),
 								Fmt.arg(args[1], Result.Debug(RustString.Debug, Rc.Debug(RustString.Debug)).fmt),
@@ -674,35 +674,35 @@ function sharedAndCells(): undefined {
 							}
 						}
 					}
-					const never_: Weak<number> = Weak.new() satisfies Weak<number>;
+					const never_: WeakType<number> = Weak.new() satisfies WeakType<number>;
 					{
 						let unwound15 = false;
 						try {
-							const held3: Rc<number> = Rc.new(1);
+							const held3: RcType<number> = Rc.new(1);
 							let live4 = true;
 							{
 								let unwound14 = false;
 								try {
-									const weak: Weak<number> = Rc.downgrade(held3);
+									const weak: WeakType<number> = Rc.downgrade(held3);
 									{
 										let unwound13 = false;
 										try {
-											const again: Weak<number> = Rc.downgrade(held3);
+											const again: WeakType<number> = Rc.downgrade(held3);
 											{
 												let unwound12 = false;
 												try {
-													let tmp3!: Option<Rc<number>> | undefined;
+													let tmp3!: OptionType<RcType<number>> | undefined;
 													{
 														let unwound4 = false;
 														try {
 															let v2!: Arguments;
-															const t3: Option<Rc<number>> = Weak.upgrade(never_);
+															const t3: OptionType<RcType<number>> = Weak.upgrade(never_);
 															tmp3 = t3;
-															const args3: [Option<Rc<number>>, number | bigint, number | bigint] = [
+															const args3: [OptionType<RcType<number>>, number | bigint, number | bigint] = [
 																t3,
 																IntegerCrossing.wideHybrid(Weak.strongCount(weak)),
 																IntegerCrossing.wideHybrid(Weak.weakCount(weak))
-															] satisfies [Option<Rc<number>>, number | bigint, number | bigint];
+															] satisfies [OptionType<RcType<number>>, number | bigint, number | bigint];
 															const args4: Argument[] = [
 																Fmt.arg(args3[0], Option.Debug(Rc.Debug(U8.Debug)).fmt),
 																Fmt.arg(args3[1], Usize.Display.fmt),
@@ -796,21 +796,21 @@ function sharedAndCells(): undefined {
 														debugHex: null
 													}]);
 													print(v3);
-													const cell2: RefCell<number> = RefCell.new(1);
-													const _held: BorrowRefMut<number> = RefCell.borrowMut(cell2, panicSite9);
+													const cell2: RefCellType<number> = RefCell.new(1);
+													const _held: BorrowRefMutType<number> = RefCell.borrowMut(cell2, panicSite9);
 													{
 														let unwound6 = false;
 														try {
-															let tmp4!: Result<BorrowRef<number>, BorrowError> | undefined;
-															let tmp5!: Result<BorrowRefMut<number>, BorrowMutError> | undefined;
+															let tmp4!: ResultType<BorrowRefType<number>, BorrowErrorType> | undefined;
+															let tmp5!: ResultType<BorrowRefMutType<number>, BorrowMutErrorType> | undefined;
 															{
 																let unwound5 = false;
 																try {
 																	let v4!: Arguments;
-																	const t4: Result<BorrowRef<number>, BorrowError> = RefCell.tryBorrow(cell2);
+																	const t4: ResultType<BorrowRefType<number>, BorrowErrorType> = RefCell.tryBorrow(cell2);
 																	tmp4 = t4;
 																	const s5: boolean = Result.isErr(t4);
-																	const t5: Result<BorrowRefMut<number>, BorrowMutError> = RefCell.tryBorrowMut(cell2);
+																	const t5: ResultType<BorrowRefMutType<number>, BorrowMutErrorType> = RefCell.tryBorrowMut(cell2);
 																	tmp5 = t5;
 																	const args7: [boolean, boolean] = [s5, Result.isErr(t5)] satisfies [boolean, boolean];
 																	const args8: Argument[] = [Fmt.arg(args7[0], Bool.Display.fmt), Fmt.arg(args7[1], Bool.Display.fmt)] satisfies Argument[];
@@ -898,15 +898,15 @@ function sharedAndCells(): undefined {
 															}
 														}
 													}
-													const held4: Result<BorrowRefMut<number>, BorrowMutError> = RefCell.tryBorrowMut(cell2);
+													const held4: ResultType<BorrowRefMutType<number>, BorrowMutErrorType> = RefCell.tryBorrowMut(cell2);
 													let s6!: {
-														"call"(arg0: BorrowRefMut<number>, caller0?: Location, traitCaller?: Location): number;
+														"call"(arg0: BorrowRefMutType<number>, caller0?: LocationType, traitCaller?: LocationType): number;
 													}["call"];
 													let live5 = true;
 													{
 														let unwound8 = false;
 														try {
-															s6 = (value: BorrowRefMut<number>): number => {
+															s6 = (value: BorrowRefMutType<number>): number => {
 																{
 																	let unwound7 = false;
 																	try {
@@ -942,24 +942,24 @@ function sharedAndCells(): undefined {
 															}
 														}
 													}
-													const mapped: Result<number, BorrowMutError> = Result.map(held4, s6);
-													const other: RefCell<number> = RefCell.new(9);
+													const mapped: ResultType<number, BorrowMutErrorType> = Result.map(held4, s6);
+													const other: RefCellType<number> = RefCell.new(9);
 													RefCell.swap(cell2, other);
-													let tmp6!: BorrowRef<number> | undefined;
-													let tmp7!: BorrowRef<number> | undefined;
+													let tmp6!: BorrowRefType<number> | undefined;
+													let tmp7!: BorrowRefType<number> | undefined;
 													{
 														let unwound11 = false;
 														try {
 															let v5!: Arguments;
-															const held5: Result<BorrowRef<number>, BorrowError> = RefCell.tryBorrow(cell2);
+															const held5: ResultType<BorrowRefType<number>, BorrowErrorType> = RefCell.tryBorrow(cell2);
 															let s7!: {
-																"call"(arg0: BorrowRef<number>, caller0?: Location, traitCaller?: Location): number;
+																"call"(arg0: BorrowRefType<number>, caller0?: LocationType, traitCaller?: LocationType): number;
 															}["call"];
 															let live6 = true;
 															{
 																let unwound10 = false;
 																try {
-																	s7 = (value2: BorrowRef<number>): number => {
+																	s7 = (value2: BorrowRefType<number>): number => {
 																		{
 																			let unwound9 = false;
 																			try {
@@ -994,21 +994,21 @@ function sharedAndCells(): undefined {
 																	}
 																}
 															}
-															const s8: Result<number, BorrowError> = Result.map(held5, s7);
-															const s9: Result<number, BorrowMutError> = mapped;
-															const t6: BorrowRef<number> = RefCell.borrow(cell2, panicSite11);
+															const s8: ResultType<number, BorrowErrorType> = Result.map(held5, s7);
+															const s9: ResultType<number, BorrowMutErrorType> = mapped;
+															const t6: BorrowRefType<number> = RefCell.borrow(cell2, panicSite11);
 															tmp6 = t6;
-															const s10: Result<number, BorrowError> = s8;
-															const s11: Result<number, BorrowMutError> = s9;
-															const s12: BorrowRef<number> = t6;
-															const t7: BorrowRef<number> = RefCell.borrow(other, panicSite12);
+															const s10: ResultType<number, BorrowErrorType> = s8;
+															const s11: ResultType<number, BorrowMutErrorType> = s9;
+															const s12: BorrowRefType<number> = t6;
+															const t7: BorrowRefType<number> = RefCell.borrow(other, panicSite12);
 															tmp7 = t7;
-															const args9: [Result<number, BorrowError>, Result<number, BorrowMutError>, BorrowRef<number>, BorrowRef<number>] = [
+															const args9: [ResultType<number, BorrowErrorType>, ResultType<number, BorrowMutErrorType>, BorrowRefType<number>, BorrowRefType<number>] = [
 																s10,
 																s11,
 																s12,
 																t7
-															] satisfies [Result<number, BorrowError>, Result<number, BorrowMutError>, BorrowRef<number>, BorrowRef<number>];
+															] satisfies [ResultType<number, BorrowErrorType>, ResultType<number, BorrowMutErrorType>, BorrowRefType<number>, BorrowRefType<number>];
 															const args10: Argument[] = [
 																Fmt.arg(args9[0], Result.Debug(U8.Debug, BorrowError.Debug).fmt),
 																Fmt.arg(args9[1], Result.Debug(U8.Debug, BorrowMutError.Debug).fmt),
@@ -1201,11 +1201,11 @@ function sharedAndCells(): undefined {
 	}
 }
 function optionsAndResults(): undefined {
-	const some2: Option<number> = some(4);
+	const some2: OptionType<number> = some(4);
 	let v!: Arguments;
 	let v2!: number;
 	v2 = Option.unwrapUnchecked(some2, panicSite13);
-	const args3: [number, Option<number>] = [v2, Option.inspect(some2, (value: number): undefined => {
+	const args3: [number, OptionType<number>] = [v2, Option.inspect(some2, (value: number): undefined => {
 		let v3!: Arguments;
 		const args: [number] = [value] satisfies [number];
 		const args2: Argument[] = [Fmt.arg(args[0], RustString.unspecialized(U8.Display).fmt)] satisfies Argument[];
@@ -1222,7 +1222,7 @@ function optionsAndResults(): undefined {
 		}]);
 		print(v3);
 		return;
-	})] satisfies [number, Option<number>];
+	})] satisfies [number, OptionType<number>];
 	const args4: Argument[] = [Fmt.arg(args3[0], U8.Display.fmt), Fmt.arg(args3[1], Option.Debug(U8.Debug).fmt)] satisfies Argument[];
 	v = Fmt.compose([
 		"",
@@ -1251,7 +1251,7 @@ function optionsAndResults(): undefined {
 	}]);
 	print(v);
 	let v4!: Arguments;
-	const args5: [Option<string>, Option<string>] = [Option.and(some2, some("b")), Option.and(null, some("b"))] satisfies [Option<string>, Option<string>];
+	const args5: [OptionType<string>, OptionType<string>] = [Option.and(some2, some("b")), Option.and(null, some("b"))] satisfies [OptionType<string>, OptionType<string>];
 	const args6: Argument[] = [Fmt.arg(args5[0], Option.Debug(Str.Debug).fmt), Fmt.arg(args5[1], Option.Debug(Str.Debug).fmt)] satisfies Argument[];
 	v4 = Fmt.compose([
 		"",
@@ -1279,11 +1279,11 @@ function optionsAndResults(): undefined {
 		debugHex: null
 	}]);
 	print(v4);
-	const ok2: Result<number, RustString> = ok(3);
-	const err2: Result<number, RustString> = err(RustString.from("no"));
+	const ok2: ResultType<number, RustStringType> = ok(3);
+	const err2: ResultType<number, RustStringType> = err(RustString.from("no"));
 	const length: {
-		"call"(arg0: RustString, caller0?: Location, traitCaller?: Location): number;
-	}["call"] = (error: RustString): number => {
+		"call"(arg0: RustStringType, caller0?: LocationType, traitCaller?: LocationType): number;
+	}["call"] = (error: RustStringType): number => {
 		return Result.unwrapOr(U8.tryCast(IntegerCrossing.wideHybrid(RustString.len(error)), "usize"), 255);
 	};
 	let v5!: Arguments;
@@ -1291,7 +1291,7 @@ function optionsAndResults(): undefined {
 		Result.isOkAnd(Result.Clone(U8.Clone, RustString.Clone).clone(ok2), (value2: number): boolean => {
 			return value2 > 2;
 		}),
-		Result.isErrAnd(Result.Clone(U8.Clone, RustString.Clone).clone(err2), (error2: RustString): boolean => {
+		Result.isErrAnd(Result.Clone(U8.Clone, RustString.Clone).clone(err2), (error2: RustStringType): boolean => {
 			return IntegerCrossing.wideHybrid(RustString.len(error2)) === 2;
 		}),
 		Result.mapOr(Result.Clone(U8.Clone, RustString.Clone).clone(ok2), 0, (value3: number): number => {
@@ -1361,7 +1361,7 @@ function optionsAndResults(): undefined {
 	]);
 	print(v5);
 	let v6!: Arguments;
-	const args13: [Result<number, RustString>] = [Result.inspectErr(Result.inspect(Result.Clone(U8.Clone, RustString.Clone).clone(ok2), (value5: number): undefined => {
+	const args13: [ResultType<number, RustStringType>] = [Result.inspectErr(Result.inspect(Result.Clone(U8.Clone, RustString.Clone).clone(ok2), (value5: number): undefined => {
 		let v7!: Arguments;
 		const args9: [number] = [value5] satisfies [number];
 		const args10: Argument[] = [Fmt.arg(args9[0], RustString.unspecialized(U8.Display).fmt)] satisfies Argument[];
@@ -1378,9 +1378,9 @@ function optionsAndResults(): undefined {
 		}]);
 		print(v7);
 		return;
-	}), (error3: RustString): undefined => {
+	}), (error3: RustStringType): undefined => {
 		let v8!: Arguments;
-		const args11: [RustString] = [error3] satisfies [RustString];
+		const args11: [RustStringType] = [error3] satisfies [RustStringType];
 		const args12: Argument[] = [Fmt.arg(args11[0], RustString.unspecialized(RustString.Display).fmt)] satisfies Argument[];
 		v8 = Fmt.compose(["err ", "\n"], args12, [{
 			arg: 0,
@@ -1395,7 +1395,7 @@ function optionsAndResults(): undefined {
 		}]);
 		print(v8);
 		return;
-	})] satisfies [Result<number, RustString>];
+	})] satisfies [ResultType<number, RustStringType>];
 	const args14: Argument[] = [Fmt.arg(args13[0], Result.Debug(U8.Debug, RustString.Debug).fmt)] satisfies Argument[];
 	v6 = Fmt.compose(["", "\n"], args14, [{
 		arg: 0,
@@ -1410,10 +1410,10 @@ function optionsAndResults(): undefined {
 	}]);
 	print(v6);
 	let v9!: Arguments;
-	const args17: [Result<number, RustString>, Result<string, RustString>, Result<number, number>] = [
-		Result.inspectErr(Result.Clone(U8.Clone, RustString.Clone).clone(err2), (error4: RustString): undefined => {
+	const args17: [ResultType<number, RustStringType>, ResultType<string, RustStringType>, ResultType<number, number>] = [
+		Result.inspectErr(Result.Clone(U8.Clone, RustString.Clone).clone(err2), (error4: RustStringType): undefined => {
 			let v10!: Arguments;
-			const args15: [RustString] = [error4] satisfies [RustString];
+			const args15: [RustStringType] = [error4] satisfies [RustStringType];
 			const args16: Argument[] = [Fmt.arg(args15[0], RustString.unspecialized(RustString.Display).fmt)] satisfies Argument[];
 			v10 = Fmt.compose(["err ", "\n"], args16, [{
 				arg: 0,
@@ -1431,7 +1431,7 @@ function optionsAndResults(): undefined {
 		}),
 		Result.and(Result.Clone(U8.Clone, RustString.Clone).clone(ok2), ok("x")),
 		Result.or(Result.Clone(U8.Clone, RustString.Clone).clone(err2), ok(1))
-	] satisfies [Result<number, RustString>, Result<string, RustString>, Result<number, number>];
+	] satisfies [ResultType<number, RustStringType>, ResultType<string, RustStringType>, ResultType<number, number>];
 	const args18: Argument[] = [
 		Fmt.arg(args17[0], Result.Debug(U8.Debug, RustString.Debug).fmt),
 		Fmt.arg(args17[1], Result.Debug(Str.Debug, RustString.Debug).fmt),
@@ -1478,19 +1478,19 @@ function optionsAndResults(): undefined {
 		}
 	]);
 	print(v9);
-	let v11!: [number, RustString];
-	v11 = [Result.unwrapUnchecked(Result.Clone(U8.Clone, RustString.Clone).clone(ok2), panicSite16), Result.unwrapErrUnchecked(Result.Clone(U8.Clone, RustString.Clone).clone(err2), panicSite17)] satisfies [number, RustString];
+	let v11!: [number, RustStringType];
+	v11 = [Result.unwrapUnchecked(Result.Clone(U8.Clone, RustString.Clone).clone(ok2), panicSite16), Result.unwrapErrUnchecked(Result.Clone(U8.Clone, RustString.Clone).clone(err2), panicSite17)] satisfies [number, RustStringType];
 	let value6!: number;
-	let error5!: RustString;
+	let error5!: RustStringType;
 	const patternValue = v11;
 	true && (value6 = patternValue[0], true) && (error5 = patternValue[1], true);
-	const nested: Result<Result<number, RustString>, RustString> = ok(ok(2));
+	const nested: ResultType<ResultType<number, RustStringType>, RustStringType> = ok(ok(2));
 	let v12!: Arguments;
-	const args19: [Result<number, RustString>, number, RustString] = [
+	const args19: [ResultType<number, RustStringType>, number, RustStringType] = [
 		Result.flatten(nested),
 		value6,
 		error5
-	] satisfies [Result<number, RustString>, number, RustString];
+	] satisfies [ResultType<number, RustStringType>, number, RustStringType];
 	const args20: Argument[] = [
 		Fmt.arg(args19[1], U8.Display.fmt),
 		Fmt.arg(args19[2], RustString.Display.fmt),
@@ -1539,15 +1539,15 @@ function optionsAndResults(): undefined {
 	print(v12);
 	return;
 }
-function named(result: Result<Loud, Loud>): Result<string, string> {
+function named(result: ResultType<Loud, Loud>): ResultType<string, string> {
 	let live = true;
 	{
 		let unwound5 = false;
 		try {
 			live = false;
-			const held2: Result<Loud, Loud> = result;
+			const held2: ResultType<Loud, Loud> = result;
 			let s!: {
-				"call"(arg0: Loud, caller0?: Location, traitCaller?: Location): string;
+				"call"(arg0: Loud, caller0?: LocationType, traitCaller?: LocationType): string;
 			}["call"];
 			let live2 = true;
 			{
@@ -1588,9 +1588,9 @@ function named(result: Result<Loud, Loud>): Result<string, string> {
 					}
 				}
 			}
-			const held3: Result<string, Loud> = Result.map(held2, s);
+			const held3: ResultType<string, Loud> = Result.map(held2, s);
 			let s2!: {
-				"call"(arg0: Loud, caller0?: Location, traitCaller?: Location): string;
+				"call"(arg0: Loud, caller0?: LocationType, traitCaller?: LocationType): string;
 			}["call"];
 			let live3 = true;
 			{
@@ -1651,8 +1651,8 @@ function named(result: Result<Loud, Loud>): Result<string, string> {
 }
 function dropping(): undefined {
 	let v!: Arguments;
-	const held2: Option<Loud> = some({ 0: "a" } satisfies Loud);
-	let s!: Option<Loud>;
+	const held2: OptionType<Loud> = some({ 0: "a" } satisfies Loud);
+	let s!: OptionType<Loud>;
 	let live = true;
 	{
 		let unwound = false;
@@ -1675,9 +1675,9 @@ function dropping(): undefined {
 			}
 		}
 	}
-	const operand: Option<Loud> = held2;
-	const operand2: Option<Loud> = s;
-	let v2!: Option<Loud>;
+	const operand: OptionType<Loud> = held2;
+	const operand2: OptionType<Loud> = s;
+	let v2!: OptionType<Loud>;
 	{
 		let unwound2 = false;
 		try {
@@ -1702,9 +1702,9 @@ function dropping(): undefined {
 			}
 		}
 	}
-	const held3: Option<Loud> = v2;
+	const held3: OptionType<Loud> = v2;
 	let s2!: {
-		"call"(arg0: Loud, caller0?: Location, traitCaller?: Location): string;
+		"call"(arg0: Loud, caller0?: LocationType, traitCaller?: LocationType): string;
 	}["call"];
 	let live2 = true;
 	{
@@ -1745,9 +1745,9 @@ function dropping(): undefined {
 			}
 		}
 	}
-	const s5: Option<string> = Option.map(held3, s2);
-	const held4: Option<Loud> = null;
-	let s3!: Option<Loud>;
+	const s5: OptionType<string> = Option.map(held3, s2);
+	const held4: OptionType<Loud> = null;
+	let s3!: OptionType<Loud>;
 	let live3 = true;
 	{
 		let unwound5 = false;
@@ -1770,9 +1770,9 @@ function dropping(): undefined {
 			}
 		}
 	}
-	const operand3: Option<Loud> = held4;
-	const operand4: Option<Loud> = s3;
-	let v3!: Option<Loud>;
+	const operand3: OptionType<Loud> = held4;
+	const operand4: OptionType<Loud> = s3;
+	let v3!: OptionType<Loud>;
 	{
 		let unwound6 = false;
 		try {
@@ -1797,9 +1797,9 @@ function dropping(): undefined {
 			}
 		}
 	}
-	const held5: Option<Loud> = v3;
+	const held5: OptionType<Loud> = v3;
 	let s4!: {
-		"call"(arg0: Loud, caller0?: Location, traitCaller?: Location): string;
+		"call"(arg0: Loud, caller0?: LocationType, traitCaller?: LocationType): string;
 	}["call"];
 	let live4 = true;
 	{
@@ -1840,7 +1840,7 @@ function dropping(): undefined {
 			}
 		}
 	}
-	const args: [Option<string>, Option<string>] = [s5, Option.map(held5, s4)] satisfies [Option<string>, Option<string>];
+	const args: [OptionType<string>, OptionType<string>] = [s5, Option.map(held5, s4)] satisfies [OptionType<string>, OptionType<string>];
 	const args2: Argument[] = [Fmt.arg(args[0], Option.Debug(Str.Debug).fmt), Fmt.arg(args[1], Option.Debug(Str.Debug).fmt)] satisfies Argument[];
 	v = Fmt.compose([
 		"",
@@ -1869,8 +1869,8 @@ function dropping(): undefined {
 	}]);
 	print(v);
 	let v4!: Arguments;
-	const held6: Result<Loud, Loud> = ok({ 0: "ok" } satisfies Loud);
-	let s6!: Result<Loud, Loud>;
+	const held6: ResultType<Loud, Loud> = ok({ 0: "ok" } satisfies Loud);
+	let s6!: ResultType<Loud, Loud>;
 	let live5 = true;
 	{
 		let unwound9 = false;
@@ -1893,9 +1893,9 @@ function dropping(): undefined {
 			}
 		}
 	}
-	const operand5: Result<Loud, Loud> = held6;
-	const operand6: Result<Loud, Loud> = s6;
-	let v5!: Result<Loud, Loud>;
+	const operand5: ResultType<Loud, Loud> = held6;
+	const operand6: ResultType<Loud, Loud> = s6;
+	let v5!: ResultType<Loud, Loud>;
 	{
 		let unwound10 = false;
 		try {
@@ -1920,7 +1920,7 @@ function dropping(): undefined {
 			}
 		}
 	}
-	const args3: [Result<string, string>] = [named(v5)] satisfies [Result<string, string>];
+	const args3: [ResultType<string, string>] = [named(v5)] satisfies [ResultType<string, string>];
 	const args4: Argument[] = [Fmt.arg(args3[0], Result.Debug(Str.Debug, Str.Debug).fmt)] satisfies Argument[];
 	v4 = Fmt.compose(["", "\n"], args4, [{
 		arg: 0,
@@ -1935,8 +1935,8 @@ function dropping(): undefined {
 	}]);
 	print(v4);
 	let v6!: Arguments;
-	const held7: Result<Loud, Loud> = err({ 0: "err" } satisfies Loud);
-	let s7!: Result<Loud, Loud>;
+	const held7: ResultType<Loud, Loud> = err({ 0: "err" } satisfies Loud);
+	let s7!: ResultType<Loud, Loud>;
 	let live6 = true;
 	{
 		let unwound11 = false;
@@ -1959,9 +1959,9 @@ function dropping(): undefined {
 			}
 		}
 	}
-	const operand7: Result<Loud, Loud> = held7;
-	const operand8: Result<Loud, Loud> = s7;
-	let v7!: Result<Loud, Loud>;
+	const operand7: ResultType<Loud, Loud> = held7;
+	const operand8: ResultType<Loud, Loud> = s7;
+	let v7!: ResultType<Loud, Loud>;
 	{
 		let unwound12 = false;
 		try {
@@ -1986,7 +1986,7 @@ function dropping(): undefined {
 			}
 		}
 	}
-	const args5: [Result<string, string>] = [named(v7)] satisfies [Result<string, string>];
+	const args5: [ResultType<string, string>] = [named(v7)] satisfies [ResultType<string, string>];
 	const args6: Argument[] = [Fmt.arg(args5[0], Result.Debug(Str.Debug, Str.Debug).fmt)] satisfies Argument[];
 	v6 = Fmt.compose(["", "\n"], args6, [{
 		arg: 0,
@@ -2001,8 +2001,8 @@ function dropping(): undefined {
 	}]);
 	print(v6);
 	let v8!: Arguments;
-	const held8: Result<Loud, Loud> = ok({ 0: "kept" } satisfies Loud);
-	let s8!: Result<Loud, Loud>;
+	const held8: ResultType<Loud, Loud> = ok({ 0: "kept" } satisfies Loud);
+	let s8!: ResultType<Loud, Loud>;
 	let live7 = true;
 	{
 		let unwound13 = false;
@@ -2025,9 +2025,9 @@ function dropping(): undefined {
 			}
 		}
 	}
-	const operand9: Result<Loud, Loud> = held8;
-	const operand10: Result<Loud, Loud> = s8;
-	let v9!: Result<Loud, Loud>;
+	const operand9: ResultType<Loud, Loud> = held8;
+	const operand10: ResultType<Loud, Loud> = s8;
+	let v9!: ResultType<Loud, Loud>;
 	{
 		let unwound14 = false;
 		try {
@@ -2052,7 +2052,7 @@ function dropping(): undefined {
 			}
 		}
 	}
-	const args7: [Result<string, string>] = [named(v9)] satisfies [Result<string, string>];
+	const args7: [ResultType<string, string>] = [named(v9)] satisfies [ResultType<string, string>];
 	const args8: Argument[] = [Fmt.arg(args7[0], Result.Debug(Str.Debug, Str.Debug).fmt)] satisfies Argument[];
 	v8 = Fmt.compose(["", "\n"], args8, [{
 		arg: 0,
@@ -2067,8 +2067,8 @@ function dropping(): undefined {
 	}]);
 	print(v8);
 	let v10!: Arguments;
-	const held9: Result<Loud, Loud> = err({ 0: "first" } satisfies Loud);
-	let s9!: Result<Loud, Loud>;
+	const held9: ResultType<Loud, Loud> = err({ 0: "first" } satisfies Loud);
+	let s9!: ResultType<Loud, Loud>;
 	let live8 = true;
 	{
 		let unwound15 = false;
@@ -2091,9 +2091,9 @@ function dropping(): undefined {
 			}
 		}
 	}
-	const operand11: Result<Loud, Loud> = held9;
-	const operand12: Result<Loud, Loud> = s9;
-	let v11!: Result<Loud, Loud>;
+	const operand11: ResultType<Loud, Loud> = held9;
+	const operand12: ResultType<Loud, Loud> = s9;
+	let v11!: ResultType<Loud, Loud>;
 	{
 		let unwound16 = false;
 		try {
@@ -2118,7 +2118,7 @@ function dropping(): undefined {
 			}
 		}
 	}
-	const args9: [Result<string, string>] = [named(v11)] satisfies [Result<string, string>];
+	const args9: [ResultType<string, string>] = [named(v11)] satisfies [ResultType<string, string>];
 	const args10: Argument[] = [Fmt.arg(args9[0], Result.Debug(Str.Debug, Str.Debug).fmt)] satisfies Argument[];
 	v10 = Fmt.compose(["", "\n"], args10, [{
 		arg: 0,
@@ -2137,10 +2137,10 @@ function dropping(): undefined {
 		let unwound21 = false;
 		try {
 			let v12!: Arguments;
-			const held11: Result<Loud, Loud> = ok({ 0: "mapped" } satisfies Loud);
+			const held11: ResultType<Loud, Loud> = ok({ 0: "mapped" } satisfies Loud);
 			let s11!: Loud;
 			let s12!: {
-				"call"(arg0: Loud, caller0?: Location, traitCaller?: Location): Loud;
+				"call"(arg0: Loud, caller0?: LocationType, traitCaller?: LocationType): Loud;
 			}["call"];
 			let live11 = true;
 			{
@@ -2148,7 +2148,7 @@ function dropping(): undefined {
 				try {
 					const held10: Loud = { 0: "fallback" } satisfies Loud;
 					let s10!: {
-						"call"(arg0: Loud, caller0?: Location, traitCaller?: Location): Loud;
+						"call"(arg0: Loud, caller0?: LocationType, traitCaller?: LocationType): Loud;
 					}["call"];
 					let live10 = true;
 					{
@@ -2214,10 +2214,10 @@ function dropping(): undefined {
 					}
 				}
 			}
-			const operand13: Result<Loud, Loud> = held11;
+			const operand13: ResultType<Loud, Loud> = held11;
 			const operand14: Loud = s11;
 			const operand15: {
-				"call"(arg0: Loud, caller0?: Location, traitCaller?: Location): Loud;
+				"call"(arg0: Loud, caller0?: LocationType, traitCaller?: LocationType): Loud;
 			}["call"] = s12;
 			let v13!: Loud;
 			{
@@ -2281,10 +2281,10 @@ function dropping(): undefined {
 		let unwound26 = false;
 		try {
 			let v14!: Arguments;
-			const held13: Result<Loud, Loud> = err({ 0: "failed" } satisfies Loud);
+			const held13: ResultType<Loud, Loud> = err({ 0: "failed" } satisfies Loud);
 			let s14!: Loud;
 			let s15!: {
-				"call"(arg0: Loud, caller0?: Location, traitCaller?: Location): Loud;
+				"call"(arg0: Loud, caller0?: LocationType, traitCaller?: LocationType): Loud;
 			}["call"];
 			let live14 = true;
 			{
@@ -2292,7 +2292,7 @@ function dropping(): undefined {
 				try {
 					const held12: Loud = { 0: "fallen back" } satisfies Loud;
 					let s13!: {
-						"call"(arg0: Loud, caller0?: Location, traitCaller?: Location): Loud;
+						"call"(arg0: Loud, caller0?: LocationType, traitCaller?: LocationType): Loud;
 					}["call"];
 					let live13 = true;
 					{
@@ -2358,10 +2358,10 @@ function dropping(): undefined {
 					}
 				}
 			}
-			const operand16: Result<Loud, Loud> = held13;
+			const operand16: ResultType<Loud, Loud> = held13;
 			const operand17: Loud = s14;
 			const operand18: {
-				"call"(arg0: Loud, caller0?: Location, traitCaller?: Location): Loud;
+				"call"(arg0: Loud, caller0?: LocationType, traitCaller?: LocationType): Loud;
 			}["call"] = s15;
 			let v15!: Loud;
 			{
@@ -2421,9 +2421,9 @@ function dropping(): undefined {
 		}
 	}
 	let v16!: Arguments;
-	const held14: Result<Loud, Loud> = err({ 0: "tested" } satisfies Loud);
+	const held14: ResultType<Loud, Loud> = err({ 0: "tested" } satisfies Loud);
 	let s16!: {
-		"call"(arg0: Loud, caller0?: Location, traitCaller?: Location): boolean;
+		"call"(arg0: Loud, caller0?: LocationType, traitCaller?: LocationType): boolean;
 	}["call"];
 	let live15 = true;
 	{
@@ -2464,9 +2464,9 @@ function dropping(): undefined {
 			}
 		}
 	}
-	const operand19: Result<Loud, Loud> = held14;
+	const operand19: ResultType<Loud, Loud> = held14;
 	const operand20: {
-		"call"(arg0: Loud, caller0?: Location, traitCaller?: Location): boolean;
+		"call"(arg0: Loud, caller0?: LocationType, traitCaller?: LocationType): boolean;
 	}["call"] = s16;
 	let v17!: boolean;
 	{
@@ -2504,9 +2504,9 @@ function dropping(): undefined {
 	}]);
 	print(v16);
 	let v18!: Arguments;
-	const held15: Result<Loud, Loud> = ok({ 0: "checked" } satisfies Loud);
+	const held15: ResultType<Loud, Loud> = ok({ 0: "checked" } satisfies Loud);
 	let s17!: {
-		"call"(arg0: Loud, caller0?: Location, traitCaller?: Location): boolean;
+		"call"(arg0: Loud, caller0?: LocationType, traitCaller?: LocationType): boolean;
 	}["call"];
 	let live16 = true;
 	{
@@ -2547,9 +2547,9 @@ function dropping(): undefined {
 			}
 		}
 	}
-	const operand21: Result<Loud, Loud> = held15;
+	const operand21: ResultType<Loud, Loud> = held15;
 	const operand22: {
-		"call"(arg0: Loud, caller0?: Location, traitCaller?: Location): boolean;
+		"call"(arg0: Loud, caller0?: LocationType, traitCaller?: LocationType): boolean;
 	}["call"] = s17;
 	let v19!: boolean;
 	{
@@ -2749,12 +2749,12 @@ function textAndSlices(): undefined {
 	]);
 	print(v);
 	let v2!: Arguments;
-	const args3: [Option<string>, Option<string>, string, string] = [
+	const args3: [OptionType<string>, OptionType<string>, string, string] = [
 		Str.stripCircumfix("[x]", "[", "]"),
 		Str.stripCircumfix("x]", "[", "]"),
 		Str.trimPrefix("pre-x", "pre-"),
 		Str.trimSuffix("x.rs", ".rs")
-	] satisfies [Option<string>, Option<string>, string, string];
+	] satisfies [OptionType<string>, OptionType<string>, string, string];
 	const args4: Argument[] = [
 		Fmt.arg(args3[0], Option.Debug(Str.Debug).fmt),
 		Fmt.arg(args3[1], Option.Debug(Str.Debug).fmt),
@@ -2815,11 +2815,11 @@ function textAndSlices(): undefined {
 	]);
 	print(v2);
 	let v3!: Arguments;
-	const args5: [number | bigint, number | bigint, RustString] = [
+	const args5: [number | bigint, number | bigint, RustStringType] = [
 		IntegerCrossing.wideHybrid(Str.floorCharBoundary("héllo", IntegerCrossing.narrowHybrid(2))),
 		IntegerCrossing.wideHybrid(Str.ceilCharBoundary("héllo", IntegerCrossing.narrowHybrid(2))),
 		RustString.collectChars(Char.escapeDebug("\n"))
-	] satisfies [number | bigint, number | bigint, RustString];
+	] satisfies [number | bigint, number | bigint, RustStringType];
 	const args6: Argument[] = [
 		Fmt.arg(args5[0], Usize.Display.fmt),
 		Fmt.arg(args5[1], Usize.Display.fmt),
@@ -2866,8 +2866,8 @@ function textAndSlices(): undefined {
 		}
 	]);
 	print(v3);
-	const _state: RandomState = RandomState.new();
-	const _default: BuildHasherDefault = BuildHasherDefault.new() satisfies BuildHasherDefault;
+	const _state: RandomStateType = RandomState.new();
+	const _default: BuildHasherDefaultType = BuildHasherDefault.new() satisfies BuildHasherDefaultType;
 	const repeat: number = 0;
 	let target: number[] = Array.from({ length: 3 }, () => {
 		return repeat;
@@ -2898,7 +2898,7 @@ function textAndSlices(): undefined {
 	});
 	Vec.append(left, right);
 	let v4!: Arguments;
-	const args7: [number[], Option<number>, Option<number>, number[], number[], number[]] = [
+	const args7: [number[], OptionType<number>, OptionType<number>, number[], number[], number[]] = [
 		Vec.made(Vec.from([4, 5] satisfies number[]), {
 			size: 1,
 			align: 1,
@@ -2913,7 +2913,7 @@ function textAndSlices(): undefined {
 		target,
 		left,
 		right
-	] satisfies [number[], Option<number>, Option<number>, number[], number[], number[]];
+	] satisfies [number[], OptionType<number>, OptionType<number>, number[], number[], number[]];
 	const args8: Argument[] = [
 		Fmt.arg(args7[3], Vec.Debug(U8.Debug).fmt),
 		Fmt.arg(args7[0], Vec.Debug(U8.Debug).fmt),
@@ -3018,12 +3018,12 @@ function textAndSlices(): undefined {
 	const slice3: number[] = rotated;
 	Vec.rotateRight(Vec.sliceMut(slice3, 0, Vec.len(slice3)), IntegerCrossing.narrowHybrid(1));
 	let v5!: Arguments;
-	const args9: [Option<[number, number[] | SliceMut<number>]>, Option<[number, number[] | SliceMut<number>]>, number[], number[]] = [
+	const args9: [OptionType<[number, number[] | SliceMut<number>]>, OptionType<[number, number[] | SliceMut<number>]>, number[], number[]] = [
 		Vec.splitFirst(rotated),
 		Vec.splitLast(rotated),
 		filled,
 		rotated
-	] satisfies [Option<[number, number[] | SliceMut<number>]>, Option<[number, number[] | SliceMut<number>]>, number[], number[]];
+	] satisfies [OptionType<[number, number[] | SliceMut<number>]>, OptionType<[number, number[] | SliceMut<number>]>, number[], number[]];
 	const args10: Argument[] = [
 		Fmt.arg(args9[2], Vec.Debug(I32.Debug).fmt),
 		Fmt.arg(args9[3], Vec.Debug(I32.Debug).fmt),
@@ -3182,7 +3182,7 @@ export function main(): undefined {
 				Vec.index(GREETINGS(), IntegerCrossing.narrowHybrid(0), panicSite23),
 				visit(),
 				applyTwice<{
-					"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+					"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 				}["call"]>((value: number): number => {
 					return U32.mul(value, 3, panicSite24);
 				}, 2),
@@ -3288,7 +3288,7 @@ export function main(): undefined {
 		}
 	}
 }
-function held(value: Brittle): Option<Brittle> {
+function held(value: Brittle): OptionType<Brittle> {
 	let live = true;
 	{
 		let unwound = false;
@@ -3312,7 +3312,7 @@ function held(value: Brittle): Option<Brittle> {
 		}
 	}
 }
-function succeeded(value: Brittle): Result<Brittle, Brittle> {
+function succeeded(value: Brittle): ResultType<Brittle, Brittle> {
 	let live = true;
 	{
 		let unwound = false;
@@ -3336,7 +3336,7 @@ function succeeded(value: Brittle): Result<Brittle, Brittle> {
 		}
 	}
 }
-function failed(error: Brittle): Result<Brittle, Brittle> {
+function failed(error: Brittle): ResultType<Brittle, Brittle> {
 	let live = true;
 	{
 		let unwound = false;
@@ -3361,12 +3361,12 @@ function failed(error: Brittle): Result<Brittle, Brittle> {
 	}
 }
 export function panicCaseOptionAndDropPanics(): undefined {
-	let tmp!: Option<Brittle> | undefined;
+	let tmp!: OptionType<Brittle> | undefined;
 	{
 		let unwound3 = false;
 		try {
-			const held2: Option<Brittle> = held(Brittle.panicking("option and first"));
-			let s!: Option<Brittle>;
+			const held2: OptionType<Brittle> = held(Brittle.panicking("option and first"));
+			let s!: OptionType<Brittle>;
 			let live = true;
 			{
 				let unwound = false;
@@ -3389,9 +3389,9 @@ export function panicCaseOptionAndDropPanics(): undefined {
 					}
 				}
 			}
-			const operand: Option<Brittle> = held2;
-			const operand2: Option<Brittle> = s;
-			let v!: Option<Brittle>;
+			const operand: OptionType<Brittle> = held2;
+			const operand2: OptionType<Brittle> = s;
+			let v!: OptionType<Brittle>;
 			{
 				let unwound2 = false;
 				try {
@@ -3416,7 +3416,7 @@ export function panicCaseOptionAndDropPanics(): undefined {
 					}
 				}
 			}
-			const t: Option<Brittle> = v;
+			const t: OptionType<Brittle> = v;
 			tmp = t;
 		} catch (thrown3) {
 			unwound3 = true;
@@ -3437,12 +3437,12 @@ export function panicCaseOptionAndDropPanics(): undefined {
 	return;
 }
 export function panicCaseResultAndValueDropPanics(): undefined {
-	let tmp!: Result<Brittle, Brittle> | undefined;
+	let tmp!: ResultType<Brittle, Brittle> | undefined;
 	{
 		let unwound3 = false;
 		try {
-			const held2: Result<Brittle, Brittle> = succeeded(Brittle.panicking("result and value"));
-			let s!: Result<Brittle, Brittle>;
+			const held2: ResultType<Brittle, Brittle> = succeeded(Brittle.panicking("result and value"));
+			let s!: ResultType<Brittle, Brittle>;
 			let live = true;
 			{
 				let unwound = false;
@@ -3465,9 +3465,9 @@ export function panicCaseResultAndValueDropPanics(): undefined {
 					}
 				}
 			}
-			const operand: Result<Brittle, Brittle> = held2;
-			const operand2: Result<Brittle, Brittle> = s;
-			let v!: Result<Brittle, Brittle>;
+			const operand: ResultType<Brittle, Brittle> = held2;
+			const operand2: ResultType<Brittle, Brittle> = s;
+			let v!: ResultType<Brittle, Brittle>;
 			{
 				let unwound2 = false;
 				try {
@@ -3492,7 +3492,7 @@ export function panicCaseResultAndValueDropPanics(): undefined {
 					}
 				}
 			}
-			const t: Result<Brittle, Brittle> = v;
+			const t: ResultType<Brittle, Brittle> = v;
 			tmp = t;
 		} catch (thrown3) {
 			unwound3 = true;
@@ -3513,12 +3513,12 @@ export function panicCaseResultAndValueDropPanics(): undefined {
 	return;
 }
 export function panicCaseResultAndOtherDropPanics(): undefined {
-	let tmp!: Result<Brittle, Brittle> | undefined;
+	let tmp!: ResultType<Brittle, Brittle> | undefined;
 	{
 		let unwound3 = false;
 		try {
-			const held2: Result<Brittle, Brittle> = failed(Brittle.quiet("result and error"));
-			let s!: Result<Brittle, Brittle>;
+			const held2: ResultType<Brittle, Brittle> = failed(Brittle.quiet("result and error"));
+			let s!: ResultType<Brittle, Brittle>;
 			let live = true;
 			{
 				let unwound = false;
@@ -3541,9 +3541,9 @@ export function panicCaseResultAndOtherDropPanics(): undefined {
 					}
 				}
 			}
-			const operand: Result<Brittle, Brittle> = held2;
-			const operand2: Result<Brittle, Brittle> = s;
-			let v!: Result<Brittle, Brittle>;
+			const operand: ResultType<Brittle, Brittle> = held2;
+			const operand2: ResultType<Brittle, Brittle> = s;
+			let v!: ResultType<Brittle, Brittle>;
 			{
 				let unwound2 = false;
 				try {
@@ -3568,7 +3568,7 @@ export function panicCaseResultAndOtherDropPanics(): undefined {
 					}
 				}
 			}
-			const t: Result<Brittle, Brittle> = v;
+			const t: ResultType<Brittle, Brittle> = v;
 			tmp = t;
 		} catch (thrown3) {
 			unwound3 = true;
@@ -3589,12 +3589,12 @@ export function panicCaseResultAndOtherDropPanics(): undefined {
 	return;
 }
 export function panicCaseResultOrOtherDropPanics(): undefined {
-	let tmp!: Result<Brittle, Brittle> | undefined;
+	let tmp!: ResultType<Brittle, Brittle> | undefined;
 	{
 		let unwound3 = false;
 		try {
-			const held2: Result<Brittle, Brittle> = succeeded(Brittle.quiet("result or value"));
-			let s!: Result<Brittle, Brittle>;
+			const held2: ResultType<Brittle, Brittle> = succeeded(Brittle.quiet("result or value"));
+			let s!: ResultType<Brittle, Brittle>;
 			let live = true;
 			{
 				let unwound = false;
@@ -3617,9 +3617,9 @@ export function panicCaseResultOrOtherDropPanics(): undefined {
 					}
 				}
 			}
-			const operand: Result<Brittle, Brittle> = held2;
-			const operand2: Result<Brittle, Brittle> = s;
-			let v!: Result<Brittle, Brittle>;
+			const operand: ResultType<Brittle, Brittle> = held2;
+			const operand2: ResultType<Brittle, Brittle> = s;
+			let v!: ResultType<Brittle, Brittle>;
 			{
 				let unwound2 = false;
 				try {
@@ -3644,7 +3644,7 @@ export function panicCaseResultOrOtherDropPanics(): undefined {
 					}
 				}
 			}
-			const t: Result<Brittle, Brittle> = v;
+			const t: ResultType<Brittle, Brittle> = v;
 			tmp = t;
 		} catch (thrown3) {
 			unwound3 = true;
@@ -3665,12 +3665,12 @@ export function panicCaseResultOrOtherDropPanics(): undefined {
 	return;
 }
 export function panicCaseResultOrErrorDropPanics(): undefined {
-	let tmp!: Result<Brittle, Brittle> | undefined;
+	let tmp!: ResultType<Brittle, Brittle> | undefined;
 	{
 		let unwound3 = false;
 		try {
-			const held2: Result<Brittle, Brittle> = failed(Brittle.panicking("result or error"));
-			let s!: Result<Brittle, Brittle>;
+			const held2: ResultType<Brittle, Brittle> = failed(Brittle.panicking("result or error"));
+			let s!: ResultType<Brittle, Brittle>;
 			let live = true;
 			{
 				let unwound = false;
@@ -3693,9 +3693,9 @@ export function panicCaseResultOrErrorDropPanics(): undefined {
 					}
 				}
 			}
-			const operand: Result<Brittle, Brittle> = held2;
-			const operand2: Result<Brittle, Brittle> = s;
-			let v!: Result<Brittle, Brittle>;
+			const operand: ResultType<Brittle, Brittle> = held2;
+			const operand2: ResultType<Brittle, Brittle> = s;
+			let v!: ResultType<Brittle, Brittle>;
 			{
 				let unwound2 = false;
 				try {
@@ -3720,7 +3720,7 @@ export function panicCaseResultOrErrorDropPanics(): undefined {
 					}
 				}
 			}
-			const t: Result<Brittle, Brittle> = v;
+			const t: ResultType<Brittle, Brittle> = v;
 			tmp = t;
 		} catch (thrown3) {
 			unwound3 = true;
@@ -3745,10 +3745,10 @@ export function panicCaseResultMapOrFallbackDropPanics(): undefined {
 	{
 		let unwound5 = false;
 		try {
-			const held3: Result<Brittle, Brittle> = succeeded(Brittle.quiet("result map input"));
+			const held3: ResultType<Brittle, Brittle> = succeeded(Brittle.quiet("result map input"));
 			let s2!: Brittle;
 			let s3!: {
-				"call"(arg0: Brittle, caller0?: Location, traitCaller?: Location): Brittle;
+				"call"(arg0: Brittle, caller0?: LocationType, traitCaller?: LocationType): Brittle;
 			}["call"];
 			let live3 = true;
 			{
@@ -3756,7 +3756,7 @@ export function panicCaseResultMapOrFallbackDropPanics(): undefined {
 				try {
 					const held2: Brittle = Brittle.panicking("result map fallback");
 					let s!: {
-						"call"(arg0: Brittle, caller0?: Location, traitCaller?: Location): Brittle;
+						"call"(arg0: Brittle, caller0?: LocationType, traitCaller?: LocationType): Brittle;
 					}["call"];
 					let live2 = true;
 					{
@@ -3838,10 +3838,10 @@ export function panicCaseResultMapOrFallbackDropPanics(): undefined {
 					}
 				}
 			}
-			const operand: Result<Brittle, Brittle> = held3;
+			const operand: ResultType<Brittle, Brittle> = held3;
 			const operand2: Brittle = s2;
 			const operand3: {
-				"call"(arg0: Brittle, caller0?: Location, traitCaller?: Location): Brittle;
+				"call"(arg0: Brittle, caller0?: LocationType, traitCaller?: LocationType): Brittle;
 			}["call"] = s3;
 			let v2!: Brittle;
 			{
@@ -3889,9 +3889,9 @@ export function panicCaseResultMapOrFallbackDropPanics(): undefined {
 	return;
 }
 export function panicCaseResultIsOkAndDropPanics(): undefined {
-	const held2: Result<Brittle, Brittle> = failed(Brittle.panicking("is_ok_and error"));
+	const held2: ResultType<Brittle, Brittle> = failed(Brittle.panicking("is_ok_and error"));
 	let s!: {
-		"call"(arg0: Brittle, caller0?: Location, traitCaller?: Location): boolean;
+		"call"(arg0: Brittle, caller0?: LocationType, traitCaller?: LocationType): boolean;
 	}["call"];
 	let live = true;
 	{
@@ -3932,9 +3932,9 @@ export function panicCaseResultIsOkAndDropPanics(): undefined {
 			}
 		}
 	}
-	const operand: Result<Brittle, Brittle> = held2;
+	const operand: ResultType<Brittle, Brittle> = held2;
 	const operand2: {
-		"call"(arg0: Brittle, caller0?: Location, traitCaller?: Location): boolean;
+		"call"(arg0: Brittle, caller0?: LocationType, traitCaller?: LocationType): boolean;
 	}["call"] = s;
 	let v!: boolean;
 	{
@@ -3960,9 +3960,9 @@ export function panicCaseResultIsOkAndDropPanics(): undefined {
 	return;
 }
 export function panicCaseResultIsErrAndDropPanics(): undefined {
-	const held2: Result<Brittle, Brittle> = succeeded(Brittle.panicking("is_err_and value"));
+	const held2: ResultType<Brittle, Brittle> = succeeded(Brittle.panicking("is_err_and value"));
 	let s!: {
-		"call"(arg0: Brittle, caller0?: Location, traitCaller?: Location): boolean;
+		"call"(arg0: Brittle, caller0?: LocationType, traitCaller?: LocationType): boolean;
 	}["call"];
 	let live = true;
 	{
@@ -4003,9 +4003,9 @@ export function panicCaseResultIsErrAndDropPanics(): undefined {
 			}
 		}
 	}
-	const operand: Result<Brittle, Brittle> = held2;
+	const operand: ResultType<Brittle, Brittle> = held2;
 	const operand2: {
-		"call"(arg0: Brittle, caller0?: Location, traitCaller?: Location): boolean;
+		"call"(arg0: Brittle, caller0?: LocationType, traitCaller?: LocationType): boolean;
 	}["call"] = s;
 	let v!: boolean;
 	{
@@ -4082,19 +4082,19 @@ export function panicCaseSliceFillWithPanics(): undefined {
 		}
 	}
 }
-export const impl0 = { clone: (arg0: Point, _at?: Location) => {
+export const impl0 = { clone: (arg0: Point, _at?: LocationType): Point => {
 	return clone(arg0);
 } };
-export const impl1 = { fmt: (arg0: Point, arg1: Formatter) => {
+export const impl1 = { fmt: (arg0: Point, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt(arg0, arg1);
 } };
-export const impl3 = { eq: (arg0: Point, arg1: Point, _at?: Location) => {
+export const impl3 = { eq: (arg0: Point, arg1: Point, _at?: LocationType): boolean => {
 	return eq(arg0, arg1);
 } };
-export const impl5 = { fmt: (arg0: Point, arg1: Formatter) => {
+export const impl5 = { fmt: (arg0: Point, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt2(arg0, arg1);
 } };
-export const impl7 = { clone: (arg0: Shape, _at?: Location) => {
+export const impl7 = { clone: (arg0: Shape, _at?: LocationType): Shape => {
 	return clone2(arg0);
 } };
 export const impl8 = { clone: (value: Shape): Shape => {
@@ -4111,33 +4111,33 @@ export const impl8 = { clone: (value: Shape): Shape => {
 		})[0]
 	} satisfies Shape : { tag: "Empty" } satisfies Shape;
 } };
-export const impl9 = { fmt: (arg0: Shape, arg1: Formatter) => {
+export const impl9 = { fmt: (arg0: Shape, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt3(arg0, arg1);
 } };
-export const impl11 = { eq: (arg0: Shape, arg1: Shape, _at?: Location) => {
+export const impl11 = { eq: (arg0: Shape, arg1: Shape, _at?: LocationType): boolean => {
 	return eq2(arg0, arg1);
 } };
 export const impl12 = {
-	area: (arg0: Shape, caller0?: Location) => {
+	area: (arg0: Shape, caller0?: LocationType): number => {
 		return area(arg0);
 	},
-	describe: (arg0: Shape, caller0?: Location) => {
+	describe: (arg0: Shape, caller0?: LocationType): RustStringType => {
 		return describe<Shape>(arg0, impl12);
 	}
 };
-export const impl14 = { next: (arg0: Countdown | Ref<Countdown>) => {
+export const impl14 = { next: (arg0: Countdown | Ref<Countdown>): OptionType<number> => {
 	return next(deref(arg0));
 } };
 (function<T>(items: T[] | SliceMut<T>, dictionary1: {
-	"area"(arg0: T, caller0?: Location): number;
-	"describe"(arg0: T, caller0?: Location): RustString;
+	"area"(arg0: T, caller0?: LocationType): number;
+	"describe"(arg0: T, caller0?: LocationType): RustStringType;
 }, layout0: SortLayout, drop0?: (value: T) => void): unknown {
 	return [(Island.instanceValue("[crate]:169269:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
 		return (argument0: T): number => {
 			return dictionary1.area(argument0, Location.stdAt(stdSite0));
 		};
 	}) as unknown) as {
-		"call"(arg0: T, caller0?: Location, traitCaller?: Location): number;
+		"call"(arg0: T, caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]];
 })(void 0 as never, impl12, {
 	size: 8,
@@ -4168,22 +4168,22 @@ export const impl14 = { next: (arg0: Countdown | Ref<Countdown>) => {
 	], Isize.Debug, Isize.Hash)
 });
 Island.registerMaker("values:[crate]:4794", function<T>(items: T[] | SliceMut<T>, dictionary1: {
-	"area"(arg0: T, caller0?: Location): number;
-	"describe"(arg0: T, caller0?: Location): RustString;
+	"area"(arg0: T, caller0?: LocationType): number;
+	"describe"(arg0: T, caller0?: LocationType): RustStringType;
 }, layout0: SortLayout, drop0?: (value: T) => void): unknown {
 	return [(Island.instanceValue("[crate]:169269:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
 		return (argument0: T): number => {
 			return dictionary1.area(argument0, Location.stdAt(stdSite0));
 		};
 	}) as unknown) as {
-		"call"(arg0: T, caller0?: Location, traitCaller?: Location): number;
+		"call"(arg0: T, caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]];
 } as never);
 Island.registerMaker("values:[crate]:4804", function<
 	T,
 	Associated0 = unknown
 >(items: T[] | SliceMut<T>, dictionary1: {
-	"produce"(arg0: T, caller0?: Location): Associated0;
+	"produce"(arg0: T, caller0?: LocationType): Associated0;
 	readonly Output_drop?: ((value: Associated0) => void) | undefined;
 }, layout0: SortLayout | undefined, layout1: SortLayout, drop0?: (value: T) => void): unknown {
 	return [(Island.instanceValue("[crate]:169364:" + Browser.instanceKey([Layouts.identityOf(layout1)], []), () => {
@@ -4191,6 +4191,6 @@ Island.registerMaker("values:[crate]:4804", function<
 			return dictionary1.produce(argument0, Location.stdAt(stdSite0));
 		};
 	}) as unknown) as {
-		"call"(arg0: T, caller0?: Location, traitCaller?: Location): Associated0;
+		"call"(arg0: T, caller0?: LocationType, traitCaller?: LocationType): Associated0;
 	}["call"]];
 } as never);

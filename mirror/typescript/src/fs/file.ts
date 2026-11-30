@@ -4,7 +4,7 @@
 // `flock` either: the TypeScript back end refuses a file's locks.
 
 import { IoError, textError } from "../io/error.ts";
-import type { Result } from "../result/index.ts";
+import type { Result } from "../result/result.ts";
 import { err, ok } from "../result/result.ts";
 import type { OsBytes } from "../path/os-str.ts";
 import { type HostFileSystem, hostPath, withFs, withPath } from "./host.ts";
@@ -45,19 +45,21 @@ export class OpenOptions {
 export const openOptionsNew = (): OpenOptions => new OpenOptions();
 
 /** A setter of `OpenOptions`, which gives the options back, as `&mut Self`. */
-function setter<K extends "read" | "write" | "append" | "truncate" | "create" | "createNew">(key: K) {
-	return (options: OpenOptions, value: boolean): OpenOptions => {
+type Setter = (options: OpenOptions, value: boolean) => OpenOptions;
+
+function setter(key: "read" | "write" | "append" | "truncate" | "create" | "createNew"): Setter {
+	return (options, value) => {
 		options[key] = value;
 		return options;
 	};
 }
 
-export const openOptionsRead = setter("read");
-export const openOptionsWrite = setter("write");
-export const openOptionsAppend = setter("append");
-export const openOptionsTruncate = setter("truncate");
-export const openOptionsCreate = setter("create");
-export const openOptionsCreateNew = setter("createNew");
+export const openOptionsRead: Setter = setter("read");
+export const openOptionsWrite: Setter = setter("write");
+export const openOptionsAppend: Setter = setter("append");
+export const openOptionsTruncate: Setter = setter("truncate");
+export const openOptionsCreate: Setter = setter("create");
+export const openOptionsCreateNew: Setter = setter("createNew");
 
 export function openOptionsMode(options: OpenOptions, mode: number): OpenOptions {
 	options.mode = mode;

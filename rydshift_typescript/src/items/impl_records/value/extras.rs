@@ -1,7 +1,9 @@
 //! What a record holds beside its methods: an error's absent source, the impl's constants, the
 //! glue and records of its associated types, its supertraits' records and a `Copy` impl's clone.
 
+use oxc_allocator::{CloneIn, GetAllocator};
 use oxc_ast::ast::{Expression as JsExpression, TSType};
+use oxc_span::SPAN;
 use rydshift_ir::call::TraitId;
 use rydshift_ir::generics::{GenericParam, GenericParamKind, TraitRef};
 use rydshift_ir::item::{AssociatedTypeDeclaration, AssociatedTypeValue, Impl};
@@ -46,7 +48,8 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
             };
             properties.push((
                 TraitMethod::Source.as_str().to_string(),
-                self.js.arrow_expr(vec![param], self.js.null()),
+                self.js
+                    .typed_arrow_expr(&[], vec![param], Some(self.js.ty_null()), self.js.null()),
             ));
         }
 
@@ -123,7 +126,8 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
                     continue;
                 }
                 let mut record = self.trait_record(proof, span)?;
-                let supertraits = proof
+                let mut ty = self.record_type(&proof.trait_ref);
+                let supertraits: Vec<_> = proof
                     .supertraits
                     .iter()
                     .filter(|nested| runtime_bound(nested.trait_ref.trait_id))
@@ -132,15 +136,17 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
                         !(proof.trait_ref.trait_id == TraitId::Std(StdTrait::Try)
                             && nested.trait_ref.trait_id == TraitId::Std(StdTrait::FromResidual))
                     })
-                    .map(|nested| {
-                        Some((
-                            self.trait_record_member(nested.trait_ref.trait_id, span)?,
-                            self.trait_record(nested, span)?,
-                        ))
-                    })
-                    .collect::<Option<Vec<_>>>()?;
+                    .collect();
                 if !supertraits.is_empty() {
-                    record = self.js.object_with_spread(record, supertraits);
+                    let mut members = Vec::new();
+                    let mut types = Vec::new();
+                    for nested in supertraits {
+                        let name = self.trait_record_member(nested.trait_ref.trait_id, span)?;
+                        types.push((name.clone(), self.record_type(&nested.trait_ref), true));
+                        members.push((name, self.trait_record(nested, span)?));
+                    }
+                    ty = self.js.ty_intersection(vec![ty, self.js.ty_object(types)]);
+                    record = self.js.object_with_spread(record, members);
                 }
                 let mut params: Vec<_> = self
                     .associated_own_parameters(trait_ref, &associated.id, first, span)?
@@ -160,8 +166,14 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
                             .map(|param| self.generic_parameter(&param.id)),
                     );
                 }
+                // JSR takes nothing exported by inference, which reads a name alone.
                 if !params.is_empty() {
-                    record = self.js.generic_arrow_expr(&own, params, record);
+                    record = self.js.typed_arrow_expr(&own, params, Some(ty), record);
+                } else if !matches!(
+                    record,
+                    JsExpression::Identifier(_) | JsExpression::StaticMemberExpression(_)
+                ) {
+                    record = self.checked_as(record, ty);
                 }
                 let member = self.associated_bound_member_name(&associated.id, bound_index)?;
                 // `Try`'s residual is a `Residual` whose family's `Try` is the impl's again: each
@@ -201,6 +213,39 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
             ));
         }
         Some(())
+    }
+
+    /// The record of an impl of `trait_ref` that holds `properties` and `getters`, which is typed
+    /// as a whole where it has a getter: JSR takes nothing exported by inference, which reads none.
+    pub(super) fn record_with_getters(
+        &self,
+        trait_ref: &TraitRef,
+        properties: Vec<(String, JsExpression<'a>)>,
+        getters: Vec<(String, TSType<'a>, JsExpression<'a>)>,
+    ) -> JsExpression<'a> {
+        if getters.is_empty() {
+            return self.js.object_with_getters(properties, getters);
+        }
+        let members = getters
+            .iter()
+            .map(|(name, ty, _)| (name.clone(), ty.clone_in(self.js.allocator()), true))
+            .collect();
+        let ty = self.js.ty_intersection(vec![
+            self.record_type(trait_ref),
+            self.js.ty_object(members),
+        ]);
+        self.checked_as(self.js.object_with_getters(properties, getters), ty)
+    }
+
+    /// `expression satisfies ty as ty`.
+    fn checked_as(&self, expression: JsExpression<'a>, ty: TSType<'a>) -> JsExpression<'a> {
+        let checked = JsExpression::new_ts_satisfies_expression(
+            SPAN,
+            expression,
+            ty.clone_in(self.js.allocator()),
+            &self.js,
+        );
+        JsExpression::new_ts_as_expression(SPAN, checked, ty, &self.js)
     }
 
     /// The dictionary parameters each record's member of a bound of the associated type `id` of

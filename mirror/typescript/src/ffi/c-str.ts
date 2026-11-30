@@ -5,7 +5,7 @@
 import type { Cow } from "../borrow/cow.ts";
 import type { Location } from "../lang/location.ts";
 import { FORMATTED, panic } from "../lang/panic.ts";
-import type { Result } from "../result/index.ts";
+import type { Result } from "../result/result.ts";
 import { err, ok } from "../result/result.ts";
 import type { SortLayout } from "../slice/sort/layout.ts";
 import { fromUtf8 as heldFromUtf8, fromUtf8Lossy as heldLossy } from "../string/bytes.ts";

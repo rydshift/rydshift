@@ -1,9 +1,9 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "../testground.std-locations.ts";
 import { U32, RustString, Fmt, Location } from "@rydshift/mirror";
-import type { Arguments, Argument } from "@rydshift/mirror";
+import type { Arguments, Argument, RustStringType } from "@rydshift/mirror";
 import { OFFSET, describe as describe2 } from "./second.ts";
 const panicSite0 = Location.at("tooling/testground/src/modules.rs", 246, 30);
 var BASECell: {
@@ -24,14 +24,14 @@ export function DOUBLED(): number {
 	}
 	return DOUBLEDCell.v;
 }
-export function describe(): RustString {
-	let v!: RustString;
+export function describe(): RustStringType {
+	let v!: RustStringType;
 	let v2!: Arguments;
-	const args: [RustString, number, number] = [
+	const args: [RustStringType, number, number] = [
 		describe2(),
 		BASE(),
 		DOUBLED()
-	] satisfies [RustString, number, number];
+	] satisfies [RustStringType, number, number];
 	const args2: Argument[] = [
 		Fmt.arg(args[1], U32.Display.fmt),
 		Fmt.arg(args[2], U32.Display.fmt),

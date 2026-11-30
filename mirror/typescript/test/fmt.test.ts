@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { RustPanic } from "../src/lang/panic.ts";
-import type { Dyn as DynValue } from "../src/lang/index.ts";
+import type { DynType as DynValue } from "../src/lang/index.ts";
 import type { Debug } from "../src/lang/traits.ts";
 import { UNREAD_IDENTITY } from "./layouts.ts";
 import {

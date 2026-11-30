@@ -1,9 +1,9 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
 import { Isize, U8, U32, U64, Usize, IntegerCrossing, F64, Bool, Char, Str, Fmt, print, Vec, Option, Result, Tuple, Range, RefRecord, TryFromIntError, Discriminant, HashMap, BTreeMap, VecDeque, Iter, Location, Hasher, DefaultHasher, RandomState } from "@rydshift/mirror";
-import type { Arguments, Argument, SliceMut } from "@rydshift/mirror";
+import type { OptionType, ResultType, Arguments, Argument, TryFromIntErrorType, SliceMut, HashMapType, BTreeMapType, VecDequeType, DefaultHasherType, RandomStateType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/testground/src/wide_sizes.rs", 31, 32);
 const panicSite1 = Location.at("tooling/testground/src/wide_sizes.rs", 34, 27);
 const panicSite2 = Location.at("tooling/testground/src/wide_sizes.rs", 45, 9);
@@ -19,7 +19,7 @@ function summed(values: (number | bigint)[] | SliceMut<number | bigint>): number
 	return Iter.sum(Vec.iter(values), Usize);
 }
 function hashed(value: number | bigint): bigint {
-	let hasher: DefaultHasher = DefaultHasher.new();
+	let hasher: DefaultHasherType = DefaultHasher.new();
 	Usize.Hash.hash(value, hasher);
 	return Hasher.finish(hasher);
 }
@@ -103,7 +103,7 @@ export function main(): undefined {
 	]);
 	print(v);
 	let v2!: Arguments;
-	const args3: [number | bigint, number, Option<number | bigint>, Option<number | bigint>] = [
+	const args3: [number | bigint, number, OptionType<number | bigint>, OptionType<number | bigint>] = [
 		summed([
 			value,
 			value,
@@ -112,7 +112,7 @@ export function main(): undefined {
 		Usize.countOnes(value),
 		Usize.checkedMul(value, 4096),
 		Usize.checkedMul(value, Usize.shl(1, 20, panicSite1))
-	] satisfies [number | bigint, number, Option<number | bigint>, Option<number | bigint>];
+	] satisfies [number | bigint, number, OptionType<number | bigint>, OptionType<number | bigint>];
 	const args4: Argument[] = [
 		Fmt.arg(args3[0], Usize.Display.fmt),
 		Fmt.arg(args3[1], U32.Display.fmt),
@@ -311,7 +311,7 @@ export function main(): undefined {
 		}
 	]);
 	print(v4);
-	const counts: HashMap<number | bigint, string, RandomState> = HashMap.from([[value, "past"] satisfies [number | bigint, string], [Usize.sub(value, 1, panicSite5), "at"] satisfies [number | bigint, string]] satisfies [number | bigint, string][], Usize.Hash, {
+	const counts: HashMapType<number | bigint, string, RandomStateType> = HashMap.from([[value, "past"] satisfies [number | bigint, string], [Usize.sub(value, 1, panicSite5), "at"] satisfies [number | bigint, string]] satisfies [number | bigint, string][], Usize.Hash, {
 		...Usize.PartialEq,
 		isEq: true
 	}, {
@@ -347,7 +347,7 @@ export function main(): undefined {
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
-	const ordered: BTreeMap<number | bigint, number | bigint> = Iter.collectBTreeMap(Iter.map(Range.new<number | bigint>(0, 4), (step: number | bigint): [number | bigint, number | bigint] => {
+	const ordered: BTreeMapType<number | bigint, number | bigint> = Iter.collectBTreeMap(Iter.map(Range.new<number | bigint>(0, 4), (step: number | bigint): [number | bigint, number | bigint] => {
 		return [Usize.mul(value, step, panicSite6), step] satisfies [number | bigint, number | bigint];
 	}), Usize.Ord, {
 		...Usize.PartialEq,
@@ -362,7 +362,7 @@ export function main(): undefined {
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v5!: Arguments;
-	const args9: [Option<string>, (number | bigint)[], BTreeMap<number | bigint, number | bigint>] = [
+	const args9: [OptionType<string>, (number | bigint)[], BTreeMapType<number | bigint, number | bigint>] = [
 		HashMap.getBorrowed(counts, value, { borrow: (value: number | bigint) => {
 			return value;
 		} }, Usize.Hash, {
@@ -371,7 +371,7 @@ export function main(): undefined {
 		}, RandomState.BuildHasher),
 		keys,
 		ordered
-	] satisfies [Option<string>, (number | bigint)[], BTreeMap<number | bigint, number | bigint>];
+	] satisfies [OptionType<string>, (number | bigint)[], BTreeMapType<number | bigint, number | bigint>];
 	const args10: Argument[] = [
 		Fmt.arg(args9[1], Vec.Debug(Usize.Debug).fmt),
 		Fmt.arg(args9[0], Option.Debug(Str.Debug).fmt),
@@ -429,7 +429,7 @@ export function main(): undefined {
 	});
 	Vec.push(values, 0);
 	let v6!: Arguments;
-	const args11: [number | bigint, Option<number | bigint>, number, bigint, Result<number, TryFromIntError>] = [
+	const args11: [number | bigint, OptionType<number | bigint>, number, bigint, ResultType<number, TryFromIntErrorType>] = [
 		IntegerCrossing.wideHybrid(Vec.len(values)),
 		Iter.max(Vec.iter(values), Usize.Ord, RefRecord.sharedPartialOrd(Usize.PartialOrd)),
 		Number(value),
@@ -437,7 +437,7 @@ export function main(): undefined {
 			return U64.add(wide, 1n, panicSite7);
 		}),
 		U32.tryCast(value, "usize")
-	] satisfies [number | bigint, Option<number | bigint>, number, bigint, Result<number, TryFromIntError>];
+	] satisfies [number | bigint, OptionType<number | bigint>, number, bigint, ResultType<number, TryFromIntErrorType>];
 	const args12: Argument[] = [
 		Fmt.arg(args11[0], Usize.Display.fmt),
 		Fmt.arg(args11[1], Option.Debug(Usize.Debug).fmt),
@@ -707,7 +707,7 @@ export function panicCaseVectorReserveByBytes(): undefined {
 	return;
 }
 export function panicCaseDequeWithCapacityByBytes(): undefined {
-	const deque: VecDeque<bigint> = VecDeque.withCapacity(Usize.div(18446744073709551615n, 4, panicSite10), {
+	const deque: VecDequeType<bigint> = VecDeque.withCapacity(Usize.div(18446744073709551615n, 4, panicSite10), {
 		size: 8,
 		align: 8,
 		copy: true,

@@ -1,9 +1,9 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
 import { I32, U8, Usize, IntegerCrossing, Fmt, print, Vec, panicLiteral, unwinding, Option, Result, Rc, Weak, TryFromSliceError, Discriminant, RangeTo, Location } from "@rydshift/mirror";
-import type { Arguments, Argument, SliceMut } from "@rydshift/mirror";
+import type { OptionType, ResultType, Arguments, Argument, RcType, WeakType, TryFromSliceErrorType, SliceMut, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/testground/src/windows_arrays.rs", 11, 9);
 const panicSite1 = Location.at("tooling/testground/src/windows_arrays.rs", 14, 9);
 const panicSite2 = Location.at("tooling/testground/src/windows_arrays.rs", 17, 9);
@@ -22,33 +22,33 @@ const panicSite14 = Location.at("tooling/testground/src/windows_arrays.rs", 37, 
 const panicSite15 = Location.at("tooling/testground/src/windows_arrays.rs", 45, 5);
 const panicSite16 = Location.at("tooling/testground/src/windows_arrays.rs", 59, 9);
 const panicSite17 = Location.at("tooling/testground/src/windows_arrays.rs", 97, 12);
-function dropGlue0(value: Rc<number[]>): void {
+function dropGlue0(value: RcType<number[]>): void {
 	Rc.drop(value);
 }
-function dropGlue1(value: Option<Rc<number[]>>): void {
+function dropGlue1(value: OptionType<RcType<number[]>>): void {
 	if (value !== null) {
 		dropGlue0(value);
 	}
 }
-function dropGlue2(value: Rc<number[]>): void {
+function dropGlue2(value: RcType<number[]>): void {
 	Rc.drop(value);
 }
-function dropGlue3(value: Rc<number[]>): void {
+function dropGlue3(value: RcType<number[]>): void {
 	Rc.drop(value);
 }
-function dropGlue4(value: Result<Rc<number[]>, Rc<number[]>>): void {
+function dropGlue4(value: ResultType<RcType<number[]>, RcType<number[]>>): void {
 	if (value.ok) {
 		dropGlue3(value.value);
 	} else {
 		dropGlue0(value.error);
 	}
 }
-function dropGlue5(value: Result<number | bigint, Rc<number[]>>): void {
+function dropGlue5(value: ResultType<number | bigint, RcType<number[]>>): void {
 	if (value.ok) {} else {
 		dropGlue0(value.error);
 	}
 }
-function dropGlue6(value: Result<Rc<number[]>, Rc<number[]>>): void {
+function dropGlue6(value: ResultType<RcType<number[]>, RcType<number[]>>): void {
 	if (value.ok) {
 		dropGlue2(value.value);
 	} else {
@@ -67,20 +67,20 @@ function windows(): undefined {
 	] satisfies number[];
 	let first!: number[];
 	const slice: number[] = values;
-	let patternValue: Option<number[]> = Vec.firstChunkMut(Vec.sliceMut(slice, 0, Vec.len(slice)), 2);
+	let patternValue: OptionType<number[]> = Vec.firstChunkMut(Vec.sliceMut(slice, 0, Vec.len(slice)), 2);
 	if (true && patternValue !== null && (first = patternValue, true)) {
 		Vec.indexMut(first, IntegerCrossing.narrowHybrid(0), panicSite0).v = 10;
 	}
 	let last!: number[];
 	const slice2: number[] = values;
-	let patternValue2: Option<number[]> = Vec.lastChunkMut(Vec.sliceMut(slice2, 0, Vec.len(slice2)), 2);
+	let patternValue2: OptionType<number[]> = Vec.lastChunkMut(Vec.sliceMut(slice2, 0, Vec.len(slice2)), 2);
 	if (true && patternValue2 !== null && (last = patternValue2, true)) {
 		Vec.indexMut(last, IntegerCrossing.narrowHybrid(1), panicSite1).v = 70;
 	}
 	let head!: number[];
 	let rest!: number[] | SliceMut<number>;
 	const slice3: number[] = values;
-	let patternValue3: Option<[number[], number[] | SliceMut<number>]> = Vec.splitFirstChunkMut(Vec.sliceMut(slice3, 0, Vec.len(slice3)), 1);
+	let patternValue3: OptionType<[number[], number[] | SliceMut<number>]> = Vec.splitFirstChunkMut(Vec.sliceMut(slice3, 0, Vec.len(slice3)), 1);
 	if (true && patternValue3 !== null && true && (head = patternValue3[0], true) && (rest = patternValue3[1], true)) {
 		const index = Vec.indexMut(head, IntegerCrossing.narrowHybrid(0), panicSite2);
 		index.v = I32.add(index.v, 1, panicSite2);
@@ -90,7 +90,7 @@ function windows(): undefined {
 	let rest2!: number[] | SliceMut<number>;
 	let tail!: number[];
 	const slice4: number[] = values;
-	let patternValue4: Option<[number[] | SliceMut<number>, number[]]> = Vec.splitLastChunkMut(Vec.sliceMut(slice4, 0, Vec.len(slice4)), 1);
+	let patternValue4: OptionType<[number[] | SliceMut<number>, number[]]> = Vec.splitLastChunkMut(Vec.sliceMut(slice4, 0, Vec.len(slice4)), 1);
 	if (true && patternValue4 !== null && true && (rest2 = patternValue4[0], true) && (tail = patternValue4[1], true)) {
 		const index3 = Vec.indexMut(tail, IntegerCrossing.narrowHybrid(0), panicSite4);
 		index3.v = I32.add(index3.v, 1, panicSite4);
@@ -223,7 +223,7 @@ function windows(): undefined {
 	}]);
 	print(v5);
 	let array!: number[];
-	let patternValue9: Option<number[]> = Vec.asMutArray(Vec.indexMutRange(values, IntegerCrossing.narrowRangeHybrid(RangeTo.new(4)), panicSite14), 4);
+	let patternValue9: OptionType<number[]> = Vec.asMutArray(Vec.indexMutRange(values, IntegerCrossing.narrowRangeHybrid(RangeTo.new(4)), panicSite14), 4);
 	if (true && patternValue9 !== null && (array = patternValue9, true)) {
 		const slice7: number[] = array;
 		Vec.reverse(Vec.sliceMut(slice7, 0, Vec.len(slice7)));
@@ -334,7 +334,7 @@ function converted(): undefined {
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
-	const array: Result<number[], TryFromSliceError> = Vec.arrayMutOfSlice(values, 3);
+	const array: ResultType<number[], TryFromSliceErrorType> = Vec.arrayMutOfSlice(values, 3);
 	let array2!: number[];
 	if (true && array.ok && (array2 = array.value, true)) {
 		Vec.indexMut(array2, IntegerCrossing.narrowHybrid(1), panicSite16).v = 20;
@@ -354,11 +354,11 @@ function converted(): undefined {
 		debugHex: null
 	}]);
 	print(v);
-	const refused: Result<number[], TryFromSliceError> = Vec.arrayMutOfSlice(values, 2);
+	const refused: ResultType<number[], TryFromSliceErrorType> = Vec.arrayMutOfSlice(values, 2);
 	let v2!: Arguments;
-	const args3: [Result<number | bigint, TryFromSliceError>] = [Result.map(refused, (array3: number[]): number | bigint => {
+	const args3: [ResultType<number | bigint, TryFromSliceErrorType>] = [Result.map(refused, (array3: number[]): number | bigint => {
 		return IntegerCrossing.wideHybrid(Vec.len(array3));
-	})] satisfies [Result<number | bigint, TryFromSliceError>];
+	})] satisfies [ResultType<number | bigint, TryFromSliceErrorType>];
 	const args4: Argument[] = [Fmt.arg(args3[0], Result.Debug(Usize.Debug, TryFromSliceError.Debug).fmt)] satisfies Argument[];
 	v2 = Fmt.compose(["", "\n"], args4, [{
 		arg: 0,
@@ -372,7 +372,7 @@ function converted(): undefined {
 		debugHex: null
 	}]);
 	print(v2);
-	const shared: Rc<number[]> = Rc.new(Vec.made([
+	const shared: RcType<number[]> = Rc.new(Vec.made([
 		7,
 		8,
 		9
@@ -389,24 +389,24 @@ function converted(): undefined {
 	{
 		let unwound13 = false;
 		try {
-			const kept: Rc<number[]> = Rc.Clone<number[]>().clone(shared);
+			const kept: RcType<number[]> = Rc.Clone<number[]>().clone(shared);
 			let live2 = true;
 			{
 				let unwound12 = false;
 				try {
-					const weak: Weak<number[]> = Rc.downgrade(shared);
+					const weak: WeakType<number[]> = Rc.downgrade(shared);
 					{
 						let unwound11 = false;
 						try {
 							live = false;
-							const array4: Result<Rc<number[]>, Rc<number[]>> = Vec.rcArrayOfSlice(shared, 3);
+							const array4: ResultType<RcType<number[]>, RcType<number[]>> = Vec.rcArrayOfSlice(shared, 3);
 							let moved = false;
 							let moved2 = false;
 							{
 								let unwound10 = false;
 								try {
 									let matched: boolean = false;
-									let array5!: Rc<number[]>;
+									let array5!: RcType<number[]>;
 									if (!matched && true && array4.ok && (array5 = array4.value, true)) {
 										{
 											let unwound3 = false;
@@ -414,11 +414,11 @@ function converted(): undefined {
 												matched = true;
 												moved = true;
 												let v3!: Arguments;
-												const args5: [number | bigint, number | bigint, Rc<number[]>] = [
+												const args5: [number | bigint, number | bigint, RcType<number[]>] = [
 													IntegerCrossing.wideHybrid(Rc.strongCount(array5)),
 													IntegerCrossing.wideHybrid(Rc.weakCount(array5)),
 													array5
-												] satisfies [number | bigint, number | bigint, Rc<number[]>];
+												] satisfies [number | bigint, number | bigint, RcType<number[]>];
 												const args6: Argument[] = [
 													Fmt.arg(args5[2], Rc.Debug(Vec.Debug(U8.Debug)).fmt),
 													Fmt.arg(args5[0], Usize.Display.fmt),
@@ -469,15 +469,15 @@ function converted(): undefined {
 												dropGlue0(kept);
 												let v4!: Arguments;
 												const s2: number | bigint = IntegerCrossing.wideHybrid(Rc.strongCount(array5));
-												const held: Option<Rc<number[]>> = Weak.upgrade(weak);
+												const held: OptionType<RcType<number[]>> = Weak.upgrade(weak);
 												let s!: {
-													"call"(arg0: Rc<number[]>, caller0?: Location, traitCaller?: Location): number | bigint;
+													"call"(arg0: RcType<number[]>, caller0?: LocationType, traitCaller?: LocationType): number | bigint;
 												}["call"];
 												let live3 = true;
 												{
 													let unwound2 = false;
 													try {
-														s = (slice: Rc<number[]>): number | bigint => {
+														s = (slice: RcType<number[]>): number | bigint => {
 															{
 																let unwound = false;
 																try {
@@ -512,7 +512,7 @@ function converted(): undefined {
 														}
 													}
 												}
-												const args7: [number | bigint, Option<number | bigint>] = [s2, Option.map(held, s)] satisfies [number | bigint, Option<number | bigint>];
+												const args7: [number | bigint, OptionType<number | bigint>] = [s2, Option.map(held, s)] satisfies [number | bigint, OptionType<number | bigint>];
 												const args8: Argument[] = [Fmt.arg(args7[0], Usize.Display.fmt), Fmt.arg(args7[1], Option.Debug(Usize.Debug).fmt)] satisfies Argument[];
 												v4 = Fmt.compose([
 													"",
@@ -553,7 +553,7 @@ function converted(): undefined {
 											}
 										}
 									}
-									let slice2!: Rc<number[]>;
+									let slice2!: RcType<number[]>;
 									if (!matched && true && !array4.ok && (slice2 = array4.error, true)) {
 										{
 											let unwound4 = false;
@@ -561,7 +561,7 @@ function converted(): undefined {
 												matched = true;
 												moved2 = true;
 												let v5!: Arguments;
-												const args9: [Rc<number[]>] = [slice2] satisfies [Rc<number[]>];
+												const args9: [RcType<number[]>] = [slice2] satisfies [RcType<number[]>];
 												const args10: Argument[] = [Fmt.arg(args9[0], Rc.Debug(Vec.Debug(U8.Debug)).fmt)] satisfies Argument[];
 												v5 = Fmt.compose(["refused ", "\n"], args10, [{
 													arg: 0,
@@ -591,7 +591,7 @@ function converted(): undefined {
 									if (!matched) {
 										panicLiteral("internal error: entered unreachable code: no match arm matched");
 									}
-									const other: Rc<number[]> = Rc.new(Vec.made([1] satisfies number[], {
+									const other: RcType<number[]> = Rc.new(Vec.made([1] satisfies number[], {
 										size: 1,
 										align: 1,
 										copy: true,
@@ -605,26 +605,26 @@ function converted(): undefined {
 										let unwound9 = false;
 										try {
 											live4 = false;
-											const refused2: Result<Rc<number[]>, Rc<number[]>> = Vec.rcArrayOfSlice(other, 2);
+											const refused2: ResultType<RcType<number[]>, RcType<number[]>> = Vec.rcArrayOfSlice(other, 2);
 											let live5 = true;
 											{
 												let unwound8 = false;
 												try {
-													let tmp!: Result<number | bigint, Rc<number[]>> | undefined;
+													let tmp!: ResultType<number | bigint, RcType<number[]>> | undefined;
 													{
 														let unwound7 = false;
 														try {
 															let v6!: Arguments;
 															live5 = false;
-															const held2: Result<Rc<number[]>, Rc<number[]>> = refused2;
+															const held2: ResultType<RcType<number[]>, RcType<number[]>> = refused2;
 															let s3!: {
-																"call"(arg0: Rc<number[]>, caller0?: Location, traitCaller?: Location): number | bigint;
+																"call"(arg0: RcType<number[]>, caller0?: LocationType, traitCaller?: LocationType): number | bigint;
 															}["call"];
 															let live6 = true;
 															{
 																let unwound6 = false;
 																try {
-																	s3 = (array6: Rc<number[]>): number | bigint => {
+																	s3 = (array6: RcType<number[]>): number | bigint => {
 																		{
 																			let unwound5 = false;
 																			try {
@@ -659,9 +659,9 @@ function converted(): undefined {
 																	}
 																}
 															}
-															const t: Result<number | bigint, Rc<number[]>> = Result.map(held2, s3);
+															const t: ResultType<number | bigint, RcType<number[]>> = Result.map(held2, s3);
 															tmp = t;
-															const args11: [Result<number | bigint, Rc<number[]>>] = [t] satisfies [Result<number | bigint, Rc<number[]>>];
+															const args11: [ResultType<number | bigint, RcType<number[]>>] = [t] satisfies [ResultType<number | bigint, RcType<number[]>>];
 															const args12: Argument[] = [Fmt.arg(args11[0], Result.Debug(Usize.Debug, Rc.Debug(Vec.Debug(U8.Debug))).fmt)] satisfies Argument[];
 															v6 = Fmt.compose(["", "\n"], args12, [{
 																arg: 0,

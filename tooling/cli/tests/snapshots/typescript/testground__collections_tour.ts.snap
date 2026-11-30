@@ -1,9 +1,9 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
 import { I32, U8, U32, Usize, IntegerCrossing, Bool, Char, Str, RustString, Fmt, print, Vec, some, panicLiteral, unwinding, continued, continueUnwinding, Option, Result, Tuple, RangeInclusive, Range, RefRecord, Rc, Ordering, RangeFull, Discriminant, HashMap, HashSet, BTreeMap, BTreeSet, VecDeque, BinaryHeap, Reverse, RangeTo, Iter, Location, RandomState, BuildHasherDefault } from "@rydshift/mirror";
-import type { Arguments, Argument, Ref, Formatter, OrderingType, SliceMut, FmtError, Hasher } from "@rydshift/mirror";
+import type { OptionType, ResultType, Arguments, Argument, Ref, RcType, FormatterType, OrderingType, SliceMut, FmtErrorType, HashMapType, HashSetType, BTreeMapType, BTreeSetType, VecDequeType, BinaryHeapType, RustStringType, ReverseType, HasherType, RandomStateType, BuildHasherDefaultType, LocationType } from "@rydshift/mirror";
 import { impl33, drop_4 } from "./kit.ts";
 import type { Tick } from "./kit.ts";
 const panicSite0 = Location.at("tooling/testground/src/collections_tour.rs", 58, 10);
@@ -39,17 +39,17 @@ const panicSite28 = Location.at("tooling/testground/src/collections_tour.rs", 34
 function dropGlue0(value: Tick): void {
 	drop_4(value);
 }
-function dropGlue1(value: Option<Tick>): void {
+function dropGlue1(value: OptionType<Tick>): void {
 	if (value !== null) {
 		dropGlue0(value);
 	}
 }
-function dropGlue2(value: BTreeSet<Tick>): void {
+function dropGlue2(value: BTreeSetType<Tick>): void {
 	Vec.dropEach(BTreeSet.dropOrder(value), (element) => {
 		dropGlue0(element);
 	});
 }
-function dropGlue3(value: BTreeMap<Tick, Tick>): void {
+function dropGlue3(value: BTreeMapType<Tick, Tick>): void {
 	Vec.dropEach(BTreeMap.dropOrder(value), (entry) => {
 		let failure!: unknown;
 		try {
@@ -67,7 +67,7 @@ function dropGlue3(value: BTreeMap<Tick, Tick>): void {
 		}
 	});
 }
-function dropGlue4(value: Rc<Greeter>): void {
+function dropGlue4(value: RcType<Greeter>): void {
 	Rc.drop(value);
 }
 type BorrowedPart = {
@@ -86,13 +86,13 @@ export function clone(self: Key): Key {
 		item: I32.Clone.clone(self.item)
 	} satisfies Key;
 }
-export function fmt(self: Key, f: Formatter): Result<undefined, FmtError> {
+export function fmt(self: Key, f: FormatterType): ResultType<undefined, FmtErrorType> {
 	return Fmt.debugStructFieldsFinish(f, "Key", ["group", "item"], [self.group, self.item], [I32.Debug, I32.Debug]);
 }
 export function assertFieldsAreEq(self: Key): undefined {
 	return;
 }
-export function hash<__H>(self: Key, state: Hasher, drop0?: (value: Hasher) => void): undefined {
+export function hash<__H>(self: Key, state: HasherType, drop0?: (value: HasherType) => void): undefined {
 	I32.Hash.hash(self.group, state);
 	return I32.Hash.hash(self.item, state);
 }
@@ -113,22 +113,22 @@ export function cmp(self: Key, other: Key): OrderingType {
 export function eq(self: Key, other: Key): boolean {
 	return self.group === other.group && self.item === other.item;
 }
-export function partialCmp(self: Key, other: Key): Option<OrderingType> {
+export function partialCmp(self: Key, other: Key): OptionType<OrderingType> {
 	return some(cmp(self, other));
 }
 type Separator = {
-	0: RustString;
+	0: RustStringType;
 };
 export function deref(self: Separator): string {
 	return self[0].text;
 }
 type Greeter = {
-	prefix: RustString;
+	prefix: RustStringType;
 };
-const Greeter = { greet: function(self: Greeter, name: string): RustString {
-	let v!: RustString;
+const Greeter = { greet: function(self: Greeter, name: string): RustStringType {
+	let v!: RustStringType;
 	let v2!: Arguments;
-	const args: [RustString, string] = [self.prefix, name] satisfies [RustString, string];
+	const args: [RustStringType, string] = [self.prefix, name] satisfies [RustStringType, string];
 	const args2: Argument[] = [Fmt.arg(args[0], RustString.Display.fmt), Fmt.arg(args[1], Str.Display.fmt)] satisfies Argument[];
 	v2 = Fmt.compose([
 		"",
@@ -158,27 +158,27 @@ const Greeter = { greet: function(self: Greeter, name: string): RustString {
 	v = RustString.format(v2);
 	return v;
 } };
-export function fmt2(self: Greeter, f: Formatter): Result<undefined, FmtError> {
+export function fmt2(self: Greeter, f: FormatterType): ResultType<undefined, FmtErrorType> {
 	return Fmt.debugStructFieldsFinish(f, "Greeter", ["prefix"], [self.prefix], [RustString.Debug]);
 }
 function ordered<T>(left: T, right: T, dictionary1: {
 	readonly cmp: (left: T, right: T) => OrderingType;
 }, dictionary2: {
-	readonly partialCmp: (left: T, right: T, at?: Location) => Option<OrderingType>;
+	readonly partialCmp: (left: T, right: T, at?: LocationType) => OptionType<OrderingType>;
 }, dictionary3: {
-	readonly eq: (left: T, right: T, at?: Location) => boolean;
+	readonly eq: (left: T, right: T, at?: LocationType) => boolean;
 } & {
 	readonly isEq?: boolean | undefined;
 }, drop0?: (value: T) => void): OrderingType {
 	return dictionary1.cmp(left, right);
 }
 function partiallyOrdered<T>(left: T, right: T, dictionary1: {
-	readonly partialCmp: (left: T, right: T, at?: Location) => Option<OrderingType>;
+	readonly partialCmp: (left: T, right: T, at?: LocationType) => OptionType<OrderingType>;
 }, dictionary2: {
-	readonly eq: (left: T, right: T, at?: Location) => boolean;
+	readonly eq: (left: T, right: T, at?: LocationType) => boolean;
 } & {
 	readonly isEq?: boolean | undefined;
-}, drop0?: (value: T) => void): Option<OrderingType> {
+}, drop0?: (value: T) => void): OptionType<OrderingType> {
 	return dictionary1.partialCmp(left, right, panicSite0);
 }
 function joined<T>(parts: T[] | SliceMut<T>, dictionary1: {
@@ -216,8 +216,8 @@ function joined<T>(parts: T[] | SliceMut<T>, dictionary1: {
 }
 function textJoined<T>(parts: T[] | SliceMut<T>, dictionary1: {
 	"borrow"(value: T): string;
-}, drop0?: (value: T) => void): [RustString, RustString] {
-	return [RustString.concatBorrowed(parts, dictionary1), RustString.joinBorrowed(parts, "/", dictionary1)] satisfies [RustString, RustString];
+}, drop0?: (value: T) => void): [RustStringType, RustStringType] {
+	return [RustString.concatBorrowed(parts, dictionary1), RustString.joinBorrowed(parts, "/", dictionary1)] satisfies [RustStringType, RustStringType];
 }
 function incrementFirst(values: number[] | SliceMut<number>): undefined {
 	const index = Vec.indexMut(values, IntegerCrossing.narrowHybrid(0), panicSite2);
@@ -262,7 +262,7 @@ function vectors(): undefined {
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v!: Arguments;
-	const args: [Option<number>, number[]] = [Vec.pop(more), values] satisfies [Option<number>, number[]];
+	const args: [OptionType<number>, number[]] = [Vec.pop(more), values] satisfies [OptionType<number>, number[]];
 	const args2: Argument[] = [Fmt.arg(args[1], Vec.Debug(I32.Debug).fmt), Fmt.arg(args[0], Option.Debug(I32.Debug).fmt)] satisfies Argument[];
 	v = Fmt.compose([
 		"",
@@ -451,7 +451,7 @@ function vectors(): undefined {
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v3!: Arguments;
-	const args5: [Result<number | bigint, number | bigint>, Result<number | bigint, number | bigint>, boolean, number[], string[], number[]] = [
+	const args5: [ResultType<number | bigint, number | bigint>, ResultType<number | bigint, number | bigint>, boolean, number[], string[], number[]] = [
 		Result.mapErr(Result.map(Vec.binarySearch(unstable, 3, I32.Ord), (crossed2) => {
 			return IntegerCrossing.wideHybrid(crossed2);
 		}), (crossed3) => {
@@ -469,7 +469,7 @@ function vectors(): undefined {
 		sorted,
 		keyed,
 		unstable
-	] satisfies [Result<number | bigint, number | bigint>, Result<number | bigint, number | bigint>, boolean, number[], string[], number[]];
+	] satisfies [ResultType<number | bigint, number | bigint>, ResultType<number | bigint, number | bigint>, boolean, number[], string[], number[]];
 	const args6: Argument[] = [
 		Fmt.arg(args5[3], Vec.Debug(I32.Debug).fmt),
 		Fmt.arg(args5[4], Vec.Debug(Str.Debug).fmt),
@@ -768,8 +768,8 @@ function vectors(): undefined {
 	}]);
 	print(v6);
 	let v7!: Arguments;
-	const args13: [[RustString, RustString], number[], number[]] = [
-		textJoined<RustString>([RustString.from("left"), RustString.from("right")] satisfies RustString[], { borrow: (value: RustString) => {
+	const args13: [[RustStringType, RustStringType], number[], number[]] = [
+		textJoined<RustStringType>([RustString.from("left"), RustString.from("right")] satisfies RustStringType[], { borrow: (value: RustStringType) => {
 			return value.text;
 		} }),
 		Vec.made(Vec.join([[1, 2] satisfies number[], [3, 4] satisfies number[]] satisfies number[][], 0, I32.Clone), {
@@ -790,9 +790,9 @@ function vectors(): undefined {
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		})
-	] satisfies [[RustString, RustString], number[], number[]];
+	] satisfies [[RustStringType, RustStringType], number[], number[]];
 	const args14: Argument[] = [
-		Fmt.arg(args13[0], Tuple.Debug<[RustString, RustString]>([RustString.Debug, RustString.Debug]).fmt),
+		Fmt.arg(args13[0], Tuple.Debug<[RustStringType, RustStringType]>([RustString.Debug, RustString.Debug]).fmt),
 		Fmt.arg(args13[1], Vec.Debug(I32.Debug).fmt),
 		Fmt.arg(args13[2], Vec.Debug(I32.Debug).fmt)
 	] satisfies Argument[];
@@ -838,13 +838,13 @@ function vectors(): undefined {
 	]);
 	print(v7);
 	let v8!: Arguments;
-	const args15: [RustString] = [RustString.joinBorrowed([
+	const args15: [RustStringType] = [RustString.joinBorrowed([
 		"ant",
 		"bee",
 		"cat"
 	] satisfies string[], deref({ 0: RustString.from("-") } satisfies Separator), { borrow: (value: string) => {
 		return value;
-	} })] satisfies [RustString];
+	} })] satisfies [RustStringType];
 	const args16: Argument[] = [Fmt.arg(args15[0], RustString.Display.fmt)] satisfies Argument[];
 	v8 = Fmt.compose(["", "\n"], args16, [{
 		arg: 0,
@@ -860,7 +860,7 @@ function vectors(): undefined {
 	print(v8);
 	Vec.reverse(unstable);
 	let v9!: Arguments;
-	const args17: [Option<number>, Option<number>, Option<number>, number[]] = [
+	const args17: [OptionType<number>, OptionType<number>, OptionType<number>, number[]] = [
 		Vec.first(unstable),
 		Vec.last(unstable),
 		Vec.get(unstable, IntegerCrossing.narrowHybrid(2)),
@@ -873,7 +873,7 @@ function vectors(): undefined {
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		})
-	] satisfies [Option<number>, Option<number>, Option<number>, number[]];
+	] satisfies [OptionType<number>, OptionType<number>, OptionType<number>, number[]];
 	const args18: Argument[] = [
 		Fmt.arg(args17[0], Option.Debug(I32.Debug).fmt),
 		Fmt.arg(args17[1], Option.Debug(I32.Debug).fmt),
@@ -1152,7 +1152,7 @@ function vectors(): undefined {
 function text(): undefined {
 	const source: string = "a🦀é";
 	let v!: Arguments;
-	const args: [number | bigint, RustString, [number | bigint, string][]] = [
+	const args: [number | bigint, RustStringType, [number | bigint, string][]] = [
 		IntegerCrossing.wideHybrid(Iter.count(Str.chars(source), void 0, panicSite14)),
 		RustString.collectChars(Iter.rev(Str.chars(source))),
 		Iter.collectVec(IntegerCrossing.iterator(Str.charIndices(source), (crossed) => {
@@ -1174,7 +1174,7 @@ function text(): undefined {
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		})
-	] satisfies [number | bigint, RustString, [number | bigint, string][]];
+	] satisfies [number | bigint, RustStringType, [number | bigint, string][]];
 	const args2: Argument[] = [
 		Fmt.arg(args[0], Usize.Display.fmt),
 		Fmt.arg(args[1], RustString.Debug.fmt),
@@ -1281,7 +1281,7 @@ function text(): undefined {
 		}
 	]);
 	print(v2);
-	const text2: RustString = RustString.from("  red  blue\nred ");
+	const text2: RustStringType = RustString.from("  red  blue\nred ");
 	let v3!: Arguments;
 	const args5: [string, string[], boolean] = [
 		Str.trim(text2.text),
@@ -1349,13 +1349,13 @@ function text(): undefined {
 	]);
 	print(v3);
 	let v4!: Arguments;
-	const args7: [Option<number | bigint>, RustString, OrderingType] = [
+	const args7: [OptionType<number | bigint>, RustStringType, OrderingType] = [
 		Option.map(Str.find(text2.text, "blue"), (crossed3) => {
 			return IntegerCrossing.wideHybrid(crossed3);
 		}),
 		RustString.replace(text2.text, "red", "green"),
 		Str.Ord.cmp("é", "z")
-	] satisfies [Option<number | bigint>, RustString, OrderingType];
+	] satisfies [OptionType<number | bigint>, RustStringType, OrderingType];
 	const args8: Argument[] = [
 		Fmt.arg(args7[0], Option.Debug(Usize.Debug).fmt),
 		Fmt.arg(args7[1], RustString.Debug.fmt),
@@ -1406,7 +1406,7 @@ function text(): undefined {
 }
 function mapsAndSets(): undefined {
 	let v!: Arguments;
-	const args: [RandomState, BuildHasherDefault] = [RandomState.new(), BuildHasherDefault.Default.default() satisfies BuildHasherDefault] satisfies [RandomState, BuildHasherDefault];
+	const args: [RandomStateType, BuildHasherDefaultType] = [RandomState.new(), BuildHasherDefault.Default.default() satisfies BuildHasherDefaultType] satisfies [RandomStateType, BuildHasherDefaultType];
 	const args2: Argument[] = [Fmt.arg(args[0], RandomState.Debug.fmt), Fmt.arg(args[1], BuildHasherDefault.Debug.fmt)] satisfies Argument[];
 	v = Fmt.compose([
 		"",
@@ -1434,15 +1434,15 @@ function mapsAndSets(): undefined {
 		debugHex: null
 	}]);
 	print(v);
-	let map: BTreeMap<Tick, Tick> = BTreeMap.Default<Tick, Tick>(impl33).default() satisfies BTreeMap<Tick, Tick>;
+	let map: BTreeMapType<Tick, Tick> = BTreeMap.Default<Tick, Tick>(impl33).default() satisfies BTreeMapType<Tick, Tick>;
 	{
 		let unwound4 = false;
 		try {
-			let tmp!: Option<Tick> | undefined;
+			let tmp!: OptionType<Tick> | undefined;
 			{
 				let unwound2 = false;
 				try {
-					const s: BTreeMap<Tick, Tick> = map;
+					const s: BTreeMapType<Tick, Tick> = map;
 					const held: Tick = { 0: 1 } satisfies Tick;
 					let s2!: Tick;
 					let live = true;
@@ -1467,7 +1467,7 @@ function mapsAndSets(): undefined {
 							}
 						}
 					}
-					const t: Option<Tick> = BTreeMap.insert(s, held, s2, {
+					const t: OptionType<Tick> = BTreeMap.insert(s, held, s2, {
 						key: dropGlue0,
 						value: dropGlue0
 					});
@@ -1488,7 +1488,7 @@ function mapsAndSets(): undefined {
 					}
 				}
 			}
-			let set: BTreeSet<Tick> = BTreeSet.Default<Tick>(impl33).default() satisfies BTreeSet<Tick>;
+			let set: BTreeSetType<Tick> = BTreeSet.Default<Tick>(impl33).default() satisfies BTreeSetType<Tick>;
 			{
 				let unwound3 = false;
 				try {
@@ -1546,7 +1546,7 @@ function mapsAndSets(): undefined {
 			}
 		}
 	}
-	let counts: HashMap<RustString, number, RandomState> = HashMap.new(RustString.Hash, {
+	let counts: HashMapType<RustStringType, number, RandomStateType> = HashMap.new(RustString.Hash, {
 		...RustString.PartialEq,
 		isEq: true
 	}, {
@@ -1563,7 +1563,7 @@ function mapsAndSets(): undefined {
 		name: "(alloc::string::String, i32)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	}, HashMap.WIDE) satisfies HashMap<RustString, number, RandomState>;
+	}, HashMap.WIDE) satisfies HashMapType<RustStringType, number, RandomStateType>;
 	loop: for (const item of Str.splitWhitespace("red blue red")) {
 		const word: string = item;
 		const place: Ref<number> = HashMap.orInsert(HashMap.entry(counts, RustString.from(word)), 0);
@@ -1573,7 +1573,7 @@ function mapsAndSets(): undefined {
 		count.v = I32.add(count.v, 1, panicSite17);
 		return;
 	}), 0);
-	let pairs: [RustString, number][] = Iter.collectVec(HashMap.intoIter(counts), void 0, {
+	let pairs: [RustStringType, number][] = Iter.collectVec(HashMap.intoIter(counts), void 0, {
 		size: 32,
 		align: 8,
 		niche: {
@@ -1588,7 +1588,7 @@ function mapsAndSets(): undefined {
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
-	Vec.sort(pairs, Tuple.PartialOrd<[RustString, number]>([RustString.PartialOrd, I32.PartialOrd]), {
+	Vec.sort(pairs, Tuple.PartialOrd<[RustStringType, number]>([RustString.PartialOrd, I32.PartialOrd]), {
 		size: 32,
 		align: 8,
 		niche: {
@@ -1604,8 +1604,8 @@ function mapsAndSets(): undefined {
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v3!: Arguments;
-	const args5: [[RustString, number][]] = [pairs] satisfies [[RustString, number][]];
-	const args6: Argument[] = [Fmt.arg(args5[0], Vec.Debug(Tuple.Debug<[RustString, number]>([RustString.Debug, I32.Debug])).fmt)] satisfies Argument[];
+	const args5: [[RustStringType, number][]] = [pairs] satisfies [[RustStringType, number][]];
+	const args6: Argument[] = [Fmt.arg(args5[0], Vec.Debug(Tuple.Debug<[RustStringType, number]>([RustString.Debug, I32.Debug])).fmt)] satisfies Argument[];
 	v3 = Fmt.compose(["word counts ", "\n"], args6, [{
 		arg: 0,
 		fill: " ",
@@ -1618,7 +1618,7 @@ function mapsAndSets(): undefined {
 		debugHex: null
 	}]);
 	print(v3);
-	let map2: HashMap<string, number, RandomState> = HashMap.from([["a", 1] satisfies [string, number], ["b", 2] satisfies [string, number]] satisfies [string, number][], Str.Hash, {
+	let map2: HashMapType<string, number, RandomStateType> = HashMap.from([["a", 1] satisfies [string, number], ["b", 2] satisfies [string, number]] satisfies [string, number][], Str.Hash, {
 		...RefRecord.sharedPartialEq({
 			...Str.PartialEq,
 			isEq: true
@@ -1640,7 +1640,7 @@ function mapsAndSets(): undefined {
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, HashMap.WIDE);
 	let v4!: Arguments;
-	const args7: [Option<number>, boolean, number | bigint] = [
+	const args7: [OptionType<number>, boolean, number | bigint] = [
 		HashMap.getBorrowed(map2, "a", { borrow: (value: string) => {
 			return value;
 		} }, Str.Hash, {
@@ -1654,7 +1654,7 @@ function mapsAndSets(): undefined {
 			isEq: true
 		}, RandomState.BuildHasher),
 		IntegerCrossing.wideHybrid(HashMap.len(map2))
-	] satisfies [Option<number>, boolean, number | bigint];
+	] satisfies [OptionType<number>, boolean, number | bigint];
 	const args8: Argument[] = [
 		Fmt.arg(args7[0], Option.Debug(I32.Debug).fmt),
 		Fmt.arg(args7[1], Bool.Display.fmt),
@@ -1702,12 +1702,12 @@ function mapsAndSets(): undefined {
 	]);
 	print(v4);
 	let v5!: Arguments;
-	const args9: [Option<number>] = [HashMap.removeBorrowed(map2, "a", { borrow: (value: string) => {
+	const args9: [OptionType<number>] = [HashMap.removeBorrowed(map2, "a", { borrow: (value: string) => {
 		return value;
 	} }, Str.Hash, {
 		...Str.PartialEq,
 		isEq: true
-	}, RandomState.BuildHasher)] satisfies [Option<number>];
+	}, RandomState.BuildHasher)] satisfies [OptionType<number>];
 	const args10: Argument[] = [Fmt.arg(args9[0], Option.Debug(I32.Debug).fmt)] satisfies Argument[];
 	v5 = Fmt.compose(["", "\n"], args10, [{
 		arg: 0,
@@ -1721,7 +1721,7 @@ function mapsAndSets(): undefined {
 		debugHex: null
 	}]);
 	print(v5);
-	let vectors2: HashMap<string, number[], RandomState> = HashMap.new(Str.Hash, {
+	let vectors2: HashMapType<string, number[], RandomStateType> = HashMap.new(Str.Hash, {
 		...RefRecord.sharedPartialEq({
 			...Str.PartialEq,
 			isEq: true
@@ -1741,7 +1741,7 @@ function mapsAndSets(): undefined {
 		name: "(&str, alloc::vec::Vec<i32>)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	}, HashMap.WIDE) satisfies HashMap<string, number[], RandomState>;
+	}, HashMap.WIDE) satisfies HashMapType<string, number[], RandomStateType>;
 	Vec.push(HashMap.orDefaultValue(HashMap.entry(vectors2, "x"), Vec.Default<number>({
 		size: 4,
 		align: 4,
@@ -1751,7 +1751,7 @@ function mapsAndSets(): undefined {
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	})), 3);
-	let strings: HashMap<string, RustString, RandomState> = HashMap.new(Str.Hash, {
+	let strings: HashMapType<string, RustStringType, RandomStateType> = HashMap.new(Str.Hash, {
 		...RefRecord.sharedPartialEq({
 			...Str.PartialEq,
 			isEq: true
@@ -1771,10 +1771,10 @@ function mapsAndSets(): undefined {
 		name: "(&str, alloc::string::String)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	}, HashMap.WIDE) satisfies HashMap<string, RustString, RandomState>;
-	const string_: Ref<RustString> = HashMap.orDefault(HashMap.entry(strings, "text"), RustString.Default);
+	}, HashMap.WIDE) satisfies HashMapType<string, RustStringType, RandomStateType>;
+	const string_: Ref<RustStringType> = HashMap.orDefault(HashMap.entry(strings, "text"), RustString.Default);
 	string_.v = RustString.pushStr(string_.v, "hello");
-	let numbers: HashMap<string, number, RandomState> = HashMap.new(Str.Hash, {
+	let numbers: HashMapType<string, number, RandomStateType> = HashMap.new(Str.Hash, {
 		...RefRecord.sharedPartialEq({
 			...Str.PartialEq,
 			isEq: true
@@ -1794,11 +1794,11 @@ function mapsAndSets(): undefined {
 		name: "(&str, i32)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	}, HashMap.WIDE) satisfies HashMap<string, number, RandomState>;
+	}, HashMap.WIDE) satisfies HashMapType<string, number, RandomStateType>;
 	const place2: Ref<number> = HashMap.orDefault(HashMap.entry(numbers, "count"), I32.Default);
 	place2.v = I32.add(place2.v, 2, panicSite18);
 	let v6!: Arguments;
-	const args11: [Option<number[]>, Option<RustString>, Option<number>] = [
+	const args11: [OptionType<number[]>, OptionType<RustStringType>, OptionType<number>] = [
 		HashMap.getBorrowed(vectors2, "x", { borrow: (value: string) => {
 			return value;
 		} }, Str.Hash, {
@@ -1817,7 +1817,7 @@ function mapsAndSets(): undefined {
 			...Str.PartialEq,
 			isEq: true
 		}, RandomState.BuildHasher)
-	] satisfies [Option<number[]>, Option<RustString>, Option<number>];
+	] satisfies [OptionType<number[]>, OptionType<RustStringType>, OptionType<number>];
 	const args12: Argument[] = [
 		Fmt.arg(args11[0], Option.Debug(Vec.Debug(I32.Debug)).fmt),
 		Fmt.arg(args11[1], Option.Debug(RustString.Debug).fmt),
@@ -1864,7 +1864,7 @@ function mapsAndSets(): undefined {
 		}
 	]);
 	print(v6);
-	const tupleMap: HashMap<[number, number], string, RandomState> = HashMap.from([[[1, 2] satisfies [number, number], "point"] satisfies [[number, number], string]] satisfies [[number, number], string][], Tuple.Hash<[number, number]>([I32.Hash, I32.Hash]), {
+	const tupleMap: HashMapType<[number, number], string, RandomStateType> = HashMap.from([[[1, 2] satisfies [number, number], "point"] satisfies [[number, number], string]] satisfies [[number, number], string][], Tuple.Hash<[number, number]>([I32.Hash, I32.Hash]), {
 		...Tuple.PartialEq<[number, number]>([{
 			...I32.PartialEq,
 			isEq: true
@@ -1888,7 +1888,7 @@ function mapsAndSets(): undefined {
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, HashMap.WIDE);
-	const structMap: HashMap<Key, string, RandomState> = HashMap.from([[{
+	const structMap: HashMapType<Key, string, RandomStateType> = HashMap.from([[{
 		group: 1,
 		item: 2
 	} satisfies Key, "value"] satisfies [Key, string]] satisfies [Key, string][], impl4, {
@@ -1910,7 +1910,7 @@ function mapsAndSets(): undefined {
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, HashMap.WIDE);
 	let v7!: Arguments;
-	const args13: [Option<string>, Option<string>] = [HashMap.getBorrowed(tupleMap, [1, 2] satisfies [number, number], { borrow: (value: [number, number]) => {
+	const args13: [OptionType<string>, OptionType<string>] = [HashMap.getBorrowed(tupleMap, [1, 2] satisfies [number, number], { borrow: (value: [number, number]) => {
 		return value;
 	} }, Tuple.Hash<[number, number]>([I32.Hash, I32.Hash]), {
 		...Tuple.PartialEq<[number, number]>([{
@@ -1929,7 +1929,7 @@ function mapsAndSets(): undefined {
 	} }, impl4, {
 		...impl7,
 		isEq: true
-	}, RandomState.BuildHasher)] satisfies [Option<string>, Option<string>];
+	}, RandomState.BuildHasher)] satisfies [OptionType<string>, OptionType<string>];
 	const args14: Argument[] = [Fmt.arg(args13[0], Option.Debug(Str.Debug).fmt), Fmt.arg(args13[1], Option.Debug(Str.Debug).fmt)] satisfies Argument[];
 	v7 = Fmt.compose([
 		"",
@@ -1957,7 +1957,7 @@ function mapsAndSets(): undefined {
 		debugHex: null
 	}]);
 	print(v7);
-	const sorted: BTreeMap<string, number> = Iter.collectBTreeMap(HashMap.intoIter(HashMap.from([
+	const sorted: BTreeMapType<string, number> = Iter.collectBTreeMap(HashMap.intoIter(HashMap.from([
 		["b", 2] satisfies [string, number],
 		["a", 1] satisfies [string, number],
 		["c", 3] satisfies [string, number]
@@ -2003,7 +2003,7 @@ function mapsAndSets(): undefined {
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v8!: Arguments;
-	const args15: [BTreeMap<string, number>] = [sorted] satisfies [BTreeMap<string, number>];
+	const args15: [BTreeMapType<string, number>] = [sorted] satisfies [BTreeMapType<string, number>];
 	const args16: Argument[] = [Fmt.arg(args15[0], BTreeMap.Debug(Str.Debug, I32.Debug).fmt)] satisfies Argument[];
 	v8 = Fmt.compose(["", "\n"], args16, [{
 		arg: 0,
@@ -2017,7 +2017,7 @@ function mapsAndSets(): undefined {
 		debugHex: null
 	}]);
 	print(v8);
-	const left: HashSet<number, RandomState> = Iter.collectHashSet(Vec.intoIter<number>([
+	const left: HashSetType<number, RandomStateType> = Iter.collectHashSet(Vec.intoIter<number>([
 		1,
 		2,
 		3
@@ -2033,7 +2033,7 @@ function mapsAndSets(): undefined {
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, HashMap.WIDE);
-	const right: HashSet<number, RandomState> = Iter.collectHashSet(Vec.intoIter<number>([3, 4] satisfies number[], void 0, "positional"), I32.Hash, {
+	const right: HashSetType<number, RandomStateType> = Iter.collectHashSet(Vec.intoIter<number>([3, 4] satisfies number[], void 0, "positional"), I32.Hash, {
 		...I32.PartialEq,
 		isEq: true
 	}, RandomState.Default, RandomState.BuildHasher, {
@@ -2046,7 +2046,7 @@ function mapsAndSets(): undefined {
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, HashMap.WIDE);
 	const sortedOf: {
-		"call"(arg0: number[], caller0?: Location, traitCaller?: Location): number[];
+		"call"(arg0: number[], caller0?: LocationType, traitCaller?: LocationType): number[];
 	}["call"] = (values: number[]): number[] => {
 		let values2: number[] = values;
 		Vec.sort(values2, I32.PartialOrd, {
@@ -2184,7 +2184,7 @@ function mapsAndSets(): undefined {
 		debugHex: null
 	}]);
 	print(v10);
-	const treeMap: BTreeMap<number, string> = BTreeMap.from([
+	const treeMap: BTreeMapType<number, string> = BTreeMap.from([
 		[3, "c"] satisfies [number, string],
 		[1, "a"] satisfies [number, string],
 		[2, "b"] satisfies [number, string]
@@ -2207,7 +2207,7 @@ function mapsAndSets(): undefined {
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v11!: Arguments;
-	const args21: [[number, string][], Option<[number, string]>, Option<[number, string]>, BTreeMap<number, string>] = [
+	const args21: [[number, string][], OptionType<[number, string]>, OptionType<[number, string]>, BTreeMapType<number, string>] = [
 		Iter.collectVec(BTreeMap.range(treeMap, RangeInclusive.new<number>(2, 3, I32), I32.PartialOrd, {
 			...I32.PartialEq,
 			isEq: true
@@ -2229,7 +2229,7 @@ function mapsAndSets(): undefined {
 		BTreeMap.firstKeyValue(treeMap),
 		BTreeMap.lastKeyValue(treeMap),
 		treeMap
-	] satisfies [[number, string][], Option<[number, string]>, Option<[number, string]>, BTreeMap<number, string>];
+	] satisfies [[number, string][], OptionType<[number, string]>, OptionType<[number, string]>, BTreeMapType<number, string>];
 	const args22: Argument[] = [
 		Fmt.arg(args21[3], BTreeMap.Debug(I32.Debug, Str.Debug).fmt),
 		Fmt.arg(args21[0], Vec.Debug(Tuple.Debug<[number, string]>([I32.Debug, Str.Debug])).fmt),
@@ -2289,7 +2289,7 @@ function mapsAndSets(): undefined {
 		}
 	]);
 	print(v11);
-	const treeSet: BTreeSet<number> = Iter.collectBTreeSet(Vec.intoIter<number>([
+	const treeSet: BTreeSetType<number> = Iter.collectBTreeSet(Vec.intoIter<number>([
 		3,
 		1,
 		2
@@ -2306,11 +2306,11 @@ function mapsAndSets(): undefined {
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v12!: Arguments;
-	const args23: [Option<number>, Option<number>, BTreeSet<number>] = [
+	const args23: [OptionType<number>, OptionType<number>, BTreeSetType<number>] = [
 		BTreeSet.first(treeSet),
 		BTreeSet.last(treeSet),
 		treeSet
-	] satisfies [Option<number>, Option<number>, BTreeSet<number>];
+	] satisfies [OptionType<number>, OptionType<number>, BTreeSetType<number>];
 	const args24: Argument[] = [
 		Fmt.arg(args23[2], BTreeSet.Debug(I32.Debug).fmt),
 		Fmt.arg(args23[0], Option.Debug(I32.Debug).fmt),
@@ -2357,7 +2357,7 @@ function mapsAndSets(): undefined {
 		}
 	]);
 	print(v12);
-	let deque: VecDeque<number> = VecDeque.from([
+	let deque: VecDequeType<number> = VecDeque.from([
 		1,
 		2,
 		3
@@ -2373,7 +2373,7 @@ function mapsAndSets(): undefined {
 	VecDeque.pushFront(deque, 0);
 	VecDeque.rotateLeft(deque, IntegerCrossing.narrowHybrid(1));
 	let v13!: Arguments;
-	const args25: [Option<number>, VecDeque<number>] = [VecDeque.popBack(deque), deque] satisfies [Option<number>, VecDeque<number>];
+	const args25: [OptionType<number>, VecDequeType<number>] = [VecDeque.popBack(deque), deque] satisfies [OptionType<number>, VecDequeType<number>];
 	const args26: Argument[] = [Fmt.arg(args25[1], VecDeque.Debug(I32.Debug).fmt), Fmt.arg(args25[0], Option.Debug(I32.Debug).fmt)] satisfies Argument[];
 	v13 = Fmt.compose([
 		"",
@@ -2402,7 +2402,7 @@ function mapsAndSets(): undefined {
 	}]);
 	print(v13);
 	Vec.reverse(VecDeque.makeContiguous(deque));
-	const later: VecDeque<number> = VecDeque.from([1, 3] satisfies number[], {
+	const later: VecDequeType<number> = VecDeque.from([1, 3] satisfies number[], {
 		size: 4,
 		align: 4,
 		copy: true,
@@ -2412,8 +2412,8 @@ function mapsAndSets(): undefined {
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v14!: Arguments;
-	const args27: [Option<OrderingType>, OrderingType, VecDeque<number>] = [
-		partiallyOrdered<VecDeque<number>>(VecDeque.from([1, 2] satisfies number[], {
+	const args27: [OptionType<OrderingType>, OrderingType, VecDequeType<number>] = [
+		partiallyOrdered<VecDequeType<number>>(VecDeque.from([1, 2] satisfies number[], {
 			size: 4,
 			align: 4,
 			copy: true,
@@ -2428,7 +2428,7 @@ function mapsAndSets(): undefined {
 			}),
 			isEq: true
 		}),
-		ordered<VecDeque<number>>(later, VecDeque.from([1, 2] satisfies number[], {
+		ordered<VecDequeType<number>>(later, VecDeque.from([1, 2] satisfies number[], {
 			size: 4,
 			align: 4,
 			copy: true,
@@ -2444,7 +2444,7 @@ function mapsAndSets(): undefined {
 			isEq: true
 		}),
 		deque
-	] satisfies [Option<OrderingType>, OrderingType, VecDeque<number>];
+	] satisfies [OptionType<OrderingType>, OrderingType, VecDequeType<number>];
 	const args28: Argument[] = [
 		Fmt.arg(args27[2], VecDeque.Debug(I32.Debug).fmt),
 		Fmt.arg(args27[0], Option.Debug(Ordering.Debug).fmt),
@@ -2491,7 +2491,7 @@ function mapsAndSets(): undefined {
 		}
 	]);
 	print(v14);
-	let heap: BinaryHeap<number> = BinaryHeap.new(I32.PartialOrd, {
+	let heap: BinaryHeapType<number> = BinaryHeap.new(I32.PartialOrd, {
 		size: 4,
 		align: 4,
 		copy: true,
@@ -2499,17 +2499,17 @@ function mapsAndSets(): undefined {
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	}) satisfies BinaryHeap<number>;
+	}) satisfies BinaryHeapType<number>;
 	BinaryHeap.extend(heap, [
 		3,
 		1,
 		4
 	] satisfies number[]);
-	let reversed: BinaryHeap<Reverse<number>> = BinaryHeap.from([
+	let reversed: BinaryHeapType<ReverseType<number>> = BinaryHeap.from([
 		Reverse.new(3),
 		Reverse.new(1),
 		Reverse.new(4)
-	] satisfies Reverse<number>[], Reverse.PartialOrd(I32.PartialOrd), {
+	] satisfies ReverseType<number>[], Reverse.PartialOrd(I32.PartialOrd), {
 		size: 4,
 		align: 4,
 		copy: true,
@@ -2519,11 +2519,11 @@ function mapsAndSets(): undefined {
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v15!: Arguments;
-	const args29: [Option<number>, Option<number>, Option<Reverse<number>>] = [
+	const args29: [OptionType<number>, OptionType<number>, OptionType<ReverseType<number>>] = [
 		BinaryHeap.pop(heap),
 		BinaryHeap.pop(heap),
 		BinaryHeap.pop(reversed)
-	] satisfies [Option<number>, Option<number>, Option<Reverse<number>>];
+	] satisfies [OptionType<number>, OptionType<number>, OptionType<ReverseType<number>>];
 	const args30: Argument[] = [
 		Fmt.arg(args29[0], Option.Debug(I32.Debug).fmt),
 		Fmt.arg(args29[1], Option.Debug(I32.Debug).fmt),
@@ -2571,7 +2571,7 @@ function mapsAndSets(): undefined {
 	]);
 	print(v15);
 	let v16!: Arguments;
-	const args31: [HashSet<number, RandomState>, HashMap<string, number, RandomState>, BTreeMap<number, string>, VecDeque<number>] = [
+	const args31: [HashSetType<number, RandomStateType>, HashMapType<string, number, RandomStateType>, BTreeMapType<number, string>, VecDequeType<number>] = [
 		HashSet.from([3] satisfies number[], I32.Hash, {
 			...I32.PartialEq,
 			isEq: true
@@ -2587,7 +2587,7 @@ function mapsAndSets(): undefined {
 		map2,
 		treeMap,
 		deque
-	] satisfies [HashSet<number, RandomState>, HashMap<string, number, RandomState>, BTreeMap<number, string>, VecDeque<number>];
+	] satisfies [HashSetType<number, RandomStateType>, HashMapType<string, number, RandomStateType>, BTreeMapType<number, string>, VecDequeType<number>];
 	const args32: Argument[] = [
 		Fmt.arg(args31[1], HashMap.Debug(Str.Debug, I32.Debug).fmt),
 		Fmt.arg(args31[0], HashSet.Debug(I32.Debug).fmt),
@@ -2648,12 +2648,12 @@ function mapsAndSets(): undefined {
 	]);
 	print(v16);
 	const boxed: Greeter = { prefix: RustString.from("boxed") } satisfies Greeter;
-	const shared: Rc<Greeter> = Rc.new({ prefix: RustString.from("shared") } satisfies Greeter);
+	const shared: RcType<Greeter> = Rc.new({ prefix: RustString.from("shared") } satisfies Greeter);
 	{
 		let unwound5 = false;
 		try {
 			let v17!: Arguments;
-			const args33: [RustString, RustString] = [Greeter.greet(boxed, "Ada"), Greeter.greet(shared.value, "Lin")] satisfies [RustString, RustString];
+			const args33: [RustStringType, RustStringType] = [Greeter.greet(boxed, "Ada"), Greeter.greet(shared.value, "Lin")] satisfies [RustStringType, RustStringType];
 			const args34: Argument[] = [Fmt.arg(args33[0], RustString.Debug.fmt), Fmt.arg(args33[1], RustString.Debug.fmt)] satisfies Argument[];
 			v17 = Fmt.compose([
 				"",
@@ -2797,7 +2797,7 @@ export function panicCaseSliceRange(): undefined {
 	return;
 }
 export function panicCaseDequeIndex(): undefined {
-	const queue: VecDeque<number> = Iter.collectVecDeque(Vec.intoIter<number>(sized(2), void 0, "positional"), {
+	const queue: VecDequeType<number> = Iter.collectVecDeque(Vec.intoIter<number>(sized(2), void 0, "positional"), {
 		size: 4,
 		align: 4,
 		copy: true,
@@ -2824,7 +2824,7 @@ export function panicCaseDequeIndex(): undefined {
 	return;
 }
 export function panicCaseMapIndex(): undefined {
-	const map: HashMap<RustString, number, RandomState> = HashMap.from([[RustString.from("present"), 1] satisfies [RustString, number]] satisfies [RustString, number][], RustString.Hash, {
+	const map: HashMapType<RustStringType, number, RandomStateType> = HashMap.from([[RustString.from("present"), 1] satisfies [RustStringType, number]] satisfies [RustStringType, number][], RustString.Hash, {
 		...RustString.PartialEq,
 		isEq: true
 	}, {
@@ -2860,7 +2860,7 @@ export function panicCaseMapIndex(): undefined {
 	return;
 }
 export function panicCaseBtreeIndex(): undefined {
-	const map: BTreeMap<number, number> = Iter.collectBTreeMap(Iter.map(Vec.intoIter<number>(sized(2), void 0, "positional"), (key: number): [number, number] => {
+	const map: BTreeMapType<number, number> = Iter.collectBTreeMap(Iter.map(Vec.intoIter<number>(sized(2), void 0, "positional"), (key: number): [number, number] => {
 		return [key, key] satisfies [number, number];
 	}), U32.Ord, {
 		...U32.PartialEq,
@@ -2912,30 +2912,30 @@ export function panicCaseChunksZero(): undefined {
 	}
 	return;
 }
-export const impl0 = { borrow: (arg0: BorrowedPart) => {
+export const impl0 = { borrow: (arg0: BorrowedPart): number[] | SliceMut<number> => {
 	return borrow(arg0);
 } };
-export const impl1 = { clone: (arg0: Key, _at?: Location) => {
+export const impl1 = { clone: (arg0: Key, _at?: LocationType): Key => {
 	return clone(arg0);
 } };
-export const impl2 = { fmt: (arg0: Key, arg1: Formatter) => {
+export const impl2 = { fmt: (arg0: Key, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt(arg0, arg1);
 } };
-export const impl7 = { eq: (arg0: Key, arg1: Key, _at?: Location) => {
+export const impl7 = { eq: (arg0: Key, arg1: Key, _at?: LocationType): boolean => {
 	return eq(arg0, arg1);
 } };
-export const impl4 = { hash: <__H>(arg0: Key, arg1: Hasher, drop0?: (value: Hasher) => void): undefined => {
+export const impl4 = { hash: <__H>(arg0: Key, arg1: HasherType, drop0?: (value: HasherType) => void): undefined => {
 	return hash(arg0, arg1, drop0);
 } };
-export const impl8 = { partialCmp: (arg0: Key, arg1: Key, _at?: Location) => {
+export const impl8 = { partialCmp: (arg0: Key, arg1: Key, _at?: LocationType): OptionType<OrderingType> => {
 	return partialCmp(arg0, arg1);
 } };
-export const impl5 = { cmp: (arg0: Key, arg1: Key) => {
+export const impl5 = { cmp: (arg0: Key, arg1: Key): OrderingType => {
 	return cmp(arg0, arg1);
 } };
-export const impl9 = { deref: (arg0: Separator) => {
+export const impl9 = { deref: (arg0: Separator): string => {
 	return deref(arg0);
 } };
-export const impl10 = { fmt: (arg0: Greeter, arg1: Formatter) => {
+export const impl10 = { fmt: (arg0: Greeter, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt2(arg0, arg1);
 } };

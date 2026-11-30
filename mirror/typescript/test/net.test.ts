@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { DEFAULT_SPEC, Formatter, toString } from "../src/fmt/fmt.ts";
 import type { Display } from "../src/lang/traits.ts";
 import { type AddrParseError, fromStrIpv4, fromStrIpv6, fromStrSocket } from "../src/net/parse.ts";
-import type { Result } from "../src/result/index.ts";
+import type { ResultType } from "../src/result/index.ts";
 import { ShownIpv4, ShownIpv6, ShownSocket, DisplayAddrParseError, OrdIp } from "../src/net/records.ts";
 import { isIpv4Ip } from "../src/net/ip.ts";
 import { LOCALHOST_V4, newIpv4 } from "../src/net/v4.ts";
@@ -17,7 +17,7 @@ function shown<T>(record: Display<T>, value: T, width: number | null = null): st
 }
 
 /** What `str::parse` gives, written as the probe writes it: the address, or the error's message. */
-function parsed<T>(result: Result<T, AddrParseError>, record: Display<T>): string {
+function parsed<T>(result: ResultType<T, AddrParseError>, record: Display<T>): string {
 	if (result.ok) return shown(record, result.value);
 	return `error ${result.error.kind}`;
 }

@@ -4,7 +4,7 @@
 // components, iterators and errors.
 
 import type { Cow } from "../borrow/cow.ts";
-import type { Ordering } from "../cmp/index.ts";
+import type { Ordering } from "../cmp/cmp.ts";
 import { debugList, debugStruct, debugTuple, entriesDebugList, fieldDebugStruct, fieldDebugTuple, finishDebugList, finishDebugStruct, finishDebugTuple } from "../fmt/builders.ts";
 import { type FmtResult, type Formatter, OK_UNIT, pad, writeStrFormatter } from "../fmt/fmt.ts";
 import { defaultWriteChar, defaultWriteFmt, type WriteRecord } from "../fmt/write.ts";

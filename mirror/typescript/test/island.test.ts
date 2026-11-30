@@ -4,7 +4,7 @@ import { writeStdout } from "../src/io/streams.ts";
 import { bool, f32, f64, u16, u32, u8 } from "../src/island/codec.ts";
 import { begin, call, type Island, load, send, sendChanging } from "../src/island/island.ts";
 import { finish, of, option, ownedVec, readVariant, string, text, vec, type Wire, writeVariant } from "../src/island/wire.ts";
-import type { Option } from "../src/option/index.ts";
+import type { OptionType } from "../src/option/index.ts";
 import { RustPanic } from "../src/lang/panic.ts";
 import { PROBE, PROBE_KEY, probe, thrown, written } from "./island-probe.ts";
 
@@ -128,7 +128,7 @@ describe("an island", () => {
 	});
 });
 
-type Row = [string, number[], Option<boolean>];
+type Row = [string, number[], OptionType<boolean>];
 
 const row: Wire<Row> = of<Row>({
 	encode(writer, value) {
@@ -283,7 +283,7 @@ describe("a call that lends an island what it borrows", () => {
 			},
 			decode: (reader) => [text.decode(reader), u8.decode(reader)],
 		});
-		const labelled = (name: string, numbers: number[], marked: Option<boolean>, at: [string, number]): string => {
+		const labelled = (name: string, numbers: number[], marked: OptionType<boolean>, at: [string, number]): string => {
 			const writer = begin();
 			text.encode(writer, name);
 			vec(u16).encode(writer, numbers);

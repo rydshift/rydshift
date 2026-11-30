@@ -2,7 +2,7 @@ import { type Ref, ref } from "../lang/ref.ts";
 import type { Clone, Debug, Default, Display, Hash, Ord, PartialEq, PartialOrd } from "../lang/traits.ts";
 import type { Formatter } from "../fmt/fmt.ts";
 import type { Hasher } from "../hash/hash.ts";
-import type { Ordering } from "../cmp/index.ts";
+import type { Ordering } from "../cmp/cmp.ts";
 import { stdAt } from "../lang/std-site.ts";
 import { COW_EQ_VALUE, COW_PARTIAL_CMP_VALUE } from "../lang/std-locations.ts";
 import type { Location } from "../lang/location.ts";

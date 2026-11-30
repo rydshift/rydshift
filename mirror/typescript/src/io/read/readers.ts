@@ -8,7 +8,7 @@ import { clear as clearDeque } from "../../collections/vec-deque/moves.ts";
 import { ref, type Ref } from "../../lang/ref.ts";
 import { stdAt } from "../../lang/std-site.ts";
 import { SLICE_BUF_READ_CONSUME, VEC_DEQUE_DRAIN_RANGE } from "../../lang/std-locations.ts";
-import type { Result } from "../../result/index.ts";
+import type { Result } from "../../result/result.ts";
 import { err, ok } from "../../result/result.ts";
 import { extendFromSlice } from "../../vec/basics.ts";
 import { arrayOf, length, type MutSlice, set, type Slice, sliceMut } from "../../vec/indexing.ts";

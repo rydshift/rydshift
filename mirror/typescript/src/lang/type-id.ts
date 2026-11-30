@@ -1,10 +1,10 @@
 // `any::TypeId`, held as rustc's 128-bit hash of the type written as 32 hex digits: the high word's,
 // then the low word's, as Rust's holds the two words on a little-endian target.
 import type { Clone, Debug, Hash, Ord, PartialEq, PartialOrd } from "./traits.ts";
-import type { Ordering } from "../cmp/index.ts";
+import type { Ordering } from "../cmp/cmp.ts";
 import type { Hasher } from "../hash/hash.ts";
 import { writeU64 } from "../hash/hash.ts";
-import { writeStrFormatter } from "../fmt/fmt.ts";
+import { type FmtResult, type Formatter, writeStrFormatter } from "../fmt/fmt.ts";
 
 const lowWord = (identity: string): string => identity.slice(16);
 const highWord = (identity: string): string => identity.slice(0, 16);
@@ -50,7 +50,7 @@ export const OrdTypeId = { cmp: compare } satisfies Ord<string>;
 
 /** Rust's hashes the second word alone, the high half. */
 export const HashTypeId = {
-  hash: (identity: string, state: Hasher) => writeU64(state, BigInt(`0x${highWord(identity)}`)),
+  hash: (identity: string, state: Hasher): undefined => writeU64(state, BigInt(`0x${highWord(identity)}`)),
   primitiveKey: true,
 } satisfies Hash<string> & { primitiveKey: true };
 
@@ -58,5 +58,5 @@ export const CloneTypeId = { clone: (identity: string) => identity } satisfies C
 
 /** `TypeId({:#034x})` of the hash, written whatever the formatter's flags. */
 export const DebugTypeId = {
-  fmt: (identity: string, formatter) => writeStrFormatter(formatter, `TypeId(0x${identity})`),
+  fmt: (identity: string, formatter: Formatter): FmtResult => writeStrFormatter(formatter, `TypeId(0x${identity})`),
 } satisfies Debug<string>;

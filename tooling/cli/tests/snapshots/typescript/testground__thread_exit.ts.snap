@@ -3,7 +3,7 @@ source: tooling/cli/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
 import { U32, Bool, Str, Fmt, Closure, print, LocalKey, Island, panicArguments, unwinding, Result, Tuple, Cell, RefCell, BorrowRef, Never, Location } from "@rydshift/mirror";
-import type { Arguments, Argument, Remade } from "@rydshift/mirror";
+import type { Arguments, Argument, CellType, RefCellType, BorrowRefType, LocalKeyType, Remade, LocationType } from "@rydshift/mirror";
 import { impl0 as impl0_2, drop as drop_4 } from "./kit.ts";
 import type { Loud } from "./kit.ts";
 const panicSite0 = Location.at("tooling/testground/src/thread_exit.rs", 16, 54);
@@ -19,7 +19,7 @@ const panicSite8 = Location.at("tooling/testground/src/thread_exit.rs", 82, 77);
 function dropGlue1(value: Watcher): void {
 	drop(value);
 }
-function dropGlue0(value: RefCell<Watcher>): void {
+function dropGlue0(value: RefCellType<Watcher>): void {
 	dropGlue1(RefCell.intoInner(value));
 }
 function dropGlue2(value: Maker): void {
@@ -35,12 +35,12 @@ type Watcher = {
 	0: string;
 };
 export function drop(self: Watcher): undefined {
-	const second2: boolean = Result.isOk(LocalKey.tryWith(SECOND(), (second: RefCell<Watcher>): string => {
-		let tmp!: BorrowRef<Watcher> | undefined;
+	const second2: boolean = Result.isOk(LocalKey.tryWith(SECOND(), (second: RefCellType<Watcher>): string => {
+		let tmp!: BorrowRefType<Watcher> | undefined;
 		{
 			let unwound = false;
 			try {
-				const t: BorrowRef<Watcher> = RefCell.borrow(second, panicSite0);
+				const t: BorrowRefType<Watcher> = RefCell.borrow(second, panicSite0);
 				tmp = t;
 				return t.v[0];
 			} catch (thrown) {
@@ -106,12 +106,12 @@ export function drop_3(self: Maker): undefined {
 	return;
 }
 var FIRSTCell: {
-	v: LocalKey<RefCell<Watcher>>;
+	v: LocalKeyType<RefCellType<Watcher>>;
 } | undefined;
-function FIRST(): LocalKey<RefCell<Watcher>> {
+function FIRST(): LocalKeyType<RefCellType<Watcher>> {
 	if (FIRSTCell === void 0) {
-		FIRSTCell = { v: LocalKey.new((): RefCell<Watcher> => {
-			let v!: RefCell<Watcher>;
+		FIRSTCell = { v: LocalKey.new((): RefCellType<Watcher> => {
+			let v!: RefCellType<Watcher>;
 			v = RefCell.new({ 0: "first" } satisfies Watcher);
 			return v;
 		}, dropGlue0) };
@@ -119,12 +119,12 @@ function FIRST(): LocalKey<RefCell<Watcher>> {
 	return FIRSTCell.v;
 }
 var SECONDCell: {
-	v: LocalKey<RefCell<Watcher>>;
+	v: LocalKeyType<RefCellType<Watcher>>;
 } | undefined;
-function SECOND(): LocalKey<RefCell<Watcher>> {
+function SECOND(): LocalKeyType<RefCellType<Watcher>> {
 	if (SECONDCell === void 0) {
-		SECONDCell = { v: LocalKey.new((): RefCell<Watcher> => {
-			let v!: RefCell<Watcher>;
+		SECONDCell = { v: LocalKey.new((): RefCellType<Watcher> => {
+			let v!: RefCellType<Watcher>;
 			v = RefCell.new({ 0: "second" } satisfies Watcher);
 			return v;
 		}, dropGlue0) };
@@ -132,9 +132,9 @@ function SECOND(): LocalKey<RefCell<Watcher>> {
 	return SECONDCell.v;
 }
 var MAKERCell: {
-	v: LocalKey<Maker>;
+	v: LocalKeyType<Maker>;
 } | undefined;
-function MAKER(): LocalKey<Maker> {
+function MAKER(): LocalKeyType<Maker> {
 	if (MAKERCell === void 0) {
 		MAKERCell = { v: LocalKey.new((): Maker => {
 			let v!: Maker;
@@ -145,9 +145,9 @@ function MAKER(): LocalKey<Maker> {
 	return MAKERCell.v;
 }
 var LATECell: {
-	v: LocalKey<Late>;
+	v: LocalKeyType<Late>;
 } | undefined;
-function LATE(): LocalKey<Late> {
+function LATE(): LocalKeyType<Late> {
 	if (LATECell === void 0) {
 		LATECell = { v: LocalKey.newConstant((): Late => {
 			let v!: Late;
@@ -158,12 +158,12 @@ function LATE(): LocalKey<Late> {
 	return LATECell.v;
 }
 var COUNTCell: {
-	v: LocalKey<Cell<number>>;
+	v: LocalKeyType<CellType<number>>;
 } | undefined;
-function COUNT(): LocalKey<Cell<number>> {
+function COUNT(): LocalKeyType<CellType<number>> {
 	if (COUNTCell === void 0) {
-		COUNTCell = { v: LocalKey.new((): Cell<number> => {
-			let v!: Cell<number>;
+		COUNTCell = { v: LocalKey.new((): CellType<number> => {
+			let v!: CellType<number>;
 			v = Cell.new(0);
 			return v;
 		}) };
@@ -175,13 +175,13 @@ export function main(): undefined {
 		print(Fmt.compose(["made maker\n"], [], []));
 		return;
 	});
-	LocalKey.with(FIRST(), (first: RefCell<Watcher>): undefined => {
-		let tmp!: BorrowRef<Watcher> | undefined;
+	LocalKey.with(FIRST(), (first: RefCellType<Watcher>): undefined => {
+		let tmp!: BorrowRefType<Watcher> | undefined;
 		{
 			let unwound = false;
 			try {
 				let v!: Arguments;
-				const t: BorrowRef<Watcher> = RefCell.borrow(first, panicSite1);
+				const t: BorrowRefType<Watcher> = RefCell.borrow(first, panicSite1);
 				tmp = t;
 				const args: [string] = [t.v[0]] satisfies [string];
 				const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
@@ -215,13 +215,13 @@ export function main(): undefined {
 		}
 		return;
 	});
-	LocalKey.with(SECOND(), (second: RefCell<Watcher>): undefined => {
-		let tmp2!: BorrowRef<Watcher> | undefined;
+	LocalKey.with(SECOND(), (second: RefCellType<Watcher>): undefined => {
+		let tmp2!: BorrowRefType<Watcher> | undefined;
 		{
 			let unwound2 = false;
 			try {
 				let v2!: Arguments;
-				const t2: BorrowRef<Watcher> = RefCell.borrow(second, panicSite2);
+				const t2: BorrowRefType<Watcher> = RefCell.borrow(second, panicSite2);
 				tmp2 = t2;
 				const args3: [string] = [t2.v[0]] satisfies [string];
 				const args4: Argument[] = [Fmt.arg(args3[0], Str.Display.fmt)] satisfies Argument[];
@@ -255,9 +255,9 @@ export function main(): undefined {
 		}
 		return;
 	});
-	const s: LocalKey<Cell<number>> = COUNT();
+	const s: LocalKeyType<CellType<number>> = COUNT();
 	let v3!: Remade<{
-		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>;
 	const capture: Loud = { 0: "update closure" } satisfies Loud;
 	let live = true;
@@ -266,7 +266,7 @@ export function main(): undefined {
 		try {
 			live = false;
 			const make = (capture2: Loud): Remade<{
-				"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+				"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 			}["call"]> => {
 				let owned = true;
 				return Closure.remade(Closure.owning((count: number): number => {
@@ -276,7 +276,7 @@ export function main(): undefined {
 						dropGlue4(capture2);
 					}
 				}), (): Remade<{
-					"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+					"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 				}["call"]> => {
 					const made: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue4], Location.stdAt(stdSite0)).clone([capture2]);
 					return make(made[0]);
@@ -300,7 +300,7 @@ export function main(): undefined {
 		}
 	}
 	const closure: Remade<{
-		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]> = v3;
 	let v4!: undefined;
 	{
@@ -319,9 +319,9 @@ export function main(): undefined {
 			}
 		}
 	}
-	const s2: LocalKey<RefCell<Watcher>> = FIRST();
+	const s2: LocalKeyType<RefCellType<Watcher>> = FIRST();
 	let v5!: Remade<{
-		"call"(arg0: Watcher, caller0?: Location, traitCaller?: Location): undefined;
+		"call"(arg0: Watcher, caller0?: LocationType, traitCaller?: LocationType): undefined;
 	}["call"]>;
 	const capture3: Loud = { 0: "with_borrow closure" } satisfies Loud;
 	let live2 = true;
@@ -330,7 +330,7 @@ export function main(): undefined {
 		try {
 			live2 = false;
 			const make2 = (capture4: Loud): Remade<{
-				"call"(arg0: Watcher, caller0?: Location, traitCaller?: Location): undefined;
+				"call"(arg0: Watcher, caller0?: LocationType, traitCaller?: LocationType): undefined;
 			}["call"]> => {
 				let owned2 = true;
 				return Closure.remade(Closure.owning((first2: Watcher): undefined => {
@@ -355,7 +355,7 @@ export function main(): undefined {
 						dropGlue4(capture4);
 					}
 				}), (): Remade<{
-					"call"(arg0: Watcher, caller0?: Location, traitCaller?: Location): undefined;
+					"call"(arg0: Watcher, caller0?: LocationType, traitCaller?: LocationType): undefined;
 				}["call"]> => {
 					const made2: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue4], Location.stdAt(stdSite0)).clone([capture4]);
 					return make2(made2[0]);
@@ -379,7 +379,7 @@ export function main(): undefined {
 		}
 	}
 	const closure2: Remade<{
-		"call"(arg0: Watcher, caller0?: Location, traitCaller?: Location): undefined;
+		"call"(arg0: Watcher, caller0?: LocationType, traitCaller?: LocationType): undefined;
 	}["call"]> = v5;
 	let v7!: undefined;
 	{
@@ -398,9 +398,9 @@ export function main(): undefined {
 			}
 		}
 	}
-	const s3: LocalKey<RefCell<Watcher>> = FIRST();
+	const s3: LocalKeyType<RefCellType<Watcher>> = FIRST();
 	let v8!: Remade<{
-		"call"(arg0: Watcher, caller0?: Location, traitCaller?: Location): undefined;
+		"call"(arg0: Watcher, caller0?: LocationType, traitCaller?: LocationType): undefined;
 	}["call"]>;
 	const capture5: Loud = { 0: "with_borrow_mut closure" } satisfies Loud;
 	let live3 = true;
@@ -409,7 +409,7 @@ export function main(): undefined {
 		try {
 			live3 = false;
 			const make3 = (capture6: Loud): Remade<{
-				"call"(arg0: Watcher, caller0?: Location, traitCaller?: Location): undefined;
+				"call"(arg0: Watcher, caller0?: LocationType, traitCaller?: LocationType): undefined;
 			}["call"]> => {
 				let owned3 = true;
 				return Closure.remade(Closure.owning((first3: Watcher): undefined => {
@@ -420,7 +420,7 @@ export function main(): undefined {
 						dropGlue4(capture6);
 					}
 				}), (): Remade<{
-					"call"(arg0: Watcher, caller0?: Location, traitCaller?: Location): undefined;
+					"call"(arg0: Watcher, caller0?: LocationType, traitCaller?: LocationType): undefined;
 				}["call"]> => {
 					const made3: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue4], Location.stdAt(stdSite0)).clone([capture6]);
 					return make3(made3[0]);
@@ -444,7 +444,7 @@ export function main(): undefined {
 		}
 	}
 	const closure3: Remade<{
-		"call"(arg0: Watcher, caller0?: Location, traitCaller?: Location): undefined;
+		"call"(arg0: Watcher, caller0?: LocationType, traitCaller?: LocationType): undefined;
 	}["call"]> = v8;
 	let v9!: undefined;
 	{
@@ -481,13 +481,13 @@ export function main(): undefined {
 	return;
 }
 export function panicCaseDroppedAfterAPanic(): undefined {
-	LocalKey.with(SECOND(), (second: RefCell<Watcher>): undefined => {
-		let tmp!: BorrowRef<Watcher> | undefined;
+	LocalKey.with(SECOND(), (second: RefCellType<Watcher>): undefined => {
+		let tmp!: BorrowRefType<Watcher> | undefined;
 		{
 			let unwound = false;
 			try {
 				let v!: Arguments;
-				const t: BorrowRef<Watcher> = RefCell.borrow(second, panicSite3);
+				const t: BorrowRefType<Watcher> = RefCell.borrow(second, panicSite3);
 				tmp = t;
 				const args: [string] = [t.v[0]] satisfies [string];
 				const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
@@ -521,13 +521,13 @@ export function panicCaseDroppedAfterAPanic(): undefined {
 		}
 		return;
 	});
-	LocalKey.with(FIRST(), (first: RefCell<Watcher>): undefined => {
-		let tmp2!: BorrowRef<Watcher> | undefined;
+	LocalKey.with(FIRST(), (first: RefCellType<Watcher>): undefined => {
+		let tmp2!: BorrowRefType<Watcher> | undefined;
 		{
 			let unwound2 = false;
 			try {
 				let v2!: Arguments;
-				const t2: BorrowRef<Watcher> = RefCell.borrow(first, panicSite4);
+				const t2: BorrowRefType<Watcher> = RefCell.borrow(first, panicSite4);
 				tmp2 = t2;
 				const args3: [string] = [t2.v[0]] satisfies [string];
 				const args4: Argument[] = [Fmt.arg(args3[0], Str.Display.fmt)] satisfies Argument[];
@@ -565,9 +565,9 @@ export function panicCaseDroppedAfterAPanic(): undefined {
 	return Never.unreachable();
 }
 export function panicCaseUpdateClosure(): undefined {
-	const s: LocalKey<Cell<number>> = COUNT();
+	const s: LocalKeyType<CellType<number>> = COUNT();
 	let v!: Remade<{
-		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>;
 	const capture: Loud = { 0: "update panic closure" } satisfies Loud;
 	let live = true;
@@ -576,7 +576,7 @@ export function panicCaseUpdateClosure(): undefined {
 		try {
 			live = false;
 			const make = (capture2: Loud): Remade<{
-				"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+				"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 			}["call"]> => {
 				let owned = true;
 				return Closure.remade(Closure.owning((_count: number): number => {
@@ -586,7 +586,7 @@ export function panicCaseUpdateClosure(): undefined {
 						dropGlue4(capture2);
 					}
 				}), (): Remade<{
-					"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+					"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 				}["call"]> => {
 					const made: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue4], Location.stdAt(stdSite0)).clone([capture2]);
 					return make(made[0]);
@@ -610,7 +610,7 @@ export function panicCaseUpdateClosure(): undefined {
 		}
 	}
 	const closure: Remade<{
-		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]> = v;
 	let v2!: undefined;
 	{
@@ -632,9 +632,9 @@ export function panicCaseUpdateClosure(): undefined {
 	return;
 }
 export function panicCaseWithBorrowClosure(): undefined {
-	const s: LocalKey<RefCell<Watcher>> = FIRST();
+	const s: LocalKeyType<RefCellType<Watcher>> = FIRST();
 	let v!: Remade<{
-		"call"(arg0: Watcher, caller0?: Location, traitCaller?: Location): never;
+		"call"(arg0: Watcher, caller0?: LocationType, traitCaller?: LocationType): never;
 	}["call"]>;
 	const capture: Loud = { 0: "with_borrow panic closure" } satisfies Loud;
 	let live = true;
@@ -643,7 +643,7 @@ export function panicCaseWithBorrowClosure(): undefined {
 		try {
 			live = false;
 			const make = (capture2: Loud): Remade<{
-				"call"(arg0: Watcher, caller0?: Location, traitCaller?: Location): never;
+				"call"(arg0: Watcher, caller0?: LocationType, traitCaller?: LocationType): never;
 			}["call"]> => {
 				let owned = true;
 				return Closure.remade(Closure.owning((_first: Watcher): never => {
@@ -653,7 +653,7 @@ export function panicCaseWithBorrowClosure(): undefined {
 						dropGlue4(capture2);
 					}
 				}), (): Remade<{
-					"call"(arg0: Watcher, caller0?: Location, traitCaller?: Location): never;
+					"call"(arg0: Watcher, caller0?: LocationType, traitCaller?: LocationType): never;
 				}["call"]> => {
 					const made: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue4], Location.stdAt(stdSite0)).clone([capture2]);
 					return make(made[0]);
@@ -677,7 +677,7 @@ export function panicCaseWithBorrowClosure(): undefined {
 		}
 	}
 	const closure: Remade<{
-		"call"(arg0: Watcher, caller0?: Location, traitCaller?: Location): never;
+		"call"(arg0: Watcher, caller0?: LocationType, traitCaller?: LocationType): never;
 	}["call"]> = v;
 	let v2!: never;
 	{
@@ -699,9 +699,9 @@ export function panicCaseWithBorrowClosure(): undefined {
 	return;
 }
 export function panicCaseWithBorrowMutClosure(): undefined {
-	const s: LocalKey<RefCell<Watcher>> = FIRST();
+	const s: LocalKeyType<RefCellType<Watcher>> = FIRST();
 	let v!: Remade<{
-		"call"(arg0: Watcher, caller0?: Location, traitCaller?: Location): never;
+		"call"(arg0: Watcher, caller0?: LocationType, traitCaller?: LocationType): never;
 	}["call"]>;
 	const capture: Loud = { 0: "with_borrow_mut panic closure" } satisfies Loud;
 	let live = true;
@@ -710,7 +710,7 @@ export function panicCaseWithBorrowMutClosure(): undefined {
 		try {
 			live = false;
 			const make = (capture2: Loud): Remade<{
-				"call"(arg0: Watcher, caller0?: Location, traitCaller?: Location): never;
+				"call"(arg0: Watcher, caller0?: LocationType, traitCaller?: LocationType): never;
 			}["call"]> => {
 				let owned = true;
 				return Closure.remade(Closure.owning((_first: Watcher): never => {
@@ -720,7 +720,7 @@ export function panicCaseWithBorrowMutClosure(): undefined {
 						dropGlue4(capture2);
 					}
 				}), (): Remade<{
-					"call"(arg0: Watcher, caller0?: Location, traitCaller?: Location): never;
+					"call"(arg0: Watcher, caller0?: LocationType, traitCaller?: LocationType): never;
 				}["call"]> => {
 					const made: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue4], Location.stdAt(stdSite0)).clone([capture2]);
 					return make(made[0]);
@@ -744,7 +744,7 @@ export function panicCaseWithBorrowMutClosure(): undefined {
 		}
 	}
 	const closure: Remade<{
-		"call"(arg0: Watcher, caller0?: Location, traitCaller?: Location): never;
+		"call"(arg0: Watcher, caller0?: LocationType, traitCaller?: LocationType): never;
 	}["call"]> = v;
 	let v2!: never;
 	{

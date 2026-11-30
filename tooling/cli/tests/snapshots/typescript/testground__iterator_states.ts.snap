@@ -1,9 +1,9 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
 import { I32, U8, IntegerCrossing, Str, RustString, Fmt, print, Vec, some, unwrapSome, unwinding, Option, Range, Discriminant, Iter, IterDebug, Location } from "@rydshift/mirror";
-import type { Result, Arguments, Argument, Ref, Formatter, FmtError, Peekable, ArrayIter, TextIter, RepeatIter, RepeatNIter, MapIter, FilterIter, FilterMapIter, ZipIter, ChainIter, TakeIter, SkipIter, TakeWhileIter, SkipWhileIter, StepByIter, RevIter, InspectIter, FuseIter } from "@rydshift/mirror";
+import type { OptionType, ResultType, Arguments, Argument, Ref, FormatterType, FmtErrorType, RustStringType, Peekable, ArrayIter, TextIter, RepeatIter, RepeatNIter, MapIter, FilterIter, FilterMapIter, ZipIter, ChainIter, TakeIter, SkipIter, TakeWhileIter, SkipWhileIter, StepByIter, RevIter, InspectIter, FuseIter, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/testground/src/iterator_states.rs", 40, 49);
 const panicSite1 = Location.at("tooling/testground/src/iterator_states.rs", 47, 34);
 const panicSite2 = Location.at("tooling/testground/src/iterator_states.rs", 56, 36);
@@ -11,7 +11,7 @@ const panicSite3 = Location.at("tooling/testground/src/iterator_states.rs", 84, 
 function dropGlue0<
 	I,
 	Associated0
->(value: Option<Associated0>, drop0?: (value: Associated0) => void): void {
+>(value: OptionType<Associated0>, drop0?: (value: Associated0) => void): void {
 	if (value !== null) {
 		{
 			const dropped = unwrapSome(value) as Associated0;
@@ -24,19 +24,19 @@ function dropGlue0<
 export type Holder<I> = {
 	items: I;
 };
-export function fmt<I>(self: Holder<I>, f: Formatter, dictionary1: {
-	"fmt"(value: I, formatter: Formatter): unknown;
+export function fmt<I>(self: Holder<I>, f: FormatterType, dictionary1: {
+	"fmt"(value: I, formatter: FormatterType): unknown;
 } & {
 	readonly trustedRandomAccess?: boolean | undefined;
 }, dictionary2: {
-	"fmt"(value: I, formatter: Formatter): unknown;
+	"fmt"(value: I, formatter: FormatterType): unknown;
 } & {
 	readonly trustedRandomAccess?: boolean | undefined;
-}, drop0?: (value: I) => void): Result<undefined, FmtError> {
+}, drop0?: (value: I) => void): ResultType<undefined, FmtErrorType> {
 	return Fmt.debugStructFieldsFinish(f, "Holder", ["items"], [self.items], [dictionary1]);
 }
 function show<I>(name: string, value: I, dictionary1: {
-	"fmt"(value: I, formatter: Formatter): unknown;
+	"fmt"(value: I, formatter: FormatterType): unknown;
 } & {
 	readonly trustedRandomAccess?: boolean | undefined;
 }, drop0?: (value: I) => void): undefined {
@@ -104,28 +104,28 @@ function stepped<
 	I,
 	Associated0 = unknown
 >(name: string, iterator: I, steps: number | bigint, dictionary1: {
-	readonly next: (iterator: I, caller0?: Location) => Option<Associated0>;
-	readonly sizeHint?: ((iterator: I, caller0?: Location) => [number | bigint, Option<number | bigint>]) | undefined;
-	readonly count?: ((iterator: I, caller0?: Location) => number | bigint) | undefined;
-	readonly last?: ((iterator: I, caller0?: Location) => Option<Associated0>) | undefined;
-	readonly nth?: ((iterator: I, index: number | bigint, caller0?: Location) => Option<Associated0>) | undefined;
+	readonly next: (iterator: I, caller0?: LocationType) => OptionType<Associated0>;
+	readonly sizeHint?: ((iterator: I, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
+	readonly count?: ((iterator: I, caller0?: LocationType) => number | bigint) | undefined;
+	readonly last?: ((iterator: I, caller0?: LocationType) => OptionType<Associated0>) | undefined;
+	readonly nth?: ((iterator: I, index: number | bigint, caller0?: LocationType) => OptionType<Associated0>) | undefined;
 	"fold"?<Folded>(iterator: I, initial: Folded, folder: (accumulated: Folded, value: Associated0) => Folded): Folded;
-	"any"?(iterator: I, value: unknown, caller0?: Location): boolean;
-	"all"?(iterator: I, value: unknown, caller0?: Location): boolean;
-	"find"?(iterator: I, value: unknown, caller0?: Location): Option<Associated0>;
-	"rfind"?(iterator: I, value: unknown, caller0?: Location): Option<Associated0>;
-	"position"?(iterator: I, value: unknown, caller0?: Location): Option<number | bigint>;
-	"rposition"?(iterator: I, value: unknown, caller0?: Location): Option<number | bigint>;
-	"forEach"?(iterator: I, value: unknown, caller0?: Location): undefined;
-	"reduce"?(iterator: I, value: unknown, caller0?: Location): Option<Associated0>;
-	"maxBy"?(iterator: I, value: unknown, caller0?: Location): Option<Associated0>;
-	"minBy"?(iterator: I, value: unknown, caller0?: Location): Option<Associated0>;
-	"nthBack"?(iterator: I, index: number | bigint, caller0?: Location): Option<Associated0>;
-	"findMap"?<Mapped>(iterator: I, value: unknown, caller0?: Location): Option<Mapped>;
+	"any"?(iterator: I, value: unknown, caller0?: LocationType): boolean;
+	"all"?(iterator: I, value: unknown, caller0?: LocationType): boolean;
+	"find"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<Associated0>;
+	"rfind"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<Associated0>;
+	"position"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+	"rposition"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+	"forEach"?(iterator: I, value: unknown, caller0?: LocationType): undefined;
+	"reduce"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<Associated0>;
+	"maxBy"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<Associated0>;
+	"minBy"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<Associated0>;
+	"nthBack"?(iterator: I, index: number | bigint, caller0?: LocationType): OptionType<Associated0>;
+	"findMap"?<Mapped>(iterator: I, value: unknown, caller0?: LocationType): OptionType<Mapped>;
 } & {
 	readonly Item_drop?: ((value: Associated0) => void) | undefined;
 }, dictionary2: {
-	"fmt"(value: I, formatter: Formatter): unknown;
+	"fmt"(value: I, formatter: FormatterType): unknown;
 } & {
 	readonly trustedRandomAccess?: boolean | undefined;
 }, drop0?: (value: I) => void): undefined {
@@ -135,11 +135,11 @@ function stepped<
 			show<I>(name, iterator, dictionary2, drop0);
 			loop: for (const item of Range.new<number | bigint>(0, steps)) {
 				const _: number | bigint = item;
-				let tmp!: Option<Associated0> | undefined;
+				let tmp!: OptionType<Associated0> | undefined;
 				{
 					let unwound = false;
 					try {
-						const t: Option<Associated0> = Iter.next(Iter.fromRecordHybrid(iterator, dictionary1));
+						const t: OptionType<Associated0> = Iter.next(Iter.fromRecordHybrid(iterator, dictionary1));
 						tmp = t;
 					} catch (thrown) {
 						unwound = true;
@@ -334,7 +334,7 @@ export function main(): undefined {
 		1,
 		2,
 		3
-	] satisfies number[]), (value3: number): Option<number> => {
+	] satisfies number[]), (value3: number): OptionType<number> => {
 		return I32.rem(value3, 2, panicSite1) === 0 ? some(value3) : null;
 	}), 1, {
 		next: (iterator: FilterMapIter<number, number>) => {
@@ -742,12 +742,12 @@ export function main(): undefined {
 		}),
 		trustedRandomAccess: true
 	});
-	const strings: RustString[] = [RustString.from("one"), RustString.from("two")] satisfies RustString[];
+	const strings: RustStringType[] = [RustString.from("one"), RustString.from("two")] satisfies RustStringType[];
 	stepped("cloned", Iter.cloned(Vec.iter(strings), RustString.Clone), 1, {
-		next: (iterator: MapIter<RustString, RustString>) => {
+		next: (iterator: MapIter<RustStringType, RustStringType>) => {
 			return Iter.next(iterator);
 		},
-		sizeHint: (iterator: MapIter<RustString, RustString>) => {
+		sizeHint: (iterator: MapIter<RustStringType, RustStringType>) => {
 			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed76) => {
 				return IntegerCrossing.wideHybrid(crossed76);
 			}, (crossed77) => {
@@ -758,7 +758,7 @@ export function main(): undefined {
 		}
 	}, {
 		...IterDebug.cloned({
-			...IterDebug.sliceIter<RustString>(RustString.Debug),
+			...IterDebug.sliceIter<RustStringType>(RustString.Debug),
 			trustedRandomAccess: true
 		}),
 		trustedRandomAccess: true
@@ -766,19 +766,19 @@ export function main(): undefined {
 	return;
 }
 export function impl0<I>(dictionary1: {
-	"fmt"(value: I, formatter: Formatter): unknown;
+	"fmt"(value: I, formatter: FormatterType): unknown;
 } & {
 	readonly trustedRandomAccess?: boolean | undefined;
 }, dictionary2: {
-	"fmt"(value: I, formatter: Formatter): unknown;
+	"fmt"(value: I, formatter: FormatterType): unknown;
 } & {
 	readonly trustedRandomAccess?: boolean | undefined;
 }, drop0?: (value: I) => void): {
-	"fmt"(value: Holder<I>, formatter: Formatter): unknown;
+	"fmt"(value: Holder<I>, formatter: FormatterType): unknown;
 } & {
 	readonly trustedRandomAccess?: boolean | undefined;
 } {
-	const record = { fmt: (arg0: Holder<I>, arg1: Formatter) => {
+	const record = { fmt: (arg0: Holder<I>, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 		return fmt<I>(arg0, arg1, dictionary1, dictionary2, drop0);
 	} };
 	return record;

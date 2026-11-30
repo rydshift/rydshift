@@ -1,52 +1,52 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
 import { I32, U8, U32, Usize, IntegerCrossing, Atomic, AtomicOrdering, Str, RustString, Fmt, Formatter, DebugStruct, DebugTuple, DebugList, DebugMap, Dyn, print, Vec, Mem, err, unwrapSome, unwinding, continued, continueUnwinding, Option, Result, ref, deref, asRef, Rc, Cell, RefCell, BorrowRef, Mutex, MutexGuard, RwLock, RwLockReadGuard, PoisonError, Discriminant, BinaryHeap, PeekMut, Iter, Location, Future, Waker, Context, Poll } from "@rydshift/mirror";
-import type { Arguments, Argument, Ref, FmtError, AtomicType, ArrayIter } from "@rydshift/mirror";
+import type { OptionType, ResultType, Arguments, Argument, Ref, RcType, CellType, RefCellType, BorrowRefType, MutexType, MutexGuardType, RwLockType, RwLockReadGuardType, PoisonErrorType, FormatterType, DebugStructType, DebugTupleType, DebugListType, DebugMapType, FmtErrorType, BinaryHeapType, PeekMutType, RustStringType, FutureType, ContextType, WakerType, PollType, AtomicType, ArrayIter, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/testground/src/exchanges.rs", 92, 33);
 const panicSite1 = Location.at("tooling/testground/src/exchanges.rs", 92, 50);
 const panicSite2 = Location.at("tooling/testground/src/exchanges.rs", 132, 9);
 const panicSite3 = Location.at("tooling/testground/src/exchanges.rs", 133, 9);
 const panicSite4 = Location.at("tooling/testground/src/exchanges.rs", 143, 33);
 const panicSite5 = Location.at("tooling/testground/src/exchanges.rs", 144, 32);
-function dropGlue0(value: Rc<RustString>): void {
+function dropGlue0(value: RcType<RustStringType>): void {
 	Rc.drop(value);
 }
-function dropGlue2(value: PoisonError<MutexGuard<number>>): void {
+function dropGlue2(value: PoisonErrorType<MutexGuardType<number>>): void {
 	MutexGuard.drop(PoisonError.intoInner(value));
 }
-function dropGlue1(value: Result<MutexGuard<number>, PoisonError<MutexGuard<number>>>): void {
+function dropGlue1(value: ResultType<MutexGuardType<number>, PoisonErrorType<MutexGuardType<number>>>): void {
 	if (value.ok) {
 		MutexGuard.drop(value.value);
 	} else {
 		dropGlue2(value.error);
 	}
 }
-function dropGlue3(value: Result<number, PoisonError<MutexGuard<number>>>): void {
+function dropGlue3(value: ResultType<number, PoisonErrorType<MutexGuardType<number>>>): void {
 	if (value.ok) {} else {
 		dropGlue2(value.error);
 	}
 }
-function dropGlue5(value: PoisonError<RwLockReadGuard<RustString>>): void {
+function dropGlue5(value: PoisonErrorType<RwLockReadGuardType<RustStringType>>): void {
 	RwLockReadGuard.drop(PoisonError.intoInner(value));
 }
-function dropGlue4(value: Result<RwLockReadGuard<RustString>, PoisonError<RwLockReadGuard<RustString>>>): void {
+function dropGlue4(value: ResultType<RwLockReadGuardType<RustStringType>, PoisonErrorType<RwLockReadGuardType<RustStringType>>>): void {
 	if (value.ok) {
 		RwLockReadGuard.drop(value.value);
 	} else {
 		dropGlue5(value.error);
 	}
 }
-function dropGlue6(value: Result<RustString, PoisonError<RwLockReadGuard<RustString>>>): void {
+function dropGlue6(value: ResultType<RustStringType, PoisonErrorType<RwLockReadGuardType<RustStringType>>>): void {
 	if (value.ok) {} else {
 		dropGlue5(value.error);
 	}
 }
-function dropGlue7(value: Rc<AtomicType<number>>): void {
+function dropGlue7(value: RcType<AtomicType<number>>): void {
 	Rc.drop(value);
 }
-function dropGlue8(value: Option<PeekMut<number>>): void {
+function dropGlue8(value: OptionType<PeekMutType<number>>): void {
 	if (value !== null) {
 		PeekMut.drop(value);
 	}
@@ -89,30 +89,30 @@ function lent<T>(value: T | Ref<T>, drop0?: (value: T) => void): T | Ref<T> {
 	v = value;
 	return v;
 }
-export function swapWakers(first: Waker, second: Waker): undefined {
-	swapped<Waker>(deref(lent<Waker>(first)), deref(lent<Waker>(second)));
+export function swapWakers(first: WakerType, second: WakerType): undefined {
+	swapped<WakerType>(deref(lent<WakerType>(first)), deref(lent<WakerType>(second)));
 	return;
 }
-export function swapFormatters(first: Formatter, second: Formatter): undefined {
-	swapped<Formatter>(deref(lent<Formatter>(first)), deref(lent<Formatter>(second)));
+export function swapFormatters(first: FormatterType, second: FormatterType): undefined {
+	swapped<FormatterType>(deref(lent<FormatterType>(first)), deref(lent<FormatterType>(second)));
 	return;
 }
-export function swapBuilders(structs: [DebugStruct, DebugStruct], tuples: [DebugTuple, DebugTuple], lists: [DebugList, DebugList], sets: [DebugList, DebugList], maps: [DebugMap, DebugMap]): undefined {
-	Mem.swapObjects(deref(lent<DebugStruct>(structs[0])), deref(lent<DebugStruct>(structs[1])));
-	Mem.swapObjects(deref(lent<DebugTuple>(tuples[0])), deref(lent<DebugTuple>(tuples[1])));
-	Mem.swapObjects(deref(lent<DebugList>(lists[0])), deref(lent<DebugList>(lists[1])));
-	Mem.swapObjects(deref(lent<DebugList>(sets[0])), deref(lent<DebugList>(sets[1])));
-	Mem.swapObjects(deref(lent<DebugMap>(maps[0])), deref(lent<DebugMap>(maps[1])));
+export function swapBuilders(structs: [DebugStructType, DebugStructType], tuples: [DebugTupleType, DebugTupleType], lists: [DebugListType, DebugListType], sets: [DebugListType, DebugListType], maps: [DebugMapType, DebugMapType]): undefined {
+	Mem.swapObjects(deref(lent<DebugStructType>(structs[0])), deref(lent<DebugStructType>(structs[1])));
+	Mem.swapObjects(deref(lent<DebugTupleType>(tuples[0])), deref(lent<DebugTupleType>(tuples[1])));
+	Mem.swapObjects(deref(lent<DebugListType>(lists[0])), deref(lent<DebugListType>(lists[1])));
+	Mem.swapObjects(deref(lent<DebugListType>(sets[0])), deref(lent<DebugListType>(sets[1])));
+	Mem.swapObjects(deref(lent<DebugMapType>(maps[0])), deref(lent<DebugMapType>(maps[1])));
 	return;
 }
 type Built = {};
-export function fmt(self: Built, formatter: Formatter): Result<undefined, FmtError> {
-	deref(lent<Formatter>(formatter));
-	let structure: DebugStruct = Formatter.debugStruct(formatter, "Built");
-	deref(lent<DebugStruct>(structure));
-	const s: DebugStruct = structure;
+export function fmt(self: Built, formatter: FormatterType): ResultType<undefined, FmtErrorType> {
+	deref(lent<FormatterType>(formatter));
+	let structure: DebugStructType = Formatter.debugStruct(formatter, "Built");
+	deref(lent<DebugStructType>(structure));
+	const s: DebugStructType = structure;
 	const vt = I32.Debug;
-	const try_: Result<undefined, FmtError> = DebugStruct.finish(DebugStruct.field(s, "number", {
+	const try_: ResultType<undefined, FmtErrorType> = DebugStruct.finish(DebugStruct.field(s, "number", {
 		data: 1,
 		layout: {
 			size: 4,
@@ -133,11 +133,11 @@ export function fmt(self: Built, formatter: Formatter): Result<undefined, FmtErr
 		return err(try_.error);
 	}
 	try_.value;
-	let tuple: DebugTuple = Formatter.debugTuple(formatter, "Tuple");
-	deref(lent<DebugTuple>(tuple));
-	const s2: DebugTuple = tuple;
+	let tuple: DebugTupleType = Formatter.debugTuple(formatter, "Tuple");
+	deref(lent<DebugTupleType>(tuple));
+	const s2: DebugTupleType = tuple;
 	const vt2 = I32.Debug;
-	const try_2: Result<undefined, FmtError> = DebugTuple.finish(DebugTuple.field(s2, {
+	const try_2: ResultType<undefined, FmtErrorType> = DebugTuple.finish(DebugTuple.field(s2, {
 		data: 2,
 		layout: {
 			size: 4,
@@ -158,11 +158,11 @@ export function fmt(self: Built, formatter: Formatter): Result<undefined, FmtErr
 		return err(try_2.error);
 	}
 	try_2.value;
-	let list: DebugList = Formatter.debugList(formatter);
-	deref(lent<DebugList>(list));
-	const s3: DebugList = list;
+	let list: DebugListType = Formatter.debugList(formatter);
+	deref(lent<DebugListType>(list));
+	const s3: DebugListType = list;
 	const vt3 = I32.Debug;
-	const try_3: Result<undefined, FmtError> = DebugList.finish(DebugList.entry(s3, {
+	const try_3: ResultType<undefined, FmtErrorType> = DebugList.finish(DebugList.entry(s3, {
 		data: 3,
 		layout: {
 			size: 4,
@@ -183,11 +183,11 @@ export function fmt(self: Built, formatter: Formatter): Result<undefined, FmtErr
 		return err(try_3.error);
 	}
 	try_3.value;
-	let set: DebugList = Formatter.debugSet(formatter);
-	deref(lent<DebugList>(set));
-	const s4: DebugList = set;
+	let set: DebugListType = Formatter.debugSet(formatter);
+	deref(lent<DebugListType>(set));
+	const s4: DebugListType = set;
 	const vt4 = I32.Debug;
-	const try_4: Result<undefined, FmtError> = DebugList.finish(DebugList.entry(s4, {
+	const try_4: ResultType<undefined, FmtErrorType> = DebugList.finish(DebugList.entry(s4, {
 		data: 4,
 		layout: {
 			size: 4,
@@ -208,11 +208,11 @@ export function fmt(self: Built, formatter: Formatter): Result<undefined, FmtErr
 		return err(try_4.error);
 	}
 	try_4.value;
-	let map: DebugMap = Formatter.debugMap(formatter);
-	deref(lent<DebugMap>(map));
-	const s5: DebugMap = map;
+	let map: DebugMapType = Formatter.debugMap(formatter);
+	deref(lent<DebugMapType>(map));
+	const s5: DebugMapType = map;
 	const vt5 = Str.Debug;
-	const s6: DebugMap = s5;
+	const s6: DebugMapType = s5;
 	const s7: unknown = {
 		data: "key",
 		layout: {
@@ -256,25 +256,25 @@ export function fmt(self: Built, formatter: Formatter): Result<undefined, FmtErr
 	}));
 }
 function shared(): undefined {
-	let first: Rc<RustString> = Rc.new(RustString.from("first"));
+	let first: RcType<RustStringType> = Rc.new(RustString.from("first"));
 	{
 		let unwound17 = false;
 		try {
-			let second: Rc<RustString> = Rc.new(RustString.from("second"));
+			let second: RcType<RustStringType> = Rc.new(RustString.from("second"));
 			{
 				let unwound16 = false;
 				try {
-					const kept: Rc<RustString> = Rc.Clone<RustString>().clone(first);
+					const kept: RcType<RustStringType> = Rc.Clone<RustStringType>().clone(first);
 					{
 						let unwound15 = false;
 						try {
 							Mem.swapObjects(first, second);
 							let v!: Arguments;
-							const args: [number | bigint, Rc<RustString>, Rc<RustString>] = [
+							const args: [number | bigint, RcType<RustStringType>, RcType<RustStringType>] = [
 								IntegerCrossing.wideHybrid(Rc.strongCount(kept)),
 								first,
 								second
-							] satisfies [number | bigint, Rc<RustString>, Rc<RustString>];
+							] satisfies [number | bigint, RcType<RustStringType>, RcType<RustStringType>];
 							const args2: Argument[] = [
 								Fmt.arg(args[1], Rc.Display(RustString.Display).fmt),
 								Fmt.arg(args[2], Rc.Display(RustString.Display).fmt),
@@ -321,18 +321,18 @@ function shared(): undefined {
 								}
 							]);
 							print(v);
-							swapped<Rc<RustString>>(first, second, dropGlue0);
-							const old: Rc<RustString> = overwritten<Rc<RustString>>(first, Rc.new(RustString.from("third")), dropGlue0);
+							swapped<RcType<RustStringType>>(first, second, dropGlue0);
+							const old: RcType<RustStringType> = overwritten<RcType<RustStringType>>(first, Rc.new(RustString.from("third")), dropGlue0);
 							let live = true;
 							{
 								let unwound14 = false;
 								try {
 									let v2!: Arguments;
-									const args3: [number | bigint, Rc<RustString>, Rc<RustString>] = [
+									const args3: [number | bigint, RcType<RustStringType>, RcType<RustStringType>] = [
 										IntegerCrossing.wideHybrid(Rc.strongCount(old)),
 										old,
 										first
-									] satisfies [number | bigint, Rc<RustString>, Rc<RustString>];
+									] satisfies [number | bigint, RcType<RustStringType>, RcType<RustStringType>];
 									const args4: Argument[] = [
 										Fmt.arg(args3[1], Rc.Display(RustString.Display).fmt),
 										Fmt.arg(args3[2], Rc.Display(RustString.Display).fmt),
@@ -396,20 +396,20 @@ function shared(): undefined {
 										debugHex: null
 									}]);
 									print(v3);
-									let cell2: Cell<number> = Cell.new(1);
-									const previous: Cell<number> = Mem.replace(ref(() => {
+									let cell2: CellType<number> = Cell.new(1);
+									const previous: CellType<number> = Mem.replace(ref(() => {
 										return cell2;
-									}, (value: Cell<number>) => {
+									}, (value: CellType<number>) => {
 										cell2 = value;
 									}), Cell.new(5));
-									let other: Cell<number> = Cell.new(9);
+									let other: CellType<number> = Cell.new(9);
 									Mem.swap(ref(() => {
 										return cell2;
-									}, (value2: Cell<number>) => {
+									}, (value2: CellType<number>) => {
 										cell2 = value2;
 									}), ref(() => {
 										return other;
-									}, (value3: Cell<number>) => {
+									}, (value3: CellType<number>) => {
 										other = value3;
 									}));
 									let v4!: Arguments;
@@ -464,7 +464,7 @@ function shared(): undefined {
 										}
 									]);
 									print(v4);
-									let shared2: RefCell<number[]> = RefCell.new(Vec.made([1, 2] satisfies number[], {
+									let shared2: RefCellType<number[]> = RefCell.new(Vec.made([1, 2] satisfies number[], {
 										size: 4,
 										align: 4,
 										copy: true,
@@ -473,7 +473,7 @@ function shared(): undefined {
 										identity: "[identity]",
 										discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 									}));
-									const taken: RefCell<number[]> = Mem.replaceObject(shared2, RefCell.Default<number[]>(Vec.Default<number>({
+									const taken: RefCellType<number[]> = Mem.replaceObject(shared2, RefCell.Default<number[]>(Vec.Default<number>({
 										size: 4,
 										align: 4,
 										copy: true,
@@ -482,18 +482,18 @@ function shared(): undefined {
 										identity: "[identity]",
 										discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 									})).default());
-									let tmp!: BorrowRef<number[]> | undefined;
-									let tmp2!: BorrowRef<number[]> | undefined;
+									let tmp!: BorrowRefType<number[]> | undefined;
+									let tmp2!: BorrowRefType<number[]> | undefined;
 									{
 										let unwound = false;
 										try {
 											let v5!: Arguments;
-											const t: BorrowRef<number[]> = RefCell.borrow(taken, panicSite0);
+											const t: BorrowRefType<number[]> = RefCell.borrow(taken, panicSite0);
 											tmp = t;
-											const s: BorrowRef<number[]> = t;
-											const t2: BorrowRef<number[]> = RefCell.borrow(shared2, panicSite1);
+											const s: BorrowRefType<number[]> = t;
+											const t2: BorrowRefType<number[]> = RefCell.borrow(shared2, panicSite1);
 											tmp2 = t2;
-											const args9: [BorrowRef<number[]>, BorrowRef<number[]>] = [s, t2] satisfies [BorrowRef<number[]>, BorrowRef<number[]>];
+											const args9: [BorrowRefType<number[]>, BorrowRefType<number[]>] = [s, t2] satisfies [BorrowRefType<number[]>, BorrowRefType<number[]>];
 											const args10: Argument[] = [Fmt.arg(args9[0], BorrowRef.Debug(Vec.Debug(I32.Debug)).fmt), Fmt.arg(args9[1], BorrowRef.Debug(Vec.Debug(I32.Debug)).fmt)] satisfies Argument[];
 											v5 = Fmt.compose([
 												"",
@@ -567,23 +567,23 @@ function shared(): undefined {
 											}
 										}
 									}
-									let lock: Mutex<number> = Mutex.new(3);
-									const unlocked: Mutex<number> = Mem.replaceObject(lock, Mutex.new(4));
-									let tmp3!: Result<number, PoisonError<MutexGuard<number>>> | undefined;
-									let tmp4!: Result<number, PoisonError<MutexGuard<number>>> | undefined;
+									let lock: MutexType<number> = Mutex.new(3);
+									const unlocked: MutexType<number> = Mem.replaceObject(lock, Mutex.new(4));
+									let tmp3!: ResultType<number, PoisonErrorType<MutexGuardType<number>>> | undefined;
+									let tmp4!: ResultType<number, PoisonErrorType<MutexGuardType<number>>> | undefined;
 									{
 										let unwound6 = false;
 										try {
 											let v6!: Arguments;
-											const held: Result<MutexGuard<number>, PoisonError<MutexGuard<number>>> = Mutex.lock(unlocked);
+											const held: ResultType<MutexGuardType<number>, PoisonErrorType<MutexGuardType<number>>> = Mutex.lock(unlocked);
 											let s2!: {
-												"call"(arg0: MutexGuard<number>, caller0?: Location, traitCaller?: Location): number;
+												"call"(arg0: MutexGuardType<number>, caller0?: LocationType, traitCaller?: LocationType): number;
 											}["call"];
 											let live2 = true;
 											{
 												let unwound3 = false;
 												try {
-													s2 = (guard: MutexGuard<number>): number => {
+													s2 = (guard: MutexGuardType<number>): number => {
 														{
 															let unwound2 = false;
 															try {
@@ -618,18 +618,18 @@ function shared(): undefined {
 													}
 												}
 											}
-											const t3: Result<number, PoisonError<MutexGuard<number>>> = Result.map(held, s2);
+											const t3: ResultType<number, PoisonErrorType<MutexGuardType<number>>> = Result.map(held, s2);
 											tmp3 = t3;
-											const s4: Result<number, PoisonError<MutexGuard<number>>> = t3;
-											const held2: Result<MutexGuard<number>, PoisonError<MutexGuard<number>>> = Mutex.lock(lock);
+											const s4: ResultType<number, PoisonErrorType<MutexGuardType<number>>> = t3;
+											const held2: ResultType<MutexGuardType<number>, PoisonErrorType<MutexGuardType<number>>> = Mutex.lock(lock);
 											let s3!: {
-												"call"(arg0: MutexGuard<number>, caller0?: Location, traitCaller?: Location): number;
+												"call"(arg0: MutexGuardType<number>, caller0?: LocationType, traitCaller?: LocationType): number;
 											}["call"];
 											let live3 = true;
 											{
 												let unwound5 = false;
 												try {
-													s3 = (guard2: MutexGuard<number>): number => {
+													s3 = (guard2: MutexGuardType<number>): number => {
 														{
 															let unwound4 = false;
 															try {
@@ -664,9 +664,9 @@ function shared(): undefined {
 													}
 												}
 											}
-											const t4: Result<number, PoisonError<MutexGuard<number>>> = Result.map(held2, s3);
+											const t4: ResultType<number, PoisonErrorType<MutexGuardType<number>>> = Result.map(held2, s3);
 											tmp4 = t4;
-											const args11: [Result<number, PoisonError<MutexGuard<number>>>, Result<number, PoisonError<MutexGuard<number>>>] = [s4, t4] satisfies [Result<number, PoisonError<MutexGuard<number>>>, Result<number, PoisonError<MutexGuard<number>>>];
+											const args11: [ResultType<number, PoisonErrorType<MutexGuardType<number>>>, ResultType<number, PoisonErrorType<MutexGuardType<number>>>] = [s4, t4] satisfies [ResultType<number, PoisonErrorType<MutexGuardType<number>>>, ResultType<number, PoisonErrorType<MutexGuardType<number>>>];
 											const args12: Argument[] = [Fmt.arg(args11[0], Result.Debug(I32.Debug, PoisonError.Debug).fmt), Fmt.arg(args11[1], Result.Debug(I32.Debug, PoisonError.Debug).fmt)] satisfies Argument[];
 											v6 = Fmt.compose([
 												"",
@@ -740,24 +740,24 @@ function shared(): undefined {
 											}
 										}
 									}
-									let readWrite: RwLock<RustString> = RwLock.new(RustString.from("read"));
-									let written: RwLock<RustString> = RwLock.new(RustString.from("write"));
-									swapped<RwLock<RustString>>(readWrite, written);
-									let tmp5!: Result<RustString, PoisonError<RwLockReadGuard<RustString>>> | undefined;
-									let tmp6!: Result<RustString, PoisonError<RwLockReadGuard<RustString>>> | undefined;
+									let readWrite: RwLockType<RustStringType> = RwLock.new(RustString.from("read"));
+									let written: RwLockType<RustStringType> = RwLock.new(RustString.from("write"));
+									swapped<RwLockType<RustStringType>>(readWrite, written);
+									let tmp5!: ResultType<RustStringType, PoisonErrorType<RwLockReadGuardType<RustStringType>>> | undefined;
+									let tmp6!: ResultType<RustStringType, PoisonErrorType<RwLockReadGuardType<RustStringType>>> | undefined;
 									{
 										let unwound11 = false;
 										try {
 											let v7!: Arguments;
-											const held3: Result<RwLockReadGuard<RustString>, PoisonError<RwLockReadGuard<RustString>>> = RwLock.read(readWrite);
+											const held3: ResultType<RwLockReadGuardType<RustStringType>, PoisonErrorType<RwLockReadGuardType<RustStringType>>> = RwLock.read(readWrite);
 											let s5!: {
-												"call"(arg0: RwLockReadGuard<RustString>, caller0?: Location, traitCaller?: Location): RustString;
+												"call"(arg0: RwLockReadGuardType<RustStringType>, caller0?: LocationType, traitCaller?: LocationType): RustStringType;
 											}["call"];
 											let live4 = true;
 											{
 												let unwound8 = false;
 												try {
-													s5 = (guard3: RwLockReadGuard<RustString>): RustString => {
+													s5 = (guard3: RwLockReadGuardType<RustStringType>): RustStringType => {
 														{
 															let unwound7 = false;
 															try {
@@ -792,18 +792,18 @@ function shared(): undefined {
 													}
 												}
 											}
-											const t5: Result<RustString, PoisonError<RwLockReadGuard<RustString>>> = Result.map(held3, s5);
+											const t5: ResultType<RustStringType, PoisonErrorType<RwLockReadGuardType<RustStringType>>> = Result.map(held3, s5);
 											tmp5 = t5;
-											const s7: Result<RustString, PoisonError<RwLockReadGuard<RustString>>> = t5;
-											const held4: Result<RwLockReadGuard<RustString>, PoisonError<RwLockReadGuard<RustString>>> = RwLock.read(written);
+											const s7: ResultType<RustStringType, PoisonErrorType<RwLockReadGuardType<RustStringType>>> = t5;
+											const held4: ResultType<RwLockReadGuardType<RustStringType>, PoisonErrorType<RwLockReadGuardType<RustStringType>>> = RwLock.read(written);
 											let s6!: {
-												"call"(arg0: RwLockReadGuard<RustString>, caller0?: Location, traitCaller?: Location): RustString;
+												"call"(arg0: RwLockReadGuardType<RustStringType>, caller0?: LocationType, traitCaller?: LocationType): RustStringType;
 											}["call"];
 											let live5 = true;
 											{
 												let unwound10 = false;
 												try {
-													s6 = (guard4: RwLockReadGuard<RustString>): RustString => {
+													s6 = (guard4: RwLockReadGuardType<RustStringType>): RustStringType => {
 														{
 															let unwound9 = false;
 															try {
@@ -838,9 +838,9 @@ function shared(): undefined {
 													}
 												}
 											}
-											const t6: Result<RustString, PoisonError<RwLockReadGuard<RustString>>> = Result.map(held4, s6);
+											const t6: ResultType<RustStringType, PoisonErrorType<RwLockReadGuardType<RustStringType>>> = Result.map(held4, s6);
 											tmp6 = t6;
-											const args13: [Result<RustString, PoisonError<RwLockReadGuard<RustString>>>, Result<RustString, PoisonError<RwLockReadGuard<RustString>>>] = [s7, t6] satisfies [Result<RustString, PoisonError<RwLockReadGuard<RustString>>>, Result<RustString, PoisonError<RwLockReadGuard<RustString>>>];
+											const args13: [ResultType<RustStringType, PoisonErrorType<RwLockReadGuardType<RustStringType>>>, ResultType<RustStringType, PoisonErrorType<RwLockReadGuardType<RustStringType>>>] = [s7, t6] satisfies [ResultType<RustStringType, PoisonErrorType<RwLockReadGuardType<RustStringType>>>, ResultType<RustStringType, PoisonErrorType<RwLockReadGuardType<RustStringType>>>];
 											const args14: Argument[] = [Fmt.arg(args13[0], Result.Debug(RustString.Debug, PoisonError.Debug).fmt), Fmt.arg(args13[1], Result.Debug(RustString.Debug, PoisonError.Debug).fmt)] satisfies Argument[];
 											v7 = Fmt.compose([
 												"",
@@ -916,11 +916,11 @@ function shared(): undefined {
 									}
 									let count: AtomicType<number> = Atomic.new(7, U32);
 									const counted: AtomicType<number> = Mem.replaceObject(count, Atomic.new(8, U32));
-									let atomicShared: Rc<AtomicType<number>> = Rc.new(Atomic.new(1, U32));
+									let atomicShared: RcType<AtomicType<number>> = Rc.new(Atomic.new(1, U32));
 									{
 										let unwound13 = false;
 										try {
-											let atomicOther: Rc<AtomicType<number>> = Rc.new(Atomic.new(2, U32));
+											let atomicOther: RcType<AtomicType<number>> = Rc.new(Atomic.new(2, U32));
 											{
 												let unwound12 = false;
 												try {
@@ -1089,7 +1089,7 @@ function runtimeObjects(): undefined {
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}), void 0, "positional"));
 	let v!: Arguments;
-	const args: [Option<number>, Option<number>] = [Iter.next(previous), Iter.next(current)] satisfies [Option<number>, Option<number>];
+	const args: [OptionType<number>, OptionType<number>] = [Iter.next(previous), Iter.next(current)] satisfies [OptionType<number>, OptionType<number>];
 	const args2: Argument[] = [Fmt.arg(args[0], Option.Debug(I32.Debug).fmt), Fmt.arg(args[1], Option.Debug(I32.Debug).fmt)] satisfies Argument[];
 	v = Fmt.compose([
 		"",
@@ -1119,7 +1119,7 @@ function runtimeObjects(): undefined {
 	print(v);
 	Mem.swapObjects(deref(lent<ArrayIter<number>>(current)), deref(lent<ArrayIter<number>>(previous)));
 	let v2!: Arguments;
-	const args3: [Option<number>, Option<number>] = [Iter.next(previous), Iter.next(current)] satisfies [Option<number>, Option<number>];
+	const args3: [OptionType<number>, OptionType<number>] = [Iter.next(previous), Iter.next(current)] satisfies [OptionType<number>, OptionType<number>];
 	const args4: Argument[] = [Fmt.arg(args3[0], Option.Debug(I32.Debug).fmt), Fmt.arg(args3[1], Option.Debug(I32.Debug).fmt)] satisfies Argument[];
 	v2 = Fmt.compose([
 		"",
@@ -1147,7 +1147,7 @@ function runtimeObjects(): undefined {
 		debugHex: null
 	}]);
 	print(v2);
-	let left: BinaryHeap<number> = BinaryHeap.from([1, 7] satisfies number[], I32.PartialOrd, {
+	let left: BinaryHeapType<number> = BinaryHeap.from([1, 7] satisfies number[], I32.PartialOrd, {
 		size: 4,
 		align: 4,
 		copy: true,
@@ -1156,7 +1156,7 @@ function runtimeObjects(): undefined {
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
-	let right: BinaryHeap<number> = BinaryHeap.from([2, 8] satisfies number[], I32.PartialOrd, {
+	let right: BinaryHeapType<number> = BinaryHeap.from([2, 8] satisfies number[], I32.PartialOrd, {
 		size: 4,
 		align: 4,
 		copy: true,
@@ -1165,10 +1165,10 @@ function runtimeObjects(): undefined {
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
-	let leftPeak!: PeekMut<number>;
-	let rightPeak!: PeekMut<number>;
-	const held: Option<PeekMut<number>> = BinaryHeap.peekMut(left);
-	let s!: Option<PeekMut<number>>;
+	let leftPeak!: PeekMutType<number>;
+	let rightPeak!: PeekMutType<number>;
+	const held: OptionType<PeekMutType<number>> = BinaryHeap.peekMut(left);
+	let s!: OptionType<PeekMutType<number>>;
 	let live = true;
 	{
 		let unwound = false;
@@ -1191,14 +1191,14 @@ function runtimeObjects(): undefined {
 			}
 		}
 	}
-	let patternValue: [Option<PeekMut<number>>, Option<PeekMut<number>>] = [held, s] satisfies [Option<PeekMut<number>>, Option<PeekMut<number>>];
-	if (true && true && patternValue[0] !== null && (leftPeak = unwrapSome<PeekMut<number>>(patternValue[0]), true) && true && patternValue[1] !== null && (rightPeak = unwrapSome<PeekMut<number>>(patternValue[1]), true)) {
+	let patternValue: [OptionType<PeekMutType<number>>, OptionType<PeekMutType<number>>] = [held, s] satisfies [OptionType<PeekMutType<number>>, OptionType<PeekMutType<number>>];
+	if (true && true && patternValue[0] !== null && (leftPeak = unwrapSome<PeekMutType<number>>(patternValue[0]), true) && true && patternValue[1] !== null && (rightPeak = unwrapSome<PeekMutType<number>>(patternValue[1]), true)) {
 		{
 			let unwound2 = false;
 			try {
-				Mem.swapObjects(lent<PeekMut<number>>(leftPeak, (value: PeekMut<number>): void => {
+				Mem.swapObjects(lent<PeekMutType<number>>(leftPeak, (value: PeekMutType<number>): void => {
 					PeekMut.drop(value);
-				}), lent<PeekMut<number>>(rightPeak, (value: PeekMut<number>): void => {
+				}), lent<PeekMutType<number>>(rightPeak, (value: PeekMutType<number>): void => {
 					PeekMut.drop(value);
 				}));
 				const place: Ref<number> = PeekMut.place(leftPeak);
@@ -1273,29 +1273,29 @@ function runtimeObjects(): undefined {
 		debugHex: null
 	}]);
 	print(v3);
-	let current2: Future<number> = Future.ready(11);
-	let previous2: Future<number> = Mem.replace(asRef(lent<Future<number>>(ref(() => {
+	let current2: FutureType<number> = Future.ready(11);
+	let previous2: FutureType<number> = Mem.replace(asRef(lent<FutureType<number>>(ref(() => {
 		return current2;
-	}, (value: Future<number>) => {
+	}, (value: FutureType<number>) => {
 		current2 = value;
 	}))), Future.ready(22));
-	let firstContext: Context = Context.fromWaker(Waker.noop());
-	let secondContext: Context = Context.fromWaker(Waker.noop());
-	Mem.swapObjects(deref(lent<Context>(firstContext)), deref(lent<Context>(secondContext)));
+	let firstContext: ContextType = Context.fromWaker(Waker.noop());
+	let secondContext: ContextType = Context.fromWaker(Waker.noop());
+	Mem.swapObjects(deref(lent<ContextType>(firstContext)), deref(lent<ContextType>(secondContext)));
 	let v4!: Arguments;
-	const args7: [Poll<number>, Poll<number>] = [{ poll: (value: Future<number> | Ref<Future<number>>, right: Context, at?: Location) => {
+	const args7: [PollType<number>, PollType<number>] = [{ poll: (value: FutureType<number> | Ref<FutureType<number>>, right: ContextType, at?: LocationType) => {
 		return Future.Future.poll(value, deref(right), at);
 	} }.poll(ref(() => {
 		return previous2;
-	}, (value2: Future<number>) => {
+	}, (value2: FutureType<number>) => {
 		previous2 = value2;
-	}), firstContext, panicSite4), { poll: (value: Future<number> | Ref<Future<number>>, right: Context, at?: Location) => {
+	}), firstContext, panicSite4), { poll: (value: FutureType<number> | Ref<FutureType<number>>, right: ContextType, at?: LocationType) => {
 		return Future.Future.poll(value, deref(right), at);
 	} }.poll(ref(() => {
 		return current2;
-	}, (value3: Future<number>) => {
+	}, (value3: FutureType<number>) => {
 		current2 = value3;
-	}), secondContext, panicSite5)] satisfies [Poll<number>, Poll<number>];
+	}), secondContext, panicSite5)] satisfies [PollType<number>, PollType<number>];
 	const args8: Argument[] = [Fmt.arg(args7[0], Poll.Debug(I32.Debug).fmt), Fmt.arg(args7[1], Poll.Debug(I32.Debug).fmt)] satisfies Argument[];
 	v4 = Fmt.compose([
 		"",
@@ -1342,9 +1342,9 @@ function runtimeObjects(): undefined {
 }
 export function main(): undefined {
 	const _local: number = 5;
-	const boxed: RustString = RustString.from("boxed");
+	const boxed: RustStringType = RustString.from("boxed");
 	let v!: Arguments;
-	const args: [RustString] = [boxed] satisfies [RustString];
+	const args: [RustStringType] = [boxed] satisfies [RustStringType];
 	const args2: Argument[] = [Fmt.arg(args[0], RustString.Display.fmt)] satisfies Argument[];
 	v = Fmt.compose(["", "\n"], args2, [{
 		arg: 0,
@@ -1362,6 +1362,6 @@ export function main(): undefined {
 	runtimeObjects();
 	return;
 }
-export const impl0 = { fmt: (arg0: Built, arg1: Formatter) => {
+export const impl0 = { fmt: (arg0: Built, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt(arg0, arg1);
 } };

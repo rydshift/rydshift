@@ -6,6 +6,7 @@ use rydshift_ir::call::TraitId;
 
 use rydshift_ir::generics::{GenericParam, GenericParamKind, TraitRef};
 use rydshift_ir::item::{Impl, RequirementCaller, Trait};
+use rydshift_ir::std_item::hasher::BuildHasherMethod;
 use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
@@ -429,9 +430,16 @@ impl<'a> TsCodegen<'_, 'a> {
             } else {
                 call
             };
-            // A member that declares type parameters says what it returns: its record is
-            // often an argument of the call it makes, which leaves nothing to infer from.
-            let output = (!own_type_params.is_empty()).then(|| self.compile_type(&function.output));
+            // A member says what it returns: its record is often an argument of the call it makes,
+            // which leaves nothing to infer from, and JSR takes nothing exported by inference.
+            // Generic code holds what a `BuildHasher` makes as the runtime's hasher.
+            let makes_hasher = trait_ref.trait_id == TraitId::Std(StdTrait::BuildHasher)
+                && BuildHasherMethod::parse(&symbol.name) == Some(BuildHasherMethod::BuildHasher);
+            let output = Some(if makes_hasher {
+                self.runtime_type(RuntimeType::Hasher)
+            } else {
+                self.compile_type(&function.output)
+            });
             // A parameter that stands for a callable is one of its signature, as the function's.
             let type_params = self.callable_type_params(
                 &own_type_params,
@@ -485,6 +493,6 @@ impl<'a> TsCodegen<'_, 'a> {
             &mut properties,
             &mut getters,
         )?;
-        Some(self.js.object_with_getters(properties, getters))
+        Some(self.record_with_getters(trait_ref, properties, getters))
     }
 }

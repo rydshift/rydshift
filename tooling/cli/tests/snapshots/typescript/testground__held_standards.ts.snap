@@ -3,7 +3,7 @@ source: tooling/cli/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
 import { I32, U8, Usize, IntegerCrossing, RustString, Fmt, Dyn, Closure, print, Island, Vec, Mem, ok, err, unwrapSome, panicLiteral, unwinding, continued, continueUnwinding, Option, Result, Tuple, Range, deref, Rc, Weak, Cell, RefCell, OnceCell, BorrowRef, BorrowRefMut, Mutex, MutexGuard, RwLock, RwLockReadGuard, PoisonError, Discriminant, HashMap, BTreeMap, LinkedList, Reverse, AssertUnwindSafe, RangeTo, Iter, Layouts, Location, RandomState } from "@rydshift/mirror";
-import type { Arguments, Argument, ErasedIteratorRecord, Ref, SliceMut, SortLayout, ArrayIter } from "@rydshift/mirror";
+import type { DynType, OptionType, ResultType, Arguments, Argument, ErasedIteratorRecord, RangeType, Ref, RcType, WeakType, CellType, RefCellType, OnceCellType, BorrowRefType, BorrowRefMutType, MutexType, MutexGuardType, RwLockType, RwLockReadGuardType, PoisonErrorType, SliceMut, HashMapType, BTreeMapType, LinkedListType, RustStringType, ReverseType, AssertUnwindSafeType, RangeToType, RandomStateType, SortLayout, ArrayIter, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/testground/src/held_standards.rs", 25, 13);
 const panicSite1 = Location.at("tooling/testground/src/held_standards.rs", 34, 6);
 const stdSite0 = Location.librarySite("library/core/src/ops/function.rs", 79, 5);
@@ -53,7 +53,7 @@ const panicSite44 = Location.at("tooling/testground/src/held_standards.rs", 235,
 function dropGlue0(value: Noisy): void {
 	drop(value);
 }
-function dropGlue1<F>(value: Rc<F>, drop0?: (value: F) => void): void {
+function dropGlue1<F>(value: RcType<F>, drop0?: (value: F) => void): void {
 	if (Dyn.isWrappedRc(value)) {
 		Dyn.dropWrappedRc(value);
 	} else if (Rc.drop(value)) {
@@ -65,7 +65,7 @@ function dropGlue1<F>(value: Rc<F>, drop0?: (value: F) => void): void {
 		}
 	}
 }
-function dropGlue2<F>(value: Rc<F>, drop0?: (value: F) => void): void {
+function dropGlue2<F>(value: RcType<F>, drop0?: (value: F) => void): void {
 	if (Dyn.isWrappedRc(value)) {
 		Dyn.dropWrappedRc(value);
 	} else if (Rc.drop(value)) {
@@ -77,28 +77,28 @@ function dropGlue2<F>(value: Rc<F>, drop0?: (value: F) => void): void {
 		}
 	}
 }
-function dropGlue3<F>(value: Option<Rc<F>>, drop0?: (value: F) => void): void {
+function dropGlue3<F>(value: OptionType<RcType<F>>, drop0?: (value: F) => void): void {
 	if (value !== null) {
 		dropGlue2(value, drop0);
 	}
 }
-function dropGlue4(value: Rc<{
-	"call"(caller0?: Location, traitCaller?: Location): number;
+function dropGlue4(value: RcType<{
+	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>): void {
 	Rc.drop(value);
 }
-function dropGlue5(value: Rc<RefCell<{
-	"call"(caller0?: Location, traitCaller?: Location): number;
+function dropGlue5(value: RcType<RefCellType<{
+	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>>): void {
 	Rc.drop(value);
 }
-function dropGlue6<F>(value: PoisonError<MutexGuard<F>>, drop0?: (value: F) => void): void {
+function dropGlue6<F>(value: PoisonErrorType<MutexGuardType<F>>, drop0?: (value: F) => void): void {
 	MutexGuard.drop(PoisonError.intoInner(value));
 }
-function dropGlue7<F>(value: PoisonError<RwLockReadGuard<F>>, drop0?: (value: F) => void): void {
+function dropGlue7<F>(value: PoisonErrorType<RwLockReadGuardType<F>>, drop0?: (value: F) => void): void {
 	RwLockReadGuard.drop(PoisonError.intoInner(value));
 }
-function dropGlue8<F>(value: PoisonError<F>, drop0?: (value: F) => void): void {
+function dropGlue8<F>(value: PoisonErrorType<F>, drop0?: (value: F) => void): void {
 	{
 		const dropped = PoisonError.intoInner(value);
 		if (drop0 !== void 0) {
@@ -106,7 +106,7 @@ function dropGlue8<F>(value: PoisonError<F>, drop0?: (value: F) => void): void {
 		}
 	}
 }
-function dropGlue9<F>(value: RwLock<F>, drop0?: (value: F) => void): void {
+function dropGlue9<F>(value: RwLockType<F>, drop0?: (value: F) => void): void {
 	{
 		const dropped2 = RwLock.readValue(value);
 		if (drop0 !== void 0) {
@@ -114,7 +114,7 @@ function dropGlue9<F>(value: RwLock<F>, drop0?: (value: F) => void): void {
 		}
 	}
 }
-function dropGlue10<F>(value: PoisonError<F>, drop0?: (value: F) => void): void {
+function dropGlue10<F>(value: PoisonErrorType<F>, drop0?: (value: F) => void): void {
 	{
 		const dropped = PoisonError.intoInner(value);
 		if (drop0 !== void 0) {
@@ -122,8 +122,8 @@ function dropGlue10<F>(value: PoisonError<F>, drop0?: (value: F) => void): void 
 		}
 	}
 }
-function dropGlue11(value: PoisonError<MutexGuard<{
-	"call"(caller0?: Location, traitCaller?: Location): number;
+function dropGlue11(value: PoisonErrorType<MutexGuardType<{
+	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>>): void {
 	MutexGuard.drop(PoisonError.intoInner(value));
 }
@@ -134,7 +134,7 @@ function dropGlue12<F>(value: F[] | SliceMut<F>, drop0?: (value: F) => void): vo
 		}
 	});
 }
-function dropGlue13<F>(value: Result<F, RustString>, drop0?: (value: F) => void): void {
+function dropGlue13<F>(value: ResultType<F, RustStringType>, drop0?: (value: F) => void): void {
 	if (value.ok) {
 		{
 			const dropped = value.value;
@@ -144,7 +144,7 @@ function dropGlue13<F>(value: Result<F, RustString>, drop0?: (value: F) => void)
 		}
 	} else {}
 }
-function dropGlue14<F>(value: Range<F>, drop0?: (value: F) => void): void {
+function dropGlue14<F>(value: RangeType<F>, drop0?: (value: F) => void): void {
 	let failure!: unknown;
 	try {
 		{
@@ -170,7 +170,7 @@ function dropGlue14<F>(value: Range<F>, drop0?: (value: F) => void): void {
 		throw continueUnwinding(failure);
 	}
 }
-function dropGlue15<F>(value: RangeTo<F>, drop0?: (value: F) => void): void {
+function dropGlue15<F>(value: RangeToType<F>, drop0?: (value: F) => void): void {
 	{
 		const dropped = value.end;
 		if (drop0 !== void 0) {
@@ -178,7 +178,7 @@ function dropGlue15<F>(value: RangeTo<F>, drop0?: (value: F) => void): void {
 		}
 	}
 }
-function dropGlue16<F>(value: LinkedList<F>, drop0?: (value: F) => void): void {
+function dropGlue16<F>(value: LinkedListType<F>, drop0?: (value: F) => void): void {
 	Vec.dropEach(value, (element) => {
 		if (drop0 !== void 0) {
 			drop0(element);
@@ -193,7 +193,7 @@ function dropGlue17<F>(value: [number, F], drop0?: (value: F) => void): void {
 		}
 	}
 }
-function dropGlue18<F>(value: Option<F>, drop0?: (value: F) => void): void {
+function dropGlue18<F>(value: OptionType<F>, drop0?: (value: F) => void): void {
 	if (value !== null) {
 		{
 			const dropped = unwrapSome(value) as F;
@@ -225,12 +225,12 @@ export function drop(self: Noisy): undefined {
 	return;
 }
 function offset(base: number, by: number): {
-	"call"(caller0?: Location, traitCaller?: Location): number;
+	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"] {
 	return closureOf$[crate]_128958(base, by);
 }
 function noisy(label: number): {
-	"call"(caller0?: Location, traitCaller?: Location): number;
+	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"] {
 	const held: Noisy = { 0: label } satisfies Noisy;
 	{
@@ -251,8 +251,8 @@ function noisy(label: number): {
 	}
 }
 function sharedCall<F extends {
-	"call"(caller0?: Location, traitCaller?: Location): number;
-}["call"]>(shared: Rc<F>, drop0?: (value: F) => void): [number, number | bigint] {
+	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
+}["call"]>(shared: RcType<F>, drop0?: (value: F) => void): [number, number | bigint] {
 	{
 		let unwound = false;
 		try {
@@ -271,8 +271,8 @@ function sharedCall<F extends {
 	}
 }
 function sharedBack<F extends {
-	"call"(caller0?: Location, traitCaller?: Location): number;
-}["call"]>(function_: F, drop0?: (value: F) => void): Rc<F> {
+	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
+}["call"]>(function_: F, drop0?: (value: F) => void): RcType<F> {
 	let live = true;
 	{
 		let unwound = false;
@@ -301,18 +301,18 @@ function sharedBack<F extends {
 	}
 }
 function replacedInCell<F extends {
-	"call"(caller0?: Location, traitCaller?: Location): number;
-}["call"]>(cell2: Rc<RefCell<F>>, with_: F, drop0?: (value: F) => void): number {
+	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
+}["call"]>(cell2: RcType<RefCellType<F>>, with_: F, drop0?: (value: F) => void): number {
 	let live = true;
 	{
 		let unwound4 = false;
 		try {
 			let v!: number;
-			let tmp!: BorrowRef<F> | undefined;
+			let tmp!: BorrowRefType<F> | undefined;
 			{
 				let unwound = false;
 				try {
-					const t: BorrowRef<F> = RefCell.borrow(cell2.value, panicSite2);
+					const t: BorrowRefType<F> = RefCell.borrow(cell2.value, panicSite2);
 					tmp = t;
 					v = t.v(panicSite3, Location.stdAt(stdSite0));
 				} catch (thrown) {
@@ -332,7 +332,7 @@ function replacedInCell<F extends {
 				}
 			}
 			const before: number = v;
-			let tmp2!: BorrowRefMut<F> | undefined;
+			let tmp2!: BorrowRefMutType<F> | undefined;
 			{
 				let unwound3 = false;
 				try {
@@ -341,7 +341,7 @@ function replacedInCell<F extends {
 					{
 						let unwound2 = false;
 						try {
-							const t2: BorrowRefMut<F> = RefCell.borrowMut(cell2.value, panicSite4);
+							const t2: BorrowRefMutType<F> = RefCell.borrowMut(cell2.value, panicSite4);
 							tmp2 = t2;
 							live2 = false;
 							const old: F = Mem.replaceThrough(t2, with_);
@@ -407,17 +407,17 @@ function replacedInCell<F extends {
 	}
 }
 function upgraded<F extends {
-	"call"(caller0?: Location, traitCaller?: Location): number;
-}["call"]>(weak: Weak<F>, drop0?: (value: F) => void): Option<number> {
-	const held: Option<Rc<F>> = Weak.upgrade(weak);
+	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
+}["call"]>(weak: WeakType<F>, drop0?: (value: F) => void): OptionType<number> {
+	const held: OptionType<RcType<F>> = Weak.upgrade(weak);
 	let s!: {
-		"call"(arg0: Rc<F>, caller0?: Location, traitCaller?: Location): number;
+		"call"(arg0: RcType<F>, caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"];
 	let live = true;
 	{
 		let unwound2 = false;
 		try {
-			s = (function_: Rc<F>): number => {
+			s = (function_: RcType<F>): number => {
 				{
 					let unwound = false;
 					try {
@@ -455,29 +455,29 @@ function upgraded<F extends {
 	return Option.map(held, s);
 }
 function swapped<F extends {
-	"call"(caller0?: Location, traitCaller?: Location): number;
-}["call"]>(cell2: Cell<F>, with_: F, dictionary2: {
+	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
+}["call"]>(cell2: CellType<F>, with_: F, dictionary2: {
 	readonly clone: (value: F) => F;
 }, dictionary3: {
-	readonly clone: (value: F, at?: Location) => F;
+	readonly clone: (value: F, at?: LocationType) => F;
 } & {
-	"cloneFrom"?(target: F | Ref<F>, source: F, at?: Location): undefined;
+	"cloneFrom"?(target: F | Ref<F>, source: F, at?: LocationType): undefined;
 }): number {
 	return Cell.replace(cell2, dictionary2.clone(with_))(panicSite7, Location.stdAt(stdSite0));
 }
 function initialized<F extends {
-	"call"(caller0?: Location, traitCaller?: Location): number;
-}["call"]>(cell2: OnceCell<F>, function_: F, drop0?: (value: F) => void): number {
+	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
+}["call"]>(cell2: OnceCellType<F>, function_: F, drop0?: (value: F) => void): number {
 	let live = true;
 	{
 		let unwound2 = false;
 		try {
-			const s: OnceCell<F> = cell2;
+			const s: OnceCellType<F> = cell2;
 			live = false;
 			const function_2: F = function_;
 			let owned = true;
 			const closure: {
-				"call"(caller0?: Location, traitCaller?: Location): F;
+				"call"(caller0?: LocationType, traitCaller?: LocationType): F;
 			}["call"] = Closure.owning((): F => {
 				owned = false;
 				return function_2;
@@ -493,7 +493,7 @@ function initialized<F extends {
 				let unwound = false;
 				try {
 					v = OnceCell.getOrInit(s, closure, drop0, (value: {
-						"call"(caller0?: Location, traitCaller?: Location): F;
+						"call"(caller0?: LocationType, traitCaller?: LocationType): F;
 					}["call"]): void => {
 						Closure.drop(value);
 					});
@@ -533,17 +533,17 @@ function initialized<F extends {
 }
 function pointers(): undefined {
 	const base: number = 10;
-	const shared: Rc<{
-		"call"(caller0?: Location, traitCaller?: Location): number;
+	const shared: RcType<{
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]> = Rc.new(noisy(1));
 	let live = true;
 	{
 		let unwound8 = false;
 		try {
-			const other: Rc<{
-				"call"(caller0?: Location, traitCaller?: Location): number;
+			const other: RcType<{
+				"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 			}["call"]> = Rc.Clone<{
-				"call"(caller0?: Location, traitCaller?: Location): number;
+				"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 			}["call"]>().clone(shared);
 			let live2 = true;
 			{
@@ -552,7 +552,7 @@ function pointers(): undefined {
 					let v!: Arguments;
 					live = false;
 					const args: [[number, number | bigint]] = [sharedCall<{
-						"call"(caller0?: Location, traitCaller?: Location): number;
+						"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 					}["call"]>(shared)] satisfies [[number, number | bigint]];
 					const args2: Argument[] = [Fmt.arg(args[0], Tuple.Debug<[number, number | bigint]>([I32.Debug, Usize.Debug]).fmt)] satisfies Argument[];
 					v = Fmt.compose(["", "\n"], args2, [{
@@ -584,18 +584,18 @@ function pointers(): undefined {
 					print(v2);
 					live2 = false;
 					dropGlue4(other);
-					const back: Rc<{
-						"call"(caller0?: Location, traitCaller?: Location): number;
+					const back: RcType<{
+						"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 					}["call"]> = sharedBack<{
-						"call"(caller0?: Location, traitCaller?: Location): number;
+						"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 					}["call"]>(offset(base, 2));
 					{
 						let unwound6 = false;
 						try {
-							const again: Rc<{
-								"call"(caller0?: Location, traitCaller?: Location): number;
+							const again: RcType<{
+								"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 							}["call"]> = Rc.Clone<{
-								"call"(caller0?: Location, traitCaller?: Location): number;
+								"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 							}["call"]>().clone(back);
 							{
 								let unwound5 = false;
@@ -629,15 +629,15 @@ function pointers(): undefined {
 										debugHex: null
 									}]);
 									print(v3);
-									const cell2: Rc<RefCell<{
-										"call"(caller0?: Location, traitCaller?: Location): number;
+									const cell2: RcType<RefCellType<{
+										"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 									}["call"]>> = Rc.new(RefCell.new(offset(base, 3)));
 									{
 										let unwound4 = false;
 										try {
 											let v4!: Arguments;
 											const args7: [number] = [replacedInCell<{
-												"call"(caller0?: Location, traitCaller?: Location): number;
+												"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 											}["call"]>(cell2, offset(base, 4))] satisfies [number];
 											const args8: Argument[] = [Fmt.arg(args7[0], I32.Display.fmt)] satisfies Argument[];
 											v4 = Fmt.compose(["", "\n"], args8, [{
@@ -652,15 +652,15 @@ function pointers(): undefined {
 												debugHex: null
 											}]);
 											print(v4);
-											let tmp!: BorrowRef<{
-												"call"(caller0?: Location, traitCaller?: Location): number;
+											let tmp!: BorrowRefType<{
+												"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 											}["call"]> | undefined;
 											{
 												let unwound = false;
 												try {
 													let v5!: Arguments;
-													const t: BorrowRef<{
-														"call"(caller0?: Location, traitCaller?: Location): number;
+													const t: BorrowRefType<{
+														"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 													}["call"]> = RefCell.borrow(cell2.value, panicSite11);
 													tmp = t;
 													const args9: [number] = [t.v(panicSite12, Location.stdAt(stdSite0))] satisfies [number];
@@ -693,23 +693,23 @@ function pointers(): undefined {
 													}
 												}
 											}
-											const strong: Rc<{
-												"call"(caller0?: Location, traitCaller?: Location): number;
+											const strong: RcType<{
+												"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 											}["call"]> = Rc.new(offset(base, 5));
 											let live3 = true;
 											{
 												let unwound3 = false;
 												try {
-													const weak: Weak<{
-														"call"(caller0?: Location, traitCaller?: Location): number;
+													const weak: WeakType<{
+														"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 													}["call"]> = Rc.downgrade(strong);
 													{
 														let unwound2 = false;
 														try {
 															let v6!: Arguments;
-															const args11: [Option<number>] = [upgraded<{
-																"call"(caller0?: Location, traitCaller?: Location): number;
-															}["call"]>(weak)] satisfies [Option<number>];
+															const args11: [OptionType<number>] = [upgraded<{
+																"call"(caller0?: LocationType, traitCaller?: LocationType): number;
+															}["call"]>(weak)] satisfies [OptionType<number>];
 															const args12: Argument[] = [Fmt.arg(args11[0], Option.Debug(I32.Debug).fmt)] satisfies Argument[];
 															v6 = Fmt.compose(["", "\n"], args12, [{
 																arg: 0,
@@ -726,9 +726,9 @@ function pointers(): undefined {
 															live3 = false;
 															dropGlue4(strong);
 															let v7!: Arguments;
-															const args13: [Option<number>] = [upgraded<{
-																"call"(caller0?: Location, traitCaller?: Location): number;
-															}["call"]>(weak)] satisfies [Option<number>];
+															const args13: [OptionType<number>] = [upgraded<{
+																"call"(caller0?: LocationType, traitCaller?: LocationType): number;
+															}["call"]>(weak)] satisfies [OptionType<number>];
 															const args14: Argument[] = [Fmt.arg(args13[0], Option.Debug(I32.Debug).fmt)] satisfies Argument[];
 															v7 = Fmt.compose(["", "\n"], args14, [{
 																arg: 0,
@@ -742,16 +742,16 @@ function pointers(): undefined {
 																debugHex: null
 															}]);
 															print(v7);
-															const copied: Cell<{
-																"call"(caller0?: Location, traitCaller?: Location): number;
+															const copied: CellType<{
+																"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 															}["call"]> = Cell.new(offset(base, 6));
 															let v8!: Arguments;
 															const args15: [number, number] = [swapped<{
-																"call"(caller0?: Location, traitCaller?: Location): number;
+																"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 															}["call"]>(copied, offset(base, 7), Closure.cloneShared<{
-																"call"(caller0?: Location, traitCaller?: Location): number;
+																"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 															}["call"]>(), Closure.cloneShared<{
-																"call"(caller0?: Location, traitCaller?: Location): number;
+																"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 															}["call"]>()), Cell.get(copied)(panicSite13, Location.stdAt(stdSite0))] satisfies [number, number];
 															const args16: Argument[] = [Fmt.arg(args15[0], I32.Display.fmt), Fmt.arg(args15[1], I32.Display.fmt)] satisfies Argument[];
 															v8 = Fmt.compose([
@@ -780,14 +780,14 @@ function pointers(): undefined {
 																debugHex: null
 															}]);
 															print(v8);
-															const once: OnceCell<{
-																"call"(caller0?: Location, traitCaller?: Location): number;
-															}["call"]> = OnceCell.new() satisfies OnceCell<{
-																"call"(caller0?: Location, traitCaller?: Location): number;
+															const once: OnceCellType<{
+																"call"(caller0?: LocationType, traitCaller?: LocationType): number;
+															}["call"]> = OnceCell.new() satisfies OnceCellType<{
+																"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 															}["call"]>;
 															let v9!: Arguments;
 															const args17: [number] = [initialized<{
-																"call"(caller0?: Location, traitCaller?: Location): number;
+																"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 															}["call"]>(once, offset(base, 8))] satisfies [number];
 															const args18: Argument[] = [Fmt.arg(args17[0], I32.Display.fmt)] satisfies Argument[];
 															v9 = Fmt.compose(["", "\n"], args18, [{
@@ -804,7 +804,7 @@ function pointers(): undefined {
 															print(v9);
 															let v10!: Arguments;
 															const args19: [number] = [initialized<{
-																"call"(caller0?: Location, traitCaller?: Location): number;
+																"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 															}["call"]>(once, offset(base, 9))] satisfies [number];
 															const args20: Argument[] = [Fmt.arg(args19[0], I32.Display.fmt)] satisfies Argument[];
 															v10 = Fmt.compose(["", "\n"], args20, [{
@@ -918,14 +918,14 @@ function pointers(): undefined {
 	}
 }
 function locked<F extends {
-	"call"(caller0?: Location, traitCaller?: Location): number;
-}["call"]>(lock: Mutex<F>, with_: F, drop0?: (value: F) => void): number {
+	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
+}["call"]>(lock: MutexType<F>, with_: F, drop0?: (value: F) => void): number {
 	let live = true;
 	{
 		let unwound3 = false;
 		try {
-			const operand: Result<MutexGuard<F>, PoisonError<MutexGuard<F>>> = Mutex.lock(lock);
-			let v!: MutexGuard<F>;
+			const operand: ResultType<MutexGuardType<F>, PoisonErrorType<MutexGuardType<F>>> = Mutex.lock(lock);
+			let v!: MutexGuardType<F>;
 			{
 				let unwound = false;
 				try {
@@ -946,7 +946,7 @@ function locked<F extends {
 					}
 				}
 			}
-			let guard: MutexGuard<F> = v;
+			let guard: MutexGuardType<F> = v;
 			{
 				let unwound2 = false;
 				try {
@@ -991,19 +991,19 @@ function locked<F extends {
 	}
 }
 function readBoth<F extends {
-	"call"(caller0?: Location, traitCaller?: Location): number;
-}["call"]>(lock: RwLock<F>, drop0?: (value: F) => void): number {
+	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
+}["call"]>(lock: RwLockType<F>, drop0?: (value: F) => void): number {
 	let live = true;
 	{
 		let unwound5 = false;
 		try {
 			let v2!: number;
-			let tmp!: RwLockReadGuard<F> | undefined;
+			let tmp!: RwLockReadGuardType<F> | undefined;
 			{
 				let unwound2 = false;
 				try {
-					const operand: Result<RwLockReadGuard<F>, PoisonError<RwLockReadGuard<F>>> = RwLock.read(lock);
-					let v!: RwLockReadGuard<F>;
+					const operand: ResultType<RwLockReadGuardType<F>, PoisonErrorType<RwLockReadGuardType<F>>> = RwLock.read(lock);
+					let v!: RwLockReadGuardType<F>;
 					{
 						let unwound = false;
 						try {
@@ -1024,7 +1024,7 @@ function readBoth<F extends {
 							}
 						}
 					}
-					const t: RwLockReadGuard<F> = v;
+					const t: RwLockReadGuardType<F> = v;
 					tmp = t;
 					v2 = t.v(panicSite17, Location.stdAt(stdSite0));
 				} catch (thrown2) {
@@ -1050,7 +1050,7 @@ function readBoth<F extends {
 				try {
 					const s: number = first;
 					live = false;
-					const operand2: Result<F, PoisonError<F>> = RwLock.intoInner(lock);
+					const operand2: ResultType<F, PoisonErrorType<F>> = RwLock.intoInner(lock);
 					let v3!: F;
 					{
 						let unwound3 = false;
@@ -1113,8 +1113,8 @@ function readBoth<F extends {
 	}
 }
 function poisoned<F extends {
-	"call"(caller0?: Location, traitCaller?: Location): number;
-}["call"]>(error: PoisonError<F>, drop0?: (value: F) => void): number {
+	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
+}["call"]>(error: PoisonErrorType<F>, drop0?: (value: F) => void): number {
 	let live = true;
 	{
 		let unwound2 = false;
@@ -1165,13 +1165,13 @@ function poisoned<F extends {
 	}
 }
 function keptManually<F extends {
-	"call"(caller0?: Location, traitCaller?: Location): number;
+	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(held: F, drop0?: (value: F) => void): number {
 	return held(panicSite22, Location.stdAt(stdSite0));
 }
 function asserted<F extends {
-	"call"(caller0?: Location, traitCaller?: Location): number;
-}["call"]>(held: AssertUnwindSafe<F>, drop0?: (value: F) => void): number {
+	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
+}["call"]>(held: AssertUnwindSafeType<F>, drop0?: (value: F) => void): number {
 	{
 		let unwound = false;
 		try {
@@ -1200,8 +1200,8 @@ function asserted<F extends {
 	}
 }
 function reversed<F extends {
-	"call"(caller0?: Location, traitCaller?: Location): number;
-}["call"]>(held: Reverse<F>, drop0?: (value: F) => void): number {
+	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
+}["call"]>(held: ReverseType<F>, drop0?: (value: F) => void): number {
 	{
 		let unwound = false;
 		try {
@@ -1231,12 +1231,12 @@ function reversed<F extends {
 }
 function locks(): undefined {
 	const base: number = 20;
-	const lock: Mutex<{
-		"call"(caller0?: Location, traitCaller?: Location): number;
+	const lock: MutexType<{
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]> = Mutex.new(offset(base, 1));
 	let v!: Arguments;
 	const args: [number] = [locked<{
-		"call"(caller0?: Location, traitCaller?: Location): number;
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>(lock, offset(base, 2))] satisfies [number];
 	const args2: Argument[] = [Fmt.arg(args[0], I32.Display.fmt)] satisfies Argument[];
 	v = Fmt.compose(["", "\n"], args2, [{
@@ -1251,20 +1251,20 @@ function locks(): undefined {
 		debugHex: null
 	}]);
 	print(v);
-	let tmp!: MutexGuard<{
-		"call"(caller0?: Location, traitCaller?: Location): number;
+	let tmp!: MutexGuardType<{
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]> | undefined;
 	{
 		let unwound2 = false;
 		try {
 			let v2!: Arguments;
-			const operand: Result<MutexGuard<{
-				"call"(caller0?: Location, traitCaller?: Location): number;
-			}["call"]>, PoisonError<MutexGuard<{
-				"call"(caller0?: Location, traitCaller?: Location): number;
+			const operand: ResultType<MutexGuardType<{
+				"call"(caller0?: LocationType, traitCaller?: LocationType): number;
+			}["call"]>, PoisonErrorType<MutexGuardType<{
+				"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 			}["call"]>>> = Mutex.lock(lock);
-			let v3!: MutexGuard<{
-				"call"(caller0?: Location, traitCaller?: Location): number;
+			let v3!: MutexGuardType<{
+				"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 			}["call"]>;
 			{
 				let unwound = false;
@@ -1286,8 +1286,8 @@ function locks(): undefined {
 					}
 				}
 			}
-			const t: MutexGuard<{
-				"call"(caller0?: Location, traitCaller?: Location): number;
+			const t: MutexGuardType<{
+				"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 			}["call"]> = v3;
 			tmp = t;
 			const args3: [number] = [t.v(panicSite26, Location.stdAt(stdSite0))] satisfies [number];
@@ -1322,7 +1322,7 @@ function locks(): undefined {
 	}
 	let v4!: Arguments;
 	const args5: [number] = [readBoth<{
-		"call"(caller0?: Location, traitCaller?: Location): number;
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>(RwLock.new(offset(base, 3)))] satisfies [number];
 	const args6: Argument[] = [Fmt.arg(args5[0], I32.Display.fmt)] satisfies Argument[];
 	v4 = Fmt.compose(["", "\n"], args6, [{
@@ -1339,7 +1339,7 @@ function locks(): undefined {
 	print(v4);
 	let v5!: Arguments;
 	const args7: [number] = [poisoned<{
-		"call"(caller0?: Location, traitCaller?: Location): number;
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>(PoisonError.new(offset(base, 4)))] satisfies [number];
 	const args8: Argument[] = [Fmt.arg(args7[0], I32.Display.fmt)] satisfies Argument[];
 	v5 = Fmt.compose(["", "\n"], args8, [{
@@ -1356,7 +1356,7 @@ function locks(): undefined {
 	print(v5);
 	let v6!: Arguments;
 	const args9: [number] = [keptManually<{
-		"call"(caller0?: Location, traitCaller?: Location): number;
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>(noisy(5))] satisfies [number];
 	const args10: Argument[] = [Fmt.arg(args9[0], I32.Display.fmt)] satisfies Argument[];
 	v6 = Fmt.compose(["", "\n"], args10, [{
@@ -1373,7 +1373,7 @@ function locks(): undefined {
 	print(v6);
 	let v7!: Arguments;
 	const args11: [number] = [asserted<{
-		"call"(caller0?: Location, traitCaller?: Location): number;
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>(AssertUnwindSafe.new(noisy(6)))] satisfies [number];
 	const args12: Argument[] = [Fmt.arg(args11[0], I32.Display.fmt)] satisfies Argument[];
 	v7 = Fmt.compose(["", "\n"], args12, [{
@@ -1390,7 +1390,7 @@ function locks(): undefined {
 	print(v7);
 	let v8!: Arguments;
 	const args13: [number] = [reversed<{
-		"call"(caller0?: Location, traitCaller?: Location): number;
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>(Reverse.new(offset(base, 7)))] satisfies [number];
 	const args14: Argument[] = [Fmt.arg(args13[0], I32.Display.fmt)] satisfies Argument[];
 	v8 = Fmt.compose(["", "\n"], args14, [{
@@ -1408,7 +1408,7 @@ function locks(): undefined {
 	return;
 }
 function boxedSlice<F extends {
-	"call"(caller0?: Location, traitCaller?: Location): number;
+	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(functions: F[], drop0?: (value: F) => void): number {
 	{
 		let unwound = false;
@@ -1430,11 +1430,11 @@ function boxedSlice<F extends {
 	}
 }
 function boxedBack<F extends {
-	"call"(caller0?: Location, traitCaller?: Location): number;
+	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(function_: F, dictionary2: {
-	readonly clone: (value: F, at?: Location) => F;
+	readonly clone: (value: F, at?: LocationType) => F;
 } & {
-	"cloneFrom"?(target: F | Ref<F>, source: F, at?: Location): undefined;
+	"cloneFrom"?(target: F | Ref<F>, source: F, at?: LocationType): undefined;
 }, layout0: SortLayout | undefined, drop0?: (value: F) => void): F[] {
 	let live = true;
 	{
@@ -1466,7 +1466,7 @@ function boxedBack<F extends {
 	}
 }
 function pinned<F extends {
-	"call"(caller0?: Location, traitCaller?: Location): number;
+	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(function_: F, drop0?: (value: F) => void): number {
 	{
 		let unwound = false;
@@ -1490,8 +1490,8 @@ function pinned<F extends {
 	}
 }
 function resultCall<F extends {
-	"call"(caller0?: Location, traitCaller?: Location): number;
-}["call"]>(result: Result<F, RustString>, drop0?: (value: F) => void): number {
+	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
+}["call"]>(result: ResultType<F, RustStringType>, drop0?: (value: F) => void): number {
 	let moved = false;
 	{
 		let unwound2 = false;
@@ -1522,7 +1522,7 @@ function resultCall<F extends {
 					}
 				}
 			}
-			let message!: RustString;
+			let message!: RustStringType;
 			if (!matched && true && !result.ok && (message = result.error, true)) {
 				matched = true;
 				return I32.cast(IntegerCrossing.wideHybrid(RustString.len(message)), "usize");
@@ -1564,8 +1564,8 @@ function resultCall<F extends {
 	}
 }
 function resultBack<F extends {
-	"call"(caller0?: Location, traitCaller?: Location): number;
-}["call"]>(function_: F, ok2: boolean, drop0?: (value: F) => void): Result<F, F> {
+	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
+}["call"]>(function_: F, ok2: boolean, drop0?: (value: F) => void): ResultType<F, F> {
 	let live = true;
 	{
 		let unwound = false;
@@ -1599,8 +1599,8 @@ function resultBack<F extends {
 	}
 }
 function rangeBoth<F extends {
-	"call"(caller0?: Location, traitCaller?: Location): number;
-}["call"]>(range: Range<F>, drop0?: (value: F) => void): number {
+	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
+}["call"]>(range: RangeType<F>, drop0?: (value: F) => void): number {
 	{
 		let unwound = false;
 		try {
@@ -1619,8 +1619,8 @@ function rangeBoth<F extends {
 	}
 }
 function rangeEnd<F extends {
-	"call"(caller0?: Location, traitCaller?: Location): number;
-}["call"]>(range: RangeTo<F>, drop0?: (value: F) => void): number {
+	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
+}["call"]>(range: RangeToType<F>, drop0?: (value: F) => void): number {
 	{
 		let unwound = false;
 		try {
@@ -1639,8 +1639,8 @@ function rangeEnd<F extends {
 	}
 }
 function listed<F extends {
-	"call"(caller0?: Location, traitCaller?: Location): number;
-}["call"]>(functions: LinkedList<F>, drop0?: (value: F) => void): number[] {
+	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
+}["call"]>(functions: LinkedListType<F>, drop0?: (value: F) => void): number[] {
 	{
 		let unwound = false;
 		try {
@@ -1669,12 +1669,12 @@ function listed<F extends {
 	}
 }
 function mappedBack<F extends {
-	"call"(caller0?: Location, traitCaller?: Location): number;
+	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(function_: F, dictionary2: {
-	readonly clone: (value: F, at?: Location) => F;
+	readonly clone: (value: F, at?: LocationType) => F;
 } & {
-	"cloneFrom"?(target: F | Ref<F>, source: F, at?: Location): undefined;
-}, layout0: SortLayout, drop0?: (value: F) => void): BTreeMap<number, F> {
+	"cloneFrom"?(target: F | Ref<F>, source: F, at?: LocationType): undefined;
+}, layout0: SortLayout, drop0?: (value: F) => void): BTreeMapType<number, F> {
 	let live = true;
 	{
 		let unwound2 = false;
@@ -1738,8 +1738,8 @@ function mappedBack<F extends {
 	}
 }
 function hashed<F extends {
-	"call"(caller0?: Location, traitCaller?: Location): number;
-}["call"]>(functions: HashMap<number, F, RandomState>, drop0?: (value: F) => void): number {
+	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
+}["call"]>(functions: HashMapType<number, F, RandomStateType>, drop0?: (value: F) => void): number {
 	return Option.mapOr(HashMap.getBorrowed(functions, 1, { borrow: (value: number) => {
 		return value;
 	} }, U8.Hash, {
@@ -1753,9 +1753,9 @@ function holders(): undefined {
 	const base: number = 30;
 	let v!: Arguments;
 	const args: [number] = [boxedSlice<{
-		"call"(caller0?: Location, traitCaller?: Location): number;
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>(Vec.made([offset(base, 1), offset(base, 2)] satisfies {
-		"call"(caller0?: Location, traitCaller?: Location): number;
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"][], {
 		size: 8,
 		align: 4,
@@ -1779,11 +1779,11 @@ function holders(): undefined {
 	}]);
 	print(v);
 	const back: {
-		"call"(caller0?: Location, traitCaller?: Location): number;
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"][] = boxedBack<{
-		"call"(caller0?: Location, traitCaller?: Location): number;
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>(offset(base, 3), Closure.cloneShared<{
-		"call"(caller0?: Location, traitCaller?: Location): number;
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>(), {
 		size: 8,
 		align: 4,
@@ -1795,7 +1795,7 @@ function holders(): undefined {
 	});
 	let v2!: Arguments;
 	const args3: [number[]] = [Iter.collectVec(Iter.map(Vec.iter(back), (function_: {
-		"call"(caller0?: Location, traitCaller?: Location): number;
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]): number => {
 		return function_(panicSite37, Location.stdAt(stdSite0));
 	}), void 0, {
@@ -1822,7 +1822,7 @@ function holders(): undefined {
 	print(v2);
 	let v3!: Arguments;
 	const args5: [number] = [pinned<{
-		"call"(caller0?: Location, traitCaller?: Location): number;
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>(noisy(4))] satisfies [number];
 	const args6: Argument[] = [Fmt.arg(args5[0], I32.Display.fmt)] satisfies Argument[];
 	v3 = Fmt.compose(["", "\n"], args6, [{
@@ -1839,9 +1839,9 @@ function holders(): undefined {
 	print(v3);
 	let v4!: Arguments;
 	const args7: [number, number] = [resultCall<{
-		"call"(caller0?: Location, traitCaller?: Location): number;
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>(ok(offset(base, 5))), resultCall<{
-		"call"(caller0?: Location, traitCaller?: Location): number;
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>(err(RustString.from("four")))] satisfies [number, number];
 	const args8: Argument[] = [Fmt.arg(args7[0], I32.Display.fmt), Fmt.arg(args7[1], I32.Display.fmt)] satisfies Argument[];
 	v4 = Fmt.compose([
@@ -1870,16 +1870,16 @@ function holders(): undefined {
 		debugHex: null
 	}]);
 	print(v4);
-	let patternValue: Result<{
-		"call"(caller0?: Location, traitCaller?: Location): number;
+	let patternValue: ResultType<{
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"], {
-		"call"(caller0?: Location, traitCaller?: Location): number;
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]> = resultBack<{
-		"call"(caller0?: Location, traitCaller?: Location): number;
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>(offset(base, 6), false);
 	let matched: boolean = false;
 	let function_2!: {
-		"call"(caller0?: Location, traitCaller?: Location): number;
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"];
 	if (!matched && true && patternValue.ok && (function_2 = patternValue.value, true)) {
 		matched = true;
@@ -1900,7 +1900,7 @@ function holders(): undefined {
 		print(v5);
 	}
 	let function_3!: {
-		"call"(caller0?: Location, traitCaller?: Location): number;
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"];
 	if (!matched && true && !patternValue.ok && (function_3 = patternValue.error, true)) {
 		matched = true;
@@ -1925,9 +1925,9 @@ function holders(): undefined {
 	}
 	let v7!: Arguments;
 	const args13: [number] = [rangeBoth<{
-		"call"(caller0?: Location, traitCaller?: Location): number;
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>(Range.bounds<{
-		"call"(caller0?: Location, traitCaller?: Location): number;
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>(offset(base, 7), offset(base, 8)))] satisfies [number];
 	const args14: Argument[] = [Fmt.arg(args13[0], I32.Display.fmt)] satisfies Argument[];
 	v7 = Fmt.compose(["", "\n"], args14, [{
@@ -1944,7 +1944,7 @@ function holders(): undefined {
 	print(v7);
 	let v8!: Arguments;
 	const args15: [number] = [rangeEnd<{
-		"call"(caller0?: Location, traitCaller?: Location): number;
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>(RangeTo.new(offset(base, 9)))] satisfies [number];
 	const args16: Argument[] = [Fmt.arg(args15[0], I32.Display.fmt)] satisfies Argument[];
 	v8 = Fmt.compose(["", "\n"], args16, [{
@@ -1961,9 +1961,9 @@ function holders(): undefined {
 	print(v8);
 	let v9!: Arguments;
 	const args17: [number[]] = [listed<{
-		"call"(caller0?: Location, traitCaller?: Location): number;
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>(LinkedList.from([offset(base, 1), offset(base, 2)] satisfies {
-		"call"(caller0?: Location, traitCaller?: Location): number;
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"][]))] satisfies [number[]];
 	const args18: Argument[] = [Fmt.arg(args17[0], Vec.Debug(I32.Debug).fmt)] satisfies Argument[];
 	v9 = Fmt.compose(["", "\n"], args18, [{
@@ -1978,12 +1978,12 @@ function holders(): undefined {
 		debugHex: null
 	}]);
 	print(v9);
-	const ordered: BTreeMap<number, {
-		"call"(caller0?: Location, traitCaller?: Location): number;
+	const ordered: BTreeMapType<number, {
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]> = mappedBack<{
-		"call"(caller0?: Location, traitCaller?: Location): number;
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>(offset(base, 3), Closure.cloneShared<{
-		"call"(caller0?: Location, traitCaller?: Location): number;
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>(), {
 		size: 8,
 		align: 4,
@@ -1995,11 +1995,11 @@ function holders(): undefined {
 	});
 	let v10!: Arguments;
 	const args19: [[number, number][]] = [Iter.collectVec(Iter.map(BTreeMap.iter(ordered), (parameter: [number, {
-		"call"(caller0?: Location, traitCaller?: Location): number;
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]]): [number, number] => {
 		let key!: number;
 		let function_4!: {
-			"call"(caller0?: Location, traitCaller?: Location): number;
+			"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 		}["call"];
 		const patternValue2 = parameter;
 		true && (key = patternValue2[0], true) && (function_4 = patternValue2[1], true);
@@ -2028,11 +2028,11 @@ function holders(): undefined {
 	print(v10);
 	let v11!: Arguments;
 	const args21: [number] = [hashed<{
-		"call"(caller0?: Location, traitCaller?: Location): number;
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>(HashMap.from([[1, offset(base, 4)] satisfies [number, {
-		"call"(caller0?: Location, traitCaller?: Location): number;
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]]] satisfies [number, {
-		"call"(caller0?: Location, traitCaller?: Location): number;
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]][], U8.Hash, {
 		...U8.PartialEq,
 		isEq: true
@@ -2061,8 +2061,8 @@ function holders(): undefined {
 	return;
 }
 function boxedIterator<F extends {
-	"call"(caller0?: Location, traitCaller?: Location): number;
-}["call"]>(functions: Dyn<ErasedIteratorRecord<F, number | bigint> & {
+	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
+}["call"]>(functions: DynType<ErasedIteratorRecord<F, number | bigint> & {
 	readonly Iterator: ErasedIteratorRecord<F, number | bigint>;
 } & {
 	[Dyn.DROP_GLUE]?(value: unknown): void;
@@ -2074,7 +2074,7 @@ function boxedIterator<F extends {
 		let unwound3 = false;
 		try {
 			live = false;
-			const held: Dyn<ErasedIteratorRecord<F, number | bigint> & {
+			const held: DynType<ErasedIteratorRecord<F, number | bigint> & {
 				readonly Iterator: ErasedIteratorRecord<F, number | bigint>;
 			} & {
 				[Dyn.DROP_GLUE]?(value: unknown): void;
@@ -2082,7 +2082,7 @@ function boxedIterator<F extends {
 				readonly [Dyn.PLACED]?: boolean;
 			}> = functions;
 			let s!: {
-				"call"(arg0: F, caller0?: Location, traitCaller?: Location): number;
+				"call"(arg0: F, caller0?: LocationType, traitCaller?: LocationType): number;
 			}["call"];
 			let live2 = true;
 			{
@@ -2127,7 +2127,7 @@ function boxedIterator<F extends {
 					}
 				}
 			}
-			const dyn: Dyn<ErasedIteratorRecord<F, number | bigint> & {
+			const dyn: DynType<ErasedIteratorRecord<F, number | bigint> & {
 				readonly Iterator: ErasedIteratorRecord<F, number | bigint>;
 			} & {
 				[Dyn.DROP_GLUE]?(value: unknown): void;
@@ -2153,25 +2153,25 @@ function boxedIterator<F extends {
 	}
 }
 function steppedObject<F extends {
-	"call"(caller0?: Location, traitCaller?: Location): number;
-}["call"]>(functions: Dyn<ErasedIteratorRecord<F, number | bigint> & {
+	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
+}["call"]>(functions: DynType<ErasedIteratorRecord<F, number | bigint> & {
 	readonly Iterator: ErasedIteratorRecord<F, number | bigint>;
 } & {
 	[Dyn.DROP_GLUE]?(value: unknown): void;
 	readonly [Dyn.COPY_KEY]?: string;
 	readonly [Dyn.PLACED]?: boolean;
 }>, drop0?: (value: F) => void): number {
-	const dyn: Dyn<ErasedIteratorRecord<F, number | bigint> & {
+	const dyn: DynType<ErasedIteratorRecord<F, number | bigint> & {
 		readonly Iterator: ErasedIteratorRecord<F, number | bigint>;
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
 		readonly [Dyn.COPY_KEY]?: string;
 		readonly [Dyn.PLACED]?: boolean;
 	}> = deref(functions);
-	const held: Option<F> = Iter.next(Iter.fromRecordHybrid(Dyn.place(dyn), Iter.objectMembers(dyn.vtable.Iterator)));
+	const held: OptionType<F> = Iter.next(Iter.fromRecordHybrid(Dyn.place(dyn), Iter.objectMembers(dyn.vtable.Iterator)));
 	let s!: number;
 	let s2!: {
-		"call"(arg0: F, caller0?: Location, traitCaller?: Location): number;
+		"call"(arg0: F, caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"];
 	let live = true;
 	{
@@ -2220,9 +2220,9 @@ function steppedObject<F extends {
 	return Option.mapOr(held, s, s2);
 }
 function fed<F extends {
-	"call"(caller0?: Location, traitCaller?: Location): number;
+	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(sink: {
-	"call"(arg0: F, caller0?: Location, traitCaller?: Location): number;
+	"call"(arg0: F, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"], function_: F, drop0?: (value: F) => void): number {
 	let live = true;
 	{
@@ -2267,12 +2267,12 @@ function fed<F extends {
 	}
 }
 function sinkOf<F extends {
-	"call"(caller0?: Location, traitCaller?: Location): number;
+	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(scale: number, layout0: SortLayout, drop0?: (value: F) => void): {
-	"call"(arg0: F, caller0?: Location, traitCaller?: Location): number;
+	"call"(arg0: F, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"] {
 	let v!: {
-		"call"(arg0: F, caller0?: Location, traitCaller?: Location): number;
+		"call"(arg0: F, caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"];
 	const scale2: number = scale;
 	v = (function_: F): number => {
@@ -2304,12 +2304,12 @@ function objects(): undefined {
 	let v!: Arguments;
 	const vt = {
 		next: (iterator: ArrayIter<{
-			"call"(caller0?: Location, traitCaller?: Location): number;
+			"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 		}["call"]>) => {
 			return Iter.next(iterator);
 		},
 		sizeHint: (iterator: ArrayIter<{
-			"call"(caller0?: Location, traitCaller?: Location): number;
+			"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 		}["call"]>) => {
 			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed) => {
 				return IntegerCrossing.wideHybrid(crossed);
@@ -2321,12 +2321,12 @@ function objects(): undefined {
 		}
 	};
 	const args: [number] = [boxedIterator<{
-		"call"(caller0?: Location, traitCaller?: Location): number;
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>({
 		data: Vec.intoIter<{
-			"call"(caller0?: Location, traitCaller?: Location): number;
+			"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 		}["call"]>(Vec.made([offset(base, 1), offset(base, 2)] satisfies {
-			"call"(caller0?: Location, traitCaller?: Location): number;
+			"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 		}["call"][], {
 			size: 8,
 			align: 4,
@@ -2370,15 +2370,15 @@ function objects(): undefined {
 	}]);
 	print(v);
 	let functions: ArrayIter<{
-		"call"(caller0?: Location, traitCaller?: Location): number;
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]> = Vec.intoIter<{
-		"call"(caller0?: Location, traitCaller?: Location): number;
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>(Vec.made([
 		noisy(3),
 		noisy(4),
 		noisy(5)
 	] satisfies {
-		"call"(caller0?: Location, traitCaller?: Location): number;
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"][], {
 		size: 4,
 		align: 4,
@@ -2391,12 +2391,12 @@ function objects(): undefined {
 	let v2!: Arguments;
 	const vt2 = {
 		next: (iterator: ArrayIter<{
-			"call"(caller0?: Location, traitCaller?: Location): number;
+			"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 		}["call"]>) => {
 			return Iter.next(iterator);
 		},
 		sizeHint: (iterator: ArrayIter<{
-			"call"(caller0?: Location, traitCaller?: Location): number;
+			"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 		}["call"]>) => {
 			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed4) => {
 				return IntegerCrossing.wideHybrid(crossed4);
@@ -2408,7 +2408,7 @@ function objects(): undefined {
 		}
 	};
 	const args3: [number] = [steppedObject<{
-		"call"(caller0?: Location, traitCaller?: Location): number;
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>({
 		data: functions,
 		layout: {
@@ -2446,7 +2446,7 @@ function objects(): undefined {
 	print(v2);
 	let v3!: Arguments;
 	const args5: [number[]] = [Iter.collectVec(Iter.map(functions, (function_: {
-		"call"(caller0?: Location, traitCaller?: Location): number;
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]): number => {
 		return function_(panicSite44, Location.stdAt(stdSite0));
 	}), void 0, {
@@ -2474,10 +2474,10 @@ function objects(): undefined {
 	let v4!: Arguments;
 	const held: {
 		"call"(arg0: {
-			"call"(caller0?: Location, traitCaller?: Location): number;
-		}["call"], caller0?: Location, traitCaller?: Location): number;
+			"call"(caller0?: LocationType, traitCaller?: LocationType): number;
+		}["call"], caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"] = sinkOf<{
-		"call"(caller0?: Location, traitCaller?: Location): number;
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>(10, {
 		size: 8,
 		align: 4,
@@ -2488,7 +2488,7 @@ function objects(): undefined {
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let s!: {
-		"call"(caller0?: Location, traitCaller?: Location): number;
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"];
 	let live = true;
 	{
@@ -2513,7 +2513,7 @@ function objects(): undefined {
 		}
 	}
 	const args7: [number] = [fed<{
-		"call"(caller0?: Location, traitCaller?: Location): number;
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>(held, s)] satisfies [number];
 	const args8: Argument[] = [Fmt.arg(args7[0], I32.Display.fmt)] satisfies Argument[];
 	v4 = Fmt.compose(["", "\n"], args8, [{
@@ -2530,10 +2530,10 @@ function objects(): undefined {
 	print(v4);
 	const made: {
 		"call"(arg0: {
-			"call"(caller0?: Location, traitCaller?: Location): number;
-		}["call"], caller0?: Location, traitCaller?: Location): number;
+			"call"(caller0?: LocationType, traitCaller?: LocationType): number;
+		}["call"], caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"] = sinkOf<{
-		"call"(caller0?: Location, traitCaller?: Location): number;
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>(3, {
 		size: 8,
 		align: 4,
@@ -2584,7 +2584,7 @@ export function main(): undefined {
 	return;
 }
 const closureOf$[crate]_128958 = (base2: number, by2: number): {
-	"call"(caller0?: Location, traitCaller?: Location): number;
+	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"] => {
 	const base3: number = base2;
 	const by3: number = by2;
@@ -2602,7 +2602,7 @@ Island.registerClosure("[crate]:128958", Island.of<[number, number]>({
 	}
 }), closureOf$[crate]_128958);
 const closureOf$[crate]_128968 = (held2: number): {
-	"call"(caller0?: Location, traitCaller?: Location): number;
+	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"] => {
 	const held3: number = held2;
 	return Island.closureMade("[crate]:128968", [held2], (): number => {

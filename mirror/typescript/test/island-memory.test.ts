@@ -66,7 +66,7 @@ describe("the buffer of a memory addressed by 64 bits", () => {
 	it("holds every byte asked for", () => {
 		const memory = wideSharedMemory(1, 2);
 		expect(buffer(memory, 100).byteLength).toBe(65536);
-		memory.grow(1n);
+		Reflect.apply(memory.grow, memory, [1n]);
 		expect(buffer(memory, 65537).byteLength).toBe(131072);
 	});
 });

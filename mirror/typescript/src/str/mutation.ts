@@ -10,7 +10,7 @@ import {
 	STRING_EXTEND_STRS_FOR_EACH,
 	STR_SPLIT_AT,
 } from "../lang/std-locations.ts";
-import type { Option } from "../option/index.ts";
+import type { Option } from "../option/option.ts";
 import { some } from "../option/option.ts";
 import { Iter } from "../iter/iter.ts";
 import type { RangeBounds } from "../ops/range.ts";

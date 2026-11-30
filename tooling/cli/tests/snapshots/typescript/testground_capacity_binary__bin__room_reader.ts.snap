@@ -1,20 +1,20 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./room_reader.std-locations.ts";
 import { Usize, IntegerCrossing, RustString, Fmt, print, Process } from "@rydshift/mirror";
-import type { Arguments, Argument } from "@rydshift/mirror";
+import type { Arguments, Argument, RustStringType } from "@rydshift/mirror";
 import { roomy, grown } from "../room_made.ts";
 function main(): undefined {
-	const made: RustString = roomy();
-	const pushed: RustString = grown(9);
+	const made: RustStringType = roomy();
+	const pushed: RustStringType = grown(9);
 	let v!: Arguments;
-	const args: [number | bigint, number | bigint, RustString, RustString] = [
+	const args: [number | bigint, number | bigint, RustStringType, RustStringType] = [
 		IntegerCrossing.wideHybrid(RustString.capacity(made)),
 		IntegerCrossing.wideHybrid(RustString.capacity(pushed)),
 		made,
 		pushed
-	] satisfies [number | bigint, number | bigint, RustString, RustString];
+	] satisfies [number | bigint, number | bigint, RustStringType, RustStringType];
 	const args2: Argument[] = [
 		Fmt.arg(args[2], RustString.Display.fmt),
 		Fmt.arg(args[0], Usize.Display.fmt),

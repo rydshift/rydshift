@@ -1,16 +1,16 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
 import { U8, U16, U32, Usize, IntegerCrossing, Bool, Char, Str, RustString, Fmt, Dyn, Closure, print, Io, Vec, some, unwrapSome, unwinding, continued, continueUnwinding, Option, Tuple, ref, deref, Rc, AccessError, SendError, TrySendError, RecvError, TryRecvError, RecvTimeoutError, Discriminant, VecDeque, BinaryHeap, ExitCode, Layouts, Location } from "@rydshift/mirror";
-import type { DynBound, ErrorVtable, ErrorKind, IoError, Arguments, Argument, Ref, Formatter, OrderingType, TypeLambda, Applied, SortLayout, FuseIter } from "@rydshift/mirror";
+import type { DynType, DynBound, ErrorVtable, ErrorKind, IoError, OptionType, Arguments, Argument, Ref, RcType, AccessErrorType, FormatterType, OrderingType, TypeLambda, Applied, VecDequeType, BinaryHeapType, RustStringType, SortLayout, FuseIter, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/testground/src/trait_corners.rs", 30, 5);
 const panicSite1 = Location.at("tooling/testground/src/trait_corners.rs", 34, 5);
 const panicSite2 = Location.at("tooling/testground/src/trait_corners.rs", 164, 16);
 const stdSite0 = Location.librarySite("library/core/src/ops/function.rs", 79, 5);
 const panicSite3 = Location.at("tooling/testground/src/trait_corners.rs", 206, 5);
 const panicSite4 = Location.at("tooling/testground/src/trait_corners.rs", 208, 5);
-function dropGlue0<Value>(value: Option<Value>, drop0?: (value: Value) => void): void {
+function dropGlue0<Value>(value: OptionType<Value>, drop0?: (value: Value) => void): void {
 	if (value !== null) {
 		{
 			const dropped = unwrapSome(value) as Value;
@@ -35,10 +35,10 @@ function dropGlue2<T>(value: T[], drop0?: (value: T) => void): void {
 		}
 	});
 }
-function dropGlue3(value: Rc<number>): void {
+function dropGlue3(value: RcType<number>): void {
 	Rc.drop(value);
 }
-function dropGlue5(value: Dyn<unknown, Rc<unknown>>): void {
+function dropGlue5(value: DynType<unknown, RcType<unknown>>): void {
 	if (Rc.drop(value.data)) {
 		Dyn.drop({
 			data: value.data.value,
@@ -47,14 +47,14 @@ function dropGlue5(value: Dyn<unknown, Rc<unknown>>): void {
 		});
 	}
 }
-function dropGlue7(value: Dyn<unknown, Wrapped<unknown>>): void {
+function dropGlue7(value: DynType<unknown, Wrapped<unknown>>): void {
 	Dyn.drop({
 		data: value.data[0],
 		layout: value.layout,
 		vtable: value.vtable
 	});
 }
-function dropGlue6(value: Dyn<unknown, Rc<Wrapped<unknown>>>): void {
+function dropGlue6(value: DynType<unknown, RcType<Wrapped<unknown>>>): void {
 	if (Rc.drop(value.data)) {
 		dropGlue7({
 			data: value.data.value,
@@ -63,7 +63,7 @@ function dropGlue6(value: Dyn<unknown, Rc<Wrapped<unknown>>>): void {
 		});
 	}
 }
-function dropGlue4(value: [Dyn<unknown, Rc<unknown>>, Dyn<unknown, Rc<Wrapped<unknown>>>]): void {
+function dropGlue4(value: [DynType<unknown, RcType<unknown>>, DynType<unknown, RcType<Wrapped<unknown>>>]): void {
 	let failure!: unknown;
 	try {
 		dropGlue5(value[0]);
@@ -79,14 +79,14 @@ function dropGlue4(value: [Dyn<unknown, Rc<unknown>>, Dyn<unknown, Rc<Wrapped<un
 		throw continueUnwinding(failure);
 	}
 }
-function dropGlue8(value: Rc<Wrapped<number>>): void {
+function dropGlue8(value: RcType<Wrapped<number>>): void {
 	Rc.drop(value);
 }
 function convert<
 	Source,
 	Target
 >(value3: Source, dictionary2: {
-	readonly from: (value: Source, at?: Location) => Target;
+	readonly from: (value: Source, at?: LocationType) => Target;
 }, drop0?: (value: Source) => void, drop1?: (value: Target) => void): Target {
 	let live = true;
 	{
@@ -151,12 +151,12 @@ function increment<T>(value3: T, dictionary1: {
 		}
 	}
 }
-function sourceIsNone<Value>(error: Option<Value>, dictionary1: {
-	readonly source: (value: Value) => Option<Dyn<ErrorVtable>>;
+function sourceIsNone<Value>(error: OptionType<Value>, dictionary1: {
+	readonly source: (value: Value) => OptionType<DynType<ErrorVtable>>;
 }, dictionary2: {
-	"fmt"(value: Value, formatter: Formatter): unknown;
+	"fmt"(value: Value, formatter: FormatterType): unknown;
 }, dictionary3: {
-	"fmt"(value: Value, formatter: Formatter): unknown;
+	"fmt"(value: Value, formatter: FormatterType): unknown;
 } & {
 	readonly trustedRandomAccess?: boolean | undefined;
 }, drop0?: (value: Value) => void): boolean {
@@ -165,9 +165,9 @@ function sourceIsNone<Value>(error: Option<Value>, dictionary1: {
 		let unwound3 = false;
 		try {
 			live = false;
-			const held: Option<Value> = error;
+			const held: OptionType<Value> = error;
 			let s!: {
-				"call"(arg0: Value, caller0?: Location, traitCaller?: Location): boolean;
+				"call"(arg0: Value, caller0?: LocationType, traitCaller?: LocationType): boolean;
 			}["call"];
 			let live2 = true;
 			{
@@ -238,7 +238,7 @@ export function value<Self>(dictionary2: DynBound<Self, {
 	return U8.Default.default();
 }
 type Made = {};
-function identity(value3: RustString): RustString {
+function identity(value3: RustStringType): RustStringType {
 	return RustString.Clone.clone(value3);
 }
 type Holder<Item> = {
@@ -317,9 +317,9 @@ type Sorter<T> = {
 export function sorted<T>(values: T[], dictionary1: {
 	readonly cmp: (left: T, right: T) => OrderingType;
 }, dictionary2: {
-	readonly partialCmp: (left: T, right: T, at?: Location) => Option<OrderingType>;
+	readonly partialCmp: (left: T, right: T, at?: LocationType) => OptionType<OrderingType>;
 }, dictionary3: {
-	readonly eq: (left: T, right: T, at?: Location) => boolean;
+	readonly eq: (left: T, right: T, at?: LocationType) => boolean;
 } & {
 	readonly isEq?: boolean | undefined;
 }, layout0: SortLayout, drop0?: (value: T) => void): T[] {
@@ -350,9 +350,9 @@ export function sorted<T>(values: T[], dictionary1: {
 export function label<T>(dictionary1: {
 	readonly cmp: (left: T, right: T) => OrderingType;
 }, dictionary2: {
-	readonly partialCmp: (left: T, right: T, at?: Location) => Option<OrderingType>;
+	readonly partialCmp: (left: T, right: T, at?: LocationType) => OptionType<OrderingType>;
 }, dictionary3: {
-	readonly eq: (left: T, right: T, at?: Location) => boolean;
+	readonly eq: (left: T, right: T, at?: LocationType) => boolean;
 } & {
 	readonly isEq?: boolean | undefined;
 }, drop0?: (value: T) => void): string {
@@ -386,18 +386,18 @@ export function tag<
 	Name,
 	Count
 >(self: Tagged<Name, Count>, dictionary2: {
-	readonly clone: (value: Name, at?: Location) => Name;
+	readonly clone: (value: Name, at?: LocationType) => Name;
 } & {
-	"cloneFrom"?(target: Name | Ref<Name>, source: Name, at?: Location): undefined;
+	"cloneFrom"?(target: Name | Ref<Name>, source: Name, at?: LocationType): undefined;
 }, dictionary3: {
-	"fmt"(value: Name, formatter: Formatter): unknown;
+	"fmt"(value: Name, formatter: FormatterType): unknown;
 } & {
 	readonly trustedRandomAccess?: boolean | undefined;
 }, drop0?: (value: Name) => void, drop1?: (value: Count) => void): Name {
 	return dictionary2.clone(self[0], panicSite2);
 }
-function labelledPair(tagged: Tagged<RustString, number>, value3: string): [RustString, string] {
-	return [tag<RustString, number>(tagged, RustString.Clone, RustString.Debug), value3] satisfies [RustString, string];
+function labelledPair(tagged: Tagged<RustStringType, number>, value3: string): [RustStringType, string] {
+	return [tag<RustStringType, number>(tagged, RustString.Clone, RustString.Debug), value3] satisfies [RustStringType, string];
 }
 function labelledSize<
 	Paired,
@@ -406,37 +406,37 @@ function labelledSize<
 >(dictionary2: {
 	"tag"(arg0: Paired): Tag;
 	readonly pair_0: <Value>(dictionary1: {
-		readonly clone: (value: Value, at?: Location) => Value;
+		readonly clone: (value: Value, at?: LocationType) => Value;
 	} & {
-		"cloneFrom"?(target: Value | Ref<Value>, source: Value, at?: Location): undefined;
+		"cloneFrom"?(target: Value | Ref<Value>, source: Value, at?: LocationType): undefined;
 	}, dictionary2: {
-		"fmt"(value: Value, formatter: Formatter): unknown;
+		"fmt"(value: Value, formatter: FormatterType): unknown;
 	} & {
 		readonly trustedRandomAccess?: boolean | undefined;
 	}) => {
-		readonly clone: (value: Applied<Associated0, [Value]>, at?: Location) => Applied<Associated0, [Value]>;
+		readonly clone: (value: Applied<Associated0, [Value]>, at?: LocationType) => Applied<Associated0, [Value]>;
 	} & {
-		"cloneFrom"?(target: Applied<Associated0, [Value]> | Ref<Applied<Associated0, [Value]>>, source: Applied<Associated0, [Value]>, at?: Location): undefined;
+		"cloneFrom"?(target: Applied<Associated0, [Value]> | Ref<Applied<Associated0, [Value]>>, source: Applied<Associated0, [Value]>, at?: LocationType): undefined;
 	};
 	readonly pair_1: <Value>(dictionary1: {
-		readonly clone: (value: Value, at?: Location) => Value;
+		readonly clone: (value: Value, at?: LocationType) => Value;
 	} & {
-		"cloneFrom"?(target: Value | Ref<Value>, source: Value, at?: Location): undefined;
+		"cloneFrom"?(target: Value | Ref<Value>, source: Value, at?: LocationType): undefined;
 	}, dictionary2: {
-		"fmt"(value: Value, formatter: Formatter): unknown;
+		"fmt"(value: Value, formatter: FormatterType): unknown;
 	} & {
 		readonly trustedRandomAccess?: boolean | undefined;
 	}) => {
-		"fmt"(value: Applied<Associated0, [Value]>, formatter: Formatter): unknown;
+		"fmt"(value: Applied<Associated0, [Value]>, formatter: FormatterType): unknown;
 	} & {
 		readonly trustedRandomAccess?: boolean | undefined;
 	};
 }, dictionary3: {
-	readonly clone: (value: Tag, at?: Location) => Tag;
+	readonly clone: (value: Tag, at?: LocationType) => Tag;
 } & {
-	"cloneFrom"?(target: Tag | Ref<Tag>, source: Tag, at?: Location): undefined;
+	"cloneFrom"?(target: Tag | Ref<Tag>, source: Tag, at?: LocationType): undefined;
 }, dictionary4: {
-	"fmt"(value: Tag, formatter: Formatter): unknown;
+	"fmt"(value: Tag, formatter: FormatterType): unknown;
 } & {
 	readonly trustedRandomAccess?: boolean | undefined;
 }, layout0: SortLayout, drop0?: (value: Paired) => void, drop1?: (value: Tag) => void): number | bigint {
@@ -471,9 +471,9 @@ function layoutThrough<
 function label2<T>(dictionary1: {
 	readonly cmp: (left: T, right: T) => OrderingType;
 }, dictionary2: {
-	readonly partialCmp: (left: T, right: T, at?: Location) => Option<OrderingType>;
+	readonly partialCmp: (left: T, right: T, at?: LocationType) => OptionType<OrderingType>;
 }, dictionary3: {
-	readonly eq: (left: T, right: T, at?: Location) => boolean;
+	readonly eq: (left: T, right: T, at?: LocationType) => boolean;
 } & {
 	readonly isEq?: boolean | undefined;
 }, layout0: SortLayout, drop0?: (value: T) => void): string {
@@ -486,20 +486,20 @@ type Wrapped<Value> = {
 	0: Value;
 };
 function boxedOf<F extends {
-	"call"(arg0: number, caller0?: Location, traitCaller?: Location): undefined;
+	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): undefined;
 }["call"]>(function_: F, layout0: SortLayout, drop0?: (value: F) => void): {
-	"call"(arg0: number, caller0?: Location, traitCaller?: Location): undefined;
+	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): undefined;
 }["call"] {
 	let live = true;
 	{
 		let unwound2 = false;
 		try {
 			let v!: {
-				"call"(arg0: number, caller0?: Location, traitCaller?: Location): undefined;
+				"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): undefined;
 			}["call"];
 			live = false;
 			const boxed: {
-				"call"(arg0: number, caller0?: Location, traitCaller?: Location): undefined;
+				"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): undefined;
 			}["call"] = function_;
 			let live2 = true;
 			{
@@ -547,10 +547,10 @@ function boxedOf<F extends {
 	}
 }
 function calledThrough<F extends {
-	"call"(arg0: number, caller0?: Location, traitCaller?: Location): undefined;
+	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): undefined;
 }["call"]>(function_: F, layout0: SortLayout, drop0?: (value: F) => void): undefined {
 	const object_: {
-		"call"(arg0: number, caller0?: Location, traitCaller?: Location): undefined;
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): undefined;
 	}["call"] = function_;
 	object_(2, Location.stdAt(stdSite0), Location.stdAt(stdSite0));
 	return;
@@ -624,21 +624,21 @@ function witnesses(): undefined {
 		}
 	]);
 	print(v);
-	const number_: Option<number> = convert<number, Option<number>>(3, { from: (value: number) => {
+	const number_: OptionType<number> = convert<number, OptionType<number>>(3, { from: (value: number) => {
 		return some(value);
 	} });
-	const nested: Option<Option<number>> = convert<Option<number>, Option<Option<number>>>(null, { from: (value: Option<number>) => {
+	const nested: OptionType<OptionType<number>> = convert<OptionType<number>, OptionType<OptionType<number>>>(null, { from: (value: OptionType<number>) => {
 		return some(value);
 	} });
-	const text: Option<RustString> = convert<RustString, Option<RustString>>(RustString.from("held"), { from: (value: RustString) => {
+	const text: OptionType<RustStringType> = convert<RustStringType, OptionType<RustStringType>>(RustString.from("held"), { from: (value: RustStringType) => {
 		return some(value);
 	} });
 	let v2!: Arguments;
-	const args3: [Option<number>, Option<Option<number>>, Option<RustString>] = [
+	const args3: [OptionType<number>, OptionType<OptionType<number>>, OptionType<RustStringType>] = [
 		number_,
 		nested,
 		text
-	] satisfies [Option<number>, Option<Option<number>>, Option<RustString>];
+	] satisfies [OptionType<number>, OptionType<OptionType<number>>, OptionType<RustStringType>];
 	const args4: Argument[] = [
 		Fmt.arg(args3[0], Option.Debug(U8.Debug).fmt),
 		Fmt.arg(args3[1], Option.Debug(Option.Debug(U8.Debug)).fmt),
@@ -685,11 +685,11 @@ function witnesses(): undefined {
 		}
 	]);
 	print(v2);
-	const original: RustString = RustString.from("copy");
-	const copied: RustString = convert<RustString, RustString>(original, { from: (value: RustString) => {
+	const original: RustStringType = RustString.from("copy");
+	const copied: RustStringType = convert<RustStringType, RustStringType>(original, { from: (value: RustStringType) => {
 		return RustString.from(value.text);
 	} });
-	const deque: VecDeque<number> = VecDeque.from([
+	const deque: VecDequeType<number> = VecDeque.from([
 		1,
 		2,
 		3
@@ -702,10 +702,10 @@ function witnesses(): undefined {
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
-	const fromDeque: number[] = convert<VecDeque<number>, number[]>(deque, { from: (value: VecDeque<number>) => {
+	const fromDeque: number[] = convert<VecDequeType<number>, number[]>(deque, { from: (value: VecDequeType<number>) => {
 		return VecDeque.intoVec(value);
 	} });
-	let fromHeap: number[] = convert<BinaryHeap<number>, number[]>(BinaryHeap.from([
+	let fromHeap: number[] = convert<BinaryHeapType<number>, number[]>(BinaryHeap.from([
 		4,
 		9,
 		1
@@ -717,7 +717,7 @@ function witnesses(): undefined {
 		name: "u32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	}), { from: (value: BinaryHeap<number>) => {
+	}), { from: (value: BinaryHeapType<number>) => {
 		return BinaryHeap.intoVec(value);
 	} });
 	Vec.sort(fromHeap, U32.PartialOrd, {
@@ -736,7 +736,7 @@ function witnesses(): undefined {
 		return value;
 	} });
 	let v3!: Arguments;
-	const args5: [ErrorKind, boolean, RustString, RustString, number[], number[], IoError] = [
+	const args5: [ErrorKind, boolean, RustStringType, RustStringType, number[], number[], IoError] = [
 		Io.kind(error),
 		{
 			...ExitCode.PartialEq,
@@ -747,7 +747,7 @@ function witnesses(): undefined {
 		fromDeque,
 		fromHeap,
 		error
-	] satisfies [ErrorKind, boolean, RustString, RustString, number[], number[], IoError];
+	] satisfies [ErrorKind, boolean, RustStringType, RustStringType, number[], number[], IoError];
 	const args6: Argument[] = [
 		Fmt.arg(args5[2], RustString.Display.fmt),
 		Fmt.arg(args5[3], RustString.Display.fmt),
@@ -848,7 +848,7 @@ function witnesses(): undefined {
 	print(v3);
 	let v4!: Arguments;
 	const args7: [boolean, boolean, boolean, boolean, boolean, boolean] = [
-		sourceIsNone<AccessError>(null, { source: (value: AccessError) => {
+		sourceIsNone<AccessErrorType>(null, { source: (value: AccessErrorType) => {
 			return null;
 		} }, AccessError.Display, AccessError.Debug),
 		sourceIsNone<never>(null, { source: (value: never) => {
@@ -956,7 +956,7 @@ function witnesses(): undefined {
 }
 function traits(): undefined {
 	const vt = impl3;
-	const value3: Dyn<{
+	const value3: DynType<{
 		"value"(arg0: unknown): number;
 	} & {
 		readonly Visible: {
@@ -982,12 +982,12 @@ function traits(): undefined {
 			Visible: vt
 		}
 	};
-	const none: Option<Unbounded<RustString, never>> = null;
+	const none: OptionType<Unbounded<RustStringType, never>> = null;
 	let v!: Arguments;
 	const s: number = value<undefined>(impl0);
-	const s2: RustString = identity(RustString.from("default"));
-	const s3: number = readItem<Holder<RustString>, number>({ 0: RustString.from("held") } satisfies Holder<RustString>, impl2<RustString>());
-	const dyn: Dyn<{
+	const s2: RustStringType = identity(RustString.from("default"));
+	const s3: number = readItem<Holder<RustStringType>, number>({ 0: RustString.from("held") } satisfies Holder<RustStringType>, impl2<RustStringType>());
+	const dyn: DynType<{
 		"value"(arg0: unknown): number;
 	} & {
 		readonly Visible: {
@@ -998,13 +998,13 @@ function traits(): undefined {
 		readonly [Dyn.COPY_KEY]?: string;
 		readonly [Dyn.PLACED]?: boolean;
 	}> = deref(value3);
-	const args: [number, RustString, number, number, boolean] = [
+	const args: [number, RustStringType, number, number, boolean] = [
 		s,
 		s2,
 		s3,
 		dyn.vtable.value(dyn.data),
 		Option.isSome(none)
-	] satisfies [number, RustString, number, number, boolean];
+	] satisfies [number, RustStringType, number, number, boolean];
 	const args2: Argument[] = [
 		Fmt.arg(args[0], U8.Display.fmt),
 		Fmt.arg(args[1], RustString.Display.fmt),
@@ -1248,14 +1248,14 @@ function traits(): undefined {
 		}
 	]);
 	print(v3);
-	const tagged: Tagged<RustString, number> = {
+	const tagged: Tagged<RustStringType, number> = {
 		0: RustString.from("name"),
 		1: 4
-	} satisfies Tagged<RustString, number>;
-	const labelled: [RustString, string] = labelledPair(tagged, "x");
-	const copy: [RustString, string] = Tuple.Clone<[RustString, string]>([RustString.Clone, Char.Clone]).clone(labelled);
+	} satisfies Tagged<RustStringType, number>;
+	const labelled: [RustStringType, string] = labelledPair(tagged, "x");
+	const copy: [RustStringType, string] = Tuple.Clone<[RustStringType, string]>([RustString.Clone, Char.Clone]).clone(labelled);
 	let v4!: Arguments;
-	const args7: [number, number | bigint, [RustString, string], [RustString, string]] = [
+	const args7: [number, number | bigint, [RustStringType, string], [RustStringType, string]] = [
 		tagged[1],
 		labelledSize<Tagged<number, number>, number, impl7_Pair<number, number>>(impl7<number, number>(U16.Clone, U16.Debug), U16.Clone, U16.Debug, {
 			size: 8,
@@ -1268,10 +1268,10 @@ function traits(): undefined {
 		}),
 		labelled,
 		copy
-	] satisfies [number, number | bigint, [RustString, string], [RustString, string]];
+	] satisfies [number, number | bigint, [RustStringType, string], [RustStringType, string]];
 	const args8: Argument[] = [
-		Fmt.arg(args7[2], Tuple.Debug<[RustString, string]>([RustString.Debug, Char.Debug]).fmt),
-		Fmt.arg(args7[3], Tuple.Debug<[RustString, string]>([RustString.Debug, Char.Debug]).fmt),
+		Fmt.arg(args7[2], Tuple.Debug<[RustStringType, string]>([RustString.Debug, Char.Debug]).fmt),
+		Fmt.arg(args7[3], Tuple.Debug<[RustStringType, string]>([RustString.Debug, Char.Debug]).fmt),
 		Fmt.arg(args7[0], U8.Display.fmt),
 		Fmt.arg(args7[1], Usize.Display.fmt)
 	] satisfies Argument[];
@@ -1391,12 +1391,12 @@ function traits(): undefined {
 		debugHex: null
 	}]);
 	print(v5);
-	const original: Rc<number> = Rc.new(9);
+	const original: RcType<number> = Rc.new(9);
 	{
 		let unwound6 = false;
 		try {
 			const vt2 = Rc.Debug(U32.Debug);
-			const shown: Dyn<unknown> = {
+			const shown: DynType<unknown> = {
 				data: Rc.Clone<number>().clone(original),
 				layout: {
 					size: 8,
@@ -1424,9 +1424,9 @@ function traits(): undefined {
 				let unwound5 = false;
 				try {
 					let v6!: Arguments;
-					const args11: [number | bigint, Dyn<unknown>] = [IntegerCrossing.wideHybrid(Rc.strongCount(original)), shown] satisfies [number | bigint, Dyn<unknown>];
+					const args11: [number | bigint, DynType<unknown>] = [IntegerCrossing.wideHybrid(Rc.strongCount(original)), shown] satisfies [number | bigint, DynType<unknown>];
 					const args12: Argument[] = [Fmt.arg(args11[1], (Dyn.Debug as {
-						"fmt"(value: unknown, formatter: Formatter): unknown;
+						"fmt"(value: unknown, formatter: FormatterType): unknown;
 					} & {
 						readonly trustedRandomAccess?: boolean | undefined;
 					}).fmt), Fmt.arg(args11[0], Usize.Display.fmt)] satisfies Argument[];
@@ -1458,12 +1458,12 @@ function traits(): undefined {
 					print(v6);
 					live = false;
 					Dyn.drop(shown);
-					const countedSource: Rc<number> = Rc.new(11);
+					const countedSource: RcType<number> = Rc.new(11);
 					{
 						let unwound4 = false;
 						try {
 							const vt3 = U32.Debug;
-							const counted: Dyn<unknown, Rc<unknown>> = {
+							const counted: DynType<unknown, RcType<unknown>> = {
 								data: Rc.Clone<number>().clone(countedSource),
 								layout: {
 									size: 4,
@@ -1484,12 +1484,12 @@ function traits(): undefined {
 							{
 								let unwound3 = false;
 								try {
-									const fieldedSource: Rc<Wrapped<number>> = Rc.new({ 0: 13 } satisfies Wrapped<number>);
+									const fieldedSource: RcType<Wrapped<number>> = Rc.new({ 0: 13 } satisfies Wrapped<number>);
 									{
 										let unwound2 = false;
 										try {
 											const vt4 = U32.Debug;
-											const fielded: Dyn<unknown, Rc<Wrapped<unknown>>> = {
+											const fielded: DynType<unknown, RcType<Wrapped<unknown>>> = {
 												data: Rc.Clone<Wrapped<number>>().clone(fieldedSource),
 												layout: {
 													size: 4,
@@ -1563,9 +1563,9 @@ function traits(): undefined {
 													]);
 													print(v7);
 													live2 = false;
-													const s4: Dyn<unknown, Rc<unknown>> = counted;
+													const s4: DynType<unknown, RcType<unknown>> = counted;
 													live3 = false;
-													dropGlue4([s4, fielded] satisfies [Dyn<unknown, Rc<unknown>>, Dyn<unknown, Rc<Wrapped<unknown>>>]);
+													dropGlue4([s4, fielded] satisfies [DynType<unknown, RcType<unknown>>, DynType<unknown, RcType<Wrapped<unknown>>>]);
 													let v8!: Arguments;
 													const args15: [number | bigint, number | bigint] = [IntegerCrossing.wideHybrid(Rc.strongCount(countedSource)), IntegerCrossing.wideHybrid(Rc.strongCount(fieldedSource))] satisfies [number | bigint, number | bigint];
 													const args16: Argument[] = [Fmt.arg(args15[0], Usize.Display.fmt), Fmt.arg(args15[1], Usize.Display.fmt)] satisfies Argument[];
@@ -1683,8 +1683,8 @@ function traits(): undefined {
 }
 function trackedObjects(): undefined {
 	const tracked: {
-		"call"(arg0: number, caller0?: Location, traitCaller?: Location): undefined;
-	}["call"] = (value3: number, caller0: Location, traitCaller: Location): undefined => {
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): undefined;
+	}["call"] = (value3: number, caller0: LocationType, traitCaller: LocationType): undefined => {
 		let v!: Arguments;
 		const args: [number, number] = [Location.line(caller0), value3] satisfies [number, number];
 		const args2: Argument[] = [Fmt.arg(args[1], U8.Display.fmt), Fmt.arg(args[0], U32.Display.fmt)] satisfies Argument[];
@@ -1717,22 +1717,22 @@ function trackedObjects(): undefined {
 		return;
 	};
 	const boxed: {
-		"call"(arg0: number, caller0?: Location, traitCaller?: Location): undefined;
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): undefined;
 	}["call"] = tracked;
 	{
 		let unwound3 = false;
 		try {
 			boxed(3, Location.stdAt(stdSite0), Location.stdAt(stdSite0));
 			let tmp!: {
-				"call"(arg0: number, caller0?: Location, traitCaller?: Location): undefined;
+				"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): undefined;
 			}["call"] | undefined;
 			{
 				let unwound = false;
 				try {
 					const t: {
-						"call"(arg0: number, caller0?: Location, traitCaller?: Location): undefined;
+						"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): undefined;
 					}["call"] = boxedOf<{
-						"call"(arg0: number, caller0?: Location, traitCaller?: Location): undefined;
+						"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): undefined;
 					}["call"]>(tracked, {
 						size: 0,
 						align: 1,
@@ -1761,15 +1761,15 @@ function trackedObjects(): undefined {
 				}
 			}
 			let tmp2!: {
-				"call"(arg0: number, caller0?: Location, traitCaller?: Location): undefined;
+				"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): undefined;
 			}["call"] | undefined;
 			{
 				let unwound2 = false;
 				try {
 					const t2: {
-						"call"(arg0: number, caller0?: Location, traitCaller?: Location): undefined;
+						"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): undefined;
 					}["call"] = boxedOf<{
-						"call"(arg0: number, caller0?: Location, traitCaller?: Location): undefined;
+						"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): undefined;
 					}["call"]>((value4: number): undefined => {
 						let v2!: Arguments;
 						const args3: [number] = [value4] satisfies [number];
@@ -1815,7 +1815,7 @@ function trackedObjects(): undefined {
 				}
 			}
 			calledThrough<{
-				"call"(arg0: number, caller0?: Location, traitCaller?: Location): undefined;
+				"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): undefined;
 			}["call"]>(tracked, {
 				size: 0,
 				align: 1,
@@ -1826,7 +1826,7 @@ function trackedObjects(): undefined {
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			});
 			calledThrough<{
-				"call"(arg0: number, caller0?: Location, traitCaller?: Location): undefined;
+				"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): undefined;
 			}["call"]>((value5: number): undefined => {
 				let v3!: Arguments;
 				const args5: [number] = [value5] satisfies [number];
@@ -1873,7 +1873,7 @@ export function main(): undefined {
 	trackedObjects();
 	return;
 }
-export const impl0 = { value: () => {
+export const impl0 = { value: (): number => {
 	return value<undefined>(impl0);
 } };
 export const impl1 = { item_0: RustString.Clone };
@@ -1881,21 +1881,21 @@ export function impl2<Item>(drop0?: (value: Item) => void): {
 	"item"(arg0: Holder<Item>): number;
 	readonly Item_drop?: ((value: number) => void) | undefined;
 } {
-	const record = { item: (arg0: Holder<Item>) => {
+	const record = { item: (arg0: Holder<Item>): number => {
 		return item<Item>(arg0, drop0);
 	} };
 	return record;
 }
-export const impl3 = { value: (arg0: Holder<number>) => {
+export const impl3 = { value: (arg0: Holder<number>): number => {
 	return value2(arg0);
 } };
 export interface impl4_Output<T> extends TypeLambda {
 	readonly target: [T, this["arguments"][0]];
 }
 export function impl4<T>(layout0: SortLayout, drop0?: (value: T) => void): {
-	"combinedLayout"<U>(arg0: Holder<T>, required0: SortLayout, caller0?: Location, drop1?: (value: U) => void): number | bigint;
+	"combinedLayout"<U>(arg0: Holder<T>, required0: SortLayout, caller0?: LocationType, drop1?: (value: U) => void): number | bigint;
 } {
-	const record2 = { combinedLayout: <U>(arg0: Holder<T>, required0: SortLayout, caller0?: Location, drop1?: (value: U) => void): number | bigint => {
+	const record2 = { combinedLayout: <U>(arg0: Holder<T>, required0: SortLayout, caller0?: LocationType, drop1?: (value: U) => void): number | bigint => {
 		return combinedLayout(arg0, layout0, required0, drop0, drop1);
 	} };
 	return record2;
@@ -1903,9 +1903,9 @@ export function impl4<T>(layout0: SortLayout, drop0?: (value: T) => void): {
 export function impl5<T>(dictionary1: {
 	readonly cmp: (left: T, right: T) => OrderingType;
 }, dictionary2: {
-	readonly partialCmp: (left: T, right: T, at?: Location) => Option<OrderingType>;
+	readonly partialCmp: (left: T, right: T, at?: LocationType) => OptionType<OrderingType>;
 }, dictionary3: {
-	readonly eq: (left: T, right: T, at?: Location) => boolean;
+	readonly eq: (left: T, right: T, at?: LocationType) => boolean;
 } & {
 	readonly isEq?: boolean | undefined;
 }, layout0: SortLayout, drop0?: (value: T) => void): {
@@ -1913,10 +1913,10 @@ export function impl5<T>(dictionary1: {
 	"label"(): string;
 } {
 	const record3 = {
-		sorted: (arg0: T[]) => {
+		sorted: (arg0: T[]): T[] => {
 			return sorted<T>(arg0, dictionary1, dictionary2, dictionary3, layout0, drop0);
 		},
-		label: () => {
+		label: (): string => {
 			return label<T>(dictionary1, dictionary2, dictionary3, drop0);
 		}
 	};
@@ -1951,66 +1951,74 @@ export function impl7<
 	Name,
 	Count
 >(dictionary2: {
-	readonly clone: (value: Name, at?: Location) => Name;
+	readonly clone: (value: Name, at?: LocationType) => Name;
 } & {
-	"cloneFrom"?(target: Name | Ref<Name>, source: Name, at?: Location): undefined;
+	"cloneFrom"?(target: Name | Ref<Name>, source: Name, at?: LocationType): undefined;
 }, dictionary3: {
-	"fmt"(value: Name, formatter: Formatter): unknown;
+	"fmt"(value: Name, formatter: FormatterType): unknown;
 } & {
 	readonly trustedRandomAccess?: boolean | undefined;
 }, drop0?: (value: Name) => void, drop1?: (value: Count) => void): {
 	"tag"(arg0: Tagged<Name, Count>): Name;
 	readonly pair_0: <Value>(dictionary1: {
-		readonly clone: (value: Value, at?: Location) => Value;
+		readonly clone: (value: Value, at?: LocationType) => Value;
 	} & {
-		"cloneFrom"?(target: Value | Ref<Value>, source: Value, at?: Location): undefined;
+		"cloneFrom"?(target: Value | Ref<Value>, source: Value, at?: LocationType): undefined;
 	}, dictionary2: {
-		"fmt"(value: Value, formatter: Formatter): unknown;
+		"fmt"(value: Value, formatter: FormatterType): unknown;
 	} & {
 		readonly trustedRandomAccess?: boolean | undefined;
 	}) => {
-		readonly clone: (value: [Name, Value], at?: Location) => [Name, Value];
+		readonly clone: (value: [Name, Value], at?: LocationType) => [Name, Value];
 	} & {
-		"cloneFrom"?(target: [Name, Value] | Ref<[Name, Value]>, source: [Name, Value], at?: Location): undefined;
+		"cloneFrom"?(target: [Name, Value] | Ref<[Name, Value]>, source: [Name, Value], at?: LocationType): undefined;
 	};
 	readonly pair_1: <Value>(dictionary1: {
-		readonly clone: (value: Value, at?: Location) => Value;
+		readonly clone: (value: Value, at?: LocationType) => Value;
 	} & {
-		"cloneFrom"?(target: Value | Ref<Value>, source: Value, at?: Location): undefined;
+		"cloneFrom"?(target: Value | Ref<Value>, source: Value, at?: LocationType): undefined;
 	}, dictionary2: {
-		"fmt"(value: Value, formatter: Formatter): unknown;
+		"fmt"(value: Value, formatter: FormatterType): unknown;
 	} & {
 		readonly trustedRandomAccess?: boolean | undefined;
 	}) => {
-		"fmt"(value: [Name, Value], formatter: Formatter): unknown;
+		"fmt"(value: [Name, Value], formatter: FormatterType): unknown;
 	} & {
 		readonly trustedRandomAccess?: boolean | undefined;
 	};
 } {
 	const record5 = {
-		tag: (arg0: Tagged<Name, Count>) => {
+		tag: (arg0: Tagged<Name, Count>): Name => {
 			return tag<Name, Count>(arg0, dictionary2, dictionary3, drop0, drop1);
 		},
 		pair_0: <Value>(dictionary5: {
-			readonly clone: (value: Value, at?: Location) => Value;
+			readonly clone: (value: Value, at?: LocationType) => Value;
 		} & {
-			"cloneFrom"?(target: Value | Ref<Value>, source: Value, at?: Location): undefined;
+			"cloneFrom"?(target: Value | Ref<Value>, source: Value, at?: LocationType): undefined;
 		}, dictionary6: {
-			"fmt"(value: Value, formatter: Formatter): unknown;
+			"fmt"(value: Value, formatter: FormatterType): unknown;
 		} & {
 			readonly trustedRandomAccess?: boolean | undefined;
-		}) => {
+		}): {
+			readonly clone: (value: [Name, Value], at?: LocationType) => [Name, Value];
+		} & {
+			"cloneFrom"?(target: Ref<[Name, Value]>, source: [Name, Value], at?: LocationType): undefined;
+		} => {
 			return Tuple.Clone<[Name, Value]>([dictionary2, dictionary5], [drop0, void 0]);
 		},
 		pair_1: <Value>(dictionary5: {
-			readonly clone: (value: Value, at?: Location) => Value;
+			readonly clone: (value: Value, at?: LocationType) => Value;
 		} & {
-			"cloneFrom"?(target: Value | Ref<Value>, source: Value, at?: Location): undefined;
+			"cloneFrom"?(target: Value | Ref<Value>, source: Value, at?: LocationType): undefined;
 		}, dictionary6: {
-			"fmt"(value: Value, formatter: Formatter): unknown;
+			"fmt"(value: Value, formatter: FormatterType): unknown;
 		} & {
 			readonly trustedRandomAccess?: boolean | undefined;
-		}) => {
+		}): {
+			"fmt"(value: [Name, Value], formatter: FormatterType): unknown;
+		} & {
+			readonly trustedRandomAccess?: boolean | undefined;
+		} => {
 			return Tuple.Debug<[Name, Value]>([dictionary3, dictionary6]);
 		}
 	};

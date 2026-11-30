@@ -1,9 +1,9 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
 import { I32, Isize, U8, U32, Usize, IntegerCrossing, Bool, Str, RustString, Fmt, Formatter, print, Vec, Mem, some, unwrapSome, panicLiteral, unwinding, Option, Result, Tuple, RangeFrom, ref, fieldRef, RefRecord, deref, Cell, RefCell, BorrowRef, BorrowRefMut, RangeFull, Discriminant, Location } from "@rydshift/mirror";
-import type { Arguments, Argument, Ref, SliceMut, FmtError } from "@rydshift/mirror";
+import type { OptionType, ResultType, Arguments, Argument, Ref, CellType, RefCellType, BorrowRefType, BorrowRefMutType, FormatterType, SliceMut, FmtErrorType, RustStringType, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/testground/src/operand_places.rs", 19, 5);
 const panicSite1 = Location.at("tooling/testground/src/operand_places.rs", 24, 5);
 const panicSite2 = Location.at("tooling/testground/src/operand_places.rs", 28, 5);
@@ -198,19 +198,19 @@ function operands(): undefined {
 		debugHex: null
 	}]);
 	print(v3);
-	let text: RustString = RustString.from("a");
+	let text: RustStringType = RustString.from("a");
 	const s2 = IntegerCrossing.wideHybrid(RustString.len(text));
 	let v4!: number | bigint;
-	const string_: Ref<RustString> = ref(() => {
+	const string_: Ref<RustStringType> = ref(() => {
 		return text;
-	}, (value2: RustString) => {
+	}, (value2: RustStringType) => {
 		text = value2;
 	});
 	string_.v = RustString.push(string_.v, "b");
 	v4 = IntegerCrossing.wideHybrid(RustString.len(text));
 	const grown: number | bigint = lengths(s2, v4);
 	let v5!: Arguments;
-	const args5: [number | bigint, RustString] = [grown, text] satisfies [number | bigint, RustString];
+	const args5: [number | bigint, RustStringType] = [grown, text] satisfies [number | bigint, RustStringType];
 	const args6: Argument[] = [Fmt.arg(args5[0], Usize.Display.fmt), Fmt.arg(args5[1], RustString.Display.fmt)] satisfies Argument[];
 	v5 = Fmt.compose([
 		"",
@@ -347,7 +347,7 @@ function operands(): undefined {
 	return;
 }
 type Log = {
-	0: RefCell<string[]>;
+	0: RefCellType<string[]>;
 };
 const Log = {
 	note: function<T>(self: Log, label: string, value: T, drop0?: (value: T) => void): T {
@@ -355,11 +355,11 @@ const Log = {
 		{
 			let unwound2 = false;
 			try {
-				let tmp!: BorrowRefMut<string[]> | undefined;
+				let tmp!: BorrowRefMutType<string[]> | undefined;
 				{
 					let unwound = false;
 					try {
-						const t: BorrowRefMut<string[]> = RefCell.borrowMut(self[0], panicSite7);
+						const t: BorrowRefMutType<string[]> = RefCell.borrowMut(self[0], panicSite7);
 						tmp = t;
 						Vec.push(t.v, label);
 					} catch (thrown) {
@@ -401,13 +401,13 @@ const Log = {
 			}
 		}
 	},
-	take: function(self: Log): RustString {
-		let v!: RustString;
-		let tmp!: BorrowRef<string[]> | undefined;
+	take: function(self: Log): RustStringType {
+		let v!: RustStringType;
+		let tmp!: BorrowRefType<string[]> | undefined;
 		{
 			let unwound = false;
 			try {
-				const t: BorrowRef<string[]> = RefCell.borrow(self[0], panicSite8);
+				const t: BorrowRefType<string[]> = RefCell.borrow(self[0], panicSite8);
 				tmp = t;
 				v = RustString.joinBorrowed(t.v, " ", { borrow: (value: string) => {
 					return value;
@@ -428,12 +428,12 @@ const Log = {
 				}
 			}
 		}
-		const joined: RustString = v;
-		let tmp2!: BorrowRefMut<string[]> | undefined;
+		const joined: RustStringType = v;
+		let tmp2!: BorrowRefMutType<string[]> | undefined;
 		{
 			let unwound2 = false;
 			try {
-				const t2: BorrowRefMut<string[]> = RefCell.borrowMut(self[0], panicSite9);
+				const t2: BorrowRefMutType<string[]> = RefCell.borrowMut(self[0], panicSite9);
 				tmp2 = t2;
 				Vec.clear(t2.v);
 			} catch (thrown2) {
@@ -458,7 +458,7 @@ const Log = {
 type Meters = {
 	0: number;
 };
-export function fmt(self: Meters, f: Formatter): Result<undefined, FmtError> {
+export function fmt(self: Meters, f: FormatterType): ResultType<undefined, FmtErrorType> {
 	return Fmt.debugTupleFieldsFinish(f, "Meters", [self[0]], [U32.Debug]);
 }
 export function clone(self: Meters): Meters {
@@ -501,7 +501,7 @@ function operandPlaces(): undefined {
 	const index = Vec.indexMut(cells, IntegerCrossing.narrowHybrid(Log.note<number | bigint>(log, "index", 1)), panicSite12);
 	index.v = U32.add(index.v, value, panicSite12);
 	let v!: Arguments;
-	const args: [RustString, number[]] = [Log.take(log), cells] satisfies [RustString, number[]];
+	const args: [RustStringType, number[]] = [Log.take(log), cells] satisfies [RustStringType, number[]];
 	const args2: Argument[] = [Fmt.arg(args[0], RustString.Display.fmt), Fmt.arg(args[1], Vec.Debug(U32.Debug).fmt)] satisfies Argument[];
 	v = Fmt.compose([
 		"primitive compound: ",
@@ -532,7 +532,7 @@ function operandPlaces(): undefined {
 	let lengths2: Meters[] = [{ 0: 0 } satisfies Meters, { 0: 0 } satisfies Meters] satisfies Meters[];
 	addAssign(Vec.index(lengths2, IntegerCrossing.narrowHybrid(Log.note<number | bigint>(log, "index", 0)), panicSite13), Log.note<Meters>(log, "value", { 0: 3 } satisfies Meters));
 	let v2!: Arguments;
-	const args3: [RustString, Meters[]] = [Log.take(log), lengths2] satisfies [RustString, Meters[]];
+	const args3: [RustStringType, Meters[]] = [Log.take(log), lengths2] satisfies [RustStringType, Meters[]];
 	const args4: Argument[] = [Fmt.arg(args3[0], RustString.Display.fmt), Fmt.arg(args3[1], Vec.Debug(impl1).fmt)] satisfies Argument[];
 	v2 = Fmt.compose([
 		"overloaded compound: ",
@@ -563,7 +563,7 @@ function operandPlaces(): undefined {
 	const value2: number = Log.note<number>(log, "value", 7);
 	Vec.indexMut(cells, IntegerCrossing.narrowHybrid(Log.note<number | bigint>(log, "index", 2)), panicSite14).v = value2;
 	let v3!: Arguments;
-	const args5: [RustString, number[]] = [Log.take(log), cells] satisfies [RustString, number[]];
+	const args5: [RustStringType, number[]] = [Log.take(log), cells] satisfies [RustStringType, number[]];
 	const args6: Argument[] = [Fmt.arg(args5[0], RustString.Display.fmt), Fmt.arg(args5[1], Vec.Debug(U32.Debug).fmt)] satisfies Argument[];
 	v3 = Fmt.compose([
 		"assignment: ",
@@ -593,7 +593,7 @@ function operandPlaces(): undefined {
 	print(v3);
 	const total: number = I32.add(Log.note<number>(log, "left", 1), I32.mul(Log.note<number>(log, "right", 2), Log.note<number>(log, "factor", 3), panicSite15), panicSite16);
 	let v4!: Arguments;
-	const args7: [RustString, number] = [Log.take(log), total] satisfies [RustString, number];
+	const args7: [RustStringType, number] = [Log.take(log), total] satisfies [RustStringType, number];
 	const args8: Argument[] = [Fmt.arg(args7[0], RustString.Display.fmt), Fmt.arg(args7[1], I32.Display.fmt)] satisfies Argument[];
 	v4 = Fmt.compose([
 		"binary: ",
@@ -623,7 +623,7 @@ function operandPlaces(): undefined {
 	print(v4);
 	const summed: number = sum3(Log.note<number>(log, "a", 1), Log.note<number>(log, "b", 2), Log.note<number>(log, "c", 3));
 	let v5!: Arguments;
-	const args9: [RustString, number] = [Log.take(log), summed] satisfies [RustString, number];
+	const args9: [RustStringType, number] = [Log.take(log), summed] satisfies [RustStringType, number];
 	const args10: Argument[] = [Fmt.arg(args9[0], RustString.Display.fmt), Fmt.arg(args9[1], U32.Display.fmt)] satisfies Argument[];
 	v5 = Fmt.compose([
 		"arguments: ",
@@ -656,11 +656,11 @@ function operandPlaces(): undefined {
 		first: Log.note<number>(log, "first", 1)
 	} satisfies Pair;
 	let v6!: Arguments;
-	const args11: [RustString, number, number] = [
+	const args11: [RustStringType, number, number] = [
 		Log.take(log),
 		pair2.first,
 		pair2.second
-	] satisfies [RustString, number, number];
+	] satisfies [RustStringType, number, number];
 	const args12: Argument[] = [
 		Fmt.arg(args11[0], RustString.Display.fmt),
 		Fmt.arg(args11[1], U32.Display.fmt),
@@ -709,7 +709,7 @@ function operandPlaces(): undefined {
 	print(v6);
 	const tuple: [number, number] = [Log.note<number>(log, "zero", 0), Log.note<number>(log, "one", 1)] satisfies [number, number];
 	let v7!: Arguments;
-	const args13: [RustString, [number, number]] = [Log.take(log), tuple] satisfies [RustString, [number, number]];
+	const args13: [RustStringType, [number, number]] = [Log.take(log), tuple] satisfies [RustStringType, [number, number]];
 	const args14: Argument[] = [Fmt.arg(args13[0], RustString.Display.fmt), Fmt.arg(args13[1], Tuple.Debug<[number, number]>([I32.Debug, I32.Debug]).fmt)] satisfies Argument[];
 	v7 = Fmt.compose([
 		"tuple: ",
@@ -748,7 +748,7 @@ function operandPlaces(): undefined {
 	});
 	Vec.push(items, Result.unwrapOr(U32.tryCast(Log.note<number | bigint>(log, "pushed", IntegerCrossing.wideHybrid(Vec.len(items))), "usize"), 0));
 	let v8!: Arguments;
-	const args15: [RustString, number[]] = [Log.take(log), items] satisfies [RustString, number[]];
+	const args15: [RustStringType, number[]] = [Log.take(log), items] satisfies [RustStringType, number[]];
 	const args16: Argument[] = [Fmt.arg(args15[0], RustString.Display.fmt), Fmt.arg(args15[1], Vec.Debug(U32.Debug).fmt)] satisfies Argument[];
 	v8 = Fmt.compose([
 		"two-phase: ",
@@ -778,7 +778,7 @@ function operandPlaces(): undefined {
 	print(v8);
 	const compared: boolean = Log.note<number>(log, "lhs", 2) < Log.note<number>(log, "rhs", 3) && Log.note<boolean>(log, "and", true);
 	let v9!: Arguments;
-	const args17: [RustString, boolean] = [Log.take(log), compared] satisfies [RustString, boolean];
+	const args17: [RustStringType, boolean] = [Log.take(log), compared] satisfies [RustStringType, boolean];
 	const args18: Argument[] = [Fmt.arg(args17[0], RustString.Display.fmt), Fmt.arg(args17[1], Bool.Display.fmt)] satisfies Argument[];
 	v9 = Fmt.compose([
 		"logical: ",
@@ -817,7 +817,7 @@ function operandPlaces(): undefined {
 	const index2 = Vec.indexMut(Vec.indexMut(grid, IntegerCrossing.narrowHybrid(Log.note<number | bigint>(log, "row", 1)), panicSite17).v, IntegerCrossing.narrowHybrid(Log.note<number | bigint>(log, "column", 0)), panicSite17);
 	index2.v = U32.add(index2.v, value3, panicSite17);
 	let v10!: Arguments;
-	const args19: [RustString, number[][]] = [Log.take(log), grid] satisfies [RustString, number[][]];
+	const args19: [RustStringType, number[][]] = [Log.take(log), grid] satisfies [RustStringType, number[][]];
 	const args20: Argument[] = [Fmt.arg(args19[0], RustString.Display.fmt), Fmt.arg(args19[1], Vec.Debug(Vec.Debug(U32.Debug)).fmt)] satisfies Argument[];
 	v10 = Fmt.compose([
 		"nested index: ",
@@ -849,7 +849,7 @@ function operandPlaces(): undefined {
 	shift = U32.shl(shift, Log.note<number>(log, "shift", 3), panicSite18);
 	shift = U32.sub(shift, Log.note<number>(log, "minus", 2), panicSite19);
 	let v11!: Arguments;
-	const args21: [RustString, number] = [Log.take(log), shift] satisfies [RustString, number];
+	const args21: [RustStringType, number] = [Log.take(log), shift] satisfies [RustStringType, number];
 	const args22: Argument[] = [Fmt.arg(args21[0], RustString.Display.fmt), Fmt.arg(args21[1], U32.Display.fmt)] satisfies Argument[];
 	v11 = Fmt.compose([
 		"operators: ",
@@ -879,7 +879,7 @@ function operandPlaces(): undefined {
 	print(v11);
 	return;
 }
-function step(log: Cell<number>, name: string, value: number | bigint): number | bigint {
+function step(log: CellType<number>, name: string, value: number | bigint): number | bigint {
 	Cell.set(log, U32.add(U32.mul(Cell.get(log), 10, panicSite20), U32.cast(value, "usize"), panicSite20));
 	let v!: Arguments;
 	const args: [string] = [name] satisfies [string];
@@ -899,7 +899,7 @@ function step(log: Cell<number>, name: string, value: number | bigint): number |
 	return value;
 }
 function assignments(): undefined {
-	const log: Cell<number> = Cell.new(0);
+	const log: CellType<number> = Cell.new(0);
 	const repeat: number | bigint = 0;
 	let cells: (number | bigint)[] = Array.from({ length: 4 }, () => {
 		return repeat;
@@ -1026,7 +1026,7 @@ function assignments(): undefined {
 type Node = {
 	value: number;
 };
-export function fmt2(self: Node, f: Formatter): Result<undefined, FmtError> {
+export function fmt2(self: Node, f: FormatterType): ResultType<undefined, FmtErrorType> {
 	return Fmt.debugStructFieldsFinish(f, "Node", ["value"], [self.value], [U8.Debug]);
 }
 function pick(slot: Ref<Node>, other: Node): undefined {
@@ -1302,7 +1302,7 @@ const Shape = { grow: function(self: Shape, by: number): undefined {
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 } };
-export function fmt3(self: Shape, f: Formatter): Result<undefined, FmtError> {
+export function fmt3(self: Shape, f: FormatterType): ResultType<undefined, FmtErrorType> {
 	let matched: boolean = false;
 	let __self0!: number;
 	if (!matched && true && self.tag === "Circle" && (__self0 = self.radius, true)) {
@@ -1325,10 +1325,10 @@ type Point = {
 	x: number;
 	y: number;
 };
-export function fmt4(self: Point, f: Formatter): Result<undefined, FmtError> {
+export function fmt4(self: Point, f: FormatterType): ResultType<undefined, FmtErrorType> {
 	return Fmt.debugStructFieldsFinish(f, "Point", ["x", "y"], [self.x, self.y], [I32.Debug, I32.Debug]);
 }
-function bindingsBump(slot: Ref<Option<number>>): undefined {
+function bindingsBump(slot: Ref<OptionType<number>>): undefined {
 	let value!: Ref<number>;
 	if (true && slot.v !== null && (value = ref(() => {
 		return unwrapSome<number>(slot.v);
@@ -1363,17 +1363,17 @@ function bindings(): undefined {
 		debugHex: null
 	}]);
 	print(v);
-	let whole!: Ref<RustString>;
-	let patternValue: RustString = RustString.from("whole");
+	let whole!: Ref<RustStringType>;
+	let patternValue: RustStringType = RustString.from("whole");
 	whole = ref(() => {
 		return patternValue;
-	}, (value2: RustString) => {
+	}, (value2: RustStringType) => {
 		return patternValue = value2;
 	}), true;
-	const string_: Ref<RustString> = whole;
+	const string_: Ref<RustStringType> = whole;
 	string_.v = RustString.push(string_.v, "!");
 	let v2!: Arguments;
-	const args3: [Ref<RustString>] = [whole] satisfies [Ref<RustString>];
+	const args3: [Ref<RustStringType>] = [whole] satisfies [Ref<RustStringType>];
 	const args4: Argument[] = [Fmt.arg(args3[0], RustString.unspecialized(RefRecord.fmt(RustString.Display)).fmt)] satisfies Argument[];
 	v2 = Fmt.compose(["", "\n"], args4, [{
 		arg: 0,
@@ -1410,11 +1410,11 @@ function bindings(): undefined {
 		debugHex: null
 	}]);
 	print(v3);
-	let count: Option<number> = some(1);
+	let count: OptionType<number> = some(1);
 	let value4!: Ref<number>;
-	let patternValue2: Ref<Option<number>> = ref(() => {
+	let patternValue2: Ref<OptionType<number>> = ref(() => {
 		return count;
-	}, (value5: Option<number>) => {
+	}, (value5: OptionType<number>) => {
 		count = value5;
 	});
 	if (true && patternValue2.v !== null && (value4 = ref(() => {
@@ -1426,17 +1426,17 @@ function bindings(): undefined {
 	}
 	bindingsBump(ref(() => {
 		return count;
-	}, (value7: Option<number>) => {
+	}, (value7: OptionType<number>) => {
 		count = value7;
 	}));
-	let missing: Option<number> = null;
+	let missing: OptionType<number> = null;
 	bindingsBump(ref(() => {
 		return missing;
-	}, (value8: Option<number>) => {
+	}, (value8: OptionType<number>) => {
 		missing = value8;
 	}));
 	let v4!: Arguments;
-	const args7: [Option<number>, Option<number>] = [count, missing] satisfies [Option<number>, Option<number>];
+	const args7: [OptionType<number>, OptionType<number>] = [count, missing] satisfies [OptionType<number>, OptionType<number>];
 	const args8: Argument[] = [Fmt.arg(args7[0], Option.Debug(I32.Debug).fmt), Fmt.arg(args7[1], Option.Debug(I32.Debug).fmt)] satisfies Argument[];
 	v4 = Fmt.compose([
 		"",
@@ -1464,7 +1464,7 @@ function bindings(): undefined {
 		debugHex: null
 	}]);
 	print(v4);
-	let owned: Option<number> = some(10);
+	let owned: OptionType<number> = some(10);
 	let matched: boolean = false;
 	let value9!: Ref<number>;
 	if (!matched && true && owned !== null && (value9 = ref(() => {
@@ -1493,7 +1493,7 @@ function bindings(): undefined {
 		panicLiteral("internal error: entered unreachable code: no match arm matched");
 	}
 	let v5!: Arguments;
-	const args9: [Option<number>] = [owned] satisfies [Option<number>];
+	const args9: [OptionType<number>] = [owned] satisfies [OptionType<number>];
 	const args10: Argument[] = [Fmt.arg(args9[0], Option.Debug(I32.Debug).fmt)] satisfies Argument[];
 	v5 = Fmt.compose(["", "\n"], args10, [{
 		arg: 0,
@@ -1636,7 +1636,7 @@ function bindings(): undefined {
 		debugHex: null
 	}]);
 	print(v8);
-	let list: Option<number[]> = some(Vec.made([1] satisfies number[], {
+	let list: OptionType<number[]> = some(Vec.made([1] satisfies number[], {
 		size: 4,
 		align: 4,
 		copy: true,
@@ -1646,16 +1646,16 @@ function bindings(): undefined {
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}));
 	let values!: number[];
-	let patternValue5: Ref<Option<number[]>> = ref(() => {
+	let patternValue5: Ref<OptionType<number[]>> = ref(() => {
 		return list;
-	}, (value16: Option<number[]>) => {
+	}, (value16: OptionType<number[]>) => {
 		list = value16;
 	});
 	if (true && patternValue5.v !== null && (values = patternValue5.v, true)) {
 		Vec.push(values, 2);
 	}
 	let v9!: Arguments;
-	const args17: [Option<number[]>] = [list] satisfies [Option<number[]>];
+	const args17: [OptionType<number[]>] = [list] satisfies [OptionType<number[]>];
 	const args18: Argument[] = [Fmt.arg(args17[0], Option.Debug(Vec.Debug(I32.Debug)).fmt)] satisfies Argument[];
 	v9 = Fmt.compose(["", "\n"], args18, [{
 		arg: 0,
@@ -1669,29 +1669,29 @@ function bindings(): undefined {
 		debugHex: null
 	}]);
 	print(v9);
-	let nested: Option<[number, Option<number>]> = some([1, some(2)] satisfies [number, Option<number>]);
+	let nested: OptionType<[number, OptionType<number>]> = some([1, some(2)] satisfies [number, OptionType<number>]);
 	let outer!: Ref<number>;
 	let inner!: Ref<number>;
-	let patternValue6: Ref<Option<[number, Option<number>]>> = ref(() => {
+	let patternValue6: Ref<OptionType<[number, OptionType<number>]>> = ref(() => {
 		return nested;
-	}, (value17: Option<[number, Option<number>]>) => {
+	}, (value17: OptionType<[number, OptionType<number>]>) => {
 		nested = value17;
 	});
 	if (true && patternValue6.v !== null && true && (outer = ref(() => {
-		return unwrapSome<[number, Option<number>]>(patternValue6.v)[0];
+		return unwrapSome<[number, OptionType<number>]>(patternValue6.v)[0];
 	}, (value18: number) => {
-		return unwrapSome<[number, Option<number>]>(patternValue6.v)[0] = value18;
+		return unwrapSome<[number, OptionType<number>]>(patternValue6.v)[0] = value18;
 	}), true) && true && patternValue6.v[1] !== null && (inner = ref(() => {
-		return unwrapSome<number>(unwrapSome<[number, Option<number>]>(patternValue6.v)[1]);
+		return unwrapSome<number>(unwrapSome<[number, OptionType<number>]>(patternValue6.v)[1]);
 	}, (value19: number) => {
-		return unwrapSome<[number, Option<number>]>(patternValue6.v)[1] = some(value19);
+		return unwrapSome<[number, OptionType<number>]>(patternValue6.v)[1] = some(value19);
 	}), true)) {
 		outer.v = I32.mul(outer.v, 10, panicSite41);
 		inner.v = I32.mul(inner.v, 20, panicSite42);
 	}
 	let v10!: Arguments;
-	const args19: [Option<[number, Option<number>]>] = [nested] satisfies [Option<[number, Option<number>]>];
-	const args20: Argument[] = [Fmt.arg(args19[0], Option.Debug(Tuple.Debug<[number, Option<number>]>([I32.Debug, Option.Debug(I32.Debug)])).fmt)] satisfies Argument[];
+	const args19: [OptionType<[number, OptionType<number>]>] = [nested] satisfies [OptionType<[number, OptionType<number>]>];
+	const args20: Argument[] = [Fmt.arg(args19[0], Option.Debug(Tuple.Debug<[number, OptionType<number>]>([I32.Debug, Option.Debug(I32.Debug)])).fmt)] satisfies Argument[];
 	v10 = Fmt.compose(["", "\n"], args20, [{
 		arg: 0,
 		fill: " ",
@@ -1714,7 +1714,7 @@ function derefed<
 } & {
 	readonly Target_drop?: ((value: U) => void) | undefined;
 }, dictionary3: {
-	"fmt"(value: U, formatter: Formatter): unknown;
+	"fmt"(value: U, formatter: FormatterType): unknown;
 } & {
 	readonly trustedRandomAccess?: boolean | undefined;
 }, drop0?: (value: T) => void, drop1?: (value: U) => void): undefined {
@@ -1936,7 +1936,7 @@ function reset<
 >(value: T, dictionary2: {
 	"asMut"(value: T | Ref<T>): U | Ref<U>;
 }, dictionary3: {
-	"fmt"(value: U, formatter: Formatter): unknown;
+	"fmt"(value: U, formatter: FormatterType): unknown;
 } & {
 	readonly trustedRandomAccess?: boolean | undefined;
 }, dictionary4: {
@@ -2025,7 +2025,7 @@ function resetBorrowed<
 }, dictionary3: {
 	"borrow"(value: T): U;
 }, dictionary4: {
-	"fmt"(value: U, formatter: Formatter): unknown;
+	"fmt"(value: U, formatter: FormatterType): unknown;
 } & {
 	readonly trustedRandomAccess?: boolean | undefined;
 }, dictionary5: {
@@ -2109,7 +2109,7 @@ function resetBorrowed<
 function same<T>(value: T | Ref<T>, dictionary1: {
 	"asMut"(value: T | Ref<T>): T | Ref<T>;
 }, dictionary2: {
-	"fmt"(value: T, formatter: Formatter): unknown;
+	"fmt"(value: T, formatter: FormatterType): unknown;
 } & {
 	readonly trustedRandomAccess?: boolean | undefined;
 }, drop0?: (value: T) => void): undefined {
@@ -2136,7 +2136,7 @@ function viewedMut<
 >(value: T, dictionary2: {
 	"asMut"(value: T | Ref<T>): U | Ref<U>;
 }, dictionary3: {
-	"fmt"(value: U, formatter: Formatter): unknown;
+	"fmt"(value: U, formatter: FormatterType): unknown;
 } & {
 	readonly trustedRandomAccess?: boolean | undefined;
 }, drop0?: (value: T) => void, drop1?: (value: U) => void): undefined {
@@ -2184,7 +2184,7 @@ function forwarded<
 	T,
 	U
 >(value: T | Ref<T>, dictionary2: {
-	"fmt"(value: U, formatter: Formatter): unknown;
+	"fmt"(value: U, formatter: FormatterType): unknown;
 } & {
 	readonly trustedRandomAccess?: boolean | undefined;
 }, dictionary3: {
@@ -2220,12 +2220,12 @@ function mutableViews(): undefined {
 	}), { deref: (value: Ref<number>) => {
 		return deref(value);
 	} }, I32.Debug);
-	let text: RustString = RustString.from("deref");
-	derefed<Ref<RustString>, RustString>(ref(() => {
+	let text: RustStringType = RustString.from("deref");
+	derefed<Ref<RustStringType>, RustStringType>(ref(() => {
 		return text;
-	}, (value2: RustString) => {
+	}, (value2: RustStringType) => {
 		text = value2;
-	}), { deref: (value: Ref<RustString>) => {
+	}), { deref: (value: Ref<RustStringType>) => {
 		return deref(value);
 	} }, RustString.Debug);
 	let list: number[] = Vec.made([1, 2] satisfies number[], {
@@ -2295,7 +2295,7 @@ function mutableViews(): undefined {
 	viewedMut<number[] | SliceMut<number>, number[] | SliceMut<number>>(list, { asMut: (value: number[] | SliceMut<number>) => {
 		return deref(value);
 	} }, Vec.Debug(I32.Debug));
-	reset<RustString, RustString>(RustString.from("reset"), { asMut: (value: Ref<RustString>) => {
+	reset<RustStringType, RustStringType>(RustString.from("reset"), { asMut: (value: Ref<RustStringType>) => {
 		return value;
 	} }, RustString.Debug, RustString.Default);
 	let boxed: number = 4;
@@ -2309,7 +2309,7 @@ function mutableViews(): undefined {
 		} }.asMut(deref(value));
 	} });
 	let v2!: Arguments;
-	const args3: [number, RustString] = [number_, text] satisfies [number, RustString];
+	const args3: [number, RustStringType] = [number_, text] satisfies [number, RustStringType];
 	const args4: Argument[] = [Fmt.arg(args3[0], I32.Display.fmt), Fmt.arg(args3[1], RustString.Display.fmt)] satisfies Argument[];
 	v2 = Fmt.compose([
 		"",
@@ -2348,25 +2348,25 @@ export function main(): undefined {
 	mutableViews();
 	return;
 }
-export const impl1 = { fmt: (arg0: Meters, arg1: Formatter) => {
+export const impl1 = { fmt: (arg0: Meters, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt(arg0, arg1);
 } };
-export const impl3 = { clone: (arg0: Meters, _at?: Location) => {
+export const impl3 = { clone: (arg0: Meters, _at?: LocationType): Meters => {
 	return clone(arg0);
 } };
 export const impl4 = { clone: (value: Meters): Meters => {
 	const copy: Meters = value;
 	return { 0: copy[0] } satisfies Meters;
 } };
-export const impl5 = { addAssign: (arg0: Meters | Ref<Meters>, arg1: Meters) => {
+export const impl5 = { addAssign: (arg0: Meters | Ref<Meters>, arg1: Meters): undefined => {
 	return addAssign(deref(arg0), arg1);
 } };
-export const impl6 = { fmt: (arg0: Node, arg1: Formatter) => {
+export const impl6 = { fmt: (arg0: Node, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt2(arg0, arg1);
 } };
-export const impl7 = { fmt: (arg0: Shape, arg1: Formatter) => {
+export const impl7 = { fmt: (arg0: Shape, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt3(arg0, arg1);
 } };
-export const impl9 = { fmt: (arg0: Point, arg1: Formatter) => {
+export const impl9 = { fmt: (arg0: Point, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt4(arg0, arg1);
 } };

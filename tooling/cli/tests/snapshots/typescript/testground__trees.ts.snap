@@ -1,9 +1,9 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
 import { I32, U8, U32, Usize, IntegerCrossing, Bool, Str, RustString, Fmt, Closure, print, Vec, some, panicArguments, unwinding, continued, continueUnwinding, Option, Tuple, Range, RangeFrom, Ordering, Discriminant, HashMap, BTreeMap, BTreeSet, Iter, Location } from "@rydshift/mirror";
-import type { Result, Arguments, Argument, Formatter, OrderingType, FmtError, BTreeEntry, ArrayIter, Remade } from "@rydshift/mirror";
+import type { OptionType, ResultType, Arguments, Argument, IterType, RangeType, FormatterType, OrderingType, FmtErrorType, BTreeMapType, BTreeSetType, RustStringType, BTreeEntryType, ArrayIter, Remade, LocationType } from "@rydshift/mirror";
 import { impl1 as impl1_2, impl3 as impl3_2, impl4 as impl4_2, impl6 as impl6_2, drop as drop_3, Brittle, drop_2 as drop_2_2 } from "./kit.ts";
 import type { Loud } from "./kit.ts";
 const panicSite0 = Location.at("tooling/testground/src/trees.rs", 27, 20);
@@ -33,7 +33,7 @@ function dropGlue0(value: Key): void {
 function dropGlue1(value: Value): void {
 	drop_2(value);
 }
-function dropGlue2(value: BTreeMap<Key, Value>): void {
+function dropGlue2(value: BTreeMapType<Key, Value>): void {
 	Vec.dropEach(BTreeMap.dropOrder(value), (entry) => {
 		let failure!: unknown;
 		try {
@@ -51,17 +51,17 @@ function dropGlue2(value: BTreeMap<Key, Value>): void {
 		}
 	});
 }
-function dropGlue3(value: Option<Value>): void {
+function dropGlue3(value: OptionType<Value>): void {
 	if (value !== null) {
 		dropGlue1(value);
 	}
 }
-function dropGlue4(value: BTreeEntry<Key, Value>): void {
+function dropGlue4(value: BTreeEntryType<Key, Value>): void {
 	BTreeMap.dropVacant(value, (key: Key): void => {
 		dropGlue0(key);
 	});
 }
-function dropGlue5(value: BTreeSet<Key>): void {
+function dropGlue5(value: BTreeSetType<Key>): void {
 	Vec.dropEach(BTreeSet.dropOrder(value), (element) => {
 		dropGlue0(element);
 	});
@@ -85,12 +85,12 @@ function dropGlue7(value: [Loud, Loud]): void {
 		throw continueUnwinding(failure);
 	}
 }
-function dropGlue8(value: Option<[Loud, Loud]>): void {
+function dropGlue8(value: OptionType<[Loud, Loud]>): void {
 	if (value !== null) {
 		dropGlue7(value);
 	}
 }
-function dropGlue9(value: Option<Loud>): void {
+function dropGlue9(value: OptionType<Loud>): void {
 	if (value !== null) {
 		dropGlue6(value);
 	}
@@ -119,7 +119,7 @@ function dropGlue11(value: [Loud, Brittle]): void {
 		throw continueUnwinding(failure);
 	}
 }
-function dropGlue13(value: BTreeMap<Loud, Brittle>): void {
+function dropGlue13(value: BTreeMapType<Loud, Brittle>): void {
 	Vec.dropEach(BTreeMap.dropOrder(value), (entry) => {
 		let failure2!: unknown;
 		try {
@@ -175,7 +175,7 @@ type Key = {
 	key: number;
 	id: number;
 };
-export function fmt(self: Key, f: Formatter): Result<undefined, FmtError> {
+export function fmt(self: Key, f: FormatterType): ResultType<undefined, FmtErrorType> {
 	return Fmt.debugStructFieldsFinish(f, "Key", ["key", "id"], [self.key, self.id], [U32.Debug, U32.Debug]);
 }
 export function eq(self: Key, other: Key): boolean {
@@ -184,7 +184,7 @@ export function eq(self: Key, other: Key): boolean {
 		isEq: true
 	}.eq(cmp(self, other), Ordering.Equal);
 }
-export function partialCmp(self: Key, other: Key): Option<OrderingType> {
+export function partialCmp(self: Key, other: Key): OptionType<OrderingType> {
 	return some(cmp(self, other));
 }
 export function cmp(self: Key, other: Key): OrderingType {
@@ -249,7 +249,7 @@ export function drop(self: Key): undefined {
 type Value = {
 	0: number;
 };
-export function fmt2(self: Value, f: Formatter): Result<undefined, FmtError> {
+export function fmt2(self: Value, f: FormatterType): ResultType<undefined, FmtErrorType> {
 	return Fmt.debugTupleFieldsFinish(f, "Value", [self[0]], [U32.Debug]);
 }
 export function drop_2(self: Value): undefined {
@@ -279,7 +279,7 @@ function key(key2: number, id: number): Key {
 	} satisfies Key;
 }
 function counted<Parameter0 extends {
-	"call"(caller0?: Location, traitCaller?: Location): undefined;
+	"call"(caller0?: LocationType, traitCaller?: LocationType): undefined;
 }["call"]>(label: string, run: Parameter0, drop0?: (value: Parameter0) => void): undefined {
 	let live = true;
 	{
@@ -372,7 +372,7 @@ function scrambled(count: number): number[] {
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 }
-function filled(count: number): BTreeMap<Key, Value> {
+function filled(count: number): BTreeMapType<Key, Value> {
 	return Iter.collectBTreeMap(Iter.map(Iter.zip(Vec.intoIter<number>(scrambled(count), void 0, "positional"), RangeFrom.new<number>(0, U32.MAX)), (parameter: [number, number]): [Key, Value] => {
 		let value!: number;
 		let id!: number;
@@ -420,33 +420,33 @@ function filled(count: number): BTreeMap<Key, Value> {
 	});
 }
 function compared(): undefined {
-	let map: BTreeMap<Key, Value> = BTreeMap.new(impl4) satisfies BTreeMap<Key, Value>;
+	let map: BTreeMapType<Key, Value> = BTreeMap.new(impl4) satisfies BTreeMapType<Key, Value>;
 	{
 		let unwound27 = false;
 		try {
 			counted<{
-				"call"(caller0?: Location, traitCaller?: Location): undefined;
+				"call"(caller0?: LocationType, traitCaller?: LocationType): undefined;
 			}["call"]>("inserts", (): undefined => {
-				const old: BTreeMap<Key, Value> = map;
+				const old: BTreeMapType<Key, Value> = map;
 				map = filled(300);
 				dropGlue2(old);
 				return;
 			});
 			const make2 = (): Remade<{
-				"call"(caller0?: Location, traitCaller?: Location): undefined;
+				"call"(caller0?: LocationType, traitCaller?: LocationType): undefined;
 			}["call"]> => {
 				return Closure.remade((): undefined => {
 					let v!: Arguments;
-					const s2: Range<number> = Range.new<number>(0, 50);
+					const s2: RangeType<number> = Range.new<number>(0, 50);
 					const make = (): Remade<{
-						"call"(arg0: number, caller0?: Location, traitCaller?: Location): boolean;
+						"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): boolean;
 					}["call"]> => {
 						return Closure.remade((value: number): boolean => {
 							let tmp!: Key | undefined;
 							{
 								let unwound = false;
 								try {
-									const s: BTreeMap<Key, Value> = map;
+									const s: BTreeMapType<Key, Value> = map;
 									const t: Key = key(U32.mul(value, 20, panicSite5), 0);
 									tmp = t;
 									return BTreeMap.containsKeyBorrowed(s, t, { borrow: (value: Key) => {
@@ -469,7 +469,7 @@ function compared(): undefined {
 								}
 							}
 						}, (): Remade<{
-							"call"(arg0: number, caller0?: Location, traitCaller?: Location): boolean;
+							"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): boolean;
 						}["call"]> => {
 							const made: [] = Tuple.Clone<[]>([], [], Location.stdAt(stdSite1)).clone([]);
 							return make();
@@ -491,29 +491,29 @@ function compared(): undefined {
 					print(v);
 					return;
 				}, (): Remade<{
-					"call"(caller0?: Location, traitCaller?: Location): undefined;
+					"call"(caller0?: LocationType, traitCaller?: LocationType): undefined;
 				}["call"]> => {
 					const made2: [] = Tuple.Clone<[]>([], [], Location.stdAt(stdSite1)).clone([]);
 					return make2();
 				});
 			};
 			counted<Remade<{
-				"call"(caller0?: Location, traitCaller?: Location): undefined;
+				"call"(caller0?: LocationType, traitCaller?: LocationType): undefined;
 			}["call"]>>("gets", make2());
 			counted<{
-				"call"(caller0?: Location, traitCaller?: Location): undefined;
+				"call"(caller0?: LocationType, traitCaller?: LocationType): undefined;
 			}["call"]>("removals", (): undefined => {
 				loop: for (const item of scrambled(120)) {
 					const value2: number = item;
 					let tmp2!: Key | undefined;
-					let tmp3!: Option<Value> | undefined;
+					let tmp3!: OptionType<Value> | undefined;
 					{
 						let unwound2 = false;
 						try {
-							const s3: BTreeMap<Key, Value> = map;
+							const s3: BTreeMapType<Key, Value> = map;
 							const t2: Key = key(value2, 0);
 							tmp2 = t2;
-							const t3: Option<Value> = BTreeMap.removeBorrowed(s3, t2, { borrow: (value: Key) => {
+							const t3: OptionType<Value> = BTreeMap.removeBorrowed(s3, t2, { borrow: (value: Key) => {
 								return value;
 							} }, impl4, {
 								key: dropGlue0,
@@ -570,10 +570,10 @@ function compared(): undefined {
 				return;
 			});
 			const make3 = (): Remade<{
-				"call"(caller0?: Location, traitCaller?: Location): undefined;
+				"call"(caller0?: LocationType, traitCaller?: LocationType): undefined;
 			}["call"]> => {
 				return Closure.remade((): undefined => {
-					const s5: BTreeMap<Key, Value> = map;
+					const s5: BTreeMapType<Key, Value> = map;
 					const held: Key = key(100, 0);
 					let s4!: Key;
 					let live = true;
@@ -616,7 +616,7 @@ function compared(): undefined {
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 					});
 					let v2!: Arguments;
-					const args3: [number | bigint, Option<number>] = [IntegerCrossing.wideHybrid(Vec.len(keys)), Vec.first(keys)] satisfies [number | bigint, Option<number>];
+					const args3: [number | bigint, OptionType<number>] = [IntegerCrossing.wideHybrid(Vec.len(keys)), Vec.first(keys)] satisfies [number | bigint, OptionType<number>];
 					const args4: Argument[] = [Fmt.arg(args3[0], Usize.Display.fmt), Fmt.arg(args3[1], Option.Debug(U32.Debug).fmt)] satisfies Argument[];
 					v2 = Fmt.compose([
 						"",
@@ -646,24 +646,24 @@ function compared(): undefined {
 					print(v2);
 					return;
 				}, (): Remade<{
-					"call"(caller0?: Location, traitCaller?: Location): undefined;
+					"call"(caller0?: LocationType, traitCaller?: LocationType): undefined;
 				}["call"]> => {
 					const made3: [] = Tuple.Clone<[]>([], [], Location.stdAt(stdSite1)).clone([]);
 					return make3();
 				});
 			};
 			counted<Remade<{
-				"call"(caller0?: Location, traitCaller?: Location): undefined;
+				"call"(caller0?: LocationType, traitCaller?: LocationType): undefined;
 			}["call"]>>("range", make3());
 			counted<{
-				"call"(caller0?: Location, traitCaller?: Location): undefined;
+				"call"(caller0?: LocationType, traitCaller?: LocationType): undefined;
 			}["call"]>("split", (): undefined => {
-				let v3!: BTreeMap<Key, Value>;
+				let v3!: BTreeMapType<Key, Value>;
 				let tmp4!: Key | undefined;
 				{
 					let unwound4 = false;
 					try {
-						const s6: BTreeMap<Key, Value> = map;
+						const s6: BTreeMapType<Key, Value> = map;
 						const t4: Key = key(500, 0);
 						tmp4 = t4;
 						v3 = BTreeMap.splitOff(s6, t4);
@@ -683,16 +683,16 @@ function compared(): undefined {
 						}
 					}
 				}
-				const upper: BTreeMap<Key, Value> = v3;
+				const upper: BTreeMapType<Key, Value> = v3;
 				{
 					let unwound6 = false;
 					try {
-						let tmp5!: BTreeMap<Key, Value> | undefined;
+						let tmp5!: BTreeMapType<Key, Value> | undefined;
 						{
 							let unwound5 = false;
 							try {
-								const s7: BTreeMap<Key, Value> = map;
-								const t5: BTreeMap<Key, Value> = filled(40);
+								const s7: BTreeMapType<Key, Value> = map;
+								const t5: BTreeMapType<Key, Value> = filled(40);
 								tmp5 = t5;
 								BTreeMap.append(s7, t5, {
 									key: dropGlue0,
@@ -758,7 +758,7 @@ function compared(): undefined {
 				}
 			});
 			counted<{
-				"call"(caller0?: Location, traitCaller?: Location): undefined;
+				"call"(caller0?: LocationType, traitCaller?: LocationType): undefined;
 			}["call"]>("retain", (): undefined => {
 				return BTreeMap.retainValue(map, (key3: Key, _: Value): boolean => {
 					return U32.rem(key3.key, 3, panicSite7) !== 0;
@@ -768,9 +768,9 @@ function compared(): undefined {
 				});
 			});
 			counted<{
-				"call"(caller0?: Location, traitCaller?: Location): undefined;
+				"call"(caller0?: LocationType, traitCaller?: LocationType): undefined;
 			}["call"]>("collected", (): undefined => {
-				const built: BTreeMap<Key, Value> = Iter.collectBTreeMap(Iter.map(Vec.intoIter<number>(scrambled(90), void 0, "positional"), (value3: number): [Key, Value] => {
+				const built: BTreeMapType<Key, Value> = Iter.collectBTreeMap(Iter.map(Vec.intoIter<number>(scrambled(90), void 0, "positional"), (value3: number): [Key, Value] => {
 					const held2: Key = key(U32.rem(value3, 40, panicSite8), value3);
 					let s8!: Value;
 					let live2 = true;
@@ -843,15 +843,15 @@ function compared(): undefined {
 					}
 				}
 			});
-			let small: BTreeMap<Key, Value> = BTreeMap.new(impl4) satisfies BTreeMap<Key, Value>;
+			let small: BTreeMapType<Key, Value> = BTreeMap.new(impl4) satisfies BTreeMapType<Key, Value>;
 			{
 				let unwound26 = false;
 				try {
-					let tmp6!: Option<Value> | undefined;
+					let tmp6!: OptionType<Value> | undefined;
 					{
 						let unwound10 = false;
 						try {
-							const s9: BTreeMap<Key, Value> = small;
+							const s9: BTreeMapType<Key, Value> = small;
 							const held3: Key = key(1, 1001);
 							let s10!: Value;
 							let live3 = true;
@@ -876,7 +876,7 @@ function compared(): undefined {
 									}
 								}
 							}
-							const t6: Option<Value> = BTreeMap.insert(s9, held3, s10, {
+							const t6: OptionType<Value> = BTreeMap.insert(s9, held3, s10, {
 								key: dropGlue0,
 								value: dropGlue1
 							});
@@ -897,11 +897,11 @@ function compared(): undefined {
 							}
 						}
 					}
-					let tmp7!: Option<Value> | undefined;
+					let tmp7!: OptionType<Value> | undefined;
 					{
 						let unwound12 = false;
 						try {
-							const s11: BTreeMap<Key, Value> = small;
+							const s11: BTreeMapType<Key, Value> = small;
 							const held4: Key = key(2, 1002);
 							let s12!: Value;
 							let live4 = true;
@@ -926,7 +926,7 @@ function compared(): undefined {
 									}
 								}
 							}
-							const t7: Option<Value> = BTreeMap.insert(s11, held4, s12, {
+							const t7: OptionType<Value> = BTreeMap.insert(s11, held4, s12, {
 								key: dropGlue0,
 								value: dropGlue1
 							});
@@ -948,7 +948,7 @@ function compared(): undefined {
 						}
 					}
 					let v6!: Arguments;
-					const held5: BTreeEntry<Key, Value> = BTreeMap.entry(small, key(1, 1003), dropGlue0);
+					const held5: BTreeEntryType<Key, Value> = BTreeMap.entry(small, key(1, 1003), dropGlue0);
 					let s13!: Value;
 					let live5 = true;
 					{
@@ -987,7 +987,7 @@ function compared(): undefined {
 					}]);
 					print(v6);
 					let v7!: Arguments;
-					const s14: BTreeMap<Key, Value> = small;
+					const s14: BTreeMapType<Key, Value> = small;
 					const held6: Key = key(2, 1005);
 					let s15!: Value;
 					let live6 = true;
@@ -1012,12 +1012,12 @@ function compared(): undefined {
 							}
 						}
 					}
-					const held7: Option<Value> = BTreeMap.insert(s14, held6, s15, {
+					const held7: OptionType<Value> = BTreeMap.insert(s14, held6, s15, {
 						key: dropGlue0,
 						value: dropGlue1
 					});
 					let s16!: {
-						"call"(arg0: Value, caller0?: Location, traitCaller?: Location): number;
+						"call"(arg0: Value, caller0?: LocationType, traitCaller?: LocationType): number;
 					}["call"];
 					let live7 = true;
 					{
@@ -1058,7 +1058,7 @@ function compared(): undefined {
 							}
 						}
 					}
-					const args11: [Option<number>] = [Option.map(held7, s16)] satisfies [Option<number>];
+					const args11: [OptionType<number>] = [Option.map(held7, s16)] satisfies [OptionType<number>];
 					const args12: Argument[] = [Fmt.arg(args11[0], Option.Debug(U32.Debug).fmt)] satisfies Argument[];
 					v7 = Fmt.compose(["insert ", "\n"], args12, [{
 						arg: 0,
@@ -1077,17 +1077,17 @@ function compared(): undefined {
 						let unwound19 = false;
 						try {
 							let v8!: Arguments;
-							const s17: BTreeMap<Key, Value> = small;
+							const s17: BTreeMapType<Key, Value> = small;
 							const t8: Key = key(1, 0);
 							tmp8 = t8;
-							const held8: Option<Value> = BTreeMap.removeBorrowed(s17, t8, { borrow: (value: Key) => {
+							const held8: OptionType<Value> = BTreeMap.removeBorrowed(s17, t8, { borrow: (value: Key) => {
 								return value;
 							} }, impl4, {
 								key: dropGlue0,
 								value: dropGlue1
 							});
 							let s18!: {
-								"call"(arg0: Value, caller0?: Location, traitCaller?: Location): number;
+								"call"(arg0: Value, caller0?: LocationType, traitCaller?: LocationType): number;
 							}["call"];
 							let live8 = true;
 							{
@@ -1128,7 +1128,7 @@ function compared(): undefined {
 									}
 								}
 							}
-							const args13: [Option<number>] = [Option.map(held8, s18)] satisfies [Option<number>];
+							const args13: [OptionType<number>] = [Option.map(held8, s18)] satisfies [OptionType<number>];
 							const args14: Argument[] = [Fmt.arg(args13[0], Option.Debug(U32.Debug).fmt)] satisfies Argument[];
 							v8 = Fmt.compose(["removed ", "\n"], args14, [{
 								arg: 0,
@@ -1159,7 +1159,7 @@ function compared(): undefined {
 						}
 					}
 					let v9!: Arguments;
-					const s19: BTreeMap<Key, Value> = small;
+					const s19: BTreeMapType<Key, Value> = small;
 					const held9: Key = key(3, 1007);
 					let s20!: Value;
 					let live9 = true;
@@ -1184,12 +1184,12 @@ function compared(): undefined {
 							}
 						}
 					}
-					const held10: Option<Value> = BTreeMap.insert(s19, held9, s20, {
+					const held10: OptionType<Value> = BTreeMap.insert(s19, held9, s20, {
 						key: dropGlue0,
 						value: dropGlue1
 					});
 					let s21!: {
-						"call"(arg0: Value, caller0?: Location, traitCaller?: Location): number;
+						"call"(arg0: Value, caller0?: LocationType, traitCaller?: LocationType): number;
 					}["call"];
 					let live10 = true;
 					{
@@ -1230,7 +1230,7 @@ function compared(): undefined {
 							}
 						}
 					}
-					const args15: [Option<number>] = [Option.map(held10, s21)] satisfies [Option<number>];
+					const args15: [OptionType<number>] = [Option.map(held10, s21)] satisfies [OptionType<number>];
 					const args16: Argument[] = [Fmt.arg(args15[0], Option.Debug(U32.Debug).fmt)] satisfies Argument[];
 					v9 = Fmt.compose(["inserted ", "\n"], args16, [{
 						arg: 0,
@@ -1244,7 +1244,7 @@ function compared(): undefined {
 						debugHex: null
 					}]);
 					print(v9);
-					let set: BTreeSet<Key> = Iter.collectBTreeSet(Iter.map(Vec.intoIter<number>(scrambled(200), void 0, "positional"), (value5: number): Key => {
+					let set: BTreeSetType<Key> = Iter.collectBTreeSet(Iter.map(Vec.intoIter<number>(scrambled(200), void 0, "positional"), (value5: number): Key => {
 						return key(value5, value5);
 					}), impl4, impl3, {
 						...impl1,
@@ -1261,7 +1261,7 @@ function compared(): undefined {
 					{
 						let unwound25 = false;
 						try {
-							const other: BTreeSet<Key> = Iter.collectBTreeSet(Iter.map(Vec.intoIter<number>(scrambled(60), void 0, "positional"), (value6: number): Key => {
+							const other: BTreeSetType<Key> = Iter.collectBTreeSet(Iter.map(Vec.intoIter<number>(scrambled(60), void 0, "positional"), (value6: number): Key => {
 								return key(U32.add(value6, 5, panicSite9), value6);
 							}), impl4, impl3, {
 								...impl1,
@@ -1279,7 +1279,7 @@ function compared(): undefined {
 								let unwound24 = false;
 								try {
 									const make4 = (): Remade<{
-										"call"(caller0?: Location, traitCaller?: Location): undefined;
+										"call"(caller0?: LocationType, traitCaller?: LocationType): undefined;
 									}["call"]> => {
 										return Closure.remade((): undefined => {
 											let v10!: Arguments;
@@ -1388,24 +1388,24 @@ function compared(): undefined {
 											print(v11);
 											return;
 										}, (): Remade<{
-											"call"(caller0?: Location, traitCaller?: Location): undefined;
+											"call"(caller0?: LocationType, traitCaller?: LocationType): undefined;
 										}["call"]> => {
 											const made4: [] = Tuple.Clone<[]>([], [], Location.stdAt(stdSite1)).clone([]);
 											return make4();
 										});
 									};
 									counted<Remade<{
-										"call"(caller0?: Location, traitCaller?: Location): undefined;
+										"call"(caller0?: LocationType, traitCaller?: LocationType): undefined;
 									}["call"]>>("set operations", make4());
 									counted<{
-										"call"(caller0?: Location, traitCaller?: Location): undefined;
+										"call"(caller0?: LocationType, traitCaller?: LocationType): undefined;
 									}["call"]>("set changes", (): undefined => {
 										BTreeSet.insert(set, key(7, 7), dropGlue0);
 										let tmp9!: Key | undefined;
 										{
 											let unwound23 = false;
 											try {
-												const s22: BTreeSet<Key> = set;
+												const s22: BTreeSetType<Key> = set;
 												const t9: Key = key(0, 0);
 												tmp9 = t9;
 												BTreeSet.removeBorrowed(s22, t9, { borrow: (value: Key) => {
@@ -1428,9 +1428,9 @@ function compared(): undefined {
 											}
 										}
 										let v12!: Arguments;
-										const args21: [number | bigint, Option<number>] = [IntegerCrossing.wideHybrid(BTreeSet.len(set)), Option.map(BTreeSet.first(set), (key4: Key): number => {
+										const args21: [number | bigint, OptionType<number>] = [IntegerCrossing.wideHybrid(BTreeSet.len(set)), Option.map(BTreeSet.first(set), (key4: Key): number => {
 											return key4.key;
-										})] satisfies [number | bigint, Option<number>];
+										})] satisfies [number | bigint, OptionType<number>];
 										const args22: Argument[] = [Fmt.arg(args21[0], Usize.Display.fmt), Fmt.arg(args21[1], Option.Debug(U32.Debug).fmt)] satisfies Argument[];
 										v12 = Fmt.compose([
 											"set ",
@@ -1510,7 +1510,7 @@ function compared(): undefined {
 		}
 	}
 }
-function tree(): BTreeMap<Loud, Loud> {
+function tree(): BTreeMapType<Loud, Loud> {
 	const held: Loud = { 0: "key a" } satisfies Loud;
 	let s!: Loud;
 	let live = true;
@@ -1663,27 +1663,27 @@ function firstOf<
 	Items,
 	Associated0 = unknown
 >(items: Items, dictionary1: {
-	readonly next: (iterator: Items, caller0?: Location) => Option<Associated0>;
-	readonly sizeHint?: ((iterator: Items, caller0?: Location) => [number | bigint, Option<number | bigint>]) | undefined;
-	readonly count?: ((iterator: Items, caller0?: Location) => number | bigint) | undefined;
-	readonly last?: ((iterator: Items, caller0?: Location) => Option<Associated0>) | undefined;
-	readonly nth?: ((iterator: Items, index: number | bigint, caller0?: Location) => Option<Associated0>) | undefined;
+	readonly next: (iterator: Items, caller0?: LocationType) => OptionType<Associated0>;
+	readonly sizeHint?: ((iterator: Items, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
+	readonly count?: ((iterator: Items, caller0?: LocationType) => number | bigint) | undefined;
+	readonly last?: ((iterator: Items, caller0?: LocationType) => OptionType<Associated0>) | undefined;
+	readonly nth?: ((iterator: Items, index: number | bigint, caller0?: LocationType) => OptionType<Associated0>) | undefined;
 	"fold"?<Folded>(iterator: Items, initial: Folded, folder: (accumulated: Folded, value: Associated0) => Folded): Folded;
-	"any"?(iterator: Items, value: unknown, caller0?: Location): boolean;
-	"all"?(iterator: Items, value: unknown, caller0?: Location): boolean;
-	"find"?(iterator: Items, value: unknown, caller0?: Location): Option<Associated0>;
-	"rfind"?(iterator: Items, value: unknown, caller0?: Location): Option<Associated0>;
-	"position"?(iterator: Items, value: unknown, caller0?: Location): Option<number | bigint>;
-	"rposition"?(iterator: Items, value: unknown, caller0?: Location): Option<number | bigint>;
-	"forEach"?(iterator: Items, value: unknown, caller0?: Location): undefined;
-	"reduce"?(iterator: Items, value: unknown, caller0?: Location): Option<Associated0>;
-	"maxBy"?(iterator: Items, value: unknown, caller0?: Location): Option<Associated0>;
-	"minBy"?(iterator: Items, value: unknown, caller0?: Location): Option<Associated0>;
-	"nthBack"?(iterator: Items, index: number | bigint, caller0?: Location): Option<Associated0>;
-	"findMap"?<Mapped>(iterator: Items, value: unknown, caller0?: Location): Option<Mapped>;
+	"any"?(iterator: Items, value: unknown, caller0?: LocationType): boolean;
+	"all"?(iterator: Items, value: unknown, caller0?: LocationType): boolean;
+	"find"?(iterator: Items, value: unknown, caller0?: LocationType): OptionType<Associated0>;
+	"rfind"?(iterator: Items, value: unknown, caller0?: LocationType): OptionType<Associated0>;
+	"position"?(iterator: Items, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+	"rposition"?(iterator: Items, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+	"forEach"?(iterator: Items, value: unknown, caller0?: LocationType): undefined;
+	"reduce"?(iterator: Items, value: unknown, caller0?: LocationType): OptionType<Associated0>;
+	"maxBy"?(iterator: Items, value: unknown, caller0?: LocationType): OptionType<Associated0>;
+	"minBy"?(iterator: Items, value: unknown, caller0?: LocationType): OptionType<Associated0>;
+	"nthBack"?(iterator: Items, index: number | bigint, caller0?: LocationType): OptionType<Associated0>;
+	"findMap"?<Mapped>(iterator: Items, value: unknown, caller0?: LocationType): OptionType<Mapped>;
 } & {
 	readonly Item_drop?: ((value: Associated0) => void) | undefined;
-}, drop0?: (value: Items) => void): Option<Associated0> {
+}, drop0?: (value: Items) => void): OptionType<Associated0> {
 	{
 		let unwound = false;
 		try {
@@ -1714,14 +1714,14 @@ function views(): undefined {
 	{
 		let unwound13 = false;
 		try {
-			let tmp!: Option<[Loud, Loud]> | undefined;
+			let tmp!: OptionType<[Loud, Loud]> | undefined;
 			{
 				let unwound = false;
 				try {
 					let v!: Arguments;
-					const t: Option<[Loud, Loud]> = Iter.next(pairs);
+					const t: OptionType<[Loud, Loud]> = Iter.next(pairs);
 					tmp = t;
-					const args: [Option<[Loud, Loud]>] = [t] satisfies [Option<[Loud, Loud]>];
+					const args: [OptionType<[Loud, Loud]>] = [t] satisfies [OptionType<[Loud, Loud]>];
 					const args2: Argument[] = [Fmt.arg(args[0], Option.Debug(Tuple.Debug<[Loud, Loud]>([impl1_2, impl1_2])).fmt)] satisfies Argument[];
 					v = Fmt.compose(["first pair ", "\n"], args2, [{
 						arg: 0,
@@ -1806,14 +1806,14 @@ function views(): undefined {
 				let unwound12 = false;
 				try {
 					let v2!: Arguments;
-					const args3: [[number | bigint, Option<number | bigint>]] = [IntegerCrossing.pair(Iter.sizeHint(hashed), (crossed) => {
+					const args3: [[number | bigint, OptionType<number | bigint>]] = [IntegerCrossing.pair(Iter.sizeHint(hashed), (crossed) => {
 						return IntegerCrossing.wideHybrid(crossed);
 					}, (crossed2) => {
 						return Option.map(crossed2, (crossed3) => {
 							return IntegerCrossing.wideHybrid(crossed3);
 						});
-					})] satisfies [[number | bigint, Option<number | bigint>]];
-					const args4: Argument[] = [Fmt.arg(args3[0], Tuple.Debug<[number | bigint, Option<number | bigint>]>([Usize.Debug, Option.Debug(Usize.Debug)]).fmt)] satisfies Argument[];
+					})] satisfies [[number | bigint, OptionType<number | bigint>]];
+					const args4: Argument[] = [Fmt.arg(args3[0], Tuple.Debug<[number | bigint, OptionType<number | bigint>]>([Usize.Debug, Option.Debug(Usize.Debug)]).fmt)] satisfies Argument[];
 					v2 = Fmt.compose(["hint ", "\n"], args4, [{
 						arg: 0,
 						fill: " ",
@@ -1828,7 +1828,7 @@ function views(): undefined {
 					print(v2);
 					live3 = false;
 					Iter.drop(hashed);
-					let keys: Iter<Loud> = BTreeMap.intoKeys(tree(), {
+					let keys: IterType<Loud> = BTreeMap.intoKeys(tree(), {
 						key: dropGlue6,
 						value: dropGlue6
 					});
@@ -1836,21 +1836,21 @@ function views(): undefined {
 					{
 						let unwound11 = false;
 						try {
-							let tmp2!: Option<Loud> | undefined;
+							let tmp2!: OptionType<Loud> | undefined;
 							{
 								let unwound3 = false;
 								try {
 									let v3!: Arguments;
-									const t2: Option<Loud> = Iter.next(keys);
+									const t2: OptionType<Loud> = Iter.next(keys);
 									tmp2 = t2;
-									const args5: [Option<Loud>, [number | bigint, Option<number | bigint>]] = [t2, IntegerCrossing.pair(Iter.sizeHint(keys), (crossed4) => {
+									const args5: [OptionType<Loud>, [number | bigint, OptionType<number | bigint>]] = [t2, IntegerCrossing.pair(Iter.sizeHint(keys), (crossed4) => {
 										return IntegerCrossing.wideHybrid(crossed4);
 									}, (crossed5) => {
 										return Option.map(crossed5, (crossed6) => {
 											return IntegerCrossing.wideHybrid(crossed6);
 										});
-									})] satisfies [Option<Loud>, [number | bigint, Option<number | bigint>]];
-									const args6: Argument[] = [Fmt.arg(args5[0], Option.Debug(impl1_2).fmt), Fmt.arg(args5[1], Tuple.Debug<[number | bigint, Option<number | bigint>]>([Usize.Debug, Option.Debug(Usize.Debug)]).fmt)] satisfies Argument[];
+									})] satisfies [OptionType<Loud>, [number | bigint, OptionType<number | bigint>]];
+									const args6: Argument[] = [Fmt.arg(args5[0], Option.Debug(impl1_2).fmt), Fmt.arg(args5[1], Tuple.Debug<[number | bigint, OptionType<number | bigint>]>([Usize.Debug, Option.Debug(Usize.Debug)]).fmt)] satisfies Argument[];
 									v3 = Fmt.compose([
 										"first key ",
 										" hint ",
@@ -1895,7 +1895,7 @@ function views(): undefined {
 							}
 							live4 = false;
 							Iter.drop(keys);
-							let values: Iter<Loud> = BTreeMap.intoValues(tree(), {
+							let values: IterType<Loud> = BTreeMap.intoValues(tree(), {
 								key: dropGlue6,
 								value: dropGlue6
 							});
@@ -1903,14 +1903,14 @@ function views(): undefined {
 							{
 								let unwound10 = false;
 								try {
-									let tmp3!: Option<Loud> | undefined;
+									let tmp3!: OptionType<Loud> | undefined;
 									{
 										let unwound4 = false;
 										try {
 											let v4!: Arguments;
-											const t3: Option<Loud> = Iter.nextBack(values);
+											const t3: OptionType<Loud> = Iter.nextBack(values);
 											tmp3 = t3;
-											const args7: [Option<Loud>, number | bigint] = [t3, IntegerCrossing.wideHybrid(Iter.len(values))] satisfies [Option<Loud>, number | bigint];
+											const args7: [OptionType<Loud>, number | bigint] = [t3, IntegerCrossing.wideHybrid(Iter.len(values))] satisfies [OptionType<Loud>, number | bigint];
 											const args8: Argument[] = [Fmt.arg(args7[0], Option.Debug(impl1_2).fmt), Fmt.arg(args7[1], Usize.Display.fmt)] satisfies Argument[];
 											v4 = Fmt.compose([
 												"last value ",
@@ -1956,19 +1956,19 @@ function views(): undefined {
 									}
 									live5 = false;
 									Iter.drop(values);
-									let tmp4!: Option<Loud> | undefined;
+									let tmp4!: OptionType<Loud> | undefined;
 									{
 										let unwound5 = false;
 										try {
 											let v5!: Arguments;
-											const t4: Option<Loud> = firstOf<Iter<Loud>, Loud>(BTreeMap.intoKeys(tree(), {
+											const t4: OptionType<Loud> = firstOf<IterType<Loud>, Loud>(BTreeMap.intoKeys(tree(), {
 												key: dropGlue6,
 												value: dropGlue6
 											}), {
-												next: (iterator: Iter<Loud>) => {
+												next: (iterator: IterType<Loud>) => {
 													return Iter.next(iterator);
 												},
-												sizeHint: (iterator: Iter<Loud>) => {
+												sizeHint: (iterator: IterType<Loud>) => {
 													return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed7) => {
 														return IntegerCrossing.wideHybrid(crossed7);
 													}, (crossed8) => {
@@ -1978,14 +1978,14 @@ function views(): undefined {
 													});
 												},
 												Item_drop: dropGlue6
-											}, (value: Iter<Loud>): void => {
+											}, (value: IterType<Loud>): void => {
 												Iter.drop(value);
 											});
 											tmp4 = t4;
-											const args9: [Option<Loud>, number | bigint] = [t4, IntegerCrossing.wideHybrid(Iter.count(BTreeMap.intoValues(tree(), {
+											const args9: [OptionType<Loud>, number | bigint] = [t4, IntegerCrossing.wideHybrid(Iter.count(BTreeMap.intoValues(tree(), {
 												key: dropGlue6,
 												value: dropGlue6
-											}), void 0, panicSite14))] satisfies [Option<Loud>, number | bigint];
+											}), void 0, panicSite14))] satisfies [OptionType<Loud>, number | bigint];
 											const args10: Argument[] = [Fmt.arg(args9[0], Option.Debug(impl1_2).fmt), Fmt.arg(args9[1], Usize.Display.fmt)] satisfies Argument[];
 											v5 = Fmt.compose([
 												"generic ",
@@ -2213,7 +2213,7 @@ function views(): undefined {
 														debugHex: null
 													}]);
 													print(v8);
-													const lengths: (number | bigint)[] = Iter.collectVec(Iter.map(BTreeMap.intoValues(BTreeMap.from([[1, RustString.from("one")] satisfies [number, RustString], [2, RustString.from("three")] satisfies [number, RustString]] satisfies [number, RustString][], I32.Ord, {
+													const lengths: (number | bigint)[] = Iter.collectVec(Iter.map(BTreeMap.intoValues(BTreeMap.from([[1, RustString.from("one")] satisfies [number, RustStringType], [2, RustString.from("three")] satisfies [number, RustStringType]] satisfies [number, RustStringType][], I32.Ord, {
 														...I32.PartialEq,
 														isEq: true
 													}, {
@@ -2230,7 +2230,7 @@ function views(): undefined {
 														name: "(i32, alloc::string::String)",
 														identity: "[identity]",
 														discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-													})), (text: RustString): number | bigint => {
+													})), (text: RustStringType): number | bigint => {
 														return IntegerCrossing.wideHybrid(RustString.len(text));
 													}), void 0, {
 														size: 8,
@@ -2392,15 +2392,15 @@ export function main(): undefined {
 	return;
 }
 export function panicCaseInsertComparison(): undefined {
-	let map: BTreeMap<Key, Value> = filled(40);
+	let map: BTreeMapType<Key, Value> = filled(40);
 	{
 		let unwound5 = false;
 		try {
-			let tmp!: Option<Value> | undefined;
+			let tmp!: OptionType<Value> | undefined;
 			{
 				let unwound2 = false;
 				try {
-					const s: BTreeMap<Key, Value> = map;
+					const s: BTreeMapType<Key, Value> = map;
 					const held: Key = key(5e3, 1999);
 					let s2!: Value;
 					let live = true;
@@ -2425,7 +2425,7 @@ export function panicCaseInsertComparison(): undefined {
 							}
 						}
 					}
-					const t: Option<Value> = BTreeMap.insert(s, held, s2, {
+					const t: OptionType<Value> = BTreeMap.insert(s, held, s2, {
 						key: dropGlue0,
 						value: dropGlue1
 					});
@@ -2447,11 +2447,11 @@ export function panicCaseInsertComparison(): undefined {
 				}
 			}
 			panicAfter(3);
-			let tmp2!: Option<Value> | undefined;
+			let tmp2!: OptionType<Value> | undefined;
 			{
 				let unwound4 = false;
 				try {
-					const s3: BTreeMap<Key, Value> = map;
+					const s3: BTreeMapType<Key, Value> = map;
 					const held2: Key = key(7, 1500);
 					let s4!: Value;
 					let live2 = true;
@@ -2476,7 +2476,7 @@ export function panicCaseInsertComparison(): undefined {
 							}
 						}
 					}
-					const t2: Option<Value> = BTreeMap.insert(s3, held2, s4, {
+					const t2: OptionType<Value> = BTreeMap.insert(s3, held2, s4, {
 						key: dropGlue0,
 						value: dropGlue1
 					});
@@ -2512,11 +2512,11 @@ export function panicCaseInsertComparison(): undefined {
 	}
 }
 export function panicCaseAppendComparison(): undefined {
-	let map: BTreeMap<Key, Value> = filled(30);
+	let map: BTreeMapType<Key, Value> = filled(30);
 	{
 		let unwound3 = false;
 		try {
-			let other: BTreeMap<Key, Value> = Iter.collectBTreeMap(Iter.map(Vec.intoIter<number>([
+			let other: BTreeMapType<Key, Value> = Iter.collectBTreeMap(Iter.map(Vec.intoIter<number>([
 				3,
 				900,
 				950,
@@ -2597,11 +2597,11 @@ export function panicCaseAppendComparison(): undefined {
 	}
 }
 export function panicCaseRangeBackwards(): undefined {
-	const map: BTreeMap<Key, Value> = filled(10);
+	const map: BTreeMapType<Key, Value> = filled(10);
 	{
 		let unwound2 = false;
 		try {
-			const s2: BTreeMap<Key, Value> = map;
+			const s2: BTreeMapType<Key, Value> = map;
 			const held: Key = key(9, 0);
 			let s!: Key;
 			let live = true;
@@ -2717,7 +2717,7 @@ export function panicCaseOtherHalf(): undefined {
 			}
 		}
 	}
-	const map: BTreeMap<Loud, Brittle> = BTreeMap.from([held3, s3] satisfies [Loud, Brittle][], impl4_2, {
+	const map: BTreeMapType<Loud, Brittle> = BTreeMap.from([held3, s3] satisfies [Loud, Brittle][], impl4_2, {
 		...impl6_2,
 		isEq: true
 	}, {
@@ -2743,21 +2743,21 @@ export function panicCaseOtherHalf(): undefined {
 		let unwound6 = false;
 		try {
 			live4 = false;
-			let keys: Iter<Loud> = BTreeMap.intoKeys(map, {
+			let keys: IterType<Loud> = BTreeMap.intoKeys(map, {
 				key: dropGlue6,
 				value: dropGlue12
 			});
 			{
 				let unwound5 = false;
 				try {
-					let tmp!: Option<Loud> | undefined;
+					let tmp!: OptionType<Loud> | undefined;
 					{
 						let unwound4 = false;
 						try {
 							let v!: Arguments;
-							const t: Option<Loud> = Iter.next(keys);
+							const t: OptionType<Loud> = Iter.next(keys);
 							tmp = t;
-							const args: [Option<Loud>] = [t] satisfies [Option<Loud>];
+							const args: [OptionType<Loud>] = [t] satisfies [OptionType<Loud>];
 							const args2: Argument[] = [Fmt.arg(args[0], Option.Debug(impl1_2).fmt)] satisfies Argument[];
 							v = Fmt.compose(["never reached ", "\n"], args2, [{
 								arg: 0,
@@ -2817,18 +2817,18 @@ export function panicCaseOtherHalf(): undefined {
 		}
 	}
 }
-export const impl0 = { fmt: (arg0: Key, arg1: Formatter) => {
+export const impl0 = { fmt: (arg0: Key, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt(arg0, arg1);
 } };
-export const impl1 = { eq: (arg0: Key, arg1: Key, _at?: Location) => {
+export const impl1 = { eq: (arg0: Key, arg1: Key, _at?: LocationType): boolean => {
 	return eq(arg0, arg1);
 } };
-export const impl3 = { partialCmp: (arg0: Key, arg1: Key, _at?: Location) => {
+export const impl3 = { partialCmp: (arg0: Key, arg1: Key, _at?: LocationType): OptionType<OrderingType> => {
 	return partialCmp(arg0, arg1);
 } };
-export const impl4 = { cmp: (arg0: Key, arg1: Key) => {
+export const impl4 = { cmp: (arg0: Key, arg1: Key): OrderingType => {
 	return cmp(arg0, arg1);
 } };
-export const impl6 = { fmt: (arg0: Value, arg1: Formatter) => {
+export const impl6 = { fmt: (arg0: Value, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt2(arg0, arg1);
 } };

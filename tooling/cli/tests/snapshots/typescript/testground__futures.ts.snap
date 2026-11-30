@@ -1,9 +1,9 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
 import { I32, U8, U32, Usize, IntegerCrossing, Bool, Str, RustString, Fmt, Dyn, print, Vec, Mem, some, panicArguments, panicLiteral, unwinding, continued, continueUnwinding, Option, Result, Tuple, RangeInclusive, ref, RefRecord, deref, Rc, Weak, RefCell, BorrowRefMut, Discriminant, Location, Future, Waker, Context, Poll } from "@rydshift/mirror";
-import type { Arguments, Argument, Ref, SortLayout } from "@rydshift/mirror";
+import type { DynType, OptionType, Arguments, Argument, Ref, RcType, WeakType, RefCellType, BorrowRefMutType, RustStringType, FutureType, ContextType, PollType, SortLayout, LocationType } from "@rydshift/mirror";
 import { Loud, drop } from "./kit.ts";
 const panicSite0 = Location.at("tooling/testground/src/futures.rs", 29, 9);
 const panicSite1 = Location.at("tooling/testground/src/futures.rs", 33, 9);
@@ -54,11 +54,11 @@ function dropGlue1<T>(value: T[], drop0?: (value: T) => void): void {
 		}
 	});
 }
-function dropGlue2<T>(value: Dyn<{
-	"poll"(value: unknown, right: Context): Poll<T>;
+function dropGlue2<T>(value: DynType<{
+	"poll"(value: unknown, right: ContextType): PollType<T>;
 } & {
 	readonly Future: {
-		"poll"(value: unknown, right: Context): Poll<T>;
+		"poll"(value: unknown, right: ContextType): PollType<T>;
 	};
 } & {
 	[Dyn.DROP_GLUE]?(value: never): void;
@@ -69,11 +69,11 @@ function dropGlue2<T>(value: Dyn<{
 		Dyn.drop(element);
 	});
 }
-function dropGlue3(value: Dyn<{
-	"poll"(value: unknown, right: Context): Poll<[number, number]>;
+function dropGlue3(value: DynType<{
+	"poll"(value: unknown, right: ContextType): PollType<[number, number]>;
 } & {
 	readonly Future: {
-		"poll"(value: unknown, right: Context): Poll<[number, number]>;
+		"poll"(value: unknown, right: ContextType): PollType<[number, number]>;
 	};
 } & {
 	[Dyn.DROP_GLUE]?(value: never): void;
@@ -84,11 +84,11 @@ function dropGlue3(value: Dyn<{
 		Dyn.drop(element);
 	});
 }
-function dropGlue4(value: Dyn<{
-	"poll"(value: unknown, right: Context): Poll<RustString>;
+function dropGlue4(value: DynType<{
+	"poll"(value: unknown, right: ContextType): PollType<RustStringType>;
 } & {
 	readonly Future: {
-		"poll"(value: unknown, right: Context): Poll<RustString>;
+		"poll"(value: unknown, right: ContextType): PollType<RustStringType>;
 	};
 } & {
 	[Dyn.DROP_GLUE]?(value: never): void;
@@ -99,17 +99,17 @@ function dropGlue4(value: Dyn<{
 		Dyn.drop(element);
 	});
 }
-function dropGlue6(value: Dyn<{
-	"poll"(value: unknown, right: Context): Poll<number>;
+function dropGlue6(value: DynType<{
+	"poll"(value: unknown, right: ContextType): PollType<number>;
 } & {
 	readonly Future: {
-		"poll"(value: unknown, right: Context): Poll<number>;
+		"poll"(value: unknown, right: ContextType): PollType<number>;
 	};
 } & {
 	[Dyn.DROP_GLUE]?(value: never): void;
 	readonly [Dyn.COPY_KEY]?: string;
 	readonly [Dyn.PLACED]?: boolean;
-}, Rc<unknown>>): void {
+}, RcType<unknown>>): void {
 	if (Rc.drop(value.data)) {
 		Dyn.drop({
 			data: value.data.value,
@@ -118,32 +118,32 @@ function dropGlue6(value: Dyn<{
 		});
 	}
 }
-function dropGlue5(value: Option<Dyn<{
-	"poll"(value: unknown, right: Context): Poll<number>;
+function dropGlue5(value: OptionType<DynType<{
+	"poll"(value: unknown, right: ContextType): PollType<number>;
 } & {
 	readonly Future: {
-		"poll"(value: unknown, right: Context): Poll<number>;
+		"poll"(value: unknown, right: ContextType): PollType<number>;
 	};
 } & {
 	[Dyn.DROP_GLUE]?(value: never): void;
 	readonly [Dyn.COPY_KEY]?: string;
 	readonly [Dyn.PLACED]?: boolean;
-}, Rc<unknown>>>): void {
+}, RcType<unknown>>>): void {
 	if (value !== null) {
 		dropGlue6(value);
 	}
 }
-function dropGlue7(value: Dyn<{
-	"poll"(value: unknown, right: Context): Poll<string>;
+function dropGlue7(value: DynType<{
+	"poll"(value: unknown, right: ContextType): PollType<string>;
 } & {
 	readonly Future: {
-		"poll"(value: unknown, right: Context): Poll<string>;
+		"poll"(value: unknown, right: ContextType): PollType<string>;
 	};
 } & {
 	[Dyn.DROP_GLUE]?(value: never): void;
 	readonly [Dyn.COPY_KEY]?: string;
 	readonly [Dyn.PLACED]?: boolean;
-}, Rc<unknown>>): void {
+}, RcType<unknown>>): void {
 	if (Rc.drop(value.data)) {
 		Dyn.drop({
 			data: value.data.value,
@@ -152,34 +152,34 @@ function dropGlue7(value: Dyn<{
 		});
 	}
 }
-function dropGlue9(value: Dyn<{
-	"poll"(value: unknown, right: Context): Poll<number>;
+function dropGlue9(value: DynType<{
+	"poll"(value: unknown, right: ContextType): PollType<number>;
 } & {
 	readonly Future: {
-		"poll"(value: unknown, right: Context): Poll<number>;
+		"poll"(value: unknown, right: ContextType): PollType<number>;
 	};
 } & {
 	[Dyn.DROP_GLUE]?(value: never): void;
 	readonly [Dyn.COPY_KEY]?: string;
 	readonly [Dyn.PLACED]?: boolean;
-}, RefCell<unknown>>): void {
+}, RefCellType<unknown>>): void {
 	Dyn.drop({
 		data: RefCell.intoInner(value.data),
 		layout: value.layout,
 		vtable: value.vtable
 	});
 }
-function dropGlue8(value: Dyn<{
-	"poll"(value: unknown, right: Context): Poll<number>;
+function dropGlue8(value: DynType<{
+	"poll"(value: unknown, right: ContextType): PollType<number>;
 } & {
 	readonly Future: {
-		"poll"(value: unknown, right: Context): Poll<number>;
+		"poll"(value: unknown, right: ContextType): PollType<number>;
 	};
 } & {
 	[Dyn.DROP_GLUE]?(value: never): void;
 	readonly [Dyn.COPY_KEY]?: string;
 	readonly [Dyn.PLACED]?: boolean;
-}, Rc<RefCell<unknown>>>): void {
+}, RcType<RefCellType<unknown>>>): void {
 	if (Rc.drop(value.data)) {
 		dropGlue9({
 			data: value.data.value,
@@ -188,24 +188,24 @@ function dropGlue8(value: Dyn<{
 		});
 	}
 }
-function dropGlue10(value: Rc<Later>): void {
+function dropGlue10(value: RcType<Later>): void {
 	Rc.drop(value);
 }
 type Later = {
 	remaining: number;
 	polls: number;
 };
-export function poll(self: Later, context: Context): Poll<number> {
+export function poll(self: Later, context: ContextType): PollType<number> {
 	self.polls = U8.add(self.polls, 1, panicSite0);
 	if (self.remaining === 0) {
-		const variant: Poll<number> = {
+		const variant: PollType<number> = {
 			tag: "Ready",
 			0: self.polls
 		};
 		return variant;
 	}
 	self.remaining = U8.sub(self.remaining, 1, panicSite1);
-	const value: Context = Context.fromWaker(Waker.noop());
+	const value: ContextType = Context.fromWaker(Waker.noop());
 	Mem.replaceObject(context, value);
 	Waker.wake(deref(deref(context).waker));
 	return { tag: "Pending" };
@@ -220,7 +220,7 @@ function blockOn<
 	F,
 	Associated0 = unknown
 >(future: F, dictionary1: {
-	readonly poll: (value: F | (F | Ref<F>), right: Context, at?: Location) => Poll<Associated0>;
+	readonly poll: (value: F | (F | Ref<F>), right: ContextType, at?: LocationType) => PollType<Associated0>;
 } & {
 	readonly Output_drop?: ((value: Associated0) => void) | undefined;
 }, drop0?: (value: F) => void): Associated0 {
@@ -243,11 +243,11 @@ function blockOn<
 						pinned = value;
 					});
 					let future2: F | Ref<F> = v;
-					let context: Context = Context.fromWaker(Waker.noop());
+					let context: ContextType = Context.fromWaker(Waker.noop());
 					loop: while (true) {
 						let value2!: Associated0;
 						let live3 = false;
-						let patternValue: Poll<Associated0> = dictionary1.poll(future2, context, panicSite2);
+						let patternValue: PollType<Associated0> = dictionary1.poll(future2, context, panicSite2);
 						if (true && patternValue.tag === "Ready" && (value2 = patternValue[0], live3 = true, true)) {
 							{
 								let unwound = false;
@@ -317,10 +317,10 @@ function blockOn<
 		}
 	}
 }
-function add(left: number, right: number): Future<number> {
+function add(left: number, right: number): FutureType<number> {
 	const left2: number = left;
 	const right2: number = right;
-	return Future.fromCoroutine(function* (_taskContext: Context): Generator<undefined, number, Context> {
+	return Future.fromCoroutine(function* (_taskContext: ContextType): Generator<undefined, number, ContextType> {
 		const left3: number = left2;
 		const right3: number = right2;
 		const _held: Loud = { 0: "add" } satisfies Loud;
@@ -342,9 +342,9 @@ function add(left: number, right: number): Future<number> {
 		}
 	});
 }
-function sumTo(limit: number): Future<number> {
+function sumTo(limit: number): FutureType<number> {
 	const limit2: number = limit;
-	return Future.fromCoroutine(function* (_taskContext: Context): Generator<undefined, number, Context> {
+	return Future.fromCoroutine(function* (_taskContext: ContextType): Generator<undefined, number, ContextType> {
 		const limit3: number = limit2;
 		const _outer: Loud = { 0: "sum" } satisfies Loud;
 		{
@@ -357,18 +357,18 @@ function sumTo(limit: number): Future<number> {
 						break loop;
 					}
 					let v!: number;
-					let patternValue: Future<number> = add(total, index);
+					let patternValue: FutureType<number> = add(total, index);
 					let matched2: boolean = false;
-					let __awaitee!: Future<number>;
+					let __awaitee!: FutureType<number>;
 					if (!matched2 && (__awaitee = patternValue, true)) {
 						matched2 = true;
-						let polled!: Poll<number>;
+						let polled!: PollType<number>;
 						while (true) {
-							polled = { poll: (value: Future<number> | Ref<Future<number>>, right: Context, at?: Location) => {
+							polled = { poll: (value: FutureType<number> | Ref<FutureType<number>>, right: ContextType, at?: LocationType) => {
 								return Future.Future.poll(value, deref(right), at);
 							} }.poll(ref(() => {
 								return __awaitee;
-							}, (value: Future<number>) => {
+							}, (value: FutureType<number>) => {
 								__awaitee = value;
 							}), _taskContext, panicSite4);
 							if (polled.tag !== "Pending") {
@@ -399,9 +399,9 @@ function sumTo(limit: number): Future<number> {
 		}
 	});
 }
-function chosen(flag: boolean): Future<string> {
+function chosen(flag: boolean): FutureType<string> {
 	const flag2: boolean = flag;
-	return Future.fromCoroutine(function* (_taskContext: Context): Generator<undefined, string, Context> {
+	return Future.fromCoroutine(function* (_taskContext: ContextType): Generator<undefined, string, ContextType> {
 		const flag3: boolean = flag2;
 		const held: Loud = { 0: "chosen" } satisfies Loud;
 		{
@@ -410,18 +410,18 @@ function chosen(flag: boolean): Future<string> {
 				const c: boolean = flag3;
 				let v3!: string;
 				if (c) {
-					let patternValue2: Future<number> = add(1, 2);
+					let patternValue2: FutureType<number> = add(1, 2);
 					let matched3: boolean = false;
-					let __awaitee2!: Future<number>;
+					let __awaitee2!: FutureType<number>;
 					if (!matched3 && (__awaitee2 = patternValue2, true)) {
 						matched3 = true;
-						let polled2!: Poll<number>;
+						let polled2!: PollType<number>;
 						while (true) {
-							polled2 = { poll: (value: Future<number> | Ref<Future<number>>, right: Context, at?: Location) => {
+							polled2 = { poll: (value: FutureType<number> | Ref<FutureType<number>>, right: ContextType, at?: LocationType) => {
 								return Future.Future.poll(value, deref(right), at);
 							} }.poll(ref(() => {
 								return __awaitee2;
-							}, (value2: Future<number>) => {
+							}, (value2: FutureType<number>) => {
 								__awaitee2 = value2;
 							}), _taskContext, panicSite6);
 							if (polled2.tag !== "Pending") {
@@ -485,26 +485,26 @@ function chosen(flag: boolean): Future<string> {
 		}
 	});
 }
-function matched(value: Option<number>): Future<number> {
-	const value2: Option<number> = value;
-	return Future.fromCoroutine(function* (_taskContext: Context): Generator<undefined, number, Context> {
-		const value3: Option<number> = value2;
+function matched(value: OptionType<number>): FutureType<number> {
+	const value2: OptionType<number> = value;
+	return Future.fromCoroutine(function* (_taskContext: ContextType): Generator<undefined, number, ContextType> {
+		const value3: OptionType<number> = value2;
 		let matched2: boolean = false;
 		let inner!: number;
 		if (!matched2 && true && value3 !== null && (inner = value3, true)) {
 			matched2 = true;
-			let patternValue: Future<number> = add(inner, 10);
+			let patternValue: FutureType<number> = add(inner, 10);
 			let matched3: boolean = false;
-			let __awaitee!: Future<number>;
+			let __awaitee!: FutureType<number>;
 			if (!matched3 && (__awaitee = patternValue, true)) {
 				matched3 = true;
-				let polled!: Poll<number>;
+				let polled!: PollType<number>;
 				while (true) {
-					polled = { poll: (value: Future<number> | Ref<Future<number>>, right: Context, at?: Location) => {
+					polled = { poll: (value: FutureType<number> | Ref<FutureType<number>>, right: ContextType, at?: LocationType) => {
 						return Future.Future.poll(value, deref(right), at);
 					} }.poll(ref(() => {
 						return __awaitee;
-					}, (value4: Future<number>) => {
+					}, (value4: FutureType<number>) => {
 						__awaitee = value4;
 					}), _taskContext, panicSite7);
 					if (polled.tag !== "Pending") {
@@ -523,9 +523,9 @@ function matched(value: Option<number>): Future<number> {
 		return panicLiteral("internal error: entered unreachable code: no match arm matched");
 	});
 }
-function suspended(name: string): Future<number> {
+function suspended(name: string): FutureType<number> {
 	const name2: string = name;
-	return Future.fromCoroutine(function* (_taskContext: Context): Generator<undefined, number, Context> {
+	return Future.fromCoroutine(function* (_taskContext: ContextType): Generator<undefined, number, ContextType> {
 		const name3: string = name2;
 		const outer: Loud = { 0: name3 } satisfies Loud;
 		{
@@ -575,7 +575,7 @@ function suspended(name: string): Future<number> {
 						let __awaitee!: Later;
 						if (!matched2 && (__awaitee = patternValue, true)) {
 							matched2 = true;
-							let polled!: Poll<number>;
+							let polled!: PollType<number>;
 							while (true) {
 								polled = poll(__awaitee, _taskContext);
 								if (polled.tag !== "Pending") {
@@ -652,8 +652,8 @@ type Record = {
 type Borrowed = {
 	value: Ref<number>;
 };
-function borrows(): Future<undefined> {
-	return Future.fromCoroutine(function* (_taskContext: Context): Generator<undefined, undefined, Context> {
+function borrows(): FutureType<undefined> {
+	return Future.fromCoroutine(function* (_taskContext: ContextType): Generator<undefined, undefined, ContextType> {
 		let local: number = 3;
 		const borrowed: Ref<number> = ref(() => {
 			return local;
@@ -665,7 +665,7 @@ function borrows(): Future<undefined> {
 		let __awaitee!: Later;
 		if (!matched2 && (__awaitee = patternValue, true)) {
 			matched2 = true;
-			let polled!: Poll<number>;
+			let polled!: PollType<number>;
 			while (true) {
 				polled = poll(__awaitee, _taskContext);
 				if (polled.tag !== "Pending") {
@@ -694,7 +694,7 @@ function borrows(): Future<undefined> {
 		let __awaitee2!: Later;
 		if (!matched3 && (__awaitee2 = patternValue2, true)) {
 			matched3 = true;
-			let polled2!: Poll<number>;
+			let polled2!: PollType<number>;
 			while (true) {
 				polled2 = poll(__awaitee2, _taskContext);
 				if (polled2.tag !== "Pending") {
@@ -708,15 +708,15 @@ function borrows(): Future<undefined> {
 			panicLiteral("internal error: entered unreachable code: no match arm matched");
 		}
 		field.v = U32.mul(field.v, 2, panicSite10);
-		const text: RustString = RustString.from("shared");
-		const shared: RustString = text;
+		const text: RustStringType = RustString.from("shared");
+		const shared: RustStringType = text;
 		const lengthBefore: number | bigint = IntegerCrossing.wideHybrid(RustString.len(shared));
 		let patternValue3: Later = later(1);
 		let matched4: boolean = false;
 		let __awaitee3!: Later;
 		if (!matched4 && (__awaitee3 = patternValue3, true)) {
 			matched4 = true;
-			let polled3!: Poll<number>;
+			let polled3!: PollType<number>;
 			while (true) {
 				polled3 = poll(__awaitee3, _taskContext);
 				if (polled3.tag !== "Pending") {
@@ -730,14 +730,14 @@ function borrows(): Future<undefined> {
 			panicLiteral("internal error: entered unreachable code: no match arm matched");
 		}
 		let v!: Arguments;
-		const args: [number, number, number | bigint, number, RustString, number | bigint] = [
+		const args: [number, number, number | bigint, number, RustStringType, number | bigint] = [
 			record.value,
 			record.other,
 			IntegerCrossing.wideHybrid(RustString.len(text)),
 			local,
 			shared,
 			lengthBefore
-		] satisfies [number, number, number | bigint, number, RustString, number | bigint];
+		] satisfies [number, number, number | bigint, number, RustStringType, number | bigint];
 		const args2: Argument[] = [
 			Fmt.arg(args[3], I32.Display.fmt),
 			Fmt.arg(args[0], U32.Display.fmt),
@@ -834,7 +834,7 @@ function borrows(): Future<undefined> {
 		let __awaitee4!: Later;
 		if (!matched5 && (__awaitee4 = patternValue4, true)) {
 			matched5 = true;
-			let polled4!: Poll<number>;
+			let polled4!: PollType<number>;
 			while (true) {
 				polled4 = poll(__awaitee4, _taskContext);
 				if (polled4.tag !== "Pending") {
@@ -862,7 +862,7 @@ function borrows(): Future<undefined> {
 			let __awaitee5!: Later;
 			if (!matched6 && (__awaitee5 = patternValue5, true)) {
 				matched6 = true;
-				let polled5!: Poll<number>;
+				let polled5!: PollType<number>;
 				while (true) {
 					polled5 = poll(__awaitee5, _taskContext);
 					if (polled5.tag !== "Pending") {
@@ -938,7 +938,7 @@ function borrows(): Future<undefined> {
 		return;
 	});
 }
-function make(label: string): Future<number | bigint> {
+function make(label: string): FutureType<number | bigint> {
 	const captured: Loud = { 0: label } satisfies Loud;
 	let live = true;
 	{
@@ -947,7 +947,7 @@ function make(label: string): Future<number | bigint> {
 			live = false;
 			const captured2: Loud = captured;
 			let owned = true;
-			return Future.fromCoroutine(function* (_taskContext: Context): Generator<undefined, number | bigint, Context> {
+			return Future.fromCoroutine(function* (_taskContext: ContextType): Generator<undefined, number | bigint, ContextType> {
 				{
 					let unwound2 = false;
 					try {
@@ -1035,7 +1035,7 @@ function make(label: string): Future<number | bigint> {
 		}
 	}
 }
-function takes(value: Loud): Future<number | bigint> {
+function takes(value: Loud): FutureType<number | bigint> {
 	let live = true;
 	{
 		let unwound3 = false;
@@ -1043,7 +1043,7 @@ function takes(value: Loud): Future<number | bigint> {
 			live = false;
 			const value2: Loud = value;
 			let owned = true;
-			return Future.fromCoroutine(function* (_taskContext: Context): Generator<undefined, number | bigint, Context> {
+			return Future.fromCoroutine(function* (_taskContext: ContextType): Generator<undefined, number | bigint, ContextType> {
 				{
 					let unwound2 = false;
 					try {
@@ -1120,9 +1120,9 @@ function takes(value: Loud): Future<number | bigint> {
 }
 function captures(): undefined {
 	let v!: Arguments;
-	const args: [number | bigint] = [blockOn<Future<number | bigint>, number | bigint>(make("awaited"), { poll: (value: Future<number | bigint> | Ref<Future<number | bigint>>, right: Context, at?: Location) => {
+	const args: [number | bigint] = [blockOn<FutureType<number | bigint>, number | bigint>(make("awaited"), { poll: (value: FutureType<number | bigint> | Ref<FutureType<number | bigint>>, right: ContextType, at?: LocationType) => {
 		return Future.Future.poll(value, deref(right), at);
-	} }, (value: Future<number | bigint>): void => {
+	} }, (value: FutureType<number | bigint>): void => {
 		Future.drop(value);
 	})] satisfies [number | bigint];
 	const args2: Argument[] = [Fmt.arg(args[0], Usize.Display.fmt)] satisfies Argument[];
@@ -1138,7 +1138,7 @@ function captures(): undefined {
 		debugHex: null
 	}]);
 	print(v);
-	const never_: Future<number | bigint> = make("never");
+	const never_: FutureType<number | bigint> = make("never");
 	let live = true;
 	{
 		let unwound5 = false;
@@ -1154,7 +1154,7 @@ function captures(): undefined {
 					live2 = false;
 					const movedIn2: Loud = movedIn;
 					let owned = true;
-					blockOn<Future<undefined>, undefined>(Future.fromCoroutine(function* (_taskContext: Context): Generator<undefined, undefined, Context> {
+					blockOn<FutureType<undefined>, undefined>(Future.fromCoroutine(function* (_taskContext: ContextType): Generator<undefined, undefined, ContextType> {
 						{
 							let unwound2 = false;
 							try {
@@ -1211,15 +1211,15 @@ function captures(): undefined {
 						if (owned) {
 							dropGlue0(movedIn2);
 						}
-					}), { poll: (value: Future<undefined> | Ref<Future<undefined>>, right: Context, at?: Location) => {
+					}), { poll: (value: FutureType<undefined> | Ref<FutureType<undefined>>, right: ContextType, at?: LocationType) => {
 						return Future.Future.poll(value, deref(right), at);
-					} }, (value: Future<undefined>): void => {
+					} }, (value: FutureType<undefined>): void => {
 						Future.drop(value);
 					});
 					let v3!: Arguments;
-					const args5: [number | bigint] = [blockOn<Future<number | bigint>, number | bigint>(takes({ 0: "argument" } satisfies Loud), { poll: (value: Future<number | bigint> | Ref<Future<number | bigint>>, right: Context, at?: Location) => {
+					const args5: [number | bigint] = [blockOn<FutureType<number | bigint>, number | bigint>(takes({ 0: "argument" } satisfies Loud), { poll: (value: FutureType<number | bigint> | Ref<FutureType<number | bigint>>, right: ContextType, at?: LocationType) => {
 						return Future.Future.poll(value, deref(right), at);
-					} }, (value: Future<number | bigint>): void => {
+					} }, (value: FutureType<number | bigint>): void => {
 						Future.drop(value);
 					})] satisfies [number | bigint];
 					const args6: Argument[] = [Fmt.arg(args5[0], Usize.Display.fmt)] satisfies Argument[];
@@ -1235,7 +1235,7 @@ function captures(): undefined {
 						debugHex: null
 					}]);
 					print(v3);
-					const unpolled: Future<number | bigint> = takes({ 0: "unpolled" } satisfies Loud);
+					const unpolled: FutureType<number | bigint> = takes({ 0: "unpolled" } satisfies Loud);
 					let live3 = true;
 					{
 						let unwound3 = false;
@@ -1293,22 +1293,22 @@ function captures(): undefined {
 		}
 	}
 }
-type BoxFuture<T> = Dyn<{
-	"poll"(value: unknown, right: Context): Poll<T>;
+type BoxFuture<T> = DynType<{
+	"poll"(value: unknown, right: ContextType): PollType<T>;
 } & {
 	readonly Future: {
-		"poll"(value: unknown, right: Context): Poll<T>;
+		"poll"(value: unknown, right: ContextType): PollType<T>;
 	};
 } & {
 	[Dyn.DROP_GLUE]?(value: never): void;
 	readonly [Dyn.COPY_KEY]?: string;
 	readonly [Dyn.PLACED]?: boolean;
 }>;
-function countdown(name: string, remaining: number, value: number): Future<RustString> {
+function countdown(name: string, remaining: number, value: number): FutureType<RustStringType> {
 	const name2: string = name;
 	const remaining2: number = remaining;
 	const value2: number = value;
-	return Future.fromCoroutine(function* (_taskContext: Context): Generator<undefined, RustString, Context> {
+	return Future.fromCoroutine(function* (_taskContext: ContextType): Generator<undefined, RustStringType, ContextType> {
 		const name3: string = name2;
 		const remaining3: number = remaining2;
 		const value3: number = value2;
@@ -1317,7 +1317,7 @@ function countdown(name: string, remaining: number, value: number): Future<RustS
 		let __awaitee!: Later;
 		if (!matched2 && (__awaitee = patternValue, true)) {
 			matched2 = true;
-			let polled!: Poll<number>;
+			let polled!: PollType<number>;
 			while (true) {
 				polled = poll(__awaitee, _taskContext);
 				if (polled.tag !== "Pending") {
@@ -1330,7 +1330,7 @@ function countdown(name: string, remaining: number, value: number): Future<RustS
 		if (!matched2) {
 			panicLiteral("internal error: entered unreachable code: no match arm matched");
 		}
-		let v!: RustString;
+		let v!: RustStringType;
 		let v2!: Arguments;
 		const args: [string, number] = [name3, value3] satisfies [string, number];
 		const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt), Fmt.arg(args[1], I32.Display.fmt)] satisfies Argument[];
@@ -1363,16 +1363,16 @@ function countdown(name: string, remaining: number, value: number): Future<RustS
 		return v;
 	});
 }
-function doubled(value: number): Future<number> {
+function doubled(value: number): FutureType<number> {
 	const value2: number = value;
-	return Future.fromCoroutine(function* (_taskContext: Context): Generator<undefined, number, Context> {
+	return Future.fromCoroutine(function* (_taskContext: ContextType): Generator<undefined, number, ContextType> {
 		const value3: number = value2;
 		let patternValue: Later = later(1);
 		let matched2: boolean = false;
 		let __awaitee!: Later;
 		if (!matched2 && (__awaitee = patternValue, true)) {
 			matched2 = true;
-			let polled!: Poll<number>;
+			let polled!: PollType<number>;
 			while (true) {
 				polled = poll(__awaitee, _taskContext);
 				if (polled.tag !== "Pending") {
@@ -1388,23 +1388,23 @@ function doubled(value: number): Future<number> {
 		return I32.mul(value3, 2, panicSite13);
 	});
 }
-function pipeline(value: number): Future<RustString> {
+function pipeline(value: number): FutureType<RustStringType> {
 	const value2: number = value;
-	return Future.fromCoroutine(function* (_taskContext: Context): Generator<undefined, RustString, Context> {
+	return Future.fromCoroutine(function* (_taskContext: ContextType): Generator<undefined, RustStringType, ContextType> {
 		const value3: number = value2;
 		let v!: number;
-		let patternValue: Future<number> = doubled(value3);
+		let patternValue: FutureType<number> = doubled(value3);
 		let matched2: boolean = false;
-		let __awaitee!: Future<number>;
+		let __awaitee!: FutureType<number>;
 		if (!matched2 && (__awaitee = patternValue, true)) {
 			matched2 = true;
-			let polled!: Poll<number>;
+			let polled!: PollType<number>;
 			while (true) {
-				polled = { poll: (value: Future<number> | Ref<Future<number>>, right: Context, at?: Location) => {
+				polled = { poll: (value: FutureType<number> | Ref<FutureType<number>>, right: ContextType, at?: LocationType) => {
 					return Future.Future.poll(value, deref(right), at);
 				} }.poll(ref(() => {
 					return __awaitee;
-				}, (value4: Future<number>) => {
+				}, (value4: FutureType<number>) => {
 					__awaitee = value4;
 				}), _taskContext, panicSite14);
 				if (polled.tag !== "Pending") {
@@ -1423,7 +1423,7 @@ function pipeline(value: number): Future<RustString> {
 		let __awaitee2!: Later;
 		if (!matched3 && (__awaitee2 = patternValue2, true)) {
 			matched3 = true;
-			let polled2!: Poll<number>;
+			let polled2!: PollType<number>;
 			while (true) {
 				polled2 = poll(__awaitee2, _taskContext);
 				if (polled2.tag !== "Pending") {
@@ -1436,21 +1436,21 @@ function pipeline(value: number): Future<RustString> {
 		if (!matched3) {
 			panicLiteral("internal error: entered unreachable code: no match arm matched");
 		}
-		let v2!: RustString;
+		let v2!: RustStringType;
 		let v3!: Arguments;
 		let v4!: number;
-		let patternValue3: Future<number> = doubled(I32.add(first, 1, panicSite15));
+		let patternValue3: FutureType<number> = doubled(I32.add(first, 1, panicSite15));
 		let matched4: boolean = false;
-		let __awaitee3!: Future<number>;
+		let __awaitee3!: FutureType<number>;
 		if (!matched4 && (__awaitee3 = patternValue3, true)) {
 			matched4 = true;
-			let polled3!: Poll<number>;
+			let polled3!: PollType<number>;
 			while (true) {
-				polled3 = { poll: (value: Future<number> | Ref<Future<number>>, right: Context, at?: Location) => {
+				polled3 = { poll: (value: FutureType<number> | Ref<FutureType<number>>, right: ContextType, at?: LocationType) => {
 					return Future.Future.poll(value, deref(right), at);
 				} }.poll(ref(() => {
 					return __awaitee3;
-				}, (value5: Future<number>) => {
+				}, (value5: FutureType<number>) => {
 					__awaitee3 = value5;
 				}), _taskContext, panicSite16);
 				if (polled3.tag !== "Pending") {
@@ -1486,14 +1486,14 @@ function join<
 	Associated0 = unknown,
 	Associated1 = unknown
 >(left: A, right: B, dictionary2: {
-	readonly poll: (value: A | (A | Ref<A>), right: Context, at?: Location) => Poll<Associated0>;
+	readonly poll: (value: A | (A | Ref<A>), right: ContextType, at?: LocationType) => PollType<Associated0>;
 } & {
 	readonly Output_drop?: ((value: Associated0) => void) | undefined;
 }, dictionary3: {
-	readonly poll: (value: B | (B | Ref<B>), right: Context, at?: Location) => Poll<Associated1>;
+	readonly poll: (value: B | (B | Ref<B>), right: ContextType, at?: LocationType) => PollType<Associated1>;
 } & {
 	readonly Output_drop?: ((value: Associated1) => void) | undefined;
-}, drop0?: (value: A) => void, drop1?: (value: B) => void): Future<[Associated0, Associated1]> {
+}, drop0?: (value: A) => void, drop1?: (value: B) => void): FutureType<[Associated0, Associated1]> {
 	let live = true;
 	let live2 = true;
 	{
@@ -1508,7 +1508,7 @@ function join<
 					const right2: B = right;
 					let owned = true;
 					let owned2 = true;
-					return Future.fromCoroutine(function* (_taskContext: Context): Generator<undefined, [Associated0, Associated1], Context> {
+					return Future.fromCoroutine(function* (_taskContext: ContextType): Generator<undefined, [Associated0, Associated1], ContextType> {
 						{
 							let unwound7 = false;
 							try {
@@ -1534,7 +1534,7 @@ function join<
 														let unwound = false;
 														try {
 															matched2 = true;
-															let polled!: Poll<Associated0>;
+															let polled!: PollType<Associated0>;
 															while (true) {
 																polled = dictionary2.poll(ref(() => {
 																	return __awaitee;
@@ -1589,7 +1589,7 @@ function join<
 																		let unwound2 = false;
 																		try {
 																			matched3 = true;
-																			let polled2!: Poll<Associated1>;
+																			let polled2!: PollType<Associated1>;
 																			while (true) {
 																				polled2 = dictionary3.poll(ref(() => {
 																					return __awaitee2;
@@ -1812,11 +1812,11 @@ function join<
 		}
 	}
 }
-function runAll<T>(futures: Dyn<{
-	"poll"(value: unknown, right: Context): Poll<T>;
+function runAll<T>(futures: DynType<{
+	"poll"(value: unknown, right: ContextType): PollType<T>;
 } & {
 	readonly Future: {
-		"poll"(value: unknown, right: Context): Poll<T>;
+		"poll"(value: unknown, right: ContextType): PollType<T>;
 	};
 } & {
 	[Dyn.DROP_GLUE]?(value: never): void;
@@ -1826,7 +1826,7 @@ function runAll<T>(futures: Dyn<{
 	{
 		let unwound3 = false;
 		try {
-			let context: Context = Context.fromWaker(Waker.noop());
+			let context: ContextType = Context.fromWaker(Waker.noop());
 			let completed: T[] = Vec.made(Vec.new(), layout0) satisfies T[];
 			let live = true;
 			{
@@ -1837,18 +1837,18 @@ function runAll<T>(futures: Dyn<{
 							let index: number | bigint = 0;
 							loop2: while (true) {
 								if (index < IntegerCrossing.wideHybrid(Vec.len(futures))) {
-									const dyn: Dyn<{
-										"poll"(value: unknown, right: Context): Poll<T>;
+									const dyn: DynType<{
+										"poll"(value: unknown, right: ContextType): PollType<T>;
 									} & {
 										readonly Future: {
-											"poll"(value: unknown, right: Context): Poll<T>;
+											"poll"(value: unknown, right: ContextType): PollType<T>;
 										};
 									} & {
 										[Dyn.DROP_GLUE]?(value: never): void;
 										readonly [Dyn.COPY_KEY]?: string;
 										readonly [Dyn.PLACED]?: boolean;
 									}> = Vec.index(futures, index, panicSite19);
-									let patternValue: Poll<T> = dyn.vtable.poll(dyn.data, context);
+									let patternValue: PollType<T> = dyn.vtable.poll(dyn.data, context);
 									let matched2: boolean = false;
 									let value!: T;
 									let live2 = false;
@@ -1930,14 +1930,14 @@ function runAll<T>(futures: Dyn<{
 }
 function executor(): undefined {
 	const s4: unknown = Vec.new() satisfies unknown;
-	const vt = { poll: (value: Future<RustString> | Ref<Future<RustString>>, right: Context, at?: Location) => {
+	const vt = { poll: (value: FutureType<RustStringType> | Ref<FutureType<RustStringType>>, right: ContextType, at?: LocationType) => {
 		return Future.Future.poll(value, deref(right), at);
 	} };
-	const held2: Dyn<{
-		"poll"(value: unknown, right: Context): Poll<RustString>;
+	const held2: DynType<{
+		"poll"(value: unknown, right: ContextType): PollType<RustStringType>;
 	} & {
 		readonly Future: {
-			"poll"(value: unknown, right: Context): Poll<RustString>;
+			"poll"(value: unknown, right: ContextType): PollType<RustStringType>;
 		};
 	} & {
 		[Dyn.DROP_GLUE]?(value: never): void;
@@ -1960,22 +1960,22 @@ function executor(): undefined {
 			[Dyn.PLACED]: true
 		}
 	};
-	let s2!: Dyn<{
-		"poll"(value: unknown, right: Context): Poll<RustString>;
+	let s2!: DynType<{
+		"poll"(value: unknown, right: ContextType): PollType<RustStringType>;
 	} & {
 		readonly Future: {
-			"poll"(value: unknown, right: Context): Poll<RustString>;
+			"poll"(value: unknown, right: ContextType): PollType<RustStringType>;
 		};
 	} & {
 		[Dyn.DROP_GLUE]?(value: never): void;
 		readonly [Dyn.COPY_KEY]?: string;
 		readonly [Dyn.PLACED]?: boolean;
 	}>;
-	let s3!: Dyn<{
-		"poll"(value: unknown, right: Context): Poll<RustString>;
+	let s3!: DynType<{
+		"poll"(value: unknown, right: ContextType): PollType<RustStringType>;
 	} & {
 		readonly Future: {
-			"poll"(value: unknown, right: Context): Poll<RustString>;
+			"poll"(value: unknown, right: ContextType): PollType<RustStringType>;
 		};
 	} & {
 		[Dyn.DROP_GLUE]?(value: never): void;
@@ -1986,14 +1986,14 @@ function executor(): undefined {
 	{
 		let unwound2 = false;
 		try {
-			const vt2 = { poll: (value: Future<RustString> | Ref<Future<RustString>>, right: Context, at?: Location) => {
+			const vt2 = { poll: (value: FutureType<RustStringType> | Ref<FutureType<RustStringType>>, right: ContextType, at?: LocationType) => {
 				return Future.Future.poll(value, deref(right), at);
 			} };
-			const held: Dyn<{
-				"poll"(value: unknown, right: Context): Poll<RustString>;
+			const held: DynType<{
+				"poll"(value: unknown, right: ContextType): PollType<RustStringType>;
 			} & {
 				readonly Future: {
-					"poll"(value: unknown, right: Context): Poll<RustString>;
+					"poll"(value: unknown, right: ContextType): PollType<RustStringType>;
 				};
 			} & {
 				[Dyn.DROP_GLUE]?(value: never): void;
@@ -2016,11 +2016,11 @@ function executor(): undefined {
 					[Dyn.PLACED]: true
 				}
 			};
-			let s!: Dyn<{
-				"poll"(value: unknown, right: Context): Poll<RustString>;
+			let s!: DynType<{
+				"poll"(value: unknown, right: ContextType): PollType<RustStringType>;
 			} & {
 				readonly Future: {
-					"poll"(value: unknown, right: Context): Poll<RustString>;
+					"poll"(value: unknown, right: ContextType): PollType<RustStringType>;
 				};
 			} & {
 				[Dyn.DROP_GLUE]?(value: never): void;
@@ -2031,7 +2031,7 @@ function executor(): undefined {
 			{
 				let unwound = false;
 				try {
-					const vt3 = { poll: (value: Future<RustString> | Ref<Future<RustString>>, right: Context, at?: Location) => {
+					const vt3 = { poll: (value: FutureType<RustStringType> | Ref<FutureType<RustStringType>>, right: ContextType, at?: LocationType) => {
 						return Future.Future.poll(value, deref(right), at);
 					} };
 					s = {
@@ -2087,11 +2087,11 @@ function executor(): undefined {
 			}
 		}
 	}
-	const countdowns: Dyn<{
-		"poll"(value: unknown, right: Context): Poll<RustString>;
+	const countdowns: DynType<{
+		"poll"(value: unknown, right: ContextType): PollType<RustStringType>;
 	} & {
 		readonly Future: {
-			"poll"(value: unknown, right: Context): Poll<RustString>;
+			"poll"(value: unknown, right: ContextType): PollType<RustStringType>;
 		};
 	} & {
 		[Dyn.DROP_GLUE]?(value: never): void;
@@ -2101,11 +2101,11 @@ function executor(): undefined {
 		held2,
 		s2,
 		s3
-	] satisfies Dyn<{
-		"poll"(value: unknown, right: Context): Poll<RustString>;
+	] satisfies DynType<{
+		"poll"(value: unknown, right: ContextType): PollType<RustStringType>;
 	} & {
 		readonly Future: {
-			"poll"(value: unknown, right: Context): Poll<RustString>;
+			"poll"(value: unknown, right: ContextType): PollType<RustStringType>;
 		};
 	} & {
 		[Dyn.DROP_GLUE]?(value: never): void;
@@ -2132,7 +2132,7 @@ function executor(): undefined {
 		try {
 			let v!: Arguments;
 			live3 = false;
-			const args: [RustString[]] = [runAll<RustString>(countdowns, {
+			const args: [RustStringType[]] = [runAll<RustStringType>(countdowns, {
 				size: 24,
 				align: 8,
 				niche: {
@@ -2146,7 +2146,7 @@ function executor(): undefined {
 				name: "alloc::string::String",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-			})] satisfies [RustString[]];
+			})] satisfies [RustStringType[]];
 			const args2: Argument[] = [Fmt.arg(args[0], Vec.Debug(RustString.Debug).fmt)] satisfies Argument[];
 			v = Fmt.compose(["", "\n"], args2, [{
 				arg: 0,
@@ -2161,14 +2161,14 @@ function executor(): undefined {
 			}]);
 			print(v);
 			const s8: unknown = Vec.new() satisfies unknown;
-			const vt4 = { poll: (value: Future<RustString> | Ref<Future<RustString>>, right: Context, at?: Location) => {
+			const vt4 = { poll: (value: FutureType<RustStringType> | Ref<FutureType<RustStringType>>, right: ContextType, at?: LocationType) => {
 				return Future.Future.poll(value, deref(right), at);
 			} };
-			const held4: Dyn<{
-				"poll"(value: unknown, right: Context): Poll<RustString>;
+			const held4: DynType<{
+				"poll"(value: unknown, right: ContextType): PollType<RustStringType>;
 			} & {
 				readonly Future: {
-					"poll"(value: unknown, right: Context): Poll<RustString>;
+					"poll"(value: unknown, right: ContextType): PollType<RustStringType>;
 				};
 			} & {
 				[Dyn.DROP_GLUE]?(value: never): void;
@@ -2191,22 +2191,22 @@ function executor(): undefined {
 					[Dyn.PLACED]: true
 				}
 			};
-			let s6!: Dyn<{
-				"poll"(value: unknown, right: Context): Poll<RustString>;
+			let s6!: DynType<{
+				"poll"(value: unknown, right: ContextType): PollType<RustStringType>;
 			} & {
 				readonly Future: {
-					"poll"(value: unknown, right: Context): Poll<RustString>;
+					"poll"(value: unknown, right: ContextType): PollType<RustStringType>;
 				};
 			} & {
 				[Dyn.DROP_GLUE]?(value: never): void;
 				readonly [Dyn.COPY_KEY]?: string;
 				readonly [Dyn.PLACED]?: boolean;
 			}>;
-			let s7!: Dyn<{
-				"poll"(value: unknown, right: Context): Poll<RustString>;
+			let s7!: DynType<{
+				"poll"(value: unknown, right: ContextType): PollType<RustStringType>;
 			} & {
 				readonly Future: {
-					"poll"(value: unknown, right: Context): Poll<RustString>;
+					"poll"(value: unknown, right: ContextType): PollType<RustStringType>;
 				};
 			} & {
 				[Dyn.DROP_GLUE]?(value: never): void;
@@ -2217,27 +2217,27 @@ function executor(): undefined {
 			{
 				let unwound4 = false;
 				try {
-					const vt5 = { poll: (value: Future<RustString> | Ref<Future<RustString>>, right: Context, at?: Location) => {
+					const vt5 = { poll: (value: FutureType<RustStringType> | Ref<FutureType<RustStringType>>, right: ContextType, at?: LocationType) => {
 						return Future.Future.poll(value, deref(right), at);
 					} };
-					const held3: Dyn<{
-						"poll"(value: unknown, right: Context): Poll<RustString>;
+					const held3: DynType<{
+						"poll"(value: unknown, right: ContextType): PollType<RustStringType>;
 					} & {
 						readonly Future: {
-							"poll"(value: unknown, right: Context): Poll<RustString>;
+							"poll"(value: unknown, right: ContextType): PollType<RustStringType>;
 						};
 					} & {
 						[Dyn.DROP_GLUE]?(value: never): void;
 						readonly [Dyn.COPY_KEY]?: string;
 						readonly [Dyn.PLACED]?: boolean;
 					}> = {
-						data: Future.fromCoroutine(function* (_taskContext: Context): Generator<undefined, RustString, Context> {
+						data: Future.fromCoroutine(function* (_taskContext: ContextType): Generator<undefined, RustStringType, ContextType> {
 							let patternValue: Later = later(1);
 							let matched2: boolean = false;
 							let __awaitee!: Later;
 							if (!matched2 && (__awaitee = patternValue, true)) {
 								matched2 = true;
-								let polled!: Poll<number>;
+								let polled!: PollType<number>;
 								while (true) {
 									polled = poll(__awaitee, _taskContext);
 									if (polled.tag !== "Pending") {
@@ -2267,11 +2267,11 @@ function executor(): undefined {
 							[Dyn.PLACED]: true
 						}
 					};
-					let s5!: Dyn<{
-						"poll"(value: unknown, right: Context): Poll<RustString>;
+					let s5!: DynType<{
+						"poll"(value: unknown, right: ContextType): PollType<RustStringType>;
 					} & {
 						readonly Future: {
-							"poll"(value: unknown, right: Context): Poll<RustString>;
+							"poll"(value: unknown, right: ContextType): PollType<RustStringType>;
 						};
 					} & {
 						[Dyn.DROP_GLUE]?(value: never): void;
@@ -2282,18 +2282,18 @@ function executor(): undefined {
 					{
 						let unwound3 = false;
 						try {
-							const vt6 = { poll: (value: Future<RustString> | Ref<Future<RustString>>, right: Context, at?: Location) => {
+							const vt6 = { poll: (value: FutureType<RustStringType> | Ref<FutureType<RustStringType>>, right: ContextType, at?: LocationType) => {
 								return Future.Future.poll(value, deref(right), at);
 							} };
 							s5 = {
-								data: Future.fromCoroutine(function* (_taskContext2: Context): Generator<undefined, RustString, Context> {
-									const captured: RustString = RustString.from("moved");
+								data: Future.fromCoroutine(function* (_taskContext2: ContextType): Generator<undefined, RustStringType, ContextType> {
+									const captured: RustStringType = RustString.from("moved");
 									let patternValue2: Later = later(1);
 									let matched3: boolean = false;
 									let __awaitee2!: Later;
 									if (!matched3 && (__awaitee2 = patternValue2, true)) {
 										matched3 = true;
-										let polled2!: Poll<number>;
+										let polled2!: PollType<number>;
 										while (true) {
 											polled2 = poll(__awaitee2, _taskContext2);
 											if (polled2.tag !== "Pending") {
@@ -2306,9 +2306,9 @@ function executor(): undefined {
 									if (!matched3) {
 										panicLiteral("internal error: entered unreachable code: no match arm matched");
 									}
-									let v2!: RustString;
+									let v2!: RustStringType;
 									let v3!: Arguments;
-									const args3: [RustString] = [captured] satisfies [RustString];
+									const args3: [RustStringType] = [captured] satisfies [RustStringType];
 									const args4: Argument[] = [Fmt.arg(args3[0], RustString.Display.fmt)] satisfies Argument[];
 									v3 = Fmt.compose(["block:", ""], args4, [{
 										arg: 0,
@@ -2375,11 +2375,11 @@ function executor(): undefined {
 					}
 				}
 			}
-			const programs: Dyn<{
-				"poll"(value: unknown, right: Context): Poll<RustString>;
+			const programs: DynType<{
+				"poll"(value: unknown, right: ContextType): PollType<RustStringType>;
 			} & {
 				readonly Future: {
-					"poll"(value: unknown, right: Context): Poll<RustString>;
+					"poll"(value: unknown, right: ContextType): PollType<RustStringType>;
 				};
 			} & {
 				[Dyn.DROP_GLUE]?(value: never): void;
@@ -2389,11 +2389,11 @@ function executor(): undefined {
 				held4,
 				s6,
 				s7
-			] satisfies Dyn<{
-				"poll"(value: unknown, right: Context): Poll<RustString>;
+			] satisfies DynType<{
+				"poll"(value: unknown, right: ContextType): PollType<RustStringType>;
 			} & {
 				readonly Future: {
-					"poll"(value: unknown, right: Context): Poll<RustString>;
+					"poll"(value: unknown, right: ContextType): PollType<RustStringType>;
 				};
 			} & {
 				[Dyn.DROP_GLUE]?(value: never): void;
@@ -2420,7 +2420,7 @@ function executor(): undefined {
 				try {
 					let v4!: Arguments;
 					live6 = false;
-					const args5: [RustString[]] = [runAll<RustString>(programs, {
+					const args5: [RustStringType[]] = [runAll<RustStringType>(programs, {
 						size: 24,
 						align: 8,
 						niche: {
@@ -2434,7 +2434,7 @@ function executor(): undefined {
 						name: "alloc::string::String",
 						identity: "[identity]",
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-					})] satisfies [RustString[]];
+					})] satisfies [RustStringType[]];
 					const args6: Argument[] = [Fmt.arg(args5[0], Vec.Debug(RustString.Debug).fmt)] satisfies Argument[];
 					v4 = Fmt.compose(["", "\n"], args6, [{
 						arg: 0,
@@ -2449,23 +2449,23 @@ function executor(): undefined {
 					}]);
 					print(v4);
 					const s10: unknown = Vec.new() satisfies unknown;
-					const vt7 = { poll: (value: Future<[number, number]> | Ref<Future<[number, number]>>, right: Context, at?: Location) => {
+					const vt7 = { poll: (value: FutureType<[number, number]> | Ref<FutureType<[number, number]>>, right: ContextType, at?: LocationType) => {
 						return Future.Future.poll(value, deref(right), at);
 					} };
-					const held5: Dyn<{
-						"poll"(value: unknown, right: Context): Poll<[number, number]>;
+					const held5: DynType<{
+						"poll"(value: unknown, right: ContextType): PollType<[number, number]>;
 					} & {
 						readonly Future: {
-							"poll"(value: unknown, right: Context): Poll<[number, number]>;
+							"poll"(value: unknown, right: ContextType): PollType<[number, number]>;
 						};
 					} & {
 						[Dyn.DROP_GLUE]?(value: never): void;
 						readonly [Dyn.COPY_KEY]?: string;
 						readonly [Dyn.PLACED]?: boolean;
 					}> = {
-						data: join(doubled(4), doubled(7), { poll: (value: Future<number> | Ref<Future<number>>, right: Context, at?: Location) => {
+						data: join(doubled(4), doubled(7), { poll: (value: FutureType<number> | Ref<FutureType<number>>, right: ContextType, at?: LocationType) => {
 							return Future.Future.poll(value, deref(right), at);
-						} }, { poll: (value: Future<number> | Ref<Future<number>>, right: Context, at?: Location) => {
+						} }, { poll: (value: FutureType<number> | Ref<FutureType<number>>, right: ContextType, at?: LocationType) => {
 							return Future.Future.poll(value, deref(right), at);
 						} }),
 						layout: {
@@ -2483,11 +2483,11 @@ function executor(): undefined {
 							[Dyn.PLACED]: true
 						}
 					};
-					let s9!: Dyn<{
-						"poll"(value: unknown, right: Context): Poll<[number, number]>;
+					let s9!: DynType<{
+						"poll"(value: unknown, right: ContextType): PollType<[number, number]>;
 					} & {
 						readonly Future: {
-							"poll"(value: unknown, right: Context): Poll<[number, number]>;
+							"poll"(value: unknown, right: ContextType): PollType<[number, number]>;
 						};
 					} & {
 						[Dyn.DROP_GLUE]?(value: never): void;
@@ -2498,17 +2498,17 @@ function executor(): undefined {
 					{
 						let unwound5 = false;
 						try {
-							const vt8 = { poll: (value: Future<[number, number]> | Ref<Future<[number, number]>>, right: Context, at?: Location) => {
+							const vt8 = { poll: (value: FutureType<[number, number]> | Ref<FutureType<[number, number]>>, right: ContextType, at?: LocationType) => {
 								return Future.Future.poll(value, deref(right), at);
 							} };
 							s9 = {
-								data: join<Future<number>, Future<number>, number, number>(Future.fromCoroutine(function* (_taskContext3: Context): Generator<undefined, number, Context> {
+								data: join<FutureType<number>, FutureType<number>, number, number>(Future.fromCoroutine(function* (_taskContext3: ContextType): Generator<undefined, number, ContextType> {
 									return 5;
-								}), Future.fromCoroutine(function* (_taskContext4: Context): Generator<undefined, number, Context> {
+								}), Future.fromCoroutine(function* (_taskContext4: ContextType): Generator<undefined, number, ContextType> {
 									return 9;
-								}), { poll: (value: Future<number> | Ref<Future<number>>, right: Context, at?: Location) => {
+								}), { poll: (value: FutureType<number> | Ref<FutureType<number>>, right: ContextType, at?: LocationType) => {
 									return Future.Future.poll(value, deref(right), at);
-								} }, { poll: (value: Future<number> | Ref<Future<number>>, right: Context, at?: Location) => {
+								} }, { poll: (value: FutureType<number> | Ref<FutureType<number>>, right: ContextType, at?: LocationType) => {
 									return Future.Future.poll(value, deref(right), at);
 								} }),
 								layout: {
@@ -2543,21 +2543,21 @@ function executor(): undefined {
 							}
 						}
 					}
-					const joined: Dyn<{
-						"poll"(value: unknown, right: Context): Poll<[number, number]>;
+					const joined: DynType<{
+						"poll"(value: unknown, right: ContextType): PollType<[number, number]>;
 					} & {
 						readonly Future: {
-							"poll"(value: unknown, right: Context): Poll<[number, number]>;
+							"poll"(value: unknown, right: ContextType): PollType<[number, number]>;
 						};
 					} & {
 						[Dyn.DROP_GLUE]?(value: never): void;
 						readonly [Dyn.COPY_KEY]?: string;
 						readonly [Dyn.PLACED]?: boolean;
-					}>[] = Vec.made([held5, s9] satisfies Dyn<{
-						"poll"(value: unknown, right: Context): Poll<[number, number]>;
+					}>[] = Vec.made([held5, s9] satisfies DynType<{
+						"poll"(value: unknown, right: ContextType): PollType<[number, number]>;
 					} & {
 						readonly Future: {
-							"poll"(value: unknown, right: Context): Poll<[number, number]>;
+							"poll"(value: unknown, right: ContextType): PollType<[number, number]>;
 						};
 					} & {
 						[Dyn.DROP_GLUE]?(value: never): void;
@@ -2658,17 +2658,17 @@ function executor(): undefined {
 }
 function sharedFutures(): undefined {
 	const vt = impl0;
-	const counted: Dyn<{
-		"poll"(value: unknown, right: Context): Poll<number>;
+	const counted: DynType<{
+		"poll"(value: unknown, right: ContextType): PollType<number>;
 	} & {
 		readonly Future: {
-			"poll"(value: unknown, right: Context): Poll<number>;
+			"poll"(value: unknown, right: ContextType): PollType<number>;
 		};
 	} & {
 		[Dyn.DROP_GLUE]?(value: never): void;
 		readonly [Dyn.COPY_KEY]?: string;
 		readonly [Dyn.PLACED]?: boolean;
-	}, Rc<unknown>> = {
+	}, RcType<unknown>> = {
 		data: Rc.new(later(1)),
 		layout: {
 			size: 2,
@@ -2687,28 +2687,28 @@ function sharedFutures(): undefined {
 	{
 		let unwound14 = false;
 		try {
-			const fat: Dyn<{
-				"poll"(value: unknown, right: Context): Poll<number>;
+			const fat: DynType<{
+				"poll"(value: unknown, right: ContextType): PollType<number>;
 			} & {
 				readonly Future: {
-					"poll"(value: unknown, right: Context): Poll<number>;
+					"poll"(value: unknown, right: ContextType): PollType<number>;
 				};
 			} & {
 				[Dyn.DROP_GLUE]?(value: never): void;
 				readonly [Dyn.COPY_KEY]?: string;
 				readonly [Dyn.PLACED]?: boolean;
-			}, Rc<unknown>> = counted;
-			const other: Dyn<{
-				"poll"(value: unknown, right: Context): Poll<number>;
+			}, RcType<unknown>> = counted;
+			const other: DynType<{
+				"poll"(value: unknown, right: ContextType): PollType<number>;
 			} & {
 				readonly Future: {
-					"poll"(value: unknown, right: Context): Poll<number>;
+					"poll"(value: unknown, right: ContextType): PollType<number>;
 				};
 			} & {
 				[Dyn.DROP_GLUE]?(value: never): void;
 				readonly [Dyn.COPY_KEY]?: string;
 				readonly [Dyn.PLACED]?: boolean;
-			}, Rc<unknown>> = {
+			}, RcType<unknown>> = {
 				data: Rc.Clone<unknown>().clone(fat.data),
 				layout: fat.layout,
 				vtable: fat.vtable
@@ -2716,28 +2716,28 @@ function sharedFutures(): undefined {
 			{
 				let unwound13 = false;
 				try {
-					const concrete: Rc<Later> = Rc.new(later(0));
+					const concrete: RcType<Later> = Rc.new(later(0));
 					{
 						let unwound12 = false;
 						try {
-							const weakConcrete: Weak<Later> = Rc.downgrade(concrete);
+							const weakConcrete: WeakType<Later> = Rc.downgrade(concrete);
 							let live = true;
 							{
 								let unwound11 = false;
 								try {
 									live = false;
 									const vt2 = impl0;
-									const weak: Dyn<{
-										"poll"(value: unknown, right: Context): Poll<number>;
+									const weak: DynType<{
+										"poll"(value: unknown, right: ContextType): PollType<number>;
 									} & {
 										readonly Future: {
-											"poll"(value: unknown, right: Context): Poll<number>;
+											"poll"(value: unknown, right: ContextType): PollType<number>;
 										};
 									} & {
 										[Dyn.DROP_GLUE]?(value: never): void;
 										readonly [Dyn.COPY_KEY]?: string;
 										readonly [Dyn.PLACED]?: boolean;
-									}, Weak<unknown>> = {
+									}, WeakType<unknown>> = {
 										data: weakConcrete,
 										layout: {
 											size: 2,
@@ -2756,55 +2756,55 @@ function sharedFutures(): undefined {
 									{
 										let unwound10 = false;
 										try {
-											let tmp!: Option<Dyn<{
-												"poll"(value: unknown, right: Context): Poll<number>;
+											let tmp!: OptionType<DynType<{
+												"poll"(value: unknown, right: ContextType): PollType<number>;
 											} & {
 												readonly Future: {
-													"poll"(value: unknown, right: Context): Poll<number>;
+													"poll"(value: unknown, right: ContextType): PollType<number>;
 												};
 											} & {
 												[Dyn.DROP_GLUE]?(value: never): void;
 												readonly [Dyn.COPY_KEY]?: string;
 												readonly [Dyn.PLACED]?: boolean;
-											}, Rc<unknown>>> | undefined;
+											}, RcType<unknown>>> | undefined;
 											{
 												let unwound = false;
 												try {
 													let v!: Arguments;
-													const fat2: Dyn<{
-														"poll"(value: unknown, right: Context): Poll<number>;
+													const fat2: DynType<{
+														"poll"(value: unknown, right: ContextType): PollType<number>;
 													} & {
 														readonly Future: {
-															"poll"(value: unknown, right: Context): Poll<number>;
+															"poll"(value: unknown, right: ContextType): PollType<number>;
 														};
 													} & {
 														[Dyn.DROP_GLUE]?(value: never): void;
 														readonly [Dyn.COPY_KEY]?: string;
 														readonly [Dyn.PLACED]?: boolean;
-													}, Rc<unknown>> = other;
+													}, RcType<unknown>> = other;
 													const s: number | bigint = IntegerCrossing.wideHybrid(Rc.strongCount(fat2.data));
-													const fat3: Dyn<{
-														"poll"(value: unknown, right: Context): Poll<number>;
+													const fat3: DynType<{
+														"poll"(value: unknown, right: ContextType): PollType<number>;
 													} & {
 														readonly Future: {
-															"poll"(value: unknown, right: Context): Poll<number>;
+															"poll"(value: unknown, right: ContextType): PollType<number>;
 														};
 													} & {
 														[Dyn.DROP_GLUE]?(value: never): void;
 														readonly [Dyn.COPY_KEY]?: string;
 														readonly [Dyn.PLACED]?: boolean;
-													}, Weak<unknown>> = weak;
-													const t: Option<Dyn<{
-														"poll"(value: unknown, right: Context): Poll<number>;
+													}, WeakType<unknown>> = weak;
+													const t: OptionType<DynType<{
+														"poll"(value: unknown, right: ContextType): PollType<number>;
 													} & {
 														readonly Future: {
-															"poll"(value: unknown, right: Context): Poll<number>;
+															"poll"(value: unknown, right: ContextType): PollType<number>;
 														};
 													} & {
 														[Dyn.DROP_GLUE]?(value: never): void;
 														readonly [Dyn.COPY_KEY]?: string;
 														readonly [Dyn.PLACED]?: boolean;
-													}, Rc<unknown>>> = Option.map(Weak.upgrade(fat3.data), (data) => {
+													}, RcType<unknown>>> = Option.map(Weak.upgrade(fat3.data), (data) => {
 														return {
 															data,
 															layout: fat3.layout,
@@ -2857,17 +2857,17 @@ function sharedFutures(): undefined {
 												}
 											}
 											const vt3 = impl0;
-											const cell2: Dyn<{
-												"poll"(value: unknown, right: Context): Poll<number>;
+											const cell2: DynType<{
+												"poll"(value: unknown, right: ContextType): PollType<number>;
 											} & {
 												readonly Future: {
-													"poll"(value: unknown, right: Context): Poll<number>;
+													"poll"(value: unknown, right: ContextType): PollType<number>;
 												};
 											} & {
 												[Dyn.DROP_GLUE]?(value: never): void;
 												readonly [Dyn.COPY_KEY]?: string;
 												readonly [Dyn.PLACED]?: boolean;
-											}, Rc<RefCell<unknown>>> = {
+											}, RcType<RefCellType<unknown>>> = {
 												data: Rc.new(RefCell.new(later(0))),
 												layout: {
 													size: 2,
@@ -2886,80 +2886,80 @@ function sharedFutures(): undefined {
 											{
 												let unwound9 = false;
 												try {
-													let context: Context = Context.fromWaker(Waker.noop());
-													let v2!: Poll<number>;
-													let tmp2!: Dyn<{
-														"poll"(value: unknown, right: Context): Poll<number>;
+													let context: ContextType = Context.fromWaker(Waker.noop());
+													let v2!: PollType<number>;
+													let tmp2!: DynType<{
+														"poll"(value: unknown, right: ContextType): PollType<number>;
 													} & {
 														readonly Future: {
-															"poll"(value: unknown, right: Context): Poll<number>;
+															"poll"(value: unknown, right: ContextType): PollType<number>;
 														};
 													} & {
 														[Dyn.DROP_GLUE]?(value: never): void;
 														readonly [Dyn.COPY_KEY]?: string;
 														readonly [Dyn.PLACED]?: boolean;
-													}, BorrowRefMut<unknown>> | undefined;
+													}, BorrowRefMutType<unknown>> | undefined;
 													{
 														let unwound2 = false;
 														try {
-															const fat4: Dyn<{
-																"poll"(value: unknown, right: Context): Poll<number>;
+															const fat4: DynType<{
+																"poll"(value: unknown, right: ContextType): PollType<number>;
 															} & {
 																readonly Future: {
-																	"poll"(value: unknown, right: Context): Poll<number>;
+																	"poll"(value: unknown, right: ContextType): PollType<number>;
 																};
 															} & {
 																[Dyn.DROP_GLUE]?(value: never): void;
 																readonly [Dyn.COPY_KEY]?: string;
 																readonly [Dyn.PLACED]?: boolean;
-															}, Rc<RefCell<unknown>>> = cell2;
-															const fat5: Dyn<{
-																"poll"(value: unknown, right: Context): Poll<number>;
+															}, RcType<RefCellType<unknown>>> = cell2;
+															const fat5: DynType<{
+																"poll"(value: unknown, right: ContextType): PollType<number>;
 															} & {
 																readonly Future: {
-																	"poll"(value: unknown, right: Context): Poll<number>;
+																	"poll"(value: unknown, right: ContextType): PollType<number>;
 																};
 															} & {
 																[Dyn.DROP_GLUE]?(value: never): void;
 																readonly [Dyn.COPY_KEY]?: string;
 																readonly [Dyn.PLACED]?: boolean;
-															}, RefCell<unknown>> = {
+															}, RefCellType<unknown>> = {
 																data: fat4.data.value,
 																layout: fat4.layout,
 																vtable: fat4.vtable
 															};
-															const t2: Dyn<{
-																"poll"(value: unknown, right: Context): Poll<number>;
+															const t2: DynType<{
+																"poll"(value: unknown, right: ContextType): PollType<number>;
 															} & {
 																readonly Future: {
-																	"poll"(value: unknown, right: Context): Poll<number>;
+																	"poll"(value: unknown, right: ContextType): PollType<number>;
 																};
 															} & {
 																[Dyn.DROP_GLUE]?(value: never): void;
 																readonly [Dyn.COPY_KEY]?: string;
 																readonly [Dyn.PLACED]?: boolean;
-															}, BorrowRefMut<unknown>> = {
+															}, BorrowRefMutType<unknown>> = {
 																data: RefCell.borrowMut(fat5.data, panicSite22),
 																layout: fat5.layout,
 																vtable: fat5.vtable
 															};
 															tmp2 = t2;
-															const fat6: Dyn<{
-																"poll"(value: unknown, right: Context): Poll<number>;
+															const fat6: DynType<{
+																"poll"(value: unknown, right: ContextType): PollType<number>;
 															} & {
 																readonly Future: {
-																	"poll"(value: unknown, right: Context): Poll<number>;
+																	"poll"(value: unknown, right: ContextType): PollType<number>;
 																};
 															} & {
 																[Dyn.DROP_GLUE]?(value: never): void;
 																readonly [Dyn.COPY_KEY]?: string;
 																readonly [Dyn.PLACED]?: boolean;
-															}, BorrowRefMut<unknown>> = deref(t2);
-															const dyn: Dyn<{
-																"poll"(value: unknown, right: Context): Poll<number>;
+															}, BorrowRefMutType<unknown>> = deref(t2);
+															const dyn: DynType<{
+																"poll"(value: unknown, right: ContextType): PollType<number>;
 															} & {
 																readonly Future: {
-																	"poll"(value: unknown, right: Context): Poll<number>;
+																	"poll"(value: unknown, right: ContextType): PollType<number>;
 																};
 															} & {
 																[Dyn.DROP_GLUE]?(value: never): void;
@@ -2987,22 +2987,22 @@ function sharedFutures(): undefined {
 															}
 														}
 													}
-													const polled: Poll<number> = v2;
-													const vt4 = { poll: (value: Future<number> | Ref<Future<number>>, right: Context, at?: Location) => {
+													const polled: PollType<number> = v2;
+													const vt4 = { poll: (value: FutureType<number> | Ref<FutureType<number>>, right: ContextType, at?: LocationType) => {
 														return Future.Future.poll(value, deref(right), at);
 													} };
-													const block: Dyn<{
-														"poll"(value: unknown, right: Context): Poll<number>;
+													const block: DynType<{
+														"poll"(value: unknown, right: ContextType): PollType<number>;
 													} & {
 														readonly Future: {
-															"poll"(value: unknown, right: Context): Poll<number>;
+															"poll"(value: unknown, right: ContextType): PollType<number>;
 														};
 													} & {
 														[Dyn.DROP_GLUE]?(value: never): void;
 														readonly [Dyn.COPY_KEY]?: string;
 														readonly [Dyn.PLACED]?: boolean;
-													}, Rc<RefCell<unknown>>> = {
-														data: Rc.new(RefCell.new(Future.fromCoroutine(function* (_taskContext: Context): Generator<undefined, number, Context> {
+													}, RcType<RefCellType<unknown>>> = {
+														data: Rc.new(RefCell.new(Future.fromCoroutine(function* (_taskContext: ContextType): Generator<undefined, number, ContextType> {
 															return 4;
 														}))),
 														layout: {
@@ -3024,18 +3024,18 @@ function sharedFutures(): undefined {
 														let unwound8 = false;
 														try {
 															let v3!: Arguments;
-															const fat7: Dyn<{
-																"poll"(value: unknown, right: Context): Poll<number>;
+															const fat7: DynType<{
+																"poll"(value: unknown, right: ContextType): PollType<number>;
 															} & {
 																readonly Future: {
-																	"poll"(value: unknown, right: Context): Poll<number>;
+																	"poll"(value: unknown, right: ContextType): PollType<number>;
 																};
 															} & {
 																[Dyn.DROP_GLUE]?(value: never): void;
 																readonly [Dyn.COPY_KEY]?: string;
 																readonly [Dyn.PLACED]?: boolean;
-															}, Rc<RefCell<unknown>>> = block;
-															const args3: [number | bigint, Poll<number>] = [IntegerCrossing.wideHybrid(Rc.strongCount(fat7.data)), polled] satisfies [number | bigint, Poll<number>];
+															}, RcType<RefCellType<unknown>>> = block;
+															const args3: [number | bigint, PollType<number>] = [IntegerCrossing.wideHybrid(Rc.strongCount(fat7.data)), polled] satisfies [number | bigint, PollType<number>];
 															const args4: Argument[] = [Fmt.arg(args3[1], Poll.Debug(U8.Debug).fmt), Fmt.arg(args3[0], Usize.Display.fmt)] satisfies Argument[];
 															v3 = Fmt.compose([
 																"",
@@ -3071,21 +3071,21 @@ function sharedFutures(): undefined {
 																	live2 = false;
 																	const loud2: Loud = loud;
 																	let owned = true;
-																	const vt5 = { poll: (value: Future<string> | Ref<Future<string>>, right: Context, at?: Location) => {
+																	const vt5 = { poll: (value: FutureType<string> | Ref<FutureType<string>>, right: ContextType, at?: LocationType) => {
 																		return Future.Future.poll(value, deref(right), at);
 																	} };
-																	const block2: Dyn<{
-																		"poll"(value: unknown, right: Context): Poll<string>;
+																	const block2: DynType<{
+																		"poll"(value: unknown, right: ContextType): PollType<string>;
 																	} & {
 																		readonly Future: {
-																			"poll"(value: unknown, right: Context): Poll<string>;
+																			"poll"(value: unknown, right: ContextType): PollType<string>;
 																		};
 																	} & {
 																		[Dyn.DROP_GLUE]?(value: never): void;
 																		readonly [Dyn.COPY_KEY]?: string;
 																		readonly [Dyn.PLACED]?: boolean;
-																	}, Rc<unknown>> = {
-																		data: Rc.new(Future.fromCoroutine(function* (_taskContext2: Context): Generator<undefined, string, Context> {
+																	}, RcType<unknown>> = {
+																		data: Rc.new(Future.fromCoroutine(function* (_taskContext2: ContextType): Generator<undefined, string, ContextType> {
 																			{
 																				let unwound4 = false;
 																				try {
@@ -3140,7 +3140,7 @@ function sharedFutures(): undefined {
 																		vtable: {
 																			...vt5,
 																			Future: vt5,
-																			[Dyn.DROP_GLUE]: (value: Future<string>): void => {
+																			[Dyn.DROP_GLUE]: (value: FutureType<string>): void => {
 																				Future.drop(value);
 																			},
 																			[Dyn.PLACED]: true
@@ -3150,28 +3150,28 @@ function sharedFutures(): undefined {
 																	{
 																		let unwound6 = false;
 																		try {
-																			const fat8: Dyn<{
-																				"poll"(value: unknown, right: Context): Poll<string>;
+																			const fat8: DynType<{
+																				"poll"(value: unknown, right: ContextType): PollType<string>;
 																			} & {
 																				readonly Future: {
-																					"poll"(value: unknown, right: Context): Poll<string>;
+																					"poll"(value: unknown, right: ContextType): PollType<string>;
 																				};
 																			} & {
 																				[Dyn.DROP_GLUE]?(value: never): void;
 																				readonly [Dyn.COPY_KEY]?: string;
 																				readonly [Dyn.PLACED]?: boolean;
-																			}, Rc<unknown>> = block2;
-																			const shared: Dyn<{
-																				"poll"(value: unknown, right: Context): Poll<string>;
+																			}, RcType<unknown>> = block2;
+																			const shared: DynType<{
+																				"poll"(value: unknown, right: ContextType): PollType<string>;
 																			} & {
 																				readonly Future: {
-																					"poll"(value: unknown, right: Context): Poll<string>;
+																					"poll"(value: unknown, right: ContextType): PollType<string>;
 																				};
 																			} & {
 																				[Dyn.DROP_GLUE]?(value: never): void;
 																				readonly [Dyn.COPY_KEY]?: string;
 																				readonly [Dyn.PLACED]?: boolean;
-																			}, Rc<unknown>> = {
+																			}, RcType<unknown>> = {
 																				data: Rc.Clone<unknown>().clone(fat8.data),
 																				layout: fat8.layout,
 																				vtable: fat8.vtable
@@ -3323,8 +3323,8 @@ function sharedFutures(): undefined {
 		}
 	}
 }
-export function mainFuture(): Future<undefined> {
-	return Future.fromCoroutine(function* (_taskContext: Context): Generator<undefined, undefined, Context> {
+export function mainFuture(): FutureType<undefined> {
+	return Future.fromCoroutine(function* (_taskContext: ContextType): Generator<undefined, undefined, ContextType> {
 		const first: Loud = { 0: "first" } satisfies Loud;
 		let live = true;
 		{
@@ -3337,7 +3337,7 @@ export function mainFuture(): Future<undefined> {
 				let __awaitee!: Later;
 				if (!matched2 && (__awaitee = patternValue, true)) {
 					matched2 = true;
-					let polled!: Poll<number>;
+					let polled!: PollType<number>;
 					while (true) {
 						polled = poll(__awaitee, _taskContext);
 						if (polled.tag !== "Pending") {
@@ -3366,21 +3366,21 @@ export function mainFuture(): Future<undefined> {
 				print(v);
 				let v3!: Arguments;
 				let v4!: number;
-				let patternValue2: Future<number> = sumTo(4);
+				let patternValue2: FutureType<number> = sumTo(4);
 				let matched3: boolean = false;
-				let __awaitee2!: Future<number>;
+				let __awaitee2!: FutureType<number>;
 				if (!matched3 && (__awaitee2 = patternValue2, true)) {
 					{
 						let unwound = false;
 						try {
 							matched3 = true;
-							let polled2!: Poll<number>;
+							let polled2!: PollType<number>;
 							while (true) {
-								polled2 = { poll: (value: Future<number> | Ref<Future<number>>, right: Context, at?: Location) => {
+								polled2 = { poll: (value: FutureType<number> | Ref<FutureType<number>>, right: ContextType, at?: LocationType) => {
 									return Future.Future.poll(value, deref(right), at);
 								} }.poll(ref(() => {
 									return __awaitee2;
-								}, (value: Future<number>) => {
+								}, (value: FutureType<number>) => {
 									__awaitee2 = value;
 								}), _taskContext, panicSite23);
 								if (polled2.tag !== "Pending") {
@@ -3407,21 +3407,21 @@ export function mainFuture(): Future<undefined> {
 				}
 				const s: number = v4;
 				let v5!: number;
-				let patternValue3: Future<number> = sumTo(0);
+				let patternValue3: FutureType<number> = sumTo(0);
 				let matched4: boolean = false;
-				let __awaitee3!: Future<number>;
+				let __awaitee3!: FutureType<number>;
 				if (!matched4 && (__awaitee3 = patternValue3, true)) {
 					{
 						let unwound2 = false;
 						try {
 							matched4 = true;
-							let polled3!: Poll<number>;
+							let polled3!: PollType<number>;
 							while (true) {
-								polled3 = { poll: (value: Future<number> | Ref<Future<number>>, right: Context, at?: Location) => {
+								polled3 = { poll: (value: FutureType<number> | Ref<FutureType<number>>, right: ContextType, at?: LocationType) => {
 									return Future.Future.poll(value, deref(right), at);
 								} }.poll(ref(() => {
 									return __awaitee3;
-								}, (value2: Future<number>) => {
+								}, (value2: FutureType<number>) => {
 									__awaitee3 = value2;
 								}), _taskContext, panicSite24);
 								if (polled3.tag !== "Pending") {
@@ -3449,21 +3449,21 @@ export function mainFuture(): Future<undefined> {
 				const s2: number = s;
 				const s3: number = v5;
 				let v6!: number;
-				let patternValue4: Future<number> = sumTo(2);
+				let patternValue4: FutureType<number> = sumTo(2);
 				let matched5: boolean = false;
-				let __awaitee4!: Future<number>;
+				let __awaitee4!: FutureType<number>;
 				if (!matched5 && (__awaitee4 = patternValue4, true)) {
 					{
 						let unwound3 = false;
 						try {
 							matched5 = true;
-							let polled4!: Poll<number>;
+							let polled4!: PollType<number>;
 							while (true) {
-								polled4 = { poll: (value: Future<number> | Ref<Future<number>>, right: Context, at?: Location) => {
+								polled4 = { poll: (value: FutureType<number> | Ref<FutureType<number>>, right: ContextType, at?: LocationType) => {
 									return Future.Future.poll(value, deref(right), at);
 								} }.poll(ref(() => {
 									return __awaitee4;
-								}, (value3: Future<number>) => {
+								}, (value3: FutureType<number>) => {
 									__awaitee4 = value3;
 								}), _taskContext, panicSite25);
 								if (polled4.tag !== "Pending") {
@@ -3541,21 +3541,21 @@ export function mainFuture(): Future<undefined> {
 				print(v3);
 				let v7!: Arguments;
 				let v8!: string;
-				let patternValue5: Future<string> = chosen(true);
+				let patternValue5: FutureType<string> = chosen(true);
 				let matched6: boolean = false;
-				let __awaitee5!: Future<string>;
+				let __awaitee5!: FutureType<string>;
 				if (!matched6 && (__awaitee5 = patternValue5, true)) {
 					{
 						let unwound4 = false;
 						try {
 							matched6 = true;
-							let polled5!: Poll<string>;
+							let polled5!: PollType<string>;
 							while (true) {
-								polled5 = { poll: (value: Future<string> | Ref<Future<string>>, right: Context, at?: Location) => {
+								polled5 = { poll: (value: FutureType<string> | Ref<FutureType<string>>, right: ContextType, at?: LocationType) => {
 									return Future.Future.poll(value, deref(right), at);
 								} }.poll(ref(() => {
 									return __awaitee5;
-								}, (value4: Future<string>) => {
+								}, (value4: FutureType<string>) => {
 									__awaitee5 = value4;
 								}), _taskContext, panicSite26);
 								if (polled5.tag !== "Pending") {
@@ -3582,21 +3582,21 @@ export function mainFuture(): Future<undefined> {
 				}
 				const s4: string = v8;
 				let v9!: string;
-				let patternValue6: Future<string> = chosen(false);
+				let patternValue6: FutureType<string> = chosen(false);
 				let matched7: boolean = false;
-				let __awaitee6!: Future<string>;
+				let __awaitee6!: FutureType<string>;
 				if (!matched7 && (__awaitee6 = patternValue6, true)) {
 					{
 						let unwound5 = false;
 						try {
 							matched7 = true;
-							let polled6!: Poll<string>;
+							let polled6!: PollType<string>;
 							while (true) {
-								polled6 = { poll: (value: Future<string> | Ref<Future<string>>, right: Context, at?: Location) => {
+								polled6 = { poll: (value: FutureType<string> | Ref<FutureType<string>>, right: ContextType, at?: LocationType) => {
 									return Future.Future.poll(value, deref(right), at);
 								} }.poll(ref(() => {
 									return __awaitee6;
-								}, (value5: Future<string>) => {
+								}, (value5: FutureType<string>) => {
 									__awaitee6 = value5;
 								}), _taskContext, panicSite27);
 								if (polled6.tag !== "Pending") {
@@ -3651,18 +3651,18 @@ export function mainFuture(): Future<undefined> {
 				print(v7);
 				let v10!: Arguments;
 				let v11!: number;
-				let patternValue7: Future<number> = matched(some(5));
+				let patternValue7: FutureType<number> = matched(some(5));
 				let matched8: boolean = false;
-				let __awaitee7!: Future<number>;
+				let __awaitee7!: FutureType<number>;
 				if (!matched8 && (__awaitee7 = patternValue7, true)) {
 					matched8 = true;
-					let polled7!: Poll<number>;
+					let polled7!: PollType<number>;
 					while (true) {
-						polled7 = { poll: (value: Future<number> | Ref<Future<number>>, right: Context, at?: Location) => {
+						polled7 = { poll: (value: FutureType<number> | Ref<FutureType<number>>, right: ContextType, at?: LocationType) => {
 							return Future.Future.poll(value, deref(right), at);
 						} }.poll(ref(() => {
 							return __awaitee7;
-						}, (value6: Future<number>) => {
+						}, (value6: FutureType<number>) => {
 							__awaitee7 = value6;
 						}), _taskContext, panicSite28);
 						if (polled7.tag !== "Pending") {
@@ -3677,18 +3677,18 @@ export function mainFuture(): Future<undefined> {
 				}
 				const s5: number = v11;
 				let v12!: number;
-				let patternValue8: Future<number> = matched(null);
+				let patternValue8: FutureType<number> = matched(null);
 				let matched9: boolean = false;
-				let __awaitee8!: Future<number>;
+				let __awaitee8!: FutureType<number>;
 				if (!matched9 && (__awaitee8 = patternValue8, true)) {
 					matched9 = true;
-					let polled8!: Poll<number>;
+					let polled8!: PollType<number>;
 					while (true) {
-						polled8 = { poll: (value: Future<number> | Ref<Future<number>>, right: Context, at?: Location) => {
+						polled8 = { poll: (value: FutureType<number> | Ref<FutureType<number>>, right: ContextType, at?: LocationType) => {
 							return Future.Future.poll(value, deref(right), at);
 						} }.poll(ref(() => {
 							return __awaitee8;
-						}, (value7: Future<number>) => {
+						}, (value7: FutureType<number>) => {
 							__awaitee8 = value7;
 						}), _taskContext, panicSite29);
 						if (polled8.tag !== "Pending") {
@@ -3731,21 +3731,21 @@ export function mainFuture(): Future<undefined> {
 				print(v10);
 				let v13!: Arguments;
 				let v14!: number;
-				let patternValue9: Future<number> = suspended("awaited");
+				let patternValue9: FutureType<number> = suspended("awaited");
 				let matched10: boolean = false;
-				let __awaitee9!: Future<number>;
+				let __awaitee9!: FutureType<number>;
 				if (!matched10 && (__awaitee9 = patternValue9, true)) {
 					{
 						let unwound6 = false;
 						try {
 							matched10 = true;
-							let polled9!: Poll<number>;
+							let polled9!: PollType<number>;
 							while (true) {
-								polled9 = { poll: (value: Future<number> | Ref<Future<number>>, right: Context, at?: Location) => {
+								polled9 = { poll: (value: FutureType<number> | Ref<FutureType<number>>, right: ContextType, at?: LocationType) => {
 									return Future.Future.poll(value, deref(right), at);
 								} }.poll(ref(() => {
 									return __awaitee9;
-								}, (value8: Future<number>) => {
+								}, (value8: FutureType<number>) => {
 									__awaitee9 = value8;
 								}), _taskContext, panicSite30);
 								if (polled9.tag !== "Pending") {
@@ -3784,18 +3784,18 @@ export function mainFuture(): Future<undefined> {
 					debugHex: null
 				}]);
 				print(v13);
-				let future: Future<number> = suspended("dropped");
+				let future: FutureType<number> = suspended("dropped");
 				let live2 = true;
 				{
 					let unwound10 = false;
 					try {
-						let context: Context = Context.fromWaker(Waker.noop());
+						let context: ContextType = Context.fromWaker(Waker.noop());
 						let v15!: Arguments;
-						const args11: [boolean] = [deref({ poll: (value: Future<number> | Ref<Future<number>>, right: Context, at?: Location) => {
+						const args11: [boolean] = [deref({ poll: (value: FutureType<number> | Ref<FutureType<number>>, right: ContextType, at?: LocationType) => {
 							return Future.Future.poll(value, deref(right), at);
 						} }.poll(ref(() => {
 							return future;
-						}, (value9: Future<number>) => {
+						}, (value9: FutureType<number>) => {
 							future = value9;
 						}), context, panicSite31)).tag === "Pending"] satisfies [boolean];
 						const args12: Argument[] = [Fmt.arg(args11[0], Bool.Display.fmt)] satisfies Argument[];
@@ -3813,7 +3813,7 @@ export function mainFuture(): Future<undefined> {
 						print(v15);
 						live2 = false;
 						Future.drop(future);
-						const block: Future<number | bigint> = Future.fromCoroutine(function* (_taskContext2: Context): Generator<undefined, number | bigint, Context> {
+						const block: FutureType<number | bigint> = Future.fromCoroutine(function* (_taskContext2: ContextType): Generator<undefined, number | bigint, ContextType> {
 							const inner: Loud = { 0: "async block" } satisfies Loud;
 							{
 								let unwound7 = false;
@@ -3823,7 +3823,7 @@ export function mainFuture(): Future<undefined> {
 									let __awaitee10!: Later;
 									if (!matched11 && (__awaitee10 = patternValue10, true)) {
 										matched11 = true;
-										let polled10!: Poll<number>;
+										let polled10!: PollType<number>;
 										while (true) {
 											polled10 = poll(__awaitee10, _taskContext2);
 											if (polled10.tag !== "Pending") {
@@ -3857,21 +3857,21 @@ export function mainFuture(): Future<undefined> {
 								let v16!: Arguments;
 								let v17!: number | bigint;
 								live3 = false;
-								let patternValue11: Future<number | bigint> = block;
+								let patternValue11: FutureType<number | bigint> = block;
 								let matched12: boolean = false;
-								let __awaitee11!: Future<number | bigint>;
+								let __awaitee11!: FutureType<number | bigint>;
 								if (!matched12 && (__awaitee11 = patternValue11, true)) {
 									{
 										let unwound8 = false;
 										try {
 											matched12 = true;
-											let polled11!: Poll<number | bigint>;
+											let polled11!: PollType<number | bigint>;
 											while (true) {
-												polled11 = { poll: (value: Future<number | bigint> | Ref<Future<number | bigint>>, right: Context, at?: Location) => {
+												polled11 = { poll: (value: FutureType<number | bigint> | Ref<FutureType<number | bigint>>, right: ContextType, at?: LocationType) => {
 													return Future.Future.poll(value, deref(right), at);
 												} }.poll(ref(() => {
 													return __awaitee11;
-												}, (value10: Future<number | bigint>) => {
+												}, (value10: FutureType<number | bigint>) => {
 													__awaitee11 = value10;
 												}), _taskContext, panicSite32);
 												if (polled11.tag !== "Pending") {
@@ -3910,18 +3910,18 @@ export function mainFuture(): Future<undefined> {
 									debugHex: null
 								}]);
 								print(v16);
-								let patternValue12: Future<undefined> = borrows();
+								let patternValue12: FutureType<undefined> = borrows();
 								let matched13: boolean = false;
-								let __awaitee12!: Future<undefined>;
+								let __awaitee12!: FutureType<undefined>;
 								if (!matched13 && (__awaitee12 = patternValue12, true)) {
 									matched13 = true;
-									let polled12!: Poll<undefined>;
+									let polled12!: PollType<undefined>;
 									while (true) {
-										polled12 = { poll: (value: Future<undefined> | Ref<Future<undefined>>, right: Context, at?: Location) => {
+										polled12 = { poll: (value: FutureType<undefined> | Ref<FutureType<undefined>>, right: ContextType, at?: LocationType) => {
 											return Future.Future.poll(value, deref(right), at);
 										} }.poll(ref(() => {
 											return __awaitee12;
-										}, (value11: Future<undefined>) => {
+										}, (value11: FutureType<undefined>) => {
 											__awaitee12 = value11;
 										}), _taskContext, panicSite33);
 										if (polled12.tag !== "Pending") {
@@ -3993,8 +3993,8 @@ export function mainFuture(): Future<undefined> {
 export function main(): Promise<undefined> {
 	return Future.promise(mainFuture());
 }
-export function panicCaseAfterAnAwaitFuture(): Future<undefined> {
-	return Future.fromCoroutine(function* (_taskContext: Context): Generator<undefined, undefined, Context> {
+export function panicCaseAfterAnAwaitFuture(): FutureType<undefined> {
+	return Future.fromCoroutine(function* (_taskContext: ContextType): Generator<undefined, undefined, ContextType> {
 		const _held: Loud = { 0: "held" } satisfies Loud;
 		{
 			let unwound = false;
@@ -4005,7 +4005,7 @@ export function panicCaseAfterAnAwaitFuture(): Future<undefined> {
 				let __awaitee!: Later;
 				if (!matched2 && (__awaitee = patternValue, true)) {
 					matched2 = true;
-					let polled!: Poll<number>;
+					let polled!: PollType<number>;
 					while (true) {
 						polled = poll(__awaitee, _taskContext);
 						if (polled.tag !== "Pending") {
@@ -4056,7 +4056,7 @@ export function panicCaseAfterAnAwait(): Promise<undefined> {
 	return Future.promise(panicCaseAfterAnAwaitFuture());
 }
 export function panicCaseBorrowLiveAfterSuspension(): undefined {
-	blockOn(Future.fromCoroutine(function* (_taskContext: Context): Generator<undefined, never, Context> {
+	blockOn(Future.fromCoroutine(function* (_taskContext: ContextType): Generator<undefined, never, ContextType> {
 		const outer: Loud = { 0: "panic outer" } satisfies Loud;
 		{
 			let unwound2 = false;
@@ -4076,7 +4076,7 @@ export function panicCaseBorrowLiveAfterSuspension(): undefined {
 						let __awaitee!: Later;
 						if (!matched2 && (__awaitee = patternValue, true)) {
 							matched2 = true;
-							let polled!: Poll<number>;
+							let polled!: PollType<number>;
 							while (true) {
 								polled = poll(__awaitee, _taskContext);
 								if (polled.tag !== "Pending") {
@@ -4167,19 +4167,19 @@ export function panicCaseBorrowLiveAfterSuspension(): undefined {
 				}
 			}
 		}
-	}), { poll: (value: Future<never> | Ref<Future<never>>, right: Context, at?: Location) => {
+	}), { poll: (value: FutureType<never> | Ref<FutureType<never>>, right: ContextType, at?: LocationType) => {
 		return Future.Future.poll(value, deref(right), at);
-	} }, (value: Future<never>): void => {
+	} }, (value: FutureType<never>): void => {
 		Future.drop(value);
 	});
 	return;
 }
 export function panicCaseAsyncAssertion(): undefined {
 	const s: unknown = Vec.new() satisfies unknown;
-	const vt = { poll: (value: Future<RustString> | Ref<Future<RustString>>, right: Context, at?: Location) => {
+	const vt = { poll: (value: FutureType<RustStringType> | Ref<FutureType<RustStringType>>, right: ContextType, at?: LocationType) => {
 		return Future.Future.poll(value, deref(right), at);
 	} };
-	const results: RustString[] = runAll<RustString>(Vec.made([{
+	const results: RustStringType[] = runAll<RustStringType>(Vec.made([{
 		data: countdown("only", 1, 1),
 		layout: {
 			size: 48,
@@ -4195,11 +4195,11 @@ export function panicCaseAsyncAssertion(): undefined {
 			Future: vt,
 			[Dyn.PLACED]: true
 		}
-	}] satisfies Dyn<{
-		"poll"(value: unknown, right: Context): Poll<RustString>;
+	}] satisfies DynType<{
+		"poll"(value: unknown, right: ContextType): PollType<RustStringType>;
 	} & {
 		readonly Future: {
-			"poll"(value: unknown, right: Context): Poll<RustString>;
+			"poll"(value: unknown, right: ContextType): PollType<RustStringType>;
 		};
 	} & {
 		[Dyn.DROP_GLUE]?(value: never): void;
@@ -4234,9 +4234,9 @@ export function panicCaseAsyncAssertion(): undefined {
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
-	let patternValue: [RustString[], string[]] = [results, ["wrong=1"] satisfies string[]] satisfies [RustString[], string[]];
+	let patternValue: [RustStringType[], string[]] = [results, ["wrong=1"] satisfies string[]] satisfies [RustStringType[], string[]];
 	let matched2: boolean = false;
-	let leftVal!: RustString[];
+	let leftVal!: RustStringType[];
 	let rightVal!: string[];
 	if (!matched2 && true && (leftVal = patternValue[0], true) && (rightVal = patternValue[1], true)) {
 		matched2 = true;
@@ -4256,6 +4256,6 @@ export function panicCaseAsyncAssertion(): undefined {
 	}
 	return;
 }
-export const impl0 = { poll: (arg0: Later | Ref<Later>, arg1: Context) => {
+export const impl0 = { poll: (arg0: Later | Ref<Later>, arg1: ContextType): PollType<number> => {
 	return poll(deref(arg0), arg1);
 } };

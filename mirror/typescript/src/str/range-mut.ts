@@ -1,7 +1,7 @@
 import type { Location } from "../lang/location.ts";
 import { type Ref, ref } from "../lang/ref.ts";
 import type { RangeBounds } from "../ops/range.ts";
-import type { Option } from "../option/index.ts";
+import type { Option } from "../option/option.ts";
 import { getRange, indexedText } from "./str.ts";
 import { textLength, utf16IndexFromByte } from "./utf8.ts";
 

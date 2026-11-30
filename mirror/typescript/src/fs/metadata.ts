@@ -7,7 +7,7 @@ import { type FmtResult, Formatter, writeStrFormatter } from "../fmt/fmt.ts";
 import type { Hasher } from "../hash/hash.ts";
 import { IoError } from "../io/error.ts";
 import type { Clone, Debug, Hash, PartialEq } from "../lang/traits.ts";
-import type { Result } from "../result/index.ts";
+import type { Result } from "../result/result.ts";
 import { DebugBool } from "../bool/bool.ts";
 import { Debug as DebugU64 } from "../num/integer/namespaces/u64.ts";
 import { DebugSystemTime, SystemTime } from "../time/points.ts";

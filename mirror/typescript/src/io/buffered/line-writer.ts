@@ -12,7 +12,7 @@ import { stdAt } from "../../lang/std-site.ts";
 import { LINE_WRITER_SHIM_TAIL } from "../../lang/std-locations.ts";
 import type { Debug } from "../../lang/traits.ts";
 import type { Ref } from "../../lang/ref.ts";
-import type { Result } from "../../result/index.ts";
+import type { Result } from "../../result/result.ts";
 import { err, ok } from "../../result/result.ts";
 import { capacity } from "../../vec/capacity.ts";
 import { arrayOf, type Slice } from "../../vec/indexing.ts";

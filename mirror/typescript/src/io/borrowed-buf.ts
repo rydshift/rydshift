@@ -14,7 +14,7 @@ import {
 } from "../lang/std-locations.ts";
 import type { Debug } from "../lang/traits.ts";
 import { Debug as DebugUsize } from "../num/integer/namespaces/usize.ts";
-import type { Result } from "../result/index.ts";
+import type { Result } from "../result/result.ts";
 import { err, ok } from "../result/result.ts";
 import { checked, length, type MutSlice, set, type Slice, sliceMut } from "../vec/indexing.ts";
 import { type IoError, kind } from "./error.ts";

@@ -3,7 +3,7 @@ source: tooling/cli/tests/generated.rs
 ---
 import "../testground_islands.std-locations.ts";
 import { I8, U16, Fmt, print, Island, Vec, Iter, Location } from "@rydshift/mirror";
-import type { Result, Arguments, Argument, Formatter, SliceMut, FmtError } from "@rydshift/mirror";
+import type { ResultType, Arguments, Argument, FormatterType, SliceMut, FmtErrorType, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/testground/islands/src/decisions.rs", 159, 20);
 const panicSite1 = Location.at("tooling/testground/islands/src/decisions.rs", 153, 20);
 const panicSite2 = Location.at("tooling/testground/islands/src/decisions.rs", 168, 9);
@@ -17,7 +17,7 @@ export function clone(self: Meters): Meters {
 	const copy: Meters = self;
 	return { 0: copy[0] } satisfies Meters;
 }
-export function fmt(self: Meters, f: Formatter): Result<undefined, FmtError> {
+export function fmt(self: Meters, f: FormatterType): ResultType<undefined, FmtErrorType> {
 	return Fmt.debugTupleFieldsFinish(f, "Meters", [self[0]], [U16.Debug]);
 }
 export function add(self: Meters, other: Meters): Meters {
@@ -87,21 +87,21 @@ export function run(): undefined {
 	print(v);
 	return;
 }
-export const impl1 = { clone: (arg0: Meters, _at?: Location) => {
+export const impl1 = { clone: (arg0: Meters, _at?: LocationType): Meters => {
 	return clone(arg0);
 } };
 export const impl2 = { clone: (value: Meters): Meters => {
 	const copy: Meters = value;
 	return { 0: copy[0] } satisfies Meters;
 } };
-export const impl3 = { fmt: (arg0: Meters, arg1: Formatter) => {
+export const impl3 = { fmt: (arg0: Meters, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt(arg0, arg1);
 } };
-export const impl4 = { add: (arg0: Meters, arg1: Meters) => {
+export const impl4 = { add: (arg0: Meters, arg1: Meters): Meters => {
 	return add(arg0, arg1);
 } };
 const pointed$[crate]_6990: {
-	"call"(arg0: Meters, arg1: Meters, caller0?: Location, traitCaller?: Location): Meters;
+	"call"(arg0: Meters, arg1: Meters, caller0?: LocationType, traitCaller?: LocationType): Meters;
 }["call"] = (argument0_: Meters, argument1_: Meters): Meters => {
 	return add(argument0_, argument1_);
 };

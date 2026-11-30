@@ -1,6 +1,6 @@
 // Integers from their text: `from_str` and `from_str_radix`.
 import { FORMATTED, panic } from "../../lang/panic.ts";
-import type { Result } from "../../result/index.ts";
+import type { Result } from "../../result/result.ts";
 import { ParseIntError } from "./errors.ts";
 import { inRange, represented } from "./representation.ts";
 import { fromStrRadixAt } from "./sites.ts";

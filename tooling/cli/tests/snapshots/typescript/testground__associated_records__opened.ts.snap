@@ -1,9 +1,9 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "../testground.std-locations.ts";
 import { I32, U8, U16, Usize, IntegerCrossing, Char, Str, RustString, Fmt, print, Vec, some, unwrapSome, Option, deref, Discriminant, Iter, Location } from "@rydshift/mirror";
-import type { Result, Arguments, Argument, Ref, Formatter, TypeLambda, Applied, FmtError, SortLayout, ArrayIter, MapIter, RevIter } from "@rydshift/mirror";
+import type { OptionType, ResultType, Arguments, Argument, Ref, FormatterType, TypeLambda, Applied, FmtErrorType, RustStringType, SortLayout, ArrayIter, MapIter, RevIter, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/testground/src/associated_records/opened.rs", 135, 35);
 const panicSite1 = Location.at("tooling/testground/src/associated_records/opened.rs", 136, 53);
 const panicSite2 = Location.at("tooling/testground/src/associated_records/opened.rs", 139, 10);
@@ -14,11 +14,11 @@ type Line<V> = {
 	value: V;
 	number_: number | bigint;
 };
-export function fmt<V>(self: Line<V>, f: Formatter, dictionary1: {
-	"fmt"(value: V, formatter: Formatter): unknown;
+export function fmt<V>(self: Line<V>, f: FormatterType, dictionary1: {
+	"fmt"(value: V, formatter: FormatterType): unknown;
 } & {
 	readonly trustedRandomAccess?: boolean | undefined;
-}, drop0?: (value: V) => void): Result<undefined, FmtError> {
+}, drop0?: (value: V) => void): ResultType<undefined, FmtErrorType> {
 	return Fmt.debugStructFieldsFinish(f, "Line", ["value", "number"], [self.value, self.number_], [dictionary1, Usize.Debug]);
 }
 type Numbered<V> = {
@@ -29,11 +29,11 @@ type Numbered<V> = {
 const Numbered = { line: function<V>(self: Numbered<V>, at: number | bigint, dictionary1: {
 	readonly clone: (value: V) => V;
 }, dictionary2: {
-	readonly clone: (value: V, at?: Location) => V;
+	readonly clone: (value: V, at?: LocationType) => V;
 } & {
-	"cloneFrom"?(target: V | Ref<V>, source: V, at?: Location): undefined;
-}): Option<Line<V>> {
-	const try_: Option<V> = Vec.get(self.values, IntegerCrossing.narrowHybrid(at));
+	"cloneFrom"?(target: V | Ref<V>, source: V, at?: LocationType): undefined;
+}): OptionType<Line<V>> {
+	const try_: OptionType<V> = Vec.get(self.values, IntegerCrossing.narrowHybrid(at));
 	if (try_ === null) {
 		return null;
 	}
@@ -45,14 +45,14 @@ const Numbered = { line: function<V>(self: Numbered<V>, at: number | bigint, dic
 export function next<V>(self: Numbered<V>, dictionary1: {
 	readonly clone: (value: V) => V;
 }, dictionary2: {
-	readonly clone: (value: V, at?: Location) => V;
+	readonly clone: (value: V, at?: LocationType) => V;
 } & {
-	"cloneFrom"?(target: V | Ref<V>, source: V, at?: Location): undefined;
-}): Option<Line<V>> {
+	"cloneFrom"?(target: V | Ref<V>, source: V, at?: LocationType): undefined;
+}): OptionType<Line<V>> {
 	if (self.front >= self.back) {
 		return null;
 	}
-	const line: Option<Line<V>> = Numbered.line<V>(self, self.front, dictionary1, dictionary2);
+	const line: OptionType<Line<V>> = Numbered.line<V>(self, self.front, dictionary1, dictionary2);
 	const value: number | bigint = Usize.wrappingAdd(self.front, 1);
 	self.front = value;
 	return line;
@@ -60,20 +60,20 @@ export function next<V>(self: Numbered<V>, dictionary1: {
 export function sizeHint<V>(self: Numbered<V>, dictionary1: {
 	readonly clone: (value: V) => V;
 }, dictionary2: {
-	readonly clone: (value: V, at?: Location) => V;
+	readonly clone: (value: V, at?: LocationType) => V;
 } & {
-	"cloneFrom"?(target: V | Ref<V>, source: V, at?: Location): undefined;
-}): [number | bigint, Option<number | bigint>] {
+	"cloneFrom"?(target: V | Ref<V>, source: V, at?: LocationType): undefined;
+}): [number | bigint, OptionType<number | bigint>] {
 	const left: number | bigint = Usize.saturatingSub(self.back, self.front);
-	return [left, some(left)] satisfies [number | bigint, Option<number | bigint>];
+	return [left, some(left)] satisfies [number | bigint, OptionType<number | bigint>];
 }
 export function nth<V>(self: Numbered<V>, index: number | bigint, dictionary1: {
 	readonly clone: (value: V) => V;
 }, dictionary2: {
-	readonly clone: (value: V, at?: Location) => V;
+	readonly clone: (value: V, at?: LocationType) => V;
 } & {
-	"cloneFrom"?(target: V | Ref<V>, source: V, at?: Location): undefined;
-}): Option<Line<V>> {
+	"cloneFrom"?(target: V | Ref<V>, source: V, at?: LocationType): undefined;
+}): OptionType<Line<V>> {
 	let v!: Arguments;
 	const args: [number | bigint] = [index] satisfies [number | bigint];
 	const args2: Argument[] = [Fmt.arg(args[0], Usize.Display.fmt)] satisfies Argument[];
@@ -96,9 +96,9 @@ export function nth<V>(self: Numbered<V>, index: number | bigint, dictionary1: {
 export function count<V>(self: Numbered<V>, dictionary1: {
 	readonly clone: (value: V) => V;
 }, dictionary2: {
-	readonly clone: (value: V, at?: Location) => V;
+	readonly clone: (value: V, at?: LocationType) => V;
 } & {
-	"cloneFrom"?(target: V | Ref<V>, source: V, at?: Location): undefined;
+	"cloneFrom"?(target: V | Ref<V>, source: V, at?: LocationType): undefined;
 }): number | bigint {
 	print(Fmt.compose(["own count\n"], [], []));
 	return Usize.saturatingSub(self.back, self.front);
@@ -106,20 +106,20 @@ export function count<V>(self: Numbered<V>, dictionary1: {
 export function last<V>(self: Numbered<V>, dictionary1: {
 	readonly clone: (value: V) => V;
 }, dictionary2: {
-	readonly clone: (value: V, at?: Location) => V;
+	readonly clone: (value: V, at?: LocationType) => V;
 } & {
-	"cloneFrom"?(target: V | Ref<V>, source: V, at?: Location): undefined;
-}): Option<Line<V>> {
+	"cloneFrom"?(target: V | Ref<V>, source: V, at?: LocationType): undefined;
+}): OptionType<Line<V>> {
 	print(Fmt.compose(["own last\n"], [], []));
 	return nextBack<V>(self, dictionary1, dictionary2);
 }
 export function nextBack<V>(self: Numbered<V>, dictionary1: {
 	readonly clone: (value: V) => V;
 }, dictionary2: {
-	readonly clone: (value: V, at?: Location) => V;
+	readonly clone: (value: V, at?: LocationType) => V;
 } & {
-	"cloneFrom"?(target: V | Ref<V>, source: V, at?: Location): undefined;
-}): Option<Line<V>> {
+	"cloneFrom"?(target: V | Ref<V>, source: V, at?: LocationType): undefined;
+}): OptionType<Line<V>> {
 	if (self.front >= self.back) {
 		return null;
 	}
@@ -131,11 +131,11 @@ type Owned = {};
 export function lines<V>(self: Owned, values: V[], dictionary1: {
 	readonly clone: (value: V) => V;
 }, dictionary2: {
-	readonly clone: (value: V, at?: Location) => V;
+	readonly clone: (value: V, at?: LocationType) => V;
 } & {
-	"cloneFrom"?(target: V | Ref<V>, source: V, at?: Location): undefined;
+	"cloneFrom"?(target: V | Ref<V>, source: V, at?: LocationType): undefined;
 }, dictionary3: {
-	"fmt"(value: V, formatter: Formatter): unknown;
+	"fmt"(value: V, formatter: FormatterType): unknown;
 } & {
 	readonly trustedRandomAccess?: boolean | undefined;
 }): Numbered<V> {
@@ -148,15 +148,15 @@ export function lines<V>(self: Owned, values: V[], dictionary1: {
 export function shown<V>(self: Owned, item: Line<V>, dictionary1: {
 	readonly clone: (value: V) => V;
 }, dictionary2: {
-	readonly clone: (value: V, at?: Location) => V;
+	readonly clone: (value: V, at?: LocationType) => V;
 } & {
-	"cloneFrom"?(target: V | Ref<V>, source: V, at?: Location): undefined;
+	"cloneFrom"?(target: V | Ref<V>, source: V, at?: LocationType): undefined;
 }, dictionary3: {
-	"fmt"(value: V, formatter: Formatter): unknown;
+	"fmt"(value: V, formatter: FormatterType): unknown;
 } & {
 	readonly trustedRandomAccess?: boolean | undefined;
-}): RustString {
-	let v!: RustString;
+}): RustStringType {
+	let v!: RustStringType;
 	let v2!: Arguments;
 	const args: [number | bigint, V] = [item.number_, item.value] satisfies [number | bigint, V];
 	const args2: Argument[] = [Fmt.arg(args[0], Usize.Display.fmt), Fmt.arg(args[1], dictionary3.fmt)] satisfies Argument[];
@@ -192,11 +192,11 @@ type Library = {};
 export function lines2<V>(self: Library, values: V[], dictionary1: {
 	readonly clone: (value: V) => V;
 }, dictionary2: {
-	readonly clone: (value: V, at?: Location) => V;
+	readonly clone: (value: V, at?: LocationType) => V;
 } & {
-	"cloneFrom"?(target: V | Ref<V>, source: V, at?: Location): undefined;
+	"cloneFrom"?(target: V | Ref<V>, source: V, at?: LocationType): undefined;
 }, dictionary3: {
-	"fmt"(value: V, formatter: Formatter): unknown;
+	"fmt"(value: V, formatter: FormatterType): unknown;
 } & {
 	readonly trustedRandomAccess?: boolean | undefined;
 }): MapIter<[number, V], [number | bigint, V]> {
@@ -209,15 +209,15 @@ export function lines2<V>(self: Library, values: V[], dictionary1: {
 export function shown2<V>(self: Library, item: [number | bigint, V], dictionary1: {
 	readonly clone: (value: V) => V;
 }, dictionary2: {
-	readonly clone: (value: V, at?: Location) => V;
+	readonly clone: (value: V, at?: LocationType) => V;
 } & {
-	"cloneFrom"?(target: V | Ref<V>, source: V, at?: Location): undefined;
+	"cloneFrom"?(target: V | Ref<V>, source: V, at?: LocationType): undefined;
 }, dictionary3: {
-	"fmt"(value: V, formatter: Formatter): unknown;
+	"fmt"(value: V, formatter: FormatterType): unknown;
 } & {
 	readonly trustedRandomAccess?: boolean | undefined;
-}): RustString {
-	let v!: RustString;
+}): RustStringType {
+	let v!: RustStringType;
 	let v2!: Arguments;
 	const args: [number | bigint, V] = [item[0], item[1]] satisfies [number | bigint, V];
 	const args2: Argument[] = [Fmt.arg(args[0], Usize.Display.fmt), Fmt.arg(args[1], dictionary3.fmt)] satisfies Argument[];
@@ -257,78 +257,78 @@ function walked<
 	"lines"<V>(arg0: S, arg1: V[], dictionary3: {
 		readonly clone: (value: V) => V;
 	}, dictionary4: {
-		readonly clone: (value: V, at?: Location) => V;
+		readonly clone: (value: V, at?: LocationType) => V;
 	} & {
-		"cloneFrom"?(target: V | Ref<V>, source: V, at?: Location): undefined;
+		"cloneFrom"?(target: V | Ref<V>, source: V, at?: LocationType): undefined;
 	}, dictionary5: {
-		"fmt"(value: V, formatter: Formatter): unknown;
+		"fmt"(value: V, formatter: FormatterType): unknown;
 	} & {
 		readonly trustedRandomAccess?: boolean | undefined;
 	}): Applied<Associated1, [V]>;
 	"shown"<V>(arg0: S, arg1: Applied<Associated0, [V]>, dictionary3: {
 		readonly clone: (value: V) => V;
 	}, dictionary4: {
-		readonly clone: (value: V, at?: Location) => V;
+		readonly clone: (value: V, at?: LocationType) => V;
 	} & {
-		"cloneFrom"?(target: V | Ref<V>, source: V, at?: Location): undefined;
+		"cloneFrom"?(target: V | Ref<V>, source: V, at?: LocationType): undefined;
 	}, dictionary5: {
-		"fmt"(value: V, formatter: Formatter): unknown;
+		"fmt"(value: V, formatter: FormatterType): unknown;
 	} & {
 		readonly trustedRandomAccess?: boolean | undefined;
-	}): RustString;
+	}): RustStringType;
 	readonly of_0: <V>(dictionary1: {
 		readonly clone: (value: V) => V;
 	}, dictionary2: {
-		readonly clone: (value: V, at?: Location) => V;
+		readonly clone: (value: V, at?: LocationType) => V;
 	} & {
-		"cloneFrom"?(target: V | Ref<V>, source: V, at?: Location): undefined;
+		"cloneFrom"?(target: V | Ref<V>, source: V, at?: LocationType): undefined;
 	}, dictionary3: {
-		"fmt"(value: V, formatter: Formatter): unknown;
+		"fmt"(value: V, formatter: FormatterType): unknown;
 	} & {
 		readonly trustedRandomAccess?: boolean | undefined;
 	}) => {
-		"nextBack"(iterator: Applied<Associated1, [V]>): Option<Applied<Associated0, [V]>>;
+		"nextBack"(iterator: Applied<Associated1, [V]>): OptionType<Applied<Associated0, [V]>>;
 	};
 	readonly of_1: <V>(dictionary1: {
 		readonly clone: (value: V) => V;
 	}, dictionary2: {
-		readonly clone: (value: V, at?: Location) => V;
+		readonly clone: (value: V, at?: LocationType) => V;
 	} & {
-		"cloneFrom"?(target: V | Ref<V>, source: V, at?: Location): undefined;
+		"cloneFrom"?(target: V | Ref<V>, source: V, at?: LocationType): undefined;
 	}, dictionary3: {
-		"fmt"(value: V, formatter: Formatter): unknown;
+		"fmt"(value: V, formatter: FormatterType): unknown;
 	} & {
 		readonly trustedRandomAccess?: boolean | undefined;
 	}) => {
-		readonly next: (iterator: Applied<Associated1, [V]>, caller0?: Location) => Option<Applied<Associated0, [V]>>;
-		readonly sizeHint?: ((iterator: Applied<Associated1, [V]>, caller0?: Location) => [number | bigint, Option<number | bigint>]) | undefined;
-		readonly count?: ((iterator: Applied<Associated1, [V]>, caller0?: Location) => number | bigint) | undefined;
-		readonly last?: ((iterator: Applied<Associated1, [V]>, caller0?: Location) => Option<Applied<Associated0, [V]>>) | undefined;
-		readonly nth?: ((iterator: Applied<Associated1, [V]>, index: number | bigint, caller0?: Location) => Option<Applied<Associated0, [V]>>) | undefined;
+		readonly next: (iterator: Applied<Associated1, [V]>, caller0?: LocationType) => OptionType<Applied<Associated0, [V]>>;
+		readonly sizeHint?: ((iterator: Applied<Associated1, [V]>, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
+		readonly count?: ((iterator: Applied<Associated1, [V]>, caller0?: LocationType) => number | bigint) | undefined;
+		readonly last?: ((iterator: Applied<Associated1, [V]>, caller0?: LocationType) => OptionType<Applied<Associated0, [V]>>) | undefined;
+		readonly nth?: ((iterator: Applied<Associated1, [V]>, index: number | bigint, caller0?: LocationType) => OptionType<Applied<Associated0, [V]>>) | undefined;
 		"fold"?<Folded>(iterator: Applied<Associated1, [V]>, initial: Folded, folder: (accumulated: Folded, value: Applied<Associated0, [V]>) => Folded): Folded;
-		"any"?(iterator: Applied<Associated1, [V]>, value: unknown, caller0?: Location): boolean;
-		"all"?(iterator: Applied<Associated1, [V]>, value: unknown, caller0?: Location): boolean;
-		"find"?(iterator: Applied<Associated1, [V]>, value: unknown, caller0?: Location): Option<Applied<Associated0, [V]>>;
-		"rfind"?(iterator: Applied<Associated1, [V]>, value: unknown, caller0?: Location): Option<Applied<Associated0, [V]>>;
-		"position"?(iterator: Applied<Associated1, [V]>, value: unknown, caller0?: Location): Option<number | bigint>;
-		"rposition"?(iterator: Applied<Associated1, [V]>, value: unknown, caller0?: Location): Option<number | bigint>;
-		"forEach"?(iterator: Applied<Associated1, [V]>, value: unknown, caller0?: Location): undefined;
-		"reduce"?(iterator: Applied<Associated1, [V]>, value: unknown, caller0?: Location): Option<Applied<Associated0, [V]>>;
-		"maxBy"?(iterator: Applied<Associated1, [V]>, value: unknown, caller0?: Location): Option<Applied<Associated0, [V]>>;
-		"minBy"?(iterator: Applied<Associated1, [V]>, value: unknown, caller0?: Location): Option<Applied<Associated0, [V]>>;
-		"nthBack"?(iterator: Applied<Associated1, [V]>, index: number | bigint, caller0?: Location): Option<Applied<Associated0, [V]>>;
-		"findMap"?<Mapped>(iterator: Applied<Associated1, [V]>, value: unknown, caller0?: Location): Option<Mapped>;
+		"any"?(iterator: Applied<Associated1, [V]>, value: unknown, caller0?: LocationType): boolean;
+		"all"?(iterator: Applied<Associated1, [V]>, value: unknown, caller0?: LocationType): boolean;
+		"find"?(iterator: Applied<Associated1, [V]>, value: unknown, caller0?: LocationType): OptionType<Applied<Associated0, [V]>>;
+		"rfind"?(iterator: Applied<Associated1, [V]>, value: unknown, caller0?: LocationType): OptionType<Applied<Associated0, [V]>>;
+		"position"?(iterator: Applied<Associated1, [V]>, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+		"rposition"?(iterator: Applied<Associated1, [V]>, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+		"forEach"?(iterator: Applied<Associated1, [V]>, value: unknown, caller0?: LocationType): undefined;
+		"reduce"?(iterator: Applied<Associated1, [V]>, value: unknown, caller0?: LocationType): OptionType<Applied<Associated0, [V]>>;
+		"maxBy"?(iterator: Applied<Associated1, [V]>, value: unknown, caller0?: LocationType): OptionType<Applied<Associated0, [V]>>;
+		"minBy"?(iterator: Applied<Associated1, [V]>, value: unknown, caller0?: LocationType): OptionType<Applied<Associated0, [V]>>;
+		"nthBack"?(iterator: Applied<Associated1, [V]>, index: number | bigint, caller0?: LocationType): OptionType<Applied<Associated0, [V]>>;
+		"findMap"?<Mapped>(iterator: Applied<Associated1, [V]>, value: unknown, caller0?: LocationType): OptionType<Mapped>;
 	} & {
 		readonly Item_drop?: ((value: Applied<Associated0, [V]>) => void) | undefined;
 	};
 	readonly of_2: <V>(dictionary1: {
 		readonly clone: (value: V) => V;
 	}, dictionary2: {
-		readonly clone: (value: V, at?: Location) => V;
+		readonly clone: (value: V, at?: LocationType) => V;
 	} & {
-		"cloneFrom"?(target: V | Ref<V>, source: V, at?: Location): undefined;
+		"cloneFrom"?(target: V | Ref<V>, source: V, at?: LocationType): undefined;
 	}, dictionary3: {
-		"fmt"(value: V, formatter: Formatter): unknown;
+		"fmt"(value: V, formatter: FormatterType): unknown;
 	} & {
 		readonly trustedRandomAccess?: boolean | undefined;
 	}) => {
@@ -336,7 +336,7 @@ function walked<
 			"len"(iterator: Applied<Associated1, [V]>): number | bigint;
 		}["len"] | undefined;
 	};
-}, layout0: SortLayout | undefined, drop0?: (value: S) => void): RustString {
+}, layout0: SortLayout | undefined, drop0?: (value: S) => void): RustStringType {
 	let lines3: Applied<Associated1, [number]> = dictionary1.lines(source, Vec.made([
 		3,
 		1,
@@ -354,22 +354,22 @@ function walked<
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}), U8.Clone, U8.Clone, U8.Debug);
-	const s: Option<Applied<Associated0, [number]>> = Iter.next(Iter.fromRecordHybrid(lines3, {
+	const s: OptionType<Applied<Associated0, [number]>> = Iter.next(Iter.fromRecordHybrid(lines3, {
 		...dictionary1.of_1(U8.Clone, U8.Clone, U8.Debug),
 		...dictionary1.of_0(U8.Clone, U8.Clone, U8.Debug),
 		...dictionary1.of_2(U8.Clone, U8.Clone, U8.Debug)
 	}));
 	const source2: S = source;
-	const first: Option<RustString> = Option.map(s, (item: Applied<Associated0, [number]>): RustString => {
+	const first: OptionType<RustStringType> = Option.map(s, (item: Applied<Associated0, [number]>): RustStringType => {
 		return dictionary1.shown(source2, item, U8.Clone, U8.Clone, U8.Debug);
 	});
-	const s2: Option<Applied<Associated0, [number]>> = Iter.nextBack(Iter.fromRecordHybrid(lines3, {
+	const s2: OptionType<Applied<Associated0, [number]>> = Iter.nextBack(Iter.fromRecordHybrid(lines3, {
 		...dictionary1.of_1(U8.Clone, U8.Clone, U8.Debug),
 		...dictionary1.of_0(U8.Clone, U8.Clone, U8.Debug),
 		...dictionary1.of_2(U8.Clone, U8.Clone, U8.Debug)
 	}));
 	const source3: S = source;
-	const back: Option<RustString> = Option.map(s2, (item2: Applied<Associated0, [number]>): RustString => {
+	const back: OptionType<RustStringType> = Option.map(s2, (item2: Applied<Associated0, [number]>): RustStringType => {
 		return dictionary1.shown(source3, item2, U8.Clone, U8.Clone, U8.Debug);
 	});
 	const length: number | bigint = IntegerCrossing.wideHybrid(Iter.len(Iter.fromRecordHybrid(lines3, {
@@ -377,13 +377,13 @@ function walked<
 		...dictionary1.of_0(U8.Clone, U8.Clone, U8.Debug),
 		...dictionary1.of_2(U8.Clone, U8.Clone, U8.Debug)
 	})));
-	const s3: Option<Applied<Associated0, [number]>> = Iter.nth(Iter.fromRecordHybrid(lines3, {
+	const s3: OptionType<Applied<Associated0, [number]>> = Iter.nth(Iter.fromRecordHybrid(lines3, {
 		...dictionary1.of_1(U8.Clone, U8.Clone, U8.Debug),
 		...dictionary1.of_0(U8.Clone, U8.Clone, U8.Debug),
 		...dictionary1.of_2(U8.Clone, U8.Clone, U8.Debug)
 	}), IntegerCrossing.narrowHybrid(1), dictionary1.of_1(U8.Clone, U8.Clone, U8.Debug).Item_drop);
 	const source4: S = source;
-	const skipped: Option<RustString> = Option.map(s3, (item3: Applied<Associated0, [number]>): RustString => {
+	const skipped: OptionType<RustStringType> = Option.map(s3, (item3: Applied<Associated0, [number]>): RustStringType => {
 		return dictionary1.shown(source4, item3, U8.Clone, U8.Clone, U8.Debug);
 	});
 	const impl = dictionary1.of_1(U8.Clone, U8.Clone, U8.Debug);
@@ -400,7 +400,7 @@ function walked<
 	}
 	const s4: RevIter<Applied<Associated0, [number]>> = provided;
 	const source5: S = source;
-	const rest: RustString[] = Iter.collectVec(Iter.map(s4, (item4: Applied<Associated0, [number]>): RustString => {
+	const rest: RustStringType[] = Iter.collectVec(Iter.map(s4, (item4: Applied<Associated0, [number]>): RustStringType => {
 		return dictionary1.shown(source5, item4, U8.Clone, U8.Clone, U8.Debug);
 	}), void 0, {
 		size: 24,
@@ -440,7 +440,7 @@ function walked<
 		...dictionary1.of_0(Char.Clone, Char.Clone, Char.Debug),
 		...dictionary1.of_2(Char.Clone, Char.Clone, Char.Debug)
 	}), dictionary1.of_1(Char.Clone, Char.Clone, Char.Debug).Item_drop, panicSite1));
-	const s5: Option<Applied<Associated0, [number]>> = Iter.last(Iter.fromRecordHybrid(dictionary1.lines(source, Vec.made([
+	const s5: OptionType<Applied<Associated0, [number]>> = Iter.last(Iter.fromRecordHybrid(dictionary1.lines(source, Vec.made([
 		1,
 		2,
 		3
@@ -458,7 +458,7 @@ function walked<
 		...dictionary1.of_2(I32.Clone, I32.Clone, I32.Debug)
 	}), dictionary1.of_1(I32.Clone, I32.Clone, I32.Debug).Item_drop, panicSite2);
 	const source6: S = source;
-	const last2: Option<RustString> = Option.map(s5, (item5: Applied<Associated0, [number]>): RustString => {
+	const last2: OptionType<RustStringType> = Option.map(s5, (item5: Applied<Associated0, [number]>): RustStringType => {
 		return dictionary1.shown(source6, item5, I32.Clone, I32.Clone, I32.Debug);
 	});
 	const impl7 = dictionary1.of_1(U16.Clone, U16.Clone, U16.Debug);
@@ -479,24 +479,24 @@ function walked<
 		>(iterator: Taken, takenRecord: {
 			readonly intoIter: (value: Taken) => Made;
 			readonly intoIter_0: {
-				readonly next: (iterator: Made, caller0?: Location) => Option<Applied<Associated0, [number]>>;
-				readonly sizeHint?: ((iterator: Made, caller0?: Location) => [number | bigint, Option<number | bigint>]) | undefined;
-				readonly count?: ((iterator: Made, caller0?: Location) => number | bigint) | undefined;
-				readonly last?: ((iterator: Made, caller0?: Location) => Option<Applied<Associated0, [number]>>) | undefined;
-				readonly nth?: ((iterator: Made, index: number | bigint, caller0?: Location) => Option<Applied<Associated0, [number]>>) | undefined;
+				readonly next: (iterator: Made, caller0?: LocationType) => OptionType<Applied<Associated0, [number]>>;
+				readonly sizeHint?: ((iterator: Made, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
+				readonly count?: ((iterator: Made, caller0?: LocationType) => number | bigint) | undefined;
+				readonly last?: ((iterator: Made, caller0?: LocationType) => OptionType<Applied<Associated0, [number]>>) | undefined;
+				readonly nth?: ((iterator: Made, index: number | bigint, caller0?: LocationType) => OptionType<Applied<Associated0, [number]>>) | undefined;
 				"fold"?<Folded>(iterator: Made, initial: Folded, folder: (accumulated: Folded, value: Applied<Associated0, [number]>) => Folded): Folded;
-				"any"?(iterator: Made, value: unknown, caller0?: Location): boolean;
-				"all"?(iterator: Made, value: unknown, caller0?: Location): boolean;
-				"find"?(iterator: Made, value: unknown, caller0?: Location): Option<Applied<Associated0, [number]>>;
-				"rfind"?(iterator: Made, value: unknown, caller0?: Location): Option<Applied<Associated0, [number]>>;
-				"position"?(iterator: Made, value: unknown, caller0?: Location): Option<number | bigint>;
-				"rposition"?(iterator: Made, value: unknown, caller0?: Location): Option<number | bigint>;
-				"forEach"?(iterator: Made, value: unknown, caller0?: Location): undefined;
-				"reduce"?(iterator: Made, value: unknown, caller0?: Location): Option<Applied<Associated0, [number]>>;
-				"maxBy"?(iterator: Made, value: unknown, caller0?: Location): Option<Applied<Associated0, [number]>>;
-				"minBy"?(iterator: Made, value: unknown, caller0?: Location): Option<Applied<Associated0, [number]>>;
-				"nthBack"?(iterator: Made, index: number | bigint, caller0?: Location): Option<Applied<Associated0, [number]>>;
-				"findMap"?<Mapped>(iterator: Made, value: unknown, caller0?: Location): Option<Mapped>;
+				"any"?(iterator: Made, value: unknown, caller0?: LocationType): boolean;
+				"all"?(iterator: Made, value: unknown, caller0?: LocationType): boolean;
+				"find"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<Applied<Associated0, [number]>>;
+				"rfind"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<Applied<Associated0, [number]>>;
+				"position"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+				"rposition"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+				"forEach"?(iterator: Made, value: unknown, caller0?: LocationType): undefined;
+				"reduce"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<Applied<Associated0, [number]>>;
+				"maxBy"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<Applied<Associated0, [number]>>;
+				"minBy"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<Applied<Associated0, [number]>>;
+				"nthBack"?(iterator: Made, index: number | bigint, caller0?: LocationType): OptionType<Applied<Associated0, [number]>>;
+				"findMap"?<Mapped>(iterator: Made, value: unknown, caller0?: LocationType): OptionType<Mapped>;
 				readonly Item_drop?: ((value: Applied<Associated0, [number]>) => void) | undefined;
 			};
 			readonly IntoIter_drop?: ((value: Made) => void) | undefined;
@@ -518,7 +518,7 @@ function walked<
 	const collected: Applied<Associated0, [number]>[] = provided2;
 	const s6: ArrayIter<Applied<Associated0, [number]>> = Vec.iter(collected);
 	const source7: S = source;
-	const gathered: RustString[] = Iter.collectVec(Iter.map(s6, (item6: Applied<Associated0, [number]>): RustString => {
+	const gathered: RustStringType[] = Iter.collectVec(Iter.map(s6, (item6: Applied<Associated0, [number]>): RustStringType => {
 		return dictionary1.shown(source7, item6, U16.Clone, U16.Clone, U16.Debug);
 	}), void 0, {
 		size: 24,
@@ -548,13 +548,13 @@ function walked<
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}), U8.Clone, U8.Clone, U8.Debug);
-	const s8: RustString = RustString.new();
+	const s8: RustStringType = RustString.new();
 	const source8: S = source;
-	const folded: RustString = Iter.fold(Iter.fromRecordHybrid(s7, {
+	const folded: RustStringType = Iter.fold(Iter.fromRecordHybrid(s7, {
 		...dictionary1.of_1(U8.Clone, U8.Clone, U8.Debug),
 		...dictionary1.of_0(U8.Clone, U8.Clone, U8.Debug),
 		...dictionary1.of_2(U8.Clone, U8.Clone, U8.Debug)
-	}), s8, (text: RustString, item7: Applied<Associated0, [number]>): RustString => {
+	}), s8, (text: RustStringType, item7: Applied<Associated0, [number]>): RustStringType => {
 		return RustString.pushStr(text, dictionary1.shown(source8, item7, U8.Clone, U8.Clone, U8.Debug).text);
 	});
 	const s9: Applied<Associated1, [number]> = dictionary1.lines(source, Vec.made([
@@ -571,7 +571,7 @@ function walked<
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}), U8.Clone, U8.Clone, U8.Debug);
 	const source9: S = source;
-	const found: Option<number | bigint> = Option.map(Iter.rposition(Iter.fromRecordHybrid(s9, {
+	const found: OptionType<number | bigint> = Option.map(Iter.rposition(Iter.fromRecordHybrid(s9, {
 		...dictionary1.of_1(U8.Clone, U8.Clone, U8.Debug),
 		...dictionary1.of_0(U8.Clone, U8.Clone, U8.Debug),
 		...dictionary1.of_2(U8.Clone, U8.Clone, U8.Debug)
@@ -581,7 +581,7 @@ function walked<
 		return IntegerCrossing.wideHybrid(crossed);
 	});
 	const impl8 = dictionary1.of_1(U8.Clone, U8.Clone, U8.Debug);
-	let provided3!: Option<Applied<Associated0, [number]>>;
+	let provided3!: OptionType<Applied<Associated0, [number]>>;
 	const own4 = Reflect.get(impl8, "maxByKey");
 	if (own4 !== void 0) {
 		const s12: Applied<Associated1, [number]> = dictionary1.lines(source, Vec.made([
@@ -598,7 +598,7 @@ function walked<
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		}), U8.Clone, U8.Clone, U8.Debug);
 		const source12: S = source;
-		provided3 = own4(s12, (item11: Applied<Associated0, [number]>): RustString => {
+		provided3 = own4(s12, (item11: Applied<Associated0, [number]>): RustStringType => {
 			return dictionary1.shown(source12, item11, U8.Clone, U8.Clone, U8.Debug);
 		}, RustString.Ord, RustString.PartialOrd, {
 			...RustString.PartialEq,
@@ -621,7 +621,7 @@ function walked<
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			}), U8.Clone, U8.Clone, U8.Debug);
 			const source11: S = source;
-			const key = (item10: Applied<Associated0, [number]>): RustString => {
+			const key = (item10: Applied<Associated0, [number]>): RustStringType => {
 				return dictionary1.shown(source11, item10, U8.Clone, U8.Clone, U8.Debug);
 			};
 			own3(s11, (item: never) => {
@@ -647,20 +647,20 @@ function walked<
 				...dictionary1.of_1(U8.Clone, U8.Clone, U8.Debug),
 				...dictionary1.of_0(U8.Clone, U8.Clone, U8.Debug),
 				...dictionary1.of_2(U8.Clone, U8.Clone, U8.Debug)
-			}), (item9: Applied<Associated0, [number]>): RustString => {
+			}), (item9: Applied<Associated0, [number]>): RustStringType => {
 				return dictionary1.shown(source10, item9, U8.Clone, U8.Clone, U8.Debug);
 			}, RustString.Ord, RustString.PartialOrd, dictionary1.of_1(U8.Clone, U8.Clone, U8.Debug).Item_drop);
 		}
 	}
-	const largest: Option<Applied<Associated0, [number]>> = provided3;
-	const s13: Option<Applied<Associated0, [number]>> = largest;
+	const largest: OptionType<Applied<Associated0, [number]>> = provided3;
+	const s13: OptionType<Applied<Associated0, [number]>> = largest;
 	const source13: S = source;
-	const largest2: Option<RustString> = Option.map(s13, (item12: Applied<Associated0, [number]>): RustString => {
+	const largest2: OptionType<RustStringType> = Option.map(s13, (item12: Applied<Associated0, [number]>): RustStringType => {
 		return dictionary1.shown(source13, item12, U8.Clone, U8.Clone, U8.Debug);
 	});
-	let v!: RustString;
+	let v!: RustStringType;
 	let v2!: Arguments;
-	const args: [Option<RustString>, Option<RustString>, number | bigint, Option<RustString>, RustString[], number | bigint, Option<RustString>, RustString[], RustString, Option<number | bigint>, Option<RustString>] = [
+	const args: [OptionType<RustStringType>, OptionType<RustStringType>, number | bigint, OptionType<RustStringType>, RustStringType[], number | bigint, OptionType<RustStringType>, RustStringType[], RustStringType, OptionType<number | bigint>, OptionType<RustStringType>] = [
 		first,
 		back,
 		length,
@@ -672,7 +672,7 @@ function walked<
 		folded,
 		found,
 		largest2
-	] satisfies [Option<RustString>, Option<RustString>, number | bigint, Option<RustString>, RustString[], number | bigint, Option<RustString>, RustString[], RustString, Option<number | bigint>, Option<RustString>];
+	] satisfies [OptionType<RustStringType>, OptionType<RustStringType>, number | bigint, OptionType<RustStringType>, RustStringType[], number | bigint, OptionType<RustStringType>, RustStringType[], RustStringType, OptionType<number | bigint>, OptionType<RustStringType>];
 	const args2: Argument[] = [
 		Fmt.arg(args[0], Option.Debug(RustString.Debug).fmt),
 		Fmt.arg(args[1], Option.Debug(RustString.Debug).fmt),
@@ -827,7 +827,7 @@ function walked<
 }
 export function openItems(): undefined {
 	let v!: Arguments;
-	const args: [RustString] = [walked<Owned, impl5_Of_Item, impl5_Of>({} satisfies Owned, impl5, {
+	const args: [RustStringType] = [walked<Owned, impl5_Of_Item, impl5_Of>({} satisfies Owned, impl5, {
 		size: 16,
 		align: 8,
 		copy: false,
@@ -835,7 +835,7 @@ export function openItems(): undefined {
 		name: "testground::associated_records::opened::Line<u16>",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	})] satisfies [RustString];
+	})] satisfies [RustStringType];
 	const args2: Argument[] = [Fmt.arg(args[0], RustString.Display.fmt)] satisfies Argument[];
 	v = Fmt.compose(["", "\n"], args2, [{
 		arg: 0,
@@ -850,7 +850,7 @@ export function openItems(): undefined {
 	}]);
 	print(v);
 	let v2!: Arguments;
-	const args3: [RustString] = [walked<Library, impl6_Of_Item, impl6_Of>({} satisfies Library, impl6, {
+	const args3: [RustStringType] = [walked<Library, impl6_Of_Item, impl6_Of>({} satisfies Library, impl6, {
 		size: 16,
 		align: 8,
 		copy: true,
@@ -858,7 +858,7 @@ export function openItems(): undefined {
 		name: "(usize, u16)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	})] satisfies [RustString];
+	})] satisfies [RustStringType];
 	const args4: Argument[] = [Fmt.arg(args3[0], RustString.Display.fmt)] satisfies Argument[];
 	v2 = Fmt.compose(["", "\n"], args4, [{
 		arg: 0,
@@ -875,92 +875,92 @@ export function openItems(): undefined {
 	return;
 }
 export function impl0<V>(dictionary1: {
-	"fmt"(value: V, formatter: Formatter): unknown;
+	"fmt"(value: V, formatter: FormatterType): unknown;
 } & {
 	readonly trustedRandomAccess?: boolean | undefined;
 }, drop0?: (value: V) => void): {
-	"fmt"(value: Line<V>, formatter: Formatter): unknown;
+	"fmt"(value: Line<V>, formatter: FormatterType): unknown;
 } & {
 	readonly trustedRandomAccess?: boolean | undefined;
 } {
-	const record = { fmt: (arg0: Line<V>, arg1: Formatter) => {
+	const record = { fmt: (arg0: Line<V>, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 		return fmt<V>(arg0, arg1, dictionary1, drop0);
 	} };
 	return record;
 }
 export function impl2<V>(dictionary1: {
-	readonly clone: (value: V, at?: Location) => V;
+	readonly clone: (value: V, at?: LocationType) => V;
 } & {
-	"cloneFrom"?(target: V | Ref<V>, source: V, at?: Location): undefined;
+	"cloneFrom"?(target: V | Ref<V>, source: V, at?: LocationType): undefined;
 }, dictionary2: {
-	readonly clone: (value: V, at?: Location) => V;
+	readonly clone: (value: V, at?: LocationType) => V;
 } & {
-	"cloneFrom"?(target: V | Ref<V>, source: V, at?: Location): undefined;
+	"cloneFrom"?(target: V | Ref<V>, source: V, at?: LocationType): undefined;
 }): {
-	readonly next: (iterator: Numbered<V>, caller0?: Location) => Option<Line<V>>;
-	readonly sizeHint?: ((iterator: Numbered<V>, caller0?: Location) => [number | bigint, Option<number | bigint>]) | undefined;
-	readonly count?: ((iterator: Numbered<V>, caller0?: Location) => number | bigint) | undefined;
-	readonly last?: ((iterator: Numbered<V>, caller0?: Location) => Option<Line<V>>) | undefined;
-	readonly nth?: ((iterator: Numbered<V>, index: number | bigint, caller0?: Location) => Option<Line<V>>) | undefined;
+	readonly next: (iterator: Numbered<V>, caller0?: LocationType) => OptionType<Line<V>>;
+	readonly sizeHint?: ((iterator: Numbered<V>, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
+	readonly count?: ((iterator: Numbered<V>, caller0?: LocationType) => number | bigint) | undefined;
+	readonly last?: ((iterator: Numbered<V>, caller0?: LocationType) => OptionType<Line<V>>) | undefined;
+	readonly nth?: ((iterator: Numbered<V>, index: number | bigint, caller0?: LocationType) => OptionType<Line<V>>) | undefined;
 	"fold"?<Folded>(iterator: Numbered<V>, initial: Folded, folder: (accumulated: Folded, value: Line<V>) => Folded): Folded;
-	"any"?(iterator: Numbered<V>, value: unknown, caller0?: Location): boolean;
-	"all"?(iterator: Numbered<V>, value: unknown, caller0?: Location): boolean;
-	"find"?(iterator: Numbered<V>, value: unknown, caller0?: Location): Option<Line<V>>;
-	"rfind"?(iterator: Numbered<V>, value: unknown, caller0?: Location): Option<Line<V>>;
-	"position"?(iterator: Numbered<V>, value: unknown, caller0?: Location): Option<number | bigint>;
-	"rposition"?(iterator: Numbered<V>, value: unknown, caller0?: Location): Option<number | bigint>;
-	"forEach"?(iterator: Numbered<V>, value: unknown, caller0?: Location): undefined;
-	"reduce"?(iterator: Numbered<V>, value: unknown, caller0?: Location): Option<Line<V>>;
-	"maxBy"?(iterator: Numbered<V>, value: unknown, caller0?: Location): Option<Line<V>>;
-	"minBy"?(iterator: Numbered<V>, value: unknown, caller0?: Location): Option<Line<V>>;
-	"nthBack"?(iterator: Numbered<V>, index: number | bigint, caller0?: Location): Option<Line<V>>;
-	"findMap"?<Mapped>(iterator: Numbered<V>, value: unknown, caller0?: Location): Option<Mapped>;
+	"any"?(iterator: Numbered<V>, value: unknown, caller0?: LocationType): boolean;
+	"all"?(iterator: Numbered<V>, value: unknown, caller0?: LocationType): boolean;
+	"find"?(iterator: Numbered<V>, value: unknown, caller0?: LocationType): OptionType<Line<V>>;
+	"rfind"?(iterator: Numbered<V>, value: unknown, caller0?: LocationType): OptionType<Line<V>>;
+	"position"?(iterator: Numbered<V>, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+	"rposition"?(iterator: Numbered<V>, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+	"forEach"?(iterator: Numbered<V>, value: unknown, caller0?: LocationType): undefined;
+	"reduce"?(iterator: Numbered<V>, value: unknown, caller0?: LocationType): OptionType<Line<V>>;
+	"maxBy"?(iterator: Numbered<V>, value: unknown, caller0?: LocationType): OptionType<Line<V>>;
+	"minBy"?(iterator: Numbered<V>, value: unknown, caller0?: LocationType): OptionType<Line<V>>;
+	"nthBack"?(iterator: Numbered<V>, index: number | bigint, caller0?: LocationType): OptionType<Line<V>>;
+	"findMap"?<Mapped>(iterator: Numbered<V>, value: unknown, caller0?: LocationType): OptionType<Mapped>;
 } & {
 	readonly Item_drop?: ((value: Line<V>) => void) | undefined;
 } {
 	const record2 = {
-		next: (arg0: Numbered<V> | Ref<Numbered<V>>) => {
+		next: (arg0: Numbered<V> | Ref<Numbered<V>>): OptionType<Line<V>> => {
 			return next<V>(deref(arg0), dictionary1, dictionary2);
 		},
-		sizeHint: (arg0: Numbered<V>, caller0?: Location) => {
+		sizeHint: (arg0: Numbered<V>, caller0?: LocationType): [number | bigint, OptionType<number | bigint>] => {
 			return sizeHint<V>(arg0, dictionary1, dictionary2);
 		},
-		nth: (arg0: Numbered<V> | Ref<Numbered<V>>, arg1: number | bigint, caller0?: Location) => {
+		nth: (arg0: Numbered<V> | Ref<Numbered<V>>, arg1: number | bigint, caller0?: LocationType): OptionType<Line<V>> => {
 			return nth<V>(deref(arg0), arg1, dictionary1, dictionary2);
 		},
-		count: (arg0: Numbered<V>, caller0?: Location) => {
+		count: (arg0: Numbered<V>, caller0?: LocationType): number | bigint => {
 			return count<V>(arg0, dictionary1, dictionary2);
 		},
-		last: (arg0: Numbered<V>, caller0?: Location) => {
+		last: (arg0: Numbered<V>, caller0?: LocationType): OptionType<Line<V>> => {
 			return last<V>(arg0, dictionary1, dictionary2);
 		}
 	};
 	return record2;
 }
 export function impl3<V>(dictionary1: {
-	readonly clone: (value: V, at?: Location) => V;
+	readonly clone: (value: V, at?: LocationType) => V;
 } & {
-	"cloneFrom"?(target: V | Ref<V>, source: V, at?: Location): undefined;
+	"cloneFrom"?(target: V | Ref<V>, source: V, at?: LocationType): undefined;
 }, dictionary2: {
-	readonly clone: (value: V, at?: Location) => V;
+	readonly clone: (value: V, at?: LocationType) => V;
 } & {
-	"cloneFrom"?(target: V | Ref<V>, source: V, at?: Location): undefined;
+	"cloneFrom"?(target: V | Ref<V>, source: V, at?: LocationType): undefined;
 }): {
-	"nextBack"(iterator: Numbered<V>): Option<Line<V>>;
+	"nextBack"(iterator: Numbered<V>): OptionType<Line<V>>;
 } {
-	const record3 = { nextBack: (arg0: Numbered<V> | Ref<Numbered<V>>) => {
+	const record3 = { nextBack: (arg0: Numbered<V> | Ref<Numbered<V>>): OptionType<Line<V>> => {
 		return nextBack<V>(deref(arg0), dictionary1, dictionary2);
 	} };
 	return record3;
 }
 export function impl4<V>(dictionary1: {
-	readonly clone: (value: V, at?: Location) => V;
+	readonly clone: (value: V, at?: LocationType) => V;
 } & {
-	"cloneFrom"?(target: V | Ref<V>, source: V, at?: Location): undefined;
+	"cloneFrom"?(target: V | Ref<V>, source: V, at?: LocationType): undefined;
 }, dictionary2: {
-	readonly clone: (value: V, at?: Location) => V;
+	readonly clone: (value: V, at?: LocationType) => V;
 } & {
-	"cloneFrom"?(target: V | Ref<V>, source: V, at?: Location): undefined;
+	"cloneFrom"?(target: V | Ref<V>, source: V, at?: LocationType): undefined;
 }): {
 	readonly len?: {
 		"len"(iterator: Numbered<V>): number | bigint;
@@ -979,11 +979,11 @@ export const impl5 = {
 	lines: <V>(arg0: Owned, arg1: V[], dictionary1: {
 		readonly clone: (value: V) => V;
 	}, dictionary2: {
-		readonly clone: (value: V, at?: Location) => V;
+		readonly clone: (value: V, at?: LocationType) => V;
 	} & {
-		"cloneFrom"?(target: V | Ref<V>, source: V, at?: Location): undefined;
+		"cloneFrom"?(target: V | Ref<V>, source: V, at?: LocationType): undefined;
 	}, dictionary3: {
-		"fmt"(value: V, formatter: Formatter): unknown;
+		"fmt"(value: V, formatter: FormatterType): unknown;
 	} & {
 		readonly trustedRandomAccess?: boolean | undefined;
 	}): Numbered<V> => {
@@ -992,27 +992,52 @@ export const impl5 = {
 	shown: <V>(arg0: Owned, arg1: Line<V>, dictionary1: {
 		readonly clone: (value: V) => V;
 	}, dictionary2: {
-		readonly clone: (value: V, at?: Location) => V;
+		readonly clone: (value: V, at?: LocationType) => V;
 	} & {
-		"cloneFrom"?(target: V | Ref<V>, source: V, at?: Location): undefined;
+		"cloneFrom"?(target: V | Ref<V>, source: V, at?: LocationType): undefined;
 	}, dictionary3: {
-		"fmt"(value: V, formatter: Formatter): unknown;
+		"fmt"(value: V, formatter: FormatterType): unknown;
 	} & {
 		readonly trustedRandomAccess?: boolean | undefined;
-	}): RustString => {
+	}): RustStringType => {
 		return shown(arg0, arg1, dictionary1, dictionary2, dictionary3);
 	},
 	of_0: <V>(dictionary1: {
 		readonly clone: (value: V) => V;
 	}, dictionary2: {
-		readonly clone: (value: V, at?: Location) => V;
+		readonly clone: (value: V, at?: LocationType) => V;
 	} & {
-		"cloneFrom"?(target: V | Ref<V>, source: V, at?: Location): undefined;
+		"cloneFrom"?(target: V | Ref<V>, source: V, at?: LocationType): undefined;
 	}, dictionary3: {
-		"fmt"(value: V, formatter: Formatter): unknown;
+		"fmt"(value: V, formatter: FormatterType): unknown;
 	} & {
 		readonly trustedRandomAccess?: boolean | undefined;
-	}) => {
+	}): {
+		"nextBack"(iterator: Numbered<V>): OptionType<Line<V>>;
+	} & {
+		readonly Iterator: {
+			readonly next: (iterator: Numbered<V>, caller0?: LocationType) => OptionType<Line<V>>;
+			readonly sizeHint?: ((iterator: Numbered<V>, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
+			readonly count?: ((iterator: Numbered<V>, caller0?: LocationType) => number | bigint) | undefined;
+			readonly last?: ((iterator: Numbered<V>, caller0?: LocationType) => OptionType<Line<V>>) | undefined;
+			readonly nth?: ((iterator: Numbered<V>, index: number | bigint, caller0?: LocationType) => OptionType<Line<V>>) | undefined;
+			"fold"?<Folded>(iterator: Numbered<V>, initial: Folded, folder: (accumulated: Folded, value: Line<V>) => Folded): Folded;
+			"any"?(iterator: Numbered<V>, value: unknown, caller0?: LocationType): boolean;
+			"all"?(iterator: Numbered<V>, value: unknown, caller0?: LocationType): boolean;
+			"find"?(iterator: Numbered<V>, value: unknown, caller0?: LocationType): OptionType<Line<V>>;
+			"rfind"?(iterator: Numbered<V>, value: unknown, caller0?: LocationType): OptionType<Line<V>>;
+			"position"?(iterator: Numbered<V>, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+			"rposition"?(iterator: Numbered<V>, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+			"forEach"?(iterator: Numbered<V>, value: unknown, caller0?: LocationType): undefined;
+			"reduce"?(iterator: Numbered<V>, value: unknown, caller0?: LocationType): OptionType<Line<V>>;
+			"maxBy"?(iterator: Numbered<V>, value: unknown, caller0?: LocationType): OptionType<Line<V>>;
+			"minBy"?(iterator: Numbered<V>, value: unknown, caller0?: LocationType): OptionType<Line<V>>;
+			"nthBack"?(iterator: Numbered<V>, index: number | bigint, caller0?: LocationType): OptionType<Line<V>>;
+			"findMap"?<Mapped>(iterator: Numbered<V>, value: unknown, caller0?: LocationType): OptionType<Mapped>;
+		} & {
+			readonly Item_drop?: ((value: Line<V>) => void) | undefined;
+		};
+	} => {
 		return {
 			...impl3<V>(dictionary1, dictionary2),
 			Iterator: impl2<V>(dictionary1, dictionary2)
@@ -1021,27 +1046,75 @@ export const impl5 = {
 	of_1: <V>(dictionary1: {
 		readonly clone: (value: V) => V;
 	}, dictionary2: {
-		readonly clone: (value: V, at?: Location) => V;
+		readonly clone: (value: V, at?: LocationType) => V;
 	} & {
-		"cloneFrom"?(target: V | Ref<V>, source: V, at?: Location): undefined;
+		"cloneFrom"?(target: V | Ref<V>, source: V, at?: LocationType): undefined;
 	}, dictionary3: {
-		"fmt"(value: V, formatter: Formatter): unknown;
+		"fmt"(value: V, formatter: FormatterType): unknown;
 	} & {
 		readonly trustedRandomAccess?: boolean | undefined;
-	}) => {
+	}): {
+		readonly next: (iterator: Numbered<V>, caller0?: LocationType) => OptionType<Line<V>>;
+		readonly sizeHint?: ((iterator: Numbered<V>, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
+		readonly count?: ((iterator: Numbered<V>, caller0?: LocationType) => number | bigint) | undefined;
+		readonly last?: ((iterator: Numbered<V>, caller0?: LocationType) => OptionType<Line<V>>) | undefined;
+		readonly nth?: ((iterator: Numbered<V>, index: number | bigint, caller0?: LocationType) => OptionType<Line<V>>) | undefined;
+		"fold"?<Folded>(iterator: Numbered<V>, initial: Folded, folder: (accumulated: Folded, value: Line<V>) => Folded): Folded;
+		"any"?(iterator: Numbered<V>, value: unknown, caller0?: LocationType): boolean;
+		"all"?(iterator: Numbered<V>, value: unknown, caller0?: LocationType): boolean;
+		"find"?(iterator: Numbered<V>, value: unknown, caller0?: LocationType): OptionType<Line<V>>;
+		"rfind"?(iterator: Numbered<V>, value: unknown, caller0?: LocationType): OptionType<Line<V>>;
+		"position"?(iterator: Numbered<V>, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+		"rposition"?(iterator: Numbered<V>, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+		"forEach"?(iterator: Numbered<V>, value: unknown, caller0?: LocationType): undefined;
+		"reduce"?(iterator: Numbered<V>, value: unknown, caller0?: LocationType): OptionType<Line<V>>;
+		"maxBy"?(iterator: Numbered<V>, value: unknown, caller0?: LocationType): OptionType<Line<V>>;
+		"minBy"?(iterator: Numbered<V>, value: unknown, caller0?: LocationType): OptionType<Line<V>>;
+		"nthBack"?(iterator: Numbered<V>, index: number | bigint, caller0?: LocationType): OptionType<Line<V>>;
+		"findMap"?<Mapped>(iterator: Numbered<V>, value: unknown, caller0?: LocationType): OptionType<Mapped>;
+	} & {
+		readonly Item_drop?: ((value: Line<V>) => void) | undefined;
+	} => {
 		return impl2<V>(dictionary1, dictionary2);
 	},
 	of_2: <V>(dictionary1: {
 		readonly clone: (value: V) => V;
 	}, dictionary2: {
-		readonly clone: (value: V, at?: Location) => V;
+		readonly clone: (value: V, at?: LocationType) => V;
 	} & {
-		"cloneFrom"?(target: V | Ref<V>, source: V, at?: Location): undefined;
+		"cloneFrom"?(target: V | Ref<V>, source: V, at?: LocationType): undefined;
 	}, dictionary3: {
-		"fmt"(value: V, formatter: Formatter): unknown;
+		"fmt"(value: V, formatter: FormatterType): unknown;
 	} & {
 		readonly trustedRandomAccess?: boolean | undefined;
-	}) => {
+	}): {
+		readonly len?: {
+			"len"(iterator: Numbered<V>): number | bigint;
+		}["len"] | undefined;
+	} & {
+		readonly Iterator: {
+			readonly next: (iterator: Numbered<V>, caller0?: LocationType) => OptionType<Line<V>>;
+			readonly sizeHint?: ((iterator: Numbered<V>, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
+			readonly count?: ((iterator: Numbered<V>, caller0?: LocationType) => number | bigint) | undefined;
+			readonly last?: ((iterator: Numbered<V>, caller0?: LocationType) => OptionType<Line<V>>) | undefined;
+			readonly nth?: ((iterator: Numbered<V>, index: number | bigint, caller0?: LocationType) => OptionType<Line<V>>) | undefined;
+			"fold"?<Folded>(iterator: Numbered<V>, initial: Folded, folder: (accumulated: Folded, value: Line<V>) => Folded): Folded;
+			"any"?(iterator: Numbered<V>, value: unknown, caller0?: LocationType): boolean;
+			"all"?(iterator: Numbered<V>, value: unknown, caller0?: LocationType): boolean;
+			"find"?(iterator: Numbered<V>, value: unknown, caller0?: LocationType): OptionType<Line<V>>;
+			"rfind"?(iterator: Numbered<V>, value: unknown, caller0?: LocationType): OptionType<Line<V>>;
+			"position"?(iterator: Numbered<V>, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+			"rposition"?(iterator: Numbered<V>, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+			"forEach"?(iterator: Numbered<V>, value: unknown, caller0?: LocationType): undefined;
+			"reduce"?(iterator: Numbered<V>, value: unknown, caller0?: LocationType): OptionType<Line<V>>;
+			"maxBy"?(iterator: Numbered<V>, value: unknown, caller0?: LocationType): OptionType<Line<V>>;
+			"minBy"?(iterator: Numbered<V>, value: unknown, caller0?: LocationType): OptionType<Line<V>>;
+			"nthBack"?(iterator: Numbered<V>, index: number | bigint, caller0?: LocationType): OptionType<Line<V>>;
+			"findMap"?<Mapped>(iterator: Numbered<V>, value: unknown, caller0?: LocationType): OptionType<Mapped>;
+		} & {
+			readonly Item_drop?: ((value: Line<V>) => void) | undefined;
+		};
+	} => {
 		return {
 			...impl4<V>(dictionary1, dictionary2),
 			Iterator: impl2<V>(dictionary1, dictionary2)
@@ -1061,11 +1134,11 @@ export const impl6 = {
 	lines: <V>(arg0: Library, arg1: V[], dictionary1: {
 		readonly clone: (value: V) => V;
 	}, dictionary2: {
-		readonly clone: (value: V, at?: Location) => V;
+		readonly clone: (value: V, at?: LocationType) => V;
 	} & {
-		"cloneFrom"?(target: V | Ref<V>, source: V, at?: Location): undefined;
+		"cloneFrom"?(target: V | Ref<V>, source: V, at?: LocationType): undefined;
 	}, dictionary3: {
-		"fmt"(value: V, formatter: Formatter): unknown;
+		"fmt"(value: V, formatter: FormatterType): unknown;
 	} & {
 		readonly trustedRandomAccess?: boolean | undefined;
 	}): MapIter<[number, V], [number | bigint, V]> => {
@@ -1074,27 +1147,52 @@ export const impl6 = {
 	shown: <V>(arg0: Library, arg1: [number | bigint, V], dictionary1: {
 		readonly clone: (value: V) => V;
 	}, dictionary2: {
-		readonly clone: (value: V, at?: Location) => V;
+		readonly clone: (value: V, at?: LocationType) => V;
 	} & {
-		"cloneFrom"?(target: V | Ref<V>, source: V, at?: Location): undefined;
+		"cloneFrom"?(target: V | Ref<V>, source: V, at?: LocationType): undefined;
 	}, dictionary3: {
-		"fmt"(value: V, formatter: Formatter): unknown;
+		"fmt"(value: V, formatter: FormatterType): unknown;
 	} & {
 		readonly trustedRandomAccess?: boolean | undefined;
-	}): RustString => {
+	}): RustStringType => {
 		return shown2(arg0, arg1, dictionary1, dictionary2, dictionary3);
 	},
 	of_0: <V>(dictionary1: {
 		readonly clone: (value: V) => V;
 	}, dictionary2: {
-		readonly clone: (value: V, at?: Location) => V;
+		readonly clone: (value: V, at?: LocationType) => V;
 	} & {
-		"cloneFrom"?(target: V | Ref<V>, source: V, at?: Location): undefined;
+		"cloneFrom"?(target: V | Ref<V>, source: V, at?: LocationType): undefined;
 	}, dictionary3: {
-		"fmt"(value: V, formatter: Formatter): unknown;
+		"fmt"(value: V, formatter: FormatterType): unknown;
 	} & {
 		readonly trustedRandomAccess?: boolean | undefined;
-	}) => {
+	}): {
+		"nextBack"(iterator: MapIter<[number, V], [number | bigint, V]>): OptionType<[number | bigint, V]>;
+	} & {
+		readonly Iterator: {
+			readonly next: (iterator: MapIter<[number, V], [number | bigint, V]>, caller0?: LocationType) => OptionType<[number | bigint, V]>;
+			readonly sizeHint?: ((iterator: MapIter<[number, V], [number | bigint, V]>, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
+			readonly count?: ((iterator: MapIter<[number, V], [number | bigint, V]>, caller0?: LocationType) => number | bigint) | undefined;
+			readonly last?: ((iterator: MapIter<[number, V], [number | bigint, V]>, caller0?: LocationType) => OptionType<[number | bigint, V]>) | undefined;
+			readonly nth?: ((iterator: MapIter<[number, V], [number | bigint, V]>, index: number | bigint, caller0?: LocationType) => OptionType<[number | bigint, V]>) | undefined;
+			"fold"?<Folded>(iterator: MapIter<[number, V], [number | bigint, V]>, initial: Folded, folder: (accumulated: Folded, value: [number | bigint, V]) => Folded): Folded;
+			"any"?(iterator: MapIter<[number, V], [number | bigint, V]>, value: unknown, caller0?: LocationType): boolean;
+			"all"?(iterator: MapIter<[number, V], [number | bigint, V]>, value: unknown, caller0?: LocationType): boolean;
+			"find"?(iterator: MapIter<[number, V], [number | bigint, V]>, value: unknown, caller0?: LocationType): OptionType<[number | bigint, V]>;
+			"rfind"?(iterator: MapIter<[number, V], [number | bigint, V]>, value: unknown, caller0?: LocationType): OptionType<[number | bigint, V]>;
+			"position"?(iterator: MapIter<[number, V], [number | bigint, V]>, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+			"rposition"?(iterator: MapIter<[number, V], [number | bigint, V]>, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+			"forEach"?(iterator: MapIter<[number, V], [number | bigint, V]>, value: unknown, caller0?: LocationType): undefined;
+			"reduce"?(iterator: MapIter<[number, V], [number | bigint, V]>, value: unknown, caller0?: LocationType): OptionType<[number | bigint, V]>;
+			"maxBy"?(iterator: MapIter<[number, V], [number | bigint, V]>, value: unknown, caller0?: LocationType): OptionType<[number | bigint, V]>;
+			"minBy"?(iterator: MapIter<[number, V], [number | bigint, V]>, value: unknown, caller0?: LocationType): OptionType<[number | bigint, V]>;
+			"nthBack"?(iterator: MapIter<[number, V], [number | bigint, V]>, index: number | bigint, caller0?: LocationType): OptionType<[number | bigint, V]>;
+			"findMap"?<Mapped>(iterator: MapIter<[number, V], [number | bigint, V]>, value: unknown, caller0?: LocationType): OptionType<Mapped>;
+		} & {
+			readonly Item_drop?: ((value: [number | bigint, V]) => void) | undefined;
+		};
+	} => {
 		return {
 			...{ nextBack: (iterator: MapIter<[number, V], [number | bigint, V]>) => {
 				return Iter.nextBack(iterator);
@@ -1118,14 +1216,35 @@ export const impl6 = {
 	of_1: <V>(dictionary1: {
 		readonly clone: (value: V) => V;
 	}, dictionary2: {
-		readonly clone: (value: V, at?: Location) => V;
+		readonly clone: (value: V, at?: LocationType) => V;
 	} & {
-		"cloneFrom"?(target: V | Ref<V>, source: V, at?: Location): undefined;
+		"cloneFrom"?(target: V | Ref<V>, source: V, at?: LocationType): undefined;
 	}, dictionary3: {
-		"fmt"(value: V, formatter: Formatter): unknown;
+		"fmt"(value: V, formatter: FormatterType): unknown;
 	} & {
 		readonly trustedRandomAccess?: boolean | undefined;
-	}) => {
+	}): {
+		readonly next: (iterator: MapIter<[number, V], [number | bigint, V]>, caller0?: LocationType) => OptionType<[number | bigint, V]>;
+		readonly sizeHint?: ((iterator: MapIter<[number, V], [number | bigint, V]>, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
+		readonly count?: ((iterator: MapIter<[number, V], [number | bigint, V]>, caller0?: LocationType) => number | bigint) | undefined;
+		readonly last?: ((iterator: MapIter<[number, V], [number | bigint, V]>, caller0?: LocationType) => OptionType<[number | bigint, V]>) | undefined;
+		readonly nth?: ((iterator: MapIter<[number, V], [number | bigint, V]>, index: number | bigint, caller0?: LocationType) => OptionType<[number | bigint, V]>) | undefined;
+		"fold"?<Folded>(iterator: MapIter<[number, V], [number | bigint, V]>, initial: Folded, folder: (accumulated: Folded, value: [number | bigint, V]) => Folded): Folded;
+		"any"?(iterator: MapIter<[number, V], [number | bigint, V]>, value: unknown, caller0?: LocationType): boolean;
+		"all"?(iterator: MapIter<[number, V], [number | bigint, V]>, value: unknown, caller0?: LocationType): boolean;
+		"find"?(iterator: MapIter<[number, V], [number | bigint, V]>, value: unknown, caller0?: LocationType): OptionType<[number | bigint, V]>;
+		"rfind"?(iterator: MapIter<[number, V], [number | bigint, V]>, value: unknown, caller0?: LocationType): OptionType<[number | bigint, V]>;
+		"position"?(iterator: MapIter<[number, V], [number | bigint, V]>, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+		"rposition"?(iterator: MapIter<[number, V], [number | bigint, V]>, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+		"forEach"?(iterator: MapIter<[number, V], [number | bigint, V]>, value: unknown, caller0?: LocationType): undefined;
+		"reduce"?(iterator: MapIter<[number, V], [number | bigint, V]>, value: unknown, caller0?: LocationType): OptionType<[number | bigint, V]>;
+		"maxBy"?(iterator: MapIter<[number, V], [number | bigint, V]>, value: unknown, caller0?: LocationType): OptionType<[number | bigint, V]>;
+		"minBy"?(iterator: MapIter<[number, V], [number | bigint, V]>, value: unknown, caller0?: LocationType): OptionType<[number | bigint, V]>;
+		"nthBack"?(iterator: MapIter<[number, V], [number | bigint, V]>, index: number | bigint, caller0?: LocationType): OptionType<[number | bigint, V]>;
+		"findMap"?<Mapped>(iterator: MapIter<[number, V], [number | bigint, V]>, value: unknown, caller0?: LocationType): OptionType<Mapped>;
+	} & {
+		readonly Item_drop?: ((value: [number | bigint, V]) => void) | undefined;
+	} => {
 		return {
 			next: (iterator: MapIter<[number, V], [number | bigint, V]>) => {
 				return Iter.next(iterator);
@@ -1144,14 +1263,41 @@ export const impl6 = {
 	of_2: <V>(dictionary1: {
 		readonly clone: (value: V) => V;
 	}, dictionary2: {
-		readonly clone: (value: V, at?: Location) => V;
+		readonly clone: (value: V, at?: LocationType) => V;
 	} & {
-		"cloneFrom"?(target: V | Ref<V>, source: V, at?: Location): undefined;
+		"cloneFrom"?(target: V | Ref<V>, source: V, at?: LocationType): undefined;
 	}, dictionary3: {
-		"fmt"(value: V, formatter: Formatter): unknown;
+		"fmt"(value: V, formatter: FormatterType): unknown;
 	} & {
 		readonly trustedRandomAccess?: boolean | undefined;
-	}) => {
+	}): {
+		readonly len?: {
+			"len"(iterator: MapIter<[number, V], [number | bigint, V]>): number | bigint;
+		}["len"] | undefined;
+	} & {
+		readonly Iterator: {
+			readonly next: (iterator: MapIter<[number, V], [number | bigint, V]>, caller0?: LocationType) => OptionType<[number | bigint, V]>;
+			readonly sizeHint?: ((iterator: MapIter<[number, V], [number | bigint, V]>, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
+			readonly count?: ((iterator: MapIter<[number, V], [number | bigint, V]>, caller0?: LocationType) => number | bigint) | undefined;
+			readonly last?: ((iterator: MapIter<[number, V], [number | bigint, V]>, caller0?: LocationType) => OptionType<[number | bigint, V]>) | undefined;
+			readonly nth?: ((iterator: MapIter<[number, V], [number | bigint, V]>, index: number | bigint, caller0?: LocationType) => OptionType<[number | bigint, V]>) | undefined;
+			"fold"?<Folded>(iterator: MapIter<[number, V], [number | bigint, V]>, initial: Folded, folder: (accumulated: Folded, value: [number | bigint, V]) => Folded): Folded;
+			"any"?(iterator: MapIter<[number, V], [number | bigint, V]>, value: unknown, caller0?: LocationType): boolean;
+			"all"?(iterator: MapIter<[number, V], [number | bigint, V]>, value: unknown, caller0?: LocationType): boolean;
+			"find"?(iterator: MapIter<[number, V], [number | bigint, V]>, value: unknown, caller0?: LocationType): OptionType<[number | bigint, V]>;
+			"rfind"?(iterator: MapIter<[number, V], [number | bigint, V]>, value: unknown, caller0?: LocationType): OptionType<[number | bigint, V]>;
+			"position"?(iterator: MapIter<[number, V], [number | bigint, V]>, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+			"rposition"?(iterator: MapIter<[number, V], [number | bigint, V]>, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+			"forEach"?(iterator: MapIter<[number, V], [number | bigint, V]>, value: unknown, caller0?: LocationType): undefined;
+			"reduce"?(iterator: MapIter<[number, V], [number | bigint, V]>, value: unknown, caller0?: LocationType): OptionType<[number | bigint, V]>;
+			"maxBy"?(iterator: MapIter<[number, V], [number | bigint, V]>, value: unknown, caller0?: LocationType): OptionType<[number | bigint, V]>;
+			"minBy"?(iterator: MapIter<[number, V], [number | bigint, V]>, value: unknown, caller0?: LocationType): OptionType<[number | bigint, V]>;
+			"nthBack"?(iterator: MapIter<[number, V], [number | bigint, V]>, index: number | bigint, caller0?: LocationType): OptionType<[number | bigint, V]>;
+			"findMap"?<Mapped>(iterator: MapIter<[number, V], [number | bigint, V]>, value: unknown, caller0?: LocationType): OptionType<Mapped>;
+		} & {
+			readonly Item_drop?: ((value: [number | bigint, V]) => void) | undefined;
+		};
+	} => {
 		return {
 			...{ len: (iterator: MapIter<[number, V], [number | bigint, V]>) => {
 				return IntegerCrossing.wideHybrid(Iter.len(iterator));

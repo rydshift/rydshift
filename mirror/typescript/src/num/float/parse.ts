@@ -1,5 +1,5 @@
 import type { Debug, Display } from "../../lang/traits.ts";
-import type { Result } from "../../result/index.ts";
+import type { Result } from "../../result/result.ts";
 import { pad, writeStrFormatter } from "../../fmt/fmt.ts";
 import { debugStruct, fieldDebugStruct, finishDebugStruct } from "../../fmt/builders.ts";
 import { decimalSide, roundToF32 } from "./narrow.ts";

@@ -1,8 +1,8 @@
 // The iterators a reader's `bytes`, `lines` and `split` give, and `io::read_to_string`.
 import { Iter } from "../../iter/iter.ts";
-import type { Option } from "../../option/index.ts";
+import type { Option } from "../../option/option.ts";
 import { some } from "../../option/option.ts";
-import type { Result } from "../../result/index.ts";
+import type { Result } from "../../result/result.ts";
 import { ok } from "../../result/result.ts";
 import { RustString } from "../../string/rust-string.ts";
 import { length } from "../../vec/indexing.ts";

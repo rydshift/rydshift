@@ -4,7 +4,7 @@
 import { type ArrayIter, type DoubleEndedIter, isPresent, Iter } from "../iter/iter.ts";
 import { of } from "../iter/sources.ts";
 import { withCleanup } from "../lang/panic.ts";
-import type { Option } from "../option/index.ts";
+import type { Option } from "../option/option.ts";
 import { some, unwrapSome } from "../option/option.ts";
 import type { EntryDrops } from "./entry-drops.ts";
 

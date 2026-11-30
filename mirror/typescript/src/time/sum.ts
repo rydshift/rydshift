@@ -3,9 +3,9 @@ import { isPresent, type Iter } from "../iter/iter.ts";
 import { LITERAL, panic, withCleanup } from "../lang/panic.ts";
 import { stdAt } from "../lang/std-site.ts";
 import { DURATION_SUM } from "../lang/std-locations.ts";
-import type { Option } from "../option/index.ts";
+import type { Option } from "../option/option.ts";
 import { some, unwrapSome } from "../option/option.ts";
-import type { Result } from "../result/index.ts";
+import type { Result } from "../result/result.ts";
 import { err, ok } from "../result/result.ts";
 import { Duration, NANOS_PER_SECOND, U64_MAX } from "./duration.ts";
 

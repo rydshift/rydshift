@@ -1,7 +1,7 @@
 import type { BTreeSet as BTreeSetObject } from "./btree-set.ts";
 
 export * as BTreeSet from "./namespaces/btree-set.ts";
-export type BTreeSet<T> = BTreeSetObject<T>;
+export type BTreeSetType<T> = BTreeSetObject<T>;
 export type {
 	Difference as BTreeSetDifference,
 	Intersection as BTreeSetIntersection,

@@ -3,7 +3,7 @@ source: tooling/cli/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
 import { I8, I16, I32, I64, U8, U16, U32, U64, U128, Usize, IntegerCrossing, F32, F64, Bool, Ascii, RustString, Fmt, print, Island, Vec, Cmp, some, panicLiteral, unwinding, Option, Result, Tuple, ref, ParseIntError, TryFromIntError, Ordering, Discriminant, HashMap, HashSet, Iter, Location, RandomState } from "@rydshift/mirror";
-import type { Arguments, Argument, Ref, Formatter, OrderingType, FmtError, Hasher } from "@rydshift/mirror";
+import type { OptionType, ResultType, Arguments, Argument, Ref, ParseIntErrorType, TryFromIntErrorType, FormatterType, OrderingType, FmtErrorType, HashSetType, RustStringType, HasherType, RandomStateType, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/testground/src/number_methods.rs", 18, 5);
 const panicSite1 = Location.at("tooling/testground/src/number_methods.rs", 22, 5);
 const stdSite0 = Location.librarySite("library/core/src/num/wrapping.rs", 566, 1);
@@ -24,7 +24,7 @@ type Counters = {
 	turns: number;
 	level: number;
 };
-export function fmt(self: Counters, f: Formatter): Result<undefined, FmtError> {
+export function fmt(self: Counters, f: FormatterType): ResultType<undefined, FmtErrorType> {
 	return Fmt.debugStructFieldsFinish(f, "Counters", ["turns", "level"], [self.turns, self.level], [U8.Debug, I8.Debug]);
 }
 export function clone(self: Counters): Counters {
@@ -46,7 +46,7 @@ export function eq(self: Counters, other: Counters): boolean {
 export function assertFieldsAreEq(self: Counters): undefined {
 	return;
 }
-export function partialCmp(self: Counters, other: Counters): Option<OrderingType> {
+export function partialCmp(self: Counters, other: Counters): OptionType<OrderingType> {
 	return some(cmp(self, other));
 }
 export function cmp(self: Counters, other: Counters): OrderingType {
@@ -63,7 +63,7 @@ export function cmp(self: Counters, other: Counters): OrderingType {
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-export function hash<__H>(self: Counters, state: Hasher, drop0?: (value: Hasher) => void): undefined {
+export function hash<__H>(self: Counters, state: HasherType, drop0?: (value: HasherType) => void): undefined {
 	U8.Hash.hash(self.turns, state);
 	return I8.Hash.hash(self.level, state);
 }
@@ -74,20 +74,20 @@ export function default_(): Counters {
 	} satisfies Counters;
 }
 function doubled<T>(value: T, dictionary1: {
-	readonly add: (left: T, right: T, at?: Location) => T;
+	readonly add: (left: T, right: T, at?: LocationType) => T;
 } & {
 	readonly Output_drop?: ((value: T) => void) | undefined;
 }, dictionary2: {
 	readonly clone: (value: T) => T;
 }, dictionary3: {
-	readonly clone: (value: T, at?: Location) => T;
+	readonly clone: (value: T, at?: LocationType) => T;
 } & {
-	"cloneFrom"?(target: T | Ref<T>, source: T, at?: Location): undefined;
+	"cloneFrom"?(target: T | Ref<T>, source: T, at?: LocationType): undefined;
 }): T {
 	return dictionary1.add(dictionary2.clone(value), dictionary2.clone(value), panicSite0);
 }
 function negated<T>(value: T, dictionary1: {
-	readonly neg: (value: T, at?: Location) => T;
+	readonly neg: (value: T, at?: LocationType) => T;
 } & {
 	readonly Output_drop?: ((value: T) => void) | undefined;
 }, drop0?: (value: T) => void): T {
@@ -119,12 +119,12 @@ function negated<T>(value: T, dictionary1: {
 	}
 }
 function shown<T>(value: T, dictionary1: {
-	"fmt"(value: T, formatter: Formatter): unknown;
-}, drop0?: (value: T) => void): RustString {
+	"fmt"(value: T, formatter: FormatterType): unknown;
+}, drop0?: (value: T) => void): RustStringType {
 	{
 		let unwound = false;
 		try {
-			let v!: RustString;
+			let v!: RustStringType;
 			let v2!: Arguments;
 			const args: [T] = [value] satisfies [T];
 			const args2: Argument[] = [Fmt.arg(args[0], dictionary1.fmt)] satisfies Argument[];
@@ -1545,7 +1545,7 @@ function formats(): undefined {
 	}]);
 	print(v4);
 	let v5!: Arguments;
-	const args9: [Option<bigint>] = [some(1n)] satisfies [Option<bigint>];
+	const args9: [OptionType<bigint>] = [some(1n)] satisfies [OptionType<bigint>];
 	const args10: Argument[] = [Fmt.arg(args9[0], Option.Debug(U64.Debug).fmt)] satisfies Argument[];
 	v5 = Fmt.compose(["", "\n"], args10, [{
 		arg: 0,
@@ -1560,7 +1560,7 @@ function formats(): undefined {
 	}]);
 	print(v5);
 	let v6!: Arguments;
-	const args11: [RustString, RustString] = [shown<number>(9, RustString.unspecialized(U8.Display)), shown<number>(-9, RustString.unspecialized(I8.Display))] satisfies [RustString, RustString];
+	const args11: [RustStringType, RustStringType] = [shown<number>(9, RustString.unspecialized(U8.Display)), shown<number>(-9, RustString.unspecialized(I8.Display))] satisfies [RustStringType, RustStringType];
 	const args12: Argument[] = [Fmt.arg(args11[0], RustString.Display.fmt), Fmt.arg(args11[1], RustString.Display.fmt)] satisfies Argument[];
 	v6 = Fmt.compose([
 		"",
@@ -1712,7 +1712,7 @@ function values(): undefined {
 		debugHex: null
 	}]);
 	print(v3);
-	const seen: HashSet<number, RandomState> = Iter.collectHashSet(Vec.intoIter<number>([
+	const seen: HashSetType<number, RandomStateType> = Iter.collectHashSet(Vec.intoIter<number>([
 		1,
 		2,
 		1
@@ -1953,12 +1953,12 @@ function values(): undefined {
 		}
 	]);
 	print(v7);
-	const optional: Option<number> = Iter.sumOptions(Vec.intoIter<Option<number>>([some(255), some(2)] satisfies Option<number>[]), {
+	const optional: OptionType<number> = Iter.sumOptions(Vec.intoIter<OptionType<number>>([some(255), some(2)] satisfies OptionType<number>[]), {
 		sumIdentity: U8.sumIdentity,
 		add: U8.wrappingAdd
 	});
 	let v8!: Arguments;
-	const args15: [Option<number>] = [optional] satisfies [Option<number>];
+	const args15: [OptionType<number>] = [optional] satisfies [OptionType<number>];
 	const args16: Argument[] = [Fmt.arg(args15[0], Option.Debug(U8.Debug).fmt)] satisfies Argument[];
 	v8 = Fmt.compose(["optional ", "\n"], args16, [{
 		arg: 0,
@@ -2075,11 +2075,11 @@ function methods(): undefined {
 	const a: number = -17;
 	const b: number = 5;
 	let v!: Arguments;
-	const args: [Option<number>, Option<number>, number] = [
+	const args: [OptionType<number>, OptionType<number>, number] = [
 		I32.checkedAbs(a),
 		I32.checkedAbs(-2147483648),
 		I32.wrappingAbs(a)
-	] satisfies [Option<number>, Option<number>, number];
+	] satisfies [OptionType<number>, OptionType<number>, number];
 	const args2: Argument[] = [
 		Fmt.arg(args[0], Option.Debug(I32.Debug).fmt),
 		Fmt.arg(args[1], Option.Debug(I32.Debug).fmt),
@@ -2156,11 +2156,11 @@ function methods(): undefined {
 	}]);
 	print(v2);
 	let v3!: Arguments;
-	const args5: [Option<number>, Option<number>, Option<number>] = [
+	const args5: [OptionType<number>, OptionType<number>, OptionType<number>] = [
 		I32.checkedDiv(a, b),
 		I32.checkedDiv(a, 0),
 		I32.checkedRem(a, b)
-	] satisfies [Option<number>, Option<number>, Option<number>];
+	] satisfies [OptionType<number>, OptionType<number>, OptionType<number>];
 	const args6: Argument[] = [
 		Fmt.arg(args5[0], Option.Debug(I32.Debug).fmt),
 		Fmt.arg(args5[1], Option.Debug(I32.Debug).fmt),
@@ -2208,7 +2208,7 @@ function methods(): undefined {
 	]);
 	print(v3);
 	let v4!: Arguments;
-	const args7: [Option<number>, Option<number>] = [I32.checkedNeg(a), I32.checkedNeg(-2147483648)] satisfies [Option<number>, Option<number>];
+	const args7: [OptionType<number>, OptionType<number>] = [I32.checkedNeg(a), I32.checkedNeg(-2147483648)] satisfies [OptionType<number>, OptionType<number>];
 	const args8: Argument[] = [Fmt.arg(args7[0], Option.Debug(I32.Debug).fmt), Fmt.arg(args7[1], Option.Debug(I32.Debug).fmt)] satisfies Argument[];
 	v4 = Fmt.compose([
 		"",
@@ -2237,11 +2237,11 @@ function methods(): undefined {
 	}]);
 	print(v4);
 	let v5!: Arguments;
-	const args9: [Option<number>, Option<number>, Option<number>] = [
+	const args9: [OptionType<number>, OptionType<number>, OptionType<number>] = [
 		I32.checkedShl(1, 4),
 		I32.checkedShl(1, 40),
 		I32.checkedShr(a, 2)
-	] satisfies [Option<number>, Option<number>, Option<number>];
+	] satisfies [OptionType<number>, OptionType<number>, OptionType<number>];
 	const args10: Argument[] = [
 		Fmt.arg(args9[0], Option.Debug(I32.Debug).fmt),
 		Fmt.arg(args9[1], Option.Debug(I32.Debug).fmt),
@@ -2289,7 +2289,7 @@ function methods(): undefined {
 	]);
 	print(v5);
 	let v6!: Arguments;
-	const args11: [Option<number>, Option<number>] = [I32.checkedPow(3, 4), I32.checkedPow(3, 40)] satisfies [Option<number>, Option<number>];
+	const args11: [OptionType<number>, OptionType<number>] = [I32.checkedPow(3, 4), I32.checkedPow(3, 40)] satisfies [OptionType<number>, OptionType<number>];
 	const args12: Argument[] = [Fmt.arg(args11[0], Option.Debug(I32.Debug).fmt), Fmt.arg(args11[1], Option.Debug(I32.Debug).fmt)] satisfies Argument[];
 	v6 = Fmt.compose([
 		"",
@@ -2763,13 +2763,13 @@ function methods(): undefined {
 	]);
 	print(v14);
 	let v15!: Arguments;
-	const args29: [number, Option<number>, number, number, number] = [
+	const args29: [number, OptionType<number>, number, number, number] = [
 		U32.isqrt(50),
 		I32.checkedIsqrt(50),
 		U32.ilog(100, 3, panicSite9),
 		U32.ilog2(100, panicSite10),
 		U32.ilog10(100, panicSite11)
-	] satisfies [number, Option<number>, number, number, number];
+	] satisfies [number, OptionType<number>, number, number, number];
 	const args30: Argument[] = [
 		Fmt.arg(args29[0], U32.Display.fmt),
 		Fmt.arg(args29[1], Option.Debug(I32.Debug).fmt),
@@ -2843,11 +2843,11 @@ function methods(): undefined {
 	]);
 	print(v15);
 	let v16!: Arguments;
-	const args31: [Option<number>, Option<number>, Option<number>] = [
+	const args31: [OptionType<number>, OptionType<number>, OptionType<number>] = [
 		U32.checkedIlog(0, 3),
 		U32.checkedIlog2(0),
 		U32.checkedIlog10(0)
-	] satisfies [Option<number>, Option<number>, Option<number>];
+	] satisfies [OptionType<number>, OptionType<number>, OptionType<number>];
 	const args32: Argument[] = [
 		Fmt.arg(args31[0], Option.Debug(U32.Debug).fmt),
 		Fmt.arg(args31[1], Option.Debug(U32.Debug).fmt),
@@ -2895,7 +2895,7 @@ function methods(): undefined {
 	]);
 	print(v16);
 	let v17!: Arguments;
-	const args33: [Result<number, ParseIntError>, Result<number, ParseIntError>] = [I32.fromStrRadix("-ff", 16), U8.fromStrRadix("zz", 36)] satisfies [Result<number, ParseIntError>, Result<number, ParseIntError>];
+	const args33: [ResultType<number, ParseIntErrorType>, ResultType<number, ParseIntErrorType>] = [I32.fromStrRadix("-ff", 16), U8.fromStrRadix("zz", 36)] satisfies [ResultType<number, ParseIntErrorType>, ResultType<number, ParseIntErrorType>];
 	const args34: Argument[] = [Fmt.arg(args33[0], Result.Debug(I32.Debug, ParseIntError.Debug).fmt), Fmt.arg(args33[1], Result.Debug(U8.Debug, ParseIntError.Debug).fmt)] satisfies Argument[];
 	v17 = Fmt.compose([
 		"",
@@ -3038,12 +3038,12 @@ function methods(): undefined {
 	]);
 	print(v19);
 	let v20!: Arguments;
-	const args39: [boolean, number, Option<number>, bigint] = [
+	const args39: [boolean, number, OptionType<number>, bigint] = [
 		U32.isPowerOfTwo(64),
 		U32.nextPowerOfTwo(65),
 		U32.checkedNextPowerOfTwo(4294967295),
 		U64.pow(5n, 3)
-	] satisfies [boolean, number, Option<number>, bigint];
+	] satisfies [boolean, number, OptionType<number>, bigint];
 	const args40: Argument[] = [
 		Fmt.arg(args39[0], Bool.Display.fmt),
 		Fmt.arg(args39[1], U32.Display.fmt),
@@ -4018,10 +4018,10 @@ function methods(): undefined {
 		}
 	]);
 	print(v36);
-	const converted: Result<number, TryFromIntError> = U8.tryCast(300, "i32");
-	const fits: Result<number, TryFromIntError> = U8.tryCast(200, "i32");
+	const converted: ResultType<number, TryFromIntErrorType> = U8.tryCast(300, "i32");
+	const fits: ResultType<number, TryFromIntErrorType> = U8.tryCast(200, "i32");
 	let v37!: Arguments;
-	const args73: [boolean, Result<number, TryFromIntError>] = [Result.isErr(converted), fits] satisfies [boolean, Result<number, TryFromIntError>];
+	const args73: [boolean, ResultType<number, TryFromIntErrorType>] = [Result.isErr(converted), fits] satisfies [boolean, ResultType<number, TryFromIntErrorType>];
 	const args74: Argument[] = [Fmt.arg(args73[0], Bool.Debug.fmt), Fmt.arg(args73[1], Result.Debug(U8.Debug, TryFromIntError.Debug).fmt)] satisfies Argument[];
 	v37 = Fmt.compose([
 		"",
@@ -4050,9 +4050,9 @@ function methods(): undefined {
 	}]);
 	print(v37);
 	let v38!: Arguments;
-	const args75: [Option<number>, Option<number>] = [Option.boolThen(true, (): number => {
+	const args75: [OptionType<number>, OptionType<number>] = [Option.boolThen(true, (): number => {
 		return I32.pow(a, 2);
-	}), false ? some(4) : null] satisfies [Option<number>, Option<number>];
+	}), false ? some(4) : null] satisfies [OptionType<number>, OptionType<number>];
 	const args76: Argument[] = [Fmt.arg(args75[0], Option.Debug(I32.Debug).fmt), Fmt.arg(args75[1], Option.Debug(I32.Debug).fmt)] satisfies Argument[];
 	v38 = Fmt.compose([
 		"",
@@ -4229,10 +4229,10 @@ function methods(): undefined {
 	print(v41);
 	return;
 }
-export const impl0 = { fmt: (arg0: Counters, arg1: Formatter) => {
+export const impl0 = { fmt: (arg0: Counters, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt(arg0, arg1);
 } };
-export const impl2 = { clone: (arg0: Counters, _at?: Location) => {
+export const impl2 = { clone: (arg0: Counters, _at?: LocationType): Counters => {
 	return clone(arg0);
 } };
 export const impl3 = { clone: (value: Counters): Counters => {
@@ -4242,29 +4242,29 @@ export const impl3 = { clone: (value: Counters): Counters => {
 		level: copy.level
 	} satisfies Counters;
 } };
-export const impl5 = { eq: (arg0: Counters, arg1: Counters, _at?: Location) => {
+export const impl5 = { eq: (arg0: Counters, arg1: Counters, _at?: LocationType): boolean => {
 	return eq(arg0, arg1);
 } };
-export const impl7 = { partialCmp: (arg0: Counters, arg1: Counters, _at?: Location) => {
+export const impl7 = { partialCmp: (arg0: Counters, arg1: Counters, _at?: LocationType): OptionType<OrderingType> => {
 	return partialCmp(arg0, arg1);
 } };
-export const impl8 = { cmp: (arg0: Counters, arg1: Counters) => {
+export const impl8 = { cmp: (arg0: Counters, arg1: Counters): OrderingType => {
 	return cmp(arg0, arg1);
 } };
-export const impl9 = { hash: <__H>(arg0: Counters, arg1: Hasher, drop0?: (value: Hasher) => void): undefined => {
+export const impl9 = { hash: <__H>(arg0: Counters, arg1: HasherType, drop0?: (value: HasherType) => void): undefined => {
 	return hash(arg0, arg1, drop0);
 } };
-export const impl10 = { default: () => {
+export const impl10 = { default: (): Counters => {
 	return default_();
 } };
 const pointed$[crate]_187235: {
-	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"] = (argument0_: number): number => {
 	return F64.ceil(argument0_);
 };
 Island.registerValue("[crate]:187235", pointed$[crate]_187235);
 const pointed$[crate]_187249: {
-	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"] = (argument0_2: number): number => {
 	return I32.abs(argument0_2);
 };

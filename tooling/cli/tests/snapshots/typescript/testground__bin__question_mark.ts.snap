@@ -1,13 +1,13 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./question_mark.std-locations.ts";
 import { I32, Fmt, print, Process, ok, err, ParseIntError } from "@rydshift/mirror";
-import type { Result, Arguments, Argument } from "@rydshift/mirror";
+import type { ResultType, Arguments, Argument, ParseIntErrorType } from "@rydshift/mirror";
 import { total } from "./question_mark/parsing.ts";
-function main(): Result<undefined, ParseIntError> {
+function main(): ResultType<undefined, ParseIntErrorType> {
 	let v!: Arguments;
-	const try_: Result<number, ParseIntError> = total([
+	const try_: ResultType<number, ParseIntErrorType> = total([
 		"1",
 		"20",
 		"300"
@@ -30,7 +30,7 @@ function main(): Result<undefined, ParseIntError> {
 	}]);
 	print(v);
 	let v2!: Arguments;
-	const try_2: Result<number, ParseIntError> = total(["4", "x5"] satisfies string[]);
+	const try_2: ResultType<number, ParseIntErrorType> = total(["4", "x5"] satisfies string[]);
 	if (!try_2.ok) {
 		return err(try_2.error);
 	}

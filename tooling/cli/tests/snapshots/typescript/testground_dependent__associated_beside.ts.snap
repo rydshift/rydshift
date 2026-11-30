@@ -1,9 +1,9 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./testground_dependent.std-locations.ts";
 import { U8, Str, Fmt, print, unwinding, TypeId, Discriminant, Layouts } from "@rydshift/mirror";
-import type { Arguments, Argument, TypeLambda, SortLayout, Location } from "@rydshift/mirror";
+import type { Arguments, Argument, TypeLambda, SortLayout, LocationType } from "@rydshift/mirror";
 import { measured } from "./deps/fixtures_dependency_base-0.1.0-[crate]/held.ts";
 type Tagged<V> = {
 	0: V;
@@ -80,14 +80,14 @@ export function main(): undefined {
 	return;
 }
 export function impl0<V>(layout0: SortLayout, drop0?: (value: V) => void): {
-	"size"(arg0: Tagged<V>, caller0?: Location): number | bigint;
-	"same"(arg0: Tagged<V>, arg1: string, caller0?: Location): boolean;
+	"size"(arg0: Tagged<V>, caller0?: LocationType): number | bigint;
+	"same"(arg0: Tagged<V>, arg1: string, caller0?: LocationType): boolean;
 } {
 	const record = {
-		size: (arg0: Tagged<V>, caller0?: Location) => {
+		size: (arg0: Tagged<V>, caller0?: LocationType): number | bigint => {
 			return size<V>(arg0, layout0, drop0);
 		},
-		same: (arg0: Tagged<V>, arg1: string, caller0?: Location) => {
+		same: (arg0: Tagged<V>, arg1: string, caller0?: LocationType): boolean => {
 			return same<V>(arg0, arg1, layout0, drop0);
 		}
 	};
@@ -97,10 +97,13 @@ export interface impl1_Holding extends TypeLambda {
 	readonly target: Tagged<[this["arguments"][0], number]>;
 }
 export const impl1 = {
-	hold: <V>(arg0: Local, arg1: V, required0: SortLayout, caller0?: Location, drop0?: (value: V) => void): Tagged<[V, number]> => {
+	hold: <V>(arg0: Local, arg1: V, required0: SortLayout, caller0?: LocationType, drop0?: (value: V) => void): Tagged<[V, number]> => {
 		return hold(arg0, arg1, drop0);
 	},
-	holding_0: <V>(required0: SortLayout) => {
+	holding_0: <V>(required0: SortLayout): {
+		"size"(arg0: Tagged<[V, number]>, caller0?: LocationType): number | bigint;
+		"same"(arg0: Tagged<[V, number]>, arg1: string, caller0?: LocationType): boolean;
+	} => {
 		return impl0<[V, number]>(Layouts.tabled("[identity]", [required0]));
 	}
 };

@@ -6,7 +6,7 @@ import type { BufReadRecord, IoReadRecord, TextHolding } from "../../io/read/def
 import type { ReaderHint } from "../../io/read/hints.ts";
 import type { IoError } from "../../io/error.ts";
 import { panic } from "../../lang/panic.ts";
-import type { Result } from "../../result/index.ts";
+import type { Result } from "../../result/result.ts";
 import type { RustString } from "../../string/rust-string.ts";
 import { readU8, type Wire, writeU8 } from "../wire.ts";
 import type { Adapted } from "./items.ts";

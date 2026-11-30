@@ -4,7 +4,7 @@
 
 import type { Clone, Debug, Default, Hash, PartialEq } from "../../lang/traits.ts";
 import type { Formatter } from "../../fmt/fmt.ts";
-import type { Option } from "../../option/index.ts";
+import type { Option } from "../../option/option.ts";
 import type { ArrayIter, ChainIter, FilterIter, Iter } from "../../iter/iter.ts";
 import type { SortLayout } from "../../slice/sort/layout.ts";
 import { panic } from "../../lang/panic.ts";
@@ -38,7 +38,7 @@ import {
 import { type ExtendSites, extendFrom, extendReserve as extendReserveHashMap } from "../hash-map/extend.ts";
 import type { TryReserveError } from "../try-reserve-error/try-reserve-error.ts";
 import type { Count } from "../../vec/capacity.ts";
-import type { Result } from "../../result/index.ts";
+import type { Result } from "../../result/result.ts";
 import {
   type Borrow,
   containsKeyBorrowed,

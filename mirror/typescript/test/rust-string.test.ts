@@ -6,7 +6,7 @@ import { DisplayStr } from "../src/str/records.ts";
 import { Display as DisplayI32 } from "../src/num/integer/namespaces/i32.ts";
 import { of } from "../src/iter/sources.ts";
 import { Iter } from "../src/iter/iter.ts";
-import type { Option } from "../src/option/index.ts";
+import type { OptionType } from "../src/option/index.ts";
 import { cell } from "../src/lang/ref.ts";
 import {
 	capacity,
@@ -45,7 +45,7 @@ import {
 import { made } from "../src/vec/capacity.ts";
 
 class FoldOnlyStrings extends Iter<string> {
-	next(): Option<string> { throw new Error("next must not be called"); }
+	next(): OptionType<string> { throw new Error("next must not be called"); }
 	override fold<Accumulated>(initial: Accumulated, folder: (accumulated: Accumulated, value: string) => Accumulated): Accumulated {
 		return folder(folder(initial, "ab"), "c");
 	}

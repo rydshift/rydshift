@@ -3,7 +3,7 @@ source: tooling/cli/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
 import { I32, U8, U32, Usize, IntegerCrossing, Str, RustString, Fmt, Closure, print, Island, Vec, some, panicArguments, unwinding, continued, continueUnwinding, Option, Tuple, Range, ref, RefRecord, Rc, Cell, RefCell, BorrowRefMut, Never, RangeFull, Discriminant, HashMap, BTreeMap, BinaryHeap, Iter, Location, Cow, RandomState } from "@rydshift/mirror";
-import type { Result, Arguments, Argument, Ref, Formatter, SliceMut, FmtError, ArrayIter, StepByIter } from "@rydshift/mirror";
+import type { OptionType, ResultType, Arguments, Argument, Ref, RcType, CellType, RefCellType, BorrowRefMutType, FormatterType, SliceMut, FmtErrorType, HashMapType, BTreeMapType, BinaryHeapType, RustStringType, RandomStateType, CowType, ArrayIter, StepByIter, LocationType } from "@rydshift/mirror";
 import { impl21, impl27, panicOn, impl28, clone3, drop_3 } from "./kit.ts";
 import type { Cloned } from "./kit.ts";
 const panicSite0 = Location.at("tooling/testground/src/clones.rs", 17, 11);
@@ -107,18 +107,18 @@ function dropGlue6(value: Cloned[] | SliceMut<Cloned>): void {
 		dropGlue0(element);
 	});
 }
-function dropGlue7(value: Rc<number[]>): void {
+function dropGlue7(value: RcType<number[]>): void {
 	Rc.drop(value);
 }
-function dropGlue8(value: Rc<Cloned[]>): void {
+function dropGlue8(value: RcType<Cloned[]>): void {
 	if (Rc.drop(value)) {
 		dropGlue6(value.value);
 	}
 }
-function dropGlue9(value: Rc<string>): void {
+function dropGlue9(value: RcType<string>): void {
 	Rc.drop(value);
 }
-function dropGlue10(value: Cow<Cloned[] | SliceMut<Cloned>, Cloned[]>): void {
+function dropGlue10(value: CowType<Cloned[] | SliceMut<Cloned>, Cloned[]>): void {
 	if (value.tag === "Owned") {
 		dropGlue1(value[0]);
 	}
@@ -128,17 +128,17 @@ function dropGlue11(value: Cloned[]): void {
 		dropGlue0(element);
 	});
 }
-function dropGlue12(value: HashMap<number, Cloned, RandomState>): void {
+function dropGlue12(value: HashMapType<number, Cloned, RandomStateType>): void {
 	for (const entry of value) {
 		dropGlue0(entry[1]);
 	}
 }
-function dropGlue13(value: BTreeMap<number, Cloned>): void {
+function dropGlue13(value: BTreeMapType<number, Cloned>): void {
 	Vec.dropEach(BTreeMap.dropOrder(value), (entry) => {
 		dropGlue0(entry[1]);
 	});
 }
-function dropGlue14(value: BinaryHeap<Cloned>): void {
+function dropGlue14(value: BinaryHeapType<Cloned>): void {
 	Vec.dropEach(value, (element) => {
 		dropGlue0(element);
 	});
@@ -148,22 +148,22 @@ function dropGlue15(value: Cloned[][]): void {
 		dropGlue1(element);
 	});
 }
-function dropGlue16(value: Rc<RefCell<number>[]>): void {
+function dropGlue16(value: RcType<RefCellType<number>[]>): void {
 	Rc.drop(value);
 }
 function duplicate<Value>(value: Value, dictionary1: {
-	readonly clone: (value: Value, at?: Location) => Value;
+	readonly clone: (value: Value, at?: LocationType) => Value;
 } & {
-	"cloneFrom"?(target: Value | Ref<Value>, source: Value, at?: Location): undefined;
+	"cloneFrom"?(target: Value | Ref<Value>, source: Value, at?: LocationType): undefined;
 }, drop0?: (value: Value) => void): Value {
 	return dictionary1.clone(value, panicSite0);
 }
 function twice<T>(value: T, dictionary1: {
 	readonly clone: (value: T) => T;
 }, dictionary2: {
-	readonly clone: (value: T, at?: Location) => T;
+	readonly clone: (value: T, at?: LocationType) => T;
 } & {
-	"cloneFrom"?(target: T | Ref<T>, source: T, at?: Location): undefined;
+	"cloneFrom"?(target: T | Ref<T>, source: T, at?: LocationType): undefined;
 }): [T, T] {
 	return [dictionary1.clone(value), dictionary1.clone(value)] satisfies [T, T];
 }
@@ -173,51 +173,51 @@ type Point = {
 export function clone(self: Point): Point {
 	return { x: I32.Clone.clone(self.x) } satisfies Point;
 }
-export function fmt(self: Point, f: Formatter): Result<undefined, FmtError> {
+export function fmt(self: Point, f: FormatterType): ResultType<undefined, FmtErrorType> {
 	return Fmt.debugStructFieldsFinish(f, "Point", ["x"], [self.x], [I32.Debug]);
 }
 function copies(): undefined {
 	const offset: number = 4;
 	let first!: {
-		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"];
 	let second!: {
-		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"];
 	const offset2: number = offset;
 	let patternValue: [{
-		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"], {
-		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]] = twice<{
-		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>((value: number): number => {
 		return U32.add(value, offset2, panicSite1);
 	}, Closure.cloneShared<{
-		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>(), Closure.cloneShared<{
-		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>());
 	true && (first = patternValue[0], true) && (second = patternValue[1], true);
 	const pointer: {
-		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"] = pointed$[crate]_55852;
 	let third!: {
-		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"];
 	let fourth!: {
-		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"];
 	let patternValue2: [{
-		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"], {
-		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]] = twice<{
-		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>(pointer, Closure.cloneShared<{
-		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>(), Closure.cloneShared<{
-		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>());
 	true && (third = patternValue2[0], true) && (fourth = patternValue2[1], true);
 	let v!: Arguments;
@@ -666,8 +666,8 @@ function collections(): undefined {
 														}
 													]);
 													print(v4);
-													const cell2: Cell<number> = Cell.new(1);
-													Cell.set(duplicate<Cell<number>>(cell2, RefRecord.cloneShared<Cell<number>>()), 7);
+													const cell2: CellType<number> = Cell.new(1);
+													Cell.set(duplicate<CellType<number>>(cell2, RefRecord.cloneShared<CellType<number>>()), 7);
 													let v5!: Arguments;
 													const args7: [number] = [Cell.get(cell2)] satisfies [number];
 													const args8: Argument[] = [Fmt.arg(args7[0], I32.Display.fmt)] satisfies Argument[];
@@ -1194,11 +1194,11 @@ function conversions(): undefined {
 								try {
 									const t: Cloned[] = [{ 0: 13 } satisfies Cloned] satisfies Cloned[];
 									tmp = t;
-									const variant: Cow<Cloned[] | SliceMut<Cloned>, Cloned[]> = {
+									const variant: CowType<Cloned[] | SliceMut<Cloned>, Cloned[]> = {
 										tag: "Borrowed",
 										0: t
 									};
-									const borrowed: Cow<Cloned[] | SliceMut<Cloned>, Cloned[]> = variant;
+									const borrowed: CowType<Cloned[] | SliceMut<Cloned>, Cloned[]> = variant;
 									let live2 = true;
 									{
 										let unwound17 = false;
@@ -1216,7 +1216,7 @@ function conversions(): undefined {
 											{
 												let unwound16 = false;
 												try {
-													const variant2: Cow<number[] | SliceMut<number>, number[]> = {
+													const variant2: CowType<number[] | SliceMut<number>, number[]> = {
 														tag: "Owned",
 														0: Vec.withCapacity(8, {
 															size: 4,
@@ -1228,7 +1228,7 @@ function conversions(): undefined {
 															discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 														})
 													};
-													const kept: Cow<number[] | SliceMut<number>, number[]> = variant2;
+													const kept: CowType<number[] | SliceMut<number>, number[]> = variant2;
 													const fromOwned: number[] = Cow.intoVec(kept, I32.Clone, void 0, {
 														size: 4,
 														align: 4,
@@ -1245,7 +1245,7 @@ function conversions(): undefined {
 														try {
 															const t2: Cloned[] = [{ 0: 14 } satisfies Cloned] satisfies Cloned[];
 															tmp2 = t2;
-															const variant3: Cow<Cloned[] | SliceMut<Cloned>, Cloned[]> = {
+															const variant3: CowType<Cloned[] | SliceMut<Cloned>, Cloned[]> = {
 																tag: "Borrowed",
 																0: Vec.indexRange(t2, RangeFull.new(), panicSite7)
 															};
@@ -1270,7 +1270,7 @@ function conversions(): undefined {
 													{
 														let unwound15 = false;
 														try {
-															const variant4: Cow<number[] | SliceMut<number>, number[]> = {
+															const variant4: CowType<number[] | SliceMut<number>, number[]> = {
 																tag: "Owned",
 																0: Vec.made([5, 6] satisfies number[], {
 																	size: 4,
@@ -1282,29 +1282,29 @@ function conversions(): undefined {
 																	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 																})
 															};
-															const shared: Rc<number[]> = Rc.new(Cow.intoElements(variant4, I32.Clone, void 0, Location.stdAt(stdSite2)));
+															const shared: RcType<number[]> = Rc.new(Cow.intoElements(variant4, I32.Clone, void 0, Location.stdAt(stdSite2)));
 															{
 																let unwound14 = false;
 																try {
-																	const variant5: Cow<string, RustString> = {
+																	const variant5: CowType<string, RustStringType> = {
 																		tag: "Borrowed",
 																		0: "cow"
 																	};
-																	const string_: RustString = RustString.from(Cow.intoText(variant5));
-																	const variant6: Cow<string, RustString> = {
+																	const string_: RustStringType = RustString.from(Cow.intoText(variant5));
+																	const variant6: CowType<string, RustStringType> = {
 																		tag: "Borrowed",
 																		0: "boxed cow"
 																	};
 																	const boxedText: string = Cow.intoText(variant6);
 																	let v5!: Arguments;
-																	const args7: [number | bigint, Cloned[], Cloned[], Rc<number[]>, RustString, string] = [
+																	const args7: [number | bigint, Cloned[], Cloned[], RcType<number[]>, RustStringType, string] = [
 																		IntegerCrossing.wideHybrid(Vec.capacity(fromOwned)),
 																		owned,
 																		boxed,
 																		shared,
 																		string_,
 																		boxedText
-																	] satisfies [number | bigint, Cloned[], Cloned[], Rc<number[]>, RustString, string];
+																	] satisfies [number | bigint, Cloned[], Cloned[], RcType<number[]>, RustStringType, string];
 																	const args8: Argument[] = [
 																		Fmt.arg(args7[1], Vec.Debug(impl21).fmt),
 																		Fmt.arg(args7[0], Usize.Display.fmt),
@@ -1390,34 +1390,34 @@ function conversions(): undefined {
 																		}
 																	]);
 																	print(v5);
-																	const text: RustString = RustString.from("abc");
-																	let cloned: RustString = RustString.from(text.text);
-																	const string_2: Ref<RustString> = ref(() => {
+																	const text: RustStringType = RustString.from("abc");
+																	let cloned: RustStringType = RustString.from(text.text);
+																	const string_2: Ref<RustStringType> = ref(() => {
 																		return cloned;
-																	}, (value: RustString) => {
+																	}, (value: RustStringType) => {
 																		cloned = value;
 																	});
 																	string_2.v = RustString.push(string_2.v, "d");
-																	let owned2: RustString = RustString.from("xy");
-																	const fromMut2: RustString = RustString.from(RustString.lentStr(ref(() => {
+																	let owned2: RustStringType = RustString.from("xy");
+																	const fromMut2: RustStringType = RustString.from(RustString.lentStr(ref(() => {
 																		return owned2;
-																	}, (value2: RustString) => {
+																	}, (value2: RustStringType) => {
 																		owned2 = value2;
 																	})).v);
 																	const boxed2: string = RustString.lentStr(ref(() => {
 																		return owned2;
-																	}, (value3: RustString) => {
+																	}, (value3: RustStringType) => {
 																		owned2 = value3;
 																	})).v;
 																	const fromString: string = RustString.from("boxed").text;
 																	let v6!: Arguments;
-																	const args9: [RustString, RustString, RustString, string, string] = [
+																	const args9: [RustStringType, RustStringType, RustStringType, string, string] = [
 																		text,
 																		cloned,
 																		fromMut2,
 																		boxed2,
 																		fromString
-																	] satisfies [RustString, RustString, RustString, string, string];
+																	] satisfies [RustStringType, RustStringType, RustStringType, string, string];
 																	const args10: Argument[] = [
 																		Fmt.arg(args9[0], RustString.Display.fmt),
 																		Fmt.arg(args9[1], RustString.Display.fmt),
@@ -1490,35 +1490,35 @@ function conversions(): undefined {
 																		}
 																	]);
 																	print(v6);
-																	const shared2: Rc<string> = Rc.new("shared");
+																	const shared2: RcType<string> = Rc.new("shared");
 																	{
 																		let unwound13 = false;
 																		try {
-																			const atomic: Rc<string> = Rc.new("arc");
+																			const atomic: RcType<string> = Rc.new("arc");
 																			{
 																				let unwound12 = false;
 																				try {
-																					const ownedShared: Rc<string> = Rc.new(RustString.from("owned").text);
+																					const ownedShared: RcType<string> = Rc.new(RustString.from("owned").text);
 																					{
 																						let unwound11 = false;
 																						try {
-																							const atomicOwned: Rc<string> = Rc.new(RustString.from("arc owned").text);
+																							const atomicOwned: RcType<string> = Rc.new(RustString.from("arc owned").text);
 																							{
 																								let unwound10 = false;
 																								try {
-																									const fromBox: Rc<string> = Rc.new("boxed");
+																									const fromBox: RcType<string> = Rc.new("boxed");
 																									{
 																										let unwound9 = false;
 																										try {
 																											let v7!: Arguments;
-																											const args11: [number | bigint, Rc<string>, Rc<string>, Rc<string>, Rc<string>, Rc<string>] = [
+																											const args11: [number | bigint, RcType<string>, RcType<string>, RcType<string>, RcType<string>, RcType<string>] = [
 																												IntegerCrossing.wideHybrid(Str.len(shared2.value)),
 																												shared2,
 																												atomic,
 																												ownedShared,
 																												atomicOwned,
 																												fromBox
-																											] satisfies [number | bigint, Rc<string>, Rc<string>, Rc<string>, Rc<string>, Rc<string>];
+																											] satisfies [number | bigint, RcType<string>, RcType<string>, RcType<string>, RcType<string>, RcType<string>];
 																											const args12: Argument[] = [
 																												Fmt.arg(args11[1], Rc.Display(Str.Display).fmt),
 																												Fmt.arg(args11[2], Rc.Display(Str.Display).fmt),
@@ -1604,7 +1604,7 @@ function conversions(): undefined {
 																												}
 																											]);
 																											print(v7);
-																											const fromVector: Rc<number[]> = Rc.new(Vec.made([1, 2] satisfies number[], {
+																											const fromVector: RcType<number[]> = Rc.new(Vec.made([1, 2] satisfies number[], {
 																												size: 4,
 																												align: 4,
 																												copy: true,
@@ -1616,19 +1616,19 @@ function conversions(): undefined {
 																											{
 																												let unwound8 = false;
 																												try {
-																													const borrowedShared: Rc<Cloned[]> = Rc.new(Vec.toVec(Vec.indexRange(source, RangeFull.new(), panicSite8), impl28, dropGlue0, Location.stdAt(stdSite2)));
+																													const borrowedShared: RcType<Cloned[]> = Rc.new(Vec.toVec(Vec.indexRange(source, RangeFull.new(), panicSite8), impl28, dropGlue0, Location.stdAt(stdSite2)));
 																													{
 																														let unwound7 = false;
 																														try {
-																															const fromArray: Rc<number[]> = Rc.new([3, 4] satisfies number[]);
+																															const fromArray: RcType<number[]> = Rc.new([3, 4] satisfies number[]);
 																															{
 																																let unwound6 = false;
 																																try {
-																																	const atomicArray: Rc<number[]> = Rc.new([5, 6] satisfies number[]);
+																																	const atomicArray: RcType<number[]> = Rc.new([5, 6] satisfies number[]);
 																																	{
 																																		let unwound5 = false;
 																																		try {
-																																			const fromBoxed: Rc<number[]> = Rc.new([7, 8] satisfies number[]);
+																																			const fromBoxed: RcType<number[]> = Rc.new([7, 8] satisfies number[]);
 																																			{
 																																				let unwound4 = false;
 																																				try {
@@ -1637,14 +1637,14 @@ function conversions(): undefined {
 																																						let unwound3 = false;
 																																						try {
 																																							let v8!: Arguments;
-																																							const args13: [Rc<number[]>, Rc<Cloned[]>, Rc<number[]>, Rc<number[]>, Rc<number[]>, Cloned[]] = [
+																																							const args13: [RcType<number[]>, RcType<Cloned[]>, RcType<number[]>, RcType<number[]>, RcType<number[]>, Cloned[]] = [
 																																								fromVector,
 																																								borrowedShared,
 																																								fromArray,
 																																								atomicArray,
 																																								fromBoxed,
 																																								boxedSlice
-																																							] satisfies [Rc<number[]>, Rc<Cloned[]>, Rc<number[]>, Rc<number[]>, Rc<number[]>, Cloned[]];
+																																							] satisfies [RcType<number[]>, RcType<Cloned[]>, RcType<number[]>, RcType<number[]>, RcType<number[]>, Cloned[]];
 																																							const args14: Argument[] = [
 																																								Fmt.arg(args13[0], Rc.Debug(Vec.Debug(I32.Debug)).fmt),
 																																								Fmt.arg(args13[1], Rc.Debug(Vec.Debug(impl21)).fmt),
@@ -1735,26 +1735,26 @@ function conversions(): undefined {
 																																								2,
 																																								3
 																																							] satisfies [number, number, number];
-																																							const single: RustString[] = [RustString.from("one")] satisfies [RustString];
+																																							const single: RustStringType[] = [RustString.from("one")] satisfies [RustStringType];
 																																							const array3: number[] = [7, 8] satisfies number[];
 																																							const tuple: [number, number] = [Vec.indexUnchecked(array3, 0), Vec.indexUnchecked(array3, 1)] satisfies [number, number];
-																																							const array4: RustString[] = [RustString.from("a"), RustString.from("b")] satisfies RustString[];
-																																							const texts: [RustString, RustString] = [Vec.indexUnchecked(array4, 0), Vec.indexUnchecked(array4, 1)] satisfies [RustString, RustString];
+																																							const array4: RustStringType[] = [RustString.from("a"), RustString.from("b")] satisfies RustStringType[];
+																																							const texts: [RustStringType, RustStringType] = [Vec.indexUnchecked(array4, 0), Vec.indexUnchecked(array4, 1)] satisfies [RustStringType, RustStringType];
 																																							const array5: number[] = [9] satisfies number[];
 																																							const lone: [number] = [Vec.indexUnchecked(array5, 0)] satisfies [number];
 																																							let v9!: Arguments;
-																																							const args15: [number[], RustString[], [number, number], [RustString, RustString], [number]] = [
+																																							const args15: [number[], RustStringType[], [number, number], [RustStringType, RustStringType], [number]] = [
 																																								array2,
 																																								single,
 																																								tuple,
 																																								texts,
 																																								lone
-																																							] satisfies [number[], RustString[], [number, number], [RustString, RustString], [number]];
+																																							] satisfies [number[], RustStringType[], [number, number], [RustStringType, RustStringType], [number]];
 																																							const args16: Argument[] = [
 																																								Fmt.arg(args15[0], Vec.Debug(I32.Debug).fmt),
 																																								Fmt.arg(args15[1], Vec.Debug(RustString.Debug).fmt),
 																																								Fmt.arg(args15[2], Tuple.Debug<[number, number]>([I32.Debug, I32.Debug]).fmt),
-																																								Fmt.arg(args15[3], Tuple.Debug<[RustString, RustString]>([RustString.Debug, RustString.Debug]).fmt),
+																																								Fmt.arg(args15[3], Tuple.Debug<[RustStringType, RustStringType]>([RustString.Debug, RustString.Debug]).fmt),
 																																								Fmt.arg(args15[4], Tuple.Debug<[number]>([U8.Debug]).fmt)
 																																							] satisfies Argument[];
 																																							v9 = Fmt.compose([
@@ -1822,19 +1822,19 @@ function conversions(): undefined {
 																																								}
 																																							]);
 																																							print(v9);
-																																							const held2: Option<RustString> = some(RustString.from("held"));
-																																							const borrowedOption: Option<RustString> = Option.asRef(held2);
-																																							let changed: Option<number> = some(1);
+																																							const held2: OptionType<RustStringType> = some(RustString.from("held"));
+																																							const borrowedOption: OptionType<RustStringType> = Option.asRef(held2);
+																																							let changed: OptionType<number> = some(1);
 																																							let value4!: Ref<number>;
-																																							let patternValue: Option<Ref<number>> = Option.asMut(ref(() => {
+																																							let patternValue: OptionType<Ref<number>> = Option.asMut(ref(() => {
 																																								return changed;
-																																							}, (value5: Option<number>) => {
+																																							}, (value5: OptionType<number>) => {
 																																								changed = value5;
 																																							}), true);
 																																							if (true && patternValue !== null && (value4 = patternValue, true)) {
 																																								value4.v = I32.add(value4.v, 1, panicSite10);
 																																							}
-																																							let vector: Option<number[]> = some(Vec.made([1] satisfies number[], {
+																																							let vector: OptionType<number[]> = some(Vec.made([1] satisfies number[], {
 																																								size: 4,
 																																								align: 4,
 																																								copy: true,
@@ -1844,20 +1844,20 @@ function conversions(): undefined {
 																																								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 																																							}));
 																																							let lent!: number[];
-																																							let patternValue2: Option<number[]> = Option.asMut(ref(() => {
+																																							let patternValue2: OptionType<number[]> = Option.asMut(ref(() => {
 																																								return vector;
-																																							}, (value6: Option<number[]>) => {
+																																							}, (value6: OptionType<number[]>) => {
 																																								vector = value6;
 																																							}), false);
 																																							if (true && patternValue2 !== null && (lent = patternValue2, true)) {
 																																								Vec.push(lent, 2);
 																																							}
 																																							let v10!: Arguments;
-																																							const args17: [Option<RustString>, Option<number>, Option<number[]>] = [
+																																							const args17: [OptionType<RustStringType>, OptionType<number>, OptionType<number[]>] = [
 																																								borrowedOption,
 																																								changed,
 																																								vector
-																																							] satisfies [Option<RustString>, Option<number>, Option<number[]>];
+																																							] satisfies [OptionType<RustStringType>, OptionType<number>, OptionType<number[]>];
 																																							const args18: Argument[] = [
 																																								Fmt.arg(args17[0], Option.Debug(RustString.Debug).fmt),
 																																								Fmt.arg(args17[1], Option.Debug(I32.Debug).fmt),
@@ -2831,7 +2831,7 @@ export function panicCaseTupleCloneWitness(): undefined {
 	}
 }
 export function panicCaseHashMapClone(): undefined {
-	const map: HashMap<number, Cloned, RandomState> = HashMap.from([[1, { 0: 10 } satisfies Cloned] satisfies [number, Cloned]] satisfies [number, Cloned][], I32.Hash, {
+	const map: HashMapType<number, Cloned, RandomStateType> = HashMap.from([[1, { 0: 10 } satisfies Cloned] satisfies [number, Cloned]] satisfies [number, Cloned][], I32.Hash, {
 		...I32.PartialEq,
 		isEq: true
 	}, {
@@ -2847,7 +2847,7 @@ export function panicCaseHashMapClone(): undefined {
 		let unwound2 = false;
 		try {
 			panicOn(10);
-			const _copy: HashMap<number, Cloned, RandomState> = HashMap.Clone(I32.Clone, impl28, RandomState.Clone, { value: dropGlue0 }).clone(map);
+			const _copy: HashMapType<number, Cloned, RandomStateType> = HashMap.Clone(I32.Clone, impl28, RandomState.Clone, { value: dropGlue0 }).clone(map);
 			{
 				let unwound = false;
 				try {
@@ -2878,7 +2878,7 @@ export function panicCaseHashMapClone(): undefined {
 	}
 }
 export function panicCaseBtreeMapClone(): undefined {
-	const map: BTreeMap<number, Cloned> = Iter.collectBTreeMap(Iter.map(Range.new<number>(0, 30), (id: number): [number, Cloned] => {
+	const map: BTreeMapType<number, Cloned> = Iter.collectBTreeMap(Iter.map(Range.new<number>(0, 30), (id: number): [number, Cloned] => {
 		return [id, { 0: U32.add(id, 100, panicSite13) } satisfies Cloned] satisfies [number, Cloned];
 	}), U32.Ord, {
 		...U32.PartialEq,
@@ -2896,7 +2896,7 @@ export function panicCaseBtreeMapClone(): undefined {
 		let unwound2 = false;
 		try {
 			panicOn(120);
-			const _copy: BTreeMap<number, Cloned> = BTreeMap.Clone(U32.Clone, impl28, { value: dropGlue0 }).clone(map);
+			const _copy: BTreeMapType<number, Cloned> = BTreeMap.Clone(U32.Clone, impl28, { value: dropGlue0 }).clone(map);
 			{
 				let unwound = false;
 				try {
@@ -2977,7 +2977,7 @@ export function panicCaseBinaryHeapClone(): undefined {
 			}
 		}
 	}
-	const values: BinaryHeap<Cloned> = BinaryHeap.from([
+	const values: BinaryHeapType<Cloned> = BinaryHeap.from([
 		held2,
 		s2,
 		s3
@@ -2994,7 +2994,7 @@ export function panicCaseBinaryHeapClone(): undefined {
 		let unwound4 = false;
 		try {
 			panicOn(2);
-			const _copy: BinaryHeap<Cloned> = BinaryHeap.Clone(impl28, dropGlue0).clone(values);
+			const _copy: BinaryHeapType<Cloned> = BinaryHeap.Clone(impl28, dropGlue0).clone(values);
 			{
 				let unwound3 = false;
 				try {
@@ -3259,12 +3259,12 @@ export function panicCaseJoin(): undefined {
 	}
 }
 export function panicCaseBoxedSliceClone(): undefined {
-	const cells: RefCell<number>[] = [RefCell.new(1), RefCell.new(2)] satisfies RefCell<number>[];
-	const _borrow: BorrowRefMut<number> = RefCell.borrowMut(Vec.index(cells, IntegerCrossing.narrowHybrid(1), panicSite14), panicSite15);
+	const cells: RefCellType<number>[] = [RefCell.new(1), RefCell.new(2)] satisfies RefCellType<number>[];
+	const _borrow: BorrowRefMutType<number> = RefCell.borrowMut(Vec.index(cells, IntegerCrossing.narrowHybrid(1), panicSite14), panicSite15);
 	{
 		let unwound = false;
 		try {
-			const _boxed: RefCell<number>[] = Vec.toVec(Vec.indexRange(cells, RangeFull.new(), panicSite16), RefCell.Clone(I32.Clone), void 0, Location.stdAt(stdSite1));
+			const _boxed: RefCellType<number>[] = Vec.toVec(Vec.indexRange(cells, RangeFull.new(), panicSite16), RefCell.Clone(I32.Clone), void 0, Location.stdAt(stdSite1));
 			return;
 		} catch (thrown) {
 			unwound = true;
@@ -3280,12 +3280,12 @@ export function panicCaseBoxedSliceClone(): undefined {
 	}
 }
 export function panicCaseSharedSliceClone(): undefined {
-	const cells: RefCell<number>[] = [RefCell.new(1)] satisfies RefCell<number>[];
-	const _borrow: BorrowRefMut<number> = RefCell.borrowMut(Vec.index(cells, IntegerCrossing.narrowHybrid(0), panicSite17), panicSite18);
+	const cells: RefCellType<number>[] = [RefCell.new(1)] satisfies RefCellType<number>[];
+	const _borrow: BorrowRefMutType<number> = RefCell.borrowMut(Vec.index(cells, IntegerCrossing.narrowHybrid(0), panicSite17), panicSite18);
 	{
 		let unwound2 = false;
 		try {
-			const _shared: Rc<RefCell<number>[]> = Rc.new(Vec.toVec(Vec.indexRange(cells, RangeFull.new(), panicSite19), RefCell.Clone(I32.Clone), void 0, Location.stdAt(stdSite2)));
+			const _shared: RcType<RefCellType<number>[]> = Rc.new(Vec.toVec(Vec.indexRange(cells, RangeFull.new(), panicSite19), RefCell.Clone(I32.Clone), void 0, Location.stdAt(stdSite2)));
 			{
 				let unwound = false;
 				try {
@@ -3316,12 +3316,12 @@ export function panicCaseSharedSliceClone(): undefined {
 	}
 }
 export function panicCaseVectorFromArray(): undefined {
-	const cells: RefCell<number>[] = [RefCell.new(1)] satisfies RefCell<number>[];
-	const _borrow: BorrowRefMut<number> = RefCell.borrowMut(Vec.index(cells, IntegerCrossing.narrowHybrid(0), panicSite20), panicSite21);
+	const cells: RefCellType<number>[] = [RefCell.new(1)] satisfies RefCellType<number>[];
+	const _borrow: BorrowRefMutType<number> = RefCell.borrowMut(Vec.index(cells, IntegerCrossing.narrowHybrid(0), panicSite20), panicSite21);
 	{
 		let unwound = false;
 		try {
-			const _vector: RefCell<number>[] = Vec.made(Vec.toVec(cells, RefCell.Clone(I32.Clone), void 0, Location.stdAt(stdSite0)), {
+			const _vector: RefCellType<number>[] = Vec.made(Vec.toVec(cells, RefCell.Clone(I32.Clone), void 0, Location.stdAt(stdSite0)), {
 				size: 16,
 				align: 8,
 				copy: false,
@@ -3344,14 +3344,14 @@ export function panicCaseVectorFromArray(): undefined {
 		}
 	}
 }
-export const impl0 = { clone: (arg0: Point, _at?: Location) => {
+export const impl0 = { clone: (arg0: Point, _at?: LocationType): Point => {
 	return clone(arg0);
 } };
-export const impl1 = { fmt: (arg0: Point, arg1: Formatter) => {
+export const impl1 = { fmt: (arg0: Point, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt(arg0, arg1);
 } };
 const pointed$[crate]_55852: {
-	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"] = (value2: number): number => {
 	return U32.mul(value2, 3, panicSite2);
 };

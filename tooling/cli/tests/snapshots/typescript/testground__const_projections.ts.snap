@@ -1,9 +1,9 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
 import { U8, U16, U32, Usize, IntegerCrossing, RustString, Fmt, Closure, print, Vec, unwinding, Result, Tuple, Discriminant, Location } from "@rydshift/mirror";
-import type { DynBound, Arguments, Argument, Formatter } from "@rydshift/mirror";
+import type { DynBound, Arguments, Argument, FormatterType, RustStringType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/testground/src/const_projections.rs", 69, 9);
 export function width<
 	Self,
@@ -12,7 +12,7 @@ export function width<
 	"pack"(arg0: Self): Associated0;
 	"width"(arg0: Self): number | bigint;
 	readonly packed_0: {
-		"fmt"(value: Associated0, formatter: Formatter): unknown;
+		"fmt"(value: Associated0, formatter: FormatterType): unknown;
 	} & {
 		readonly trustedRandomAccess?: boolean | undefined;
 	};
@@ -21,7 +21,7 @@ export function width<
 	"pack"(arg0: Self): Associated0;
 	"width"(arg0: Self): number | bigint;
 	readonly packed_0: {
-		"fmt"(value: Associated0, formatter: Formatter): unknown;
+		"fmt"(value: Associated0, formatter: FormatterType): unknown;
 	} & {
 		readonly trustedRandomAccess?: boolean | undefined;
 	};
@@ -52,7 +52,7 @@ function both<
 	"pack"(arg0: T): Associated1;
 	"width"(arg0: T): number | bigint;
 	readonly packed_0: {
-		"fmt"(value: Associated1, formatter: Formatter): unknown;
+		"fmt"(value: Associated1, formatter: FormatterType): unknown;
 	} & {
 		readonly trustedRandomAccess?: boolean | undefined;
 	};
@@ -61,12 +61,12 @@ function both<
 	"pack"(arg0: T): Associated0;
 	"width"(arg0: T): number | bigint;
 	readonly packed_0: {
-		"fmt"(value: Associated0, formatter: Formatter): unknown;
+		"fmt"(value: Associated0, formatter: FormatterType): unknown;
 	} & {
 		readonly trustedRandomAccess?: boolean | undefined;
 	};
 	readonly Packed_drop?: ((value: Associated0) => void) | undefined;
-}, drop0?: (value: T) => void): RustString {
+}, drop0?: (value: T) => void): RustStringType {
 	const four: Associated1 = dictionary1.pack(value);
 	{
 		let unwound2 = false;
@@ -75,7 +75,7 @@ function both<
 			{
 				let unwound = false;
 				try {
-					let v!: RustString;
+					let v!: RustStringType;
 					let v2!: Arguments;
 					const args: [number | bigint, number | bigint, Associated1, Associated0] = [
 						dictionary1.width(value),
@@ -183,7 +183,7 @@ function packed<
 	"pack"(arg0: T): Associated0;
 	"width"(arg0: T): number | bigint;
 	readonly packed_0: {
-		"fmt"(value: Associated0, formatter: Formatter): unknown;
+		"fmt"(value: Associated0, formatter: FormatterType): unknown;
 	} & {
 		readonly trustedRandomAccess?: boolean | undefined;
 	};
@@ -206,7 +206,7 @@ function roundTrip<
 		"pack"(arg0: T): Associated0;
 		"width"(arg0: T): number | bigint;
 		readonly packed_0: {
-			"fmt"(value: Associated0, formatter: Formatter): unknown;
+			"fmt"(value: Associated0, formatter: FormatterType): unknown;
 		} & {
 			readonly trustedRandomAccess?: boolean | undefined;
 		};
@@ -274,14 +274,14 @@ function buffers<
 >(store: S, dictionary1: {
 	"buffer"(arg0: S, N: number | bigint): Associated0;
 	readonly buffer_0: {
-		"fmt"(value: Associated0, formatter: Formatter): unknown;
+		"fmt"(value: Associated0, formatter: FormatterType): unknown;
 	} & {
 		readonly trustedRandomAccess?: boolean | undefined;
 	};
-}, drop0?: (value: S) => void): RustString {
+}, drop0?: (value: S) => void): RustStringType {
 	const short: Associated0 = dictionary1.buffer(store, 2);
 	const long: Associated0 = dictionary1.buffer(store, 3);
-	let v!: RustString;
+	let v!: RustStringType;
 	let v2!: Arguments;
 	const args: [Associated0, Associated0] = [short, long] satisfies [Associated0, Associated0];
 	const args2: Argument[] = [Fmt.arg(args[0], dictionary1.buffer_0.fmt), Fmt.arg(args[1], dictionary1.buffer_0.fmt)] satisfies Argument[];
@@ -319,12 +319,12 @@ function bufferAt<
 >(store: S, N: number | bigint, dictionary1: {
 	"buffer"(arg0: S, N: number | bigint): Associated0;
 	readonly buffer_0: {
-		"fmt"(value: Associated0, formatter: Formatter): unknown;
+		"fmt"(value: Associated0, formatter: FormatterType): unknown;
 	} & {
 		readonly trustedRandomAccess?: boolean | undefined;
 	};
-}, drop0?: (value: S) => void): RustString {
-	let v!: RustString;
+}, drop0?: (value: S) => void): RustStringType {
+	let v!: RustStringType;
 	let v2!: Arguments;
 	const args: [Associated0] = [dictionary1.buffer(store, N)] satisfies [Associated0];
 	const args2: Argument[] = [Fmt.arg(args[0], dictionary1.buffer_0.fmt)] satisfies Argument[];
@@ -345,7 +345,7 @@ function bufferAt<
 export function main(): undefined {
 	const byte: Byte = { 0: 7 } satisfies Byte;
 	let v!: Arguments;
-	const args: [RustString] = [both<Byte, [number, number], number[]>(byte, impl0, impl1)] satisfies [RustString];
+	const args: [RustStringType] = [both<Byte, [number, number], number[]>(byte, impl0, impl1)] satisfies [RustStringType];
 	const args2: Argument[] = [Fmt.arg(args[0], RustString.Display.fmt)] satisfies Argument[];
 	v = Fmt.compose(["", "\n"], args2, [{
 		arg: 0,
@@ -420,7 +420,7 @@ export function main(): undefined {
 	}]);
 	print(v3);
 	let v4!: Arguments;
-	const args7: [RustString, RustString] = [buffers<Bytes, number[]>({ 0: 250 } satisfies Bytes, impl4), buffers<Words, number[]>({ 0: 9 } satisfies Words, impl5)] satisfies [RustString, RustString];
+	const args7: [RustStringType, RustStringType] = [buffers<Bytes, number[]>({ 0: 250 } satisfies Bytes, impl4), buffers<Words, number[]>({ 0: 9 } satisfies Words, impl5)] satisfies [RustStringType, RustStringType];
 	const args8: Argument[] = [Fmt.arg(args7[0], RustString.Display.fmt), Fmt.arg(args7[1], RustString.Display.fmt)] satisfies Argument[];
 	v4 = Fmt.compose([
 		"",
@@ -449,7 +449,7 @@ export function main(): undefined {
 	}]);
 	print(v4);
 	let v5!: Arguments;
-	const args9: [RustString, RustString] = [bufferAt<Bytes, number[]>({ 0: 3 } satisfies Bytes, 1, impl4), bufferAt<Words, number[]>({ 0: 5 } satisfies Words, 4, impl5)] satisfies [RustString, RustString];
+	const args9: [RustStringType, RustStringType] = [bufferAt<Bytes, number[]>({ 0: 3 } satisfies Bytes, 1, impl4), bufferAt<Words, number[]>({ 0: 5 } satisfies Words, 4, impl5)] satisfies [RustStringType, RustStringType];
 	const args10: Argument[] = [Fmt.arg(args9[0], RustString.Display.fmt), Fmt.arg(args9[1], RustString.Display.fmt)] satisfies Argument[];
 	v5 = Fmt.compose([
 		"",
@@ -480,28 +480,44 @@ export function main(): undefined {
 	return;
 }
 export const impl0 = {
-	pack: (arg0: Byte) => {
+	pack: (arg0: Byte): number[] => {
 		return pack(arg0);
 	},
-	width: (arg0: Byte) => {
+	width: (arg0: Byte): number | bigint => {
 		return width<Byte, number[]>(arg0, 4, impl0);
 	},
-	packed_0: Vec.Debug(U8.Debug)
+	packed_0: (Vec.Debug(U8.Debug) satisfies {
+		"fmt"(value: number[], formatter: FormatterType): unknown;
+	} & {
+		readonly trustedRandomAccess?: boolean | undefined;
+	}) as {
+		"fmt"(value: number[], formatter: FormatterType): unknown;
+	} & {
+		readonly trustedRandomAccess?: boolean | undefined;
+	}
 };
 export const impl1 = {
-	pack: (arg0: Byte) => {
+	pack: (arg0: Byte): [number, number] => {
 		return pack2(arg0);
 	},
-	width: (arg0: Byte) => {
+	width: (arg0: Byte): number | bigint => {
 		return width2(arg0);
 	},
-	packed_0: Tuple.Debug<[number, number]>([U8.Debug, U8.Debug])
+	packed_0: (Tuple.Debug<[number, number]>([U8.Debug, U8.Debug]) satisfies {
+		"fmt"(value: [number, number], formatter: FormatterType): unknown;
+	} & {
+		readonly trustedRandomAccess?: boolean | undefined;
+	}) as {
+		"fmt"(value: [number, number], formatter: FormatterType): unknown;
+	} & {
+		readonly trustedRandomAccess?: boolean | undefined;
+	}
 };
 export function impl2(supertrait0: {
 	"pack"(arg0: Byte): number[];
 	"width"(arg0: Byte): number | bigint;
 	readonly packed_0: {
-		"fmt"(value: number[], formatter: Formatter): unknown;
+		"fmt"(value: number[], formatter: FormatterType): unknown;
 	} & {
 		readonly trustedRandomAccess?: boolean | undefined;
 	};
@@ -512,7 +528,7 @@ export function impl2(supertrait0: {
 		"pack"(arg0: Byte): number[];
 		"width"(arg0: Byte): number | bigint;
 		readonly packed_0: {
-			"fmt"(value: number[], formatter: Formatter): unknown;
+			"fmt"(value: number[], formatter: FormatterType): unknown;
 		} & {
 			readonly trustedRandomAccess?: boolean | undefined;
 		};
@@ -520,7 +536,7 @@ export function impl2(supertrait0: {
 	};
 } {
 	const record = {
-		unpack: (arg0: number[]) => {
+		unpack: (arg0: number[]): number => {
 			return unpack(arg0);
 		},
 		packs: supertrait0
@@ -531,7 +547,7 @@ export function impl3(supertrait0: {
 	"pack"(arg0: Byte): [number, number];
 	"width"(arg0: Byte): number | bigint;
 	readonly packed_0: {
-		"fmt"(value: [number, number], formatter: Formatter): unknown;
+		"fmt"(value: [number, number], formatter: FormatterType): unknown;
 	} & {
 		readonly trustedRandomAccess?: boolean | undefined;
 	};
@@ -542,7 +558,7 @@ export function impl3(supertrait0: {
 		"pack"(arg0: Byte): [number, number];
 		"width"(arg0: Byte): number | bigint;
 		readonly packed_0: {
-			"fmt"(value: [number, number], formatter: Formatter): unknown;
+			"fmt"(value: [number, number], formatter: FormatterType): unknown;
 		} & {
 			readonly trustedRandomAccess?: boolean | undefined;
 		};
@@ -550,7 +566,7 @@ export function impl3(supertrait0: {
 	};
 } {
 	const record2 = {
-		unpack: (arg0: [number, number]) => {
+		unpack: (arg0: [number, number]): number => {
 			return unpack2(arg0);
 		},
 		packs: supertrait0
@@ -558,14 +574,30 @@ export function impl3(supertrait0: {
 	return record2;
 }
 export const impl4 = {
-	buffer: (arg0: Bytes, N: number | bigint) => {
+	buffer: (arg0: Bytes, N: number | bigint): number[] => {
 		return buffer(arg0, N);
 	},
-	buffer_0: Vec.Debug(U8.Debug)
+	buffer_0: (Vec.Debug(U8.Debug) satisfies {
+		"fmt"(value: number[], formatter: FormatterType): unknown;
+	} & {
+		readonly trustedRandomAccess?: boolean | undefined;
+	}) as {
+		"fmt"(value: number[], formatter: FormatterType): unknown;
+	} & {
+		readonly trustedRandomAccess?: boolean | undefined;
+	}
 };
 export const impl5 = {
-	buffer: (arg0: Words, N: number | bigint) => {
+	buffer: (arg0: Words, N: number | bigint): number[] => {
 		return buffer2(arg0, N);
 	},
-	buffer_0: Vec.Debug(U16.Debug)
+	buffer_0: (Vec.Debug(U16.Debug) satisfies {
+		"fmt"(value: number[], formatter: FormatterType): unknown;
+	} & {
+		readonly trustedRandomAccess?: boolean | undefined;
+	}) as {
+		"fmt"(value: number[], formatter: FormatterType): unknown;
+	} & {
+		readonly trustedRandomAccess?: boolean | undefined;
+	}
 };

@@ -5,7 +5,7 @@
 // Rust's pointer names the same one in the one process.
 
 import { COPY_KEY } from "../lang/dyn.ts";
-import type { Dyn } from "../lang/index.ts";
+import type { Dyn } from "../lang/dyn.ts";
 import { panic } from "../lang/panic.ts";
 import type { SortLayout } from "../slice/sort/layout.ts";
 import { LocalKey } from "../thread/local.ts";

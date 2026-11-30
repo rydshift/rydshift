@@ -1,9 +1,9 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
 import { I32, U8, U32, Usize, IntegerCrossing, Str, RustString, Fmt, print, Vec, some, unwrapSome, panicArguments, panicLiteral, unwinding, continued, continueUnwinding, Range, ref, Never, Discriminant, BTreeMap, ManuallyDrop, Iter, Location } from "@rydshift/mirror";
-import type { Option, Arguments, Argument, Ref, VecDeque, Poll } from "@rydshift/mirror";
+import type { OptionType, Arguments, Argument, Ref, BTreeMapType, VecDequeType, RustStringType, PollType } from "@rydshift/mirror";
 import { drop as drop_2, Brittle, drop_2 as drop_2_2, drop_4 } from "./kit.ts";
 import type { Loud, Tick } from "./kit.ts";
 const panicSite0 = Location.at("tooling/testground/src/drop_order.rs", 40, 9);
@@ -23,7 +23,7 @@ const panicSite13 = Location.at("tooling/testground/src/drop_order.rs", 238, 5);
 function dropGlue0(value: Tick): void {
 	drop_4(value);
 }
-function dropGlue1(value: Option<Tick>): void {
+function dropGlue1(value: OptionType<Tick>): void {
 	if (value !== null) {
 		dropGlue0(value);
 	}
@@ -122,7 +122,7 @@ function dropGlue8(value: [Tick, Tick]): void {
 		throw continueUnwinding(failure);
 	}
 }
-function dropGlue9(value: [Option<Tick>, Tick]): void {
+function dropGlue9(value: [OptionType<Tick>, Tick]): void {
 	let failure2!: unknown;
 	try {
 		dropGlue1(value[0]);
@@ -138,7 +138,7 @@ function dropGlue9(value: [Option<Tick>, Tick]): void {
 		throw continueUnwinding(failure2);
 	}
 }
-function dropGlue10(value: Poll<[Tick, Tick]>): void {
+function dropGlue10(value: PollType<[Tick, Tick]>): void {
 	if (value.tag === "Ready") {
 		dropGlue8(value[0]);
 	}
@@ -218,7 +218,7 @@ function dropGlue16(value: Brittle[]): void {
 function dropGlue17(value: [number, Brittle]): void {
 	dropGlue13(value[1]);
 }
-function dropGlue18(value: BTreeMap<number, Brittle>): void {
+function dropGlue18(value: BTreeMapType<number, Brittle>): void {
 	Vec.dropEach(BTreeMap.dropOrder(value), (entry) => {
 		dropGlue13(entry[1]);
 	});
@@ -228,7 +228,7 @@ function dropGlue19(value: Tick[]): void {
 		dropGlue0(element);
 	});
 }
-function dropGlue20(value: VecDeque<Tick>): void {
+function dropGlue20(value: VecDequeType<Tick>): void {
 	Vec.dropEach(value, (element) => {
 		dropGlue0(element);
 	});
@@ -245,13 +245,13 @@ type Holder = {
 	readonly tag: "Named";
 	only: Loud;
 };
-const Holder = { names: function(self: Holder): RustString {
+const Holder = { names: function(self: Holder): RustStringType {
 	let matched: boolean = false;
 	let first!: Loud;
 	let second!: Loud;
 	if (!matched && true && self.tag === "Two" && (first = self[0], true) && (second = self[1], true)) {
 		matched = true;
-		let v!: RustString;
+		let v!: RustStringType;
 		let v2!: Arguments;
 		const args: [string, string] = [first[0], second[0]] satisfies [string, string];
 		const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt), Fmt.arg(args[1], Str.Display.fmt)] satisfies Argument[];
@@ -329,8 +329,8 @@ function ticked(left: number, right: number): [Tick, Tick] {
 	}
 	return [held, s] satisfies [Tick, Tick];
 }
-function maybe(value: number): [Option<Tick>, Tick] {
-	const held: Option<Tick> = some({ 0: value } satisfies Tick);
+function maybe(value: number): [OptionType<Tick>, Tick] {
+	const held: OptionType<Tick> = some({ 0: value } satisfies Tick);
 	let s!: Tick;
 	let live = true;
 	{
@@ -354,7 +354,7 @@ function maybe(value: number): [Option<Tick>, Tick] {
 			}
 		}
 	}
-	return [held, s] satisfies [Option<Tick>, Tick];
+	return [held, s] satisfies [OptionType<Tick>, Tick];
 }
 function aggregates(): undefined {
 	const _first: Loud = { 0: "local first" } satisfies Loud;
@@ -511,12 +511,12 @@ function aggregates(): undefined {
 																let unwound5 = false;
 																try {
 																	let v!: Arguments;
-																	const args: [string, string, RustString, RustString] = [
+																	const args: [string, string, RustStringType, RustStringType] = [
 																		pair.left[0],
 																		pair.right[0],
 																		Holder.names(two),
 																		Holder.names(named)
-																	] satisfies [string, string, RustString, RustString];
+																	] satisfies [string, string, RustStringType, RustStringType];
 																	const args2: Argument[] = [
 																		Fmt.arg(args[0], Str.Display.fmt),
 																		Fmt.arg(args[1], Str.Display.fmt),
@@ -994,7 +994,7 @@ function forgotten(): undefined {
 				}
 			]);
 			print(v2);
-			let labels: RustString[] = Vec.made([RustString.from("a")] satisfies RustString[], {
+			let labels: RustStringType[] = Vec.made([RustString.from("a")] satisfies RustStringType[], {
 				size: 24,
 				align: 8,
 				niche: {
@@ -1011,7 +1011,7 @@ function forgotten(): undefined {
 			});
 			Vec.push(labels, RustString.from("b"));
 			let v3!: Arguments;
-			const args5: [RustString[], number | bigint] = [labels, IntegerCrossing.wideHybrid(Vec.len(labels))] satisfies [RustString[], number | bigint];
+			const args5: [RustStringType[], number | bigint] = [labels, IntegerCrossing.wideHybrid(Vec.len(labels))] satisfies [RustStringType[], number | bigint];
 			const args6: Argument[] = [Fmt.arg(args5[0], ManuallyDrop.Debug(Vec.Debug(RustString.Debug)).fmt), Fmt.arg(args5[1], Usize.Display.fmt)] satisfies Argument[];
 			v3 = Fmt.compose([
 				"labels ",
@@ -1232,7 +1232,7 @@ function temporaryParts(): undefined {
 				debugHex: null
 			}]);
 			print(v2);
-			let temporary2!: [Option<Tick>, Tick];
+			let temporary2!: [OptionType<Tick>, Tick];
 			let live2 = false;
 			let moved2 = false;
 			{
@@ -1241,7 +1241,7 @@ function temporaryParts(): undefined {
 					let kept!: Tick;
 					temporary2 = maybe(43);
 					live2 = true;
-					let patternValue: [Option<Tick>, Tick] = temporary2;
+					let patternValue: [OptionType<Tick>, Tick] = temporary2;
 					if (true && true && patternValue[0] !== null && (kept = unwrapSome<Tick>(patternValue[0]), true) && true) {
 						{
 							let unwound2 = false;
@@ -1305,7 +1305,7 @@ function temporaryParts(): undefined {
 					}
 				}
 			}
-			let temporary3!: [Option<Tick>, Tick];
+			let temporary3!: [OptionType<Tick>, Tick];
 			let live3 = false;
 			let moved3 = false;
 			let moved4 = false;
@@ -1314,7 +1314,7 @@ function temporaryParts(): undefined {
 				try {
 					temporary3 = maybe(45);
 					live3 = true;
-					let patternValue2: [Option<Tick>, Tick] = temporary3;
+					let patternValue2: [OptionType<Tick>, Tick] = temporary3;
 					let matched: boolean = false;
 					let left!: Tick;
 					if (!matched && true && true && patternValue2[0] !== null && (left = unwrapSome<Tick>(patternValue2[0]), true) && true) {
@@ -1630,7 +1630,7 @@ function temporaryParts(): undefined {
 														debugHex: null
 													}]);
 													print(v9);
-													let temporary5!: Poll<[Tick, Tick]>;
+													let temporary5!: PollType<[Tick, Tick]>;
 													let live8 = false;
 													let moved8 = false;
 													{
@@ -1661,13 +1661,13 @@ function temporaryParts(): undefined {
 																	}
 																}
 															}
-															const variant: Poll<[Tick, Tick]> = {
+															const variant: PollType<[Tick, Tick]> = {
 																tag: "Ready",
 																0: [held3, s4] satisfies [Tick, Tick]
 															};
 															temporary5 = variant;
 															live8 = true;
-															let patternValue4: Poll<[Tick, Tick]> = temporary5;
+															let patternValue4: PollType<[Tick, Tick]> = temporary5;
 															if (true && patternValue4.tag === "Ready" && true && (ready = patternValue4[0][0], true) && true) {
 																{
 																	let unwound12 = false;
@@ -2033,7 +2033,7 @@ export function panicCaseEntry(): undefined {
 			}
 		}
 	}
-	const _map: BTreeMap<number, Brittle> = BTreeMap.from([
+	const _map: BTreeMapType<number, Brittle> = BTreeMap.from([
 		held2,
 		s2,
 		s3
@@ -2154,7 +2154,7 @@ export function panicCaseCollect(): undefined {
 	}
 }
 export function panicCaseCollectDeque(): undefined {
-	const _values: VecDeque<Tick> = Iter.collectVecDeque(Iter.map(Range.new<number>(18, 21), (name: number): Tick => {
+	const _values: VecDequeType<Tick> = Iter.collectVecDeque(Iter.map(Range.new<number>(18, 21), (name: number): Tick => {
 		if (name === 20) {
 			let v!: Arguments;
 			const args: [number] = [name] satisfies [number];

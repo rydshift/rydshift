@@ -28,16 +28,16 @@ export function sides(): number {
 	return 1;
 }
 export const impl1 = {
-	area: (arg0: Meter) => {
+	area: (arg0: Meter): number => {
 		return area(arg0);
 	},
-	name: (arg0: Meter) => {
+	name: (arg0: Meter): string => {
 		return name(arg0);
 	},
-	sides: () => {
+	sides: (): number => {
 		return sides();
 	},
-	described: (arg0: Meter) => {
+	described: (arg0: Meter): string => {
 		return described<Meter>(arg0, impl1);
 	}
 };

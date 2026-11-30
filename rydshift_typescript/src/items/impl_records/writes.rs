@@ -12,6 +12,8 @@ use crate::js::Param as JsParam;
 use crate::runtime::trait_records::TraitMethod;
 use crate::runtime::{RuntimeType, RuntimeValue};
 
+use super::reads::io_result;
+
 /// What the runtime makes a default of `fmt::Write` or `io::Write` with.
 #[derive(Clone, Copy)]
 enum WriteDefault {
@@ -62,6 +64,18 @@ impl WriteDefault {
             Self::IoAll => "defaultWriteAll",
             Self::IoVectored => "defaultWriteVectored",
             Self::IoAllVectored => "defaultWriteAllVectored",
+        }
+    }
+
+    /// What the default's signature gives.
+    fn output(self) -> Type {
+        match self {
+            Self::Char | Self::Fmt => Type::Std(
+                StdType::Result,
+                vec![Type::Unit, Type::Std(StdType::FmtError, Vec::new())],
+            ),
+            Self::IoAll | Self::IoFmt | Self::IoAllVectored => io_result(Type::Unit),
+            Self::IoVectored => io_result(Type::Int(IntType::Usize)),
         }
     }
 
@@ -132,7 +146,11 @@ impl<'a> TsCodegen<'_, 'a> {
                     self.js.ident(default.operand()),
                 ],
             );
-            properties.push((method.to_string(), self.js.arrow_expr(params, call)));
+            let output = self.compile_type(&default.output());
+            properties.push((
+                method.to_string(),
+                self.js.typed_arrow_expr(&[], params, Some(output), call),
+            ));
         }
         // Rust's default says a writer writes no run of buffers at once.
         let vectored = TraitMethod::IsWriteVectored.as_str();
@@ -144,7 +162,12 @@ impl<'a> TsCodegen<'_, 'a> {
             }];
             properties.push((
                 vectored.to_string(),
-                self.js.arrow_expr(params, self.js.bool(false)),
+                self.js.typed_arrow_expr(
+                    &[],
+                    params,
+                    Some(self.js.ty_boolean()),
+                    self.js.bool(false),
+                ),
             ));
         }
     }

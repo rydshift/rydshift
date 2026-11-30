@@ -1,9 +1,9 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
 import { U8, Usize, IntegerCrossing, Bool, Str, Fmt, print, Vec, some, ok, err, unwrapSome, panicArguments, panicLiteral, unwinding, continued, continueUnwinding, Option, Range, Never, Discriminant, Iter, Location } from "@rydshift/mirror";
-import type { Result, Arguments, Argument, ArrayIter, MapIter } from "@rydshift/mirror";
+import type { OptionType, ResultType, Arguments, Argument, ArrayIter, MapIter, LocationType } from "@rydshift/mirror";
 import { drop, drop_4 } from "./kit.ts";
 import type { Loud, Tick } from "./kit.ts";
 const panicSite0 = Location.at("tooling/testground/src/patterns_owned.rs", 36, 35);
@@ -112,24 +112,24 @@ function dropGlue6(value: Slot): void {
 		}
 	}
 }
-function dropGlue7(value: Result<Loud, Loud>): void {
+function dropGlue7(value: ResultType<Loud, Loud>): void {
 	if (value.ok) {
 		dropGlue0(value.value);
 	} else {
 		dropGlue0(value.error);
 	}
 }
-function dropGlue8(value: Option<Loud>): void {
+function dropGlue8(value: OptionType<Loud>): void {
 	if (value !== null) {
 		dropGlue0(value);
 	}
 }
-function dropGlue9(value: Option<Tick>): void {
+function dropGlue9(value: OptionType<Tick>): void {
 	if (value !== null) {
 		dropGlue1(value);
 	}
 }
-function dropGlue10(value: [Option<Tick>, Option<Tick>]): void {
+function dropGlue10(value: [OptionType<Tick>, OptionType<Tick>]): void {
 	let failure7!: unknown;
 	try {
 		dropGlue9(value[0]);
@@ -145,7 +145,7 @@ function dropGlue10(value: [Option<Tick>, Option<Tick>]): void {
 		throw continueUnwinding(failure7);
 	}
 }
-function dropGlue12(value: [Option<Tick>, Tick]): void {
+function dropGlue12(value: [OptionType<Tick>, Tick]): void {
 	let failure8!: unknown;
 	try {
 		dropGlue9(value[0]);
@@ -161,7 +161,7 @@ function dropGlue12(value: [Option<Tick>, Tick]): void {
 		throw continueUnwinding(failure8);
 	}
 }
-function dropGlue11(value: [Option<Tick>, [Option<Tick>, Tick]]): void {
+function dropGlue11(value: [OptionType<Tick>, [OptionType<Tick>, Tick]]): void {
 	let failure9!: unknown;
 	try {
 		dropGlue9(value[0]);
@@ -826,7 +826,7 @@ function fields(flag: boolean): undefined {
 		}
 	}
 }
-function matches(slot: Option<Loud>, result: Result<Loud, Loud>, full: Slot): undefined {
+function matches(slot: OptionType<Loud>, result: ResultType<Loud, Loud>, full: Slot): undefined {
 	let moved = false;
 	let moved2 = false;
 	let moved3 = false;
@@ -2060,8 +2060,8 @@ function arrays(): undefined {
 													}
 												}
 											}
-											const held14: Option<Tick> = some({ 0: 20 } satisfies Tick);
-											let s20!: Option<Tick>;
+											const held14: OptionType<Tick> = some({ 0: 20 } satisfies Tick);
+											let s20!: OptionType<Tick>;
 											let live20 = true;
 											{
 												let unwound21 = false;
@@ -2084,15 +2084,15 @@ function arrays(): undefined {
 													}
 												}
 											}
-											const held17: [Option<Tick>, Option<Tick>] = [held14, s20] satisfies [Option<Tick>, Option<Tick>];
-											let s23!: [Option<Tick>, Option<Tick>];
-											let s24!: [Option<Tick>, Option<Tick>];
+											const held17: [OptionType<Tick>, OptionType<Tick>] = [held14, s20] satisfies [OptionType<Tick>, OptionType<Tick>];
+											let s23!: [OptionType<Tick>, OptionType<Tick>];
+											let s24!: [OptionType<Tick>, OptionType<Tick>];
 											let live23 = true;
 											{
 												let unwound24 = false;
 												try {
-													const held15: Option<Tick> = null;
-													let s21!: Option<Tick>;
+													const held15: OptionType<Tick> = null;
+													let s21!: OptionType<Tick>;
 													let live21 = true;
 													{
 														let unwound22 = false;
@@ -2115,13 +2115,13 @@ function arrays(): undefined {
 															}
 														}
 													}
-													const held16: [Option<Tick>, Option<Tick>] = [held15, s21] satisfies [Option<Tick>, Option<Tick>];
-													let s22!: [Option<Tick>, Option<Tick>];
+													const held16: [OptionType<Tick>, OptionType<Tick>] = [held15, s21] satisfies [OptionType<Tick>, OptionType<Tick>];
+													let s22!: [OptionType<Tick>, OptionType<Tick>];
 													let live22 = true;
 													{
 														let unwound23 = false;
 														try {
-															s22 = [null, null] satisfies [Option<Tick>, Option<Tick>];
+															s22 = [null, null] satisfies [OptionType<Tick>, OptionType<Tick>];
 															live22 = false;
 														} catch (thrown23) {
 															unwound23 = true;
@@ -2158,18 +2158,18 @@ function arrays(): undefined {
 													}
 												}
 											}
-											const items: [Option<Tick>, Option<Tick>][] = [
+											const items: [OptionType<Tick>, OptionType<Tick>][] = [
 												held17,
 												s23,
 												s24
-											] satisfies [Option<Tick>, Option<Tick>][];
+											] satisfies [OptionType<Tick>, OptionType<Tick>][];
 											let taken = 0;
 											{
 												let unwound27 = false;
 												try {
 													loop: for (const item of items) {
 														taken = taken + 1;
-														const pair2: [Option<Tick>, Option<Tick>] = item;
+														const pair2: [OptionType<Tick>, OptionType<Tick>] = item;
 														let moved11 = false;
 														let moved12 = false;
 														{
@@ -2283,13 +2283,13 @@ function arrays(): undefined {
 													}
 												}
 											}
-											const held19: Option<Tick> = some({ 0: 23 } satisfies Tick);
-											let s26!: [Option<Tick>, Tick];
+											const held19: OptionType<Tick> = some({ 0: 23 } satisfies Tick);
+											let s26!: [OptionType<Tick>, Tick];
 											let live25 = true;
 											{
 												let unwound29 = false;
 												try {
-													const held18: Option<Tick> = some({ 0: 24 } satisfies Tick);
+													const held18: OptionType<Tick> = some({ 0: 24 } satisfies Tick);
 													let s25!: Tick;
 													let live24 = true;
 													{
@@ -2313,7 +2313,7 @@ function arrays(): undefined {
 															}
 														}
 													}
-													s26 = [held18, s25] satisfies [Option<Tick>, Tick];
+													s26 = [held18, s25] satisfies [OptionType<Tick>, Tick];
 													live25 = false;
 												} catch (thrown29) {
 													unwound29 = true;
@@ -2331,7 +2331,7 @@ function arrays(): undefined {
 													}
 												}
 											}
-											const nested: [Option<Tick>, [Option<Tick>, Tick]] = [held19, s26] satisfies [Option<Tick>, [Option<Tick>, Tick]];
+											const nested: [OptionType<Tick>, [OptionType<Tick>, Tick]] = [held19, s26] satisfies [OptionType<Tick>, [OptionType<Tick>, Tick]];
 											let moved13 = false;
 											let moved14 = false;
 											{
@@ -2546,7 +2546,7 @@ function arrays(): undefined {
 		}
 	}
 }
-function loops(): Option<number> {
+function loops(): OptionType<number> {
 	const items: [Tick, Tick][] = ticked(30);
 	let taken = 0;
 	{
@@ -3639,7 +3639,7 @@ function loops(): Option<number> {
 			}
 			const held3: ArrayIter<[Tick, Tick]> = Vec.intoIter<[Tick, Tick]>(ticked(130), dropGlue2);
 			let s5!: {
-				"call"(arg0: [Tick, Tick], caller0?: Location, traitCaller?: Location): Tick;
+				"call"(arg0: [Tick, Tick], caller0?: LocationType, traitCaller?: LocationType): Tick;
 			}["call"];
 			let live7 = true;
 			{
@@ -3903,7 +3903,7 @@ function nothingBound(values: Tick[]): undefined {
 		}
 	}
 }
-function questioned(floor: number): Option<number> {
+function questioned(floor: number): OptionType<number> {
 	let total: number = 0;
 	const items: [Tick, Tick][] = ticked(150);
 	let taken = 0;
@@ -3927,7 +3927,7 @@ function questioned(floor: number): Option<number> {
 						{
 							let unwound = false;
 							try {
-								const try_: Option<number> = U8.checkedSub(left[0], floor);
+								const try_: OptionType<number> = U8.checkedSub(left[0], floor);
 								if (try_ === null) {
 									return null;
 								}
@@ -4792,14 +4792,14 @@ const Tally = {
 export function main(): undefined {
 	fields(true);
 	fields(false);
-	const held3: Option<Loud> = some({ 0: "option" } satisfies Loud);
-	let s3!: Result<Loud, Loud>;
+	const held3: OptionType<Loud> = some({ 0: "option" } satisfies Loud);
+	let s3!: ResultType<Loud, Loud>;
 	let s4!: Slot;
 	let live3 = true;
 	{
 		let unwound3 = false;
 		try {
-			const held2: Result<Loud, Loud> = ok({ 0: "ok" } satisfies Loud);
+			const held2: ResultType<Loud, Loud> = ok({ 0: "ok" } satisfies Loud);
 			let s2!: Slot;
 			let live2 = true;
 			{
@@ -4871,14 +4871,14 @@ export function main(): undefined {
 		}
 	}
 	matches(held3, s3, s4);
-	const held5: Option<Loud> = null;
-	let s6!: Result<Loud, Loud>;
+	const held5: OptionType<Loud> = null;
+	let s6!: ResultType<Loud, Loud>;
 	let s7!: Slot;
 	let live5 = true;
 	{
 		let unwound5 = false;
 		try {
-			const held4: Result<Loud, Loud> = err({ 0: "err" } satisfies Loud);
+			const held4: ResultType<Loud, Loud> = err({ 0: "err" } satisfies Loud);
 			let s5!: Slot;
 			let live4 = true;
 			{
@@ -4923,7 +4923,7 @@ export function main(): undefined {
 	}
 	matches(held5, s6, s7);
 	let inner!: Loud;
-	let patternValue: Option<Loud> = some({ 0: "if let" } satisfies Loud);
+	let patternValue: OptionType<Loud> = some({ 0: "if let" } satisfies Loud);
 	if (true && patternValue !== null && (inner = patternValue, true)) {
 		{
 			let unwound6 = false;
@@ -4958,7 +4958,7 @@ export function main(): undefined {
 	}
 	arrays();
 	let v2!: Arguments;
-	const args3: [Option<number>] = [loops()] satisfies [Option<number>];
+	const args3: [OptionType<number>] = [loops()] satisfies [OptionType<number>];
 	const args4: Argument[] = [Fmt.arg(args3[0], Option.Debug(U8.Debug).fmt)] satisfies Argument[];
 	v2 = Fmt.compose(["loops ", "\n"], args4, [{
 		arg: 0,
@@ -4973,7 +4973,7 @@ export function main(): undefined {
 	}]);
 	print(v2);
 	let v3!: Arguments;
-	const args5: [Option<number>, Option<number>] = [questioned(151), questioned(150)] satisfies [Option<number>, Option<number>];
+	const args5: [OptionType<number>, OptionType<number>] = [questioned(151), questioned(150)] satisfies [OptionType<number>, OptionType<number>];
 	const args6: Argument[] = [Fmt.arg(args5[0], Option.Debug(U8.Debug).fmt), Fmt.arg(args5[1], Option.Debug(U8.Debug).fmt)] satisfies Argument[];
 	v3 = Fmt.compose([
 		"questioned ",
@@ -5379,7 +5379,7 @@ export function main(): undefined {
 	}]);
 	print(v6);
 	const closure: {
-		"call"(arg0: [Tick, Tick], arg1: Tick, caller0?: Location, traitCaller?: Location): undefined;
+		"call"(arg0: [Tick, Tick], arg1: Tick, caller0?: LocationType, traitCaller?: LocationType): undefined;
 	}["call"] = (parameter: [Tick, Tick], last: Tick): undefined => {
 		let moved2 = false;
 		moved2 = true;

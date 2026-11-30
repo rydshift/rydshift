@@ -12,7 +12,7 @@ import type { FmtResult, Formatter } from "../../fmt/fmt.ts";
 import { sliceIter } from "../../iter/debug.ts";
 import type { ArrayIter } from "../../iter/iter.ts";
 import type { Debug } from "../../lang/traits.ts";
-import type { Option } from "../../option/index.ts";
+import type { Option } from "../../option/option.ts";
 import { Debug as DebugOption, some } from "../../option/option.ts";
 import { DebugBTreeSet } from "./btree-set.ts";
 import type { Difference, Intersection, Merge, SymmetricDifference, Union } from "./operations.ts";

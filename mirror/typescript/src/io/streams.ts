@@ -9,7 +9,7 @@ import { FORMATTED, panic } from "../lang/panic.ts";
 import { stdAt } from "../lang/std-site.ts";
 import { PRINT_FORMATTER_ERROR, PRINT_STDERR, PRINT_STDOUT } from "../lang/std-locations.ts";
 import type { Location } from "../lang/location.ts";
-import type { Result } from "../result/index.ts";
+import type { Result } from "../result/result.ts";
 import { ok } from "../result/result.ts";
 import { arrayOf, length } from "../vec/indexing.ts";
 import { Display as DisplayIoError, type IoError } from "./error.ts";

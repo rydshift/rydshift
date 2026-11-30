@@ -1,7 +1,7 @@
 // `char::escape_default` and `char::escape_unicode`, and text's escapes made of each `char`'s:
 // what each writes, which its `Display` writes of what it has left, and its `Debug`, as Rust's.
 import { debugStruct, debugTuple, fieldDebugStruct, fieldDebugTuple, finishDebugStruct, finishDebugTuple } from "../fmt/builders.ts";
-import { failed, type Formatter, OK_UNIT, writeChar, writeStrFormatter } from "../fmt/fmt.ts";
+import { failed, type FmtResult, type Formatter, OK_UNIT, writeChar, writeStrFormatter } from "../fmt/fmt.ts";
 import { flatMap } from "../iter/adapters.ts";
 import { chars as debugChars, flatMap as flatMapDebug } from "../iter/debug.ts";
 import { ArrayIter, type FlatMapIter, type Iter, TextIter } from "../iter/iter.ts";
@@ -49,7 +49,7 @@ function left(escape: ArrayIter<string>): string {
 
 /** `char::EscapeDefault`'s and `char::EscapeUnicode`'s `Display`: what it has left, unpadded. */
 export const DisplayCharEscape = {
-  fmt: (escape: ArrayIter<string>, formatter: Formatter) => writeStrFormatter(formatter, left(escape)),
+  fmt: (escape: ArrayIter<string>, formatter: Formatter): FmtResult => writeStrFormatter(formatter, left(escape)),
 } satisfies Display<ArrayIter<string>>;
 
 /** `name(EscapeIterInner('..'))`: what the escape has left, quoted. */
@@ -61,9 +61,9 @@ function debugCharEscape(name: string): Debug<ArrayIter<string>> {
   return { fmt: (escape, formatter) => finishDebugTuple(fieldDebugTuple(debugTuple(formatter, name), escape, inner)) };
 }
 
-export const DebugCharEscapeDefault = debugCharEscape("EscapeDefault");
+export const DebugCharEscapeDefault: Debug<ArrayIter<string>> = debugCharEscape("EscapeDefault");
 
-export const DebugCharEscapeUnicode = debugCharEscape("EscapeUnicode");
+export const DebugCharEscapeUnicode: Debug<ArrayIter<string>> = debugCharEscape("EscapeUnicode");
 
 /** An escape of text: each of its characters' escapes in turn. */
 export type TextEscape = FlatMapIter<string, Iterable<string>, string>;
@@ -110,8 +110,8 @@ function debugTextEscape(name: string, inner: Debug<ArrayIter<string>>): Debug<T
   };
 }
 
-export const DebugTextEscapeDefault = debugTextEscape("EscapeDefault", DebugCharEscapeDefault);
+export const DebugTextEscapeDefault: Debug<TextEscape> = debugTextEscape("EscapeDefault", DebugCharEscapeDefault);
 
-export const DebugTextEscapeUnicode = debugTextEscape("EscapeUnicode", DebugCharEscapeUnicode);
+export const DebugTextEscapeUnicode: Debug<TextEscape> = debugTextEscape("EscapeUnicode", DebugCharEscapeUnicode);
 
-export const DebugStrEscapeDebug = debugTextEscape("EscapeDebug", DebugEscapeDebug);
+export const DebugStrEscapeDebug: Debug<TextEscape> = debugTextEscape("EscapeDebug", DebugEscapeDebug);

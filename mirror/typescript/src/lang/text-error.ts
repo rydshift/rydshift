@@ -5,7 +5,7 @@ import { registerObject } from "../island/registered.ts";
 import { text } from "../island/wire.ts";
 import { DebugStr, DisplayStr } from "../str/records.ts";
 import { COPY_KEY, type ErrorVtable } from "./dyn.ts";
-import type { Dyn } from "./index.ts";
+import type { Dyn } from "./dyn.ts";
 import type { SortLayout } from "../slice/sort/layout.ts";
 
 /** The key every text error's vtable carries. */

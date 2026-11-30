@@ -1,4 +1,4 @@
-import type { Option as OptionType } from "../option/index.ts";
+import type { Option as OptionType } from "../option/option.ts";
 import { some, unwrapSome } from "../option/option.ts";
 import { ref, type Ref } from "../lang/ref.ts";
 import { Hasher, writeIsize as writeIsizeHasher } from "../hash/hash.ts";
@@ -33,8 +33,9 @@ import {
 	fieldDebugTuple,
 	finishDebugTuple,
 } from "../fmt/builders.ts";
-import type { Result } from "./index.ts";
 import { empty, of, once } from "../iter/sources.ts";
+
+export type Result<T, E> = { readonly ok: true; readonly value: T } | { readonly ok: false; readonly error: E };
 
 function rendered<T>(value: T, record: Debug<T>): string { const formatter = new Formatter(); record.fmt(value, formatter); return toStringFormatter(formatter); }
 

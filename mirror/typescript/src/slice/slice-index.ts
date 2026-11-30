@@ -3,7 +3,7 @@
 // index that reaches nothing whole of it.
 
 import type { Location } from "../lang/location.ts";
-import type { Option } from "../option/index.ts";
+import type { Option } from "../option/option.ts";
 
 /** `SliceIndex<C>` of `I`, whose `Output` is `O` borrowed and `L` lent; the slice borrowed is
  * `C`, and lent `M`. */

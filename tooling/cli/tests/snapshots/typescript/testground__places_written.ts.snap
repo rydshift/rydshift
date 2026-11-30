@@ -3,7 +3,7 @@ source: tooling/cli/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
 import { I32, U8, U32, Usize, IntegerCrossing, Str, RustString, Fmt, Dyn, print, Island, Vec, Mem, panicArguments, unwinding, Range, ref, RefRecord, deref, Discriminant, HashMap, BTreeMap, Location } from "@rydshift/mirror";
-import type { DynBound, Arguments, Argument, Ref, SliceMut, RandomState } from "@rydshift/mirror";
+import type { DynType, DynBound, Arguments, Argument, Ref, SliceMut, HashMapType, BTreeMapType, RustStringType, RandomStateType, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/testground/src/places_written.rs", 11, 5);
 const panicSite1 = Location.at("tooling/testground/src/places_written.rs", 16, 11);
 const panicSite2 = Location.at("tooling/testground/src/places_written.rs", 17, 11);
@@ -213,7 +213,7 @@ function indexed(): undefined {
 		debugHex: null
 	}]);
 	print(v4);
-	let names: RustString[] = Vec.made([RustString.from("ann"), RustString.from("bob")] satisfies RustString[], {
+	let names: RustStringType[] = Vec.made([RustString.from("ann"), RustString.from("bob")] satisfies RustStringType[], {
 		size: 24,
 		align: 8,
 		niche: {
@@ -228,12 +228,12 @@ function indexed(): undefined {
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
-	const value: RustString = RustString.from("cy");
+	const value: RustStringType = RustString.from("cy");
 	Vec.indexMut(names, 1, panicSite13).v = value;
-	const string_: Ref<RustString> = Vec.indexMut(names, 0, panicSite14);
+	const string_: Ref<RustStringType> = Vec.indexMut(names, 0, panicSite14);
 	string_.v = RustString.push(string_.v, "e");
 	let v5!: Arguments;
-	const args9: [RustString[]] = [names] satisfies [RustString[]];
+	const args9: [RustStringType[]] = [names] satisfies [RustStringType[]];
 	const args10: Argument[] = [Fmt.arg(args9[0], Vec.Debug(RustString.Debug).fmt)] satisfies Argument[];
 	v5 = Fmt.compose(["names = ", "\n"], args10, [{
 		arg: 0,
@@ -403,7 +403,7 @@ export function panicCaseNestedStorePastTheEnd(): undefined {
 	return;
 }
 export function panicCaseEmptyVecStore(): undefined {
-	let values: RustString[] = Vec.made(Vec.new(), {
+	let values: RustStringType[] = Vec.made(Vec.new(), {
 		size: 24,
 		align: 8,
 		niche: {
@@ -417,11 +417,11 @@ export function panicCaseEmptyVecStore(): undefined {
 		name: "alloc::string::String",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	}) satisfies RustString[];
-	const value: RustString = RustString.from("first");
+	}) satisfies RustStringType[];
+	const value: RustStringType = RustString.from("first");
 	Vec.indexMut(values, 0, panicSite22).v = value;
 	let v!: Arguments;
-	const args: [RustString[]] = [values] satisfies [RustString[]];
+	const args: [RustStringType[]] = [values] satisfies [RustStringType[]];
 	const args2: Argument[] = [Fmt.arg(args[0], Vec.Debug(RustString.Debug).fmt)] satisfies Argument[];
 	v = Fmt.compose(["unreachable ", "\n"], args2, [{
 		arg: 0,
@@ -497,9 +497,9 @@ function memoryParameter(value: Ref<number>): [number, number] {
 function firstOf<T>(values: T[] | SliceMut<T>, dictionary1: {
 	readonly clone: (value: T) => T;
 }, dictionary2: {
-	readonly clone: (value: T, at?: Location) => T;
+	readonly clone: (value: T, at?: LocationType) => T;
 } & {
-	"cloneFrom"?(target: T | Ref<T>, source: T, at?: Location): undefined;
+	"cloneFrom"?(target: T | Ref<T>, source: T, at?: LocationType): undefined;
 }): T {
 	return dictionary1.clone(Vec.index(values, IntegerCrossing.narrowHybrid(0), panicSite30));
 }
@@ -577,7 +577,7 @@ export function add(self: Number_, by: number): undefined {
 export function get(self: Number_): number {
 	return self[0];
 }
-function changeObject(value: Dyn<{
+function changeObject(value: DynType<{
 	"add"(arg0: unknown, arg1: number): undefined;
 	"get"(arg0: unknown): number;
 } & {
@@ -590,7 +590,7 @@ function changeObject(value: Dyn<{
 	readonly [Dyn.COPY_KEY]?: string;
 	readonly [Dyn.PLACED]?: boolean;
 }>): undefined {
-	const dyn: Dyn<{
+	const dyn: DynType<{
 		"add"(arg0: unknown, arg1: number): undefined;
 		"get"(arg0: unknown): number;
 	} & {
@@ -612,7 +612,7 @@ function changeSlice(values: number[] | SliceMut<number>): undefined {
 	return;
 }
 function callClosure(callback: Ref<{
-	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>): number {
 	return callback.v(6, Location.stdAt(stdSite1), Location.stdAt(stdSite1));
 }
@@ -623,14 +623,14 @@ function plusTwo(value: number): number {
 	return I32.add(value, 2, panicSite34);
 }
 function changeFunction(function_: Ref<{
-	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>): undefined {
 	function_.v = plusTwo;
 	return;
 }
-function changeRuntimeObjects(values: number[], text: Ref<RustString>, map: HashMap<number, number, RandomState>): undefined {
+function changeRuntimeObjects(values: number[], text: Ref<RustStringType>, map: HashMapType<number, number, RandomStateType>): undefined {
 	Vec.push(values, 8);
-	const string_: Ref<RustString> = text;
+	const string_: Ref<RustStringType> = text;
 	string_.v = RustString.push(string_.v, "!");
 	HashMap.insert(map, 9, 10);
 	return;
@@ -833,7 +833,7 @@ function inout(): undefined {
 		right: 8
 	} satisfies Pair;
 	let swapCaptured: {
-		"call"(caller0?: Location, traitCaller?: Location): undefined;
+		"call"(caller0?: LocationType, traitCaller?: LocationType): undefined;
 	}["call"] = (): undefined => {
 		const place5: Pair = captured;
 		const s2: Ref<number> = ref(() => {
@@ -851,21 +851,21 @@ function inout(): undefined {
 	ref(() => {
 		return swapCaptured;
 	}, (value7: {
-		"call"(caller0?: Location, traitCaller?: Location): undefined;
+		"call"(caller0?: LocationType, traitCaller?: LocationType): undefined;
 	}["call"]) => {
 		swapCaptured = value7;
 	}).v();
 	ref(() => {
 		return swapCaptured;
 	}, (value8: {
-		"call"(caller0?: Location, traitCaller?: Location): undefined;
+		"call"(caller0?: LocationType, traitCaller?: LocationType): undefined;
 	}["call"]) => {
 		swapCaptured = value8;
 	}).v();
 	ref(() => {
 		return swapCaptured;
 	}, (value9: {
-		"call"(caller0?: Location, traitCaller?: Location): undefined;
+		"call"(caller0?: LocationType, traitCaller?: LocationType): undefined;
 	}["call"]) => {
 		swapCaptured = value9;
 	}).v();
@@ -1315,7 +1315,7 @@ function inout(): undefined {
 	print(v11);
 	let closureTotal: number = 18;
 	let closure: {
-		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"] = (by: number): number => {
 		closureTotal = I32.add(closureTotal, by, panicSite52);
 		return closureTotal;
@@ -1323,7 +1323,7 @@ function inout(): undefined {
 	const closureResult: number = callClosure(ref(() => {
 		return closure;
 	}, (value22: {
-		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]) => {
 		closure = value22;
 	}));
@@ -1357,12 +1357,12 @@ function inout(): undefined {
 	}]);
 	print(v12);
 	let function_: {
-		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"] = plusOne;
 	changeFunction(ref(() => {
 		return function_;
 	}, (value23: {
-		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]) => {
 		function_ = value23;
 	}));
@@ -1390,8 +1390,8 @@ function inout(): undefined {
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
-	let runtimeText: RustString = RustString.from("runtime");
-	let runtimeMap: HashMap<number, number, RandomState> = HashMap.new(I32.Hash, {
+	let runtimeText: RustStringType = RustString.from("runtime");
+	let runtimeMap: HashMapType<number, number, RandomStateType> = HashMap.new(I32.Hash, {
 		...I32.PartialEq,
 		isEq: true
 	}, {
@@ -1402,18 +1402,18 @@ function inout(): undefined {
 		name: "(i32, i32)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	}, HashMap.WIDE) satisfies HashMap<number, number, RandomState>;
+	}, HashMap.WIDE) satisfies HashMapType<number, number, RandomStateType>;
 	changeRuntimeObjects(runtimeValues, ref(() => {
 		return runtimeText;
-	}, (value24: RustString) => {
+	}, (value24: RustStringType) => {
 		runtimeText = value24;
 	}), runtimeMap);
 	let v14!: Arguments;
-	const args27: [number, RustString, number] = [
+	const args27: [number, RustStringType, number] = [
 		Vec.index(runtimeValues, 1, panicSite53),
 		runtimeText,
 		HashMap.index(runtimeMap, 9, panicSite54)
-	] satisfies [number, RustString, number];
+	] satisfies [number, RustStringType, number];
 	const args28: Argument[] = [
 		Fmt.arg(args27[0], I32.Display.fmt),
 		Fmt.arg(args27[1], RustString.Display.fmt),
@@ -1499,7 +1499,7 @@ function inout(): undefined {
 		adjusted = value28;
 	}), impl2);
 	const vt2 = impl2;
-	const object_: Dyn<{
+	const object_: DynType<{
 		"adjust"(arg0: unknown, arg1: Ref<number>): undefined;
 		"adjustTwice"(arg0: unknown, arg1: Ref<number>): undefined;
 	} & {
@@ -1527,7 +1527,7 @@ function inout(): undefined {
 			Adjust: vt2
 		}
 	};
-	const dyn: Dyn<{
+	const dyn: DynType<{
 		"adjust"(arg0: unknown, arg1: Ref<number>): undefined;
 		"adjustTwice"(arg0: unknown, arg1: Ref<number>): undefined;
 	} & {
@@ -1698,7 +1698,7 @@ function records(): undefined {
 		debugHex: null
 	}]);
 	print(v2);
-	let ordered: BTreeMap<string, number> = BTreeMap.new(Str.Ord) satisfies BTreeMap<string, number>;
+	let ordered: BTreeMapType<string, number> = BTreeMap.new(Str.Ord) satisfies BTreeMapType<string, number>;
 	let v3!: Arguments;
 	const args5: [Ref<number>] = [BTreeMap.orInsert(BTreeMap.entry(ordered, "b"), 7)] satisfies [Ref<number>];
 	const args6: Argument[] = [Fmt.arg(args5[0], RustString.unspecialized(RefRecord.fmt(I32.Display)).fmt)] satisfies Argument[];
@@ -1714,16 +1714,16 @@ function records(): undefined {
 		debugHex: null
 	}]);
 	print(v3);
-	let text: RustString = RustString.from("a");
-	const borrowed: Ref<RustString> = ref(() => {
+	let text: RustStringType = RustString.from("a");
+	const borrowed: Ref<RustStringType> = ref(() => {
 		return text;
-	}, (value3: RustString) => {
+	}, (value3: RustStringType) => {
 		text = value3;
 	});
-	const string_: Ref<RustString> = borrowed;
+	const string_: Ref<RustStringType> = borrowed;
 	string_.v = RustString.push(string_.v, "b");
 	let v4!: Arguments;
-	const args7: [number | bigint, Ref<RustString>] = [IntegerCrossing.wideHybrid(RustString.len(borrowed.v)), borrowed] satisfies [number | bigint, Ref<RustString>];
+	const args7: [number | bigint, Ref<RustStringType>] = [IntegerCrossing.wideHybrid(RustString.len(borrowed.v)), borrowed] satisfies [number | bigint, Ref<RustStringType>];
 	const args8: Argument[] = [Fmt.arg(args7[1], RustString.unspecialized(RefRecord.fmt(RustString.Display)).fmt), Fmt.arg(args7[0], Usize.Display.fmt)] satisfies Argument[];
 	v4 = Fmt.compose([
 		"",
@@ -1812,15 +1812,15 @@ function views(): undefined {
 		debugHex: null
 	}]);
 	print(v2);
-	let text: RustString = RustString.from("ab");
-	let lentText: Ref<RustString> = ref(() => {
+	let text: RustStringType = RustString.from("ab");
+	let lentText: Ref<RustStringType> = ref(() => {
 		return text;
-	}, (value3: RustString) => {
+	}, (value3: RustStringType) => {
 		text = value3;
 	});
 	const view: Ref<string> = RustString.lentStr(ref(() => {
 		return lentText;
-	}, (value4: Ref<RustString>) => {
+	}, (value4: Ref<RustStringType>) => {
 		lentText = value4;
 	}).v);
 	let v3!: Arguments;
@@ -1853,7 +1853,7 @@ function views(): undefined {
 	}]);
 	print(v3);
 	let v4!: Arguments;
-	const args7: [RustString] = [text] satisfies [RustString];
+	const args7: [RustStringType] = [text] satisfies [RustStringType];
 	const args8: Argument[] = [Fmt.arg(args7[0], RustString.Display.fmt)] satisfies Argument[];
 	v4 = Fmt.compose(["", "\n"], args8, [{
 		arg: 0,
@@ -1878,18 +1878,18 @@ export function main(): undefined {
 }
 export const impl0 = {};
 export const impl1 = {
-	add: (arg0: Number_ | Ref<Number_>, arg1: number) => {
+	add: (arg0: Number_ | Ref<Number_>, arg1: number): undefined => {
 		return add(deref(arg0), arg1);
 	},
-	get: (arg0: Number_) => {
+	get: (arg0: Number_): number => {
 		return get(arg0);
 	}
 };
 export const impl2 = {
-	adjust: (arg0: Doubling, arg1: Ref<number>) => {
+	adjust: (arg0: Doubling, arg1: Ref<number>): undefined => {
 		return adjust(arg0, arg1);
 	},
-	adjustTwice: (arg0: Doubling, arg1: Ref<number>) => {
+	adjustTwice: (arg0: Doubling, arg1: Ref<number>): undefined => {
 		return adjustTwice<Doubling>(arg0, arg1, impl2);
 	}
 };

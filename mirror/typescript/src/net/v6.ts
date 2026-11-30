@@ -1,7 +1,7 @@
 // `net::Ipv6Addr`, held as its 128 bits in network order: a bigint whose most significant 16
 // bits are the address's first segment.
 
-import type { Option } from "../option/index.ts";
+import type { Option } from "../option/option.ts";
 import { textV4 } from "./v4.ts";
 import type { Ipv4Addr } from "./v4.ts";
 import type { IpAddr } from "./ip.ts";

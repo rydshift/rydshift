@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import type { Result } from "../src/result/index.ts";
+import type { ResultType } from "../src/result/index.ts";
 import { I32 } from "../src/index.ts";
 import { collectOptionVec, collectResultVec } from "../src/iter/collect.ts";
 import { cmp, eq, isSorted, partialCmp } from "../src/iter/compare.ts";
@@ -79,7 +79,7 @@ describe("Iter comparisons and fallible collection that own their items", () => 
     expect(collectOptionVec(source, (value) => dropped.push(`gathered ${value}`))).toBe(null);
     expect(dropped).toEqual(["rest 4", "gathered 1", "gathered 2"]);
     dropped.length = 0;
-    const results: Result<number, string>[] = [
+    const results: ResultType<number, string>[] = [
       { ok: true, value: 1 },
       { ok: false, error: "bad" },
       { ok: true, value: 3 },

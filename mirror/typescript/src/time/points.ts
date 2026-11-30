@@ -2,13 +2,14 @@ import type { Clone, Debug, Display } from "../lang/traits.ts";
 import { LITERAL, panic } from "../lang/panic.ts";
 import type { Location } from "../lang/location.ts";
 import { err, ok } from "../result/result.ts";
-import type { Result } from "../result/index.ts";
+import type { Result } from "../result/result.ts";
 import {
 	Duration,
 	I64_MAX_NANOS,
 	I64_MIN_NANOS,
 	NANOS_PER_MILLI,
 	NANOS_PER_SECOND,
+	type TimeRecords,
 	timeRecords,
 	DebugDuration,
 	ZERO as ZERODuration,
@@ -39,7 +40,7 @@ export class Instant {
   }
 }
 
-export const recordsInstant = timeRecords((value: Instant) => value.ticks);
+export const recordsInstant: TimeRecords<Instant> = timeRecords((value: Instant) => value.ticks);
 
 export const CloneInstant = recordsInstant.Clone;
 
@@ -153,7 +154,7 @@ export class SystemTime {
   }
 }
 
-export const recordsSystemTime = timeRecords((value: SystemTime) => value.unixNanos);
+export const recordsSystemTime: TimeRecords<SystemTime> = timeRecords((value: SystemTime) => value.unixNanos);
 
 export const UNIX_EPOCH = new SystemTime(0n);
 

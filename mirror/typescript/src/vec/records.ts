@@ -11,7 +11,7 @@ import type {
 } from "../lang/traits.ts";
 import type { Formatter } from "../fmt/fmt.ts";
 import type { Hasher } from "../hash/hash.ts";
-import type { Ordering } from "../cmp/index.ts";
+import type { Ordering } from "../cmp/cmp.ts";
 import { checked } from "./indexing.ts";
 import { debugList as debugListFormatter, entriesDebugList, finishDebugList } from "../fmt/builders.ts";
 import { writeLengthPrefix as writeLengthPrefixHasher } from "../hash/hash.ts";

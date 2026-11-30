@@ -40,7 +40,7 @@ import { make as makeDiscriminant } from "../src/mem/discriminant/discriminant.t
 import { I8, U128, Usize } from "../src/num/integer/index.ts";
 import { dynObject } from "../src/island/registered.ts";
 import type { ErrorVtable } from "../src/lang/dyn.ts";
-import type { Dyn } from "../src/lang/index.ts";
+import type { DynType } from "../src/lang/index.ts";
 import { textError, textErrorLayout } from "../src/lang/text-error.ts";
 
 const NumberHash: Hash<number> = {
@@ -185,7 +185,7 @@ describe("a text error a worker's message copies", () => {
   it("keeps the layout of the `String` it holds, as the registry restores it", () => {
     textErrorLayout(STRING_LAYOUT);
     const error = textError("broken", STRING_LAYOUT);
-    const wire = dynObject<Dyn<ErrorVtable>>();
+    const wire = dynObject<DynType<ErrorVtable>>();
     const copy = copied(wire, wire, error);
     expect(copy.data).toBe("broken");
     expect(copy.layout).toStrictEqual(STRING_LAYOUT);

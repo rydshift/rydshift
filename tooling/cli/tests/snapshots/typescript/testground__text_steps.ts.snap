@@ -1,9 +1,9 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
 import { Isize, U8, U16, U32, Usize, IntegerCrossing, Char, Str, RustString, Fmt, Closure, print, Vec, panicLiteral, Option, Result, Tuple, DecodeUtf16Error, Utf8Chunk, Discriminant, Iter, IterDebug, Location } from "@rydshift/mirror";
-import type { Arguments, Argument, SliceMut, ArrayIter, RepeatWith, EncodeUtf16, Utf8Chunks, MapIter, FlatMapIter } from "@rydshift/mirror";
+import type { OptionType, ResultType, Arguments, Argument, DecodeUtf16ErrorType, Utf8ChunkType, SliceMut, RustStringType, ArrayIter, RepeatWith, EncodeUtf16, Utf8Chunks, MapIter, FlatMapIter, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/testground/src/text_steps.rs", 48, 59);
 const panicSite1 = Location.at("tooling/testground/src/text_steps.rs", 73, 9);
 const panicSite2 = Location.at("tooling/testground/src/text_steps.rs", 74, 9);
@@ -35,14 +35,14 @@ function utf16(): undefined {
 	print(v);
 	let encoded: EncodeUtf16 = Str.encodeUtf16("x😀");
 	let v2!: Arguments;
-	const args3: [Option<number>, [number | bigint, Option<number | bigint>]] = [Iter.next(encoded), IntegerCrossing.pair(Iter.sizeHint(encoded), (crossed) => {
+	const args3: [OptionType<number>, [number | bigint, OptionType<number | bigint>]] = [Iter.next(encoded), IntegerCrossing.pair(Iter.sizeHint(encoded), (crossed) => {
 		return IntegerCrossing.wideHybrid(crossed);
 	}, (crossed2) => {
 		return Option.map(crossed2, (crossed3) => {
 			return IntegerCrossing.wideHybrid(crossed3);
 		});
-	})] satisfies [Option<number>, [number | bigint, Option<number | bigint>]];
-	const args4: Argument[] = [Fmt.arg(args3[0], Option.Debug(U16.Debug).fmt), Fmt.arg(args3[1], Tuple.Debug<[number | bigint, Option<number | bigint>]>([Usize.Debug, Option.Debug(Usize.Debug)]).fmt)] satisfies Argument[];
+	})] satisfies [OptionType<number>, [number | bigint, OptionType<number | bigint>]];
+	const args4: Argument[] = [Fmt.arg(args3[0], Option.Debug(U16.Debug).fmt), Fmt.arg(args3[1], Tuple.Debug<[number | bigint, OptionType<number | bigint>]>([Usize.Debug, Option.Debug(Usize.Debug)]).fmt)] satisfies Argument[];
 	v2 = Fmt.compose([
 		"",
 		" ",
@@ -84,7 +84,7 @@ function utf16(): undefined {
 		debugHex: null
 	}]);
 	print(v3);
-	const decoded: Result<string, DecodeUtf16Error>[] = Iter.collectVec(Char.decodeUtf16({
+	const decoded: ResultType<string, DecodeUtf16ErrorType>[] = Iter.collectVec(Char.decodeUtf16({
 		intoIter: (value: MapIter<number, number>) => {
 			return value;
 		},
@@ -124,7 +124,7 @@ function utf16(): undefined {
 		}], Isize.Debug, Isize.Hash)
 	});
 	let v4!: Arguments;
-	const args7: [Result<string, DecodeUtf16Error>[]] = [decoded] satisfies [Result<string, DecodeUtf16Error>[]];
+	const args7: [ResultType<string, DecodeUtf16ErrorType>[]] = [decoded] satisfies [ResultType<string, DecodeUtf16ErrorType>[]];
 	const args8: Argument[] = [Fmt.arg(args7[0], Vec.Debug(Result.Debug(Char.Debug, DecodeUtf16Error.Debug)).fmt)] satisfies Argument[];
 	v4 = Fmt.compose(["", "\n"], args8, [{
 		arg: 0,
@@ -162,7 +162,7 @@ function utf16(): undefined {
 			}
 		}
 	}.intoIter(broken.slice()))) {
-		const item2: Result<string, DecodeUtf16Error> = item;
+		const item2: ResultType<string, DecodeUtf16ErrorType> = item;
 		let matched: boolean = false;
 		let character!: string;
 		if (!matched && true && item2.ok && (character = item2.value, true)) {
@@ -183,11 +183,11 @@ function utf16(): undefined {
 			}]);
 			print(v5);
 		}
-		let error!: DecodeUtf16Error;
+		let error!: DecodeUtf16ErrorType;
 		if (!matched && true && !item2.ok && (error = item2.error, true)) {
 			matched = true;
 			let v6!: Arguments;
-			const args11: [number, DecodeUtf16Error] = [DecodeUtf16Error.unpairedSurrogate(error), error] satisfies [number, DecodeUtf16Error];
+			const args11: [number, DecodeUtf16ErrorType] = [DecodeUtf16Error.unpairedSurrogate(error), error] satisfies [number, DecodeUtf16ErrorType];
 			const args12: Argument[] = [
 				Fmt.arg(args11[0], U16.Display.fmt),
 				Fmt.arg(args11[1], DecodeUtf16Error.Display.fmt),
@@ -240,7 +240,7 @@ function utf16(): undefined {
 		}
 	}
 	let v7!: Arguments;
-	const args13: [RustString] = [RustString.collectChars(Iter.map(Char.decodeUtf16({
+	const args13: [RustStringType] = [RustString.collectChars(Iter.map(Char.decodeUtf16({
 		intoIter: (value: number[]) => {
 			return Vec.intoIter<number>(value, void 0, "positional");
 		},
@@ -258,9 +258,9 @@ function utf16(): undefined {
 				});
 			}
 		}
-	}.intoIter(broken.slice())), (item3: Result<string, DecodeUtf16Error>): string => {
+	}.intoIter(broken.slice())), (item3: ResultType<string, DecodeUtf16ErrorType>): string => {
 		return Result.unwrapOr(item3, "�");
-	}))] satisfies [RustString];
+	}))] satisfies [RustStringType];
 	const args14: Argument[] = [Fmt.arg(args13[0], RustString.Debug.fmt)] satisfies Argument[];
 	v7 = Fmt.compose(["", "\n"], args14, [{
 		arg: 0,
@@ -330,9 +330,9 @@ function escapes(): undefined {
 	]);
 	print(v);
 	let escape: ArrayIter<string> = Char.escapeDefault("	");
-	const first: Option<string> = Iter.next(escape);
+	const first: OptionType<string> = Iter.next(escape);
 	let v2!: Arguments;
-	const args3: [Option<string>, ArrayIter<string>] = [first, escape] satisfies [Option<string>, ArrayIter<string>];
+	const args3: [OptionType<string>, ArrayIter<string>] = [first, escape] satisfies [OptionType<string>, ArrayIter<string>];
 	const args4: Argument[] = [
 		Fmt.arg(args3[0], Option.Debug(Char.Debug).fmt),
 		Fmt.arg(args3[1], IterDebug.charEscapeDefault.fmt),
@@ -442,7 +442,7 @@ function escapes(): undefined {
 	print(v6);
 	let stepped: FlatMapIter<string, Iterable<string>, string> = Str.escapeDefault(text);
 	let v7!: Arguments;
-	const args13: [Option<string>, number | bigint] = [Iter.next(stepped), IntegerCrossing.wideHybrid(Iter.count(Str.cloneTextEscape().clone(stepped), void 0, panicSite0))] satisfies [Option<string>, number | bigint];
+	const args13: [OptionType<string>, number | bigint] = [Iter.next(stepped), IntegerCrossing.wideHybrid(Iter.count(Str.cloneTextEscape().clone(stepped), void 0, panicSite0))] satisfies [OptionType<string>, number | bigint];
 	const args14: Argument[] = [Fmt.arg(args13[0], Option.Debug(Char.Debug).fmt), Fmt.arg(args13[1], Usize.Debug.fmt)] satisfies Argument[];
 	v7 = Fmt.compose([
 		"",
@@ -511,16 +511,16 @@ function escapes(): undefined {
 	}]);
 	print(v9);
 	let ascii: FlatMapIter<number, Iterable<number>, number> = Vec.escapeAscii(bytes);
-	let front!: Option<number>;
-	let back!: Option<number>;
-	let patternValue: [Option<number>, Option<number>] = [Iter.next(ascii), Iter.nextBack(ascii)] satisfies [Option<number>, Option<number>];
+	let front!: OptionType<number>;
+	let back!: OptionType<number>;
+	let patternValue: [OptionType<number>, OptionType<number>] = [Iter.next(ascii), Iter.nextBack(ascii)] satisfies [OptionType<number>, OptionType<number>];
 	true && (front = patternValue[0], true) && (back = patternValue[1], true);
 	let v10!: Arguments;
-	const args19: [Option<number>, Option<number>, FlatMapIter<number, Iterable<number>, number>] = [
+	const args19: [OptionType<number>, OptionType<number>, FlatMapIter<number, Iterable<number>, number>] = [
 		front,
 		back,
 		ascii
-	] satisfies [Option<number>, Option<number>, FlatMapIter<number, Iterable<number>, number>];
+	] satisfies [OptionType<number>, OptionType<number>, FlatMapIter<number, Iterable<number>, number>];
 	const args20: Argument[] = [
 		Fmt.arg(args19[0], Option.Debug(U8.Debug).fmt),
 		Fmt.arg(args19[1], Option.Debug(U8.Debug).fmt),
@@ -598,7 +598,7 @@ function chunks(): undefined {
 		130
 	];
 	loop: for (const item of Vec.utf8Chunks(bytes)) {
-		const chunk: Utf8Chunk = item;
+		const chunk: Utf8ChunkType = item;
 		let v!: Arguments;
 		const args: [string, number[] | SliceMut<number>] = [Utf8Chunk.valid(chunk), Utf8Chunk.invalid(chunk)] satisfies [string, number[] | SliceMut<number>];
 		const args2: Argument[] = [Fmt.arg(args[0], Str.Debug.fmt), Fmt.arg(args[1], Vec.Debug(U8.Debug).fmt)] satisfies Argument[];
@@ -721,9 +721,9 @@ function made(): undefined {
 		return "z";
 	});
 	let v3!: Arguments;
-	const args5: [RustString] = [RustString.collectChars(Iter.take(Iter.cloneRepeatWith<string>(Closure.cloneShared<{
-		"call"(caller0?: Location, traitCaller?: Location): string;
-	}["call"]>()).clone(source), IntegerCrossing.narrowHybrid(2)))] satisfies [RustString];
+	const args5: [RustStringType] = [RustString.collectChars(Iter.take(Iter.cloneRepeatWith<string>(Closure.cloneShared<{
+		"call"(caller0?: LocationType, traitCaller?: LocationType): string;
+	}["call"]>()).clone(source), IntegerCrossing.narrowHybrid(2)))] satisfies [RustStringType];
 	const args6: Argument[] = [Fmt.arg(args5[0], RustString.Debug.fmt)] satisfies Argument[];
 	v3 = Fmt.compose(["", "\n"], args6, [{
 		arg: 0,
@@ -738,7 +738,7 @@ function made(): undefined {
 	}]);
 	print(v3);
 	let v4!: Arguments;
-	const args7: [[number | bigint, Option<number | bigint>]] = [IntegerCrossing.pair(Iter.sizeHint(Iter.onceWith((): number => {
+	const args7: [[number | bigint, OptionType<number | bigint>]] = [IntegerCrossing.pair(Iter.sizeHint(Iter.onceWith((): number => {
 		return 1;
 	})), (crossed) => {
 		return IntegerCrossing.wideHybrid(crossed);
@@ -746,8 +746,8 @@ function made(): undefined {
 		return Option.map(crossed2, (crossed3) => {
 			return IntegerCrossing.wideHybrid(crossed3);
 		});
-	})] satisfies [[number | bigint, Option<number | bigint>]];
-	const args8: Argument[] = [Fmt.arg(args7[0], Tuple.Debug<[number | bigint, Option<number | bigint>]>([Usize.Debug, Option.Debug(Usize.Debug)]).fmt)] satisfies Argument[];
+	})] satisfies [[number | bigint, OptionType<number | bigint>]];
+	const args8: Argument[] = [Fmt.arg(args7[0], Tuple.Debug<[number | bigint, OptionType<number | bigint>]>([Usize.Debug, Option.Debug(Usize.Debug)]).fmt)] satisfies Argument[];
 	v4 = Fmt.compose(["", "\n"], args8, [{
 		arg: 0,
 		fill: " ",

@@ -20,9 +20,9 @@ export * as Usize from "./namespaces/usize.ts";
 export * as UsizeWide from "./namespaces/usize-wide.ts";
 export * as ParseIntError from "./namespaces/parse-int-error.ts";
 export * as IntegerCrossing from "./namespaces/integer-crossing.ts";
-export type ParseIntError = ParseIntErrorObject;
+export type ParseIntErrorType = ParseIntErrorObject;
 export * as TryFromIntError from "./namespaces/try-from-int-error.ts";
-export type TryFromIntError = TryFromIntErrorObject;
+export type TryFromIntErrorType = TryFromIntErrorObject;
 
 export type { ParseIntErrorKind } from "./errors.ts";
 export type { CastSourceKind, IntegerNamespace, IntKindName } from "./types.ts";

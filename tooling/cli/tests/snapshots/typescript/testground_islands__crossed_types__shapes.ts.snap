@@ -3,7 +3,7 @@ source: tooling/cli/tests/generated.rs
 ---
 import "../testground_islands.std-locations.ts";
 import { U32, Fmt, Island } from "@rydshift/mirror";
-import type { Result, Formatter, FmtError } from "@rydshift/mirror";
+import type { ResultType, FormatterType, FmtErrorType } from "@rydshift/mirror";
 import { impl14 } from "../crossed_types.ts";
 import type { Point } from "../crossed_types.ts";
 import { island } from "../testground_islands.island.ts";
@@ -17,7 +17,7 @@ export const Circle = { make: function(centre: Point, radius2: number): Circle {
 		radius: radius2
 	} satisfies Circle;
 } };
-export function fmt(self: Circle, f: Formatter): Result<undefined, FmtError> {
+export function fmt(self: Circle, f: FormatterType): ResultType<undefined, FmtErrorType> {
 	return Fmt.debugStructFieldsFinish(f, "Circle", ["centre", "radius"], [self.centre, self.radius], [impl14, U32.Debug]);
 }
 export function grown(circle: Circle, by: number): Circle {
@@ -136,6 +136,6 @@ export function radius(circle: Circle): number {
 	Island.finish(answer);
 	return value4;
 }
-export const impl0 = { fmt: (arg0: Circle, arg1: Formatter) => {
+export const impl0 = { fmt: (arg0: Circle, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt(arg0, arg1);
 } };

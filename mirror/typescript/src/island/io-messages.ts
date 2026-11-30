@@ -7,7 +7,7 @@ import type { SeekFrom } from "../io/read/defaults.ts";
 import { Cursor, Empty, Repeat, Sink } from "../io/read/readers.ts";
 import type { TryLockError } from "../fs/file.ts";
 import { type ErrorKind, IoError } from "../io/error.ts";
-import type { Dyn, ErrorVtable } from "../lang/index.ts";
+import type { Dyn, ErrorVtable } from "../lang/dyn.ts";
 import { panic } from "../lang/panic.ts";
 import { dynObject } from "./registered.ts";
 import { of, readI32, readU64, readU8, readVariant, text, type Wire, writeI32, writeU64, writeU8, writeVariant } from "./wire.ts";

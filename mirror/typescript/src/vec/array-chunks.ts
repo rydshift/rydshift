@@ -3,7 +3,7 @@
 // elements where they are.
 import type { Location } from "../lang/location.ts";
 import { LITERAL, panic } from "../lang/panic.ts";
-import type { Option } from "../option/index.ts";
+import type { Option } from "../option/option.ts";
 import { some } from "../option/option.ts";
 import { arrayProxy, arrayViewMut } from "./array-view.ts";
 import { arrayOf, length, type Slice, sliceMut } from "./indexing.ts";

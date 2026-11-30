@@ -3,7 +3,7 @@ source: tooling/cli/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
 import { I32, U8, U32, Usize, IntegerCrossing, Bool, Str, RustString, Fmt, Closure, print, Island, Vec, some as mirrorSome, ok as mirrorOk, err as mirrorErr, panicArguments, unwinding, continued, continueUnwinding, Option, Result, Tuple, ref, RefRecord, deref, Discriminant, Iter, Location } from "@rydshift/mirror";
-import type { DynBound, Arguments, Argument, Ref, SliceMut, ArrayIter, MapIter, Remade } from "@rydshift/mirror";
+import type { DynBound, OptionType, ResultType, Arguments, Argument, Ref, SliceMut, ArrayIter, MapIter, Remade, LocationType } from "@rydshift/mirror";
 import { impl0 as impl0_2, drop as drop_2 } from "./kit.ts";
 import type { Loud } from "./kit.ts";
 const panicSite0 = Location.at("tooling/testground/src/consumed.rs", 23, 30);
@@ -37,7 +37,7 @@ function dropGlue2(value: Names): void {
 type Names = {
 	0: string[];
 };
-export function next(self: Names): Option<Loud> {
+export function next(self: Names): OptionType<Loud> {
 	if (Vec.isEmpty(self[0])) {
 		return null;
 	} else {
@@ -66,24 +66,24 @@ type First = {
 	0: number | bigint;
 };
 export function sum<I>(iter: I, dictionary1: {
-	readonly next: (iterator: I, caller0?: Location) => Option<number | bigint>;
-	readonly sizeHint?: ((iterator: I, caller0?: Location) => [number | bigint, Option<number | bigint>]) | undefined;
-	readonly count?: ((iterator: I, caller0?: Location) => number | bigint) | undefined;
-	readonly last?: ((iterator: I, caller0?: Location) => Option<number | bigint>) | undefined;
-	readonly nth?: ((iterator: I, index: number | bigint, caller0?: Location) => Option<number | bigint>) | undefined;
+	readonly next: (iterator: I, caller0?: LocationType) => OptionType<number | bigint>;
+	readonly sizeHint?: ((iterator: I, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
+	readonly count?: ((iterator: I, caller0?: LocationType) => number | bigint) | undefined;
+	readonly last?: ((iterator: I, caller0?: LocationType) => OptionType<number | bigint>) | undefined;
+	readonly nth?: ((iterator: I, index: number | bigint, caller0?: LocationType) => OptionType<number | bigint>) | undefined;
 	"fold"?<Folded>(iterator: I, initial: Folded, folder: (accumulated: Folded, value: number | bigint) => Folded): Folded;
-	"any"?(iterator: I, value: unknown, caller0?: Location): boolean;
-	"all"?(iterator: I, value: unknown, caller0?: Location): boolean;
-	"find"?(iterator: I, value: unknown, caller0?: Location): Option<number | bigint>;
-	"rfind"?(iterator: I, value: unknown, caller0?: Location): Option<number | bigint>;
-	"position"?(iterator: I, value: unknown, caller0?: Location): Option<number | bigint>;
-	"rposition"?(iterator: I, value: unknown, caller0?: Location): Option<number | bigint>;
-	"forEach"?(iterator: I, value: unknown, caller0?: Location): undefined;
-	"reduce"?(iterator: I, value: unknown, caller0?: Location): Option<number | bigint>;
-	"maxBy"?(iterator: I, value: unknown, caller0?: Location): Option<number | bigint>;
-	"minBy"?(iterator: I, value: unknown, caller0?: Location): Option<number | bigint>;
-	"nthBack"?(iterator: I, index: number | bigint, caller0?: Location): Option<number | bigint>;
-	"findMap"?<Mapped>(iterator: I, value: unknown, caller0?: Location): Option<Mapped>;
+	"any"?(iterator: I, value: unknown, caller0?: LocationType): boolean;
+	"all"?(iterator: I, value: unknown, caller0?: LocationType): boolean;
+	"find"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+	"rfind"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+	"position"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+	"rposition"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+	"forEach"?(iterator: I, value: unknown, caller0?: LocationType): undefined;
+	"reduce"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+	"maxBy"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+	"minBy"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+	"nthBack"?(iterator: I, index: number | bigint, caller0?: LocationType): OptionType<number | bigint>;
+	"findMap"?<Mapped>(iterator: I, value: unknown, caller0?: LocationType): OptionType<Mapped>;
 } & {
 	readonly Item_drop?: ((value: number | bigint) => void) | undefined;
 }, drop0?: (value: I) => void): First {
@@ -125,24 +125,24 @@ export function sum<I>(iter: I, dictionary1: {
 	}
 }
 export function sum2<I>(iter: I, dictionary1: {
-	readonly next: (iterator: I, caller0?: Location) => Option<Loud>;
-	readonly sizeHint?: ((iterator: I, caller0?: Location) => [number | bigint, Option<number | bigint>]) | undefined;
-	readonly count?: ((iterator: I, caller0?: Location) => number | bigint) | undefined;
-	readonly last?: ((iterator: I, caller0?: Location) => Option<Loud>) | undefined;
-	readonly nth?: ((iterator: I, index: number | bigint, caller0?: Location) => Option<Loud>) | undefined;
+	readonly next: (iterator: I, caller0?: LocationType) => OptionType<Loud>;
+	readonly sizeHint?: ((iterator: I, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
+	readonly count?: ((iterator: I, caller0?: LocationType) => number | bigint) | undefined;
+	readonly last?: ((iterator: I, caller0?: LocationType) => OptionType<Loud>) | undefined;
+	readonly nth?: ((iterator: I, index: number | bigint, caller0?: LocationType) => OptionType<Loud>) | undefined;
 	"fold"?<Folded>(iterator: I, initial: Folded, folder: (accumulated: Folded, value: Loud) => Folded): Folded;
-	"any"?(iterator: I, value: unknown, caller0?: Location): boolean;
-	"all"?(iterator: I, value: unknown, caller0?: Location): boolean;
-	"find"?(iterator: I, value: unknown, caller0?: Location): Option<Loud>;
-	"rfind"?(iterator: I, value: unknown, caller0?: Location): Option<Loud>;
-	"position"?(iterator: I, value: unknown, caller0?: Location): Option<number | bigint>;
-	"rposition"?(iterator: I, value: unknown, caller0?: Location): Option<number | bigint>;
-	"forEach"?(iterator: I, value: unknown, caller0?: Location): undefined;
-	"reduce"?(iterator: I, value: unknown, caller0?: Location): Option<Loud>;
-	"maxBy"?(iterator: I, value: unknown, caller0?: Location): Option<Loud>;
-	"minBy"?(iterator: I, value: unknown, caller0?: Location): Option<Loud>;
-	"nthBack"?(iterator: I, index: number | bigint, caller0?: Location): Option<Loud>;
-	"findMap"?<Mapped>(iterator: I, value: unknown, caller0?: Location): Option<Mapped>;
+	"any"?(iterator: I, value: unknown, caller0?: LocationType): boolean;
+	"all"?(iterator: I, value: unknown, caller0?: LocationType): boolean;
+	"find"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<Loud>;
+	"rfind"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<Loud>;
+	"position"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+	"rposition"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+	"forEach"?(iterator: I, value: unknown, caller0?: LocationType): undefined;
+	"reduce"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<Loud>;
+	"maxBy"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<Loud>;
+	"minBy"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<Loud>;
+	"nthBack"?(iterator: I, index: number | bigint, caller0?: LocationType): OptionType<Loud>;
+	"findMap"?<Mapped>(iterator: I, value: unknown, caller0?: LocationType): OptionType<Mapped>;
 } & {
 	readonly Item_drop?: ((value: Loud) => void) | undefined;
 }, drop0?: (value: I) => void): First {
@@ -177,24 +177,24 @@ type Checked = {
 	0: number | bigint;
 };
 export function product<I>(iter: I, dictionary1: {
-	readonly next: (iterator: I, caller0?: Location) => Option<number | bigint>;
-	readonly sizeHint?: ((iterator: I, caller0?: Location) => [number | bigint, Option<number | bigint>]) | undefined;
-	readonly count?: ((iterator: I, caller0?: Location) => number | bigint) | undefined;
-	readonly last?: ((iterator: I, caller0?: Location) => Option<number | bigint>) | undefined;
-	readonly nth?: ((iterator: I, index: number | bigint, caller0?: Location) => Option<number | bigint>) | undefined;
+	readonly next: (iterator: I, caller0?: LocationType) => OptionType<number | bigint>;
+	readonly sizeHint?: ((iterator: I, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
+	readonly count?: ((iterator: I, caller0?: LocationType) => number | bigint) | undefined;
+	readonly last?: ((iterator: I, caller0?: LocationType) => OptionType<number | bigint>) | undefined;
+	readonly nth?: ((iterator: I, index: number | bigint, caller0?: LocationType) => OptionType<number | bigint>) | undefined;
 	"fold"?<Folded>(iterator: I, initial: Folded, folder: (accumulated: Folded, value: number | bigint) => Folded): Folded;
-	"any"?(iterator: I, value: unknown, caller0?: Location): boolean;
-	"all"?(iterator: I, value: unknown, caller0?: Location): boolean;
-	"find"?(iterator: I, value: unknown, caller0?: Location): Option<number | bigint>;
-	"rfind"?(iterator: I, value: unknown, caller0?: Location): Option<number | bigint>;
-	"position"?(iterator: I, value: unknown, caller0?: Location): Option<number | bigint>;
-	"rposition"?(iterator: I, value: unknown, caller0?: Location): Option<number | bigint>;
-	"forEach"?(iterator: I, value: unknown, caller0?: Location): undefined;
-	"reduce"?(iterator: I, value: unknown, caller0?: Location): Option<number | bigint>;
-	"maxBy"?(iterator: I, value: unknown, caller0?: Location): Option<number | bigint>;
-	"minBy"?(iterator: I, value: unknown, caller0?: Location): Option<number | bigint>;
-	"nthBack"?(iterator: I, index: number | bigint, caller0?: Location): Option<number | bigint>;
-	"findMap"?<Mapped>(iterator: I, value: unknown, caller0?: Location): Option<Mapped>;
+	"any"?(iterator: I, value: unknown, caller0?: LocationType): boolean;
+	"all"?(iterator: I, value: unknown, caller0?: LocationType): boolean;
+	"find"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+	"rfind"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+	"position"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+	"rposition"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+	"forEach"?(iterator: I, value: unknown, caller0?: LocationType): undefined;
+	"reduce"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+	"maxBy"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+	"minBy"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+	"nthBack"?(iterator: I, index: number | bigint, caller0?: LocationType): OptionType<number | bigint>;
+	"findMap"?<Mapped>(iterator: I, value: unknown, caller0?: LocationType): OptionType<Mapped>;
 } & {
 	readonly Item_drop?: ((value: number | bigint) => void) | undefined;
 }, drop0?: (value: I) => void): Checked {
@@ -280,7 +280,7 @@ function lengths(names: Loud[]): MapIter<Loud, number | bigint> {
 			live = false;
 			const held: ArrayIter<Loud> = Vec.intoIter<Loud>(names, dropGlue0);
 			let s!: {
-				"call"(arg0: Loud, caller0?: Location, traitCaller?: Location): number | bigint;
+				"call"(arg0: Loud, caller0?: LocationType, traitCaller?: LocationType): number | bigint;
 			}["call"];
 			let live2 = true;
 			{
@@ -324,24 +324,24 @@ function lengths(names: Loud[]): MapIter<Loud, number | bigint> {
 }
 function summed<S>(names: Loud[], dictionary1: {
 	"sum"<Taken>(iterator: Taken, takenRecord: {
-		readonly next: (iterator: Taken, caller0?: Location) => Option<number | bigint>;
-		readonly sizeHint?: ((iterator: Taken, caller0?: Location) => [number | bigint, Option<number | bigint>]) | undefined;
-		readonly count?: ((iterator: Taken, caller0?: Location) => number | bigint) | undefined;
-		readonly last?: ((iterator: Taken, caller0?: Location) => Option<number | bigint>) | undefined;
-		readonly nth?: ((iterator: Taken, index: number | bigint, caller0?: Location) => Option<number | bigint>) | undefined;
+		readonly next: (iterator: Taken, caller0?: LocationType) => OptionType<number | bigint>;
+		readonly sizeHint?: ((iterator: Taken, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
+		readonly count?: ((iterator: Taken, caller0?: LocationType) => number | bigint) | undefined;
+		readonly last?: ((iterator: Taken, caller0?: LocationType) => OptionType<number | bigint>) | undefined;
+		readonly nth?: ((iterator: Taken, index: number | bigint, caller0?: LocationType) => OptionType<number | bigint>) | undefined;
 		"fold"?<Folded>(iterator: Taken, initial: Folded, folder: (accumulated: Folded, value: number | bigint) => Folded): Folded;
-		"any"?(iterator: Taken, value: unknown, caller0?: Location): boolean;
-		"all"?(iterator: Taken, value: unknown, caller0?: Location): boolean;
-		"find"?(iterator: Taken, value: unknown, caller0?: Location): Option<number | bigint>;
-		"rfind"?(iterator: Taken, value: unknown, caller0?: Location): Option<number | bigint>;
-		"position"?(iterator: Taken, value: unknown, caller0?: Location): Option<number | bigint>;
-		"rposition"?(iterator: Taken, value: unknown, caller0?: Location): Option<number | bigint>;
-		"forEach"?(iterator: Taken, value: unknown, caller0?: Location): undefined;
-		"reduce"?(iterator: Taken, value: unknown, caller0?: Location): Option<number | bigint>;
-		"maxBy"?(iterator: Taken, value: unknown, caller0?: Location): Option<number | bigint>;
-		"minBy"?(iterator: Taken, value: unknown, caller0?: Location): Option<number | bigint>;
-		"nthBack"?(iterator: Taken, index: number | bigint, caller0?: Location): Option<number | bigint>;
-		"findMap"?<Mapped>(iterator: Taken, value: unknown, caller0?: Location): Option<Mapped>;
+		"any"?(iterator: Taken, value: unknown, caller0?: LocationType): boolean;
+		"all"?(iterator: Taken, value: unknown, caller0?: LocationType): boolean;
+		"find"?(iterator: Taken, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+		"rfind"?(iterator: Taken, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+		"position"?(iterator: Taken, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+		"rposition"?(iterator: Taken, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+		"forEach"?(iterator: Taken, value: unknown, caller0?: LocationType): undefined;
+		"reduce"?(iterator: Taken, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+		"maxBy"?(iterator: Taken, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+		"minBy"?(iterator: Taken, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+		"nthBack"?(iterator: Taken, index: number | bigint, caller0?: LocationType): OptionType<number | bigint>;
+		"findMap"?<Mapped>(iterator: Taken, value: unknown, caller0?: LocationType): OptionType<Mapped>;
 		readonly Item_drop?: ((value: number | bigint) => void) | undefined;
 	}, dropTaken?: (value: Taken) => void): S;
 }, drop0?: (value: S) => void): S {
@@ -385,24 +385,24 @@ function summed<S>(names: Loud[], dictionary1: {
 }
 function multiplied<P>(names: Loud[], dictionary1: {
 	"product"<Taken>(iterator: Taken, takenRecord: {
-		readonly next: (iterator: Taken, caller0?: Location) => Option<number | bigint>;
-		readonly sizeHint?: ((iterator: Taken, caller0?: Location) => [number | bigint, Option<number | bigint>]) | undefined;
-		readonly count?: ((iterator: Taken, caller0?: Location) => number | bigint) | undefined;
-		readonly last?: ((iterator: Taken, caller0?: Location) => Option<number | bigint>) | undefined;
-		readonly nth?: ((iterator: Taken, index: number | bigint, caller0?: Location) => Option<number | bigint>) | undefined;
+		readonly next: (iterator: Taken, caller0?: LocationType) => OptionType<number | bigint>;
+		readonly sizeHint?: ((iterator: Taken, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
+		readonly count?: ((iterator: Taken, caller0?: LocationType) => number | bigint) | undefined;
+		readonly last?: ((iterator: Taken, caller0?: LocationType) => OptionType<number | bigint>) | undefined;
+		readonly nth?: ((iterator: Taken, index: number | bigint, caller0?: LocationType) => OptionType<number | bigint>) | undefined;
 		"fold"?<Folded>(iterator: Taken, initial: Folded, folder: (accumulated: Folded, value: number | bigint) => Folded): Folded;
-		"any"?(iterator: Taken, value: unknown, caller0?: Location): boolean;
-		"all"?(iterator: Taken, value: unknown, caller0?: Location): boolean;
-		"find"?(iterator: Taken, value: unknown, caller0?: Location): Option<number | bigint>;
-		"rfind"?(iterator: Taken, value: unknown, caller0?: Location): Option<number | bigint>;
-		"position"?(iterator: Taken, value: unknown, caller0?: Location): Option<number | bigint>;
-		"rposition"?(iterator: Taken, value: unknown, caller0?: Location): Option<number | bigint>;
-		"forEach"?(iterator: Taken, value: unknown, caller0?: Location): undefined;
-		"reduce"?(iterator: Taken, value: unknown, caller0?: Location): Option<number | bigint>;
-		"maxBy"?(iterator: Taken, value: unknown, caller0?: Location): Option<number | bigint>;
-		"minBy"?(iterator: Taken, value: unknown, caller0?: Location): Option<number | bigint>;
-		"nthBack"?(iterator: Taken, index: number | bigint, caller0?: Location): Option<number | bigint>;
-		"findMap"?<Mapped>(iterator: Taken, value: unknown, caller0?: Location): Option<Mapped>;
+		"any"?(iterator: Taken, value: unknown, caller0?: LocationType): boolean;
+		"all"?(iterator: Taken, value: unknown, caller0?: LocationType): boolean;
+		"find"?(iterator: Taken, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+		"rfind"?(iterator: Taken, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+		"position"?(iterator: Taken, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+		"rposition"?(iterator: Taken, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+		"forEach"?(iterator: Taken, value: unknown, caller0?: LocationType): undefined;
+		"reduce"?(iterator: Taken, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+		"maxBy"?(iterator: Taken, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+		"minBy"?(iterator: Taken, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+		"nthBack"?(iterator: Taken, index: number | bigint, caller0?: LocationType): OptionType<number | bigint>;
+		"findMap"?<Mapped>(iterator: Taken, value: unknown, caller0?: LocationType): OptionType<Mapped>;
 		readonly Item_drop?: ((value: number | bigint) => void) | undefined;
 	}, dropTaken?: (value: Taken) => void): P;
 }, drop0?: (value: P) => void): P {
@@ -495,24 +495,24 @@ function sums(): undefined {
 		"s"
 	] satisfies string[]), impl2);
 	const stdBound: number | bigint = summed<number | bigint>(louds(["k", "lm"] satisfies string[]), { sum: <Taken>(iterator: Taken, takenRecord: {
-		readonly next: (iterator: Taken, caller0?: Location) => Option<number | bigint>;
-		readonly sizeHint?: ((iterator: Taken, caller0?: Location) => [number | bigint, Option<number | bigint>]) | undefined;
-		readonly count?: ((iterator: Taken, caller0?: Location) => number | bigint) | undefined;
-		readonly last?: ((iterator: Taken, caller0?: Location) => Option<number | bigint>) | undefined;
-		readonly nth?: ((iterator: Taken, index: number | bigint, caller0?: Location) => Option<number | bigint>) | undefined;
+		readonly next: (iterator: Taken, caller0?: LocationType) => OptionType<number | bigint>;
+		readonly sizeHint?: ((iterator: Taken, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
+		readonly count?: ((iterator: Taken, caller0?: LocationType) => number | bigint) | undefined;
+		readonly last?: ((iterator: Taken, caller0?: LocationType) => OptionType<number | bigint>) | undefined;
+		readonly nth?: ((iterator: Taken, index: number | bigint, caller0?: LocationType) => OptionType<number | bigint>) | undefined;
 		"fold"?<Folded>(iterator: Taken, initial: Folded, folder: (accumulated: Folded, value: number | bigint) => Folded): Folded;
-		"any"?(iterator: Taken, value: unknown, caller0?: Location): boolean;
-		"all"?(iterator: Taken, value: unknown, caller0?: Location): boolean;
-		"find"?(iterator: Taken, value: unknown, caller0?: Location): Option<number | bigint>;
-		"rfind"?(iterator: Taken, value: unknown, caller0?: Location): Option<number | bigint>;
-		"position"?(iterator: Taken, value: unknown, caller0?: Location): Option<number | bigint>;
-		"rposition"?(iterator: Taken, value: unknown, caller0?: Location): Option<number | bigint>;
-		"forEach"?(iterator: Taken, value: unknown, caller0?: Location): undefined;
-		"reduce"?(iterator: Taken, value: unknown, caller0?: Location): Option<number | bigint>;
-		"maxBy"?(iterator: Taken, value: unknown, caller0?: Location): Option<number | bigint>;
-		"minBy"?(iterator: Taken, value: unknown, caller0?: Location): Option<number | bigint>;
-		"nthBack"?(iterator: Taken, index: number | bigint, caller0?: Location): Option<number | bigint>;
-		"findMap"?<Mapped>(iterator: Taken, value: unknown, caller0?: Location): Option<Mapped>;
+		"any"?(iterator: Taken, value: unknown, caller0?: LocationType): boolean;
+		"all"?(iterator: Taken, value: unknown, caller0?: LocationType): boolean;
+		"find"?(iterator: Taken, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+		"rfind"?(iterator: Taken, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+		"position"?(iterator: Taken, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+		"rposition"?(iterator: Taken, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+		"forEach"?(iterator: Taken, value: unknown, caller0?: LocationType): undefined;
+		"reduce"?(iterator: Taken, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+		"maxBy"?(iterator: Taken, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+		"minBy"?(iterator: Taken, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+		"nthBack"?(iterator: Taken, index: number | bigint, caller0?: LocationType): OptionType<number | bigint>;
+		"findMap"?<Mapped>(iterator: Taken, value: unknown, caller0?: LocationType): OptionType<Mapped>;
 		readonly Item_drop?: ((value: number | bigint) => void) | undefined;
 	}, dropTaken?: (value: Taken) => void): number | bigint => {
 		return Iter.sum(Iter.fromRecordHybrid(iterator, takenRecord, dropTaken), Usize);
@@ -585,24 +585,24 @@ function sums(): undefined {
 	print(v);
 	const product2: Checked = multiplied<Checked>(louds(["ab", "cde"] satisfies string[]), impl4);
 	const stdProduct: number | bigint = multiplied<number | bigint>(louds(["ab", "c"] satisfies string[]), { product: <Taken>(iterator: Taken, takenRecord: {
-		readonly next: (iterator: Taken, caller0?: Location) => Option<number | bigint>;
-		readonly sizeHint?: ((iterator: Taken, caller0?: Location) => [number | bigint, Option<number | bigint>]) | undefined;
-		readonly count?: ((iterator: Taken, caller0?: Location) => number | bigint) | undefined;
-		readonly last?: ((iterator: Taken, caller0?: Location) => Option<number | bigint>) | undefined;
-		readonly nth?: ((iterator: Taken, index: number | bigint, caller0?: Location) => Option<number | bigint>) | undefined;
+		readonly next: (iterator: Taken, caller0?: LocationType) => OptionType<number | bigint>;
+		readonly sizeHint?: ((iterator: Taken, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
+		readonly count?: ((iterator: Taken, caller0?: LocationType) => number | bigint) | undefined;
+		readonly last?: ((iterator: Taken, caller0?: LocationType) => OptionType<number | bigint>) | undefined;
+		readonly nth?: ((iterator: Taken, index: number | bigint, caller0?: LocationType) => OptionType<number | bigint>) | undefined;
 		"fold"?<Folded>(iterator: Taken, initial: Folded, folder: (accumulated: Folded, value: number | bigint) => Folded): Folded;
-		"any"?(iterator: Taken, value: unknown, caller0?: Location): boolean;
-		"all"?(iterator: Taken, value: unknown, caller0?: Location): boolean;
-		"find"?(iterator: Taken, value: unknown, caller0?: Location): Option<number | bigint>;
-		"rfind"?(iterator: Taken, value: unknown, caller0?: Location): Option<number | bigint>;
-		"position"?(iterator: Taken, value: unknown, caller0?: Location): Option<number | bigint>;
-		"rposition"?(iterator: Taken, value: unknown, caller0?: Location): Option<number | bigint>;
-		"forEach"?(iterator: Taken, value: unknown, caller0?: Location): undefined;
-		"reduce"?(iterator: Taken, value: unknown, caller0?: Location): Option<number | bigint>;
-		"maxBy"?(iterator: Taken, value: unknown, caller0?: Location): Option<number | bigint>;
-		"minBy"?(iterator: Taken, value: unknown, caller0?: Location): Option<number | bigint>;
-		"nthBack"?(iterator: Taken, index: number | bigint, caller0?: Location): Option<number | bigint>;
-		"findMap"?<Mapped>(iterator: Taken, value: unknown, caller0?: Location): Option<Mapped>;
+		"any"?(iterator: Taken, value: unknown, caller0?: LocationType): boolean;
+		"all"?(iterator: Taken, value: unknown, caller0?: LocationType): boolean;
+		"find"?(iterator: Taken, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+		"rfind"?(iterator: Taken, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+		"position"?(iterator: Taken, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+		"rposition"?(iterator: Taken, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+		"forEach"?(iterator: Taken, value: unknown, caller0?: LocationType): undefined;
+		"reduce"?(iterator: Taken, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+		"maxBy"?(iterator: Taken, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+		"minBy"?(iterator: Taken, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+		"nthBack"?(iterator: Taken, index: number | bigint, caller0?: LocationType): OptionType<number | bigint>;
+		"findMap"?<Mapped>(iterator: Taken, value: unknown, caller0?: LocationType): OptionType<Mapped>;
 		readonly Item_drop?: ((value: number | bigint) => void) | undefined;
 	}, dropTaken?: (value: Taken) => void): number | bigint => {
 		return Iter.product(Iter.fromRecordHybrid(iterator, takenRecord, dropTaken), Usize);
@@ -627,7 +627,7 @@ function sums(): undefined {
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}) } satisfies Names;
 	let s!: {
-		"call"(arg0: Loud, caller0?: Location, traitCaller?: Location): number | bigint;
+		"call"(arg0: Loud, caller0?: LocationType, traitCaller?: LocationType): number | bigint;
 	}["call"];
 	let live = true;
 	{
@@ -820,23 +820,23 @@ function kept(loud: Loud, value: number): number {
 		}
 	}
 }
-function some(value: number): Option<number> {
+function some(value: number): OptionType<number> {
 	return mirrorSome(value);
 }
-function none(): Option<number> {
+function none(): OptionType<number> {
 	return null;
 }
-function ok(value: number): Result<number, string> {
+function ok(value: number): ResultType<number, string> {
 	return mirrorOk(value);
 }
-function err(error: string): Result<number, string> {
+function err(error: string): ResultType<number, string> {
 	return mirrorErr(error);
 }
 function closures(): undefined {
 	let v!: Arguments;
-	const s: Option<number> = some(1);
+	const s: OptionType<number> = some(1);
 	let v2!: Remade<{
-		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>;
 	const capture: Loud = { 0: "map called" } satisfies Loud;
 	let live = true;
@@ -845,7 +845,7 @@ function closures(): undefined {
 		try {
 			live = false;
 			const make = (capture2: Loud): Remade<{
-				"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+				"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 			}["call"]> => {
 				let owned = true;
 				return Closure.remade(Closure.owning((value: number): number => {
@@ -855,7 +855,7 @@ function closures(): undefined {
 						dropGlue0(capture2);
 					}
 				}), (): Remade<{
-					"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+					"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 				}["call"]> => {
 					const made: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue0], Location.stdAt(stdSite0)).clone([capture2]);
 					return make(made[0]);
@@ -879,9 +879,9 @@ function closures(): undefined {
 		}
 	}
 	const closure: Remade<{
-		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]> = v2;
-	let v3!: Option<number>;
+	let v3!: OptionType<number>;
 	{
 		let unwound2 = false;
 		try {
@@ -898,10 +898,10 @@ function closures(): undefined {
 			}
 		}
 	}
-	const s3: Option<number> = v3;
-	const s2: Option<number> = none();
+	const s3: OptionType<number> = v3;
+	const s2: OptionType<number> = none();
 	let v4!: Remade<{
-		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>;
 	const capture3: Loud = { 0: "map uncalled" } satisfies Loud;
 	let live2 = true;
@@ -910,7 +910,7 @@ function closures(): undefined {
 		try {
 			live2 = false;
 			const make2 = (capture4: Loud): Remade<{
-				"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+				"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 			}["call"]> => {
 				let owned2 = true;
 				return Closure.remade(Closure.owning((value2: number): number => {
@@ -920,7 +920,7 @@ function closures(): undefined {
 						dropGlue0(capture4);
 					}
 				}), (): Remade<{
-					"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+					"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 				}["call"]> => {
 					const made2: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue0], Location.stdAt(stdSite0)).clone([capture4]);
 					return make2(made2[0]);
@@ -944,9 +944,9 @@ function closures(): undefined {
 		}
 	}
 	const closure2: Remade<{
-		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]> = v4;
-	let v5!: Option<number>;
+	let v5!: OptionType<number>;
 	{
 		let unwound4 = false;
 		try {
@@ -963,7 +963,7 @@ function closures(): undefined {
 			}
 		}
 	}
-	const args: [Option<number>, Option<number>] = [s3, v5] satisfies [Option<number>, Option<number>];
+	const args: [OptionType<number>, OptionType<number>] = [s3, v5] satisfies [OptionType<number>, OptionType<number>];
 	const args2: Argument[] = [Fmt.arg(args[0], Option.Debug(U32.Debug).fmt), Fmt.arg(args[1], Option.Debug(U32.Debug).fmt)] satisfies Argument[];
 	v = Fmt.compose([
 		"",
@@ -997,13 +997,13 @@ function closures(): undefined {
 		let unwound50 = false;
 		try {
 			let v6!: Arguments;
-			const s4: Option<number> = some(2);
+			const s4: OptionType<number> = some(2);
 			live3 = false;
 			const make3 = (held2: Loud): Remade<{
-				"call"(arg0: number, caller0?: Location, traitCaller?: Location): Option<number>;
+				"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): OptionType<number>;
 			}["call"]> => {
 				let owned3 = true;
-				return Closure.remade(Closure.owning((value3: number): Option<number> => {
+				return Closure.remade(Closure.owning((value3: number): OptionType<number> => {
 					owned3 = false;
 					return mirrorSome(kept(held2, value3));
 				}, (): void => {
@@ -1011,16 +1011,16 @@ function closures(): undefined {
 						dropGlue0(held2);
 					}
 				}), (): Remade<{
-					"call"(arg0: number, caller0?: Location, traitCaller?: Location): Option<number>;
+					"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): OptionType<number>;
 				}["call"]> => {
 					const made3: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue0], Location.stdAt(stdSite0)).clone([held2]);
 					return make3(made3[0]);
 				});
 			};
 			const closure3: Remade<{
-				"call"(arg0: number, caller0?: Location, traitCaller?: Location): Option<number>;
+				"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): OptionType<number>;
 			}["call"]> = make3(held);
-			let v7!: Option<number>;
+			let v7!: OptionType<number>;
 			{
 				let unwound5 = false;
 				try {
@@ -1037,7 +1037,7 @@ function closures(): undefined {
 					}
 				}
 			}
-			const args3: [Option<number>] = [v7] satisfies [Option<number>];
+			const args3: [OptionType<number>] = [v7] satisfies [OptionType<number>];
 			const args4: Argument[] = [Fmt.arg(args3[0], Option.Debug(U32.Debug).fmt)] satisfies Argument[];
 			v6 = Fmt.compose(["", "\n"], args4, [{
 				arg: 0,
@@ -1052,9 +1052,9 @@ function closures(): undefined {
 			}]);
 			print(v6);
 			let v8!: Arguments;
-			const s5: Option<number> = none();
+			const s5: OptionType<number> = none();
 			let v9!: Remade<{
-				"call"(caller0?: Location, traitCaller?: Location): Option<number>;
+				"call"(caller0?: LocationType, traitCaller?: LocationType): OptionType<number>;
 			}["call"]>;
 			const capture5: Loud = { 0: "or_else called" } satisfies Loud;
 			let live4 = true;
@@ -1063,17 +1063,17 @@ function closures(): undefined {
 				try {
 					live4 = false;
 					const make4 = (capture6: Loud): Remade<{
-						"call"(caller0?: Location, traitCaller?: Location): Option<number>;
+						"call"(caller0?: LocationType, traitCaller?: LocationType): OptionType<number>;
 					}["call"]> => {
 						let owned4 = true;
-						return Closure.remade(Closure.owning((): Option<number> => {
+						return Closure.remade(Closure.owning((): OptionType<number> => {
 							return mirrorSome(0);
 						}, (): void => {
 							if (owned4) {
 								dropGlue0(capture6);
 							}
 						}), (): Remade<{
-							"call"(caller0?: Location, traitCaller?: Location): Option<number>;
+							"call"(caller0?: LocationType, traitCaller?: LocationType): OptionType<number>;
 						}["call"]> => {
 							const made4: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue0], Location.stdAt(stdSite0)).clone([capture6]);
 							return make4(made4[0]);
@@ -1097,9 +1097,9 @@ function closures(): undefined {
 				}
 			}
 			const closure4: Remade<{
-				"call"(caller0?: Location, traitCaller?: Location): Option<number>;
+				"call"(caller0?: LocationType, traitCaller?: LocationType): OptionType<number>;
 			}["call"]> = v9;
-			let v10!: Option<number>;
+			let v10!: OptionType<number>;
 			{
 				let unwound7 = false;
 				try {
@@ -1116,10 +1116,10 @@ function closures(): undefined {
 					}
 				}
 			}
-			const s7: Option<number> = v10;
-			const s6: Option<number> = some(3);
+			const s7: OptionType<number> = v10;
+			const s6: OptionType<number> = some(3);
 			let v11!: Remade<{
-				"call"(caller0?: Location, traitCaller?: Location): Option<number>;
+				"call"(caller0?: LocationType, traitCaller?: LocationType): OptionType<number>;
 			}["call"]>;
 			const capture7: Loud = { 0: "or_else uncalled" } satisfies Loud;
 			let live5 = true;
@@ -1128,17 +1128,17 @@ function closures(): undefined {
 				try {
 					live5 = false;
 					const make5 = (capture8: Loud): Remade<{
-						"call"(caller0?: Location, traitCaller?: Location): Option<number>;
+						"call"(caller0?: LocationType, traitCaller?: LocationType): OptionType<number>;
 					}["call"]> => {
 						let owned5 = true;
-						return Closure.remade(Closure.owning((): Option<number> => {
+						return Closure.remade(Closure.owning((): OptionType<number> => {
 							return mirrorSome(0);
 						}, (): void => {
 							if (owned5) {
 								dropGlue0(capture8);
 							}
 						}), (): Remade<{
-							"call"(caller0?: Location, traitCaller?: Location): Option<number>;
+							"call"(caller0?: LocationType, traitCaller?: LocationType): OptionType<number>;
 						}["call"]> => {
 							const made5: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue0], Location.stdAt(stdSite0)).clone([capture8]);
 							return make5(made5[0]);
@@ -1162,9 +1162,9 @@ function closures(): undefined {
 				}
 			}
 			const closure5: Remade<{
-				"call"(caller0?: Location, traitCaller?: Location): Option<number>;
+				"call"(caller0?: LocationType, traitCaller?: LocationType): OptionType<number>;
 			}["call"]> = v11;
-			let v12!: Option<number>;
+			let v12!: OptionType<number>;
 			{
 				let unwound9 = false;
 				try {
@@ -1181,7 +1181,7 @@ function closures(): undefined {
 					}
 				}
 			}
-			const args5: [Option<number>, Option<number>] = [s7, v12] satisfies [Option<number>, Option<number>];
+			const args5: [OptionType<number>, OptionType<number>] = [s7, v12] satisfies [OptionType<number>, OptionType<number>];
 			const args6: Argument[] = [Fmt.arg(args5[0], Option.Debug(U32.Debug).fmt), Fmt.arg(args5[1], Option.Debug(U32.Debug).fmt)] satisfies Argument[];
 			v8 = Fmt.compose([
 				"",
@@ -1210,9 +1210,9 @@ function closures(): undefined {
 			}]);
 			print(v8);
 			let v13!: Arguments;
-			const s8: Option<number> = some(4);
+			const s8: OptionType<number> = some(4);
 			let v14!: Remade<{
-				"call"(arg0: number, caller0?: Location, traitCaller?: Location): boolean;
+				"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): boolean;
 			}["call"]>;
 			const capture9: Loud = { 0: "filter" } satisfies Loud;
 			let live6 = true;
@@ -1221,7 +1221,7 @@ function closures(): undefined {
 				try {
 					live6 = false;
 					const make6 = (capture10: Loud): Remade<{
-						"call"(arg0: number, caller0?: Location, traitCaller?: Location): boolean;
+						"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): boolean;
 					}["call"]> => {
 						let owned6 = true;
 						return Closure.remade(Closure.owning((value4: number): boolean => {
@@ -1231,7 +1231,7 @@ function closures(): undefined {
 								dropGlue0(capture10);
 							}
 						}), (): Remade<{
-							"call"(arg0: number, caller0?: Location, traitCaller?: Location): boolean;
+							"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): boolean;
 						}["call"]> => {
 							const made6: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue0], Location.stdAt(stdSite0)).clone([capture10]);
 							return make6(made6[0]);
@@ -1255,9 +1255,9 @@ function closures(): undefined {
 				}
 			}
 			const closure6: Remade<{
-				"call"(arg0: number, caller0?: Location, traitCaller?: Location): boolean;
+				"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): boolean;
 			}["call"]> = v14;
-			let v15!: Option<number>;
+			let v15!: OptionType<number>;
 			{
 				let unwound11 = false;
 				try {
@@ -1274,7 +1274,7 @@ function closures(): undefined {
 					}
 				}
 			}
-			const args7: [Option<number>] = [v15] satisfies [Option<number>];
+			const args7: [OptionType<number>] = [v15] satisfies [OptionType<number>];
 			const args8: Argument[] = [Fmt.arg(args7[0], Option.Debug(U32.Debug).fmt)] satisfies Argument[];
 			v13 = Fmt.compose(["", "\n"], args8, [{
 				arg: 0,
@@ -1289,9 +1289,9 @@ function closures(): undefined {
 			}]);
 			print(v13);
 			let v16!: Arguments;
-			const s9: Option<number> = none();
+			const s9: OptionType<number> = none();
 			let v17!: Remade<{
-				"call"(caller0?: Location, traitCaller?: Location): number;
+				"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 			}["call"]>;
 			const capture11: Loud = { 0: "unwrap_or_else called" } satisfies Loud;
 			let live7 = true;
@@ -1300,7 +1300,7 @@ function closures(): undefined {
 				try {
 					live7 = false;
 					const make7 = (capture12: Loud): Remade<{
-						"call"(caller0?: Location, traitCaller?: Location): number;
+						"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 					}["call"]> => {
 						let owned7 = true;
 						return Closure.remade(Closure.owning((): number => {
@@ -1310,7 +1310,7 @@ function closures(): undefined {
 								dropGlue0(capture12);
 							}
 						}), (): Remade<{
-							"call"(caller0?: Location, traitCaller?: Location): number;
+							"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 						}["call"]> => {
 							const made7: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue0], Location.stdAt(stdSite0)).clone([capture12]);
 							return make7(made7[0]);
@@ -1334,7 +1334,7 @@ function closures(): undefined {
 				}
 			}
 			const closure7: Remade<{
-				"call"(caller0?: Location, traitCaller?: Location): number;
+				"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 			}["call"]> = v17;
 			let v18!: number;
 			{
@@ -1354,9 +1354,9 @@ function closures(): undefined {
 				}
 			}
 			const s11: number = v18;
-			const s10: Option<number> = some(5);
+			const s10: OptionType<number> = some(5);
 			let v19!: Remade<{
-				"call"(caller0?: Location, traitCaller?: Location): number;
+				"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 			}["call"]>;
 			const capture13: Loud = { 0: "unwrap_or_else uncalled" } satisfies Loud;
 			let live8 = true;
@@ -1365,7 +1365,7 @@ function closures(): undefined {
 				try {
 					live8 = false;
 					const make8 = (capture14: Loud): Remade<{
-						"call"(caller0?: Location, traitCaller?: Location): number;
+						"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 					}["call"]> => {
 						let owned8 = true;
 						return Closure.remade(Closure.owning((): number => {
@@ -1375,7 +1375,7 @@ function closures(): undefined {
 								dropGlue0(capture14);
 							}
 						}), (): Remade<{
-							"call"(caller0?: Location, traitCaller?: Location): number;
+							"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 						}["call"]> => {
 							const made8: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue0], Location.stdAt(stdSite0)).clone([capture14]);
 							return make8(made8[0]);
@@ -1399,7 +1399,7 @@ function closures(): undefined {
 				}
 			}
 			const closure8: Remade<{
-				"call"(caller0?: Location, traitCaller?: Location): number;
+				"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 			}["call"]> = v19;
 			let v20!: number;
 			{
@@ -1447,9 +1447,9 @@ function closures(): undefined {
 			}]);
 			print(v16);
 			let v21!: Arguments;
-			const s12: Option<number> = none();
+			const s12: OptionType<number> = none();
 			let v22!: Remade<{
-				"call"(caller0?: Location, traitCaller?: Location): number;
+				"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 			}["call"]>;
 			const capture15: Loud = { 0: "ok_or_else" } satisfies Loud;
 			let live9 = true;
@@ -1458,7 +1458,7 @@ function closures(): undefined {
 				try {
 					live9 = false;
 					const make9 = (capture16: Loud): Remade<{
-						"call"(caller0?: Location, traitCaller?: Location): number;
+						"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 					}["call"]> => {
 						let owned9 = true;
 						return Closure.remade(Closure.owning((): number => {
@@ -1468,7 +1468,7 @@ function closures(): undefined {
 								dropGlue0(capture16);
 							}
 						}), (): Remade<{
-							"call"(caller0?: Location, traitCaller?: Location): number;
+							"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 						}["call"]> => {
 							const made9: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue0], Location.stdAt(stdSite0)).clone([capture16]);
 							return make9(made9[0]);
@@ -1492,9 +1492,9 @@ function closures(): undefined {
 				}
 			}
 			const closure9: Remade<{
-				"call"(caller0?: Location, traitCaller?: Location): number;
+				"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 			}["call"]> = v22;
-			let v23!: Result<number, number>;
+			let v23!: ResultType<number, number>;
 			{
 				let unwound17 = false;
 				try {
@@ -1511,7 +1511,7 @@ function closures(): undefined {
 					}
 				}
 			}
-			const args11: [Result<number, number>] = [v23] satisfies [Result<number, number>];
+			const args11: [ResultType<number, number>] = [v23] satisfies [ResultType<number, number>];
 			const args12: Argument[] = [Fmt.arg(args11[0], Result.Debug(U32.Debug, I32.Debug).fmt)] satisfies Argument[];
 			v21 = Fmt.compose(["", "\n"], args12, [{
 				arg: 0,
@@ -1526,9 +1526,9 @@ function closures(): undefined {
 			}]);
 			print(v21);
 			let v24!: Arguments;
-			const s13: Option<number> = some(6);
+			const s13: OptionType<number> = some(6);
 			let v25!: Remade<{
-				"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+				"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 			}["call"]>;
 			const capture17: Loud = { 0: "map_or" } satisfies Loud;
 			let live10 = true;
@@ -1537,7 +1537,7 @@ function closures(): undefined {
 				try {
 					live10 = false;
 					const make10 = (capture18: Loud): Remade<{
-						"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+						"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 					}["call"]> => {
 						let owned10 = true;
 						return Closure.remade(Closure.owning((value5: number): number => {
@@ -1547,7 +1547,7 @@ function closures(): undefined {
 								dropGlue0(capture18);
 							}
 						}), (): Remade<{
-							"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+							"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 						}["call"]> => {
 							const made10: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue0], Location.stdAt(stdSite0)).clone([capture18]);
 							return make10(made10[0]);
@@ -1571,7 +1571,7 @@ function closures(): undefined {
 				}
 			}
 			const closure10: Remade<{
-				"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+				"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 			}["call"]> = v25;
 			let v26!: number;
 			{
@@ -1605,9 +1605,9 @@ function closures(): undefined {
 			}]);
 			print(v24);
 			let v27!: Arguments;
-			const s14: Option<number> = some(7);
+			const s14: OptionType<number> = some(7);
 			let v28!: Remade<{
-				"call"(arg0: number, caller0?: Location, traitCaller?: Location): boolean;
+				"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): boolean;
 			}["call"]>;
 			const capture19: Loud = { 0: "is_some_and" } satisfies Loud;
 			let live11 = true;
@@ -1616,7 +1616,7 @@ function closures(): undefined {
 				try {
 					live11 = false;
 					const make11 = (capture20: Loud): Remade<{
-						"call"(arg0: number, caller0?: Location, traitCaller?: Location): boolean;
+						"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): boolean;
 					}["call"]> => {
 						let owned11 = true;
 						return Closure.remade(Closure.owning((value6: number): boolean => {
@@ -1626,7 +1626,7 @@ function closures(): undefined {
 								dropGlue0(capture20);
 							}
 						}), (): Remade<{
-							"call"(arg0: number, caller0?: Location, traitCaller?: Location): boolean;
+							"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): boolean;
 						}["call"]> => {
 							const made11: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue0], Location.stdAt(stdSite0)).clone([capture20]);
 							return make11(made11[0]);
@@ -1650,7 +1650,7 @@ function closures(): undefined {
 				}
 			}
 			const closure11: Remade<{
-				"call"(arg0: number, caller0?: Location, traitCaller?: Location): boolean;
+				"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): boolean;
 			}["call"]> = v28;
 			let v29!: boolean;
 			{
@@ -1670,9 +1670,9 @@ function closures(): undefined {
 				}
 			}
 			const s16: boolean = v29;
-			const s15: Option<number> = none();
+			const s15: OptionType<number> = none();
 			let v30!: Remade<{
-				"call"(arg0: number, caller0?: Location, traitCaller?: Location): boolean;
+				"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): boolean;
 			}["call"]>;
 			const capture21: Loud = { 0: "is_none_or" } satisfies Loud;
 			let live12 = true;
@@ -1681,7 +1681,7 @@ function closures(): undefined {
 				try {
 					live12 = false;
 					const make12 = (capture22: Loud): Remade<{
-						"call"(arg0: number, caller0?: Location, traitCaller?: Location): boolean;
+						"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): boolean;
 					}["call"]> => {
 						let owned12 = true;
 						return Closure.remade(Closure.owning((value7: number): boolean => {
@@ -1691,7 +1691,7 @@ function closures(): undefined {
 								dropGlue0(capture22);
 							}
 						}), (): Remade<{
-							"call"(arg0: number, caller0?: Location, traitCaller?: Location): boolean;
+							"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): boolean;
 						}["call"]> => {
 							const made12: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue0], Location.stdAt(stdSite0)).clone([capture22]);
 							return make12(made12[0]);
@@ -1715,7 +1715,7 @@ function closures(): undefined {
 				}
 			}
 			const closure12: Remade<{
-				"call"(arg0: number, caller0?: Location, traitCaller?: Location): boolean;
+				"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): boolean;
 			}["call"]> = v30;
 			let v31!: boolean;
 			{
@@ -1762,15 +1762,15 @@ function closures(): undefined {
 				debugHex: null
 			}]);
 			print(v27);
-			let slot: Option<number> = null;
+			let slot: OptionType<number> = null;
 			let v32!: Arguments;
-			const s17: Ref<Option<number>> = ref(() => {
+			const s17: Ref<OptionType<number>> = ref(() => {
 				return slot;
-			}, (value8: Option<number>) => {
+			}, (value8: OptionType<number>) => {
 				slot = value8;
 			});
 			let v33!: Remade<{
-				"call"(caller0?: Location, traitCaller?: Location): number;
+				"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 			}["call"]>;
 			const capture23: Loud = { 0: "get_or_insert_with" } satisfies Loud;
 			let live13 = true;
@@ -1779,7 +1779,7 @@ function closures(): undefined {
 				try {
 					live13 = false;
 					const make13 = (capture24: Loud): Remade<{
-						"call"(caller0?: Location, traitCaller?: Location): number;
+						"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 					}["call"]> => {
 						let owned13 = true;
 						return Closure.remade(Closure.owning((): number => {
@@ -1789,7 +1789,7 @@ function closures(): undefined {
 								dropGlue0(capture24);
 							}
 						}), (): Remade<{
-							"call"(caller0?: Location, traitCaller?: Location): number;
+							"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 						}["call"]> => {
 							const made13: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue0], Location.stdAt(stdSite0)).clone([capture24]);
 							return make13(made13[0]);
@@ -1813,7 +1813,7 @@ function closures(): undefined {
 				}
 			}
 			const closure13: Remade<{
-				"call"(caller0?: Location, traitCaller?: Location): number;
+				"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 			}["call"]> = v33;
 			let v34!: Ref<number>;
 			{
@@ -1846,15 +1846,15 @@ function closures(): undefined {
 				debugHex: null
 			}]);
 			print(v32);
-			let slot2: Option<number> = mirrorSome(8);
+			let slot2: OptionType<number> = mirrorSome(8);
 			let v35!: Arguments;
-			const s18: Ref<Option<number>> = ref(() => {
+			const s18: Ref<OptionType<number>> = ref(() => {
 				return slot2;
-			}, (value9: Option<number>) => {
+			}, (value9: OptionType<number>) => {
 				slot2 = value9;
 			});
 			let v36!: Remade<{
-				"call"(arg0: Ref<number>, caller0?: Location, traitCaller?: Location): boolean;
+				"call"(arg0: Ref<number>, caller0?: LocationType, traitCaller?: LocationType): boolean;
 			}["call"]>;
 			const capture25: Loud = { 0: "take_if" } satisfies Loud;
 			let live14 = true;
@@ -1863,7 +1863,7 @@ function closures(): undefined {
 				try {
 					live14 = false;
 					const make14 = (capture26: Loud): Remade<{
-						"call"(arg0: Ref<number>, caller0?: Location, traitCaller?: Location): boolean;
+						"call"(arg0: Ref<number>, caller0?: LocationType, traitCaller?: LocationType): boolean;
 					}["call"]> => {
 						let owned14 = true;
 						return Closure.remade(Closure.owning((value10: Ref<number>): boolean => {
@@ -1873,7 +1873,7 @@ function closures(): undefined {
 								dropGlue0(capture26);
 							}
 						}), (): Remade<{
-							"call"(arg0: Ref<number>, caller0?: Location, traitCaller?: Location): boolean;
+							"call"(arg0: Ref<number>, caller0?: LocationType, traitCaller?: LocationType): boolean;
 						}["call"]> => {
 							const made14: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue0], Location.stdAt(stdSite0)).clone([capture26]);
 							return make14(made14[0]);
@@ -1897,9 +1897,9 @@ function closures(): undefined {
 				}
 			}
 			const closure14: Remade<{
-				"call"(arg0: Ref<number>, caller0?: Location, traitCaller?: Location): boolean;
+				"call"(arg0: Ref<number>, caller0?: LocationType, traitCaller?: LocationType): boolean;
 			}["call"]> = v36;
-			let v37!: Option<number>;
+			let v37!: OptionType<number>;
 			{
 				let unwound27 = false;
 				try {
@@ -1916,7 +1916,7 @@ function closures(): undefined {
 					}
 				}
 			}
-			const args19: [Option<number>] = [v37] satisfies [Option<number>];
+			const args19: [OptionType<number>] = [v37] satisfies [OptionType<number>];
 			const args20: Argument[] = [Fmt.arg(args19[0], Option.Debug(U32.Debug).fmt)] satisfies Argument[];
 			v35 = Fmt.compose(["", "\n"], args20, [{
 				arg: 0,
@@ -1931,9 +1931,9 @@ function closures(): undefined {
 			}]);
 			print(v35);
 			let v38!: Arguments;
-			const s19: Option<number> = some(9);
+			const s19: OptionType<number> = some(9);
 			let v39!: Remade<{
-				"call"(caller0?: Location, traitCaller?: Location): number;
+				"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 			}["call"]>;
 			const capture27: Loud = { 0: "default uncalled" } satisfies Loud;
 			let live15 = true;
@@ -1942,7 +1942,7 @@ function closures(): undefined {
 				try {
 					live15 = false;
 					const make15 = (capture28: Loud): Remade<{
-						"call"(caller0?: Location, traitCaller?: Location): number;
+						"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 					}["call"]> => {
 						let owned15 = true;
 						return Closure.remade(Closure.owning((): number => {
@@ -1952,7 +1952,7 @@ function closures(): undefined {
 								dropGlue0(capture28);
 							}
 						}), (): Remade<{
-							"call"(caller0?: Location, traitCaller?: Location): number;
+							"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 						}["call"]> => {
 							const made15: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue0], Location.stdAt(stdSite0)).clone([capture28]);
 							return make15(made15[0]);
@@ -1975,19 +1975,19 @@ function closures(): undefined {
 					}
 				}
 			}
-			const s20: Option<number> = s19;
+			const s20: OptionType<number> = s19;
 			const held3: Remade<{
-				"call"(caller0?: Location, traitCaller?: Location): number;
+				"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 			}["call"]> = v39;
 			let s21!: Remade<{
-				"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+				"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 			}["call"]>;
 			let live17 = true;
 			{
 				let unwound30 = false;
 				try {
 					let v40!: Remade<{
-						"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+						"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 					}["call"]>;
 					const capture29: Loud = { 0: "mapped called" } satisfies Loud;
 					let live16 = true;
@@ -1996,7 +1996,7 @@ function closures(): undefined {
 						try {
 							live16 = false;
 							const make16 = (capture30: Loud): Remade<{
-								"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+								"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 							}["call"]> => {
 								let owned16 = true;
 								return Closure.remade(Closure.owning((value11: number): number => {
@@ -2006,7 +2006,7 @@ function closures(): undefined {
 										dropGlue0(capture30);
 									}
 								}), (): Remade<{
-									"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+									"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 								}["call"]> => {
 									const made16: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue0], Location.stdAt(stdSite0)).clone([capture30]);
 									return make16(made16[0]);
@@ -2048,10 +2048,10 @@ function closures(): undefined {
 				}
 			}
 			const closure15: Remade<{
-				"call"(caller0?: Location, traitCaller?: Location): number;
+				"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 			}["call"]> = held3;
 			const closure16: Remade<{
-				"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+				"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 			}["call"]> = s21;
 			let v41!: number;
 			{
@@ -2111,9 +2111,9 @@ function closures(): undefined {
 			}]);
 			print(v38);
 			let v42!: Arguments;
-			const s22: Option<number> = none();
+			const s22: OptionType<number> = none();
 			let v43!: Remade<{
-				"call"(caller0?: Location, traitCaller?: Location): number;
+				"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 			}["call"]>;
 			const capture31: Loud = { 0: "default called" } satisfies Loud;
 			let live18 = true;
@@ -2122,7 +2122,7 @@ function closures(): undefined {
 				try {
 					live18 = false;
 					const make17 = (capture32: Loud): Remade<{
-						"call"(caller0?: Location, traitCaller?: Location): number;
+						"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 					}["call"]> => {
 						let owned17 = true;
 						return Closure.remade(Closure.owning((): number => {
@@ -2132,7 +2132,7 @@ function closures(): undefined {
 								dropGlue0(capture32);
 							}
 						}), (): Remade<{
-							"call"(caller0?: Location, traitCaller?: Location): number;
+							"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 						}["call"]> => {
 							const made17: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue0], Location.stdAt(stdSite0)).clone([capture32]);
 							return make17(made17[0]);
@@ -2155,19 +2155,19 @@ function closures(): undefined {
 					}
 				}
 			}
-			const s23: Option<number> = s22;
+			const s23: OptionType<number> = s22;
 			const held4: Remade<{
-				"call"(caller0?: Location, traitCaller?: Location): number;
+				"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 			}["call"]> = v43;
 			let s24!: Remade<{
-				"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+				"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 			}["call"]>;
 			let live20 = true;
 			{
 				let unwound34 = false;
 				try {
 					let v44!: Remade<{
-						"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+						"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 					}["call"]>;
 					const capture33: Loud = { 0: "mapped uncalled" } satisfies Loud;
 					let live19 = true;
@@ -2176,7 +2176,7 @@ function closures(): undefined {
 						try {
 							live19 = false;
 							const make18 = (capture34: Loud): Remade<{
-								"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+								"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 							}["call"]> => {
 								let owned18 = true;
 								return Closure.remade(Closure.owning((value12: number): number => {
@@ -2186,7 +2186,7 @@ function closures(): undefined {
 										dropGlue0(capture34);
 									}
 								}), (): Remade<{
-									"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+									"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 								}["call"]> => {
 									const made18: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue0], Location.stdAt(stdSite0)).clone([capture34]);
 									return make18(made18[0]);
@@ -2228,10 +2228,10 @@ function closures(): undefined {
 				}
 			}
 			const closure17: Remade<{
-				"call"(caller0?: Location, traitCaller?: Location): number;
+				"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 			}["call"]> = held4;
 			const closure18: Remade<{
-				"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+				"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 			}["call"]> = s24;
 			let v45!: number;
 			{
@@ -2291,9 +2291,9 @@ function closures(): undefined {
 			}]);
 			print(v42);
 			let v46!: Arguments;
-			const s25: Result<number, string> = ok(1);
+			const s25: ResultType<number, string> = ok(1);
 			let v47!: Remade<{
-				"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+				"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 			}["call"]>;
 			const capture35: Loud = { 0: "result map" } satisfies Loud;
 			let live21 = true;
@@ -2302,7 +2302,7 @@ function closures(): undefined {
 				try {
 					live21 = false;
 					const make19 = (capture36: Loud): Remade<{
-						"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+						"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 					}["call"]> => {
 						let owned19 = true;
 						return Closure.remade(Closure.owning((value13: number): number => {
@@ -2312,7 +2312,7 @@ function closures(): undefined {
 								dropGlue0(capture36);
 							}
 						}), (): Remade<{
-							"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+							"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 						}["call"]> => {
 							const made19: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue0], Location.stdAt(stdSite0)).clone([capture36]);
 							return make19(made19[0]);
@@ -2336,9 +2336,9 @@ function closures(): undefined {
 				}
 			}
 			const closure19: Remade<{
-				"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+				"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 			}["call"]> = v47;
-			let v48!: Result<number, string>;
+			let v48!: ResultType<number, string>;
 			{
 				let unwound37 = false;
 				try {
@@ -2355,10 +2355,10 @@ function closures(): undefined {
 					}
 				}
 			}
-			const s27: Result<number, string> = v48;
-			const s26: Result<number, string> = err("e");
+			const s27: ResultType<number, string> = v48;
+			const s26: ResultType<number, string> = err("e");
 			let v49!: Remade<{
-				"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+				"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 			}["call"]>;
 			const capture37: Loud = { 0: "result map uncalled" } satisfies Loud;
 			let live22 = true;
@@ -2367,7 +2367,7 @@ function closures(): undefined {
 				try {
 					live22 = false;
 					const make20 = (capture38: Loud): Remade<{
-						"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+						"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 					}["call"]> => {
 						let owned20 = true;
 						return Closure.remade(Closure.owning((value14: number): number => {
@@ -2377,7 +2377,7 @@ function closures(): undefined {
 								dropGlue0(capture38);
 							}
 						}), (): Remade<{
-							"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+							"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 						}["call"]> => {
 							const made20: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue0], Location.stdAt(stdSite0)).clone([capture38]);
 							return make20(made20[0]);
@@ -2401,9 +2401,9 @@ function closures(): undefined {
 				}
 			}
 			const closure20: Remade<{
-				"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+				"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 			}["call"]> = v49;
-			let v50!: Result<number, string>;
+			let v50!: ResultType<number, string>;
 			{
 				let unwound39 = false;
 				try {
@@ -2420,7 +2420,7 @@ function closures(): undefined {
 					}
 				}
 			}
-			const args25: [Result<number, string>, Result<number, string>] = [s27, v50] satisfies [Result<number, string>, Result<number, string>];
+			const args25: [ResultType<number, string>, ResultType<number, string>] = [s27, v50] satisfies [ResultType<number, string>, ResultType<number, string>];
 			const args26: Argument[] = [Fmt.arg(args25[0], Result.Debug(U32.Debug, Str.Debug).fmt), Fmt.arg(args25[1], Result.Debug(U32.Debug, Str.Debug).fmt)] satisfies Argument[];
 			v46 = Fmt.compose([
 				"",
@@ -2449,9 +2449,9 @@ function closures(): undefined {
 			}]);
 			print(v46);
 			let v51!: Arguments;
-			const s28: Result<number, string> = err("e");
+			const s28: ResultType<number, string> = err("e");
 			let v52!: Remade<{
-				"call"(arg0: string, caller0?: Location, traitCaller?: Location): number | bigint;
+				"call"(arg0: string, caller0?: LocationType, traitCaller?: LocationType): number | bigint;
 			}["call"]>;
 			const capture39: Loud = { 0: "map_err" } satisfies Loud;
 			let live23 = true;
@@ -2460,7 +2460,7 @@ function closures(): undefined {
 				try {
 					live23 = false;
 					const make21 = (capture40: Loud): Remade<{
-						"call"(arg0: string, caller0?: Location, traitCaller?: Location): number | bigint;
+						"call"(arg0: string, caller0?: LocationType, traitCaller?: LocationType): number | bigint;
 					}["call"]> => {
 						let owned21 = true;
 						return Closure.remade(Closure.owning((error5: string): number | bigint => {
@@ -2470,7 +2470,7 @@ function closures(): undefined {
 								dropGlue0(capture40);
 							}
 						}), (): Remade<{
-							"call"(arg0: string, caller0?: Location, traitCaller?: Location): number | bigint;
+							"call"(arg0: string, caller0?: LocationType, traitCaller?: LocationType): number | bigint;
 						}["call"]> => {
 							const made21: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue0], Location.stdAt(stdSite0)).clone([capture40]);
 							return make21(made21[0]);
@@ -2494,9 +2494,9 @@ function closures(): undefined {
 				}
 			}
 			const closure21: Remade<{
-				"call"(arg0: string, caller0?: Location, traitCaller?: Location): number | bigint;
+				"call"(arg0: string, caller0?: LocationType, traitCaller?: LocationType): number | bigint;
 			}["call"]> = v52;
-			let v53!: Result<number, number | bigint>;
+			let v53!: ResultType<number, number | bigint>;
 			{
 				let unwound41 = false;
 				try {
@@ -2513,7 +2513,7 @@ function closures(): undefined {
 					}
 				}
 			}
-			const args27: [Result<number, number | bigint>] = [v53] satisfies [Result<number, number | bigint>];
+			const args27: [ResultType<number, number | bigint>] = [v53] satisfies [ResultType<number, number | bigint>];
 			const args28: Argument[] = [Fmt.arg(args27[0], Result.Debug(U32.Debug, Usize.Debug).fmt)] satisfies Argument[];
 			v51 = Fmt.compose(["", "\n"], args28, [{
 				arg: 0,
@@ -2533,13 +2533,13 @@ function closures(): undefined {
 				let unwound49 = false;
 				try {
 					let v54!: Arguments;
-					const s29: Result<number, string> = ok(2);
+					const s29: ResultType<number, string> = ok(2);
 					live24 = false;
 					const make22 = (held6: Loud): Remade<{
-						"call"(arg0: number, caller0?: Location, traitCaller?: Location): Result<number, string>;
+						"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): ResultType<number, string>;
 					}["call"]> => {
 						let owned22 = true;
-						return Closure.remade(Closure.owning((value15: number): Result<number, string> => {
+						return Closure.remade(Closure.owning((value15: number): ResultType<number, string> => {
 							owned22 = false;
 							return mirrorOk(kept(held6, value15));
 						}, (): void => {
@@ -2547,16 +2547,16 @@ function closures(): undefined {
 								dropGlue0(held6);
 							}
 						}), (): Remade<{
-							"call"(arg0: number, caller0?: Location, traitCaller?: Location): Result<number, string>;
+							"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): ResultType<number, string>;
 						}["call"]> => {
 							const made22: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue0], Location.stdAt(stdSite0)).clone([held6]);
 							return make22(made22[0]);
 						});
 					};
 					const closure22: Remade<{
-						"call"(arg0: number, caller0?: Location, traitCaller?: Location): Result<number, string>;
+						"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): ResultType<number, string>;
 					}["call"]> = make22(held5);
-					let v55!: Result<number, string>;
+					let v55!: ResultType<number, string>;
 					{
 						let unwound42 = false;
 						try {
@@ -2573,7 +2573,7 @@ function closures(): undefined {
 							}
 						}
 					}
-					const args29: [Result<number, string>] = [v55] satisfies [Result<number, string>];
+					const args29: [ResultType<number, string>] = [v55] satisfies [ResultType<number, string>];
 					const args30: Argument[] = [Fmt.arg(args29[0], Result.Debug(U32.Debug, Str.Debug).fmt)] satisfies Argument[];
 					v54 = Fmt.compose(["", "\n"], args30, [{
 						arg: 0,
@@ -2588,9 +2588,9 @@ function closures(): undefined {
 					}]);
 					print(v54);
 					let v56!: Arguments;
-					const s30: Result<number, string> = err("e");
+					const s30: ResultType<number, string> = err("e");
 					let v57!: Remade<{
-						"call"(arg0: string, caller0?: Location, traitCaller?: Location): Result<number, string>;
+						"call"(arg0: string, caller0?: LocationType, traitCaller?: LocationType): ResultType<number, string>;
 					}["call"]>;
 					const capture41: Loud = { 0: "result or_else" } satisfies Loud;
 					let live25 = true;
@@ -2599,17 +2599,17 @@ function closures(): undefined {
 						try {
 							live25 = false;
 							const make23 = (capture42: Loud): Remade<{
-								"call"(arg0: string, caller0?: Location, traitCaller?: Location): Result<number, string>;
+								"call"(arg0: string, caller0?: LocationType, traitCaller?: LocationType): ResultType<number, string>;
 							}["call"]> => {
 								let owned23 = true;
-								return Closure.remade(Closure.owning((_error: string): Result<number, string> => {
+								return Closure.remade(Closure.owning((_error: string): ResultType<number, string> => {
 									return mirrorOk(0);
 								}, (): void => {
 									if (owned23) {
 										dropGlue0(capture42);
 									}
 								}), (): Remade<{
-									"call"(arg0: string, caller0?: Location, traitCaller?: Location): Result<number, string>;
+									"call"(arg0: string, caller0?: LocationType, traitCaller?: LocationType): ResultType<number, string>;
 								}["call"]> => {
 									const made23: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue0], Location.stdAt(stdSite0)).clone([capture42]);
 									return make23(made23[0]);
@@ -2633,9 +2633,9 @@ function closures(): undefined {
 						}
 					}
 					const closure23: Remade<{
-						"call"(arg0: string, caller0?: Location, traitCaller?: Location): Result<number, string>;
+						"call"(arg0: string, caller0?: LocationType, traitCaller?: LocationType): ResultType<number, string>;
 					}["call"]> = v57;
-					let v58!: Result<number, string>;
+					let v58!: ResultType<number, string>;
 					{
 						let unwound44 = false;
 						try {
@@ -2652,7 +2652,7 @@ function closures(): undefined {
 							}
 						}
 					}
-					const args31: [Result<number, string>] = [v58] satisfies [Result<number, string>];
+					const args31: [ResultType<number, string>] = [v58] satisfies [ResultType<number, string>];
 					const args32: Argument[] = [Fmt.arg(args31[0], Result.Debug(U32.Debug, Str.Debug).fmt)] satisfies Argument[];
 					v56 = Fmt.compose(["", "\n"], args32, [{
 						arg: 0,
@@ -2668,7 +2668,7 @@ function closures(): undefined {
 					print(v56);
 					let v59!: Arguments;
 					let v60!: Remade<{
-						"call"(caller0?: Location, traitCaller?: Location): number;
+						"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 					}["call"]>;
 					const capture43: Loud = { 0: "then" } satisfies Loud;
 					let live26 = true;
@@ -2677,7 +2677,7 @@ function closures(): undefined {
 						try {
 							live26 = false;
 							const make24 = (capture44: Loud): Remade<{
-								"call"(caller0?: Location, traitCaller?: Location): number;
+								"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 							}["call"]> => {
 								let owned24 = true;
 								return Closure.remade(Closure.owning((): number => {
@@ -2687,7 +2687,7 @@ function closures(): undefined {
 										dropGlue0(capture44);
 									}
 								}), (): Remade<{
-									"call"(caller0?: Location, traitCaller?: Location): number;
+									"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 								}["call"]> => {
 									const made24: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue0], Location.stdAt(stdSite0)).clone([capture44]);
 									return make24(made24[0]);
@@ -2711,9 +2711,9 @@ function closures(): undefined {
 						}
 					}
 					const closure24: Remade<{
-						"call"(caller0?: Location, traitCaller?: Location): number;
+						"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 					}["call"]> = v60;
-					let v61!: Option<number>;
+					let v61!: OptionType<number>;
 					{
 						let unwound46 = false;
 						try {
@@ -2730,9 +2730,9 @@ function closures(): undefined {
 							}
 						}
 					}
-					const s31: Option<number> = v61;
+					const s31: OptionType<number> = v61;
 					let v62!: Remade<{
-						"call"(caller0?: Location, traitCaller?: Location): number;
+						"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 					}["call"]>;
 					const capture45: Loud = { 0: "then uncalled" } satisfies Loud;
 					let live27 = true;
@@ -2741,7 +2741,7 @@ function closures(): undefined {
 						try {
 							live27 = false;
 							const make25 = (capture46: Loud): Remade<{
-								"call"(caller0?: Location, traitCaller?: Location): number;
+								"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 							}["call"]> => {
 								let owned25 = true;
 								return Closure.remade(Closure.owning((): number => {
@@ -2751,7 +2751,7 @@ function closures(): undefined {
 										dropGlue0(capture46);
 									}
 								}), (): Remade<{
-									"call"(caller0?: Location, traitCaller?: Location): number;
+									"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 								}["call"]> => {
 									const made25: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue0], Location.stdAt(stdSite0)).clone([capture46]);
 									return make25(made25[0]);
@@ -2775,9 +2775,9 @@ function closures(): undefined {
 						}
 					}
 					const closure25: Remade<{
-						"call"(caller0?: Location, traitCaller?: Location): number;
+						"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 					}["call"]> = v62;
-					let v63!: Option<number>;
+					let v63!: OptionType<number>;
 					{
 						let unwound48 = false;
 						try {
@@ -2794,7 +2794,7 @@ function closures(): undefined {
 							}
 						}
 					}
-					const args33: [Option<number>, Option<number>] = [s31, v63] satisfies [Option<number>, Option<number>];
+					const args33: [OptionType<number>, OptionType<number>] = [s31, v63] satisfies [OptionType<number>, OptionType<number>];
 					const args34: Argument[] = [Fmt.arg(args33[0], Option.Debug(I32.Debug).fmt), Fmt.arg(args33[1], Option.Debug(I32.Debug).fmt)] satisfies Argument[];
 					v59 = Fmt.compose([
 						"",
@@ -2922,7 +2922,7 @@ export function panicCaseProductHoldingIterator(): undefined {
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}) } satisfies Names;
 	let s!: {
-		"call"(arg0: Loud, caller0?: Location, traitCaller?: Location): number | bigint;
+		"call"(arg0: Loud, caller0?: LocationType, traitCaller?: LocationType): number | bigint;
 	}["call"];
 	let live = true;
 	{
@@ -3002,9 +3002,9 @@ export function panicCaseProductHoldingIterator(): undefined {
 	return;
 }
 export function panicCaseMapClosure(): undefined {
-	const s: Option<number> = some(1);
+	const s: OptionType<number> = some(1);
 	let v!: Remade<{
-		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>;
 	const capture: Loud = { 0: "panicking map" } satisfies Loud;
 	let live = true;
@@ -3013,7 +3013,7 @@ export function panicCaseMapClosure(): undefined {
 		try {
 			live = false;
 			const make = (capture2: Loud): Remade<{
-				"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+				"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 			}["call"]> => {
 				let owned = true;
 				return Closure.remade(Closure.owning((value: number): number => {
@@ -3026,7 +3026,7 @@ export function panicCaseMapClosure(): undefined {
 						dropGlue0(capture2);
 					}
 				}), (): Remade<{
-					"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+					"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 				}["call"]> => {
 					const made: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue0], Location.stdAt(stdSite0)).clone([capture2]);
 					return make(made[0]);
@@ -3050,9 +3050,9 @@ export function panicCaseMapClosure(): undefined {
 		}
 	}
 	const closure: Remade<{
-		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]> = v;
-	let v2!: Option<number>;
+	let v2!: OptionType<number>;
 	{
 		let unwound2 = false;
 		try {
@@ -3072,9 +3072,9 @@ export function panicCaseMapClosure(): undefined {
 	return;
 }
 export function panicCaseUncalledClosureThenPanic(): undefined {
-	const s: Option<number> = some(1);
+	const s: OptionType<number> = some(1);
 	let v!: Remade<{
-		"call"(caller0?: Location, traitCaller?: Location): number;
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>;
 	const capture: Loud = { 0: "left uncalled" } satisfies Loud;
 	let live = true;
@@ -3083,7 +3083,7 @@ export function panicCaseUncalledClosureThenPanic(): undefined {
 		try {
 			live = false;
 			const make = (capture2: Loud): Remade<{
-				"call"(caller0?: Location, traitCaller?: Location): number;
+				"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 			}["call"]> => {
 				let owned = true;
 				return Closure.remade(Closure.owning((): number => {
@@ -3093,7 +3093,7 @@ export function panicCaseUncalledClosureThenPanic(): undefined {
 						dropGlue0(capture2);
 					}
 				}), (): Remade<{
-					"call"(caller0?: Location, traitCaller?: Location): number;
+					"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 				}["call"]> => {
 					const made: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue0], Location.stdAt(stdSite0)).clone([capture2]);
 					return make(made[0]);
@@ -3116,19 +3116,19 @@ export function panicCaseUncalledClosureThenPanic(): undefined {
 			}
 		}
 	}
-	const s2: Option<number> = s;
+	const s2: OptionType<number> = s;
 	const held: Remade<{
-		"call"(caller0?: Location, traitCaller?: Location): number;
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]> = v;
 	let s3!: Remade<{
-		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>;
 	let live3 = true;
 	{
 		let unwound3 = false;
 		try {
 			let v2!: Remade<{
-				"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+				"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 			}["call"]>;
 			const capture3: Loud = { 0: "panics" } satisfies Loud;
 			let live2 = true;
@@ -3137,7 +3137,7 @@ export function panicCaseUncalledClosureThenPanic(): undefined {
 				try {
 					live2 = false;
 					const make2 = (capture4: Loud): Remade<{
-						"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+						"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 					}["call"]> => {
 						let owned2 = true;
 						return Closure.remade(Closure.owning((value: number): number => {
@@ -3150,7 +3150,7 @@ export function panicCaseUncalledClosureThenPanic(): undefined {
 								dropGlue0(capture4);
 							}
 						}), (): Remade<{
-							"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+							"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 						}["call"]> => {
 							const made2: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue0], Location.stdAt(stdSite0)).clone([capture4]);
 							return make2(made2[0]);
@@ -3192,10 +3192,10 @@ export function panicCaseUncalledClosureThenPanic(): undefined {
 		}
 	}
 	const closure: Remade<{
-		"call"(caller0?: Location, traitCaller?: Location): number;
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]> = held;
 	const closure2: Remade<{
-		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]> = s3;
 	let v3!: number;
 	{
@@ -3243,88 +3243,88 @@ export function panicCaseUncalledClosureThenPanic(): undefined {
 	return;
 }
 export const impl0 = {
-	next: (arg0: Names | Ref<Names>) => {
+	next: (arg0: Names | Ref<Names>): OptionType<Loud> => {
 		return next(deref(arg0));
 	},
 	Item_drop: dropGlue0
 };
 export const impl2 = { sum: <I>(arg0: I, dictionary1: {
-	readonly next: (iterator: I, caller0?: Location) => Option<number | bigint>;
-	readonly sizeHint?: ((iterator: I, caller0?: Location) => [number | bigint, Option<number | bigint>]) | undefined;
-	readonly count?: ((iterator: I, caller0?: Location) => number | bigint) | undefined;
-	readonly last?: ((iterator: I, caller0?: Location) => Option<number | bigint>) | undefined;
-	readonly nth?: ((iterator: I, index: number | bigint, caller0?: Location) => Option<number | bigint>) | undefined;
+	readonly next: (iterator: I, caller0?: LocationType) => OptionType<number | bigint>;
+	readonly sizeHint?: ((iterator: I, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
+	readonly count?: ((iterator: I, caller0?: LocationType) => number | bigint) | undefined;
+	readonly last?: ((iterator: I, caller0?: LocationType) => OptionType<number | bigint>) | undefined;
+	readonly nth?: ((iterator: I, index: number | bigint, caller0?: LocationType) => OptionType<number | bigint>) | undefined;
 	"fold"?<Folded>(iterator: I, initial: Folded, folder: (accumulated: Folded, value: number | bigint) => Folded): Folded;
-	"any"?(iterator: I, value: unknown, caller0?: Location): boolean;
-	"all"?(iterator: I, value: unknown, caller0?: Location): boolean;
-	"find"?(iterator: I, value: unknown, caller0?: Location): Option<number | bigint>;
-	"rfind"?(iterator: I, value: unknown, caller0?: Location): Option<number | bigint>;
-	"position"?(iterator: I, value: unknown, caller0?: Location): Option<number | bigint>;
-	"rposition"?(iterator: I, value: unknown, caller0?: Location): Option<number | bigint>;
-	"forEach"?(iterator: I, value: unknown, caller0?: Location): undefined;
-	"reduce"?(iterator: I, value: unknown, caller0?: Location): Option<number | bigint>;
-	"maxBy"?(iterator: I, value: unknown, caller0?: Location): Option<number | bigint>;
-	"minBy"?(iterator: I, value: unknown, caller0?: Location): Option<number | bigint>;
-	"nthBack"?(iterator: I, index: number | bigint, caller0?: Location): Option<number | bigint>;
-	"findMap"?<Mapped>(iterator: I, value: unknown, caller0?: Location): Option<Mapped>;
+	"any"?(iterator: I, value: unknown, caller0?: LocationType): boolean;
+	"all"?(iterator: I, value: unknown, caller0?: LocationType): boolean;
+	"find"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+	"rfind"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+	"position"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+	"rposition"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+	"forEach"?(iterator: I, value: unknown, caller0?: LocationType): undefined;
+	"reduce"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+	"maxBy"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+	"minBy"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+	"nthBack"?(iterator: I, index: number | bigint, caller0?: LocationType): OptionType<number | bigint>;
+	"findMap"?<Mapped>(iterator: I, value: unknown, caller0?: LocationType): OptionType<Mapped>;
 } & {
 	readonly Item_drop?: ((value: number | bigint) => void) | undefined;
 }, drop0?: (value: I) => void): First => {
 	return sum(arg0, dictionary1, drop0);
 } };
 export const impl3 = { sum: <I>(arg0: I, dictionary1: {
-	readonly next: (iterator: I, caller0?: Location) => Option<Loud>;
-	readonly sizeHint?: ((iterator: I, caller0?: Location) => [number | bigint, Option<number | bigint>]) | undefined;
-	readonly count?: ((iterator: I, caller0?: Location) => number | bigint) | undefined;
-	readonly last?: ((iterator: I, caller0?: Location) => Option<Loud>) | undefined;
-	readonly nth?: ((iterator: I, index: number | bigint, caller0?: Location) => Option<Loud>) | undefined;
+	readonly next: (iterator: I, caller0?: LocationType) => OptionType<Loud>;
+	readonly sizeHint?: ((iterator: I, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
+	readonly count?: ((iterator: I, caller0?: LocationType) => number | bigint) | undefined;
+	readonly last?: ((iterator: I, caller0?: LocationType) => OptionType<Loud>) | undefined;
+	readonly nth?: ((iterator: I, index: number | bigint, caller0?: LocationType) => OptionType<Loud>) | undefined;
 	"fold"?<Folded>(iterator: I, initial: Folded, folder: (accumulated: Folded, value: Loud) => Folded): Folded;
-	"any"?(iterator: I, value: unknown, caller0?: Location): boolean;
-	"all"?(iterator: I, value: unknown, caller0?: Location): boolean;
-	"find"?(iterator: I, value: unknown, caller0?: Location): Option<Loud>;
-	"rfind"?(iterator: I, value: unknown, caller0?: Location): Option<Loud>;
-	"position"?(iterator: I, value: unknown, caller0?: Location): Option<number | bigint>;
-	"rposition"?(iterator: I, value: unknown, caller0?: Location): Option<number | bigint>;
-	"forEach"?(iterator: I, value: unknown, caller0?: Location): undefined;
-	"reduce"?(iterator: I, value: unknown, caller0?: Location): Option<Loud>;
-	"maxBy"?(iterator: I, value: unknown, caller0?: Location): Option<Loud>;
-	"minBy"?(iterator: I, value: unknown, caller0?: Location): Option<Loud>;
-	"nthBack"?(iterator: I, index: number | bigint, caller0?: Location): Option<Loud>;
-	"findMap"?<Mapped>(iterator: I, value: unknown, caller0?: Location): Option<Mapped>;
+	"any"?(iterator: I, value: unknown, caller0?: LocationType): boolean;
+	"all"?(iterator: I, value: unknown, caller0?: LocationType): boolean;
+	"find"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<Loud>;
+	"rfind"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<Loud>;
+	"position"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+	"rposition"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+	"forEach"?(iterator: I, value: unknown, caller0?: LocationType): undefined;
+	"reduce"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<Loud>;
+	"maxBy"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<Loud>;
+	"minBy"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<Loud>;
+	"nthBack"?(iterator: I, index: number | bigint, caller0?: LocationType): OptionType<Loud>;
+	"findMap"?<Mapped>(iterator: I, value: unknown, caller0?: LocationType): OptionType<Mapped>;
 } & {
 	readonly Item_drop?: ((value: Loud) => void) | undefined;
 }, drop0?: (value: I) => void): First => {
 	return sum2(arg0, dictionary1, drop0);
 } };
 export const impl4 = { product: <I>(arg0: I, dictionary1: {
-	readonly next: (iterator: I, caller0?: Location) => Option<number | bigint>;
-	readonly sizeHint?: ((iterator: I, caller0?: Location) => [number | bigint, Option<number | bigint>]) | undefined;
-	readonly count?: ((iterator: I, caller0?: Location) => number | bigint) | undefined;
-	readonly last?: ((iterator: I, caller0?: Location) => Option<number | bigint>) | undefined;
-	readonly nth?: ((iterator: I, index: number | bigint, caller0?: Location) => Option<number | bigint>) | undefined;
+	readonly next: (iterator: I, caller0?: LocationType) => OptionType<number | bigint>;
+	readonly sizeHint?: ((iterator: I, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
+	readonly count?: ((iterator: I, caller0?: LocationType) => number | bigint) | undefined;
+	readonly last?: ((iterator: I, caller0?: LocationType) => OptionType<number | bigint>) | undefined;
+	readonly nth?: ((iterator: I, index: number | bigint, caller0?: LocationType) => OptionType<number | bigint>) | undefined;
 	"fold"?<Folded>(iterator: I, initial: Folded, folder: (accumulated: Folded, value: number | bigint) => Folded): Folded;
-	"any"?(iterator: I, value: unknown, caller0?: Location): boolean;
-	"all"?(iterator: I, value: unknown, caller0?: Location): boolean;
-	"find"?(iterator: I, value: unknown, caller0?: Location): Option<number | bigint>;
-	"rfind"?(iterator: I, value: unknown, caller0?: Location): Option<number | bigint>;
-	"position"?(iterator: I, value: unknown, caller0?: Location): Option<number | bigint>;
-	"rposition"?(iterator: I, value: unknown, caller0?: Location): Option<number | bigint>;
-	"forEach"?(iterator: I, value: unknown, caller0?: Location): undefined;
-	"reduce"?(iterator: I, value: unknown, caller0?: Location): Option<number | bigint>;
-	"maxBy"?(iterator: I, value: unknown, caller0?: Location): Option<number | bigint>;
-	"minBy"?(iterator: I, value: unknown, caller0?: Location): Option<number | bigint>;
-	"nthBack"?(iterator: I, index: number | bigint, caller0?: Location): Option<number | bigint>;
-	"findMap"?<Mapped>(iterator: I, value: unknown, caller0?: Location): Option<Mapped>;
+	"any"?(iterator: I, value: unknown, caller0?: LocationType): boolean;
+	"all"?(iterator: I, value: unknown, caller0?: LocationType): boolean;
+	"find"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+	"rfind"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+	"position"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+	"rposition"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+	"forEach"?(iterator: I, value: unknown, caller0?: LocationType): undefined;
+	"reduce"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+	"maxBy"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+	"minBy"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+	"nthBack"?(iterator: I, index: number | bigint, caller0?: LocationType): OptionType<number | bigint>;
+	"findMap"?<Mapped>(iterator: I, value: unknown, caller0?: LocationType): OptionType<Mapped>;
 } & {
 	readonly Item_drop?: ((value: number | bigint) => void) | undefined;
 }, drop0?: (value: I) => void): Checked => {
 	return product(arg0, dictionary1, drop0);
 } };
-export const impl5 = { consume: (arg0: Loud) => {
+export const impl5 = { consume: (arg0: Loud): undefined => {
 	return consume<undefined, Loud>(arg0, impl5, void 0, dropGlue0);
 } };
 const closureOf$[crate]_68244 = (): {
-	"call"(arg0: Loud, caller0?: Location, traitCaller?: Location): number | bigint;
+	"call"(arg0: Loud, caller0?: LocationType, traitCaller?: LocationType): number | bigint;
 }["call"] => {
 	return Island.closureMade("[crate]:68244", [], (loud: Loud): number | bigint => {
 		{

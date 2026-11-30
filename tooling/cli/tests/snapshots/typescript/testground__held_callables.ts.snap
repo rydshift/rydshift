@@ -1,9 +1,9 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
 import { I32, Isize, U8, Usize, IntegerCrossing, F64, Bool, Char, Str, RustString, Fmt, Formatter, Dyn, print, Vec, some, unwinding, Option, Result, Tuple, Unit, RangeFrom, ref, RefRecord, deref, Rc, FmtError, Discriminant, HashMap, BTreeMap, VecDeque, RangeTo, RangeToInclusive, Iter, Location, Future, Waker, Context, Poll, Bound } from "@rydshift/mirror";
-import type { DynBound, Arguments, Argument, Ref, RcValue, SliceMut, WriteRecord, RandomState, SortLayout, ArrayIter } from "@rydshift/mirror";
+import type { DynType, DynBound, OptionType, ResultType, Arguments, Argument, Ref, RcType, RcValue, FormatterType, SliceMut, FmtErrorType, HashMapType, BTreeMapType, VecDequeType, RustStringType, WriteRecord, RandomStateType, FutureType, ContextType, PollType, BoundType, SortLayout, ArrayIter, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/testground/src/held_callables.rs", 23, 41);
 const stdSite0 = Location.librarySite("library/core/src/ops/function.rs", 79, 5);
 const panicSite1 = Location.at("tooling/testground/src/held_callables.rs", 29, 5);
@@ -25,7 +25,7 @@ function dropGlue0<F>(value: F[], drop0?: (value: F) => void): void {
 		}
 	});
 }
-function dropGlue1<F>(value: HashMap<number, F, RandomState>, drop0?: (value: F) => void): void {
+function dropGlue1<F>(value: HashMapType<number, F, RandomStateType>, drop0?: (value: F) => void): void {
 	for (const entry of value) {
 		{
 			const dropped = entry[1];
@@ -35,7 +35,7 @@ function dropGlue1<F>(value: HashMap<number, F, RandomState>, drop0?: (value: F)
 		}
 	}
 }
-function dropGlue2<F>(value: VecDeque<F>, drop0?: (value: F) => void): void {
+function dropGlue2<F>(value: VecDequeType<F>, drop0?: (value: F) => void): void {
 	Vec.dropEach(value, (element) => {
 		if (drop0 !== void 0) {
 			drop0(element);
@@ -45,32 +45,32 @@ function dropGlue2<F>(value: VecDeque<F>, drop0?: (value: F) => void): void {
 function dropGlue3(value: Noisy): void {
 	drop(value);
 }
-function dropGlue4(value: Rc<Tag>): void {
+function dropGlue4(value: RcType<Tag>): void {
 	Rc.drop(value);
 }
-function dropGlue5(value: Dyn<{
-	"name"(arg0: unknown): RustString;
-	"sharedName"(arg0: unknown): RustString;
+function dropGlue5(value: DynType<{
+	"name"(arg0: unknown): RustStringType;
+	"sharedName"(arg0: unknown): RustStringType;
 	"pinned"(arg0: unknown): number | bigint;
 } & {
 	readonly Named: {
-		"name"(arg0: unknown): RustString;
-		"sharedName"(arg0: unknown): RustString;
+		"name"(arg0: unknown): RustStringType;
+		"sharedName"(arg0: unknown): RustStringType;
 		"pinned"(arg0: unknown): number | bigint;
 	};
 	readonly Debug: {
-		"fmt"(value: unknown, formatter: Formatter): unknown;
+		"fmt"(value: unknown, formatter: FormatterType): unknown;
 	} & {
 		readonly trustedRandomAccess?: boolean | undefined;
 	};
 	readonly Display: {
-		"fmt"(value: unknown, formatter: Formatter): unknown;
+		"fmt"(value: unknown, formatter: FormatterType): unknown;
 	};
 } & {
 	[Dyn.DROP_GLUE]?(value: unknown): void;
 	readonly [Dyn.COPY_KEY]?: string;
 	readonly [Dyn.PLACED]?: boolean;
-}, Rc<unknown>>): void {
+}, RcType<unknown>>): void {
 	if (Rc.drop(value.data)) {
 		Dyn.drop({
 			data: value.data.value,
@@ -79,11 +79,11 @@ function dropGlue5(value: Dyn<{
 		});
 	}
 }
-function dropGlue6(value: Dyn<{
-	"poll"(value: unknown, right: Context): Poll<number>;
+function dropGlue6(value: DynType<{
+	"poll"(value: unknown, right: ContextType): PollType<number>;
 } & {
 	readonly Future: {
-		"poll"(value: unknown, right: Context): Poll<number>;
+		"poll"(value: unknown, right: ContextType): PollType<number>;
 	};
 } & {
 	[Dyn.DROP_GLUE]?(value: never): void;
@@ -116,7 +116,7 @@ export function drop(self: Noisy): undefined {
 	return;
 }
 function each<F extends {
-	"call"(caller0?: Location, traitCaller?: Location): number;
+	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(functions: F[], drop0?: (value: F) => void): [number, number | bigint] {
 	{
 		let unwound = false;
@@ -138,7 +138,7 @@ function each<F extends {
 	}
 }
 function boxed<F extends {
-	"call"(caller0?: Location, traitCaller?: Location): number;
+	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(function_: F, drop0?: (value: F) => void): number {
 	{
 		let unwound = false;
@@ -162,8 +162,8 @@ function boxed<F extends {
 	}
 }
 function keyed<F extends {
-	"call"(caller0?: Location, traitCaller?: Location): number;
-}["call"]>(functions: HashMap<number, F, RandomState>, drop0?: (value: F) => void): number {
+	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
+}["call"]>(functions: HashMapType<number, F, RandomStateType>, drop0?: (value: F) => void): number {
 	{
 		let unwound = false;
 		try {
@@ -184,8 +184,8 @@ function keyed<F extends {
 	}
 }
 function queued<F extends {
-	"call"(caller0?: Location, traitCaller?: Location): number;
-}["call"]>(functions: VecDeque<F>, drop0?: (value: F) => void): number {
+	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
+}["call"]>(functions: VecDequeType<F>, drop0?: (value: F) => void): number {
 	{
 		let unwound = false;
 		try {
@@ -206,7 +206,7 @@ function queued<F extends {
 	}
 }
 function handedBack<F extends {
-	"call"(caller0?: Location, traitCaller?: Location): number;
+	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(function_: F, layout0: SortLayout | undefined, drop0?: (value: F) => void): F[] {
 	let live = true;
 	{
@@ -242,7 +242,7 @@ function closureContainers(): undefined {
 		let unwound2 = false;
 		try {
 			let functions: {
-				"call"(caller0?: Location, traitCaller?: Location): number;
+				"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 			}["call"][] = Vec.withCapacity(4, {
 				size: 1,
 				align: 1,
@@ -253,7 +253,7 @@ function closureContainers(): undefined {
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			});
 			const s: {
-				"call"(caller0?: Location, traitCaller?: Location): number;
+				"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 			}["call"][] = functions;
 			const owned2: number = owned[0];
 			Vec.push(s, (): number => {
@@ -261,7 +261,7 @@ function closureContainers(): undefined {
 			});
 			let v!: Arguments;
 			const args: [[number, number | bigint]] = [each<{
-				"call"(caller0?: Location, traitCaller?: Location): number;
+				"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 			}["call"]>(functions)] satisfies [[number, number | bigint]];
 			const args2: Argument[] = [Fmt.arg(args[0], Tuple.Debug<[number, number | bigint]>([U8.Debug, Usize.Debug]).fmt)] satisfies Argument[];
 			v = Fmt.compose(["", "\n"], args2, [{
@@ -278,7 +278,7 @@ function closureContainers(): undefined {
 			print(v);
 			let v2!: Arguments;
 			const args3: [number] = [boxed<{
-				"call"(caller0?: Location, traitCaller?: Location): number;
+				"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 			}["call"]>((): number => {
 				return 2;
 			})] satisfies [number];
@@ -302,13 +302,13 @@ function closureContainers(): undefined {
 					let v3!: Arguments;
 					const captured2: number = captured[0];
 					const args5: [number] = [keyed<{
-						"call"(caller0?: Location, traitCaller?: Location): number;
+						"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 					}["call"]>(HashMap.from([[1, (): number => {
 						return captured2;
 					}] satisfies [number, {
-						"call"(caller0?: Location, traitCaller?: Location): number;
+						"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 					}["call"]]] satisfies [number, {
-						"call"(caller0?: Location, traitCaller?: Location): number;
+						"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 					}["call"]][], U8.Hash, {
 						...U8.PartialEq,
 						isEq: true
@@ -337,12 +337,12 @@ function closureContainers(): undefined {
 					let counter: number = 0;
 					let v4!: Arguments;
 					const args7: [number] = [queued<{
-						"call"(caller0?: Location, traitCaller?: Location): number;
+						"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 					}["call"]>(VecDeque.from([(): number => {
 						counter = U8.add(counter, 1, panicSite5);
 						return counter;
 					}] satisfies {
-						"call"(caller0?: Location, traitCaller?: Location): number;
+						"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 					}["call"][], {
 						size: 8,
 						align: 8,
@@ -372,9 +372,9 @@ function closureContainers(): undefined {
 					}]);
 					print(v4);
 					const back2: {
-						"call"(caller0?: Location, traitCaller?: Location): number;
+						"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 					}["call"][] = handedBack<{
-						"call"(caller0?: Location, traitCaller?: Location): number;
+						"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 					}["call"]>((): number => {
 						return 7;
 					}, {
@@ -388,7 +388,7 @@ function closureContainers(): undefined {
 					});
 					let v5!: Arguments;
 					const args9: [number] = [Option.unwrapOr(Option.map(Vec.first(back2), (function_: {
-						"call"(caller0?: Location, traitCaller?: Location): number;
+						"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 					}["call"]): number => {
 						return function_();
 					}), 0)] satisfies [number];
@@ -432,15 +432,15 @@ function closureContainers(): undefined {
 	}
 }
 type Tag = {
-	0: RustString;
+	0: RustStringType;
 };
-export function fmt(self: Tag, f: Formatter): Result<undefined, FmtError> {
+export function fmt(self: Tag, f: FormatterType): ResultType<undefined, FmtErrorType> {
 	return Fmt.debugTupleFieldsFinish(f, "Tag", [self[0]], [RustString.Debug]);
 }
-export function fmt2(self: Tag, formatter: Formatter): Result<undefined, FmtError> {
-	const s: Formatter = formatter;
+export function fmt2(self: Tag, formatter: FormatterType): ResultType<undefined, FmtErrorType> {
+	const s: FormatterType = formatter;
 	let v!: Arguments;
-	const args: [RustString] = [self[0]] satisfies [RustString];
+	const args: [RustStringType] = [self[0]] satisfies [RustStringType];
 	const args2: Argument[] = [Fmt.arg(args[0], RustString.Display.fmt)] satisfies Argument[];
 	v = Fmt.compose(["#", ""], args2, [{
 		arg: 0,
@@ -455,16 +455,16 @@ export function fmt2(self: Tag, formatter: Formatter): Result<undefined, FmtErro
 	}]);
 	return Formatter.writeFmt(s, v);
 }
-export function name(self: Tag): RustString {
+export function name(self: Tag): RustStringType {
 	return RustString.Clone.clone(self[0]);
 }
-export function sharedName(self: Rc<Tag>): RustString {
+export function sharedName(self: RcType<Tag>): RustStringType {
 	{
 		let unwound = false;
 		try {
-			let v!: RustString;
+			let v!: RustStringType;
 			let v2!: Arguments;
-			const args: [RustString, number | bigint] = [self.value[0], IntegerCrossing.wideHybrid(Rc.strongCount(self))] satisfies [RustString, number | bigint];
+			const args: [RustStringType, number | bigint] = [self.value[0], IntegerCrossing.wideHybrid(Rc.strongCount(self))] satisfies [RustStringType, number | bigint];
 			const args2: Argument[] = [Fmt.arg(args[0], RustString.Display.fmt), Fmt.arg(args[1], Usize.Display.fmt)] satisfies Argument[];
 			v2 = Fmt.compose([
 				"",
@@ -509,70 +509,70 @@ export function sharedName(self: Rc<Tag>): RustString {
 export function pinned(self: Tag): number | bigint {
 	return IntegerCrossing.wideHybrid(RustString.len(self[0]));
 }
-export function describe(self: Dyn<{
-	"name"(arg0: unknown): RustString;
-	"sharedName"(arg0: unknown): RustString;
+export function describe(self: DynType<{
+	"name"(arg0: unknown): RustStringType;
+	"sharedName"(arg0: unknown): RustStringType;
 	"pinned"(arg0: unknown): number | bigint;
 } & {
 	readonly Named: {
-		"name"(arg0: unknown): RustString;
-		"sharedName"(arg0: unknown): RustString;
+		"name"(arg0: unknown): RustStringType;
+		"sharedName"(arg0: unknown): RustStringType;
 		"pinned"(arg0: unknown): number | bigint;
 	};
 	readonly Debug: {
-		"fmt"(value: unknown, formatter: Formatter): unknown;
+		"fmt"(value: unknown, formatter: FormatterType): unknown;
 	} & {
 		readonly trustedRandomAccess?: boolean | undefined;
 	};
 	readonly Display: {
-		"fmt"(value: unknown, formatter: Formatter): unknown;
+		"fmt"(value: unknown, formatter: FormatterType): unknown;
 	};
 } & {
 	[Dyn.DROP_GLUE]?(value: unknown): void;
 	readonly [Dyn.COPY_KEY]?: string;
 	readonly [Dyn.PLACED]?: boolean;
-}>): RustString {
-	let v!: RustString;
+}>): RustStringType {
+	let v!: RustStringType;
 	let v2!: Arguments;
-	const args: [Dyn<{
-		"name"(arg0: unknown): RustString;
-		"sharedName"(arg0: unknown): RustString;
+	const args: [DynType<{
+		"name"(arg0: unknown): RustStringType;
+		"sharedName"(arg0: unknown): RustStringType;
 		"pinned"(arg0: unknown): number | bigint;
 	} & {
 		readonly Named: {
-			"name"(arg0: unknown): RustString;
-			"sharedName"(arg0: unknown): RustString;
+			"name"(arg0: unknown): RustStringType;
+			"sharedName"(arg0: unknown): RustStringType;
 			"pinned"(arg0: unknown): number | bigint;
 		};
 		readonly Debug: {
-			"fmt"(value: unknown, formatter: Formatter): unknown;
+			"fmt"(value: unknown, formatter: FormatterType): unknown;
 		} & {
 			readonly trustedRandomAccess?: boolean | undefined;
 		};
 		readonly Display: {
-			"fmt"(value: unknown, formatter: Formatter): unknown;
+			"fmt"(value: unknown, formatter: FormatterType): unknown;
 		};
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
 		readonly [Dyn.COPY_KEY]?: string;
 		readonly [Dyn.PLACED]?: boolean;
-	}>] = [self] satisfies [Dyn<{
-		"name"(arg0: unknown): RustString;
-		"sharedName"(arg0: unknown): RustString;
+	}>] = [self] satisfies [DynType<{
+		"name"(arg0: unknown): RustStringType;
+		"sharedName"(arg0: unknown): RustStringType;
 		"pinned"(arg0: unknown): number | bigint;
 	} & {
 		readonly Named: {
-			"name"(arg0: unknown): RustString;
-			"sharedName"(arg0: unknown): RustString;
+			"name"(arg0: unknown): RustStringType;
+			"sharedName"(arg0: unknown): RustStringType;
 			"pinned"(arg0: unknown): number | bigint;
 		};
 		readonly Debug: {
-			"fmt"(value: unknown, formatter: Formatter): unknown;
+			"fmt"(value: unknown, formatter: FormatterType): unknown;
 		} & {
 			readonly trustedRandomAccess?: boolean | undefined;
 		};
 		readonly Display: {
-			"fmt"(value: unknown, formatter: Formatter): unknown;
+			"fmt"(value: unknown, formatter: FormatterType): unknown;
 		};
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
@@ -580,29 +580,29 @@ export function describe(self: Dyn<{
 		readonly [Dyn.PLACED]?: boolean;
 	}>];
 	const args2: Argument[] = [Fmt.arg(args[0], RustString.unspecialized(Dyn.Display as {
-		"fmt"(value: Dyn<{
-			"name"(arg0: unknown): RustString;
-			"sharedName"(arg0: unknown): RustString;
+		"fmt"(value: DynType<{
+			"name"(arg0: unknown): RustStringType;
+			"sharedName"(arg0: unknown): RustStringType;
 			"pinned"(arg0: unknown): number | bigint;
 		} & {
 			readonly Named: {
-				"name"(arg0: unknown): RustString;
-				"sharedName"(arg0: unknown): RustString;
+				"name"(arg0: unknown): RustStringType;
+				"sharedName"(arg0: unknown): RustStringType;
 				"pinned"(arg0: unknown): number | bigint;
 			};
 			readonly Debug: {
-				"fmt"(value: unknown, formatter: Formatter): unknown;
+				"fmt"(value: unknown, formatter: FormatterType): unknown;
 			} & {
 				readonly trustedRandomAccess?: boolean | undefined;
 			};
 			readonly Display: {
-				"fmt"(value: unknown, formatter: Formatter): unknown;
+				"fmt"(value: unknown, formatter: FormatterType): unknown;
 			};
 		} & {
 			[Dyn.DROP_GLUE]?(value: unknown): void;
 			readonly [Dyn.COPY_KEY]?: string;
 			readonly [Dyn.PLACED]?: boolean;
-		}>, formatter: Formatter): unknown;
+		}>, formatter: FormatterType): unknown;
 	}).fmt)] satisfies Argument[];
 	v2 = Fmt.compose(["named ", ""], args2, [{
 		arg: 0,
@@ -619,33 +619,33 @@ export function describe(self: Dyn<{
 	return v;
 }
 function genericName<T>(value: T, dictionary1: DynBound<T, {
-	"name"(arg0: T): RustString;
-	"sharedName"(arg0: RcValue<T>): RustString;
+	"name"(arg0: T): RustStringType;
+	"sharedName"(arg0: RcValue<T>): RustStringType;
 	"pinned"(arg0: T | Ref<T>): number | bigint;
 	readonly Debug: {
-		"fmt"(value: T, formatter: Formatter): unknown;
+		"fmt"(value: T, formatter: FormatterType): unknown;
 	} & {
 		readonly trustedRandomAccess?: boolean | undefined;
 	};
 	readonly Display: {
-		"fmt"(value: T, formatter: Formatter): unknown;
+		"fmt"(value: T, formatter: FormatterType): unknown;
 	};
 }, {
-	"name"(arg0: T): RustString;
-	"sharedName"(arg0: RcValue<T>): RustString;
+	"name"(arg0: T): RustStringType;
+	"sharedName"(arg0: RcValue<T>): RustStringType;
 	"pinned"(arg0: T | Ref<T>): number | bigint;
 	readonly Debug: {
-		"fmt"(value: T, formatter: Formatter): unknown;
+		"fmt"(value: T, formatter: FormatterType): unknown;
 	} & {
 		readonly trustedRandomAccess?: boolean | undefined;
 	};
 	readonly Display: {
-		"fmt"(value: T, formatter: Formatter): unknown;
+		"fmt"(value: T, formatter: FormatterType): unknown;
 	};
-}>, drop0?: (value: T) => void): RustString {
-	let v!: RustString;
+}>, drop0?: (value: T) => void): RustStringType {
+	let v!: RustStringType;
 	let v2!: Arguments;
-	const args: [RustString, T] = [dictionary1.name(value), value] satisfies [RustString, T];
+	const args: [RustStringType, T] = [dictionary1.name(value), value] satisfies [RustStringType, T];
 	const args2: Argument[] = [
 		Fmt.arg(args[0], RustString.Display.fmt),
 		Fmt.arg(args[1], dictionary1.Debug.fmt),
@@ -695,35 +695,35 @@ function genericName<T>(value: T, dictionary1: DynBound<T, {
 	return v;
 }
 function shown<T>(value: T, dictionary1: {
-	"fmt"(value: T, formatter: Formatter): unknown;
-}, drop0?: (value: T) => void): RustString {
+	"fmt"(value: T, formatter: FormatterType): unknown;
+}, drop0?: (value: T) => void): RustStringType {
 	return RustString.toString(value, dictionary1);
 }
 function formattedObjects(): undefined {
 	const vt = impl3(impl1, impl2);
-	const shared: Dyn<{
-		"name"(arg0: unknown): RustString;
-		"sharedName"(arg0: unknown): RustString;
+	const shared: DynType<{
+		"name"(arg0: unknown): RustStringType;
+		"sharedName"(arg0: unknown): RustStringType;
 		"pinned"(arg0: unknown): number | bigint;
 	} & {
 		readonly Named: {
-			"name"(arg0: unknown): RustString;
-			"sharedName"(arg0: unknown): RustString;
+			"name"(arg0: unknown): RustStringType;
+			"sharedName"(arg0: unknown): RustStringType;
 			"pinned"(arg0: unknown): number | bigint;
 		};
 		readonly Debug: {
-			"fmt"(value: unknown, formatter: Formatter): unknown;
+			"fmt"(value: unknown, formatter: FormatterType): unknown;
 		} & {
 			readonly trustedRandomAccess?: boolean | undefined;
 		};
 		readonly Display: {
-			"fmt"(value: unknown, formatter: Formatter): unknown;
+			"fmt"(value: unknown, formatter: FormatterType): unknown;
 		};
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
 		readonly [Dyn.COPY_KEY]?: string;
 		readonly [Dyn.PLACED]?: boolean;
-	}, Rc<unknown>> = {
+	}, RcType<unknown>> = {
 		data: Rc.new({ 0: RustString.from("c") } satisfies Tag),
 		layout: {
 			size: 24,
@@ -751,23 +751,23 @@ function formattedObjects(): undefined {
 		let unwound2 = false;
 		try {
 			const vt2 = impl3(impl1, impl2);
-			const boxed2: Dyn<{
-				"name"(arg0: unknown): RustString;
-				"sharedName"(arg0: unknown): RustString;
+			const boxed2: DynType<{
+				"name"(arg0: unknown): RustStringType;
+				"sharedName"(arg0: unknown): RustStringType;
 				"pinned"(arg0: unknown): number | bigint;
 			} & {
 				readonly Named: {
-					"name"(arg0: unknown): RustString;
-					"sharedName"(arg0: unknown): RustString;
+					"name"(arg0: unknown): RustStringType;
+					"sharedName"(arg0: unknown): RustStringType;
 					"pinned"(arg0: unknown): number | bigint;
 				};
 				readonly Debug: {
-					"fmt"(value: unknown, formatter: Formatter): unknown;
+					"fmt"(value: unknown, formatter: FormatterType): unknown;
 				} & {
 					readonly trustedRandomAccess?: boolean | undefined;
 				};
 				readonly Display: {
-					"fmt"(value: unknown, formatter: Formatter): unknown;
+					"fmt"(value: unknown, formatter: FormatterType): unknown;
 				};
 			} & {
 				[Dyn.DROP_GLUE]?(value: unknown): void;
@@ -802,23 +802,23 @@ function formattedObjects(): undefined {
 				try {
 					let pinned2: Tag = { 0: RustString.from("ppp") } satisfies Tag;
 					const vt3 = impl3(impl1, impl2);
-					const pinnedDyn: Dyn<{
-						"name"(arg0: unknown): RustString;
-						"sharedName"(arg0: unknown): RustString;
+					const pinnedDyn: DynType<{
+						"name"(arg0: unknown): RustStringType;
+						"sharedName"(arg0: unknown): RustStringType;
 						"pinned"(arg0: unknown): number | bigint;
 					} & {
 						readonly Named: {
-							"name"(arg0: unknown): RustString;
-							"sharedName"(arg0: unknown): RustString;
+							"name"(arg0: unknown): RustStringType;
+							"sharedName"(arg0: unknown): RustStringType;
 							"pinned"(arg0: unknown): number | bigint;
 						};
 						readonly Debug: {
-							"fmt"(value: unknown, formatter: Formatter): unknown;
+							"fmt"(value: unknown, formatter: FormatterType): unknown;
 						} & {
 							readonly trustedRandomAccess?: boolean | undefined;
 						};
 						readonly Display: {
-							"fmt"(value: unknown, formatter: Formatter): unknown;
+							"fmt"(value: unknown, formatter: FormatterType): unknown;
 						};
 					} & {
 						[Dyn.DROP_GLUE]?(value: unknown): void;
@@ -849,47 +849,47 @@ function formattedObjects(): undefined {
 						}
 					};
 					let v!: Arguments;
-					const fat: Dyn<{
-						"name"(arg0: unknown): RustString;
-						"sharedName"(arg0: unknown): RustString;
+					const fat: DynType<{
+						"name"(arg0: unknown): RustStringType;
+						"sharedName"(arg0: unknown): RustStringType;
 						"pinned"(arg0: unknown): number | bigint;
 					} & {
 						readonly Named: {
-							"name"(arg0: unknown): RustString;
-							"sharedName"(arg0: unknown): RustString;
+							"name"(arg0: unknown): RustStringType;
+							"sharedName"(arg0: unknown): RustStringType;
 							"pinned"(arg0: unknown): number | bigint;
 						};
 						readonly Debug: {
-							"fmt"(value: unknown, formatter: Formatter): unknown;
+							"fmt"(value: unknown, formatter: FormatterType): unknown;
 						} & {
 							readonly trustedRandomAccess?: boolean | undefined;
 						};
 						readonly Display: {
-							"fmt"(value: unknown, formatter: Formatter): unknown;
+							"fmt"(value: unknown, formatter: FormatterType): unknown;
 						};
 					} & {
 						[Dyn.DROP_GLUE]?(value: unknown): void;
 						readonly [Dyn.COPY_KEY]?: string;
 						readonly [Dyn.PLACED]?: boolean;
-					}, Rc<unknown>> = shared;
-					const args: [RustString, RustString, RustString] = [
-						genericName<Dyn<{
-							"name"(arg0: unknown): RustString;
-							"sharedName"(arg0: unknown): RustString;
+					}, RcType<unknown>> = shared;
+					const args: [RustStringType, RustStringType, RustStringType] = [
+						genericName<DynType<{
+							"name"(arg0: unknown): RustStringType;
+							"sharedName"(arg0: unknown): RustStringType;
 							"pinned"(arg0: unknown): number | bigint;
 						} & {
 							readonly Named: {
-								"name"(arg0: unknown): RustString;
-								"sharedName"(arg0: unknown): RustString;
+								"name"(arg0: unknown): RustStringType;
+								"sharedName"(arg0: unknown): RustStringType;
 								"pinned"(arg0: unknown): number | bigint;
 							};
 							readonly Debug: {
-								"fmt"(value: unknown, formatter: Formatter): unknown;
+								"fmt"(value: unknown, formatter: FormatterType): unknown;
 							} & {
 								readonly trustedRandomAccess?: boolean | undefined;
 							};
 							readonly Display: {
-								"fmt"(value: unknown, formatter: Formatter): unknown;
+								"fmt"(value: unknown, formatter: FormatterType): unknown;
 							};
 						} & {
 							[Dyn.DROP_GLUE]?(value: unknown): void;
@@ -900,73 +900,73 @@ function formattedObjects(): undefined {
 							layout: fat.layout,
 							vtable: fat.vtable
 						}, {
-							name: (arg0: Dyn<{
-								"name"(arg0: unknown): RustString;
-								"sharedName"(arg0: unknown): RustString;
+							name: (arg0: DynType<{
+								"name"(arg0: unknown): RustStringType;
+								"sharedName"(arg0: unknown): RustStringType;
 								"pinned"(arg0: unknown): number | bigint;
 							} & {
 								readonly Named: {
-									"name"(arg0: unknown): RustString;
-									"sharedName"(arg0: unknown): RustString;
+									"name"(arg0: unknown): RustStringType;
+									"sharedName"(arg0: unknown): RustStringType;
 									"pinned"(arg0: unknown): number | bigint;
 								};
 								readonly Debug: {
-									"fmt"(value: unknown, formatter: Formatter): unknown;
+									"fmt"(value: unknown, formatter: FormatterType): unknown;
 								} & {
 									readonly trustedRandomAccess?: boolean | undefined;
 								};
 								readonly Display: {
-									"fmt"(value: unknown, formatter: Formatter): unknown;
+									"fmt"(value: unknown, formatter: FormatterType): unknown;
 								};
 							} & {
 								[Dyn.DROP_GLUE]?(value: unknown): void;
 								readonly [Dyn.COPY_KEY]?: string;
 								readonly [Dyn.PLACED]?: boolean;
-							}>): RustString => {
+							}>): RustStringType => {
 								return arg0.vtable.name(arg0.data);
 							},
-							sharedName: (arg0: Dyn<{
-								"name"(arg0: unknown): RustString;
-								"sharedName"(arg0: unknown): RustString;
+							sharedName: (arg0: DynType<{
+								"name"(arg0: unknown): RustStringType;
+								"sharedName"(arg0: unknown): RustStringType;
 								"pinned"(arg0: unknown): number | bigint;
 							} & {
 								readonly Named: {
-									"name"(arg0: unknown): RustString;
-									"sharedName"(arg0: unknown): RustString;
+									"name"(arg0: unknown): RustStringType;
+									"sharedName"(arg0: unknown): RustStringType;
 									"pinned"(arg0: unknown): number | bigint;
 								};
 								readonly Debug: {
-									"fmt"(value: unknown, formatter: Formatter): unknown;
+									"fmt"(value: unknown, formatter: FormatterType): unknown;
 								} & {
 									readonly trustedRandomAccess?: boolean | undefined;
 								};
 								readonly Display: {
-									"fmt"(value: unknown, formatter: Formatter): unknown;
+									"fmt"(value: unknown, formatter: FormatterType): unknown;
 								};
 							} & {
 								[Dyn.DROP_GLUE]?(value: unknown): void;
 								readonly [Dyn.COPY_KEY]?: string;
 								readonly [Dyn.PLACED]?: boolean;
-							}, Rc<unknown>>): RustString => {
+							}, RcType<unknown>>): RustStringType => {
 								return arg0.vtable.sharedName(arg0.data);
 							},
-							pinned: (arg0: Dyn<{
-								"name"(arg0: unknown): RustString;
-								"sharedName"(arg0: unknown): RustString;
+							pinned: (arg0: DynType<{
+								"name"(arg0: unknown): RustStringType;
+								"sharedName"(arg0: unknown): RustStringType;
 								"pinned"(arg0: unknown): number | bigint;
 							} & {
 								readonly Named: {
-									"name"(arg0: unknown): RustString;
-									"sharedName"(arg0: unknown): RustString;
+									"name"(arg0: unknown): RustStringType;
+									"sharedName"(arg0: unknown): RustStringType;
 									"pinned"(arg0: unknown): number | bigint;
 								};
 								readonly Debug: {
-									"fmt"(value: unknown, formatter: Formatter): unknown;
+									"fmt"(value: unknown, formatter: FormatterType): unknown;
 								} & {
 									readonly trustedRandomAccess?: boolean | undefined;
 								};
 								readonly Display: {
-									"fmt"(value: unknown, formatter: Formatter): unknown;
+									"fmt"(value: unknown, formatter: FormatterType): unknown;
 								};
 							} & {
 								[Dyn.DROP_GLUE]?(value: unknown): void;
@@ -975,73 +975,73 @@ function formattedObjects(): undefined {
 							}>): number | bigint => {
 								return arg0.vtable.pinned(arg0.data);
 							},
-							Debug: { fmt: (value: Dyn<{
-								"name"(arg0: unknown): RustString;
-								"sharedName"(arg0: unknown): RustString;
+							Debug: { fmt: (value: DynType<{
+								"name"(arg0: unknown): RustStringType;
+								"sharedName"(arg0: unknown): RustStringType;
 								"pinned"(arg0: unknown): number | bigint;
 							} & {
 								readonly Named: {
-									"name"(arg0: unknown): RustString;
-									"sharedName"(arg0: unknown): RustString;
+									"name"(arg0: unknown): RustStringType;
+									"sharedName"(arg0: unknown): RustStringType;
 									"pinned"(arg0: unknown): number | bigint;
 								};
 								readonly Debug: {
-									"fmt"(value: unknown, formatter: Formatter): unknown;
+									"fmt"(value: unknown, formatter: FormatterType): unknown;
 								} & {
 									readonly trustedRandomAccess?: boolean | undefined;
 								};
 								readonly Display: {
-									"fmt"(value: unknown, formatter: Formatter): unknown;
+									"fmt"(value: unknown, formatter: FormatterType): unknown;
 								};
 							} & {
 								[Dyn.DROP_GLUE]?(value: unknown): void;
 								readonly [Dyn.COPY_KEY]?: string;
 								readonly [Dyn.PLACED]?: boolean;
-							}>, formatter: Formatter) => {
+							}>, formatter: FormatterType) => {
 								return value.vtable.Debug.fmt(value.data, formatter);
 							} },
-							Display: { fmt: (value: Dyn<{
-								"name"(arg0: unknown): RustString;
-								"sharedName"(arg0: unknown): RustString;
+							Display: { fmt: (value: DynType<{
+								"name"(arg0: unknown): RustStringType;
+								"sharedName"(arg0: unknown): RustStringType;
 								"pinned"(arg0: unknown): number | bigint;
 							} & {
 								readonly Named: {
-									"name"(arg0: unknown): RustString;
-									"sharedName"(arg0: unknown): RustString;
+									"name"(arg0: unknown): RustStringType;
+									"sharedName"(arg0: unknown): RustStringType;
 									"pinned"(arg0: unknown): number | bigint;
 								};
 								readonly Debug: {
-									"fmt"(value: unknown, formatter: Formatter): unknown;
+									"fmt"(value: unknown, formatter: FormatterType): unknown;
 								} & {
 									readonly trustedRandomAccess?: boolean | undefined;
 								};
 								readonly Display: {
-									"fmt"(value: unknown, formatter: Formatter): unknown;
+									"fmt"(value: unknown, formatter: FormatterType): unknown;
 								};
 							} & {
 								[Dyn.DROP_GLUE]?(value: unknown): void;
 								readonly [Dyn.COPY_KEY]?: string;
 								readonly [Dyn.PLACED]?: boolean;
-							}>, formatter: Formatter) => {
+							}>, formatter: FormatterType) => {
 								return value.vtable.Display.fmt(value.data, formatter);
 							} }
-						}, (value: Dyn<{
-							"name"(arg0: unknown): RustString;
-							"sharedName"(arg0: unknown): RustString;
+						}, (value: DynType<{
+							"name"(arg0: unknown): RustStringType;
+							"sharedName"(arg0: unknown): RustStringType;
 							"pinned"(arg0: unknown): number | bigint;
 						} & {
 							readonly Named: {
-								"name"(arg0: unknown): RustString;
-								"sharedName"(arg0: unknown): RustString;
+								"name"(arg0: unknown): RustStringType;
+								"sharedName"(arg0: unknown): RustStringType;
 								"pinned"(arg0: unknown): number | bigint;
 							};
 							readonly Debug: {
-								"fmt"(value: unknown, formatter: Formatter): unknown;
+								"fmt"(value: unknown, formatter: FormatterType): unknown;
 							} & {
 								readonly trustedRandomAccess?: boolean | undefined;
 							};
 							readonly Display: {
-								"fmt"(value: unknown, formatter: Formatter): unknown;
+								"fmt"(value: unknown, formatter: FormatterType): unknown;
 							};
 						} & {
 							[Dyn.DROP_GLUE]?(value: unknown): void;
@@ -1050,69 +1050,69 @@ function formattedObjects(): undefined {
 						}>): void => {
 							Dyn.drop(value);
 						}),
-						shown<Dyn<{
-							"name"(arg0: unknown): RustString;
-							"sharedName"(arg0: unknown): RustString;
+						shown<DynType<{
+							"name"(arg0: unknown): RustStringType;
+							"sharedName"(arg0: unknown): RustStringType;
 							"pinned"(arg0: unknown): number | bigint;
 						} & {
 							readonly Named: {
-								"name"(arg0: unknown): RustString;
-								"sharedName"(arg0: unknown): RustString;
+								"name"(arg0: unknown): RustStringType;
+								"sharedName"(arg0: unknown): RustStringType;
 								"pinned"(arg0: unknown): number | bigint;
 							};
 							readonly Debug: {
-								"fmt"(value: unknown, formatter: Formatter): unknown;
+								"fmt"(value: unknown, formatter: FormatterType): unknown;
 							} & {
 								readonly trustedRandomAccess?: boolean | undefined;
 							};
 							readonly Display: {
-								"fmt"(value: unknown, formatter: Formatter): unknown;
+								"fmt"(value: unknown, formatter: FormatterType): unknown;
 							};
 						} & {
 							[Dyn.DROP_GLUE]?(value: unknown): void;
 							readonly [Dyn.COPY_KEY]?: string;
 							readonly [Dyn.PLACED]?: boolean;
 						}>>(boxed2, Dyn.Display as {
-							"fmt"(value: Dyn<{
-								"name"(arg0: unknown): RustString;
-								"sharedName"(arg0: unknown): RustString;
+							"fmt"(value: DynType<{
+								"name"(arg0: unknown): RustStringType;
+								"sharedName"(arg0: unknown): RustStringType;
 								"pinned"(arg0: unknown): number | bigint;
 							} & {
 								readonly Named: {
-									"name"(arg0: unknown): RustString;
-									"sharedName"(arg0: unknown): RustString;
+									"name"(arg0: unknown): RustStringType;
+									"sharedName"(arg0: unknown): RustStringType;
 									"pinned"(arg0: unknown): number | bigint;
 								};
 								readonly Debug: {
-									"fmt"(value: unknown, formatter: Formatter): unknown;
+									"fmt"(value: unknown, formatter: FormatterType): unknown;
 								} & {
 									readonly trustedRandomAccess?: boolean | undefined;
 								};
 								readonly Display: {
-									"fmt"(value: unknown, formatter: Formatter): unknown;
+									"fmt"(value: unknown, formatter: FormatterType): unknown;
 								};
 							} & {
 								[Dyn.DROP_GLUE]?(value: unknown): void;
 								readonly [Dyn.COPY_KEY]?: string;
 								readonly [Dyn.PLACED]?: boolean;
-							}>, formatter: Formatter): unknown;
-						}, (value: Dyn<{
-							"name"(arg0: unknown): RustString;
-							"sharedName"(arg0: unknown): RustString;
+							}>, formatter: FormatterType): unknown;
+						}, (value: DynType<{
+							"name"(arg0: unknown): RustStringType;
+							"sharedName"(arg0: unknown): RustStringType;
 							"pinned"(arg0: unknown): number | bigint;
 						} & {
 							readonly Named: {
-								"name"(arg0: unknown): RustString;
-								"sharedName"(arg0: unknown): RustString;
+								"name"(arg0: unknown): RustStringType;
+								"sharedName"(arg0: unknown): RustStringType;
 								"pinned"(arg0: unknown): number | bigint;
 							};
 							readonly Debug: {
-								"fmt"(value: unknown, formatter: Formatter): unknown;
+								"fmt"(value: unknown, formatter: FormatterType): unknown;
 							} & {
 								readonly trustedRandomAccess?: boolean | undefined;
 							};
 							readonly Display: {
-								"fmt"(value: unknown, formatter: Formatter): unknown;
+								"fmt"(value: unknown, formatter: FormatterType): unknown;
 							};
 						} & {
 							[Dyn.DROP_GLUE]?(value: unknown): void;
@@ -1122,7 +1122,7 @@ function formattedObjects(): undefined {
 							Dyn.drop(value);
 						}),
 						describe(boxed2)
-					] satisfies [RustString, RustString, RustString];
+					] satisfies [RustStringType, RustStringType, RustStringType];
 					const args2: Argument[] = [
 						Fmt.arg(args[0], RustString.Display.fmt),
 						Fmt.arg(args[1], RustString.Display.fmt),
@@ -1170,23 +1170,23 @@ function formattedObjects(): undefined {
 					]);
 					print(v);
 					let v2!: Arguments;
-					const dyn: Dyn<{
-						"name"(arg0: unknown): RustString;
-						"sharedName"(arg0: unknown): RustString;
+					const dyn: DynType<{
+						"name"(arg0: unknown): RustStringType;
+						"sharedName"(arg0: unknown): RustStringType;
 						"pinned"(arg0: unknown): number | bigint;
 					} & {
 						readonly Named: {
-							"name"(arg0: unknown): RustString;
-							"sharedName"(arg0: unknown): RustString;
+							"name"(arg0: unknown): RustStringType;
+							"sharedName"(arg0: unknown): RustStringType;
 							"pinned"(arg0: unknown): number | bigint;
 						};
 						readonly Debug: {
-							"fmt"(value: unknown, formatter: Formatter): unknown;
+							"fmt"(value: unknown, formatter: FormatterType): unknown;
 						} & {
 							readonly trustedRandomAccess?: boolean | undefined;
 						};
 						readonly Display: {
-							"fmt"(value: unknown, formatter: Formatter): unknown;
+							"fmt"(value: unknown, formatter: FormatterType): unknown;
 						};
 					} & {
 						[Dyn.DROP_GLUE]?(value: unknown): void;
@@ -1194,57 +1194,57 @@ function formattedObjects(): undefined {
 						readonly [Dyn.PLACED]?: boolean;
 					}> = deref(pinnedDyn);
 					const s: number | bigint = dyn.vtable.pinned(dyn.data);
-					const fat2: Dyn<{
-						"name"(arg0: unknown): RustString;
-						"sharedName"(arg0: unknown): RustString;
+					const fat2: DynType<{
+						"name"(arg0: unknown): RustStringType;
+						"sharedName"(arg0: unknown): RustStringType;
 						"pinned"(arg0: unknown): number | bigint;
 					} & {
 						readonly Named: {
-							"name"(arg0: unknown): RustString;
-							"sharedName"(arg0: unknown): RustString;
+							"name"(arg0: unknown): RustStringType;
+							"sharedName"(arg0: unknown): RustStringType;
 							"pinned"(arg0: unknown): number | bigint;
 						};
 						readonly Debug: {
-							"fmt"(value: unknown, formatter: Formatter): unknown;
+							"fmt"(value: unknown, formatter: FormatterType): unknown;
 						} & {
 							readonly trustedRandomAccess?: boolean | undefined;
 						};
 						readonly Display: {
-							"fmt"(value: unknown, formatter: Formatter): unknown;
+							"fmt"(value: unknown, formatter: FormatterType): unknown;
 						};
 					} & {
 						[Dyn.DROP_GLUE]?(value: unknown): void;
 						readonly [Dyn.COPY_KEY]?: string;
 						readonly [Dyn.PLACED]?: boolean;
-					}, Rc<unknown>> = shared;
-					const dyn2: Dyn<{
-						"name"(arg0: unknown): RustString;
-						"sharedName"(arg0: unknown): RustString;
+					}, RcType<unknown>> = shared;
+					const dyn2: DynType<{
+						"name"(arg0: unknown): RustStringType;
+						"sharedName"(arg0: unknown): RustStringType;
 						"pinned"(arg0: unknown): number | bigint;
 					} & {
 						readonly Named: {
-							"name"(arg0: unknown): RustString;
-							"sharedName"(arg0: unknown): RustString;
+							"name"(arg0: unknown): RustStringType;
+							"sharedName"(arg0: unknown): RustStringType;
 							"pinned"(arg0: unknown): number | bigint;
 						};
 						readonly Debug: {
-							"fmt"(value: unknown, formatter: Formatter): unknown;
+							"fmt"(value: unknown, formatter: FormatterType): unknown;
 						} & {
 							readonly trustedRandomAccess?: boolean | undefined;
 						};
 						readonly Display: {
-							"fmt"(value: unknown, formatter: Formatter): unknown;
+							"fmt"(value: unknown, formatter: FormatterType): unknown;
 						};
 					} & {
 						[Dyn.DROP_GLUE]?(value: unknown): void;
 						readonly [Dyn.COPY_KEY]?: string;
 						readonly [Dyn.PLACED]?: boolean;
-					}, Rc<unknown>> = deref({
+					}, RcType<unknown>> = deref({
 						data: Rc.Clone<unknown>().clone(fat2.data),
 						layout: fat2.layout,
 						vtable: fat2.vtable
 					});
-					const args3: [number | bigint, RustString] = [s, dyn2.vtable.sharedName(dyn2.data)] satisfies [number | bigint, RustString];
+					const args3: [number | bigint, RustStringType] = [s, dyn2.vtable.sharedName(dyn2.data)] satisfies [number | bigint, RustStringType];
 					const args4: Argument[] = [Fmt.arg(args3[0], Usize.Display.fmt), Fmt.arg(args3[1], RustString.Display.fmt)] satisfies Argument[];
 					v2 = Fmt.compose([
 						"",
@@ -1301,7 +1301,7 @@ function formattedObjects(): undefined {
 type Countdown = {
 	0: number;
 };
-export function next(self: Countdown): Option<number> {
+export function next(self: Countdown): OptionType<number> {
 	if (self[0] === 0) {
 		return null;
 	} else {
@@ -1309,10 +1309,10 @@ export function next(self: Countdown): Option<number> {
 		return some(self[0]);
 	}
 }
-export function sizeHint(self: Countdown): [number | bigint, Option<number | bigint>] {
-	return [Usize.cast(self[0], "u8"), some(Usize.cast(self[0], "u8"))] satisfies [number | bigint, Option<number | bigint>];
+export function sizeHint(self: Countdown): [number | bigint, OptionType<number | bigint>] {
+	return [Usize.cast(self[0], "u8"), some(Usize.cast(self[0], "u8"))] satisfies [number | bigint, OptionType<number | bigint>];
 }
-export function nextBack(self: Countdown): Option<number> {
+export function nextBack(self: Countdown): OptionType<number> {
 	return Option.map(next(self), (value: number): number => {
 		return U8.add(value, 100, panicSite7);
 	});
@@ -1321,29 +1321,29 @@ function back<
 	I,
 	Associated0 = unknown
 >(iterator: I, dictionary1: {
-	"nextBack"(iterator: I): Option<Associated0>;
+	"nextBack"(iterator: I): OptionType<Associated0>;
 }, dictionary2: {
-	readonly next: (iterator: I, caller0?: Location) => Option<Associated0>;
-	readonly sizeHint?: ((iterator: I, caller0?: Location) => [number | bigint, Option<number | bigint>]) | undefined;
-	readonly count?: ((iterator: I, caller0?: Location) => number | bigint) | undefined;
-	readonly last?: ((iterator: I, caller0?: Location) => Option<Associated0>) | undefined;
-	readonly nth?: ((iterator: I, index: number | bigint, caller0?: Location) => Option<Associated0>) | undefined;
+	readonly next: (iterator: I, caller0?: LocationType) => OptionType<Associated0>;
+	readonly sizeHint?: ((iterator: I, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
+	readonly count?: ((iterator: I, caller0?: LocationType) => number | bigint) | undefined;
+	readonly last?: ((iterator: I, caller0?: LocationType) => OptionType<Associated0>) | undefined;
+	readonly nth?: ((iterator: I, index: number | bigint, caller0?: LocationType) => OptionType<Associated0>) | undefined;
 	"fold"?<Folded>(iterator: I, initial: Folded, folder: (accumulated: Folded, value: Associated0) => Folded): Folded;
-	"any"?(iterator: I, value: unknown, caller0?: Location): boolean;
-	"all"?(iterator: I, value: unknown, caller0?: Location): boolean;
-	"find"?(iterator: I, value: unknown, caller0?: Location): Option<Associated0>;
-	"rfind"?(iterator: I, value: unknown, caller0?: Location): Option<Associated0>;
-	"position"?(iterator: I, value: unknown, caller0?: Location): Option<number | bigint>;
-	"rposition"?(iterator: I, value: unknown, caller0?: Location): Option<number | bigint>;
-	"forEach"?(iterator: I, value: unknown, caller0?: Location): undefined;
-	"reduce"?(iterator: I, value: unknown, caller0?: Location): Option<Associated0>;
-	"maxBy"?(iterator: I, value: unknown, caller0?: Location): Option<Associated0>;
-	"minBy"?(iterator: I, value: unknown, caller0?: Location): Option<Associated0>;
-	"nthBack"?(iterator: I, index: number | bigint, caller0?: Location): Option<Associated0>;
-	"findMap"?<Mapped>(iterator: I, value: unknown, caller0?: Location): Option<Mapped>;
+	"any"?(iterator: I, value: unknown, caller0?: LocationType): boolean;
+	"all"?(iterator: I, value: unknown, caller0?: LocationType): boolean;
+	"find"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<Associated0>;
+	"rfind"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<Associated0>;
+	"position"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+	"rposition"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+	"forEach"?(iterator: I, value: unknown, caller0?: LocationType): undefined;
+	"reduce"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<Associated0>;
+	"maxBy"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<Associated0>;
+	"minBy"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<Associated0>;
+	"nthBack"?(iterator: I, index: number | bigint, caller0?: LocationType): OptionType<Associated0>;
+	"findMap"?<Mapped>(iterator: I, value: unknown, caller0?: LocationType): OptionType<Mapped>;
 } & {
 	readonly Item_drop?: ((value: Associated0) => void) | undefined;
-}, drop0?: (value: I) => void): Option<Associated0> {
+}, drop0?: (value: I) => void): OptionType<Associated0> {
 	{
 		let unwound = false;
 		try {
@@ -1376,24 +1376,24 @@ function length<
 		"len"(iterator: I): number | bigint;
 	}["len"] | undefined;
 }, dictionary2: {
-	readonly next: (iterator: I, caller0?: Location) => Option<Associated0>;
-	readonly sizeHint?: ((iterator: I, caller0?: Location) => [number | bigint, Option<number | bigint>]) | undefined;
-	readonly count?: ((iterator: I, caller0?: Location) => number | bigint) | undefined;
-	readonly last?: ((iterator: I, caller0?: Location) => Option<Associated0>) | undefined;
-	readonly nth?: ((iterator: I, index: number | bigint, caller0?: Location) => Option<Associated0>) | undefined;
+	readonly next: (iterator: I, caller0?: LocationType) => OptionType<Associated0>;
+	readonly sizeHint?: ((iterator: I, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
+	readonly count?: ((iterator: I, caller0?: LocationType) => number | bigint) | undefined;
+	readonly last?: ((iterator: I, caller0?: LocationType) => OptionType<Associated0>) | undefined;
+	readonly nth?: ((iterator: I, index: number | bigint, caller0?: LocationType) => OptionType<Associated0>) | undefined;
 	"fold"?<Folded>(iterator: I, initial: Folded, folder: (accumulated: Folded, value: Associated0) => Folded): Folded;
-	"any"?(iterator: I, value: unknown, caller0?: Location): boolean;
-	"all"?(iterator: I, value: unknown, caller0?: Location): boolean;
-	"find"?(iterator: I, value: unknown, caller0?: Location): Option<Associated0>;
-	"rfind"?(iterator: I, value: unknown, caller0?: Location): Option<Associated0>;
-	"position"?(iterator: I, value: unknown, caller0?: Location): Option<number | bigint>;
-	"rposition"?(iterator: I, value: unknown, caller0?: Location): Option<number | bigint>;
-	"forEach"?(iterator: I, value: unknown, caller0?: Location): undefined;
-	"reduce"?(iterator: I, value: unknown, caller0?: Location): Option<Associated0>;
-	"maxBy"?(iterator: I, value: unknown, caller0?: Location): Option<Associated0>;
-	"minBy"?(iterator: I, value: unknown, caller0?: Location): Option<Associated0>;
-	"nthBack"?(iterator: I, index: number | bigint, caller0?: Location): Option<Associated0>;
-	"findMap"?<Mapped>(iterator: I, value: unknown, caller0?: Location): Option<Mapped>;
+	"any"?(iterator: I, value: unknown, caller0?: LocationType): boolean;
+	"all"?(iterator: I, value: unknown, caller0?: LocationType): boolean;
+	"find"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<Associated0>;
+	"rfind"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<Associated0>;
+	"position"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+	"rposition"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+	"forEach"?(iterator: I, value: unknown, caller0?: LocationType): undefined;
+	"reduce"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<Associated0>;
+	"maxBy"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<Associated0>;
+	"minBy"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<Associated0>;
+	"nthBack"?(iterator: I, index: number | bigint, caller0?: LocationType): OptionType<Associated0>;
+	"findMap"?<Mapped>(iterator: I, value: unknown, caller0?: LocationType): OptionType<Mapped>;
 } & {
 	readonly Item_drop?: ((value: Associated0) => void) | undefined;
 }, drop0?: (value: I) => void): number | bigint {
@@ -1425,28 +1425,28 @@ function polled<
 	F,
 	Associated0 = unknown
 >(future: F | Ref<F>, dictionary1: {
-	readonly poll: (value: F | (F | Ref<F>), right: Context, at?: Location) => Poll<Associated0>;
+	readonly poll: (value: F | (F | Ref<F>), right: ContextType, at?: LocationType) => PollType<Associated0>;
 } & {
 	readonly Output_drop?: ((value: Associated0) => void) | undefined;
-}, drop0?: (value: F) => void): Poll<Associated0> {
+}, drop0?: (value: F) => void): PollType<Associated0> {
 	return dictionary1.poll(future, Context.fromWaker(Waker.noop()), panicSite8);
 }
-function boxedFuture(value: number): Dyn<{
-	"poll"(value: unknown, right: Context): Poll<number>;
+function boxedFuture(value: number): DynType<{
+	"poll"(value: unknown, right: ContextType): PollType<number>;
 } & {
 	readonly Future: {
-		"poll"(value: unknown, right: Context): Poll<number>;
+		"poll"(value: unknown, right: ContextType): PollType<number>;
 	};
 } & {
 	[Dyn.DROP_GLUE]?(value: never): void;
 	readonly [Dyn.COPY_KEY]?: string;
 	readonly [Dyn.PLACED]?: boolean;
 }> {
-	let v!: Dyn<{
-		"poll"(value: unknown, right: Context): Poll<number>;
+	let v!: DynType<{
+		"poll"(value: unknown, right: ContextType): PollType<number>;
 	} & {
 		readonly Future: {
-			"poll"(value: unknown, right: Context): Poll<number>;
+			"poll"(value: unknown, right: ContextType): PollType<number>;
 		};
 	} & {
 		[Dyn.DROP_GLUE]?(value: never): void;
@@ -1454,11 +1454,11 @@ function boxedFuture(value: number): Dyn<{
 		readonly [Dyn.PLACED]?: boolean;
 	}>;
 	const value2: number = value;
-	const vt = { poll: (value: Future<number> | Ref<Future<number>>, right: Context, at?: Location) => {
+	const vt = { poll: (value: FutureType<number> | Ref<FutureType<number>>, right: ContextType, at?: LocationType) => {
 		return Future.Future.poll(value, deref(right), at);
 	} };
 	v = {
-		data: Future.fromCoroutine(function* (_taskContext: Context): Generator<undefined, number, Context> {
+		data: Future.fromCoroutine(function* (_taskContext: ContextType): Generator<undefined, number, ContextType> {
 			return U8.add(value2, 1, panicSite9);
 		}),
 		layout: {
@@ -1599,7 +1599,7 @@ function adaptedIterators(): undefined {
 	});
 	let countdown: Countdown = { 0: 3 } satisfies Countdown;
 	let v2!: Arguments;
-	const args3: [Option<number>, Option<number>, Option<number>, number | bigint, number | bigint, number | bigint] = [
+	const args3: [OptionType<number>, OptionType<number>, OptionType<number>, number | bigint, number | bigint, number | bigint] = [
 		back<ArrayIter<number>, number>(Vec.iter(values), { nextBack: (iterator: ArrayIter<number>) => {
 			return Iter.nextBack(iterator);
 		} }, Iter.mutRefRecord({
@@ -1668,7 +1668,7 @@ function adaptedIterators(): undefined {
 			...impl6,
 			...impl7
 		})))
-	] satisfies [Option<number>, Option<number>, Option<number>, number | bigint, number | bigint, number | bigint];
+	] satisfies [OptionType<number>, OptionType<number>, OptionType<number>, number | bigint, number | bigint, number | bigint];
 	const args4: Argument[] = [
 		Fmt.arg(args3[0], Option.Debug(U8.Debug).fmt),
 		Fmt.arg(args3[1], Option.Debug(U8.Debug).fmt),
@@ -1754,11 +1754,11 @@ function adaptedIterators(): undefined {
 		}
 	]);
 	print(v2);
-	let first: Dyn<{
-		"poll"(value: unknown, right: Context): Poll<number>;
+	let first: DynType<{
+		"poll"(value: unknown, right: ContextType): PollType<number>;
 	} & {
 		readonly Future: {
-			"poll"(value: unknown, right: Context): Poll<number>;
+			"poll"(value: unknown, right: ContextType): PollType<number>;
 		};
 	} & {
 		[Dyn.DROP_GLUE]?(value: never): void;
@@ -1769,22 +1769,22 @@ function adaptedIterators(): undefined {
 		let unwound4 = false;
 		try {
 			const s4: unknown = Vec.new() satisfies unknown;
-			const held: Dyn<{
-				"poll"(value: unknown, right: Context): Poll<number>;
+			const held: DynType<{
+				"poll"(value: unknown, right: ContextType): PollType<number>;
 			} & {
 				readonly Future: {
-					"poll"(value: unknown, right: Context): Poll<number>;
+					"poll"(value: unknown, right: ContextType): PollType<number>;
 				};
 			} & {
 				[Dyn.DROP_GLUE]?(value: never): void;
 				readonly [Dyn.COPY_KEY]?: string;
 				readonly [Dyn.PLACED]?: boolean;
 			}> = boxedFuture(2);
-			let s3!: Dyn<{
-				"poll"(value: unknown, right: Context): Poll<number>;
+			let s3!: DynType<{
+				"poll"(value: unknown, right: ContextType): PollType<number>;
 			} & {
 				readonly Future: {
-					"poll"(value: unknown, right: Context): Poll<number>;
+					"poll"(value: unknown, right: ContextType): PollType<number>;
 				};
 			} & {
 				[Dyn.DROP_GLUE]?(value: never): void;
@@ -1795,11 +1795,11 @@ function adaptedIterators(): undefined {
 			{
 				let unwound = false;
 				try {
-					const vt = { poll: (value: Future<number> | Ref<Future<number>>, right: Context, at?: Location) => {
+					const vt = { poll: (value: FutureType<number> | Ref<FutureType<number>>, right: ContextType, at?: LocationType) => {
 						return Future.Future.poll(value, deref(right), at);
 					} };
 					s3 = {
-						data: Future.fromCoroutine(function* (_taskContext: Context): Generator<undefined, number, Context> {
+						data: Future.fromCoroutine(function* (_taskContext: ContextType): Generator<undefined, number, ContextType> {
 							return 9;
 						}),
 						layout: {
@@ -1834,21 +1834,21 @@ function adaptedIterators(): undefined {
 					}
 				}
 			}
-			let list: Dyn<{
-				"poll"(value: unknown, right: Context): Poll<number>;
+			let list: DynType<{
+				"poll"(value: unknown, right: ContextType): PollType<number>;
 			} & {
 				readonly Future: {
-					"poll"(value: unknown, right: Context): Poll<number>;
+					"poll"(value: unknown, right: ContextType): PollType<number>;
 				};
 			} & {
 				[Dyn.DROP_GLUE]?(value: never): void;
 				readonly [Dyn.COPY_KEY]?: string;
 				readonly [Dyn.PLACED]?: boolean;
-			}>[] = Vec.made([held, s3] satisfies Dyn<{
-				"poll"(value: unknown, right: Context): Poll<number>;
+			}>[] = Vec.made([held, s3] satisfies DynType<{
+				"poll"(value: unknown, right: ContextType): PollType<number>;
 			} & {
 				readonly Future: {
-					"poll"(value: unknown, right: Context): Poll<number>;
+					"poll"(value: unknown, right: ContextType): PollType<number>;
 				};
 			} & {
 				[Dyn.DROP_GLUE]?(value: never): void;
@@ -1872,55 +1872,55 @@ function adaptedIterators(): undefined {
 			{
 				let unwound3 = false;
 				try {
-					const polls: Poll<number>[] = Iter.collectVec(Iter.map(Vec.iterMutObjects(list), (future: Dyn<{
-						"poll"(value: unknown, right: Context): Poll<number>;
+					const polls: PollType<number>[] = Iter.collectVec(Iter.map(Vec.iterMutObjects(list), (future: DynType<{
+						"poll"(value: unknown, right: ContextType): PollType<number>;
 					} & {
 						readonly Future: {
-							"poll"(value: unknown, right: Context): Poll<number>;
+							"poll"(value: unknown, right: ContextType): PollType<number>;
 						};
 					} & {
 						[Dyn.DROP_GLUE]?(value: never): void;
 						readonly [Dyn.COPY_KEY]?: string;
 						readonly [Dyn.PLACED]?: boolean;
-					}>): Poll<number> => {
-						return polled<Dyn<{
-							"poll"(value: unknown, right: Context): Poll<number>;
+					}>): PollType<number> => {
+						return polled<DynType<{
+							"poll"(value: unknown, right: ContextType): PollType<number>;
 						} & {
 							readonly Future: {
-								"poll"(value: unknown, right: Context): Poll<number>;
+								"poll"(value: unknown, right: ContextType): PollType<number>;
 							};
 						} & {
 							[Dyn.DROP_GLUE]?(value: never): void;
 							readonly [Dyn.COPY_KEY]?: string;
 							readonly [Dyn.PLACED]?: boolean;
-						}>, number>(future, { poll: (value: Dyn<{
-							"poll"(value: unknown, right: Context): Poll<number>;
+						}>, number>(future, { poll: (value: DynType<{
+							"poll"(value: unknown, right: ContextType): PollType<number>;
 						} & {
 							readonly Future: {
-								"poll"(value: unknown, right: Context): Poll<number>;
+								"poll"(value: unknown, right: ContextType): PollType<number>;
 							};
 						} & {
 							[Dyn.DROP_GLUE]?(value: never): void;
 							readonly [Dyn.COPY_KEY]?: string;
 							readonly [Dyn.PLACED]?: boolean;
-						}> | Ref<Dyn<{
-							"poll"(value: unknown, right: Context): Poll<number>;
+						}> | Ref<DynType<{
+							"poll"(value: unknown, right: ContextType): PollType<number>;
 						} & {
 							readonly Future: {
-								"poll"(value: unknown, right: Context): Poll<number>;
+								"poll"(value: unknown, right: ContextType): PollType<number>;
 							};
 						} & {
 							[Dyn.DROP_GLUE]?(value: never): void;
 							readonly [Dyn.COPY_KEY]?: string;
 							readonly [Dyn.PLACED]?: boolean;
-						}>>, right: Context) => {
+						}>>, right: ContextType) => {
 							const object_ = deref(value);
 							return object_.vtable.poll(object_.data, right);
-						} }, (value: Dyn<{
-							"poll"(value: unknown, right: Context): Poll<number>;
+						} }, (value: DynType<{
+							"poll"(value: unknown, right: ContextType): PollType<number>;
 						} & {
 							readonly Future: {
-								"poll"(value: unknown, right: Context): Poll<number>;
+								"poll"(value: unknown, right: ContextType): PollType<number>;
 							};
 						} & {
 							[Dyn.DROP_GLUE]?(value: never): void;
@@ -1951,44 +1951,44 @@ function adaptedIterators(): undefined {
 						}], Isize.Debug, Isize.Hash)
 					});
 					let v3!: Arguments;
-					const args5: [Poll<number>, Poll<number>[]] = [polled<Dyn<{
-						"poll"(value: unknown, right: Context): Poll<number>;
+					const args5: [PollType<number>, PollType<number>[]] = [polled<DynType<{
+						"poll"(value: unknown, right: ContextType): PollType<number>;
 					} & {
 						readonly Future: {
-							"poll"(value: unknown, right: Context): Poll<number>;
+							"poll"(value: unknown, right: ContextType): PollType<number>;
 						};
 					} & {
 						[Dyn.DROP_GLUE]?(value: never): void;
 						readonly [Dyn.COPY_KEY]?: string;
 						readonly [Dyn.PLACED]?: boolean;
-					}>, number>(first, { poll: (value: Dyn<{
-						"poll"(value: unknown, right: Context): Poll<number>;
+					}>, number>(first, { poll: (value: DynType<{
+						"poll"(value: unknown, right: ContextType): PollType<number>;
 					} & {
 						readonly Future: {
-							"poll"(value: unknown, right: Context): Poll<number>;
+							"poll"(value: unknown, right: ContextType): PollType<number>;
 						};
 					} & {
 						[Dyn.DROP_GLUE]?(value: never): void;
 						readonly [Dyn.COPY_KEY]?: string;
 						readonly [Dyn.PLACED]?: boolean;
-					}> | Ref<Dyn<{
-						"poll"(value: unknown, right: Context): Poll<number>;
+					}> | Ref<DynType<{
+						"poll"(value: unknown, right: ContextType): PollType<number>;
 					} & {
 						readonly Future: {
-							"poll"(value: unknown, right: Context): Poll<number>;
+							"poll"(value: unknown, right: ContextType): PollType<number>;
 						};
 					} & {
 						[Dyn.DROP_GLUE]?(value: never): void;
 						readonly [Dyn.COPY_KEY]?: string;
 						readonly [Dyn.PLACED]?: boolean;
-					}>>, right: Context) => {
+					}>>, right: ContextType) => {
 						const object_2 = deref(value);
 						return object_2.vtable.poll(object_2.data, right);
-					} }, (value: Dyn<{
-						"poll"(value: unknown, right: Context): Poll<number>;
+					} }, (value: DynType<{
+						"poll"(value: unknown, right: ContextType): PollType<number>;
 					} & {
 						readonly Future: {
-							"poll"(value: unknown, right: Context): Poll<number>;
+							"poll"(value: unknown, right: ContextType): PollType<number>;
 						};
 					} & {
 						[Dyn.DROP_GLUE]?(value: never): void;
@@ -1996,7 +1996,7 @@ function adaptedIterators(): undefined {
 						readonly [Dyn.PLACED]?: boolean;
 					}>): void => {
 						Dyn.drop(value);
-					}), polls] satisfies [Poll<number>, Poll<number>[]];
+					}), polls] satisfies [PollType<number>, PollType<number>[]];
 					const args6: Argument[] = [Fmt.arg(args5[0], Poll.Debug(U8.Debug).fmt), Fmt.arg(args5[1], Vec.Debug(Poll.Debug(U8.Debug)).fmt)] satisfies Argument[];
 					v3 = Fmt.compose([
 						"",
@@ -2104,7 +2104,7 @@ function adaptedIterators(): undefined {
 						}
 					]);
 					print(v4);
-					const tree: BTreeMap<number, string> = BTreeMap.from([
+					const tree: BTreeMapType<number, string> = BTreeMap.from([
 						[1, "a"] satisfies [number, string],
 						[2, "b"] satisfies [number, string],
 						[3, "c"] satisfies [number, string]
@@ -2126,12 +2126,12 @@ function adaptedIterators(): undefined {
 						identity: "[identity]",
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 					});
-					const s5: BTreeMap<number, string> = tree;
-					const variant: Bound<number> = {
+					const s5: BTreeMapType<number, string> = tree;
+					const variant: BoundType<number> = {
 						tag: "Excluded",
 						0: 1
 					};
-					const after: [number, string][] = Iter.collectVec(BTreeMap.range(s5, Bound.range([variant, { tag: "Unbounded" }] satisfies [Bound<number>, Bound<number>], Bound.PairRangeBounds()), U8.PartialOrd, {
+					const after: [number, string][] = Iter.collectVec(BTreeMap.range(s5, Bound.range([variant, { tag: "Unbounded" }] satisfies [BoundType<number>, BoundType<number>], Bound.PairRangeBounds()), U8.PartialOrd, {
 						...U8.PartialEq,
 						isEq: true
 					}), void 0, {
@@ -2149,17 +2149,17 @@ function adaptedIterators(): undefined {
 						identity: "[identity]",
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 					});
-					const s7: BTreeMap<number, string> = tree;
-					const variant2: Bound<number> = {
+					const s7: BTreeMapType<number, string> = tree;
+					const variant2: BoundType<number> = {
 						tag: "Included",
 						0: 2
 					};
-					const s6: Bound<number> = variant2;
-					const variant3: Bound<number> = {
+					const s6: BoundType<number> = variant2;
+					const variant3: BoundType<number> = {
 						tag: "Included",
 						0: 3
 					};
-					const between: [number, string][] = Iter.collectVec(BTreeMap.range(s7, Bound.range([s6, variant3] satisfies [Bound<number>, Bound<number>], Bound.PairRangeBounds()), U8.PartialOrd, {
+					const between: [number, string][] = Iter.collectVec(BTreeMap.range(s7, Bound.range([s6, variant3] satisfies [BoundType<number>, BoundType<number>], Bound.PairRangeBounds()), U8.PartialOrd, {
 						...U8.PartialEq,
 						isEq: true
 					}), void 0, {
@@ -2220,40 +2220,40 @@ function adaptedIterators(): undefined {
 						identity: "[identity]",
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 					});
-					const variant4: Bound<number | bigint> = {
+					const variant4: BoundType<number | bigint> = {
 						tag: "Included",
 						0: 1
 					};
-					const s8: Bound<number | bigint> = variant4;
-					const variant5: Bound<number | bigint> = {
+					const s8: BoundType<number | bigint> = variant4;
+					const variant5: BoundType<number | bigint> = {
 						tag: "Excluded",
 						0: 3
 					};
-					const bounds: [Bound<number | bigint>, Bound<number | bigint>] = [s8, variant5] satisfies [Bound<number | bigint>, Bound<number | bigint>];
-					const variant6: Bound<number | bigint> = {
+					const bounds: [BoundType<number | bigint>, BoundType<number | bigint>] = [s8, variant5] satisfies [BoundType<number | bigint>, BoundType<number | bigint>];
+					const variant6: BoundType<number | bigint> = {
 						tag: "Excluded",
 						0: 0
 					};
-					const s9: Bound<number | bigint> = variant6;
-					const variant7: Bound<number | bigint> = {
+					const s9: BoundType<number | bigint> = variant6;
+					const variant7: BoundType<number | bigint> = {
 						tag: "Included",
 						0: 2
 					};
-					const textBounds: [Bound<number | bigint>, Bound<number | bigint>] = [s9, variant7] satisfies [Bound<number | bigint>, Bound<number | bigint>];
+					const textBounds: [BoundType<number | bigint>, BoundType<number | bigint>] = [s9, variant7] satisfies [BoundType<number | bigint>, BoundType<number | bigint>];
 					let v6!: Arguments;
 					const s10: number[] = values2;
-					const copy: [Bound<number | bigint>, Bound<number | bigint>] = bounds;
-					const s11: number[] | SliceMut<number> = Vec.indexRange(s10, IntegerCrossing.narrowRangeHybrid(Bound.range([copy[0], copy[1]] as [Bound<number | bigint>, Bound<number | bigint>], Bound.PairRangeBounds())), panicSite10);
-					const copy2: [Bound<number | bigint>, Bound<number | bigint>] = textBounds;
+					const copy: [BoundType<number | bigint>, BoundType<number | bigint>] = bounds;
+					const s11: number[] | SliceMut<number> = Vec.indexRange(s10, IntegerCrossing.narrowRangeHybrid(Bound.range([copy[0], copy[1]] as [BoundType<number | bigint>, BoundType<number | bigint>], Bound.PairRangeBounds())), panicSite10);
+					const copy2: [BoundType<number | bigint>, BoundType<number | bigint>] = textBounds;
 					const s13: number[] | SliceMut<number> = s11;
-					const s14: string = Str.sliceRange("hello", IntegerCrossing.narrowRangeHybrid(Bound.range([copy2[0], copy2[1]] as [Bound<number | bigint>, Bound<number | bigint>], Bound.PairRangeBounds())), panicSite11);
+					const s14: string = Str.sliceRange("hello", IntegerCrossing.narrowRangeHybrid(Bound.range([copy2[0], copy2[1]] as [BoundType<number | bigint>, BoundType<number | bigint>], Bound.PairRangeBounds())), panicSite11);
 					const s12: number[] | SliceMut<number> = values2;
-					const copy3: [Bound<number | bigint>, Bound<number | bigint>] = bounds;
-					const args11: [number[] | SliceMut<number>, string, Option<number[] | SliceMut<number>>] = [
+					const copy3: [BoundType<number | bigint>, BoundType<number | bigint>] = bounds;
+					const args11: [number[] | SliceMut<number>, string, OptionType<number[] | SliceMut<number>>] = [
 						s13,
 						s14,
-						Vec.getRange(s12, IntegerCrossing.narrowRangeHybrid(Bound.range([copy3[0], copy3[1]] as [Bound<number | bigint>, Bound<number | bigint>], Bound.PairRangeBounds())))
-					] satisfies [number[] | SliceMut<number>, string, Option<number[] | SliceMut<number>>];
+						Vec.getRange(s12, IntegerCrossing.narrowRangeHybrid(Bound.range([copy3[0], copy3[1]] as [BoundType<number | bigint>, BoundType<number | bigint>], Bound.PairRangeBounds())))
+					] satisfies [number[] | SliceMut<number>, string, OptionType<number[] | SliceMut<number>>];
 					const args12: Argument[] = [
 						Fmt.arg(args11[0], Vec.Debug(U8.Debug).fmt),
 						Fmt.arg(args11[1], Str.Display.fmt),
@@ -2307,7 +2307,7 @@ function adaptedIterators(): undefined {
 						unit = value;
 					}), Iter.extendUnit(Iter.from([void 0, void 0] satisfies undefined[]));
 					const vt2 = RustString.FmtWrite;
-					let written: Dyn<{
+					let written: DynType<{
 						readonly FmtWrite: WriteRecord<unknown>;
 					} & {
 						[Dyn.DROP_GLUE]?(value: unknown): void;
@@ -2339,7 +2339,7 @@ function adaptedIterators(): undefined {
 					{
 						let unwound2 = false;
 						try {
-							const s15: Dyn<{
+							const s15: DynType<{
 								readonly FmtWrite: WriteRecord<unknown>;
 							} & {
 								[Dyn.DROP_GLUE]?(value: unknown): void;
@@ -2360,8 +2360,8 @@ function adaptedIterators(): undefined {
 								precision: null,
 								debugHex: null
 							}]);
-							const outcome: Result<undefined, FmtError> = {
-								writeStr: (writer: Dyn<{
+							const outcome: ResultType<undefined, FmtErrorType> = {
+								writeStr: (writer: DynType<{
 									readonly FmtWrite: WriteRecord<unknown>;
 								} & {
 									[Dyn.DROP_GLUE]?(value: unknown): void;
@@ -2370,7 +2370,7 @@ function adaptedIterators(): undefined {
 								}>, operand: string) => {
 									return writer.vtable.FmtWrite.writeStr(Dyn.place(writer), operand);
 								},
-								writeChar: (writer: Dyn<{
+								writeChar: (writer: DynType<{
 									readonly FmtWrite: WriteRecord<unknown>;
 								} & {
 									[Dyn.DROP_GLUE]?(value: unknown): void;
@@ -2379,7 +2379,7 @@ function adaptedIterators(): undefined {
 								}>, operand: string) => {
 									return writer.vtable.FmtWrite.writeChar(Dyn.place(writer), operand);
 								},
-								writeFmt: (writer: Dyn<{
+								writeFmt: (writer: DynType<{
 									readonly FmtWrite: WriteRecord<unknown>;
 								} & {
 									[Dyn.DROP_GLUE]?(value: unknown): void;
@@ -2390,7 +2390,7 @@ function adaptedIterators(): undefined {
 								}
 							}.writeFmt(s15, v7);
 							let v8!: Arguments;
-							const args15: [Result<undefined, FmtError>] = [outcome] satisfies [Result<undefined, FmtError>];
+							const args15: [ResultType<undefined, FmtErrorType>] = [outcome] satisfies [ResultType<undefined, FmtErrorType>];
 							const args16: Argument[] = [Fmt.arg(args15[0], Result.Debug(Unit.Debug, FmtError.Debug).fmt)] satisfies Argument[];
 							v8 = Fmt.compose(["", "\n"], args16, [{
 								arg: 0,
@@ -2448,39 +2448,39 @@ export function main(): undefined {
 	adaptedIterators();
 	return;
 }
-export const impl1 = { fmt: (arg0: Tag, arg1: Formatter) => {
+export const impl1 = { fmt: (arg0: Tag, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt(arg0, arg1);
 } };
-export const impl2 = { fmt: (arg0: Tag, arg1: Formatter) => {
+export const impl2 = { fmt: (arg0: Tag, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt2(arg0, arg1);
 } };
 export function impl3(supertrait0: {
-	"fmt"(value: Tag, formatter: Formatter): unknown;
+	"fmt"(value: Tag, formatter: FormatterType): unknown;
 } & {
 	readonly trustedRandomAccess?: boolean | undefined;
 }, supertrait1: {
-	"fmt"(value: Tag, formatter: Formatter): unknown;
+	"fmt"(value: Tag, formatter: FormatterType): unknown;
 }): {
-	"name"(arg0: Tag): RustString;
-	"sharedName"(arg0: Rc<Tag>): RustString;
+	"name"(arg0: Tag): RustStringType;
+	"sharedName"(arg0: RcType<Tag>): RustStringType;
 	"pinned"(arg0: Tag): number | bigint;
 	readonly Debug: {
-		"fmt"(value: Tag, formatter: Formatter): unknown;
+		"fmt"(value: Tag, formatter: FormatterType): unknown;
 	} & {
 		readonly trustedRandomAccess?: boolean | undefined;
 	};
 	readonly Display: {
-		"fmt"(value: Tag, formatter: Formatter): unknown;
+		"fmt"(value: Tag, formatter: FormatterType): unknown;
 	};
 } {
 	const record = {
-		name: (arg0: Tag) => {
+		name: (arg0: Tag): RustStringType => {
 			return name(arg0);
 		},
-		sharedName: (arg0: Rc<Tag>) => {
+		sharedName: (arg0: RcType<Tag>): RustStringType => {
 			return sharedName(arg0);
 		},
-		pinned: (arg0: Tag | Ref<Tag>) => {
+		pinned: (arg0: Tag | Ref<Tag>): number | bigint => {
 			return pinned(deref(arg0));
 		},
 		Debug: supertrait0,
@@ -2488,40 +2488,40 @@ export function impl3(supertrait0: {
 	};
 	return record;
 }
-export const impl4 = { describe: (arg0: Dyn<{
-	"name"(arg0: unknown): RustString;
-	"sharedName"(arg0: unknown): RustString;
+export const impl4 = { describe: (arg0: DynType<{
+	"name"(arg0: unknown): RustStringType;
+	"sharedName"(arg0: unknown): RustStringType;
 	"pinned"(arg0: unknown): number | bigint;
 } & {
 	readonly Named: {
-		"name"(arg0: unknown): RustString;
-		"sharedName"(arg0: unknown): RustString;
+		"name"(arg0: unknown): RustStringType;
+		"sharedName"(arg0: unknown): RustStringType;
 		"pinned"(arg0: unknown): number | bigint;
 	};
 	readonly Debug: {
-		"fmt"(value: unknown, formatter: Formatter): unknown;
+		"fmt"(value: unknown, formatter: FormatterType): unknown;
 	} & {
 		readonly trustedRandomAccess?: boolean | undefined;
 	};
 	readonly Display: {
-		"fmt"(value: unknown, formatter: Formatter): unknown;
+		"fmt"(value: unknown, formatter: FormatterType): unknown;
 	};
 } & {
 	[Dyn.DROP_GLUE]?(value: unknown): void;
 	readonly [Dyn.COPY_KEY]?: string;
 	readonly [Dyn.PLACED]?: boolean;
-}>) => {
+}>): RustStringType => {
 	return describe(arg0);
 } };
 export const impl5 = {
-	next: (arg0: Countdown | Ref<Countdown>) => {
+	next: (arg0: Countdown | Ref<Countdown>): OptionType<number> => {
 		return next(deref(arg0));
 	},
-	sizeHint: (arg0: Countdown, caller0?: Location) => {
+	sizeHint: (arg0: Countdown, caller0?: LocationType): [number | bigint, OptionType<number | bigint>] => {
 		return sizeHint(arg0);
 	}
 };
-export const impl6 = { nextBack: (arg0: Countdown | Ref<Countdown>) => {
+export const impl6 = { nextBack: (arg0: Countdown | Ref<Countdown>): OptionType<number> => {
 	return nextBack(deref(arg0));
 } };
 export const impl7 = {};

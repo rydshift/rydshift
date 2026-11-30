@@ -3,7 +3,7 @@ source: tooling/cli/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
 import { I32, U8, U16, U32, Usize, IntegerCrossing, Bool, Char, Str, RustString, Fmt, print, Island, Vec, Mem, some, ok, err, panicLiteral, unwinding, Option, Result, Unit, RangeFrom, ref, RefRecord, deref, RefCell, Discriminant, HashMap, HashSet, BTreeMap, BTreeSet, VecDeque, BinaryHeap, Iter, Location, Future, Waker, Context, RandomState } from "@rydshift/mirror";
-import type { Arguments, Argument, Ref, TryFromCharError, Formatter, OrderingType, FmtError, Peekable, Poll, ArrayIter, MapIter } from "@rydshift/mirror";
+import type { OptionType, ResultType, Arguments, Argument, Ref, RefCellType, TryFromCharErrorType, FormatterType, OrderingType, FmtErrorType, HashMapType, HashSetType, BTreeMapType, BTreeSetType, VecDequeType, BinaryHeapType, RustStringType, RandomStateType, Peekable, FutureType, ContextType, PollType, ArrayIter, MapIter, LocationType } from "@rydshift/mirror";
 import { impl30, drop_4 } from "./kit.ts";
 import type { Tick } from "./kit.ts";
 const panicSite0 = Location.at("tooling/testground/src/collect_sources.rs", 41, 5);
@@ -20,27 +20,27 @@ const panicSite10 = Location.at("tooling/testground/src/collect_sources.rs", 222
 function dropGlue0(value: Tick): void {
 	drop_4(value);
 }
-function dropGlue2(value: BTreeMap<number, Tick>): void {
+function dropGlue2(value: BTreeMapType<number, Tick>): void {
 	Vec.dropEach(BTreeMap.dropOrder(value), (entry) => {
 		dropGlue0(entry[1]);
 	});
 }
-function dropGlue1(value: Option<BTreeMap<number, Tick>>): void {
+function dropGlue1(value: OptionType<BTreeMapType<number, Tick>>): void {
 	if (value !== null) {
 		dropGlue2(value);
 	}
 }
-function dropGlue3(value: Option<Tick>): void {
+function dropGlue3(value: OptionType<Tick>): void {
 	if (value !== null) {
 		dropGlue0(value);
 	}
 }
-function dropGlue4(value: Result<Tick, RustString>): void {
+function dropGlue4(value: ResultType<Tick, RustStringType>): void {
 	if (value.ok) {
 		dropGlue0(value.value);
 	} else {}
 }
-function dropGlue5(value: Poll<Tick>): void {
+function dropGlue5(value: PollType<Tick>): void {
 	if (value.tag === "Ready") {
 		dropGlue0(value[0]);
 	}
@@ -50,27 +50,27 @@ function dropGlue7(value: Tick[]): void {
 		dropGlue0(element);
 	});
 }
-function dropGlue6(value: Result<Tick[], RustString>): void {
+function dropGlue6(value: ResultType<Tick[], RustStringType>): void {
 	if (value.ok) {
 		dropGlue7(value.value);
 	} else {}
 }
-function dropGlue9(value: VecDeque<Tick>): void {
+function dropGlue9(value: VecDequeType<Tick>): void {
 	Vec.dropEach(value, (element) => {
 		dropGlue0(element);
 	});
 }
-function dropGlue8(value: Option<VecDeque<Tick>>): void {
+function dropGlue8(value: OptionType<VecDequeType<Tick>>): void {
 	if (value !== null) {
 		dropGlue9(value);
 	}
 }
-function dropGlue11(value: HashMap<number, Tick, RandomState>): void {
+function dropGlue11(value: HashMapType<number, Tick, RandomStateType>): void {
 	for (const entry of value) {
 		dropGlue0(entry[1]);
 	}
 }
-function dropGlue10(value: Option<HashMap<number, Tick, RandomState>>): void {
+function dropGlue10(value: OptionType<HashMapType<number, Tick, RandomStateType>>): void {
 	if (value !== null) {
 		dropGlue11(value);
 	}
@@ -78,7 +78,7 @@ function dropGlue10(value: Option<HashMap<number, Tick, RandomState>>): void {
 type CloneCounter = {
 	0: number;
 };
-export function fmt(self: CloneCounter, f: Formatter): Result<undefined, FmtError> {
+export function fmt(self: CloneCounter, f: FormatterType): ResultType<undefined, FmtErrorType> {
 	return Fmt.debugTupleFieldsFinish(f, "CloneCounter", [self[0]], [U8.Debug]);
 }
 export function clone(self: CloneCounter): CloneCounter {
@@ -93,16 +93,16 @@ export function cloneFrom(self: CloneCounter, source: CloneCounter): undefined {
 function cloneInto<T>(target: T | Ref<T>, source: T, dictionary1: {
 	readonly clone: (value: T) => T;
 }, dictionary2: {
-	readonly clone: (value: T, at?: Location) => T;
+	readonly clone: (value: T, at?: LocationType) => T;
 } & {
-	"cloneFrom"?(target: T | Ref<T>, source: T, at?: Location): undefined;
+	"cloneFrom"?(target: T | Ref<T>, source: T, at?: LocationType): undefined;
 }): undefined {
 	const cloneTarget = target;
 	const cloneSource = source;
 	const cloneRecord: {
-		readonly clone: (value: T, at?: Location) => T;
+		readonly clone: (value: T, at?: LocationType) => T;
 	} & {
-		"cloneFrom"?(target: T | Ref<T>, source: T, at?: Location): undefined;
+		"cloneFrom"?(target: T | Ref<T>, source: T, at?: LocationType): undefined;
 	} = dictionary2;
 	const cloneFrom2 = cloneRecord.cloneFrom;
 	if (cloneFrom2 !== void 0) {
@@ -116,8 +116,8 @@ function integerFromChar<
 	T,
 	Associated0 = unknown
 >(value: string, dictionary1: {
-	readonly tryFrom: (value: string, at?: Location) => Result<T, Associated0>;
-}, drop0?: (value: T) => void): Result<T, Associated0> {
+	readonly tryFrom: (value: string, at?: LocationType) => ResultType<T, Associated0>;
+}, drop0?: (value: T) => void): ResultType<T, Associated0> {
 	return dictionary1.tryFrom(value, panicSite0);
 }
 function sources(): undefined {
@@ -131,7 +131,7 @@ function sources(): undefined {
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let count: number = 0;
-	const generated: number[] = Iter.collectVec(Iter.fromFn((): Option<number> => {
+	const generated: number[] = Iter.collectVec(Iter.fromFn((): OptionType<number> => {
 		count = I32.add(count, 1, panicSite1);
 		return count < 4 ? some(I32.mul(count, count, panicSite2)) : null;
 	}), void 0, {
@@ -143,7 +143,7 @@ function sources(): undefined {
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
-	const powers: number[] = Iter.collectVec(Iter.take(Iter.successors(some(1), (value: number): Option<number> => {
+	const powers: number[] = Iter.collectVec(Iter.take(Iter.successors(some(1), (value: number): OptionType<number> => {
 		return U32.checkedMul(value, 10);
 	}), IntegerCrossing.narrowHybrid(5)), void 0, {
 		size: 4,
@@ -155,7 +155,7 @@ function sources(): undefined {
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v!: Arguments;
-	const args: [RustString, string[], number[], number[], number[]] = [
+	const args: [RustStringType, string[], number[], number[], number[]] = [
 		RustString.collectChars(Iter.take(Iter.cycle(Str.chars("ab"), Iter.cloneText<string>()), IntegerCrossing.narrowHybrid(5))),
 		Iter.collectVec(Iter.take(Iter.skip(Iter.repeat("x", RefRecord.cloneShared<string>()), IntegerCrossing.narrowHybrid(1)), IntegerCrossing.narrowHybrid(3)), void 0, {
 			size: 16,
@@ -175,7 +175,7 @@ function sources(): undefined {
 		once,
 		generated,
 		powers
-	] satisfies [RustString, string[], number[], number[], number[]];
+	] satisfies [RustStringType, string[], number[], number[], number[]];
 	const args2: Argument[] = [
 		Fmt.arg(args[2], Vec.Debug(I32.Debug).fmt),
 		Fmt.arg(args[3], Vec.Debug(I32.Debug).fmt),
@@ -266,7 +266,7 @@ function sources(): undefined {
 	}) satisfies number[];
 	loop: while (true) {
 		let value2!: number;
-		let patternValue: Option<number> = Iter.nextIf(peekable, (value3: number): boolean => {
+		let patternValue: OptionType<number> = Iter.nextIf(peekable, (value3: number): boolean => {
 			return value3 < 5;
 		});
 		if (true && patternValue !== null && (value2 = patternValue, true)) {
@@ -276,7 +276,7 @@ function sources(): undefined {
 		}
 	}
 	let v2!: Arguments;
-	const args3: [Option<number>, Option<number>, number[]] = [
+	const args3: [OptionType<number>, OptionType<number>, number[]] = [
 		Iter.nextIfEq(peekable, 10, {
 			...I32.PartialEq,
 			isEq: true
@@ -286,7 +286,7 @@ function sources(): undefined {
 			isEq: true
 		}),
 		small
-	] satisfies [Option<number>, Option<number>, number[]];
+	] satisfies [OptionType<number>, OptionType<number>, number[]];
 	const args4: Argument[] = [
 		Fmt.arg(args3[2], Vec.Debug(I32.Debug).fmt),
 		Fmt.arg(args3[0], Option.Debug(I32.Debug).fmt),
@@ -333,12 +333,12 @@ function sources(): undefined {
 		}
 	]);
 	print(v2);
-	const stopped: Result<undefined, number> = Iter.tryForEachResult(Vec.iter([
+	const stopped: ResultType<undefined, number> = Iter.tryForEachResult(Vec.iter([
 		1,
 		2,
 		3,
 		4
-	] satisfies number[]), (value4: number): Result<undefined, number> => {
+	] satisfies number[]), (value4: number): ResultType<undefined, number> => {
 		if (value4 < 3) {
 			return ok(void 0);
 		} else {
@@ -346,17 +346,17 @@ function sources(): undefined {
 		}
 	});
 	let v3!: Arguments;
-	const args5: [Option<number>, boolean, Result<undefined, number>] = [
+	const args5: [OptionType<number>, boolean, ResultType<undefined, number>] = [
 		Iter.tryFoldOption(Vec.iter([
 			1,
 			2,
 			3
-		] satisfies number[]), 0, (sum: number, value5: number): Option<number> => {
+		] satisfies number[]), 0, (sum: number, value5: number): OptionType<number> => {
 			return I32.checkedAdd(sum, value5);
 		}),
 		Iter.isSorted(Vec.iter([3, 1] satisfies number[]), RefRecord.sharedPartialOrd(I32.PartialOrd)),
 		stopped
-	] satisfies [Option<number>, boolean, Result<undefined, number>];
+	] satisfies [OptionType<number>, boolean, ResultType<undefined, number>];
 	const args6: Argument[] = [
 		Fmt.arg(args5[2], Result.Debug(Unit.Debug, I32.Debug).fmt),
 		Fmt.arg(args5[0], Option.Debug(I32.Debug).fmt),
@@ -403,7 +403,7 @@ function sources(): undefined {
 		}
 	]);
 	print(v3);
-	let scores: HashMap<RustString, number | bigint, RandomState> = HashMap.new(RustString.Hash, {
+	let scores: HashMapType<RustStringType, number | bigint, RandomStateType> = HashMap.new(RustString.Hash, {
 		...RustString.PartialEq,
 		isEq: true
 	}, {
@@ -420,11 +420,11 @@ function sources(): undefined {
 		name: "(alloc::string::String, usize)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	}, HashMap.WIDE) satisfies HashMap<RustString, number | bigint, RandomState>;
-	let ordered: BTreeMap<string, number | bigint> = BTreeMap.new(Str.Ord) satisfies BTreeMap<string, number | bigint>;
+	}, HashMap.WIDE) satisfies HashMapType<RustStringType, number | bigint, RandomStateType>;
+	let ordered: BTreeMapType<string, number | bigint> = BTreeMap.new(Str.Ord) satisfies BTreeMapType<string, number | bigint>;
 	let v4!: Arguments;
 	const args7: [Ref<number | bigint>, Ref<number | bigint>, number] = [
-		HashMap.orInsertWithKey(HashMap.entry(scores, RustString.from("alpha")), (key: RustString): number | bigint => {
+		HashMap.orInsertWithKey(HashMap.entry(scores, RustString.from("alpha")), (key: RustStringType): number | bigint => {
 			return IntegerCrossing.wideHybrid(RustString.len(key));
 		}),
 		BTreeMap.orInsertWithKey(BTreeMap.entry(ordered, "b"), (key2: string): number | bigint => {
@@ -478,18 +478,18 @@ function sources(): undefined {
 		}
 	]);
 	print(v4);
-	const borrowed: Result<number, RustString> = ok(4);
-	let label: RustString = RustString.from("first");
+	const borrowed: ResultType<number, RustStringType> = ok(4);
+	let label: RustStringType = RustString.from("first");
 	const cloneTarget = ref(() => {
 		return label;
-	}, (value6: RustString) => {
+	}, (value6: RustStringType) => {
 		label = value6;
 	});
 	const cloneSource = RustString.from("second");
 	const cloneRecord: {
-		readonly clone: (value: RustString, at?: Location) => RustString;
+		readonly clone: (value: RustStringType, at?: LocationType) => RustStringType;
 	} & {
-		"cloneFrom"?(target: Ref<RustString>, source: RustString, at?: Location): undefined;
+		"cloneFrom"?(target: Ref<RustStringType>, source: RustStringType, at?: LocationType): undefined;
 	} = RustString.Clone;
 	const cloneFrom2 = cloneRecord.cloneFrom;
 	if (cloneFrom2 !== void 0) {
@@ -505,9 +505,9 @@ function sources(): undefined {
 	});
 	const cloneSource2 = 8;
 	const cloneRecord2: {
-		readonly clone: (value: number, at?: Location) => number;
+		readonly clone: (value: number, at?: LocationType) => number;
 	} & {
-		"cloneFrom"?(target: Ref<number>, source: number, at?: Location): undefined;
+		"cloneFrom"?(target: Ref<number>, source: number, at?: LocationType): undefined;
 	} = I32.Clone;
 	const cloneFrom3 = cloneRecord2.cloneFrom;
 	if (cloneFrom3 !== void 0) {
@@ -518,12 +518,12 @@ function sources(): undefined {
 	let counted: CloneCounter = { 0: 1 } satisfies CloneCounter;
 	cloneInto<CloneCounter>(counted, { 0: 2 } satisfies CloneCounter, impl0, impl2);
 	let v5!: Arguments;
-	const args9: [Result<number, RustString>, RustString, number, CloneCounter] = [
+	const args9: [ResultType<number, RustStringType>, RustStringType, number, CloneCounter] = [
 		Result.copied(borrowed),
 		label,
 		number_,
 		counted
-	] satisfies [Result<number, RustString>, RustString, number, CloneCounter];
+	] satisfies [ResultType<number, RustStringType>, RustStringType, number, CloneCounter];
 	const args10: Argument[] = [
 		Fmt.arg(args9[0], Result.Debug(I32.Debug, RustString.Debug).fmt),
 		Fmt.arg(args9[1], RustString.Display.fmt),
@@ -583,7 +583,7 @@ function sources(): undefined {
 		}
 	]);
 	print(v5);
-	let deque: VecDeque<number> = VecDeque.withCapacity(16, {
+	let deque: VecDequeType<number> = VecDeque.withCapacity(16, {
 		size: 4,
 		align: 4,
 		copy: true,
@@ -608,9 +608,9 @@ function sources(): undefined {
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	const cloneRecord3: {
-		readonly clone: (value: VecDeque<number>, at?: Location) => VecDeque<number>;
+		readonly clone: (value: VecDequeType<number>, at?: LocationType) => VecDequeType<number>;
 	} & {
-		"cloneFrom"?(target: VecDeque<number>, source: VecDeque<number>, at?: Location): undefined;
+		"cloneFrom"?(target: VecDequeType<number>, source: VecDequeType<number>, at?: LocationType): undefined;
 	} = VecDeque.Clone(I32.Clone);
 	const cloneFrom4 = cloneRecord3.cloneFrom;
 	if (cloneFrom4 !== void 0) {
@@ -618,7 +618,7 @@ function sources(): undefined {
 	} else {
 		Mem.replaceObject(cloneTarget3, cloneRecord3.clone(cloneSource3));
 	}
-	let heap: BinaryHeap<number> = BinaryHeap.withCapacity(16, I32.PartialOrd, {
+	let heap: BinaryHeapType<number> = BinaryHeap.withCapacity(16, I32.PartialOrd, {
 		size: 4,
 		align: 4,
 		copy: true,
@@ -643,9 +643,9 @@ function sources(): undefined {
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	const cloneRecord4: {
-		readonly clone: (value: BinaryHeap<number>, at?: Location) => BinaryHeap<number>;
+		readonly clone: (value: BinaryHeapType<number>, at?: LocationType) => BinaryHeapType<number>;
 	} & {
-		"cloneFrom"?(target: BinaryHeap<number>, source: BinaryHeap<number>, at?: Location): undefined;
+		"cloneFrom"?(target: BinaryHeapType<number>, source: BinaryHeapType<number>, at?: LocationType): undefined;
 	} = BinaryHeap.Clone(I32.Clone);
 	const cloneFrom5 = cloneRecord4.cloneFrom;
 	if (cloneFrom5 !== void 0) {
@@ -653,13 +653,13 @@ function sources(): undefined {
 	} else {
 		Mem.replaceObject(cloneTarget4, cloneRecord4.clone(cloneSource4));
 	}
-	let cell2: RefCell<CloneCounter> = RefCell.new({ 0: 1 } satisfies CloneCounter);
+	let cell2: RefCellType<CloneCounter> = RefCell.new({ 0: 1 } satisfies CloneCounter);
 	const cloneTarget5 = cell2;
 	const cloneSource5 = RefCell.new({ 0: 4 } satisfies CloneCounter);
 	const cloneRecord5: {
-		readonly clone: (value: RefCell<CloneCounter>, at?: Location) => RefCell<CloneCounter>;
+		readonly clone: (value: RefCellType<CloneCounter>, at?: LocationType) => RefCellType<CloneCounter>;
 	} & {
-		"cloneFrom"?(target: RefCell<CloneCounter>, source: RefCell<CloneCounter>, at?: Location): undefined;
+		"cloneFrom"?(target: RefCellType<CloneCounter>, source: RefCellType<CloneCounter>, at?: LocationType): undefined;
 	} = RefCell.Clone(impl2);
 	const cloneFrom6 = cloneRecord5.cloneFrom;
 	if (cloneFrom6 !== void 0) {
@@ -668,13 +668,13 @@ function sources(): undefined {
 		Mem.replaceObject(cloneTarget5, cloneRecord5.clone(cloneSource5));
 	}
 	let v6!: Arguments;
-	const args11: [number | bigint, number | bigint, number[], CloneCounter, VecDeque<number>] = [
+	const args11: [number | bigint, number | bigint, number[], CloneCounter, VecDequeType<number>] = [
 		IntegerCrossing.wideHybrid(VecDeque.capacity(deque)),
 		IntegerCrossing.wideHybrid(BinaryHeap.capacity(heap)),
 		BinaryHeap.intoSortedVec(heap),
 		RefCell.intoInner(cell2),
 		deque
-	] satisfies [number | bigint, number | bigint, number[], CloneCounter, VecDeque<number>];
+	] satisfies [number | bigint, number | bigint, number[], CloneCounter, VecDequeType<number>];
 	const args12: Argument[] = [
 		Fmt.arg(args11[0], Usize.Display.fmt),
 		Fmt.arg(args11[4], VecDeque.Debug(I32.Debug).fmt),
@@ -755,20 +755,20 @@ function sources(): undefined {
 	});
 	pinned.v = I32.add(pinned.v, 1, panicSite3);
 	pinned.v = I32.add(pinned.v, 1, panicSite4);
-	const short: Result<number, TryFromCharError> = integerFromChar<number, TryFromCharError>("⚧", { tryFrom: (value: string) => {
+	const short: ResultType<number, TryFromCharErrorType> = integerFromChar<number, TryFromCharErrorType>("⚧", { tryFrom: (value: string) => {
 		return Char.tryIntoInteger(U16.tryCast(value, "char"));
 	} });
-	const wide: Result<number, TryFromCharError> = integerFromChar<number, TryFromCharError>("🥷", { tryFrom: (value: string) => {
+	const wide: ResultType<number, TryFromCharErrorType> = integerFromChar<number, TryFromCharErrorType>("🥷", { tryFrom: (value: string) => {
 		return Char.tryIntoInteger(U16.tryCast(value, "char"));
 	} });
 	let v7!: Arguments;
-	const args13: [number, Option<number>, boolean, Option<number>, boolean] = [
+	const args13: [number, OptionType<number>, boolean, OptionType<number>, boolean] = [
 		pinned.v,
 		Result.ok(Char.tryIntoInteger(U8.tryCast("ÿ", "char"))),
 		Result.isErr(Char.tryIntoInteger(U8.tryCast("Ā", "char"))),
 		Result.ok(short),
 		Result.isErr(wide)
-	] satisfies [number, Option<number>, boolean, Option<number>, boolean];
+	] satisfies [number, OptionType<number>, boolean, OptionType<number>, boolean];
 	const args14: Argument[] = [
 		Fmt.arg(args13[0], I32.Display.fmt),
 		Fmt.arg(args13[1], Option.Debug(U8.Debug).fmt),
@@ -846,7 +846,7 @@ function sources(): undefined {
 type Keyed = {
 	0: number;
 };
-export function fmt2(self: Keyed, f: Formatter): Result<undefined, FmtError> {
+export function fmt2(self: Keyed, f: FormatterType): ResultType<undefined, FmtErrorType> {
 	return Fmt.debugTupleFieldsFinish(f, "Keyed", [self[0]], [U32.Debug]);
 }
 export function eq(self: Keyed, other: Keyed): boolean {
@@ -881,7 +881,7 @@ export function eq(self: Keyed, other: Keyed): boolean {
 	print(v);
 	return self[0] === other[0];
 }
-export function partialCmp(self: Keyed, other: Keyed): Option<OrderingType> {
+export function partialCmp(self: Keyed, other: Keyed): OptionType<OrderingType> {
 	return some(cmp(self, other));
 }
 export function cmp(self: Keyed, other: Keyed): OrderingType {
@@ -916,7 +916,7 @@ export function cmp(self: Keyed, other: Keyed): OrderingType {
 	print(v);
 	return U32.Ord.cmp(self[0], other[0]);
 }
-function items(stop2: number): MapIter<[number, number], Option<[number, Tick]>> {
+function items(stop2: number): MapIter<[number, number], OptionType<[number, Tick]>> {
 	return Iter.map(Iter.zip(Vec.intoIter<number>([
 		5,
 		2,
@@ -927,7 +927,7 @@ function items(stop2: number): MapIter<[number, number], Option<[number, Tick]>>
 	] satisfies number[], void 0, "positional"), RangeFrom.new<number>(0, U8.MAX)), closureOf$[crate]_59227(stop2));
 }
 function collected(): undefined {
-	const found: Option<BTreeMap<number, Tick>> = Iter.collectOptionBTreeMap(items(9), U32.Ord, {
+	const found: OptionType<BTreeMapType<number, Tick>> = Iter.collectOptionBTreeMap(items(9), U32.Ord, {
 		...U32.PartialEq,
 		isEq: true
 	}, {
@@ -944,7 +944,7 @@ function collected(): undefined {
 		let unwound11 = false;
 		try {
 			let v!: Arguments;
-			const args: [Option<BTreeMap<number, Tick>>] = [found] satisfies [Option<BTreeMap<number, Tick>>];
+			const args: [OptionType<BTreeMapType<number, Tick>>] = [found] satisfies [OptionType<BTreeMapType<number, Tick>>];
 			const args2: Argument[] = [Fmt.arg(args[0], Option.Debug(BTreeMap.Debug(U32.Debug, impl30)).fmt)] satisfies Argument[];
 			v = Fmt.compose(["", "\n"], args2, [{
 				arg: 0,
@@ -960,7 +960,7 @@ function collected(): undefined {
 			print(v);
 			live = false;
 			dropGlue1(found);
-			const stopped: Option<BTreeMap<number, Tick>> = Iter.collectOptionBTreeMap(items(4), U32.Ord, {
+			const stopped: OptionType<BTreeMapType<number, Tick>> = Iter.collectOptionBTreeMap(items(4), U32.Ord, {
 				...U32.PartialEq,
 				isEq: true
 			}, {
@@ -975,7 +975,7 @@ function collected(): undefined {
 			{
 				let unwound10 = false;
 				try {
-					const hashed: Option<HashMap<number, Tick, RandomState>> = Iter.collectOptionHashMap(items(1), U32.Hash, {
+					const hashed: OptionType<HashMapType<number, Tick, RandomStateType>> = Iter.collectOptionHashMap(items(1), U32.Hash, {
 						...U32.PartialEq,
 						isEq: true
 					}, RandomState.Default, RandomState.BuildHasher, {
@@ -991,7 +991,7 @@ function collected(): undefined {
 						let unwound9 = false;
 						try {
 							let v2!: Arguments;
-							const args3: [boolean, Option<BTreeMap<number, Tick>>] = [Option.isNone(hashed), stopped] satisfies [boolean, Option<BTreeMap<number, Tick>>];
+							const args3: [boolean, OptionType<BTreeMapType<number, Tick>>] = [Option.isNone(hashed), stopped] satisfies [boolean, OptionType<BTreeMapType<number, Tick>>];
 							const args4: Argument[] = [Fmt.arg(args3[1], Option.Debug(BTreeMap.Debug(U32.Debug, impl30)).fmt), Fmt.arg(args3[0], Bool.Display.fmt)] satisfies Argument[];
 							v2 = Fmt.compose([
 								"",
@@ -1019,11 +1019,11 @@ function collected(): undefined {
 								debugHex: null
 							}]);
 							print(v2);
-							const set: Option<BTreeSet<number>> = Iter.collectOptionBTreeSet(Vec.intoIter<Option<number>>([
+							const set: OptionType<BTreeSetType<number>> = Iter.collectOptionBTreeSet(Vec.intoIter<OptionType<number>>([
 								some(3),
 								some(1),
 								some(3)
-							] satisfies Option<number>[], void 0, "positional"), U32.Ord, U32.PartialOrd, {
+							] satisfies OptionType<number>[], void 0, "positional"), U32.Ord, U32.PartialOrd, {
 								...U32.PartialEq,
 								isEq: true
 							}, {
@@ -1035,7 +1035,7 @@ function collected(): undefined {
 								identity: "[identity]",
 								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 							});
-							const hashSet: Option<HashSet<number, RandomState>> = Iter.collectOptionHashSet(Vec.intoIter<Option<number>>([some(3), null] satisfies Option<number>[], void 0, "positional"), U32.Hash, {
+							const hashSet: OptionType<HashSetType<number, RandomStateType>> = Iter.collectOptionHashSet(Vec.intoIter<OptionType<number>>([some(3), null] satisfies OptionType<number>[], void 0, "positional"), U32.Hash, {
 								...U32.PartialEq,
 								isEq: true
 							}, RandomState.Default, RandomState.BuildHasher, {
@@ -1047,15 +1047,15 @@ function collected(): undefined {
 								identity: "[identity]",
 								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 							}, HashMap.WIDE);
-							const held2: Option<Tick> = some({ 0: 10 } satisfies Tick);
-							let s2!: Option<Tick>;
-							let s3!: Option<Tick>;
+							const held2: OptionType<Tick> = some({ 0: 10 } satisfies Tick);
+							let s2!: OptionType<Tick>;
+							let s3!: OptionType<Tick>;
 							let live3 = true;
 							{
 								let unwound2 = false;
 								try {
-									const held: Option<Tick> = null;
-									let s!: Option<Tick>;
+									const held: OptionType<Tick> = null;
+									let s!: OptionType<Tick>;
 									let live2 = true;
 									{
 										let unwound = false;
@@ -1097,11 +1097,11 @@ function collected(): undefined {
 									}
 								}
 							}
-							const deque: Option<VecDeque<Tick>> = Iter.collectOptionVecDeque(Vec.intoIter<Option<Tick>>([
+							const deque: OptionType<VecDequeType<Tick>> = Iter.collectOptionVecDeque(Vec.intoIter<OptionType<Tick>>([
 								held2,
 								s2,
 								s3
-							] satisfies Option<Tick>[], dropGlue3), {
+							] satisfies OptionType<Tick>[], dropGlue3), {
 								size: 1,
 								align: 1,
 								copy: false,
@@ -1113,11 +1113,11 @@ function collected(): undefined {
 							{
 								let unwound8 = false;
 								try {
-									const heap: Option<BinaryHeap<number>> = Iter.collectOptionBinaryHeap(Vec.intoIter<Option<number>>([
+									const heap: OptionType<BinaryHeapType<number>> = Iter.collectOptionBinaryHeap(Vec.intoIter<OptionType<number>>([
 										some(4),
 										some(9),
 										some(1)
-									] satisfies Option<number>[], void 0, "positional"), U32.PartialOrd, {
+									] satisfies OptionType<number>[], void 0, "positional"), U32.PartialOrd, {
 										size: 4,
 										align: 4,
 										copy: true,
@@ -1127,12 +1127,12 @@ function collected(): undefined {
 										discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 									});
 									let v3!: Arguments;
-									const args5: [Option<number[]>, Option<BTreeSet<number>>, Option<HashSet<number, RandomState>>, Option<VecDeque<Tick>>] = [
+									const args5: [OptionType<number[]>, OptionType<BTreeSetType<number>>, OptionType<HashSetType<number, RandomStateType>>, OptionType<VecDequeType<Tick>>] = [
 										Option.map(heap, pointed$[crate]_59354),
 										set,
 										hashSet,
 										deque
-									] satisfies [Option<number[]>, Option<BTreeSet<number>>, Option<HashSet<number, RandomState>>, Option<VecDeque<Tick>>];
+									] satisfies [OptionType<number[]>, OptionType<BTreeSetType<number>>, OptionType<HashSetType<number, RandomStateType>>, OptionType<VecDequeType<Tick>>];
 									const args6: Argument[] = [
 										Fmt.arg(args5[1], Option.Debug(BTreeSet.Debug(U32.Debug)).fmt),
 										Fmt.arg(args5[2], Option.Debug(HashSet.Debug(U32.Debug)).fmt),
@@ -1192,11 +1192,11 @@ function collected(): undefined {
 										}
 									]);
 									print(v3);
-									const treeSet: Result<BTreeSet<number>, RustString> = Iter.collectResultBTreeSet(Vec.intoIter<Result<number, RustString>>([
+									const treeSet: ResultType<BTreeSetType<number>, RustStringType> = Iter.collectResultBTreeSet(Vec.intoIter<ResultType<number, RustStringType>>([
 										ok(2),
 										err(RustString.from("two")),
 										ok(1)
-									] satisfies Result<number, RustString>[]), U32.Ord, U32.PartialOrd, {
+									] satisfies ResultType<number, RustStringType>[]), U32.Ord, U32.PartialOrd, {
 										...U32.PartialEq,
 										isEq: true
 									}, {
@@ -1208,15 +1208,15 @@ function collected(): undefined {
 										identity: "[identity]",
 										discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 									});
-									const held4: Result<Tick, RustString> = ok({ 0: 20 } satisfies Tick);
-									let s5!: Result<Tick, RustString>;
-									let s6!: Result<Tick, RustString>;
+									const held4: ResultType<Tick, RustStringType> = ok({ 0: 20 } satisfies Tick);
+									let s5!: ResultType<Tick, RustStringType>;
+									let s6!: ResultType<Tick, RustStringType>;
 									let live5 = true;
 									{
 										let unwound4 = false;
 										try {
-											const held3: Result<Tick, RustString> = ok({ 0: 21 } satisfies Tick);
-											let s4!: Result<Tick, RustString>;
+											const held3: ResultType<Tick, RustStringType> = ok({ 0: 21 } satisfies Tick);
+											let s4!: ResultType<Tick, RustStringType>;
 											let live4 = true;
 											{
 												let unwound3 = false;
@@ -1258,11 +1258,11 @@ function collected(): undefined {
 											}
 										}
 									}
-									const vector: Result<Tick[], RustString> = Iter.collectResultVec(Vec.intoIter<Result<Tick, RustString>>([
+									const vector: ResultType<Tick[], RustStringType> = Iter.collectResultVec(Vec.intoIter<ResultType<Tick, RustStringType>>([
 										held4,
 										s5,
 										s6
-									] satisfies Result<Tick, RustString>[], dropGlue4), dropGlue0, {
+									] satisfies ResultType<Tick, RustStringType>[], dropGlue4), dropGlue0, {
 										size: 1,
 										align: 1,
 										copy: false,
@@ -1275,7 +1275,7 @@ function collected(): undefined {
 										let unwound7 = false;
 										try {
 											let v4!: Arguments;
-											const args7: [Result<BTreeSet<number>, RustString>, Result<Tick[], RustString>] = [treeSet, vector] satisfies [Result<BTreeSet<number>, RustString>, Result<Tick[], RustString>];
+											const args7: [ResultType<BTreeSetType<number>, RustStringType>, ResultType<Tick[], RustStringType>] = [treeSet, vector] satisfies [ResultType<BTreeSetType<number>, RustStringType>, ResultType<Tick[], RustStringType>];
 											const args8: Argument[] = [Fmt.arg(args7[0], Result.Debug(BTreeSet.Debug(U32.Debug), RustString.Debug).fmt), Fmt.arg(args7[1], Result.Debug(Vec.Debug(impl30), RustString.Debug).fmt)] satisfies Argument[];
 											v4 = Fmt.compose([
 												"",
@@ -1303,31 +1303,31 @@ function collected(): undefined {
 												debugHex: null
 											}]);
 											print(v4);
-											const text: Option<RustString> = RustString.collectOptionStrs(Iter.map(Vec.intoIter<string>(["ab", "cd"] satisfies string[], void 0, "positional"), (value: string): Option<string> => {
+											const text: OptionType<RustStringType> = RustString.collectOptionStrs(Iter.map(Vec.intoIter<string>(["ab", "cd"] satisfies string[], void 0, "positional"), (value: string): OptionType<string> => {
 												return some(value);
 											}));
-											const chars: Result<RustString, number> = RustString.collectResultChars(Vec.intoIter<Result<string, number>>([
+											const chars: ResultType<RustStringType, number> = RustString.collectResultChars(Vec.intoIter<ResultType<string, number>>([
 												ok("x"),
 												err(3),
 												ok("y")
-											] satisfies Result<string, number>[]));
-											const unit: Option<undefined> = Iter.collectOptionUnit(Vec.intoIter<Option<undefined>>([
+											] satisfies ResultType<string, number>[]));
+											const unit: OptionType<undefined> = Iter.collectOptionUnit(Vec.intoIter<OptionType<undefined>>([
 												some(void 0),
 												null,
 												some(void 0)
-											] satisfies Option<undefined>[], void 0, "positional"));
-											const checked: Result<undefined, RustString> = Iter.collectResultUnit(Vec.intoIter<Result<undefined, RustString>>([
+											] satisfies OptionType<undefined>[], void 0, "positional"));
+											const checked: ResultType<undefined, RustStringType> = Iter.collectResultUnit(Vec.intoIter<ResultType<undefined, RustStringType>>([
 												ok(void 0),
 												err(RustString.from("no")),
 												ok(void 0)
-											] satisfies Result<undefined, RustString>[]));
+											] satisfies ResultType<undefined, RustStringType>[]));
 											let v5!: Arguments;
-											const args9: [Option<RustString>, Result<RustString, number>, Option<undefined>, Result<undefined, RustString>] = [
+											const args9: [OptionType<RustStringType>, ResultType<RustStringType, number>, OptionType<undefined>, ResultType<undefined, RustStringType>] = [
 												text,
 												chars,
 												unit,
 												checked
-											] satisfies [Option<RustString>, Result<RustString, number>, Option<undefined>, Result<undefined, RustString>];
+											] satisfies [OptionType<RustStringType>, ResultType<RustStringType, number>, OptionType<undefined>, ResultType<undefined, RustStringType>];
 											const args10: Argument[] = [
 												Fmt.arg(args9[0], Option.Debug(RustString.Debug).fmt),
 												Fmt.arg(args9[1], Result.Debug(RustString.Debug, U8.Debug).fmt),
@@ -1387,7 +1387,7 @@ function collected(): undefined {
 												}
 											]);
 											print(v5);
-											const tree: BTreeMap<Keyed, number> = Iter.collectBTreeMap(Vec.intoIter<[Keyed, number]>([
+											const tree: BTreeMapType<Keyed, number> = Iter.collectBTreeMap(Vec.intoIter<[Keyed, number]>([
 												[{ 0: 3 } satisfies Keyed, 0] satisfies [Keyed, number],
 												[{ 0: 1 } satisfies Keyed, 1] satisfies [Keyed, number],
 												[{ 0: 3 } satisfies Keyed, 2] satisfies [Keyed, number],
@@ -1405,7 +1405,7 @@ function collected(): undefined {
 												discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 											});
 											let v6!: Arguments;
-											const args11: [BTreeMap<Keyed, number>] = [tree] satisfies [BTreeMap<Keyed, number>];
+											const args11: [BTreeMapType<Keyed, number>] = [tree] satisfies [BTreeMapType<Keyed, number>];
 											const args12: Argument[] = [Fmt.arg(args11[0], BTreeMap.Debug(impl3, U32.Debug).fmt)] satisfies Argument[];
 											v6 = Fmt.compose(["", "\n"], args12, [{
 												arg: 0,
@@ -1419,7 +1419,7 @@ function collected(): undefined {
 												debugHex: null
 											}]);
 											print(v6);
-											const tree2: BTreeMap<Keyed, string> = BTreeMap.from([[{ 0: 8 } satisfies Keyed, "a"] satisfies [Keyed, string], [{ 0: 8 } satisfies Keyed, "b"] satisfies [Keyed, string]] satisfies [Keyed, string][], impl7, {
+											const tree2: BTreeMapType<Keyed, string> = BTreeMap.from([[{ 0: 8 } satisfies Keyed, "a"] satisfies [Keyed, string], [{ 0: 8 } satisfies Keyed, "b"] satisfies [Keyed, string]] satisfies [Keyed, string][], impl7, {
 												...impl4,
 												isEq: true
 											}, {
@@ -1438,7 +1438,7 @@ function collected(): undefined {
 												discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 											});
 											let v7!: Arguments;
-											const args13: [BTreeMap<Keyed, string>] = [tree2] satisfies [BTreeMap<Keyed, string>];
+											const args13: [BTreeMapType<Keyed, string>] = [tree2] satisfies [BTreeMapType<Keyed, string>];
 											const args14: Argument[] = [Fmt.arg(args13[0], BTreeMap.Debug(impl3, Char.Debug).fmt)] satisfies Argument[];
 											v7 = Fmt.compose(["", "\n"], args14, [{
 												arg: 0,
@@ -1452,7 +1452,7 @@ function collected(): undefined {
 												debugHex: null
 											}]);
 											print(v7);
-											const set2: BTreeSet<Keyed> = Iter.collectBTreeSet(Vec.intoIter<Keyed>([
+											const set2: BTreeSetType<Keyed> = Iter.collectBTreeSet(Vec.intoIter<Keyed>([
 												{ 0: 4 } satisfies Keyed,
 												{ 0: 1 } satisfies Keyed,
 												{ 0: 4 } satisfies Keyed
@@ -1469,7 +1469,7 @@ function collected(): undefined {
 												discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 											});
 											let v8!: Arguments;
-											const args15: [BTreeSet<Keyed>] = [set2] satisfies [BTreeSet<Keyed>];
+											const args15: [BTreeSetType<Keyed>] = [set2] satisfies [BTreeSetType<Keyed>];
 											const args16: Argument[] = [Fmt.arg(args15[0], BTreeSet.Debug(impl3).fmt)] satisfies Argument[];
 											v8 = Fmt.compose(["", "\n"], args16, [{
 												arg: 0,
@@ -1483,22 +1483,22 @@ function collected(): undefined {
 												debugHex: null
 											}]);
 											print(v8);
-											let pinned!: Future<Tick>;
+											let pinned!: FutureType<Tick>;
 											let live6 = false;
 											{
 												let unwound6 = false;
 												try {
-													let v9!: Ref<Future<Tick>>;
+													let v9!: Ref<FutureType<Tick>>;
 													pinned = Future.ready({ 0: 30 } satisfies Tick, dropGlue0);
 													live6 = true;
 													v9 = ref(() => {
 														return pinned;
-													}, (value2: Future<Tick>) => {
+													}, (value2: FutureType<Tick>) => {
 														pinned = value2;
 													});
-													let future: Ref<Future<Tick>> = v9;
-													const polled: Poll<Tick> = {
-														...{ poll: (value: Future<Tick> | Ref<Future<Tick>>, right: Context, at?: Location) => {
+													let future: Ref<FutureType<Tick>> = v9;
+													const polled: PollType<Tick> = {
+														...{ poll: (value: FutureType<Tick> | Ref<FutureType<Tick>>, right: ContextType, at?: LocationType) => {
 															return Future.Future.poll(value, deref(right), at);
 														} },
 														Output_drop: dropGlue0
@@ -1642,22 +1642,22 @@ export function main(): undefined {
 	collected();
 	return;
 }
-export function panicCaseReadyPolledTwiceFuture(): Future<undefined> {
-	return Future.fromCoroutine(function* (_taskContext: Context): Generator<undefined, undefined, Context> {
+export function panicCaseReadyPolledTwiceFuture(): FutureType<undefined> {
+	return Future.fromCoroutine(function* (_taskContext: ContextType): Generator<undefined, undefined, ContextType> {
 		let v!: Arguments;
 		let v2!: number;
-		let patternValue: Future<number> = Future.ready(4);
+		let patternValue: FutureType<number> = Future.ready(4);
 		let matched: boolean = false;
-		let __awaitee!: Future<number>;
+		let __awaitee!: FutureType<number>;
 		if (!matched && (__awaitee = patternValue, true)) {
 			matched = true;
-			let polled!: Poll<number>;
+			let polled!: PollType<number>;
 			while (true) {
-				polled = { poll: (value: Future<number> | Ref<Future<number>>, right: Context, at?: Location) => {
+				polled = { poll: (value: FutureType<number> | Ref<FutureType<number>>, right: ContextType, at?: LocationType) => {
 					return Future.Future.poll(value, deref(right), at);
 				} }.poll(ref(() => {
 					return __awaitee;
-				}, (value: Future<number>) => {
+				}, (value: FutureType<number>) => {
 					__awaitee = value;
 				}), _taskContext, panicSite6);
 				if (polled.tag !== "Pending") {
@@ -1672,18 +1672,18 @@ export function panicCaseReadyPolledTwiceFuture(): Future<undefined> {
 		}
 		const s: number = v2;
 		let v3!: number;
-		let patternValue2: Future<number> = Future.ready(5);
+		let patternValue2: FutureType<number> = Future.ready(5);
 		let matched2: boolean = false;
-		let __awaitee2!: Future<number>;
+		let __awaitee2!: FutureType<number>;
 		if (!matched2 && (__awaitee2 = patternValue2, true)) {
 			matched2 = true;
-			let polled2!: Poll<number>;
+			let polled2!: PollType<number>;
 			while (true) {
-				polled2 = { poll: (value: Future<number> | Ref<Future<number>>, right: Context, at?: Location) => {
+				polled2 = { poll: (value: FutureType<number> | Ref<FutureType<number>>, right: ContextType, at?: LocationType) => {
 					return Future.Future.poll(value, deref(right), at);
 				} }.poll(ref(() => {
 					return __awaitee2;
-				}, (value2: Future<number>) => {
+				}, (value2: FutureType<number>) => {
 					__awaitee2 = value2;
 				}), _taskContext, panicSite7);
 				if (polled2.tag !== "Pending") {
@@ -1710,18 +1710,18 @@ export function panicCaseReadyPolledTwiceFuture(): Future<undefined> {
 			debugHex: null
 		}]);
 		print(v);
-		let v4!: Ref<Future<number>>;
-		let pinned: Future<number> = Future.ready(1);
+		let v4!: Ref<FutureType<number>>;
+		let pinned: FutureType<number> = Future.ready(1);
 		v4 = ref(() => {
 			return pinned;
-		}, (value3: Future<number>) => {
+		}, (value3: FutureType<number>) => {
 			pinned = value3;
 		});
-		let future: Ref<Future<number>> = v4;
-		let context: Context = Context.fromWaker(Waker.noop());
+		let future: Ref<FutureType<number>> = v4;
+		let context: ContextType = Context.fromWaker(Waker.noop());
 		let v5!: Arguments;
 		let v6!: boolean;
-		let patternValue3: Poll<number> = { poll: (value: Future<number> | Ref<Future<number>>, right: Context, at?: Location) => {
+		let patternValue3: PollType<number> = { poll: (value: FutureType<number> | Ref<FutureType<number>>, right: ContextType, at?: LocationType) => {
 			return Future.Future.poll(value, deref(right), at);
 		} }.poll(future, context, panicSite9);
 		let matched3: boolean = false;
@@ -1750,7 +1750,7 @@ export function panicCaseReadyPolledTwiceFuture(): Future<undefined> {
 			debugHex: null
 		}]);
 		print(v5);
-		({ poll: (value: Future<number> | Ref<Future<number>>, right: Context, at?: Location) => {
+		({ poll: (value: FutureType<number> | Ref<FutureType<number>>, right: ContextType, at?: LocationType) => {
 			return Future.Future.poll(value, deref(right), at);
 		} }).poll(future, context, panicSite10);
 		return;
@@ -1760,10 +1760,10 @@ export function panicCaseReadyPolledTwice(): Promise<undefined> {
 	return Future.promise(panicCaseReadyPolledTwiceFuture());
 }
 export const impl2 = {
-	clone: (arg0: CloneCounter, _at?: Location) => {
+	clone: (arg0: CloneCounter, _at?: LocationType): CloneCounter => {
 		return clone(arg0);
 	},
-	cloneFrom: (arg0: CloneCounter | Ref<CloneCounter>, arg1: CloneCounter, _at?: Location) => {
+	cloneFrom: (arg0: CloneCounter | Ref<CloneCounter>, arg1: CloneCounter, _at?: LocationType): undefined => {
 		return cloneFrom(deref(arg0), arg1);
 	}
 };
@@ -1771,26 +1771,26 @@ export const impl0 = { clone: (value: CloneCounter): CloneCounter => {
 	const copy: CloneCounter = value;
 	return { 0: copy[0] } satisfies CloneCounter;
 } };
-export const impl1 = { fmt: (arg0: CloneCounter, arg1: Formatter) => {
+export const impl1 = { fmt: (arg0: CloneCounter, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt(arg0, arg1);
 } };
-export const impl3 = { fmt: (arg0: Keyed, arg1: Formatter) => {
+export const impl3 = { fmt: (arg0: Keyed, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt2(arg0, arg1);
 } };
-export const impl4 = { eq: (arg0: Keyed, arg1: Keyed, _at?: Location) => {
+export const impl4 = { eq: (arg0: Keyed, arg1: Keyed, _at?: LocationType): boolean => {
 	return eq(arg0, arg1);
 } };
-export const impl6 = { partialCmp: (arg0: Keyed, arg1: Keyed, _at?: Location) => {
+export const impl6 = { partialCmp: (arg0: Keyed, arg1: Keyed, _at?: LocationType): OptionType<OrderingType> => {
 	return partialCmp(arg0, arg1);
 } };
-export const impl7 = { cmp: (arg0: Keyed, arg1: Keyed) => {
+export const impl7 = { cmp: (arg0: Keyed, arg1: Keyed): OrderingType => {
 	return cmp(arg0, arg1);
 } };
 const closureOf$[crate]_59227 = (stop3: number): {
-	"call"(arg0: [number, number], caller0?: Location, traitCaller?: Location): Option<[number, Tick]>;
+	"call"(arg0: [number, number], caller0?: LocationType, traitCaller?: LocationType): OptionType<[number, Tick]>;
 }["call"] => {
 	const stop4: number = stop3;
-	return Island.closureMade("[crate]:59227", [stop3], (parameter: [number, number]): Option<[number, Tick]> => {
+	return Island.closureMade("[crate]:59227", [stop3], (parameter: [number, number]): OptionType<[number, Tick]> => {
 		let key!: number;
 		let value!: number;
 		const patternValue = parameter;
@@ -1809,8 +1809,8 @@ Island.registerClosure("[crate]:59227", Island.of<[number]>({
 	}
 }), closureOf$[crate]_59227);
 const pointed$[crate]_59354: {
-	"call"(arg0: BinaryHeap<number>, caller0?: Location, traitCaller?: Location): number[];
-}["call"] = (argument0_: BinaryHeap<number>): number[] => {
+	"call"(arg0: BinaryHeapType<number>, caller0?: LocationType, traitCaller?: LocationType): number[];
+}["call"] = (argument0_: BinaryHeapType<number>): number[] => {
 	return BinaryHeap.intoSortedVec(argument0_);
 };
 Island.registerValue("[crate]:59354", pointed$[crate]_59354);

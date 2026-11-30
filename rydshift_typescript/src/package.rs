@@ -33,7 +33,7 @@ pub(crate) fn package(package: &Package<'_>) -> Result<Described, String> {
         exports: exports(package.files),
         imports: BTreeMap::from([(
             RUNTIME_MODULE,
-            format!("npm:{RUNTIME_MODULE}@{RUNTIME_VERSIONS}"),
+            format!("jsr:{RUNTIME_MODULE}@{RUNTIME_VERSIONS}"),
         )]),
     };
     let code = serde_json::to_string_pretty(&manifest)
@@ -88,7 +88,7 @@ mod tests {
         assert_eq!(manifest["license"], "MIT");
         assert_eq!(
             manifest["imports"]["@rydshift/mirror"],
-            format!("npm:@rydshift/mirror@{RUNTIME_VERSIONS}")
+            format!("jsr:@rydshift/mirror@{RUNTIME_VERSIONS}")
         );
         Ok(())
     }

@@ -1,9 +1,9 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "../testground.std-locations.ts";
 import { I64, U32, RustString, Fmt, Location } from "@rydshift/mirror";
-import type { Result, Arguments, Argument, Formatter, FmtError } from "@rydshift/mirror";
+import type { ResultType, Arguments, Argument, FormatterType, FmtErrorType, RustStringType } from "@rydshift/mirror";
 import { Meter as Meter2 } from "./shapes.ts";
 import { FACTOR, bounded, area as area2 } from "./shapes/round.ts";
 import type { Level } from "./elsewhere.ts";
@@ -33,8 +33,8 @@ export const Meter = {
 			calls: 0
 		} satisfies Meter;
 	},
-	summary: function(self: Meter): RustString {
-		let v!: RustString;
+	summary: function(self: Meter): RustStringType {
+		let v!: RustStringType;
 		let v2!: Arguments;
 		const args: [bigint, number, number] = [
 			Meter2.scaled(self),
@@ -97,7 +97,7 @@ export const Meter = {
 		return self.reading;
 	}
 };
-export function fmt(self: Meter, f: Formatter): Result<undefined, FmtError> {
+export function fmt(self: Meter, f: FormatterType): ResultType<undefined, FmtErrorType> {
 	return Fmt.debugStructFieldsFinish(f, "Meter", ["reading", "calls"], [self.reading, self.calls], [I64.Debug, U32.Debug]);
 }
 export function area(width: number, height: number): number {
@@ -118,6 +118,6 @@ function hidden(): string {
 export function reveal(): string {
 	return hidden();
 }
-export const impl0 = { fmt: (arg0: Meter, arg1: Formatter) => {
+export const impl0 = { fmt: (arg0: Meter, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt(arg0, arg1);
 } };

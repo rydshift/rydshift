@@ -1,9 +1,9 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
 import { I32, U8, U32, Usize, IntegerCrossing, Bool, Str, Fmt, Dyn, Closure, print, Vec, Mem, some, err, unwrapSome, panicArguments, unwinding, continued, continueUnwinding, Option, Result, Tuple, Range, ref, deref, Rc, Weak, RefCell, BorrowRef, BorrowRefMut, Never, Discriminant, Iter, Location } from "@rydshift/mirror";
-import type { DynBound, Arguments, Argument, Remade } from "@rydshift/mirror";
+import type { DynType, DynBound, OptionType, ResultType, Arguments, Argument, RcType, WeakType, RefCellType, BorrowRefType, BorrowRefMutType, Remade, LocationType } from "@rydshift/mirror";
 import { impl0 as impl0_2, drop as drop_3, made } from "./kit.ts";
 import type { Loud } from "./kit.ts";
 const panicSite0 = Location.at("tooling/testground/src/owned_containers.rs", 33, 9);
@@ -24,7 +24,7 @@ function dropGlue0(value: Loud): void {
 	drop_3(value);
 }
 function dropGlue1<Call extends {
-	"call"(caller0?: Location, traitCaller?: Location): undefined;
+	"call"(caller0?: LocationType, traitCaller?: LocationType): undefined;
 }["call"]>(value: Holder<Call>, drop0?: (value: Call) => void): void {
 	{
 		const dropped = value[0];
@@ -33,7 +33,7 @@ function dropGlue1<Call extends {
 		}
 	}
 }
-function dropGlue2(value: RefCell<Loud>): void {
+function dropGlue2(value: RefCellType<Loud>): void {
 	dropGlue0(RefCell.intoInner(value));
 }
 function dropGlue3(value: Loud[]): void {
@@ -46,14 +46,14 @@ function dropGlue4(value: Loud[]): void {
 		dropGlue0(element);
 	});
 }
-function dropGlue5(value: Result<Loud, Loud>): void {
+function dropGlue5(value: ResultType<Loud, Loud>): void {
 	if (value.ok) {
 		dropGlue0(value.value);
 	} else {
 		dropGlue0(value.error);
 	}
 }
-function dropGlue6(value: Option<Loud>): void {
+function dropGlue6(value: OptionType<Loud>): void {
 	if (value !== null) {
 		dropGlue0(value);
 	}
@@ -74,25 +74,25 @@ function dropGlue7(value: [Loud, number, Loud]): void {
 		throw continueUnwinding(failure);
 	}
 }
-function dropGlue8(value: Rc<Loud>): void {
+function dropGlue8(value: RcType<Loud>): void {
 	if (Rc.drop(value)) {
 		dropGlue0(value.value);
 	}
 }
-function dropGlue9(value: Option<Rc<Loud>>): void {
+function dropGlue9(value: OptionType<RcType<Loud>>): void {
 	if (value !== null) {
 		dropGlue8(value);
 	}
 }
-function dropGlue10(value: RefCell<Weak<Node>>): void {
+function dropGlue10(value: RefCellType<WeakType<Node>>): void {
 	Weak.drop(RefCell.intoInner(value));
 }
-function dropGlue14(value: Rc<Node>[]): void {
+function dropGlue14(value: RcType<Node>[]): void {
 	Vec.dropEach(value, (element) => {
 		dropGlue11(element);
 	});
 }
-function dropGlue13(value: RefCell<Rc<Node>[]>): void {
+function dropGlue13(value: RefCellType<RcType<Node>[]>): void {
 	dropGlue14(RefCell.intoInner(value));
 }
 function dropGlue12(value: Node): void {
@@ -116,17 +116,17 @@ function dropGlue12(value: Node): void {
 		throw continueUnwinding(failure);
 	}
 }
-function dropGlue11(value: Rc<Node>): void {
+function dropGlue11(value: RcType<Node>): void {
 	if (Rc.drop(value)) {
 		dropGlue12(value.value);
 	}
 }
-function dropGlue15(value: Option<Rc<Node>>): void {
+function dropGlue15(value: OptionType<RcType<Node>>): void {
 	if (value !== null) {
 		dropGlue11(value);
 	}
 }
-function dropGlue16(value: Dyn<{
+function dropGlue16(value: DynType<{
 	"area"(arg0: unknown): number;
 	"name"(arg0: unknown): string;
 } & {
@@ -143,20 +143,20 @@ function dropGlue16(value: Dyn<{
 		Dyn.drop(element);
 	});
 }
-function dropGlue18(value: Option<Remade<{
-	"call"(caller0?: Location, traitCaller?: Location): undefined;
+function dropGlue18(value: OptionType<Remade<{
+	"call"(caller0?: LocationType, traitCaller?: LocationType): undefined;
 }["call"]>>): void {
 	if (value !== null) {
 		Closure.drop(value);
 	}
 }
 function dropGlue17(value: DroppingHolder<Remade<{
-	"call"(caller0?: Location, traitCaller?: Location): undefined;
+	"call"(caller0?: LocationType, traitCaller?: LocationType): undefined;
 }["call"]>>): void {
 	let failure!: unknown;
 	try {
 		drop_2(value, (value: Remade<{
-			"call"(caller0?: Location, traitCaller?: Location): undefined;
+			"call"(caller0?: LocationType, traitCaller?: LocationType): undefined;
 		}["call"]>): void => {
 			Closure.drop(value);
 		});
@@ -173,14 +173,14 @@ function dropGlue17(value: DroppingHolder<Remade<{
 	}
 }
 function dropGlue19(value: Holder<Remade<{
-	"call"(caller0?: Location, traitCaller?: Location): undefined;
+	"call"(caller0?: LocationType, traitCaller?: LocationType): undefined;
 }["call"]>>): void {
 	Closure.drop(value[0]);
 }
 type Node = {
 	name: string;
-	parent: RefCell<Weak<Node>>;
-	children: RefCell<Rc<Node>[]>;
+	parent: RefCellType<WeakType<Node>>;
+	children: RefCellType<RcType<Node>[]>;
 };
 export function drop(self: Node): undefined {
 	let v!: Arguments;
@@ -215,7 +215,7 @@ export function area2(self: Loud): number {
 export function name2(self: Loud): string {
 	return self[0];
 }
-function boxed(loud: boolean, name3: string): Dyn<{
+function boxed(loud: boolean, name3: string): DynType<{
 	"area"(arg0: unknown): number;
 	"name"(arg0: unknown): string;
 } & {
@@ -228,7 +228,7 @@ function boxed(loud: boolean, name3: string): Dyn<{
 	readonly [Dyn.COPY_KEY]?: string;
 	readonly [Dyn.PLACED]?: boolean;
 }> {
-	let v!: Dyn<{
+	let v!: DynType<{
 		"area"(arg0: unknown): number;
 		"name"(arg0: unknown): string;
 	} & {
@@ -242,7 +242,7 @@ function boxed(loud: boolean, name3: string): Dyn<{
 		readonly [Dyn.PLACED]?: boolean;
 	}>;
 	const c: boolean = loud;
-	let v4!: Dyn<{
+	let v4!: DynType<{
 		"area"(arg0: unknown): number;
 		"name"(arg0: unknown): string;
 	} & {
@@ -256,7 +256,7 @@ function boxed(loud: boolean, name3: string): Dyn<{
 		readonly [Dyn.PLACED]?: boolean;
 	}>;
 	if (c) {
-		let v5!: Dyn<{
+		let v5!: DynType<{
 			"area"(arg0: unknown): number;
 			"name"(arg0: unknown): string;
 		} & {
@@ -316,7 +316,7 @@ function boxed(loud: boolean, name3: string): Dyn<{
 	v = v4;
 	return v;
 }
-function describe(shape: Dyn<{
+function describe(shape: DynType<{
 	"area"(arg0: unknown): number;
 	"name"(arg0: unknown): string;
 } & {
@@ -330,7 +330,7 @@ function describe(shape: Dyn<{
 	readonly [Dyn.PLACED]?: boolean;
 }>): number {
 	let v!: Arguments;
-	const dyn: Dyn<{
+	const dyn: DynType<{
 		"area"(arg0: unknown): number;
 		"name"(arg0: unknown): string;
 	} & {
@@ -344,7 +344,7 @@ function describe(shape: Dyn<{
 		readonly [Dyn.PLACED]?: boolean;
 	}> = deref(shape);
 	const s: string = dyn.vtable.name(dyn.data);
-	const dyn2: Dyn<{
+	const dyn2: DynType<{
 		"area"(arg0: unknown): number;
 		"name"(arg0: unknown): string;
 	} & {
@@ -385,7 +385,7 @@ function describe(shape: Dyn<{
 		debugHex: null
 	}]);
 	print(v);
-	const dyn3: Dyn<{
+	const dyn3: DynType<{
 		"area"(arg0: unknown): number;
 		"name"(arg0: unknown): string;
 	} & {
@@ -405,7 +405,7 @@ type Holder<Call> = {
 };
 const Holder = {
 	run: function<Call extends {
-		"call"(caller0?: Location, traitCaller?: Location): undefined;
+		"call"(caller0?: LocationType, traitCaller?: LocationType): undefined;
 	}["call"]>(self: Holder<Call>, drop0?: (value: Call) => void): undefined {
 		let moved = false;
 		{
@@ -462,7 +462,7 @@ const Holder = {
 		}
 	},
 	ignore: function<Call extends {
-		"call"(caller0?: Location, traitCaller?: Location): undefined;
+		"call"(caller0?: LocationType, traitCaller?: LocationType): undefined;
 	}["call"]>(self: Holder<Call>, drop0?: (value: Call) => void): undefined {
 		{
 			let unwound = false;
@@ -484,18 +484,18 @@ const Holder = {
 	}
 };
 type DroppingHolder<Call> = {
-	0: Option<Call>;
+	0: OptionType<Call>;
 };
 export function drop_2<Call extends {
-	"call"(caller0?: Location, traitCaller?: Location): undefined;
+	"call"(caller0?: LocationType, traitCaller?: LocationType): undefined;
 }["call"]>(self: DroppingHolder<Call>, drop0?: (value: Call) => void): undefined {
 	print(Fmt.compose(["dropping holder\n"], [], []));
 	let call!: Call;
 	let live = false;
 	const place: DroppingHolder<Call> = self;
-	let patternValue: Option<Call> = Option.take(ref(() => {
+	let patternValue: OptionType<Call> = Option.take(ref(() => {
 		return place[0];
-	}, (value: Option<Call>) => {
+	}, (value: OptionType<Call>) => {
 		place[0] = value;
 	}));
 	if (true && patternValue !== null && (call = unwrapSome<Call>(patternValue), live = true, true)) {
@@ -623,15 +623,15 @@ function shapes(): undefined {
 	{
 		let unwound11 = false;
 		try {
-			const maybe: Option<Loud> = some(made("some"));
+			const maybe: OptionType<Loud> = some(made("some"));
 			{
 				let unwound10 = false;
 				try {
-					const nothing: Option<Loud> = null;
+					const nothing: OptionType<Loud> = null;
 					{
 						let unwound9 = false;
 						try {
-							const outcome: Result<Loud, Loud> = err(made("error"));
+							const outcome: ResultType<Loud, Loud> = err(made("error"));
 							{
 								let unwound8 = false;
 								try {
@@ -687,11 +687,11 @@ function shapes(): undefined {
 													{
 														let unwound5 = false;
 														try {
-															const cell2: RefCell<Loud> = RefCell.new(made("in cell"));
+															const cell2: RefCellType<Loud> = RefCell.new(made("in cell"));
 															{
 																let unwound4 = false;
 																try {
-																	let tmp!: BorrowRef<Loud> | undefined;
+																	let tmp!: BorrowRefType<Loud> | undefined;
 																	{
 																		let unwound3 = false;
 																		try {
@@ -703,7 +703,7 @@ function shapes(): undefined {
 																			const s7: string = boxedValue[0];
 																			const s8: number | bigint = IntegerCrossing.wideHybrid(Vec.len(items));
 																			const s9: number | bigint = IntegerCrossing.wideHybrid(Vec.len(array));
-																			const t: BorrowRef<Loud> = RefCell.borrow(cell2, panicSite4);
+																			const t: BorrowRefType<Loud> = RefCell.borrow(cell2, panicSite4);
 																			tmp = t;
 																			const args: [number, boolean, boolean, boolean, string, number | bigint, number | bigint, string] = [
 																				s3,
@@ -941,12 +941,12 @@ function shapes(): undefined {
 	}
 }
 function counts(): undefined {
-	const shared: Rc<Loud> = Rc.new(made("shared"));
+	const shared: RcType<Loud> = Rc.new(made("shared"));
 	let live = true;
 	{
 		let unwound16 = false;
 		try {
-			const second: Rc<Loud> = Rc.Clone<Loud>().clone(shared);
+			const second: RcType<Loud> = Rc.Clone<Loud>().clone(shared);
 			{
 				let unwound = false;
 				try {
@@ -991,17 +991,17 @@ function counts(): undefined {
 					}
 				}
 			}
-			const weak: Weak<Loud> = Rc.downgrade(shared);
+			const weak: WeakType<Loud> = Rc.downgrade(shared);
 			{
 				let unwound15 = false;
 				try {
-					let tmp!: Option<Rc<Loud>> | undefined;
+					let tmp!: OptionType<RcType<Loud>> | undefined;
 					{
 						let unwound2 = false;
 						try {
 							let v2!: Arguments;
 							const s: number | bigint = IntegerCrossing.wideHybrid(Rc.weakCount(shared));
-							const t: Option<Rc<Loud>> = Weak.upgrade(weak);
+							const t: OptionType<RcType<Loud>> = Weak.upgrade(weak);
 							tmp = t;
 							const args3: [number | bigint, boolean] = [s, Option.isSome(t)] satisfies [number | bigint, boolean];
 							const args4: Argument[] = [Fmt.arg(args3[0], Usize.Display.fmt), Fmt.arg(args3[1], Bool.Display.fmt)] satisfies Argument[];
@@ -1049,12 +1049,12 @@ function counts(): undefined {
 					}
 					live = false;
 					dropGlue8(shared);
-					let tmp2!: Option<Rc<Loud>> | undefined;
+					let tmp2!: OptionType<RcType<Loud>> | undefined;
 					{
 						let unwound3 = false;
 						try {
 							let v3!: Arguments;
-							const t2: Option<Rc<Loud>> = Weak.upgrade(weak);
+							const t2: OptionType<RcType<Loud>> = Weak.upgrade(weak);
 							tmp2 = t2;
 							const args5: [boolean] = [Option.isNone(t2)] satisfies [boolean];
 							const args6: Argument[] = [Fmt.arg(args5[0], Bool.Display.fmt)] satisfies Argument[];
@@ -1086,8 +1086,8 @@ function counts(): undefined {
 							}
 						}
 					}
-					const held: RefCell<Weak<Node>> = RefCell.new(Weak.new() satisfies Weak<Node>);
-					let s2!: RefCell<Rc<Node>[]>;
+					const held: RefCellType<WeakType<Node>> = RefCell.new(Weak.new() satisfies WeakType<Node>);
+					let s2!: RefCellType<RcType<Node>[]>;
 					let live2 = true;
 					{
 						let unwound4 = false;
@@ -1106,7 +1106,7 @@ function counts(): undefined {
 								name: "alloc::rcs::rc::Rc<testground::owned_containers::Node>",
 								identity: "[identity]",
 								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-							}) satisfies Rc<Node>[]);
+							}) satisfies RcType<Node>[]);
 							live2 = false;
 						} catch (thrown4) {
 							unwound4 = true;
@@ -1124,7 +1124,7 @@ function counts(): undefined {
 							}
 						}
 					}
-					const leaf: Rc<Node> = Rc.new({
+					const leaf: RcType<Node> = Rc.new({
 						name: "leaf",
 						parent: held,
 						children: s2
@@ -1132,13 +1132,13 @@ function counts(): undefined {
 					{
 						let unwound14 = false;
 						try {
-							const held2: RefCell<Weak<Node>> = RefCell.new(Weak.new() satisfies Weak<Node>);
-							let s3!: RefCell<Rc<Node>[]>;
+							const held2: RefCellType<WeakType<Node>> = RefCell.new(Weak.new() satisfies WeakType<Node>);
+							let s3!: RefCellType<RcType<Node>[]>;
 							let live3 = true;
 							{
 								let unwound5 = false;
 								try {
-									s3 = RefCell.new(Vec.made([Rc.Clone<Node>().clone(leaf)] satisfies Rc<Node>[], {
+									s3 = RefCell.new(Vec.made([Rc.Clone<Node>().clone(leaf)] satisfies RcType<Node>[], {
 										size: 8,
 										align: 8,
 										niche: {
@@ -1170,7 +1170,7 @@ function counts(): undefined {
 									}
 								}
 							}
-							const branch: Rc<Node> = Rc.new({
+							const branch: RcType<Node> = Rc.new({
 								name: "branch",
 								parent: held2,
 								children: s3
@@ -1178,18 +1178,18 @@ function counts(): undefined {
 							{
 								let unwound13 = false;
 								try {
-									let tmp3!: BorrowRefMut<Weak<Node>> | undefined;
+									let tmp3!: BorrowRefMutType<WeakType<Node>> | undefined;
 									{
 										let unwound8 = false;
 										try {
-											const value: Weak<Node> = Rc.downgrade(branch);
+											const value: WeakType<Node> = Rc.downgrade(branch);
 											let live4 = true;
 											{
 												let unwound7 = false;
 												try {
-													const t3: BorrowRefMut<Weak<Node>> = RefCell.borrowMut(leaf.value.parent, panicSite5);
+													const t3: BorrowRefMutType<WeakType<Node>> = RefCell.borrowMut(leaf.value.parent, panicSite5);
 													tmp3 = t3;
-													const place: Weak<Node> = t3.v;
+													const place: WeakType<Node> = t3.v;
 													live4 = false;
 													{
 														let unwound6 = false;
@@ -1239,22 +1239,22 @@ function counts(): undefined {
 											}
 										}
 									}
-									let tmp4!: BorrowRef<Weak<Node>> | undefined;
+									let tmp4!: BorrowRefType<WeakType<Node>> | undefined;
 									{
 										let unwound11 = false;
 										try {
 											let v4!: Arguments;
-											const t4: BorrowRef<Weak<Node>> = RefCell.borrow(leaf.value.parent, panicSite6);
+											const t4: BorrowRefType<WeakType<Node>> = RefCell.borrow(leaf.value.parent, panicSite6);
 											tmp4 = t4;
-											const held3: Option<Rc<Node>> = Weak.upgrade(t4.v);
+											const held3: OptionType<RcType<Node>> = Weak.upgrade(t4.v);
 											let s4!: {
-												"call"(arg0: Rc<Node>, caller0?: Location, traitCaller?: Location): string;
+												"call"(arg0: RcType<Node>, caller0?: LocationType, traitCaller?: LocationType): string;
 											}["call"];
 											let live5 = true;
 											{
 												let unwound10 = false;
 												try {
-													s4 = (parent: Rc<Node>): string => {
+													s4 = (parent: RcType<Node>): string => {
 														{
 															let unwound9 = false;
 															try {
@@ -1289,7 +1289,7 @@ function counts(): undefined {
 													}
 												}
 											}
-											const args7: [Option<string>] = [Option.map(held3, s4)] satisfies [Option<string>];
+											const args7: [OptionType<string>] = [Option.map(held3, s4)] satisfies [OptionType<string>];
 											const args8: Argument[] = [Fmt.arg(args7[0], Option.Debug(Str.Debug).fmt)] satisfies Argument[];
 											v4 = Fmt.compose(["leaf parent ", "\n"], args8, [{
 												arg: 0,
@@ -1319,7 +1319,7 @@ function counts(): undefined {
 											}
 										}
 									}
-									let tmp5!: BorrowRef<Rc<Node>[]> | undefined;
+									let tmp5!: BorrowRefType<RcType<Node>[]> | undefined;
 									{
 										let unwound12 = false;
 										try {
@@ -1328,7 +1328,7 @@ function counts(): undefined {
 											const s6: number | bigint = IntegerCrossing.wideHybrid(Rc.weakCount(branch));
 											const s7: number | bigint = IntegerCrossing.wideHybrid(Rc.strongCount(leaf));
 											const s8: number | bigint = IntegerCrossing.wideHybrid(Rc.weakCount(leaf));
-											const t5: BorrowRef<Rc<Node>[]> = RefCell.borrow(branch.value.children, panicSite7);
+											const t5: BorrowRefType<RcType<Node>[]> = RefCell.borrow(branch.value.children, panicSite7);
 											tmp5 = t5;
 											const args9: [number | bigint, number | bigint, number | bigint, number | bigint, number | bigint] = [
 												s5,
@@ -1480,7 +1480,7 @@ function counts(): undefined {
 	}
 }
 function objects(): undefined {
-	const first: Dyn<{
+	const first: DynType<{
 		"area"(arg0: unknown): number;
 		"name"(arg0: unknown): string;
 	} & {
@@ -1496,7 +1496,7 @@ function objects(): undefined {
 	{
 		let unwound7 = false;
 		try {
-			const second: Dyn<{
+			const second: DynType<{
 				"area"(arg0: unknown): number;
 				"name"(arg0: unknown): string;
 			} & {
@@ -1568,7 +1568,7 @@ function objects(): undefined {
 								debugHex: null
 							}]);
 							print(v2);
-							const consumed: Dyn<{
+							const consumed: DynType<{
 								"area"(arg0: unknown): number;
 								"name"(arg0: unknown): string;
 							} & {
@@ -1586,7 +1586,7 @@ function objects(): undefined {
 								let unwound4 = false;
 								try {
 									let v3!: Arguments;
-									const dyn: Dyn<{
+									const dyn: DynType<{
 										"area"(arg0: unknown): number;
 										"name"(arg0: unknown): string;
 									} & {
@@ -1600,7 +1600,7 @@ function objects(): undefined {
 										readonly [Dyn.PLACED]?: boolean;
 									}> = deref(consumed);
 									const s: string = dyn.vtable.name(dyn.data);
-									const dyn2: Dyn<{
+									const dyn2: DynType<{
 										"area"(arg0: unknown): number;
 										"name"(arg0: unknown): string;
 									} & {
@@ -1643,7 +1643,7 @@ function objects(): undefined {
 									print(v3);
 									live = false;
 									Dyn.drop(consumed);
-									const held: Dyn<{
+									const held: DynType<{
 										"area"(arg0: unknown): number;
 										"name"(arg0: unknown): string;
 									} & {
@@ -1656,7 +1656,7 @@ function objects(): undefined {
 										readonly [Dyn.COPY_KEY]?: string;
 										readonly [Dyn.PLACED]?: boolean;
 									}> = boxed(true, "object in array");
-									let s2!: Dyn<{
+									let s2!: DynType<{
 										"area"(arg0: unknown): number;
 										"name"(arg0: unknown): string;
 									} & {
@@ -1691,7 +1691,7 @@ function objects(): undefined {
 											}
 										}
 									}
-									const shapes2: Dyn<{
+									const shapes2: DynType<{
 										"area"(arg0: unknown): number;
 										"name"(arg0: unknown): string;
 									} & {
@@ -1703,7 +1703,7 @@ function objects(): undefined {
 										[Dyn.DROP_GLUE]?(value: unknown): void;
 										readonly [Dyn.COPY_KEY]?: string;
 										readonly [Dyn.PLACED]?: boolean;
-									}>[] = [held, s2] satisfies Dyn<{
+									}>[] = [held, s2] satisfies DynType<{
 										"area"(arg0: unknown): number;
 										"name"(arg0: unknown): string;
 									} & {
@@ -1734,7 +1734,7 @@ function objects(): undefined {
 												debugHex: null
 											}]);
 											print(v4);
-											let slot: Dyn<{
+											let slot: DynType<{
 												"area"(arg0: unknown): number;
 												"name"(arg0: unknown): string;
 											} & {
@@ -1751,7 +1751,7 @@ function objects(): undefined {
 												let unwound2 = false;
 												try {
 													let v5!: Arguments;
-													const dyn3: Dyn<{
+													const dyn3: DynType<{
 														"area"(arg0: unknown): number;
 														"name"(arg0: unknown): string;
 													} & {
@@ -1778,7 +1778,7 @@ function objects(): undefined {
 														debugHex: null
 													}]);
 													print(v5);
-													const old: Dyn<{
+													const old: DynType<{
 														"area"(arg0: unknown): number;
 														"name"(arg0: unknown): string;
 													} & {
@@ -1794,7 +1794,7 @@ function objects(): undefined {
 													slot = boxed(true, "new object");
 													Dyn.drop(old);
 													let v6!: Arguments;
-													const dyn4: Dyn<{
+													const dyn4: DynType<{
 														"area"(arg0: unknown): number;
 														"name"(arg0: unknown): string;
 													} & {
@@ -1907,7 +1907,7 @@ function callables(): undefined {
 		try {
 			live = false;
 			const make = (normal2: Loud): Remade<{
-				"call"(caller0?: Location, traitCaller?: Location): undefined;
+				"call"(caller0?: LocationType, traitCaller?: LocationType): undefined;
 			}["call"]> => {
 				let owned = true;
 				return Closure.remade(Closure.owning((): undefined => {
@@ -1919,18 +1919,18 @@ function callables(): undefined {
 						dropGlue0(normal2);
 					}
 				}), (): Remade<{
-					"call"(caller0?: Location, traitCaller?: Location): undefined;
+					"call"(caller0?: LocationType, traitCaller?: LocationType): undefined;
 				}["call"]> => {
 					const made2: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue0], Location.stdAt(stdSite1)).clone([normal2]);
 					return make(made2[0]);
 				});
 			};
 			Holder.run<Remade<{
-				"call"(caller0?: Location, traitCaller?: Location): undefined;
+				"call"(caller0?: LocationType, traitCaller?: LocationType): undefined;
 			}["call"]>>({ 0: make(normal) } satisfies Holder<Remade<{
-				"call"(caller0?: Location, traitCaller?: Location): undefined;
+				"call"(caller0?: LocationType, traitCaller?: LocationType): undefined;
 			}["call"]>>, (value: Remade<{
-				"call"(caller0?: Location, traitCaller?: Location): undefined;
+				"call"(caller0?: LocationType, traitCaller?: LocationType): undefined;
 			}["call"]>): void => {
 				Closure.drop(value);
 			});
@@ -1941,7 +1941,7 @@ function callables(): undefined {
 				try {
 					live2 = false;
 					const make2 = (ignored2: Loud): Remade<{
-						"call"(caller0?: Location, traitCaller?: Location): undefined;
+						"call"(caller0?: LocationType, traitCaller?: LocationType): undefined;
 					}["call"]> => {
 						let owned2 = true;
 						return Closure.remade(Closure.owning((): undefined => {
@@ -1953,18 +1953,18 @@ function callables(): undefined {
 								dropGlue0(ignored2);
 							}
 						}), (): Remade<{
-							"call"(caller0?: Location, traitCaller?: Location): undefined;
+							"call"(caller0?: LocationType, traitCaller?: LocationType): undefined;
 						}["call"]> => {
 							const made3: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue0], Location.stdAt(stdSite1)).clone([ignored2]);
 							return make2(made3[0]);
 						});
 					};
 					Holder.ignore<Remade<{
-						"call"(caller0?: Location, traitCaller?: Location): undefined;
+						"call"(caller0?: LocationType, traitCaller?: LocationType): undefined;
 					}["call"]>>({ 0: make2(ignored) } satisfies Holder<Remade<{
-						"call"(caller0?: Location, traitCaller?: Location): undefined;
+						"call"(caller0?: LocationType, traitCaller?: LocationType): undefined;
 					}["call"]>>, (value: Remade<{
-						"call"(caller0?: Location, traitCaller?: Location): undefined;
+						"call"(caller0?: LocationType, traitCaller?: LocationType): undefined;
 					}["call"]>): void => {
 						Closure.drop(value);
 					});
@@ -1975,7 +1975,7 @@ function callables(): undefined {
 						try {
 							live3 = false;
 							const make3 = (dropped2: Loud): Remade<{
-								"call"(caller0?: Location, traitCaller?: Location): undefined;
+								"call"(caller0?: LocationType, traitCaller?: LocationType): undefined;
 							}["call"]> => {
 								let owned3 = true;
 								return Closure.remade(Closure.owning((): undefined => {
@@ -1987,14 +1987,14 @@ function callables(): undefined {
 										dropGlue0(dropped2);
 									}
 								}), (): Remade<{
-									"call"(caller0?: Location, traitCaller?: Location): undefined;
+									"call"(caller0?: LocationType, traitCaller?: LocationType): undefined;
 								}["call"]> => {
 									const made4: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue0], Location.stdAt(stdSite1)).clone([dropped2]);
 									return make3(made4[0]);
 								});
 							};
 							dropGlue17({ 0: some(make3(dropped)) } satisfies DroppingHolder<Remade<{
-								"call"(caller0?: Location, traitCaller?: Location): undefined;
+								"call"(caller0?: LocationType, traitCaller?: LocationType): undefined;
 							}["call"]>>);
 							run<undefined, Loud>({ 0: "default normal" } satisfies Loud, false, impl5<Loud>(dropGlue0), void 0, dropGlue0);
 							return;
@@ -2063,7 +2063,7 @@ export function panicCaseCallableRun(): undefined {
 		try {
 			live = false;
 			const make = (loud2: Loud): Remade<{
-				"call"(caller0?: Location, traitCaller?: Location): undefined;
+				"call"(caller0?: LocationType, traitCaller?: LocationType): undefined;
 			}["call"]> => {
 				let owned = true;
 				return Closure.remade(Closure.owning((): never => {
@@ -2090,18 +2090,18 @@ export function panicCaseCallableRun(): undefined {
 						dropGlue0(loud2);
 					}
 				}), (): Remade<{
-					"call"(caller0?: Location, traitCaller?: Location): undefined;
+					"call"(caller0?: LocationType, traitCaller?: LocationType): undefined;
 				}["call"]> => {
 					const made2: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue0], Location.stdAt(stdSite1)).clone([loud2]);
 					return make(made2[0]);
 				});
 			};
 			Holder.run<Remade<{
-				"call"(caller0?: Location, traitCaller?: Location): undefined;
+				"call"(caller0?: LocationType, traitCaller?: LocationType): undefined;
 			}["call"]>>({ 0: make(loud) } satisfies Holder<Remade<{
-				"call"(caller0?: Location, traitCaller?: Location): undefined;
+				"call"(caller0?: LocationType, traitCaller?: LocationType): undefined;
 			}["call"]>>, (value: Remade<{
-				"call"(caller0?: Location, traitCaller?: Location): undefined;
+				"call"(caller0?: LocationType, traitCaller?: LocationType): undefined;
 			}["call"]>): void => {
 				Closure.drop(value);
 			});
@@ -2131,7 +2131,7 @@ export function panicCaseCallableHolder(): undefined {
 		try {
 			live = false;
 			const make = (loud2: Loud): Remade<{
-				"call"(caller0?: Location, traitCaller?: Location): undefined;
+				"call"(caller0?: LocationType, traitCaller?: LocationType): undefined;
 			}["call"]> => {
 				let owned = true;
 				return Closure.remade(Closure.owning((): undefined => {
@@ -2143,16 +2143,16 @@ export function panicCaseCallableHolder(): undefined {
 						dropGlue0(loud2);
 					}
 				}), (): Remade<{
-					"call"(caller0?: Location, traitCaller?: Location): undefined;
+					"call"(caller0?: LocationType, traitCaller?: LocationType): undefined;
 				}["call"]> => {
 					const made2: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue0], Location.stdAt(stdSite1)).clone([loud2]);
 					return make(made2[0]);
 				});
 			};
 			const _holder: Holder<Remade<{
-				"call"(caller0?: Location, traitCaller?: Location): undefined;
+				"call"(caller0?: LocationType, traitCaller?: LocationType): undefined;
 			}["call"]>> = { 0: make(loud) } satisfies Holder<Remade<{
-				"call"(caller0?: Location, traitCaller?: Location): undefined;
+				"call"(caller0?: LocationType, traitCaller?: LocationType): undefined;
 			}["call"]>>;
 			{
 				let unwound = false;
@@ -2196,7 +2196,7 @@ export function panicCaseCallableDestructor(): undefined {
 		try {
 			live = false;
 			const make = (loud2: Loud): Remade<{
-				"call"(caller0?: Location, traitCaller?: Location): undefined;
+				"call"(caller0?: LocationType, traitCaller?: LocationType): undefined;
 			}["call"]> => {
 				let owned = true;
 				return Closure.remade(Closure.owning((): undefined => {
@@ -2208,16 +2208,16 @@ export function panicCaseCallableDestructor(): undefined {
 						dropGlue0(loud2);
 					}
 				}), (): Remade<{
-					"call"(caller0?: Location, traitCaller?: Location): undefined;
+					"call"(caller0?: LocationType, traitCaller?: LocationType): undefined;
 				}["call"]> => {
 					const made2: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue0], Location.stdAt(stdSite1)).clone([loud2]);
 					return make(made2[0]);
 				});
 			};
 			const _holder: DroppingHolder<Remade<{
-				"call"(caller0?: Location, traitCaller?: Location): undefined;
+				"call"(caller0?: LocationType, traitCaller?: LocationType): undefined;
 			}["call"]>> = { 0: some(make(loud)) } satisfies DroppingHolder<Remade<{
-				"call"(caller0?: Location, traitCaller?: Location): undefined;
+				"call"(caller0?: LocationType, traitCaller?: LocationType): undefined;
 			}["call"]>>;
 			{
 				let unwound = false;
@@ -2258,25 +2258,25 @@ export function panicCaseTraitDefault(): undefined {
 	return;
 }
 export const impl1 = {
-	area: (arg0: Square) => {
+	area: (arg0: Square): number => {
 		return area(arg0);
 	},
-	name: (arg0: Square) => {
+	name: (arg0: Square): string => {
 		return name(arg0);
 	}
 };
 export const impl2 = {
-	area: (arg0: Loud) => {
+	area: (arg0: Loud): number => {
 		return area2(arg0);
 	},
-	name: (arg0: Loud) => {
+	name: (arg0: Loud): string => {
 		return name2(arg0);
 	}
 };
 export function impl5<Item>(drop0?: (value: Item) => void): {
 	"run"(arg0: Item, arg1: boolean): undefined;
 } {
-	const record = { run: (arg0: Item, arg1: boolean) => {
+	const record = { run: (arg0: Item, arg1: boolean): undefined => {
 		return run<undefined, Item>(arg0, arg1, record, void 0, drop0);
 	} };
 	return record;

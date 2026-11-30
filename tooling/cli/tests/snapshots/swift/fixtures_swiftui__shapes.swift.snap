@@ -6,7 +6,7 @@ import CoreFoundation
 import Foundation
 import RydshiftApple
 import SwiftUI
-import rydshift_0_1_0_[crate]
+import rydshift_[version]_[crate]
 
 extension crate {
     public enum shapes {
@@ -15,9 +15,9 @@ extension crate {
 
             static func _dropValue(_ param0: Value) throws(RydshiftMirror.Panic) -> ()
 
-            static func outline(_ param0: Value, _ param1: rydshift_0_1_0_[crate].crate.apple.core_graphics.CgRect) throws(RydshiftMirror.Panic) -> SwiftUI.Path
+            static func outline(_ param0: Value, _ param1: rydshift_[version]_[crate].crate.apple.core_graphics.CgRect) throws(RydshiftMirror.Panic) -> SwiftUI.Path
 
-            static func fitting(_ param0: Value, _ param1: SwiftUI.ProposedViewSize) throws(RydshiftMirror.Panic) -> rydshift_0_1_0_[crate].crate.apple.core_graphics.CgSize
+            static func fitting(_ param0: Value, _ param1: SwiftUI.ProposedViewSize) throws(RydshiftMirror.Panic) -> rydshift_[version]_[crate].crate.apple.core_graphics.CgSize
 
             associatedtype Content: SwiftUI.Shape
 
@@ -42,14 +42,14 @@ extension crate {
             public static func _dropValue(_ param0: Held) throws(RydshiftMirror.Panic) -> () {
             }
 
-            public static func outline(_ param0: Value, _ param1: rydshift_0_1_0_[crate].crate.apple.core_graphics.CgRect) throws(RydshiftMirror.Panic) -> SwiftUI.Path {
+            public static func outline(_ param0: Value, _ param1: rydshift_[version]_[crate].crate.apple.core_graphics.CgRect) throws(RydshiftMirror.Panic) -> SwiftUI.Path {
                 let given = Self.lent(param0).path(in: CoreFoundation.CGRect(origin: CoreFoundation.CGPoint(x: param1.origin.x, y: param1.origin.y), size: CoreFoundation.CGSize(width: param1.size.width, height: param1.size.height)))
                 return given
             }
 
-            public static func fitting(_ param0: Value, _ param1: SwiftUI.ProposedViewSize) throws(RydshiftMirror.Panic) -> rydshift_0_1_0_[crate].crate.apple.core_graphics.CgSize {
+            public static func fitting(_ param0: Value, _ param1: SwiftUI.ProposedViewSize) throws(RydshiftMirror.Panic) -> rydshift_[version]_[crate].crate.apple.core_graphics.CgSize {
                 let given = Self.lent(param0).sizeThatFits(param1)
-                return rydshift_0_1_0_[crate].crate.apple.core_graphics.CgSize(width: given.width, height: given.height)
+                return rydshift_[version]_[crate].crate.apple.core_graphics.CgSize(width: given.width, height: given.height)
             }
         }
 
@@ -78,9 +78,9 @@ extension crate {
             public static func _dropValue(_ dropped: crate.shapes.Inset) throws(RydshiftMirror.Panic) -> () {
             }
 
-            public static func outline(_ this: crate.shapes.Inset, _ rect: rydshift_0_1_0_[crate].crate.apple.core_graphics.CgRect) throws(RydshiftMirror.Panic) -> SwiftUI.Path {
+            public static func outline(_ this: crate.shapes.Inset, _ rect: rydshift_[version]_[crate].crate.apple.core_graphics.CgRect) throws(RydshiftMirror.Panic) -> SwiftUI.Path {
                 _ = this.platform
-                let value = rydshift_0_1_0_[crate].crate.apple.core_graphics.CgRect(origin: rydshift_0_1_0_[crate].crate.apple.core_graphics.CgPoint(x: rect.origin.x + this.by, y: rect.origin.y + this.by), size: rydshift_0_1_0_[crate].crate.apple.core_graphics.CgSize(width: rect.size.width - ((2.0 as Swift.Double) * this.by), height: rect.size.height - ((2.0 as Swift.Double) * this.by)))
+                let value = rydshift_[version]_[crate].crate.apple.core_graphics.CgRect(origin: rydshift_[version]_[crate].crate.apple.core_graphics.CgPoint(x: rect.origin.x + this.by, y: rect.origin.y + this.by), size: rydshift_[version]_[crate].crate.apple.core_graphics.CgSize(width: rect.size.width - ((2.0 as Swift.Double) * this.by), height: rect.size.height - ((2.0 as Swift.Double) * this.by)))
                 let value_1 = CoreFoundation.CGRect(origin: CoreFoundation.CGPoint(x: value.origin.x, y: value.origin.y), size: CoreFoundation.CGSize(width: value.size.width, height: value.size.height))
                 return SwiftUI.Path(value_1)
             }
@@ -96,25 +96,25 @@ extension crate {
             }
         }
 
-        public static func rect() throws(RydshiftMirror.Panic) -> rydshift_0_1_0_[crate].crate.apple.core_graphics.CgRect {
-            return rydshift_0_1_0_[crate].crate.apple.core_graphics.CgRect(origin: rydshift_0_1_0_[crate].crate.apple.core_graphics.CgPoint(x: (1.0 as Swift.Double), y: (2.0 as Swift.Double)), size: rydshift_0_1_0_[crate].crate.apple.core_graphics.CgSize(width: (10.0 as Swift.Double), height: (20.0 as Swift.Double)))
+        public static func rect() throws(RydshiftMirror.Panic) -> rydshift_[version]_[crate].crate.apple.core_graphics.CgRect {
+            return rydshift_[version]_[crate].crate.apple.core_graphics.CgRect(origin: rydshift_[version]_[crate].crate.apple.core_graphics.CgPoint(x: (1.0 as Swift.Double), y: (2.0 as Swift.Double)), size: rydshift_[version]_[crate].crate.apple.core_graphics.CgSize(width: (10.0 as Swift.Double), height: (20.0 as Swift.Double)))
         }
 
         public static func measured<O, Witness1: crate.shapes.Outline, DropO: RydshiftMirror.DropGlue>(_ outline: O, _ witness1: Witness1.Type, _ dropO: DropO.Type) throws(RydshiftMirror.Panic) -> SwiftUI.Path where Witness1.Value == O, DropO.Value == O {
             return try Witness1.outline(outline, try crate.shapes.rect())
         }
 
-        public static func measuring<O, Witness1: crate.shapes.Outline, DropO: RydshiftMirror.DropGlue, Layout0: RydshiftMirror.TypeLayoutKind>(_ witness1: Witness1.Type, _ layout0: Layout0.Type, _ dropO: DropO.Type) throws(RydshiftMirror.Panic) -> RydshiftMirror.FnPointer<(O, rydshift_0_1_0_[crate].crate.apple.core_graphics.CgRect) throws(RydshiftMirror.Panic) -> SwiftUI.Path> where Witness1.Value == O, DropO.Value == O {
-            let closure: (O, rydshift_0_1_0_[crate].crate.apple.core_graphics.CgRect) throws(RydshiftMirror.Panic) -> SwiftUI.Path = { (argument: O, argument_1: rydshift_0_1_0_[crate].crate.apple.core_graphics.CgRect) throws(RydshiftMirror.Panic) -> SwiftUI.Path in
+        public static func measuring<O, Witness1: crate.shapes.Outline, DropO: RydshiftMirror.DropGlue, Layout0: RydshiftMirror.TypeLayoutKind>(_ witness1: Witness1.Type, _ layout0: Layout0.Type, _ dropO: DropO.Type) throws(RydshiftMirror.Panic) -> RydshiftMirror.FnPointer<(O, rydshift_[version]_[crate].crate.apple.core_graphics.CgRect) throws(RydshiftMirror.Panic) -> SwiftUI.Path> where Witness1.Value == O, DropO.Value == O {
+            let closure: (O, rydshift_[version]_[crate].crate.apple.core_graphics.CgRect) throws(RydshiftMirror.Panic) -> SwiftUI.Path = { (argument: O, argument_1: rydshift_[version]_[crate].crate.apple.core_graphics.CgRect) throws(RydshiftMirror.Panic) -> SwiftUI.Path in
                 return try Witness1.outline(argument, argument_1)
             }
             return RydshiftMirror.FnPointer(RydshiftMirror.Memory.address(of: crate.shapes.AddressedFunction0<O, Witness1, DropO, Layout0>(function: closure)), closure)
         }
 
-        public static func fitted<O, Witness1: crate.shapes.Outline, DropO: RydshiftMirror.DropGlue>(_ platform: RydshiftApple.Platform, _ outline: O, _ witness1: Witness1.Type, _ dropO: DropO.Type) throws(RydshiftMirror.Panic) -> rydshift_0_1_0_[crate].crate.apple.core_graphics.CgSize where Witness1.Value == O, DropO.Value == O {
+        public static func fitted<O, Witness1: crate.shapes.Outline, DropO: RydshiftMirror.DropGlue>(_ platform: RydshiftApple.Platform, _ outline: O, _ witness1: Witness1.Type, _ dropO: DropO.Type) throws(RydshiftMirror.Panic) -> rydshift_[version]_[crate].crate.apple.core_graphics.CgSize where Witness1.Value == O, DropO.Value == O {
             let value_2: O = outline
             _ = platform
-            let value = rydshift_0_1_0_[crate].crate.apple.core_graphics.CgSize(width: (30.0 as Swift.Double), height: (40.0 as Swift.Double))
+            let value = rydshift_[version]_[crate].crate.apple.core_graphics.CgSize(width: (30.0 as Swift.Double), height: (40.0 as Swift.Double))
             let value_1 = CoreFoundation.CGSize(width: value.width, height: value.height)
             return try Witness1.fitting(value_2, SwiftUI.ProposedViewSize(value_1))
         }
@@ -122,7 +122,7 @@ extension crate {
         public static func show(_ name: RydshiftMirror.Str, _ path: SwiftUI.Path) throws(RydshiftMirror.Panic) -> () {
             let value = path
             let given: CoreFoundation.CGRect = value.boundingRect
-            let bounds: rydshift_0_1_0_[crate].crate.apple.core_graphics.CgRect = rydshift_0_1_0_[crate].crate.apple.core_graphics.CgRect(origin: rydshift_0_1_0_[crate].crate.apple.core_graphics.CgPoint(x: given.origin.x, y: given.origin.y), size: rydshift_0_1_0_[crate].crate.apple.core_graphics.CgSize(width: given.size.width, height: given.size.height))
+            let bounds: rydshift_[version]_[crate].crate.apple.core_graphics.CgRect = rydshift_[version]_[crate].crate.apple.core_graphics.CgRect(origin: rydshift_[version]_[crate].crate.apple.core_graphics.CgPoint(x: given.origin.x, y: given.origin.y), size: rydshift_[version]_[crate].crate.apple.core_graphics.CgSize(width: given.size.width, height: given.size.height))
             do {
                 var value_1: RydshiftMirror.Arguments
                 let args: (Swift.Double, Swift.Double, Swift.Double, Swift.Double, RydshiftMirror.Str) = (bounds.origin.x, bounds.origin.y, bounds.size.width, bounds.size.height, name)
@@ -180,8 +180,8 @@ extension crate {
                 let value_3 = (try crate.shapes.measuring(crate.shapes.impl1.self, crate.shapes._Layout1.self, RydshiftMirror.NoGlue<crate.shapes.Inset>.self)).function
                 try crate.shapes.show(value_4, try value_3(inset, try crate.shapes.rect()))
             }
-            let fitted_rectangle: rydshift_0_1_0_[crate].crate.apple.core_graphics.CgSize = try crate.shapes.fitted(platform, rectangle, crate.shapes.Outline_Itself<SwiftUI.Rectangle>.self, RydshiftMirror.NoGlue<SwiftUI.Rectangle>.self)
-            let fitted_inset: rydshift_0_1_0_[crate].crate.apple.core_graphics.CgSize = try crate.shapes.fitted(platform, inset, crate.shapes.impl1.self, RydshiftMirror.NoGlue<crate.shapes.Inset>.self)
+            let fitted_rectangle: rydshift_[version]_[crate].crate.apple.core_graphics.CgSize = try crate.shapes.fitted(platform, rectangle, crate.shapes.Outline_Itself<SwiftUI.Rectangle>.self, RydshiftMirror.NoGlue<SwiftUI.Rectangle>.self)
+            let fitted_inset: rydshift_[version]_[crate].crate.apple.core_graphics.CgSize = try crate.shapes.fitted(platform, inset, crate.shapes.impl1.self, RydshiftMirror.NoGlue<crate.shapes.Inset>.self)
             do {
                 var value_5: RydshiftMirror.Arguments
                 let args: (Swift.Double, Swift.Double, Swift.Double, Swift.Double) = (fitted_rectangle.width, fitted_rectangle.height, fitted_inset.width, fitted_inset.height)
@@ -212,7 +212,7 @@ extension crate {
         }
 
         public struct AddressedFunction0<O, Witness1: crate.shapes.Outline, DropO: RydshiftMirror.DropGlue, Layout0: RydshiftMirror.TypeLayoutKind> where Witness1.Value == O, DropO.Value == O {
-            public var function: (O, rydshift_0_1_0_[crate].crate.apple.core_graphics.CgRect) throws(RydshiftMirror.Panic) -> SwiftUI.Path
+            public var function: (O, rydshift_[version]_[crate].crate.apple.core_graphics.CgRect) throws(RydshiftMirror.Panic) -> SwiftUI.Path
         }
 
         public enum _Layout0: RydshiftMirror.TypeLayoutKind {
@@ -262,16 +262,16 @@ extension crate {
 }
 
 extension crate.shapes.Outline {
-    public static func fitting(_ this: Value, _ proposal: SwiftUI.ProposedViewSize) throws(RydshiftMirror.Panic) -> rydshift_0_1_0_[crate].crate.apple.core_graphics.CgSize {
+    public static func fitting(_ this: Value, _ proposal: SwiftUI.ProposedViewSize) throws(RydshiftMirror.Panic) -> rydshift_[version]_[crate].crate.apple.core_graphics.CgSize {
         _ = proposal
-        return rydshift_0_1_0_[crate].crate.apple.core_graphics.CgSize(width: (1.0 as Swift.Double), height: (2.0 as Swift.Double))
+        return rydshift_[version]_[crate].crate.apple.core_graphics.CgSize(width: (1.0 as Swift.Double), height: (2.0 as Swift.Double))
     }
 }
 
 extension crate.shapes.Inset: SwiftUI.Shape {
     public func path(`in` handed: CoreFoundation.CGRect) -> SwiftUI.Path {
         return RydshiftApple.Boundary.entered({ () throws(RydshiftMirror.Panic) -> SwiftUI.Path in
-            let given: SwiftUI.Path = try crate.shapes.impl1.outline(self, rydshift_0_1_0_[crate].crate.apple.core_graphics.CgRect(origin: rydshift_0_1_0_[crate].crate.apple.core_graphics.CgPoint(x: handed.origin.x, y: handed.origin.y), size: rydshift_0_1_0_[crate].crate.apple.core_graphics.CgSize(width: handed.size.width, height: handed.size.height)))
+            let given: SwiftUI.Path = try crate.shapes.impl1.outline(self, rydshift_[version]_[crate].crate.apple.core_graphics.CgRect(origin: rydshift_[version]_[crate].crate.apple.core_graphics.CgPoint(x: handed.origin.x, y: handed.origin.y), size: rydshift_[version]_[crate].crate.apple.core_graphics.CgSize(width: handed.size.width, height: handed.size.height)))
             return given
         })
     }

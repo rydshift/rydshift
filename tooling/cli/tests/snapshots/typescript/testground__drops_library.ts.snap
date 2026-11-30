@@ -3,7 +3,7 @@ source: tooling/cli/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
 import { I32, U8, Usize, IntegerCrossing, Bool, Str, RustString, Fmt, Closure, print, Island, Vec, Mem, Cmp, some, panicArguments, unwinding, continued, continueUnwinding, Option, Tuple, Range, ref, RefRecord, deref, Rc, Cell, RangeFull, Discriminant, HashMap, HashSet, BTreeMap, BTreeSet, VecDeque, BinaryHeap, Iter, Location } from "@rydshift/mirror";
-import type { Arguments, Argument, Ref, OrderingType, SliceMut, Entry, BTreeEntry, RandomState, ArrayIter, SpliceIter, MapIter, FilterIter, TakeIter, SkipIter, ScanIter, Remade } from "@rydshift/mirror";
+import type { OptionType, Arguments, Argument, IterType, Ref, RcType, CellType, OrderingType, SliceMut, HashMapType, HashSetType, BTreeMapType, BTreeSetType, VecDequeType, BinaryHeapType, EntryType, BTreeEntryType, RandomStateType, ArrayIter, SpliceIter, MapIter, FilterIter, TakeIter, SkipIter, ScanIter, Remade, LocationType } from "@rydshift/mirror";
 import { impl0 as impl0_2, impl3 as impl3_2, impl4, cmp, impl6, impl7, drop as drop_3, mark } from "./kit.ts";
 import type { Loud } from "./kit.ts";
 const stdSite0 = Location.librarySite("library/core/src/clone.rs", 236, 5);
@@ -35,63 +35,63 @@ function dropGlue5(value: Loud[]): void {
 		dropGlue2(element);
 	});
 }
-function dropGlue6(value: Cell<Loud>): void {
+function dropGlue6(value: CellType<Loud>): void {
 	dropGlue2(Cell.intoInner(value));
 }
-function dropGlue7(value: Option<Loud>): void {
+function dropGlue7(value: OptionType<Loud>): void {
 	if (value !== null) {
 		dropGlue2(value);
 	}
 }
-function dropGlue8(value: VecDeque<Loud>): void {
+function dropGlue8(value: VecDequeType<Loud>): void {
 	Vec.dropEach(value, (element) => {
 		dropGlue2(element);
 	});
 }
-function dropGlue9(value: Entry<Loud, Loud>): void {
+function dropGlue9(value: EntryType<Loud, Loud>): void {
 	HashMap.dropVacant(value, (key: Loud): void => {
 		dropGlue2(key);
 	});
 }
-function dropGlue10(value: BTreeEntry<Loud, Loud>): void {
+function dropGlue10(value: BTreeEntryType<Loud, Loud>): void {
 	BTreeMap.dropVacant(value, (key: Loud): void => {
 		dropGlue2(key);
 	});
 }
-function dropGlue11(value: BTreeSet<Loud>): void {
+function dropGlue11(value: BTreeSetType<Loud>): void {
 	Vec.dropEach(BTreeSet.dropOrder(value), (element) => {
 		dropGlue2(element);
 	});
 }
-function dropGlue12(value: BinaryHeap<Loud>): void {
+function dropGlue12(value: BinaryHeapType<Loud>): void {
 	Vec.dropEach(value, (element) => {
 		dropGlue2(element);
 	});
 }
-function dropGlue13(value: Rc<number>): void {
+function dropGlue13(value: RcType<number>): void {
 	Rc.drop(value);
 }
-function dropGlue14(value: Rc<number>[]): void {
+function dropGlue14(value: RcType<number>[]): void {
 	Vec.dropEach(value, (element) => {
 		dropGlue13(element);
 	});
 }
-function dropGlue15(value: HashSet<Loud, RandomState>): void {
+function dropGlue15(value: HashSetType<Loud, RandomStateType>): void {
 	for (const entry of value) {
 		dropGlue2(entry);
 	}
 }
-function dropGlue16(value: BTreeMap<Loud, number>): void {
+function dropGlue16(value: BTreeMapType<Loud, number>): void {
 	Vec.dropEach(BTreeMap.dropOrder(value), (entry) => {
 		dropGlue2(entry[0]);
 	});
 }
-function dropGlue17(value: BTreeMap<string, Loud>): void {
+function dropGlue17(value: BTreeMapType<string, Loud>): void {
 	Vec.dropEach(BTreeMap.dropOrder(value), (entry) => {
 		dropGlue2(entry[1]);
 	});
 }
-function dropGlue18(value: BTreeMap<Loud, Loud>): void {
+function dropGlue18(value: BTreeMapType<Loud, Loud>): void {
 	Vec.dropEach(BTreeMap.dropOrder(value), (entry) => {
 		let failure!: unknown;
 		try {
@@ -109,7 +109,7 @@ function dropGlue18(value: BTreeMap<Loud, Loud>): void {
 		}
 	});
 }
-function dropGlue19(value: HashMap<Loud, Loud, RandomState>): void {
+function dropGlue19(value: HashMapType<Loud, Loud, RandomStateType>): void {
 	for (const entry of value) {
 		let failure2!: unknown;
 		try {
@@ -173,7 +173,7 @@ function buffer(label: string, N: number | bigint): Buffer {
 export type Countdown = {
 	0: number;
 };
-export function next(self: Countdown): Option<number> {
+export function next(self: Countdown): OptionType<number> {
 	const value: number = self[0];
 	const value2: number = U8.saturatingSub(self[0], 1);
 	self[0] = value2;
@@ -236,7 +236,7 @@ function ownedClosures(): undefined {
 			const slice: Loud[] = filled;
 			const s2: Loud[] | SliceMut<Loud> = Vec.sliceMut(slice, 0, Vec.len(slice));
 			let v!: Remade<{
-				"call"(caller0?: Location, traitCaller?: Location): Loud;
+				"call"(caller0?: LocationType, traitCaller?: LocationType): Loud;
 			}["call"]>;
 			const capture: Loud = { 0: "fill closure" } satisfies Loud;
 			let live3 = true;
@@ -245,7 +245,7 @@ function ownedClosures(): undefined {
 				try {
 					live3 = false;
 					const make = (capture2: Loud): Remade<{
-						"call"(caller0?: Location, traitCaller?: Location): Loud;
+						"call"(caller0?: LocationType, traitCaller?: LocationType): Loud;
 					}["call"]> => {
 						let owned = true;
 						return Closure.remade(Closure.owning((): Loud => {
@@ -255,7 +255,7 @@ function ownedClosures(): undefined {
 								dropGlue2(capture2);
 							}
 						}), (): Remade<{
-							"call"(caller0?: Location, traitCaller?: Location): Loud;
+							"call"(caller0?: LocationType, traitCaller?: LocationType): Loud;
 						}["call"]> => {
 							const made: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue2], Location.stdAt(stdSite0)).clone([capture2]);
 							return make(made[0]);
@@ -279,7 +279,7 @@ function ownedClosures(): undefined {
 				}
 			}
 			const closure: Remade<{
-				"call"(caller0?: Location, traitCaller?: Location): Loud;
+				"call"(caller0?: LocationType, traitCaller?: LocationType): Loud;
 			}["call"]> = v;
 			let v2!: undefined;
 			{
@@ -300,7 +300,7 @@ function ownedClosures(): undefined {
 			}
 			live2 = false;
 			dropGlue3(filled);
-			const cell2: Cell<Loud> = Cell.new({ 0: "cell old" } satisfies Loud);
+			const cell2: CellType<Loud> = Cell.new({ 0: "cell old" } satisfies Loud);
 			let live4 = true;
 			{
 				let unwound34 = false;
@@ -310,7 +310,7 @@ function ownedClosures(): undefined {
 					dropGlue2(Cell.intoInner(cell2));
 					const s3: ArrayIter<number> = Vec.intoIter<number>([1, 2] satisfies number[], void 0, "positional");
 					let v3!: Remade<{
-						"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+						"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 					}["call"]>;
 					const capture3: Loud = { 0: "adapter closure" } satisfies Loud;
 					let live5 = true;
@@ -319,7 +319,7 @@ function ownedClosures(): undefined {
 						try {
 							live5 = false;
 							const make2 = (capture4: Loud): Remade<{
-								"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+								"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 							}["call"]> => {
 								let owned2 = true;
 								return Closure.remade(Closure.owning((value: number): number => {
@@ -329,7 +329,7 @@ function ownedClosures(): undefined {
 										dropGlue2(capture4);
 									}
 								}), (): Remade<{
-									"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+									"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 								}["call"]> => {
 									const made2: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue2], Location.stdAt(stdSite0)).clone([capture4]);
 									return make2(made2[0]);
@@ -368,7 +368,7 @@ function ownedClosures(): undefined {
 									tmp = t;
 									const s4: Countdown = t;
 									let v4!: Remade<{
-										"call"(arg0: number, caller0?: Location, traitCaller?: Location): boolean;
+										"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): boolean;
 									}["call"]>;
 									const capture5: Loud = { 0: "consumer closure" } satisfies Loud;
 									let live7 = true;
@@ -377,7 +377,7 @@ function ownedClosures(): undefined {
 										try {
 											live7 = false;
 											const make3 = (capture6: Loud): Remade<{
-												"call"(arg0: number, caller0?: Location, traitCaller?: Location): boolean;
+												"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): boolean;
 											}["call"]> => {
 												let owned3 = true;
 												return Closure.remade(Closure.owning((value2: number): boolean => {
@@ -387,7 +387,7 @@ function ownedClosures(): undefined {
 														dropGlue2(capture6);
 													}
 												}), (): Remade<{
-													"call"(arg0: number, caller0?: Location, traitCaller?: Location): boolean;
+													"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): boolean;
 												}["call"]> => {
 													const made3: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue2], Location.stdAt(stdSite0)).clone([capture6]);
 													return make3(made3[0]);
@@ -411,7 +411,7 @@ function ownedClosures(): undefined {
 										}
 									}
 									const closure2: Remade<{
-										"call"(arg0: number, caller0?: Location, traitCaller?: Location): boolean;
+										"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): boolean;
 									}["call"]> = v4;
 									let v5!: boolean;
 									{
@@ -482,13 +482,13 @@ function ownedClosures(): undefined {
 								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 							});
 							let s6!: {
-								"call"(arg0: Loud[], arg1: number, caller0?: Location, traitCaller?: Location): Option<number>;
+								"call"(arg0: Loud[], arg1: number, caller0?: LocationType, traitCaller?: LocationType): OptionType<number>;
 							}["call"];
 							let live8 = true;
 							{
 								let unwound8 = false;
 								try {
-									s6 = (state: Loud[], _: number): Option<number> => {
+									s6 = (state: Loud[], _: number): OptionType<number> => {
 										Vec.push(state, { 0: "scan pushed" } satisfies Loud);
 										return some(1);
 									};
@@ -519,13 +519,13 @@ function ownedClosures(): undefined {
 									const s7: ArrayIter<number> = Vec.intoIter<number>([2] satisfies number[], void 0, "positional");
 									const held3: Loud = { 0: "scan value state" } satisfies Loud;
 									let s8!: {
-										"call"(arg0: Loud, arg1: number, caller0?: Location, traitCaller?: Location): Option<number>;
+										"call"(arg0: Loud, arg1: number, caller0?: LocationType, traitCaller?: LocationType): OptionType<number>;
 									}["call"];
 									let live10 = true;
 									{
 										let unwound9 = false;
 										try {
-											s8 = (_2: Loud, value3: number): Option<number> => {
+											s8 = (_2: Loud, value3: number): OptionType<number> => {
 												return some(value3);
 											};
 											live10 = false;
@@ -548,7 +548,7 @@ function ownedClosures(): undefined {
 									Iter.drop(Iter.scan<number, Loud, number>(s7, held3, s8, dropGlue2));
 									const s9: ArrayIter<number> = Vec.intoIter<number>([2, 1] satisfies number[], void 0, "positional");
 									let v8!: Remade<{
-										"call"(arg0: number, caller0?: Location, traitCaller?: Location): Loud;
+										"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): Loud;
 									}["call"]>;
 									const capture7: Loud = { 0: "key closure" } satisfies Loud;
 									let live11 = true;
@@ -557,7 +557,7 @@ function ownedClosures(): undefined {
 										try {
 											live11 = false;
 											const make4 = (capture8: Loud): Remade<{
-												"call"(arg0: number, caller0?: Location, traitCaller?: Location): Loud;
+												"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): Loud;
 											}["call"]> => {
 												let owned4 = true;
 												return Closure.remade(Closure.owning((value4: number): Loud => {
@@ -574,7 +574,7 @@ function ownedClosures(): undefined {
 														dropGlue2(capture8);
 													}
 												}), (): Remade<{
-													"call"(arg0: number, caller0?: Location, traitCaller?: Location): Loud;
+													"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): Loud;
 												}["call"]> => {
 													const made4: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue2], Location.stdAt(stdSite0)).clone([capture8]);
 													return make4(made4[0]);
@@ -598,9 +598,9 @@ function ownedClosures(): undefined {
 										}
 									}
 									const closure3: Remade<{
-										"call"(arg0: number, caller0?: Location, traitCaller?: Location): Loud;
+										"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): Loud;
 									}["call"]> = v8;
-									let v12!: Option<number>;
+									let v12!: OptionType<number>;
 									{
 										let unwound11 = false;
 										try {
@@ -617,7 +617,7 @@ function ownedClosures(): undefined {
 											}
 										}
 									}
-									const smallest: Option<number> = v12;
+									const smallest: OptionType<number> = v12;
 									let tmp2!: Countdown | undefined;
 									{
 										let unwound12 = false;
@@ -625,7 +625,7 @@ function ownedClosures(): undefined {
 											let v13!: Arguments;
 											const t2: Countdown = intoIter({} satisfies Two);
 											tmp2 = t2;
-											const args3: [Option<number>, Option<number>] = [next(t2), smallest] satisfies [Option<number>, Option<number>];
+											const args3: [OptionType<number>, OptionType<number>] = [next(t2), smallest] satisfies [OptionType<number>, OptionType<number>];
 											const args4: Argument[] = [Fmt.arg(args3[1], Option.Debug(I32.Debug).fmt), Fmt.arg(args3[0], Option.Debug(U8.Debug).fmt)] satisfies Argument[];
 											v13 = Fmt.compose([
 												"smallest ",
@@ -670,7 +670,7 @@ function ownedClosures(): undefined {
 										}
 									}
 									let v14!: Remade<{
-										"call"(arg0: number | bigint, caller0?: Location, traitCaller?: Location): Loud;
+										"call"(arg0: number | bigint, caller0?: LocationType, traitCaller?: LocationType): Loud;
 									}["call"]>;
 									const capture9: Loud = { 0: "from fn closure" } satisfies Loud;
 									let live12 = true;
@@ -679,7 +679,7 @@ function ownedClosures(): undefined {
 										try {
 											live12 = false;
 											const make5 = (capture10: Loud): Remade<{
-												"call"(arg0: number | bigint, caller0?: Location, traitCaller?: Location): Loud;
+												"call"(arg0: number | bigint, caller0?: LocationType, traitCaller?: LocationType): Loud;
 											}["call"]> => {
 												let owned5 = true;
 												return Closure.remade(Closure.owning((_3: number | bigint): Loud => {
@@ -689,7 +689,7 @@ function ownedClosures(): undefined {
 														dropGlue2(capture10);
 													}
 												}), (): Remade<{
-													"call"(arg0: number | bigint, caller0?: Location, traitCaller?: Location): Loud;
+													"call"(arg0: number | bigint, caller0?: LocationType, traitCaller?: LocationType): Loud;
 												}["call"]> => {
 													const made5: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue2], Location.stdAt(stdSite0)).clone([capture10]);
 													return make5(made5[0]);
@@ -713,7 +713,7 @@ function ownedClosures(): undefined {
 										}
 									}
 									const closure4: {
-										"call"(arg0: number, caller0?: Location, traitCaller?: Location): Loud;
+										"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): Loud;
 									}["call"] = Closure.crossed(v14, (call) => {
 										return (argument) => {
 											return call(IntegerCrossing.wideHybrid(argument));
@@ -769,7 +769,7 @@ function ownedClosures(): undefined {
 											}
 											const held5: Loud[] = [held4, s10] satisfies Loud[];
 											let s11!: {
-												"call"(arg0: Loud, caller0?: Location, traitCaller?: Location): Loud;
+												"call"(arg0: Loud, caller0?: LocationType, traitCaller?: LocationType): Loud;
 											}["call"];
 											let live15 = true;
 											{
@@ -814,7 +814,7 @@ function ownedClosures(): undefined {
 											const held7: Loud = { 0: "left" } satisfies Loud;
 											let s13!: Loud;
 											let s14!: Remade<{
-												"call"(arg0: Loud, caller0?: Location, traitCaller?: Location): Loud;
+												"call"(arg0: Loud, caller0?: LocationType, traitCaller?: LocationType): Loud;
 											}["call"]>;
 											let live18 = true;
 											{
@@ -822,14 +822,14 @@ function ownedClosures(): undefined {
 												try {
 													const held6: Loud = { 0: "right" } satisfies Loud;
 													let s12!: Remade<{
-														"call"(arg0: Loud, caller0?: Location, traitCaller?: Location): Loud;
+														"call"(arg0: Loud, caller0?: LocationType, traitCaller?: LocationType): Loud;
 													}["call"]>;
 													let live17 = true;
 													{
 														let unwound19 = false;
 														try {
 															let v16!: Remade<{
-																"call"(arg0: Loud, caller0?: Location, traitCaller?: Location): Loud;
+																"call"(arg0: Loud, caller0?: LocationType, traitCaller?: LocationType): Loud;
 															}["call"]>;
 															const capture11: Loud = { 0: "choice closure" } satisfies Loud;
 															let live16 = true;
@@ -838,7 +838,7 @@ function ownedClosures(): undefined {
 																try {
 																	live16 = false;
 																	const make6 = (capture12: Loud): Remade<{
-																		"call"(arg0: Loud, caller0?: Location, traitCaller?: Location): Loud;
+																		"call"(arg0: Loud, caller0?: LocationType, traitCaller?: LocationType): Loud;
 																	}["call"]> => {
 																		let owned6 = true;
 																		return Closure.remade(Closure.owning((value6: Loud): Loud => {
@@ -848,7 +848,7 @@ function ownedClosures(): undefined {
 																				dropGlue2(capture12);
 																			}
 																		}), (): Remade<{
-																			"call"(arg0: Loud, caller0?: Location, traitCaller?: Location): Loud;
+																			"call"(arg0: Loud, caller0?: LocationType, traitCaller?: LocationType): Loud;
 																		}["call"]> => {
 																			const made7: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue2], Location.stdAt(stdSite0)).clone([capture12]);
 																			return make6(made7[0]);
@@ -909,7 +909,7 @@ function ownedClosures(): undefined {
 												}
 											}
 											const closure5: Remade<{
-												"call"(arg0: Loud, caller0?: Location, traitCaller?: Location): Loud;
+												"call"(arg0: Loud, caller0?: LocationType, traitCaller?: LocationType): Loud;
 											}["call"]> = s14;
 											let v17!: Loud;
 											{
@@ -953,7 +953,7 @@ function ownedClosures(): undefined {
 													const held8: Loud = { 0: "max by left" } satisfies Loud;
 													let s15!: Loud;
 													let s16!: {
-														"call"(arg0: Loud, arg1: Loud, caller0?: Location, traitCaller?: Location): OrderingType;
+														"call"(arg0: Loud, arg1: Loud, caller0?: LocationType, traitCaller?: LocationType): OrderingType;
 													}["call"];
 													let live20 = true;
 													{
@@ -982,7 +982,7 @@ function ownedClosures(): undefined {
 													const held9: Loud = { 0: "min by left" } satisfies Loud;
 													let s17!: Loud;
 													let s18!: {
-														"call"(arg0: Loud, arg1: Loud, caller0?: Location, traitCaller?: Location): OrderingType;
+														"call"(arg0: Loud, arg1: Loud, caller0?: LocationType, traitCaller?: LocationType): OrderingType;
 													}["call"];
 													let live21 = true;
 													{
@@ -1011,7 +1011,7 @@ function ownedClosures(): undefined {
 													const held11: Loud = { 0: "max key left" } satisfies Loud;
 													let s20!: Loud;
 													let s21!: {
-														"call"(arg0: Loud, caller0?: Location, traitCaller?: Location): Loud;
+														"call"(arg0: Loud, caller0?: LocationType, traitCaller?: LocationType): Loud;
 													}["call"];
 													let live23 = true;
 													{
@@ -1019,7 +1019,7 @@ function ownedClosures(): undefined {
 														try {
 															const held10: Loud = { 0: "max key right" } satisfies Loud;
 															let s19!: {
-																"call"(arg0: Loud, caller0?: Location, traitCaller?: Location): Loud;
+																"call"(arg0: Loud, caller0?: LocationType, traitCaller?: LocationType): Loud;
 															}["call"];
 															let live22 = true;
 															{
@@ -1065,9 +1065,9 @@ function ownedClosures(): undefined {
 														}
 													}
 													dropGlue2(Cmp.maxByKey(held11, s20, s21, impl7, dropGlue2, dropGlue2));
-													const s22: Option<number> = some(1);
+													const s22: OptionType<number> = some(1);
 													let v19!: Remade<{
-														"call"(arg0: number, caller0?: Location, traitCaller?: Location): undefined;
+														"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): undefined;
 													}["call"]>;
 													const capture13: Loud = { 0: "inspect closure" } satisfies Loud;
 													let live24 = true;
@@ -1076,7 +1076,7 @@ function ownedClosures(): undefined {
 														try {
 															live24 = false;
 															const make7 = (capture14: Loud): Remade<{
-																"call"(arg0: number, caller0?: Location, traitCaller?: Location): undefined;
+																"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): undefined;
 															}["call"]> => {
 																let owned7 = true;
 																return Closure.remade(Closure.owning((_4: number): undefined => {
@@ -1086,7 +1086,7 @@ function ownedClosures(): undefined {
 																		dropGlue2(capture14);
 																	}
 																}), (): Remade<{
-																	"call"(arg0: number, caller0?: Location, traitCaller?: Location): undefined;
+																	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): undefined;
 																}["call"]> => {
 																	const made8: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue2], Location.stdAt(stdSite0)).clone([capture14]);
 																	return make7(made8[0]);
@@ -1110,9 +1110,9 @@ function ownedClosures(): undefined {
 														}
 													}
 													const closure6: Remade<{
-														"call"(arg0: number, caller0?: Location, traitCaller?: Location): undefined;
+														"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): undefined;
 													}["call"]> = v19;
-													let v20!: Option<number>;
+													let v20!: OptionType<number>;
 													{
 														let unwound27 = false;
 														try {
@@ -1129,7 +1129,7 @@ function ownedClosures(): undefined {
 															}
 														}
 													}
-													const inspected: Option<number> = v20;
+													const inspected: OptionType<number> = v20;
 													let values: number[] = [
 														3,
 														1,
@@ -1139,7 +1139,7 @@ function ownedClosures(): undefined {
 													const s23: number[] | SliceMut<number> = Vec.sliceMut(slice2, 0, Vec.len(slice2));
 													const s24 = IntegerCrossing.narrowHybrid(1);
 													let v21!: Remade<{
-														"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+														"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 													}["call"]>;
 													const capture15: Loud = { 0: "selection closure" } satisfies Loud;
 													let live25 = true;
@@ -1148,7 +1148,7 @@ function ownedClosures(): undefined {
 														try {
 															live25 = false;
 															const make8 = (capture16: Loud): Remade<{
-																"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+																"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 															}["call"]> => {
 																let owned8 = true;
 																return Closure.remade(Closure.owning((value8: number): number => {
@@ -1158,7 +1158,7 @@ function ownedClosures(): undefined {
 																		dropGlue2(capture16);
 																	}
 																}), (): Remade<{
-																	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+																	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 																}["call"]> => {
 																	const made9: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue2], Location.stdAt(stdSite0)).clone([capture16]);
 																	return make8(made9[0]);
@@ -1182,7 +1182,7 @@ function ownedClosures(): undefined {
 														}
 													}
 													const closure7: Remade<{
-														"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+														"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 													}["call"]> = v21;
 													let v22!: [number[] | SliceMut<number>, Ref<number>, number[] | SliceMut<number>];
 													{
@@ -1213,7 +1213,7 @@ function ownedClosures(): undefined {
 													const patternValue = v22;
 													true && true && (selected = patternValue[1], true) && true;
 													let v23!: Arguments;
-													const args7: [Option<number>, Ref<number>] = [inspected, selected] satisfies [Option<number>, Ref<number>];
+													const args7: [OptionType<number>, Ref<number>] = [inspected, selected] satisfies [OptionType<number>, Ref<number>];
 													const args8: Argument[] = [Fmt.arg(args7[0], Option.Debug(I32.Debug).fmt), Fmt.arg(args7[1], RustString.unspecialized(RefRecord.fmt(I32.Display)).fmt)] satisfies Argument[];
 													v23 = Fmt.compose([
 														"inspected ",
@@ -1505,7 +1505,7 @@ function sequences(): undefined {
 						try {
 							const s9: Loud[] = values3;
 							let v!: Remade<{
-								"call"(arg0: Loud, caller0?: Location, traitCaller?: Location): boolean;
+								"call"(arg0: Loud, caller0?: LocationType, traitCaller?: LocationType): boolean;
 							}["call"]>;
 							const capture: Loud = { 0: "vec retain closure" } satisfies Loud;
 							let live5 = true;
@@ -1514,7 +1514,7 @@ function sequences(): undefined {
 								try {
 									live5 = false;
 									const make = (capture2: Loud): Remade<{
-										"call"(arg0: Loud, caller0?: Location, traitCaller?: Location): boolean;
+										"call"(arg0: Loud, caller0?: LocationType, traitCaller?: LocationType): boolean;
 									}["call"]> => {
 										let owned = true;
 										return Closure.remade(Closure.owning((value: Loud): boolean => {
@@ -1524,7 +1524,7 @@ function sequences(): undefined {
 												dropGlue2(capture2);
 											}
 										}), (): Remade<{
-											"call"(arg0: Loud, caller0?: Location, traitCaller?: Location): boolean;
+											"call"(arg0: Loud, caller0?: LocationType, traitCaller?: LocationType): boolean;
 										}["call"]> => {
 											const made: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue2], Location.stdAt(stdSite0)).clone([capture2]);
 											return make(made[0]);
@@ -1548,7 +1548,7 @@ function sequences(): undefined {
 								}
 							}
 							const closure: Remade<{
-								"call"(arg0: Loud, caller0?: Location, traitCaller?: Location): boolean;
+								"call"(arg0: Loud, caller0?: LocationType, traitCaller?: LocationType): boolean;
 							}["call"]> = v;
 							let v2!: undefined;
 							{
@@ -1613,7 +1613,7 @@ function sequences(): undefined {
 								try {
 									const s12: Loud[] = values4;
 									let v3!: Remade<{
-										"call"(arg0: Loud, caller0?: Location, traitCaller?: Location): boolean;
+										"call"(arg0: Loud, caller0?: LocationType, traitCaller?: LocationType): boolean;
 									}["call"]>;
 									const capture3: Loud = { 0: "vec retain mut closure" } satisfies Loud;
 									let live7 = true;
@@ -1622,7 +1622,7 @@ function sequences(): undefined {
 										try {
 											live7 = false;
 											const make2 = (capture4: Loud): Remade<{
-												"call"(arg0: Loud, caller0?: Location, traitCaller?: Location): boolean;
+												"call"(arg0: Loud, caller0?: LocationType, traitCaller?: LocationType): boolean;
 											}["call"]> => {
 												let owned2 = true;
 												return Closure.remade(Closure.owning((value2: Loud): boolean => {
@@ -1632,7 +1632,7 @@ function sequences(): undefined {
 														dropGlue2(capture4);
 													}
 												}), (): Remade<{
-													"call"(arg0: Loud, caller0?: Location, traitCaller?: Location): boolean;
+													"call"(arg0: Loud, caller0?: LocationType, traitCaller?: LocationType): boolean;
 												}["call"]> => {
 													const made2: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue2], Location.stdAt(stdSite0)).clone([capture4]);
 													return make2(made2[0]);
@@ -1656,7 +1656,7 @@ function sequences(): undefined {
 										}
 									}
 									const closure2: Remade<{
-										"call"(arg0: Loud, caller0?: Location, traitCaller?: Location): boolean;
+										"call"(arg0: Loud, caller0?: LocationType, traitCaller?: LocationType): boolean;
 									}["call"]> = v3;
 									let v4!: undefined;
 									{
@@ -1829,7 +1829,7 @@ function sequences(): undefined {
 												try {
 													const s21: Loud[] = values6;
 													let v5!: Remade<{
-														"call"(arg0: Loud, caller0?: Location, traitCaller?: Location): string;
+														"call"(arg0: Loud, caller0?: LocationType, traitCaller?: LocationType): string;
 													}["call"]>;
 													const capture5: Loud = { 0: "vec dedup key closure" } satisfies Loud;
 													let live12 = true;
@@ -1838,7 +1838,7 @@ function sequences(): undefined {
 														try {
 															live12 = false;
 															const make3 = (capture6: Loud): Remade<{
-																"call"(arg0: Loud, caller0?: Location, traitCaller?: Location): string;
+																"call"(arg0: Loud, caller0?: LocationType, traitCaller?: LocationType): string;
 															}["call"]> => {
 																let owned3 = true;
 																return Closure.remade(Closure.owning((value3: Loud): string => {
@@ -1848,7 +1848,7 @@ function sequences(): undefined {
 																		dropGlue2(capture6);
 																	}
 																}), (): Remade<{
-																	"call"(arg0: Loud, caller0?: Location, traitCaller?: Location): string;
+																	"call"(arg0: Loud, caller0?: LocationType, traitCaller?: LocationType): string;
 																}["call"]> => {
 																	const made3: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue2], Location.stdAt(stdSite0)).clone([capture6]);
 																	return make3(made3[0]);
@@ -1872,7 +1872,7 @@ function sequences(): undefined {
 														}
 													}
 													const closure3: Remade<{
-														"call"(arg0: Loud, caller0?: Location, traitCaller?: Location): string;
+														"call"(arg0: Loud, caller0?: LocationType, traitCaller?: LocationType): string;
 													}["call"]> = v5;
 													let v6!: undefined;
 													{
@@ -1973,7 +1973,7 @@ function sequences(): undefined {
 														try {
 															const s26: Loud[] = values7;
 															let v7!: Remade<{
-																"call"(arg0: Loud, arg1: Loud, caller0?: Location, traitCaller?: Location): boolean;
+																"call"(arg0: Loud, arg1: Loud, caller0?: LocationType, traitCaller?: LocationType): boolean;
 															}["call"]>;
 															const capture7: Loud = { 0: "vec dedup by closure" } satisfies Loud;
 															let live15 = true;
@@ -1982,7 +1982,7 @@ function sequences(): undefined {
 																try {
 																	live15 = false;
 																	const make4 = (capture8: Loud): Remade<{
-																		"call"(arg0: Loud, arg1: Loud, caller0?: Location, traitCaller?: Location): boolean;
+																		"call"(arg0: Loud, arg1: Loud, caller0?: LocationType, traitCaller?: LocationType): boolean;
 																	}["call"]> => {
 																		let owned4 = true;
 																		return Closure.remade(Closure.owning((later: Loud, earlier: Loud): boolean => {
@@ -1998,7 +1998,7 @@ function sequences(): undefined {
 																				dropGlue2(capture8);
 																			}
 																		}), (): Remade<{
-																			"call"(arg0: Loud, arg1: Loud, caller0?: Location, traitCaller?: Location): boolean;
+																			"call"(arg0: Loud, arg1: Loud, caller0?: LocationType, traitCaller?: LocationType): boolean;
 																		}["call"]> => {
 																			const made4: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue2], Location.stdAt(stdSite0)).clone([capture8]);
 																			return make4(made4[0]);
@@ -2022,7 +2022,7 @@ function sequences(): undefined {
 																}
 															}
 															const closure4: Remade<{
-																"call"(arg0: Loud, arg1: Loud, caller0?: Location, traitCaller?: Location): boolean;
+																"call"(arg0: Loud, arg1: Loud, caller0?: LocationType, traitCaller?: LocationType): boolean;
 															}["call"]> = v7;
 															let v8!: undefined;
 															{
@@ -2133,7 +2133,7 @@ function sequences(): undefined {
 																			const s31: Loud[] = values9;
 																			const s32 = IntegerCrossing.narrowHybrid(1);
 																			let v9!: Remade<{
-																				"call"(caller0?: Location, traitCaller?: Location): Loud;
+																				"call"(caller0?: LocationType, traitCaller?: LocationType): Loud;
 																			}["call"]>;
 																			const capture9: Loud = { 0: "vec resize with closure" } satisfies Loud;
 																			let live18 = true;
@@ -2142,7 +2142,7 @@ function sequences(): undefined {
 																				try {
 																					live18 = false;
 																					const make5 = (capture10: Loud): Remade<{
-																						"call"(caller0?: Location, traitCaller?: Location): Loud;
+																						"call"(caller0?: LocationType, traitCaller?: LocationType): Loud;
 																					}["call"]> => {
 																						let owned5 = true;
 																						return Closure.remade(Closure.owning((): Loud => {
@@ -2152,7 +2152,7 @@ function sequences(): undefined {
 																								dropGlue2(capture10);
 																							}
 																						}), (): Remade<{
-																							"call"(caller0?: Location, traitCaller?: Location): Loud;
+																							"call"(caller0?: LocationType, traitCaller?: LocationType): Loud;
 																						}["call"]> => {
 																							const made5: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue2], Location.stdAt(stdSite0)).clone([capture10]);
 																							return make5(made5[0]);
@@ -2176,7 +2176,7 @@ function sequences(): undefined {
 																				}
 																			}
 																			const closure5: Remade<{
-																				"call"(caller0?: Location, traitCaller?: Location): Loud;
+																				"call"(caller0?: LocationType, traitCaller?: LocationType): Loud;
 																			}["call"]> = v9;
 																			let v10!: undefined;
 																			{
@@ -2375,7 +2375,7 @@ function sequences(): undefined {
 																			{
 																				let unwound31 = false;
 																				try {
-																					let drain: Iter<Loud> = Vec.drain(values11, RangeFull.new(), dropGlue2);
+																					let drain: IterType<Loud> = Vec.drain(values11, RangeFull.new(), dropGlue2);
 																					{
 																						let unwound30 = false;
 																						try {
@@ -2430,7 +2430,7 @@ function sequences(): undefined {
 																					}
 																				}
 																			}
-																			let deque: VecDeque<Loud> = VecDeque.from([held18, s41] satisfies Loud[], {
+																			let deque: VecDequeType<Loud> = VecDeque.from([held18, s41] satisfies Loud[], {
 																				size: 16,
 																				align: 8,
 																				niche: {
@@ -2474,7 +2474,7 @@ function sequences(): undefined {
 																							}
 																						}
 																					}
-																					let deque2: VecDeque<Loud> = VecDeque.from([held19, s42] satisfies Loud[], {
+																					let deque2: VecDequeType<Loud> = VecDeque.from([held19, s42] satisfies Loud[], {
 																						size: 16,
 																						align: 8,
 																						niche: {
@@ -2518,7 +2518,7 @@ function sequences(): undefined {
 																									}
 																								}
 																							}
-																							let deque3: VecDeque<Loud> = VecDeque.from([held20, s43] satisfies Loud[], {
+																							let deque3: VecDequeType<Loud> = VecDeque.from([held20, s43] satisfies Loud[], {
 																								size: 16,
 																								align: 8,
 																								niche: {
@@ -2536,9 +2536,9 @@ function sequences(): undefined {
 																							{
 																								let unwound55 = false;
 																								try {
-																									const s44: VecDeque<Loud> = deque3;
+																									const s44: VecDequeType<Loud> = deque3;
 																									let v11!: Remade<{
-																										"call"(arg0: Loud, caller0?: Location, traitCaller?: Location): boolean;
+																										"call"(arg0: Loud, caller0?: LocationType, traitCaller?: LocationType): boolean;
 																									}["call"]>;
 																									const capture11: Loud = { 0: "deque retain closure" } satisfies Loud;
 																									let live26 = true;
@@ -2547,7 +2547,7 @@ function sequences(): undefined {
 																										try {
 																											live26 = false;
 																											const make6 = (capture12: Loud): Remade<{
-																												"call"(arg0: Loud, caller0?: Location, traitCaller?: Location): boolean;
+																												"call"(arg0: Loud, caller0?: LocationType, traitCaller?: LocationType): boolean;
 																											}["call"]> => {
 																												let owned6 = true;
 																												return Closure.remade(Closure.owning((value4: Loud): boolean => {
@@ -2557,7 +2557,7 @@ function sequences(): undefined {
 																														dropGlue2(capture12);
 																													}
 																												}), (): Remade<{
-																													"call"(arg0: Loud, caller0?: Location, traitCaller?: Location): boolean;
+																													"call"(arg0: Loud, caller0?: LocationType, traitCaller?: LocationType): boolean;
 																												}["call"]> => {
 																													const made6: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue2], Location.stdAt(stdSite0)).clone([capture12]);
 																													return make6(made6[0]);
@@ -2581,7 +2581,7 @@ function sequences(): undefined {
 																										}
 																									}
 																									const closure6: Remade<{
-																										"call"(arg0: Loud, caller0?: Location, traitCaller?: Location): boolean;
+																										"call"(arg0: Loud, caller0?: LocationType, traitCaller?: LocationType): boolean;
 																									}["call"]> = v11;
 																									let v12!: undefined;
 																									{
@@ -2625,7 +2625,7 @@ function sequences(): undefined {
 																											}
 																										}
 																									}
-																									let deque4: VecDeque<Loud> = VecDeque.from([held21, s45] satisfies Loud[], {
+																									let deque4: VecDequeType<Loud> = VecDeque.from([held21, s45] satisfies Loud[], {
 																										size: 16,
 																										align: 8,
 																										niche: {
@@ -2643,7 +2643,7 @@ function sequences(): undefined {
 																									{
 																										let unwound39 = false;
 																										try {
-																											let drain2: Iter<Loud> = VecDeque.drain(deque4, RangeFull.new(), dropGlue2);
+																											let drain2: IterType<Loud> = VecDeque.drain(deque4, RangeFull.new(), dropGlue2);
 																											{
 																												let unwound38 = false;
 																												try {
@@ -2945,7 +2945,7 @@ function sequences(): undefined {
 																										discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 																									}), dropGlue2);
 																									let s59!: {
-																										"call"(arg0: Loud, caller0?: Location, traitCaller?: Location): boolean;
+																										"call"(arg0: Loud, caller0?: LocationType, traitCaller?: LocationType): boolean;
 																									}["call"];
 																									let live35 = true;
 																									{
@@ -3249,7 +3249,7 @@ function sequences(): undefined {
 	}
 }
 function keyed(): undefined {
-	let map: HashMap<Loud, Loud, RandomState> = HashMap.new(impl3_2, {
+	let map: HashMapType<Loud, Loud, RandomStateType> = HashMap.new(impl3_2, {
 		...impl6,
 		isEq: true
 	}, {
@@ -3266,15 +3266,15 @@ function keyed(): undefined {
 		name: "(testground::kit::Loud, testground::kit::Loud)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	}, HashMap.WIDE) satisfies HashMap<Loud, Loud, RandomState>;
+	}, HashMap.WIDE) satisfies HashMapType<Loud, Loud, RandomStateType>;
 	{
 		let unwound53 = false;
 		try {
-			let tmp!: Option<Loud> | undefined;
+			let tmp!: OptionType<Loud> | undefined;
 			{
 				let unwound2 = false;
 				try {
-					const s: HashMap<Loud, Loud, RandomState> = map;
+					const s: HashMapType<Loud, Loud, RandomStateType> = map;
 					const held: Loud = { 0: "hash key" } satisfies Loud;
 					let s2!: Loud;
 					let live = true;
@@ -3299,7 +3299,7 @@ function keyed(): undefined {
 							}
 						}
 					}
-					const t: Option<Loud> = HashMap.insert(s, held, s2, {
+					const t: OptionType<Loud> = HashMap.insert(s, held, s2, {
 						key: dropGlue2,
 						value: dropGlue2
 					});
@@ -3320,7 +3320,7 @@ function keyed(): undefined {
 					}
 				}
 			}
-			const s4: HashMap<Loud, Loud, RandomState> = map;
+			const s4: HashMapType<Loud, Loud, RandomStateType> = map;
 			const held2: Loud = { 0: "hash key" } satisfies Loud;
 			let s3!: Loud;
 			let live2 = true;
@@ -3355,11 +3355,11 @@ function keyed(): undefined {
 				value: dropGlue2
 			});
 			mark("hash clear");
-			let tmp2!: Option<Loud> | undefined;
+			let tmp2!: OptionType<Loud> | undefined;
 			{
 				let unwound5 = false;
 				try {
-					const s5: HashMap<Loud, Loud, RandomState> = map;
+					const s5: HashMapType<Loud, Loud, RandomStateType> = map;
 					const held3: Loud = { 0: "hash retain a" } satisfies Loud;
 					let s6!: Loud;
 					let live3 = true;
@@ -3384,7 +3384,7 @@ function keyed(): undefined {
 							}
 						}
 					}
-					const t2: Option<Loud> = HashMap.insert(s5, held3, s6, {
+					const t2: OptionType<Loud> = HashMap.insert(s5, held3, s6, {
 						key: dropGlue2,
 						value: dropGlue2
 					});
@@ -3405,9 +3405,9 @@ function keyed(): undefined {
 					}
 				}
 			}
-			const s7: HashMap<Loud, Loud, RandomState> = map;
+			const s7: HashMapType<Loud, Loud, RandomStateType> = map;
 			let v!: Remade<{
-				"call"(arg0: Loud, arg1: Loud, caller0?: Location, traitCaller?: Location): boolean;
+				"call"(arg0: Loud, arg1: Loud, caller0?: LocationType, traitCaller?: LocationType): boolean;
 			}["call"]>;
 			const capture: Loud = { 0: "hash retain closure" } satisfies Loud;
 			let live4 = true;
@@ -3416,7 +3416,7 @@ function keyed(): undefined {
 				try {
 					live4 = false;
 					const make = (capture2: Loud): Remade<{
-						"call"(arg0: Loud, arg1: Loud, caller0?: Location, traitCaller?: Location): boolean;
+						"call"(arg0: Loud, arg1: Loud, caller0?: LocationType, traitCaller?: LocationType): boolean;
 					}["call"]> => {
 						let owned = true;
 						return Closure.remade(Closure.owning((key: Loud, _value: Loud): boolean => {
@@ -3426,7 +3426,7 @@ function keyed(): undefined {
 								dropGlue2(capture2);
 							}
 						}), (): Remade<{
-							"call"(arg0: Loud, arg1: Loud, caller0?: Location, traitCaller?: Location): boolean;
+							"call"(arg0: Loud, arg1: Loud, caller0?: LocationType, traitCaller?: LocationType): boolean;
 						}["call"]> => {
 							const made: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue2], Location.stdAt(stdSite0)).clone([capture2]);
 							return make(made[0]);
@@ -3450,7 +3450,7 @@ function keyed(): undefined {
 				}
 			}
 			const closure: Remade<{
-				"call"(arg0: Loud, arg1: Loud, caller0?: Location, traitCaller?: Location): boolean;
+				"call"(arg0: Loud, arg1: Loud, caller0?: LocationType, traitCaller?: LocationType): boolean;
 			}["call"]> = v;
 			let v2!: undefined;
 			{
@@ -3473,19 +3473,19 @@ function keyed(): undefined {
 				}
 			}
 			mark("hash retain");
-			const held4: Entry<Loud, Loud> = HashMap.entry(map, { 0: "hash vacant" } satisfies Loud, {
+			const held4: EntryType<Loud, Loud> = HashMap.entry(map, { 0: "hash vacant" } satisfies Loud, {
 				key: dropGlue2,
 				value: dropGlue2
 			});
 			let s8!: Remade<{
-				"call"(caller0?: Location, traitCaller?: Location): Loud;
+				"call"(caller0?: LocationType, traitCaller?: LocationType): Loud;
 			}["call"]>;
 			let live6 = true;
 			{
 				let unwound9 = false;
 				try {
 					let v3!: Remade<{
-						"call"(caller0?: Location, traitCaller?: Location): Loud;
+						"call"(caller0?: LocationType, traitCaller?: LocationType): Loud;
 					}["call"]>;
 					const capture3: Loud = { 0: "hash or insert closure" } satisfies Loud;
 					let live5 = true;
@@ -3494,7 +3494,7 @@ function keyed(): undefined {
 						try {
 							live5 = false;
 							const make2 = (capture4: Loud): Remade<{
-								"call"(caller0?: Location, traitCaller?: Location): Loud;
+								"call"(caller0?: LocationType, traitCaller?: LocationType): Loud;
 							}["call"]> => {
 								let owned2 = true;
 								return Closure.remade(Closure.owning((): Loud => {
@@ -3504,7 +3504,7 @@ function keyed(): undefined {
 										dropGlue2(capture4);
 									}
 								}), (): Remade<{
-									"call"(caller0?: Location, traitCaller?: Location): Loud;
+									"call"(caller0?: LocationType, traitCaller?: LocationType): Loud;
 								}["call"]> => {
 									const made2: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue2], Location.stdAt(stdSite0)).clone([capture4]);
 									return make2(made2[0]);
@@ -3546,7 +3546,7 @@ function keyed(): undefined {
 				}
 			}
 			const closure2: Remade<{
-				"call"(caller0?: Location, traitCaller?: Location): Loud;
+				"call"(caller0?: LocationType, traitCaller?: LocationType): Loud;
 			}["call"]> = s8;
 			let v4!: Loud;
 			{
@@ -3566,19 +3566,19 @@ function keyed(): undefined {
 				}
 			}
 			mark("hash or_insert_with");
-			const held5: Entry<Loud, Loud> = HashMap.entry(map, { 0: "hash vacant" } satisfies Loud, {
+			const held5: EntryType<Loud, Loud> = HashMap.entry(map, { 0: "hash vacant" } satisfies Loud, {
 				key: dropGlue2,
 				value: dropGlue2
 			});
 			let s9!: Remade<{
-				"call"(arg0: Loud, caller0?: Location, traitCaller?: Location): undefined;
+				"call"(arg0: Loud, caller0?: LocationType, traitCaller?: LocationType): undefined;
 			}["call"]>;
 			let live8 = true;
 			{
 				let unwound12 = false;
 				try {
 					let v5!: Remade<{
-						"call"(arg0: Loud, caller0?: Location, traitCaller?: Location): undefined;
+						"call"(arg0: Loud, caller0?: LocationType, traitCaller?: LocationType): undefined;
 					}["call"]>;
 					const capture5: Loud = { 0: "hash modify closure" } satisfies Loud;
 					let live7 = true;
@@ -3587,7 +3587,7 @@ function keyed(): undefined {
 						try {
 							live7 = false;
 							const make3 = (capture6: Loud): Remade<{
-								"call"(arg0: Loud, caller0?: Location, traitCaller?: Location): undefined;
+								"call"(arg0: Loud, caller0?: LocationType, traitCaller?: LocationType): undefined;
 							}["call"]> => {
 								let owned3 = true;
 								return Closure.remade(Closure.owning((value: Loud): undefined => {
@@ -3598,7 +3598,7 @@ function keyed(): undefined {
 										dropGlue2(capture6);
 									}
 								}), (): Remade<{
-									"call"(arg0: Loud, caller0?: Location, traitCaller?: Location): undefined;
+									"call"(arg0: Loud, caller0?: LocationType, traitCaller?: LocationType): undefined;
 								}["call"]> => {
 									const made3: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue2], Location.stdAt(stdSite0)).clone([capture6]);
 									return make3(made3[0]);
@@ -3640,9 +3640,9 @@ function keyed(): undefined {
 				}
 			}
 			const closure3: Remade<{
-				"call"(arg0: Loud, caller0?: Location, traitCaller?: Location): undefined;
+				"call"(arg0: Loud, caller0?: LocationType, traitCaller?: LocationType): undefined;
 			}["call"]> = s9;
-			let v6!: Entry<Loud, Loud>;
+			let v6!: EntryType<Loud, Loud>;
 			{
 				let unwound13 = false;
 				try {
@@ -3661,15 +3661,15 @@ function keyed(): undefined {
 			}
 			dropGlue9(v6);
 			mark("hash and_modify");
-			let tree: BTreeMap<Loud, Loud> = BTreeMap.new(impl4) satisfies BTreeMap<Loud, Loud>;
+			let tree: BTreeMapType<Loud, Loud> = BTreeMap.new(impl4) satisfies BTreeMapType<Loud, Loud>;
 			{
 				let unwound52 = false;
 				try {
-					let tmp3!: Option<Loud> | undefined;
+					let tmp3!: OptionType<Loud> | undefined;
 					{
 						let unwound15 = false;
 						try {
-							const s10: BTreeMap<Loud, Loud> = tree;
+							const s10: BTreeMapType<Loud, Loud> = tree;
 							const held6: Loud = { 0: "btree key a" } satisfies Loud;
 							let s11!: Loud;
 							let live9 = true;
@@ -3694,7 +3694,7 @@ function keyed(): undefined {
 									}
 								}
 							}
-							const t3: Option<Loud> = BTreeMap.insert(s10, held6, s11, {
+							const t3: OptionType<Loud> = BTreeMap.insert(s10, held6, s11, {
 								key: dropGlue2,
 								value: dropGlue2
 							});
@@ -3715,11 +3715,11 @@ function keyed(): undefined {
 							}
 						}
 					}
-					let tmp4!: Option<Loud> | undefined;
+					let tmp4!: OptionType<Loud> | undefined;
 					{
 						let unwound17 = false;
 						try {
-							const s12: BTreeMap<Loud, Loud> = tree;
+							const s12: BTreeMapType<Loud, Loud> = tree;
 							const held7: Loud = { 0: "btree key b" } satisfies Loud;
 							let s13!: Loud;
 							let live10 = true;
@@ -3744,7 +3744,7 @@ function keyed(): undefined {
 									}
 								}
 							}
-							const t4: Option<Loud> = BTreeMap.insert(s12, held7, s13, {
+							const t4: OptionType<Loud> = BTreeMap.insert(s12, held7, s13, {
 								key: dropGlue2,
 								value: dropGlue2
 							});
@@ -3765,9 +3765,9 @@ function keyed(): undefined {
 							}
 						}
 					}
-					const s14: BTreeMap<Loud, Loud> = tree;
+					const s14: BTreeMapType<Loud, Loud> = tree;
 					let v7!: Remade<{
-						"call"(arg0: Loud, arg1: Loud, caller0?: Location, traitCaller?: Location): boolean;
+						"call"(arg0: Loud, arg1: Loud, caller0?: LocationType, traitCaller?: LocationType): boolean;
 					}["call"]>;
 					const capture7: Loud = { 0: "btree retain closure" } satisfies Loud;
 					let live11 = true;
@@ -3776,7 +3776,7 @@ function keyed(): undefined {
 						try {
 							live11 = false;
 							const make4 = (capture8: Loud): Remade<{
-								"call"(arg0: Loud, arg1: Loud, caller0?: Location, traitCaller?: Location): boolean;
+								"call"(arg0: Loud, arg1: Loud, caller0?: LocationType, traitCaller?: LocationType): boolean;
 							}["call"]> => {
 								let owned4 = true;
 								return Closure.remade(Closure.owning((key2: Loud, _value2: Loud): boolean => {
@@ -3786,7 +3786,7 @@ function keyed(): undefined {
 										dropGlue2(capture8);
 									}
 								}), (): Remade<{
-									"call"(arg0: Loud, arg1: Loud, caller0?: Location, traitCaller?: Location): boolean;
+									"call"(arg0: Loud, arg1: Loud, caller0?: LocationType, traitCaller?: LocationType): boolean;
 								}["call"]> => {
 									const made4: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue2], Location.stdAt(stdSite0)).clone([capture8]);
 									return make4(made4[0]);
@@ -3810,7 +3810,7 @@ function keyed(): undefined {
 						}
 					}
 					const closure4: Remade<{
-						"call"(arg0: Loud, arg1: Loud, caller0?: Location, traitCaller?: Location): boolean;
+						"call"(arg0: Loud, arg1: Loud, caller0?: LocationType, traitCaller?: LocationType): boolean;
 					}["call"]> = v7;
 					let v8!: undefined;
 					{
@@ -3833,16 +3833,16 @@ function keyed(): undefined {
 						}
 					}
 					mark("btree retain");
-					const held8: BTreeEntry<Loud, Loud> = BTreeMap.entry(tree, { 0: "btree vacant" } satisfies Loud, dropGlue2);
+					const held8: BTreeEntryType<Loud, Loud> = BTreeMap.entry(tree, { 0: "btree vacant" } satisfies Loud, dropGlue2);
 					let s15!: Remade<{
-						"call"(arg0: Loud, caller0?: Location, traitCaller?: Location): Loud;
+						"call"(arg0: Loud, caller0?: LocationType, traitCaller?: LocationType): Loud;
 					}["call"]>;
 					let live13 = true;
 					{
 						let unwound21 = false;
 						try {
 							let v9!: Remade<{
-								"call"(arg0: Loud, caller0?: Location, traitCaller?: Location): Loud;
+								"call"(arg0: Loud, caller0?: LocationType, traitCaller?: LocationType): Loud;
 							}["call"]>;
 							const capture9: Loud = { 0: "btree key closure" } satisfies Loud;
 							let live12 = true;
@@ -3851,7 +3851,7 @@ function keyed(): undefined {
 								try {
 									live12 = false;
 									const make5 = (capture10: Loud): Remade<{
-										"call"(arg0: Loud, caller0?: Location, traitCaller?: Location): Loud;
+										"call"(arg0: Loud, caller0?: LocationType, traitCaller?: LocationType): Loud;
 									}["call"]> => {
 										let owned5 = true;
 										return Closure.remade(Closure.owning((key3: Loud): Loud => {
@@ -3861,7 +3861,7 @@ function keyed(): undefined {
 												dropGlue2(capture10);
 											}
 										}), (): Remade<{
-											"call"(arg0: Loud, caller0?: Location, traitCaller?: Location): Loud;
+											"call"(arg0: Loud, caller0?: LocationType, traitCaller?: LocationType): Loud;
 										}["call"]> => {
 											const made5: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue2], Location.stdAt(stdSite0)).clone([capture10]);
 											return make5(made5[0]);
@@ -3903,7 +3903,7 @@ function keyed(): undefined {
 						}
 					}
 					const closure5: Remade<{
-						"call"(arg0: Loud, caller0?: Location, traitCaller?: Location): Loud;
+						"call"(arg0: Loud, caller0?: LocationType, traitCaller?: LocationType): Loud;
 					}["call"]> = s15;
 					let v10!: Loud;
 					{
@@ -3923,7 +3923,7 @@ function keyed(): undefined {
 						}
 					}
 					mark("btree or_insert_with_key");
-					const s17: BTreeMap<Loud, Loud> = tree;
+					const s17: BTreeMapType<Loud, Loud> = tree;
 					const held9: Loud = { 0: "btree key b" } satisfies Loud;
 					let s16!: Loud;
 					let live14 = true;
@@ -3977,7 +3977,7 @@ function keyed(): undefined {
 							}
 						}
 					}
-					let other: BTreeMap<Loud, Loud> = BTreeMap.from([[held10, s18] satisfies [Loud, Loud]] satisfies [Loud, Loud][], impl4, {
+					let other: BTreeMapType<Loud, Loud> = BTreeMap.from([[held10, s18] satisfies [Loud, Loud]] satisfies [Loud, Loud][], impl4, {
 						...impl6,
 						isEq: true
 					}, {
@@ -4006,7 +4006,7 @@ function keyed(): undefined {
 								value: dropGlue2
 							});
 							mark("btree append");
-							let valuesOnly: BTreeMap<string, Loud> = BTreeMap.from([["plain key", { 0: "btree value only" } satisfies Loud] satisfies [string, Loud]] satisfies [string, Loud][], Str.Ord, {
+							let valuesOnly: BTreeMapType<string, Loud> = BTreeMap.from([["plain key", { 0: "btree value only" } satisfies Loud] satisfies [string, Loud]] satisfies [string, Loud][], Str.Ord, {
 								...RefRecord.sharedPartialEq({
 									...Str.PartialEq,
 									isEq: true
@@ -4032,7 +4032,7 @@ function keyed(): undefined {
 								try {
 									BTreeMap.clear(valuesOnly, { value: dropGlue2 });
 									mark("btree value glue");
-									let keysOnly: BTreeMap<Loud, number> = BTreeMap.from([[{ 0: "btree key only" } satisfies Loud, 1] satisfies [Loud, number]] satisfies [Loud, number][], impl4, {
+									let keysOnly: BTreeMapType<Loud, number> = BTreeMap.from([[{ 0: "btree key only" } satisfies Loud, 1] satisfies [Loud, number]] satisfies [Loud, number][], impl4, {
 										...impl6,
 										isEq: true
 									}, {
@@ -4055,7 +4055,7 @@ function keyed(): undefined {
 										try {
 											BTreeMap.clear(keysOnly, { key: dropGlue2 });
 											mark("btree key glue");
-											let hashSet: HashSet<Loud, RandomState> = HashSet.from([{ 0: "hash set same" } satisfies Loud] satisfies Loud[], impl3_2, {
+											let hashSet: HashSetType<Loud, RandomStateType> = HashSet.from([{ 0: "hash set same" } satisfies Loud] satisfies Loud[], impl3_2, {
 												...impl6,
 												isEq: true
 											}, {
@@ -4078,9 +4078,9 @@ function keyed(): undefined {
 												try {
 													HashSet.extend(hashSet, [{ 0: "hash set same" } satisfies Loud] satisfies Loud[], dropGlue2);
 													mark("hash set extend");
-													const s19: HashSet<Loud, RandomState> = hashSet;
+													const s19: HashSetType<Loud, RandomStateType> = hashSet;
 													let v11!: Remade<{
-														"call"(arg0: Loud, caller0?: Location, traitCaller?: Location): boolean;
+														"call"(arg0: Loud, caller0?: LocationType, traitCaller?: LocationType): boolean;
 													}["call"]>;
 													const capture11: Loud = { 0: "hash set retain closure" } satisfies Loud;
 													let live16 = true;
@@ -4089,7 +4089,7 @@ function keyed(): undefined {
 														try {
 															live16 = false;
 															const make6 = (capture12: Loud): Remade<{
-																"call"(arg0: Loud, caller0?: Location, traitCaller?: Location): boolean;
+																"call"(arg0: Loud, caller0?: LocationType, traitCaller?: LocationType): boolean;
 															}["call"]> => {
 																let owned6 = true;
 																return Closure.remade(Closure.owning((value2: Loud): boolean => {
@@ -4099,7 +4099,7 @@ function keyed(): undefined {
 																		dropGlue2(capture12);
 																	}
 																}), (): Remade<{
-																	"call"(arg0: Loud, caller0?: Location, traitCaller?: Location): boolean;
+																	"call"(arg0: Loud, caller0?: LocationType, traitCaller?: LocationType): boolean;
 																}["call"]> => {
 																	const made6: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue2], Location.stdAt(stdSite0)).clone([capture12]);
 																	return make6(made6[0]);
@@ -4123,7 +4123,7 @@ function keyed(): undefined {
 														}
 													}
 													const closure6: Remade<{
-														"call"(arg0: Loud, caller0?: Location, traitCaller?: Location): boolean;
+														"call"(arg0: Loud, caller0?: LocationType, traitCaller?: LocationType): boolean;
 													}["call"]> = v11;
 													let v12!: undefined;
 													{
@@ -4145,14 +4145,14 @@ function keyed(): undefined {
 													mark("hash set retain");
 													HashSet.clear(hashSet, dropGlue2);
 													mark("hash set clear");
-													let set: BTreeSet<Loud> = BTreeSet.new(impl4) satisfies BTreeSet<Loud>;
+													let set: BTreeSetType<Loud> = BTreeSet.new(impl4) satisfies BTreeSetType<Loud>;
 													{
 														let unwound47 = false;
 														try {
 															BTreeSet.insert(set, { 0: "set same" } satisfies Loud, dropGlue2);
 															BTreeSet.insert(set, { 0: "set same" } satisfies Loud, dropGlue2);
 															mark("set insert");
-															const s21: BTreeSet<Loud> = set;
+															const s21: BTreeSetType<Loud> = set;
 															const held11: Loud = { 0: "set same" } satisfies Loud;
 															let s20!: Loud;
 															let live17 = true;
@@ -4179,9 +4179,9 @@ function keyed(): undefined {
 															}
 															BTreeSet.extend(s21, [held11, s20] satisfies Loud[], dropGlue2);
 															mark("set extend");
-															const s22: BTreeSet<Loud> = set;
+															const s22: BTreeSetType<Loud> = set;
 															let v13!: Remade<{
-																"call"(arg0: Loud, caller0?: Location, traitCaller?: Location): boolean;
+																"call"(arg0: Loud, caller0?: LocationType, traitCaller?: LocationType): boolean;
 															}["call"]>;
 															const capture13: Loud = { 0: "set retain closure" } satisfies Loud;
 															let live18 = true;
@@ -4190,7 +4190,7 @@ function keyed(): undefined {
 																try {
 																	live18 = false;
 																	const make7 = (capture14: Loud): Remade<{
-																		"call"(arg0: Loud, caller0?: Location, traitCaller?: Location): boolean;
+																		"call"(arg0: Loud, caller0?: LocationType, traitCaller?: LocationType): boolean;
 																	}["call"]> => {
 																		let owned7 = true;
 																		return Closure.remade(Closure.owning((value3: Loud): boolean => {
@@ -4200,7 +4200,7 @@ function keyed(): undefined {
 																				dropGlue2(capture14);
 																			}
 																		}), (): Remade<{
-																			"call"(arg0: Loud, caller0?: Location, traitCaller?: Location): boolean;
+																			"call"(arg0: Loud, caller0?: LocationType, traitCaller?: LocationType): boolean;
 																		}["call"]> => {
 																			const made7: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue2], Location.stdAt(stdSite0)).clone([capture14]);
 																			return make7(made7[0]);
@@ -4224,7 +4224,7 @@ function keyed(): undefined {
 																}
 															}
 															const closure7: Remade<{
-																"call"(arg0: Loud, caller0?: Location, traitCaller?: Location): boolean;
+																"call"(arg0: Loud, caller0?: LocationType, traitCaller?: LocationType): boolean;
 															}["call"]> = v13;
 															let v14!: undefined;
 															{
@@ -4246,7 +4246,7 @@ function keyed(): undefined {
 															mark("set retain");
 															BTreeSet.clear(set, dropGlue2);
 															mark("set clear");
-															let left: BTreeSet<Loud> = BTreeSet.from([{ 0: "set append same" } satisfies Loud] satisfies Loud[], impl4, impl7, {
+															let left: BTreeSetType<Loud> = BTreeSet.from([{ 0: "set append same" } satisfies Loud] satisfies Loud[], impl4, impl7, {
 																...impl6,
 																isEq: true
 															}, {
@@ -4267,12 +4267,12 @@ function keyed(): undefined {
 															{
 																let unwound46 = false;
 																try {
-																	let tmp5!: BTreeSet<Loud> | undefined;
+																	let tmp5!: BTreeSetType<Loud> | undefined;
 																	{
 																		let unwound30 = false;
 																		try {
-																			const s23: BTreeSet<Loud> = left;
-																			const t5: BTreeSet<Loud> = BTreeSet.from([{ 0: "set append same" } satisfies Loud] satisfies Loud[], impl4, impl7, {
+																			const s23: BTreeSetType<Loud> = left;
+																			const t5: BTreeSetType<Loud> = BTreeSet.from([{ 0: "set append same" } satisfies Loud] satisfies Loud[], impl4, impl7, {
 																				...impl6,
 																				isEq: true
 																			}, {
@@ -4333,7 +4333,7 @@ function keyed(): undefined {
 																			}
 																		}
 																	}
-																	let heap: BinaryHeap<Loud> = BinaryHeap.from([held12, s24] satisfies Loud[], impl7, {
+																	let heap: BinaryHeapType<Loud> = BinaryHeap.from([held12, s24] satisfies Loud[], impl7, {
 																		size: 16,
 																		align: 8,
 																		niche: {
@@ -4351,9 +4351,9 @@ function keyed(): undefined {
 																	{
 																		let unwound45 = false;
 																		try {
-																			const s25: BinaryHeap<Loud> = heap;
+																			const s25: BinaryHeapType<Loud> = heap;
 																			let v15!: Remade<{
-																				"call"(arg0: Loud, caller0?: Location, traitCaller?: Location): boolean;
+																				"call"(arg0: Loud, caller0?: LocationType, traitCaller?: LocationType): boolean;
 																			}["call"]>;
 																			const capture15: Loud = { 0: "heap retain closure" } satisfies Loud;
 																			let live20 = true;
@@ -4362,7 +4362,7 @@ function keyed(): undefined {
 																				try {
 																					live20 = false;
 																					const make8 = (capture16: Loud): Remade<{
-																						"call"(arg0: Loud, caller0?: Location, traitCaller?: Location): boolean;
+																						"call"(arg0: Loud, caller0?: LocationType, traitCaller?: LocationType): boolean;
 																					}["call"]> => {
 																						let owned8 = true;
 																						return Closure.remade(Closure.owning((value4: Loud): boolean => {
@@ -4372,7 +4372,7 @@ function keyed(): undefined {
 																								dropGlue2(capture16);
 																							}
 																						}), (): Remade<{
-																							"call"(arg0: Loud, caller0?: Location, traitCaller?: Location): boolean;
+																							"call"(arg0: Loud, caller0?: LocationType, traitCaller?: LocationType): boolean;
 																						}["call"]> => {
 																							const made8: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue2], Location.stdAt(stdSite0)).clone([capture16]);
 																							return make8(made8[0]);
@@ -4396,7 +4396,7 @@ function keyed(): undefined {
 																				}
 																			}
 																			const closure8: Remade<{
-																				"call"(arg0: Loud, caller0?: Location, traitCaller?: Location): boolean;
+																				"call"(arg0: Loud, caller0?: LocationType, traitCaller?: LocationType): boolean;
 																			}["call"]> = v15;
 																			let v16!: undefined;
 																			{
@@ -4442,7 +4442,7 @@ function keyed(): undefined {
 																					}
 																				}
 																			}
-																			let heap2: BinaryHeap<Loud> = BinaryHeap.from([held13, s26] satisfies Loud[], impl7, {
+																			let heap2: BinaryHeapType<Loud> = BinaryHeap.from([held13, s26] satisfies Loud[], impl7, {
 																				size: 16,
 																				align: 8,
 																				niche: {
@@ -4460,7 +4460,7 @@ function keyed(): undefined {
 																			{
 																				let unwound36 = false;
 																				try {
-																					let drain: Iter<Loud> = BinaryHeap.drain(heap2, dropGlue2);
+																					let drain: IterType<Loud> = BinaryHeap.drain(heap2, dropGlue2);
 																					{
 																						let unwound35 = false;
 																						try {
@@ -4491,32 +4491,32 @@ function keyed(): undefined {
 																				}
 																			}
 																			mark("heap drain dropped");
-																			let option: Option<Loud> = some({ 0: "option old" } satisfies Loud);
+																			let option: OptionType<Loud> = some({ 0: "option old" } satisfies Loud);
 																			let live22 = true;
 																			{
 																				let unwound44 = false;
 																				try {
 																					const _held: Loud = Option.insert(ref(() => {
 																						return option;
-																					}, (value5: Option<Loud>) => {
+																					}, (value5: OptionType<Loud>) => {
 																						option = value5;
 																					}), { 0: "option new" } satisfies Loud, false, dropGlue2);
 																					mark("option insert");
 																					live22 = false;
 																					dropGlue7(option);
-																					let option2: Option<Loud> = some({ 0: "option replace old" } satisfies Loud);
+																					let option2: OptionType<Loud> = some({ 0: "option replace old" } satisfies Loud);
 																					{
 																						let unwound43 = false;
 																						try {
 																							dropGlue7(Option.replace(ref(() => {
 																								return option2;
-																							}, (value6: Option<Loud>) => {
+																							}, (value6: OptionType<Loud>) => {
 																								option2 = value6;
 																							}), { 0: "option replace new" } satisfies Loud));
 																							mark("option replace");
 																							dropGlue7(Option.take(ref(() => {
 																								return option2;
-																							}, (value7: Option<Loud>) => {
+																							}, (value7: OptionType<Loud>) => {
 																								option2 = value7;
 																							})));
 																							mark("option take");
@@ -4531,20 +4531,20 @@ function keyed(): undefined {
 																											Mem.swapObjects(left2, right);
 																											dropGlue2(Mem.replaceObject(left2, { 0: "mem replacement" } satisfies Loud));
 																											mark("mem moves");
-																											const shared: Rc<number> = Rc.new(7);
+																											const shared: RcType<number> = Rc.new(7);
 																											{
 																												let unwound40 = false;
 																												try {
 																													const s30: unknown = Vec.new() satisfies unknown;
-																													const held15: Rc<number> = Rc.Clone<number>().clone(shared);
-																													let s28!: Rc<number>;
-																													let s29!: Rc<number>;
+																													const held15: RcType<number> = Rc.Clone<number>().clone(shared);
+																													let s28!: RcType<number>;
+																													let s29!: RcType<number>;
 																													let live24 = true;
 																													{
 																														let unwound38 = false;
 																														try {
-																															const held14: Rc<number> = Rc.Clone<number>().clone(shared);
-																															let s27!: Rc<number>;
+																															const held14: RcType<number> = Rc.Clone<number>().clone(shared);
+																															let s27!: RcType<number>;
 																															let live23 = true;
 																															{
 																																let unwound37 = false;
@@ -4586,11 +4586,11 @@ function keyed(): undefined {
 																															}
 																														}
 																													}
-																													let counts: Rc<number>[] = Vec.made([
+																													let counts: RcType<number>[] = Vec.made([
 																														held15,
 																														s28,
 																														s29
-																													] satisfies Rc<number>[], {
+																													] satisfies RcType<number>[], {
 																														size: 8,
 																														align: 8,
 																														niche: {
@@ -4892,7 +4892,7 @@ export function panicCaseArrayMap(): undefined {
 				s3
 			] satisfies Loud[];
 			let s4!: {
-				"call"(arg0: Loud, caller0?: Location, traitCaller?: Location): Loud;
+				"call"(arg0: Loud, caller0?: LocationType, traitCaller?: LocationType): Loud;
 			}["call"];
 			let live3 = true;
 			{
@@ -4970,7 +4970,7 @@ export function panicCaseMinByKey(): undefined {
 			const held2: Loud = { 0: "left" } satisfies Loud;
 			let s2!: Loud;
 			let s3!: Remade<{
-				"call"(arg0: Loud, caller0?: Location, traitCaller?: Location): Loud;
+				"call"(arg0: Loud, caller0?: LocationType, traitCaller?: LocationType): Loud;
 			}["call"]>;
 			let live3 = true;
 			{
@@ -4978,14 +4978,14 @@ export function panicCaseMinByKey(): undefined {
 				try {
 					const held: Loud = { 0: "right" } satisfies Loud;
 					let s!: Remade<{
-						"call"(arg0: Loud, caller0?: Location, traitCaller?: Location): Loud;
+						"call"(arg0: Loud, caller0?: LocationType, traitCaller?: LocationType): Loud;
 					}["call"]>;
 					let live2 = true;
 					{
 						let unwound2 = false;
 						try {
 							let v!: Remade<{
-								"call"(arg0: Loud, caller0?: Location, traitCaller?: Location): Loud;
+								"call"(arg0: Loud, caller0?: LocationType, traitCaller?: LocationType): Loud;
 							}["call"]>;
 							const capture: Loud = { 0: "panicking choice closure" } satisfies Loud;
 							let live = true;
@@ -4994,7 +4994,7 @@ export function panicCaseMinByKey(): undefined {
 								try {
 									live = false;
 									const make = (capture2: Loud): Remade<{
-										"call"(arg0: Loud, caller0?: Location, traitCaller?: Location): Loud;
+										"call"(arg0: Loud, caller0?: LocationType, traitCaller?: LocationType): Loud;
 									}["call"]> => {
 										let owned = true;
 										return Closure.remade(Closure.owning((value: Loud): Loud => {
@@ -5013,7 +5013,7 @@ export function panicCaseMinByKey(): undefined {
 												dropGlue2(capture2);
 											}
 										}), (): Remade<{
-											"call"(arg0: Loud, caller0?: Location, traitCaller?: Location): Loud;
+											"call"(arg0: Loud, caller0?: LocationType, traitCaller?: LocationType): Loud;
 										}["call"]> => {
 											const made: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue2], Location.stdAt(stdSite0)).clone([capture2]);
 											return make(made[0]);
@@ -5074,7 +5074,7 @@ export function panicCaseMinByKey(): undefined {
 				}
 			}
 			const closure: Remade<{
-				"call"(arg0: Loud, caller0?: Location, traitCaller?: Location): Loud;
+				"call"(arg0: Loud, caller0?: LocationType, traitCaller?: LocationType): Loud;
 			}["call"]> = s3;
 			let v2!: Loud;
 			{
@@ -5121,7 +5121,7 @@ export function panicCaseMaxBy(): undefined {
 			const held2: Loud = { 0: "left" } satisfies Loud;
 			let s2!: Loud;
 			let s3!: {
-				"call"(arg0: Loud, arg1: Loud, caller0?: Location, traitCaller?: Location): OrderingType;
+				"call"(arg0: Loud, arg1: Loud, caller0?: LocationType, traitCaller?: LocationType): OrderingType;
 			}["call"];
 			let live2 = true;
 			{
@@ -5129,7 +5129,7 @@ export function panicCaseMaxBy(): undefined {
 				try {
 					const held: Loud = { 0: "right" } satisfies Loud;
 					let s!: {
-						"call"(arg0: Loud, arg1: Loud, caller0?: Location, traitCaller?: Location): OrderingType;
+						"call"(arg0: Loud, arg1: Loud, caller0?: LocationType, traitCaller?: LocationType): OrderingType;
 					}["call"];
 					let live = true;
 					{
@@ -5202,7 +5202,7 @@ export function panicCaseMinBy(): undefined {
 			const held2: Loud = { 0: "left" } satisfies Loud;
 			let s2!: Loud;
 			let s3!: {
-				"call"(arg0: Loud, arg1: Loud, caller0?: Location, traitCaller?: Location): OrderingType;
+				"call"(arg0: Loud, arg1: Loud, caller0?: LocationType, traitCaller?: LocationType): OrderingType;
 			}["call"];
 			let live2 = true;
 			{
@@ -5210,7 +5210,7 @@ export function panicCaseMinBy(): undefined {
 				try {
 					const held: Loud = { 0: "right" } satisfies Loud;
 					let s!: {
-						"call"(arg0: Loud, arg1: Loud, caller0?: Location, traitCaller?: Location): OrderingType;
+						"call"(arg0: Loud, arg1: Loud, caller0?: LocationType, traitCaller?: LocationType): OrderingType;
 					}["call"];
 					let live = true;
 					{
@@ -5283,7 +5283,7 @@ export function panicCaseMaxByKey(): undefined {
 			const held2: Loud = { 0: "left" } satisfies Loud;
 			let s2!: Loud;
 			let s3!: {
-				"call"(arg0: Loud, caller0?: Location, traitCaller?: Location): Loud;
+				"call"(arg0: Loud, caller0?: LocationType, traitCaller?: LocationType): Loud;
 			}["call"];
 			let live2 = true;
 			{
@@ -5291,7 +5291,7 @@ export function panicCaseMaxByKey(): undefined {
 				try {
 					const held: Loud = { 0: "right" } satisfies Loud;
 					let s!: {
-						"call"(arg0: Loud, caller0?: Location, traitCaller?: Location): Loud;
+						"call"(arg0: Loud, caller0?: LocationType, traitCaller?: LocationType): Loud;
 					}["call"];
 					let live = true;
 					{
@@ -5374,7 +5374,7 @@ export function panicCaseIteratorClosure(): undefined {
 			tmp = t;
 			const s: Countdown = t;
 			let v!: Remade<{
-				"call"(arg0: number, caller0?: Location, traitCaller?: Location): boolean;
+				"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): boolean;
 			}["call"]>;
 			const capture: Loud = { 0: "panicking closure" } satisfies Loud;
 			let live = true;
@@ -5383,7 +5383,7 @@ export function panicCaseIteratorClosure(): undefined {
 				try {
 					live = false;
 					const make = (capture2: Loud): Remade<{
-						"call"(arg0: number, caller0?: Location, traitCaller?: Location): boolean;
+						"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): boolean;
 					}["call"]> => {
 						let owned = true;
 						return Closure.remade(Closure.owning((value: number): boolean => {
@@ -5396,7 +5396,7 @@ export function panicCaseIteratorClosure(): undefined {
 								dropGlue2(capture2);
 							}
 						}), (): Remade<{
-							"call"(arg0: number, caller0?: Location, traitCaller?: Location): boolean;
+							"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): boolean;
 						}["call"]> => {
 							const made: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue2], Location.stdAt(stdSite0)).clone([capture2]);
 							return make(made[0]);
@@ -5420,7 +5420,7 @@ export function panicCaseIteratorClosure(): undefined {
 				}
 			}
 			const closure: Remade<{
-				"call"(arg0: number, caller0?: Location, traitCaller?: Location): boolean;
+				"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): boolean;
 			}["call"]> = v;
 			let v2!: boolean;
 			{
@@ -5459,24 +5459,24 @@ export function panicCaseIteratorClosure(): undefined {
 	}
 	return;
 }
-export const impl1 = { next: (arg0: Countdown | Ref<Countdown>) => {
+export const impl1 = { next: (arg0: Countdown | Ref<Countdown>): OptionType<number> => {
 	return next(deref(arg0));
 } };
 export const impl3 = {
-	intoIter: (arg0: Two) => {
+	intoIter: (arg0: Two): Countdown => {
 		return intoIter(arg0);
 	},
 	IntoIter_drop: dropGlue4,
 	intoIter_0: impl1
 };
 const pointed$[crate]_88237: {
-	"call"(arg0: Loud, arg1: Loud, caller0?: Location, traitCaller?: Location): OrderingType;
+	"call"(arg0: Loud, arg1: Loud, caller0?: LocationType, traitCaller?: LocationType): OrderingType;
 }["call"] = (argument0_: Loud, argument1_: Loud): OrderingType => {
 	return cmp(argument0_, argument1_);
 };
 Island.registerValue("[crate]:88237", pointed$[crate]_88237);
 const pointed$[crate]_88248: {
-	"call"(arg0: Loud, arg1: Loud, caller0?: Location, traitCaller?: Location): OrderingType;
+	"call"(arg0: Loud, arg1: Loud, caller0?: LocationType, traitCaller?: LocationType): OrderingType;
 }["call"] = (argument0_2: Loud, argument1_2: Loud): OrderingType => {
 	return cmp(argument0_2, argument1_2);
 };

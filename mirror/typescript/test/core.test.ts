@@ -16,7 +16,7 @@ import {
 	ready as readyFuture,
 } from "../src/future/future.ts";
 import { Formatter, toString as toStringFormatter } from "../src/fmt/fmt.ts";
-import { ExitCode, Process, Option, Result, Str, Closure, RefRecord, I32 } from "../src/index.ts";
+import { ExitCode, Process, Option, Result, Str, Closure, RefRecord, I32, type ResultType } from "../src/index.ts";
 
 describe("Closure", () => {
 	it("drops what a closure owns once, through whoever holds it", () => {
@@ -43,7 +43,7 @@ describe("core runtime contracts", () => {
 			steps.push("unit");
 			return undefined;
 		})).toThrow("the process ended with 0");
-		expect(() => Process.runReporting((): Result<undefined, number> => {
+		expect(() => Process.runReporting((): ResultType<undefined, number> => {
 			steps.push("result");
 			return ok(undefined);
 		}, Process.reportResult(Process.reportUnit, I32.Debug))).toThrow("the process ended with 0");

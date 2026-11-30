@@ -11,10 +11,10 @@ import { defaultReadVectored, defaultWriteAllVectored, defaultWriteVectored } fr
 import { defaultWriteAll, defaultWriteFmt, type IoWriteRecord } from "../io/write.ts";
 import type { Debug } from "../lang/traits.ts";
 import { Debug as DebugI32 } from "../num/integer/namespaces/i32.ts";
-import type { Option } from "../option/index.ts";
+import type { Option } from "../option/option.ts";
 import { DebugOsStr } from "../path/display.ts";
 import { OS_BYTES } from "../path/os-str.ts";
-import type { Result } from "../result/index.ts";
+import type { Result } from "../result/result.ts";
 import { err, ok } from "../result/result.ts";
 import { DebugSystemTime, SystemTime } from "../time/points.ts";
 import { arrayOf, length, type MutSlice, set, type Slice } from "../vec/indexing.ts";

@@ -1,7 +1,7 @@
 // Searching Rust's B-tree (`btree::search`): each node is searched from its first key, the key
 // sought compared with each stored key in turn, until one is not smaller.
 
-import type { Ordering } from "../../../cmp/index.ts";
+import type { Ordering } from "../../../cmp/cmp.ts";
 import { type Handle, type Node, at, child, len } from "./node.ts";
 
 /** How a key sought compares with a stored one: `compare(sought, stored)`. */

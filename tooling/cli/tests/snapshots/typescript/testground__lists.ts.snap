@@ -1,21 +1,21 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
 import { I32, U8, U32, Usize, IntegerCrossing, Bool, Char, Str, RustString, Fmt, print, Vec, Mem, unwinding, Option, Tuple, RefRecord, Ordering, Discriminant, LinkedList, Iter, IterDebug, Location, Hasher, DefaultHasher } from "@rydshift/mirror";
-import type { Result, Arguments, Argument, Ref, Formatter, OrderingType, FmtError, ArrayIter } from "@rydshift/mirror";
+import type { OptionType, ResultType, Arguments, Argument, Ref, FormatterType, OrderingType, FmtErrorType, LinkedListType, RustStringType, HasherType, DefaultHasherType, ArrayIter, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/testground/src/lists.rs", 40, 9);
 const panicSite1 = Location.at("tooling/testground/src/lists.rs", 55, 9);
 const panicSite2 = Location.at("tooling/testground/src/lists.rs", 58, 46);
 function dropGlue1(value: Loud): void {
 	drop(value);
 }
-function dropGlue0(value: Option<Loud>): void {
+function dropGlue0(value: OptionType<Loud>): void {
 	if (value !== null) {
 		dropGlue1(value);
 	}
 }
-function dropGlue2(value: LinkedList<Loud>): void {
+function dropGlue2(value: LinkedListType<Loud>): void {
 	Vec.dropEach(value, (element) => {
 		dropGlue1(element);
 	});
@@ -26,7 +26,7 @@ type Loud = {
 export function clone(self: Loud): Loud {
 	return { 0: RefRecord.cloneShared<string>().clone(self[0]) } satisfies Loud;
 }
-export function fmt(self: Loud, f: Formatter): Result<undefined, FmtError> {
+export function fmt(self: Loud, f: FormatterType): ResultType<undefined, FmtErrorType> {
 	return Fmt.debugTupleFieldsFinish(f, "Loud", [self[0]], [Str.Debug]);
 }
 export function eq(self: Loud, other: Loud): boolean {
@@ -57,24 +57,24 @@ export function drop(self: Loud): undefined {
 	return;
 }
 function hashed<T>(value: T, dictionary1: {
-	"hash"(value: T, right: Hasher): undefined;
+	"hash"(value: T, right: HasherType): undefined;
 }, drop0?: (value: T) => void): bigint {
-	let hasher: DefaultHasher = DefaultHasher.new();
+	let hasher: DefaultHasherType = DefaultHasher.new();
 	dictionary1.hash(value, hasher);
 	return Hasher.finish(hasher);
 }
 function methods(): undefined {
-	let list: LinkedList<number> = LinkedList.new() satisfies LinkedList<number>;
+	let list: LinkedListType<number> = LinkedList.new() satisfies LinkedListType<number>;
 	LinkedList.pushBack(list, 2);
 	LinkedList.pushBack(list, 3);
 	LinkedList.pushFront(list, 1);
 	let v!: Arguments;
-	const args: [number | bigint, Option<number>, Option<number>, LinkedList<number>] = [
+	const args: [number | bigint, OptionType<number>, OptionType<number>, LinkedListType<number>] = [
 		IntegerCrossing.wideHybrid(LinkedList.len(list)),
 		LinkedList.front(list),
 		LinkedList.back(list),
 		list
-	] satisfies [number | bigint, Option<number>, Option<number>, LinkedList<number>];
+	] satisfies [number | bigint, OptionType<number>, OptionType<number>, LinkedListType<number>];
 	const args2: Argument[] = [
 		Fmt.arg(args[3], LinkedList.Debug(U32.Debug).fmt),
 		Fmt.arg(args[0], Usize.Display.fmt),
@@ -135,17 +135,17 @@ function methods(): undefined {
 	]);
 	print(v);
 	let front!: Ref<number>;
-	let patternValue: Option<Ref<number>> = LinkedList.frontMut(list);
+	let patternValue: OptionType<Ref<number>> = LinkedList.frontMut(list);
 	if (true && patternValue !== null && (front = patternValue, true)) {
 		front.v = 10;
 	}
 	let back!: Ref<number>;
-	let patternValue2: Option<Ref<number>> = LinkedList.backMut(list);
+	let patternValue2: OptionType<Ref<number>> = LinkedList.backMut(list);
 	if (true && patternValue2 !== null && (back = patternValue2, true)) {
 		back.v = U32.add(back.v, 30, panicSite0);
 	}
 	let v2!: Arguments;
-	const args3: [boolean, boolean, LinkedList<number>] = [
+	const args3: [boolean, boolean, LinkedListType<number>] = [
 		LinkedList.contains(list, 2, {
 			...U32.PartialEq,
 			isEq: true
@@ -155,7 +155,7 @@ function methods(): undefined {
 			isEq: true
 		}),
 		list
-	] satisfies [boolean, boolean, LinkedList<number>];
+	] satisfies [boolean, boolean, LinkedListType<number>];
 	const args4: Argument[] = [
 		Fmt.arg(args3[2], LinkedList.Debug(U32.Debug).fmt),
 		Fmt.arg(args3[0], Bool.Display.fmt),
@@ -202,14 +202,14 @@ function methods(): undefined {
 		}
 	]);
 	print(v2);
-	let other: LinkedList<number> = Iter.collectLinkedList(Vec.intoIter<number>([7, 8] satisfies number[], void 0, "positional"));
+	let other: LinkedListType<number> = Iter.collectLinkedList(Vec.intoIter<number>([7, 8] satisfies number[], void 0, "positional"));
 	LinkedList.append(list, other);
 	let v3!: Arguments;
-	const args5: [boolean, LinkedList<number>, LinkedList<number>] = [
+	const args5: [boolean, LinkedListType<number>, LinkedListType<number>] = [
 		LinkedList.isEmpty(other),
 		list,
 		other
-	] satisfies [boolean, LinkedList<number>, LinkedList<number>];
+	] satisfies [boolean, LinkedListType<number>, LinkedListType<number>];
 	const args6: Argument[] = [
 		Fmt.arg(args5[1], LinkedList.Debug(U32.Debug).fmt),
 		Fmt.arg(args5[2], LinkedList.Debug(U32.Debug).fmt),
@@ -256,9 +256,9 @@ function methods(): undefined {
 		}
 	]);
 	print(v3);
-	const tail: LinkedList<number> = LinkedList.splitOff(list, IntegerCrossing.narrowHybrid(2));
+	const tail: LinkedListType<number> = LinkedList.splitOff(list, IntegerCrossing.narrowHybrid(2));
 	let v4!: Arguments;
-	const args7: [LinkedList<number>, LinkedList<number>] = [list, tail] satisfies [LinkedList<number>, LinkedList<number>];
+	const args7: [LinkedListType<number>, LinkedListType<number>] = [list, tail] satisfies [LinkedListType<number>, LinkedListType<number>];
 	const args8: Argument[] = [Fmt.arg(args7[0], LinkedList.Debug(U32.Debug).fmt), Fmt.arg(args7[1], LinkedList.Debug(U32.Debug).fmt)] satisfies Argument[];
 	v4 = Fmt.compose([
 		"",
@@ -286,16 +286,16 @@ function methods(): undefined {
 		debugHex: null
 	}]);
 	print(v4);
-	let front2!: Option<number>;
-	let back2!: Option<number>;
-	let patternValue3: [Option<number>, Option<number>] = [LinkedList.popFront(list), LinkedList.popBack(list)] satisfies [Option<number>, Option<number>];
+	let front2!: OptionType<number>;
+	let back2!: OptionType<number>;
+	let patternValue3: [OptionType<number>, OptionType<number>] = [LinkedList.popFront(list), LinkedList.popBack(list)] satisfies [OptionType<number>, OptionType<number>];
 	true && (front2 = patternValue3[0], true) && (back2 = patternValue3[1], true);
 	let v5!: Arguments;
-	const args9: [Option<number>, Option<number>, LinkedList<number>] = [
+	const args9: [OptionType<number>, OptionType<number>, LinkedListType<number>] = [
 		front2,
 		back2,
 		list
-	] satisfies [Option<number>, Option<number>, LinkedList<number>];
+	] satisfies [OptionType<number>, OptionType<number>, LinkedListType<number>];
 	const args10: Argument[] = [
 		Fmt.arg(args9[0], Option.Debug(U32.Debug).fmt),
 		Fmt.arg(args9[1], Option.Debug(U32.Debug).fmt),
@@ -343,7 +343,7 @@ function methods(): undefined {
 	]);
 	print(v5);
 	let v6!: Arguments;
-	const args11: [Option<number>] = [LinkedList.popBack(list)] satisfies [Option<number>];
+	const args11: [OptionType<number>] = [LinkedList.popBack(list)] satisfies [OptionType<number>];
 	const args12: Argument[] = [Fmt.arg(args11[0], Option.Debug(U32.Debug).fmt)] satisfies Argument[];
 	v6 = Fmt.compose(["", "\n"], args12, [{
 		arg: 0,
@@ -364,7 +364,7 @@ function methods(): undefined {
 	] satisfies number[]);
 	LinkedList.extend(list, Iter.cloned(Iter.from([7] satisfies number[]), U32.Clone));
 	let v7!: Arguments;
-	const args13: [LinkedList<number>] = [list] satisfies [LinkedList<number>];
+	const args13: [LinkedListType<number>] = [list] satisfies [LinkedListType<number>];
 	const args14: Argument[] = [Fmt.arg(args13[0], LinkedList.Debug(U32.Debug).fmt)] satisfies Argument[];
 	v7 = Fmt.compose(["", "\n"], args14, [{
 		arg: 0,
@@ -432,7 +432,7 @@ function methods(): undefined {
 		return value3.v !== 10;
 	});
 	let v10!: Arguments;
-	const args19: [LinkedList<number>] = [list] satisfies [LinkedList<number>];
+	const args19: [LinkedListType<number>] = [list] satisfies [LinkedListType<number>];
 	const args20: Argument[] = [Fmt.arg(args19[0], LinkedList.Debug(U32.Debug).fmt)] satisfies Argument[];
 	v10 = Fmt.compose(["", "\n"], args20, [{
 		arg: 0,
@@ -463,7 +463,7 @@ function methods(): undefined {
 	print(v11);
 	LinkedList.clear(list);
 	let v12!: Arguments;
-	const args23: [number | bigint, LinkedList<number>] = [IntegerCrossing.wideHybrid(LinkedList.len(list)), list] satisfies [number | bigint, LinkedList<number>];
+	const args23: [number | bigint, LinkedListType<number>] = [IntegerCrossing.wideHybrid(LinkedList.len(list)), list] satisfies [number | bigint, LinkedListType<number>];
 	const args24: Argument[] = [Fmt.arg(args23[1], LinkedList.Debug(U32.Debug).fmt), Fmt.arg(args23[0], Usize.Display.fmt)] satisfies Argument[];
 	v12 = Fmt.compose([
 		"",
@@ -494,10 +494,10 @@ function methods(): undefined {
 	return;
 }
 function iterators(): undefined {
-	const list: LinkedList<string> = Iter.collectLinkedList(Str.chars("abcd"));
+	const list: LinkedListType<string> = Iter.collectLinkedList(Str.chars("abcd"));
 	let iter: ArrayIter<string> = LinkedList.iter(list);
 	let v!: Arguments;
-	const args: [Option<string>] = [Iter.next(iter)] satisfies [Option<string>];
+	const args: [OptionType<string>] = [Iter.next(iter)] satisfies [OptionType<string>];
 	const args2: Argument[] = [Fmt.arg(args[0], Option.Debug(Char.Debug).fmt)] satisfies Argument[];
 	v = Fmt.compose(["", "\n"], args2, [{
 		arg: 0,
@@ -512,14 +512,14 @@ function iterators(): undefined {
 	}]);
 	print(v);
 	let v2!: Arguments;
-	const args3: [[number | bigint, Option<number | bigint>], ArrayIter<string>] = [IntegerCrossing.pair(Iter.sizeHint(iter), (crossed) => {
+	const args3: [[number | bigint, OptionType<number | bigint>], ArrayIter<string>] = [IntegerCrossing.pair(Iter.sizeHint(iter), (crossed) => {
 		return IntegerCrossing.wideHybrid(crossed);
 	}, (crossed2) => {
 		return Option.map(crossed2, (crossed3) => {
 			return IntegerCrossing.wideHybrid(crossed3);
 		});
-	}), iter] satisfies [[number | bigint, Option<number | bigint>], ArrayIter<string>];
-	const args4: Argument[] = [Fmt.arg(args3[1], IterDebug.listIter(Char.Debug).fmt), Fmt.arg(args3[0], Tuple.Debug<[number | bigint, Option<number | bigint>]>([Usize.Debug, Option.Debug(Usize.Debug)]).fmt)] satisfies Argument[];
+	}), iter] satisfies [[number | bigint, OptionType<number | bigint>], ArrayIter<string>];
+	const args4: Argument[] = [Fmt.arg(args3[1], IterDebug.listIter(Char.Debug).fmt), Fmt.arg(args3[0], Tuple.Debug<[number | bigint, OptionType<number | bigint>]>([Usize.Debug, Option.Debug(Usize.Debug)]).fmt)] satisfies Argument[];
 	v2 = Fmt.compose([
 		"",
 		" ",
@@ -546,9 +546,9 @@ function iterators(): undefined {
 		debugHex: null
 	}]);
 	print(v2);
-	const back: Option<string> = Iter.nextBack(iter);
+	const back: OptionType<string> = Iter.nextBack(iter);
 	let v3!: Arguments;
-	const args5: [Option<string>, ArrayIter<string>] = [back, iter] satisfies [Option<string>, ArrayIter<string>];
+	const args5: [OptionType<string>, ArrayIter<string>] = [back, iter] satisfies [OptionType<string>, ArrayIter<string>];
 	const args6: Argument[] = [Fmt.arg(args5[0], Option.Debug(Char.Debug).fmt), Fmt.arg(args5[1], IterDebug.listIter(Char.Debug).fmt)] satisfies Argument[];
 	v3 = Fmt.compose([
 		"",
@@ -607,7 +607,7 @@ function iterators(): undefined {
 		debugHex: null
 	}]);
 	print(v4);
-	let changed: LinkedList<string> = LinkedList.Clone(Char.Clone).clone(list);
+	let changed: LinkedListType<string> = LinkedList.Clone(Char.Clone).clone(list);
 	let each: ArrayIter<Ref<string>> = LinkedList.iterMut(changed);
 	Iter.next(each);
 	let v5!: Arguments;
@@ -626,7 +626,7 @@ function iterators(): undefined {
 	}]);
 	print(v5);
 	let v6!: Arguments;
-	const args11: [RustString] = [RustString.collectChars(Iter.cloneArray<string>().clone(LinkedList.iter(list)))] satisfies [RustString];
+	const args11: [RustStringType] = [RustString.collectChars(Iter.cloneArray<string>().clone(LinkedList.iter(list)))] satisfies [RustStringType];
 	const args12: Argument[] = [Fmt.arg(args11[0], RustString.Debug.fmt)] satisfies Argument[];
 	v6 = Fmt.compose(["", "\n"], args12, [{
 		arg: 0,
@@ -643,18 +643,18 @@ function iterators(): undefined {
 	return;
 }
 function compared(): undefined {
-	const first: LinkedList<number> = Iter.collectLinkedList(Vec.intoIter<number>([
+	const first: LinkedListType<number> = Iter.collectLinkedList(Vec.intoIter<number>([
 		1,
 		2,
 		3
 	] satisfies number[], void 0, "positional"));
-	const second: LinkedList<number> = Iter.collectLinkedList(Vec.intoIter<number>([
+	const second: LinkedListType<number> = Iter.collectLinkedList(Vec.intoIter<number>([
 		1,
 		2,
 		4
 	] satisfies number[], void 0, "positional"));
 	let v!: Arguments;
-	const args: [boolean, OrderingType, Option<OrderingType>] = [
+	const args: [boolean, OrderingType, OptionType<OrderingType>] = [
 		{
 			...LinkedList.PartialEq({
 				...I32.PartialEq,
@@ -664,7 +664,7 @@ function compared(): undefined {
 		}.eq(first, second),
 		LinkedList.Ord(I32.Ord).cmp(first, second),
 		LinkedList.PartialOrd(I32.PartialOrd).partialCmp(first, second)
-	] satisfies [boolean, OrderingType, Option<OrderingType>];
+	] satisfies [boolean, OrderingType, OptionType<OrderingType>];
 	const args2: Argument[] = [
 		Fmt.arg(args[0], Bool.Display.fmt),
 		Fmt.arg(args[1], Ordering.Debug.fmt),
@@ -712,7 +712,7 @@ function compared(): undefined {
 	]);
 	print(v);
 	let v2!: Arguments;
-	const args3: [boolean] = [hashed<LinkedList<number>>(first, LinkedList.Hash(I32.Hash)) === hashed<LinkedList<number>>(LinkedList.Clone(I32.Clone).clone(first), LinkedList.Hash(I32.Hash))] satisfies [boolean];
+	const args3: [boolean] = [hashed<LinkedListType<number>>(first, LinkedList.Hash(I32.Hash)) === hashed<LinkedListType<number>>(LinkedList.Clone(I32.Clone).clone(first), LinkedList.Hash(I32.Hash))] satisfies [boolean];
 	const args4: Argument[] = [Fmt.arg(args3[0], Bool.Display.fmt)] satisfies Argument[];
 	v2 = Fmt.compose(["", "\n"], args4, [{
 		arg: 0,
@@ -726,7 +726,7 @@ function compared(): undefined {
 		debugHex: null
 	}]);
 	print(v2);
-	let target: LinkedList<number> = Iter.collectLinkedList(Vec.intoIter<number>([
+	let target: LinkedListType<number> = Iter.collectLinkedList(Vec.intoIter<number>([
 		9,
 		9,
 		9,
@@ -735,9 +735,9 @@ function compared(): undefined {
 	const cloneTarget = target;
 	const cloneSource = first;
 	const cloneRecord: {
-		readonly clone: (value: LinkedList<number>, at?: Location) => LinkedList<number>;
+		readonly clone: (value: LinkedListType<number>, at?: LocationType) => LinkedListType<number>;
 	} & {
-		"cloneFrom"?(target: LinkedList<number>, source: LinkedList<number>, at?: Location): undefined;
+		"cloneFrom"?(target: LinkedListType<number>, source: LinkedListType<number>, at?: LocationType): undefined;
 	} = LinkedList.Clone(I32.Clone);
 	const cloneFrom = cloneRecord.cloneFrom;
 	if (cloneFrom !== void 0) {
@@ -746,7 +746,7 @@ function compared(): undefined {
 		Mem.replaceObject(cloneTarget, cloneRecord.clone(cloneSource));
 	}
 	let v3!: Arguments;
-	const args5: [LinkedList<number>] = [target] satisfies [LinkedList<number>];
+	const args5: [LinkedListType<number>] = [target] satisfies [LinkedListType<number>];
 	const args6: Argument[] = [Fmt.arg(args5[0], LinkedList.Debug(I32.Debug).fmt)] satisfies Argument[];
 	v3 = Fmt.compose(["", "\n"], args6, [{
 		arg: 0,
@@ -761,7 +761,7 @@ function compared(): undefined {
 	}]);
 	print(v3);
 	let v4!: Arguments;
-	const args7: [LinkedList<number>] = [LinkedList.Default<number>().default() satisfies LinkedList<number>] satisfies [LinkedList<number>];
+	const args7: [LinkedListType<number>] = [LinkedList.Default<number>().default() satisfies LinkedListType<number>] satisfies [LinkedListType<number>];
 	const args8: Argument[] = [Fmt.arg(args7[0], LinkedList.Debug(U8.Debug).fmt)] satisfies Argument[];
 	v4 = Fmt.compose(["", "\n"], args8, [{
 		arg: 0,
@@ -778,7 +778,7 @@ function compared(): undefined {
 	return;
 }
 function dropped(): undefined {
-	let list: LinkedList<Loud> = LinkedList.new() satisfies LinkedList<Loud>;
+	let list: LinkedListType<Loud> = LinkedList.new() satisfies LinkedListType<Loud>;
 	let live = true;
 	{
 		let unwound3 = false;
@@ -786,13 +786,13 @@ function dropped(): undefined {
 			LinkedList.pushBack(list, { 0: "first" } satisfies Loud);
 			LinkedList.pushBack(list, { 0: "second" } satisfies Loud);
 			LinkedList.pushFront(list, { 0: "zeroth" } satisfies Loud);
-			const taken: Option<Loud> = LinkedList.popBack(list);
+			const taken: OptionType<Loud> = LinkedList.popBack(list);
 			let live2 = true;
 			{
 				let unwound2 = false;
 				try {
 					let v!: Arguments;
-					const args: [Option<Loud>] = [taken] satisfies [Option<Loud>];
+					const args: [OptionType<Loud>] = [taken] satisfies [OptionType<Loud>];
 					const args2: Argument[] = [Fmt.arg(args[0], Option.Debug(impl1).fmt)] satisfies Argument[];
 					v = Fmt.compose(["taken ", "\n"], args2, [{
 						arg: 0,
@@ -808,16 +808,16 @@ function dropped(): undefined {
 					print(v);
 					live2 = false;
 					dropGlue0(taken);
-					let copy: LinkedList<Loud> = LinkedList.Clone(impl0, dropGlue1).clone(list);
+					let copy: LinkedListType<Loud> = LinkedList.Clone(impl0, dropGlue1).clone(list);
 					{
 						let unwound = false;
 						try {
 							const cloneTarget = copy;
 							const cloneSource = list;
 							const cloneRecord: {
-								readonly clone: (value: LinkedList<Loud>, at?: Location) => LinkedList<Loud>;
+								readonly clone: (value: LinkedListType<Loud>, at?: LocationType) => LinkedListType<Loud>;
 							} & {
-								"cloneFrom"?(target: LinkedList<Loud>, source: LinkedList<Loud>, at?: Location): undefined;
+								"cloneFrom"?(target: LinkedListType<Loud>, source: LinkedListType<Loud>, at?: LocationType): undefined;
 							} = LinkedList.Clone(impl0, dropGlue1);
 							const cloneFrom = cloneRecord.cloneFrom;
 							if (cloneFrom !== void 0) {
@@ -897,21 +897,21 @@ export function main(): undefined {
 	return;
 }
 export function panicCaseSplitOffPastEnd(): undefined {
-	let list: LinkedList<number> = Iter.collectLinkedList(Vec.intoIter<number>([1, 2] satisfies number[], void 0, "positional"));
+	let list: LinkedListType<number> = Iter.collectLinkedList(Vec.intoIter<number>([1, 2] satisfies number[], void 0, "positional"));
 	LinkedList.splitOff(list, IntegerCrossing.narrowHybrid(3));
 	return;
 }
 export function panicCaseRemovePastEnd(): undefined {
-	let list: LinkedList<number> = Iter.collectLinkedList(Vec.intoIter<number>([1] satisfies number[], void 0, "positional"));
+	let list: LinkedListType<number> = Iter.collectLinkedList(Vec.intoIter<number>([1] satisfies number[], void 0, "positional"));
 	LinkedList.remove(list, IntegerCrossing.narrowHybrid(1));
 	return;
 }
-export const impl0 = { clone: (arg0: Loud, _at?: Location) => {
+export const impl0 = { clone: (arg0: Loud, _at?: LocationType): Loud => {
 	return clone(arg0);
 } };
-export const impl1 = { fmt: (arg0: Loud, arg1: Formatter) => {
+export const impl1 = { fmt: (arg0: Loud, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt(arg0, arg1);
 } };
-export const impl3 = { eq: (arg0: Loud, arg1: Loud, _at?: Location) => {
+export const impl3 = { eq: (arg0: Loud, arg1: Loud, _at?: LocationType): boolean => {
 	return eq(arg0, arg1);
 } };

@@ -3,7 +3,7 @@ source: tooling/cli/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
 import { I32, U8, U32, Usize, IntegerCrossing, Bool, Char, Str, Fmt, print, LocalKey, Island, Vec, Mem, Cmp, some, panicArguments, unwinding, Option, Result, Range, Cell, Discriminant, BinaryHeap, PeekMut, Iter, Location } from "@rydshift/mirror";
-import type { Arguments, Argument, Formatter, OrderingType, SliceMut, FmtError, ArrayIter } from "@rydshift/mirror";
+import type { OptionType, ResultType, Arguments, Argument, CellType, LocalKeyType, FormatterType, OrderingType, SliceMut, FmtErrorType, BinaryHeapType, PeekMutType, ArrayIter, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/testground/src/heaps.rs", 56, 13);
 const panicSite1 = Location.at("tooling/testground/src/heaps.rs", 60, 17);
 const panicSite2 = Location.at("tooling/testground/src/heaps.rs", 62, 29);
@@ -13,7 +13,7 @@ const panicSite5 = Location.at("tooling/testground/src/heaps.rs", 140, 30);
 function dropGlue0(value: Ranked): void {
 	drop(value);
 }
-function dropGlue1(value: BinaryHeap<Ranked>): void {
+function dropGlue1(value: BinaryHeapType<Ranked>): void {
 	Vec.dropEach(value, (element) => {
 		dropGlue0(element);
 	});
@@ -23,23 +23,23 @@ function dropGlue2(value: Ranked[]): void {
 		dropGlue0(element);
 	});
 }
-function dropGlue3(value: Option<Ranked>): void {
+function dropGlue3(value: OptionType<Ranked>): void {
 	if (value !== null) {
 		dropGlue0(value);
 	}
 }
-function dropGlue4(value: Option<PeekMut<Ranked>>): void {
+function dropGlue4(value: OptionType<PeekMutType<Ranked>>): void {
 	if (value !== null) {
 		PeekMut.drop(value);
 	}
 }
 var PANICKINGCell: {
-	v: LocalKey<Cell<Option<number>>>;
+	v: LocalKeyType<CellType<OptionType<number>>>;
 } | undefined;
-function PANICKING(): LocalKey<Cell<Option<number>>> {
+function PANICKING(): LocalKeyType<CellType<OptionType<number>>> {
 	if (PANICKINGCell === void 0) {
-		PANICKINGCell = { v: LocalKey.new((): Cell<Option<number>> => {
-			let v!: Cell<Option<number>>;
+		PANICKINGCell = { v: LocalKey.new((): CellType<OptionType<number>> => {
+			let v!: CellType<OptionType<number>>;
 			v = Cell.new(null);
 			return v;
 		}) };
@@ -47,12 +47,12 @@ function PANICKING(): LocalKey<Cell<Option<number>>> {
 	return PANICKINGCell.v;
 }
 var BUDGETCell: {
-	v: LocalKey<Cell<Option<number>>>;
+	v: LocalKeyType<CellType<OptionType<number>>>;
 } | undefined;
-function BUDGET(): LocalKey<Cell<Option<number>>> {
+function BUDGET(): LocalKeyType<CellType<OptionType<number>>> {
 	if (BUDGETCell === void 0) {
-		BUDGETCell = { v: LocalKey.new((): Cell<Option<number>> => {
-			let v!: Cell<Option<number>>;
+		BUDGETCell = { v: LocalKey.new((): CellType<OptionType<number>> => {
+			let v!: CellType<OptionType<number>>;
 			v = Cell.new(null);
 			return v;
 		}) };
@@ -63,7 +63,7 @@ type Ranked = {
 	0: number;
 	1: string;
 };
-export function fmt(self: Ranked, f: Formatter): Result<undefined, FmtError> {
+export function fmt(self: Ranked, f: FormatterType): ResultType<undefined, FmtErrorType> {
 	return Fmt.debugTupleFieldsFinish(f, "Ranked", [self[0], self[1]], [U32.Debug, Str.Debug]);
 }
 export function drop(self: Ranked): undefined {
@@ -101,7 +101,7 @@ export function drop(self: Ranked): undefined {
 export function eq(self: Ranked, other: Ranked): boolean {
 	return self[0] === other[0];
 }
-export function partialCmp(self: Ranked, other: Ranked): Option<OrderingType> {
+export function partialCmp(self: Ranked, other: Ranked): OptionType<OrderingType> {
 	return some(cmp(self, other));
 }
 export function le(self: Ranked, other: Ranked): boolean {
@@ -166,7 +166,7 @@ export function cmp(self: Ranked, other: Ranked): OrderingType {
 		debugHex: null
 	}]);
 	print(v);
-	const s: Option<number> = LocalKey.get(PANICKING());
+	const s: OptionType<number> = LocalKey.get(PANICKING());
 	const self2: Ranked = self;
 	const other2: Ranked = other;
 	if (Option.isSomeAnd(s, (rank: number): boolean => {
@@ -189,7 +189,7 @@ export function cmp(self: Ranked, other: Ranked): OrderingType {
 		panicArguments(v2, panicSite0);
 	}
 	let left!: number;
-	let patternValue: Option<number> = LocalKey.get(BUDGET());
+	let patternValue: OptionType<number> = LocalKey.get(BUDGET());
 	if (true && patternValue !== null && (left = patternValue, true)) {
 		if (left === 0) {
 			panicArguments(Fmt.compose(["out of comparisons"], [], []), panicSite1);
@@ -202,13 +202,13 @@ type Tagged = {
 	0: number;
 	1: string;
 };
-export function fmt2(self: Tagged, f: Formatter): Result<undefined, FmtError> {
+export function fmt2(self: Tagged, f: FormatterType): ResultType<undefined, FmtErrorType> {
 	return Fmt.debugTupleFieldsFinish(f, "Tagged", [self[0], self[1]], [U32.Debug, Char.Debug]);
 }
 export function eq2(self: Tagged, other: Tagged): boolean {
 	return self[0] === other[0];
 }
-export function partialCmp2(self: Tagged, other: Tagged): Option<OrderingType> {
+export function partialCmp2(self: Tagged, other: Tagged): OptionType<OrderingType> {
 	return some(cmp2(self, other));
 }
 export function cmp2(self: Tagged, other: Tagged): OrderingType {
@@ -236,7 +236,7 @@ function tagged(): Tagged[] {
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 }
-function heap(ranks2: [number, string][] | SliceMut<[number, string]>): BinaryHeap<Ranked> {
+function heap(ranks2: [number, string][] | SliceMut<[number, string]>): BinaryHeapType<Ranked> {
 	return Iter.collectBinaryHeap(Iter.map(Vec.iter(ranks2), (parameter: [number, string]): Ranked => {
 		let rank!: number;
 		let name!: string;
@@ -262,7 +262,7 @@ function heap(ranks2: [number, string][] | SliceMut<[number, string]>): BinaryHe
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, dropGlue0);
 }
-function ranks(heap2: BinaryHeap<Ranked>): number[] {
+function ranks(heap2: BinaryHeapType<Ranked>): number[] {
 	return Iter.collectVec(Iter.map(BinaryHeap.iter(heap2), (ranked: Ranked): number => {
 		return ranked[0];
 	}), void 0, {
@@ -286,7 +286,7 @@ function kSmallest(k: number | bigint, items: Ranked[]): Ranked[] {
 			{
 				let unwound7 = false;
 				try {
-					let heap2: BinaryHeap<Ranked> = Iter.collectBinaryHeap(Iter.take(Iter.byRef(Iter.byRef(iter)), IntegerCrossing.narrowHybrid(k)), impl4, {
+					let heap2: BinaryHeapType<Ranked> = Iter.collectBinaryHeap(Iter.take(Iter.byRef(Iter.byRef(iter)), IntegerCrossing.narrowHybrid(k)), impl4, {
 						size: 24,
 						align: 8,
 						niche: {
@@ -319,8 +319,8 @@ function kSmallest(k: number | bigint, items: Ranked[]): Ranked[] {
 												if (Option.isSomeAnd(BinaryHeap.peek(heap2), (greatest: Ranked): boolean => {
 													return Cmp.gt(impl4, greatest, item2);
 												})) {
-													let greatest2!: PeekMut<Ranked>;
-													let patternValue: Option<PeekMut<Ranked>> = BinaryHeap.peekMut(heap2);
+													let greatest2!: PeekMutType<Ranked>;
+													let patternValue: OptionType<PeekMutType<Ranked>> = BinaryHeap.peekMut(heap2);
 													if (true && patternValue !== null && (greatest2 = patternValue, true)) {
 														{
 															let unwound3 = false;
@@ -459,7 +459,7 @@ function kSmallest(k: number | bigint, items: Ranked[]): Ranked[] {
 	}
 }
 function order(): undefined {
-	const heap2: BinaryHeap<number> = BinaryHeap.from(Vec.made([
+	const heap2: BinaryHeapType<number> = BinaryHeap.from(Vec.made([
 		1,
 		5,
 		2,
@@ -484,7 +484,7 @@ function order(): undefined {
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
-	let collected: BinaryHeap<number> = Iter.collectBinaryHeap(Vec.intoIter<number>([
+	let collected: BinaryHeapType<number> = Iter.collectBinaryHeap(Vec.intoIter<number>([
 		7,
 		3,
 		9,
@@ -500,7 +500,7 @@ function order(): undefined {
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v!: Arguments;
-	const args: [BinaryHeap<number>, BinaryHeap<number>] = [heap2, collected] satisfies [BinaryHeap<number>, BinaryHeap<number>];
+	const args: [BinaryHeapType<number>, BinaryHeapType<number>] = [heap2, collected] satisfies [BinaryHeapType<number>, BinaryHeapType<number>];
 	const args2: Argument[] = [Fmt.arg(args[0], BinaryHeap.Debug(I32.Debug).fmt), Fmt.arg(args[1], BinaryHeap.Debug(U32.Debug).fmt)] satisfies Argument[];
 	v = Fmt.compose([
 		"",
@@ -531,7 +531,7 @@ function order(): undefined {
 	BinaryHeap.push(collected, 6);
 	BinaryHeap.push(collected, 10);
 	let v2!: Arguments;
-	const args3: [Option<number>, BinaryHeap<number>] = [BinaryHeap.pop(collected), collected] satisfies [Option<number>, BinaryHeap<number>];
+	const args3: [OptionType<number>, BinaryHeapType<number>] = [BinaryHeap.pop(collected), collected] satisfies [OptionType<number>, BinaryHeapType<number>];
 	const args4: Argument[] = [Fmt.arg(args3[1], BinaryHeap.Debug(U32.Debug).fmt), Fmt.arg(args3[0], Option.Debug(U32.Debug).fmt)] satisfies Argument[];
 	v2 = Fmt.compose([
 		"",
@@ -582,7 +582,7 @@ function order(): undefined {
 	BinaryHeap.retain(collected, (value: number): boolean => {
 		return U32.rem(value, 2, panicSite5) === 0;
 	});
-	let other: BinaryHeap<number> = BinaryHeap.from(Vec.made([
+	let other: BinaryHeapType<number> = BinaryHeap.from(Vec.made([
 		11,
 		0,
 		13
@@ -605,12 +605,12 @@ function order(): undefined {
 	});
 	BinaryHeap.append(collected, other);
 	let v3!: Arguments;
-	const args5: [Option<number>, number[], BinaryHeap<number>, BinaryHeap<number>] = [
+	const args5: [OptionType<number>, number[], BinaryHeapType<number>, BinaryHeapType<number>] = [
 		BinaryHeap.peek(collected),
 		BinaryHeap.intoVec(BinaryHeap.Clone(U32.Clone).clone(collected)),
 		collected,
 		other
-	] satisfies [Option<number>, number[], BinaryHeap<number>, BinaryHeap<number>];
+	] satisfies [OptionType<number>, number[], BinaryHeapType<number>, BinaryHeapType<number>];
 	const args6: Argument[] = [
 		Fmt.arg(args5[2], BinaryHeap.Debug(U32.Debug).fmt),
 		Fmt.arg(args5[3], BinaryHeap.Debug(U32.Debug).fmt),
@@ -685,7 +685,7 @@ function order(): undefined {
 		debugHex: null
 	}]);
 	print(v4);
-	const taggedHeap: BinaryHeap<Tagged> = BinaryHeap.from(tagged(), impl9, {
+	const taggedHeap: BinaryHeapType<Tagged> = BinaryHeap.from(tagged(), impl9, {
 		size: 8,
 		align: 4,
 		niche: {
@@ -701,7 +701,7 @@ function order(): undefined {
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v5!: Arguments;
-	const args9: [BinaryHeap<Tagged>] = [taggedHeap] satisfies [BinaryHeap<Tagged>];
+	const args9: [BinaryHeapType<Tagged>] = [taggedHeap] satisfies [BinaryHeapType<Tagged>];
 	const args10: Argument[] = [Fmt.arg(args9[0], BinaryHeap.Debug(impl6).fmt)] satisfies Argument[];
 	v5 = Fmt.compose(["", "\n"], args10, [{
 		arg: 0,
@@ -730,7 +730,7 @@ function order(): undefined {
 		debugHex: null
 	}]);
 	print(v6);
-	let popping: BinaryHeap<Tagged> = BinaryHeap.from(tagged(), impl9, {
+	let popping: BinaryHeapType<Tagged> = BinaryHeap.from(tagged(), impl9, {
 		size: 8,
 		align: 4,
 		niche: {
@@ -746,7 +746,7 @@ function order(): undefined {
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v7!: Arguments;
-	const args13: [string[]] = [Iter.collectVec(Iter.map(Iter.fromFn((): Option<Tagged> => {
+	const args13: [string[]] = [Iter.collectVec(Iter.map(Iter.fromFn((): OptionType<Tagged> => {
 		return BinaryHeap.pop(popping);
 	}), (tagged2: Tagged): string => {
 		return tagged2[1];
@@ -778,7 +778,7 @@ function order(): undefined {
 		debugHex: null
 	}]);
 	print(v7);
-	let ranked: BinaryHeap<Ranked> = BinaryHeap.new(impl4, {
+	let ranked: BinaryHeapType<Ranked> = BinaryHeap.new(impl4, {
 		size: 24,
 		align: 8,
 		niche: {
@@ -792,7 +792,7 @@ function order(): undefined {
 		name: "testground::heaps::Ranked",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	}) satisfies BinaryHeap<Ranked>;
+	}) satisfies BinaryHeapType<Ranked>;
 	{
 		let unwound5 = false;
 		try {
@@ -808,14 +808,14 @@ function order(): undefined {
 					1: "pushed"
 				} satisfies Ranked);
 			}
-			let tmp!: Option<Ranked> | undefined;
+			let tmp!: OptionType<Ranked> | undefined;
 			{
 				let unwound = false;
 				try {
 					let v8!: Arguments;
-					const t: Option<Ranked> = BinaryHeap.pop(ranked, dropGlue0);
+					const t: OptionType<Ranked> = BinaryHeap.pop(ranked, dropGlue0);
 					tmp = t;
-					const args15: [Option<Ranked>, BinaryHeap<Ranked>] = [t, ranked] satisfies [Option<Ranked>, BinaryHeap<Ranked>];
+					const args15: [OptionType<Ranked>, BinaryHeapType<Ranked>] = [t, ranked] satisfies [OptionType<Ranked>, BinaryHeapType<Ranked>];
 					const args16: Argument[] = [Fmt.arg(args15[0], Option.Debug(impl0).fmt), Fmt.arg(args15[1], BinaryHeap.Debug(impl0).fmt)] satisfies Argument[];
 					v8 = Fmt.compose([
 						"",
@@ -1169,7 +1169,7 @@ function guards(): undefined {
 			print(v);
 			live5 = false;
 			dropGlue2(smallest);
-			let changed: BinaryHeap<Ranked> = heap([
+			let changed: BinaryHeapType<Ranked> = heap([
 				[4, "w"] satisfies [number, string],
 				[9, "x"] satisfies [number, string],
 				[7, "y"] satisfies [number, string],
@@ -1179,8 +1179,8 @@ function guards(): undefined {
 			{
 				let unwound17 = false;
 				try {
-					let greatest!: PeekMut<Ranked>;
-					let patternValue: Option<PeekMut<Ranked>> = BinaryHeap.peekMut(changed);
+					let greatest!: PeekMutType<Ranked>;
+					let patternValue: OptionType<PeekMutType<Ranked>> = BinaryHeap.peekMut(changed);
 					if (true && patternValue !== null && (greatest = patternValue, true)) {
 						{
 							let unwound5 = false;
@@ -1214,8 +1214,8 @@ function guards(): undefined {
 						debugHex: null
 					}]);
 					print(v2);
-					let greatest2!: PeekMut<Ranked>;
-					let patternValue2: Option<PeekMut<Ranked>> = BinaryHeap.peekMut(changed);
+					let greatest2!: PeekMutType<Ranked>;
+					let patternValue2: OptionType<PeekMutType<Ranked>> = BinaryHeap.peekMut(changed);
 					if (true && patternValue2 !== null && (greatest2 = patternValue2, true)) {
 						{
 							let unwound6 = false;
@@ -1263,9 +1263,9 @@ function guards(): undefined {
 						debugHex: null
 					}]);
 					print(v4);
-					let greatest3!: PeekMut<Ranked>;
+					let greatest3!: PeekMutType<Ranked>;
 					let live7 = false;
-					let patternValue3: Option<PeekMut<Ranked>> = BinaryHeap.peekMut(changed);
+					let patternValue3: OptionType<PeekMutType<Ranked>> = BinaryHeap.peekMut(changed);
 					if (true && patternValue3 !== null && (greatest3 = patternValue3, live7 = true, true)) {
 						{
 							let unwound8 = false;
@@ -1334,15 +1334,15 @@ function guards(): undefined {
 							}
 						}
 					}
-					let tmp!: Option<PeekMut<Ranked>> | undefined;
+					let tmp!: OptionType<PeekMutType<Ranked>> | undefined;
 					{
 						let unwound9 = false;
 						try {
 							let v6!: Arguments;
 							const s12: number[] = ranks(changed);
-							const t: Option<PeekMut<Ranked>> = BinaryHeap.peekMut(changed);
+							const t: OptionType<PeekMutType<Ranked>> = BinaryHeap.peekMut(changed);
 							tmp = t;
-							const args11: [number[], Option<PeekMut<Ranked>>] = [s12, t] satisfies [number[], Option<PeekMut<Ranked>>];
+							const args11: [number[], OptionType<PeekMutType<Ranked>>] = [s12, t] satisfies [number[], OptionType<PeekMutType<Ranked>>];
 							const args12: Argument[] = [Fmt.arg(args11[0], Vec.Debug(U32.Debug).fmt), Fmt.arg(args11[1], Option.Debug(PeekMut.Debug(impl0)).fmt)] satisfies Argument[];
 							v6 = Fmt.compose([
 								"after pop ",
@@ -1388,13 +1388,13 @@ function guards(): undefined {
 					}
 					live6 = false;
 					dropGlue1(changed);
-					let single: BinaryHeap<Ranked> = heap([[3, "only"] satisfies [number, string]] satisfies [number, string][]);
+					let single: BinaryHeapType<Ranked> = heap([[3, "only"] satisfies [number, string]] satisfies [number, string][]);
 					let live8 = true;
 					{
 						let unwound16 = false;
 						try {
-							let greatest4!: PeekMut<Ranked>;
-							let patternValue4: Option<PeekMut<Ranked>> = BinaryHeap.peekMut(single);
+							let greatest4!: PeekMutType<Ranked>;
+							let patternValue4: OptionType<PeekMutType<Ranked>> = BinaryHeap.peekMut(single);
 							if (true && patternValue4 !== null && (greatest4 = patternValue4, true)) {
 								{
 									let unwound10 = false;
@@ -1430,7 +1430,7 @@ function guards(): undefined {
 							print(v7);
 							live8 = false;
 							dropGlue1(single);
-							let empty: BinaryHeap<Ranked> = BinaryHeap.new(impl4, {
+							let empty: BinaryHeapType<Ranked> = BinaryHeap.new(impl4, {
 								size: 24,
 								align: 8,
 								niche: {
@@ -1444,16 +1444,16 @@ function guards(): undefined {
 								name: "testground::heaps::Ranked",
 								identity: "[identity]",
 								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-							}) satisfies BinaryHeap<Ranked>;
+							}) satisfies BinaryHeapType<Ranked>;
 							{
 								let unwound15 = false;
 								try {
-									let tmp2!: Option<PeekMut<Ranked>> | undefined;
+									let tmp2!: OptionType<PeekMutType<Ranked>> | undefined;
 									{
 										let unwound11 = false;
 										try {
 											let v8!: Arguments;
-											const t2: Option<PeekMut<Ranked>> = BinaryHeap.peekMut(empty);
+											const t2: OptionType<PeekMutType<Ranked>> = BinaryHeap.peekMut(empty);
 											tmp2 = t2;
 											const args15: [boolean] = [Option.isNone(t2)] satisfies [boolean];
 											const args16: Argument[] = [Fmt.arg(args15[0], Bool.Display.fmt)] satisfies Argument[];
@@ -1485,7 +1485,7 @@ function guards(): undefined {
 											}
 										}
 									}
-									let bounded: BinaryHeap<number> = Iter.collectBinaryHeap(Range.new<number>(0, 12), U32.PartialOrd, {
+									let bounded: BinaryHeapType<number> = Iter.collectBinaryHeap(Range.new<number>(0, 12), U32.PartialOrd, {
 										size: 4,
 										align: 4,
 										copy: true,
@@ -1494,8 +1494,8 @@ function guards(): undefined {
 										identity: "[identity]",
 										discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 									});
-									let greatest5!: PeekMut<number>;
-									let patternValue5: Option<PeekMut<number>> = BinaryHeap.peekMut(bounded);
+									let greatest5!: PeekMutType<number>;
+									let patternValue5: OptionType<PeekMutType<number>> = BinaryHeap.peekMut(bounded);
 									if (true && patternValue5 !== null && (greatest5 = patternValue5, true)) {
 										{
 											let unwound12 = false;
@@ -1549,7 +1549,7 @@ function guards(): undefined {
 										debugHex: null
 									}]);
 									print(v10);
-									let leaked: BinaryHeap<Ranked> = heap([
+									let leaked: BinaryHeapType<Ranked> = heap([
 										[6, "p"] satisfies [number, string],
 										[5, "q"] satisfies [number, string],
 										[8, "r"] satisfies [number, string]
@@ -1557,9 +1557,9 @@ function guards(): undefined {
 									{
 										let unwound14 = false;
 										try {
-											let greatest6!: PeekMut<Ranked>;
+											let greatest6!: PeekMutType<Ranked>;
 											let live9 = false;
-											let patternValue6: Option<PeekMut<Ranked>> = BinaryHeap.peekMut(leaked);
+											let patternValue6: OptionType<PeekMutType<Ranked>> = BinaryHeap.peekMut(leaked);
 											if (true && patternValue6 !== null && (greatest6 = patternValue6, live9 = true, true)) {
 												{
 													let unwound13 = false;
@@ -1678,7 +1678,7 @@ export function main(): undefined {
 	return;
 }
 export function panicCaseGuardSift(): undefined {
-	let heap2: BinaryHeap<Ranked> = heap([
+	let heap2: BinaryHeapType<Ranked> = heap([
 		[4, "a"] satisfies [number, string],
 		[9, "b"] satisfies [number, string],
 		[7, "c"] satisfies [number, string]
@@ -1687,8 +1687,8 @@ export function panicCaseGuardSift(): undefined {
 		let unwound2 = false;
 		try {
 			LocalKey.setCell(PANICKING(), some(7));
-			let greatest!: PeekMut<Ranked>;
-			let patternValue: Option<PeekMut<Ranked>> = BinaryHeap.peekMut(heap2);
+			let greatest!: PeekMutType<Ranked>;
+			let patternValue: OptionType<PeekMutType<Ranked>> = BinaryHeap.peekMut(heap2);
 			if (true && patternValue !== null && (greatest = patternValue, true)) {
 				{
 					let unwound = false;
@@ -1737,7 +1737,7 @@ export function panicCaseGuardSift(): undefined {
 	}
 }
 export function panicCasePop(): undefined {
-	let heap2: BinaryHeap<Ranked> = heap([
+	let heap2: BinaryHeapType<Ranked> = heap([
 		[3, "c"] satisfies [number, string],
 		[9, "i"] satisfies [number, string],
 		[5, "e"] satisfies [number, string],
@@ -1749,11 +1749,11 @@ export function panicCasePop(): undefined {
 		let unwound2 = false;
 		try {
 			LocalKey.setCell(BUDGET(), some(1));
-			let tmp!: Option<Ranked> | undefined;
+			let tmp!: OptionType<Ranked> | undefined;
 			{
 				let unwound = false;
 				try {
-					const t: Option<Ranked> = BinaryHeap.pop(heap2, dropGlue0);
+					const t: OptionType<Ranked> = BinaryHeap.pop(heap2, dropGlue0);
 					tmp = t;
 				} catch (thrown) {
 					unwound = true;
@@ -1787,7 +1787,7 @@ export function panicCasePop(): undefined {
 }
 export function panicCaseBuild(): undefined {
 	LocalKey.setCell(BUDGET(), some(2));
-	const heap2: BinaryHeap<Ranked> = heap([
+	const heap2: BinaryHeapType<Ranked> = heap([
 		[4, "d"] satisfies [number, string],
 		[1, "a"] satisfies [number, string],
 		[8, "h"] satisfies [number, string],
@@ -1828,7 +1828,7 @@ export function panicCaseBuild(): undefined {
 	}
 }
 export function panicCaseIntoSortedVec(): undefined {
-	const heap2: BinaryHeap<Ranked> = heap([
+	const heap2: BinaryHeapType<Ranked> = heap([
 		[4, "d"] satisfies [number, string],
 		[1, "a"] satisfies [number, string],
 		[8, "h"] satisfies [number, string],
@@ -1897,33 +1897,33 @@ export function panicCaseIntoSortedVec(): undefined {
 		}
 	}
 }
-export const impl0 = { fmt: (arg0: Ranked, arg1: Formatter) => {
+export const impl0 = { fmt: (arg0: Ranked, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt(arg0, arg1);
 } };
-export const impl2 = { eq: (arg0: Ranked, arg1: Ranked, _at?: Location) => {
+export const impl2 = { eq: (arg0: Ranked, arg1: Ranked, _at?: LocationType): boolean => {
 	return eq(arg0, arg1);
 } };
 export const impl4 = {
-	partialCmp: (arg0: Ranked, arg1: Ranked, _at?: Location) => {
+	partialCmp: (arg0: Ranked, arg1: Ranked, _at?: LocationType): OptionType<OrderingType> => {
 		return partialCmp(arg0, arg1);
 	},
-	le: (arg0: Ranked, arg1: Ranked, _at?: Location) => {
+	le: (arg0: Ranked, arg1: Ranked, _at?: LocationType): boolean => {
 		return le(arg0, arg1);
 	}
 };
-export const impl5 = { cmp: (arg0: Ranked, arg1: Ranked) => {
+export const impl5 = { cmp: (arg0: Ranked, arg1: Ranked): OrderingType => {
 	return cmp(arg0, arg1);
 } };
-export const impl6 = { fmt: (arg0: Tagged, arg1: Formatter) => {
+export const impl6 = { fmt: (arg0: Tagged, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt2(arg0, arg1);
 } };
-export const impl7 = { eq: (arg0: Tagged, arg1: Tagged, _at?: Location) => {
+export const impl7 = { eq: (arg0: Tagged, arg1: Tagged, _at?: LocationType): boolean => {
 	return eq2(arg0, arg1);
 } };
-export const impl9 = { partialCmp: (arg0: Tagged, arg1: Tagged, _at?: Location) => {
+export const impl9 = { partialCmp: (arg0: Tagged, arg1: Tagged, _at?: LocationType): OptionType<OrderingType> => {
 	return partialCmp2(arg0, arg1);
 } };
-export const impl10 = { cmp: (arg0: Tagged, arg1: Tagged) => {
+export const impl10 = { cmp: (arg0: Tagged, arg1: Tagged): OrderingType => {
 	return cmp2(arg0, arg1);
 } };
 Island.registerValue("[crate]:3671", PANICKING());

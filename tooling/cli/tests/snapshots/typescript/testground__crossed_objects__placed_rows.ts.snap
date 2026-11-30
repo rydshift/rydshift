@@ -3,7 +3,7 @@ source: tooling/cli/tests/generated.rs
 ---
 import "../testground.std-locations.ts";
 import { U8, Usize, IntegerCrossing, Fmt, Dyn, print, Island, Vec, unwrapSome, panicLiteral, unwinding, Range, deref, Discriminant, VecDeque, Iter, Location } from "@rydshift/mirror";
-import type { Option, Arguments, Argument, SliceMut, SortLayout } from "@rydshift/mirror";
+import type { DynType, OptionType, Arguments, Argument, SliceMut, VecDequeType, SortLayout, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/testground/src/crossed_objects/placed_rows.rs", 30, 20);
 const panicSite1 = Location.at("tooling/testground/src/crossed_objects/placed_rows.rs", 31, 14);
 const panicSite2 = Location.at("tooling/testground/src/crossed_objects/placed_rows.rs", 44, 14);
@@ -32,7 +32,7 @@ function dropGlue1<F>(value: F[][], drop0?: (value: F) => void): void {
 	});
 }
 function step(by: number): {
-	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"] {
 	return closureOf$[crate]_80482(by);
 }
@@ -40,13 +40,13 @@ type Plain = {
 	0: number;
 };
 export function shelve<F extends {
-	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(self: Plain, rows: F[][], function_: F, layout0: SortLayout | undefined, drop0?: (value: F) => void): undefined {
 	let live = true;
 	{
 		let unwound = false;
 		try {
-			let patternValue: Option<F[]> = Vec.first(rows);
+			let patternValue: OptionType<F[]> = Vec.first(rows);
 			let matched: boolean = false;
 			let first2!: F[];
 			if (!matched && true && patternValue !== null && (first2 = patternValue, true)) {
@@ -91,18 +91,18 @@ export function shelve<F extends {
 	}
 }
 export function rotate<F extends {
-	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
-}["call"]>(self: Plain, queue: VecDeque<F>, drop0?: (value: F) => void): undefined {
+	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+}["call"]>(self: Plain, queue: VecDequeType<F>, drop0?: (value: F) => void): undefined {
 	loop: for (const item of Range.new<number>(0, self[0])) {
 		const _: number = item;
 		let front!: F;
 		let live = false;
-		let patternValue: Option<F> = VecDeque.popFront(queue);
+		let patternValue: OptionType<F> = VecDeque.popFront(queue);
 		if (true && patternValue !== null && (front = unwrapSome<F>(patternValue), live = true, true)) {
 			{
 				let unwound = false;
 				try {
-					const s: VecDeque<F> = queue;
+					const s: VecDequeType<F> = queue;
 					live = false;
 					VecDeque.pushBack(s, front);
 				} catch (thrown) {
@@ -130,8 +130,8 @@ export function rotate<F extends {
 	return;
 }
 export function first<F extends {
-	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
-}["call"]>(self: Plain, rows: F[][], layout0: SortLayout | undefined, drop0?: (value: F) => void): Option<F[]> {
+	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+}["call"]>(self: Plain, rows: F[][], layout0: SortLayout | undefined, drop0?: (value: F) => void): OptionType<F[]> {
 	Vec.retain(rows, (row: F[]): boolean => {
 		return !Vec.isEmpty(row);
 	}, (value: F[]): void => {
@@ -141,7 +141,7 @@ export function first<F extends {
 	return Vec.first(rows);
 }
 function applied<F extends {
-	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(rows: F[][] | SliceMut<F[]>, value: number, drop0?: (value: F) => void): number[][] {
 	return Iter.collectVec(Iter.map(Vec.iter(rows), (row: F[]): number[] => {
 		return Iter.collectVec(Iter.map(Vec.iter(row), (function_: F): number => {
@@ -172,16 +172,16 @@ function applied<F extends {
 	});
 }
 function shelved<F extends {
-	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
-}["call"]>(shelver: Dyn<{
+	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+}["call"]>(shelver: DynType<{
 	"shelve"(arg0: unknown, arg1: F[][], arg2: F): undefined;
-	"rotate"(arg0: unknown, arg1: VecDeque<F>): undefined;
-	"first"(arg0: unknown, arg1: F[][]): Option<F[]>;
+	"rotate"(arg0: unknown, arg1: VecDequeType<F>): undefined;
+	"first"(arg0: unknown, arg1: F[][]): OptionType<F[]>;
 } & {
 	readonly Shelver: {
 		"shelve"(arg0: unknown, arg1: F[][], arg2: F): undefined;
-		"rotate"(arg0: unknown, arg1: VecDeque<F>): undefined;
-		"first"(arg0: unknown, arg1: F[][]): Option<F[]>;
+		"rotate"(arg0: unknown, arg1: VecDequeType<F>): undefined;
+		"first"(arg0: unknown, arg1: F[][]): OptionType<F[]>;
 	};
 } & {
 	[Dyn.DROP_GLUE]?(value: unknown): void;
@@ -199,15 +199,15 @@ function shelved<F extends {
 					{
 						let unwound = false;
 						try {
-							const s: Dyn<{
+							const s: DynType<{
 								"shelve"(arg0: unknown, arg1: F[][], arg2: F): undefined;
-								"rotate"(arg0: unknown, arg1: VecDeque<F>): undefined;
-								"first"(arg0: unknown, arg1: F[][]): Option<F[]>;
+								"rotate"(arg0: unknown, arg1: VecDequeType<F>): undefined;
+								"first"(arg0: unknown, arg1: F[][]): OptionType<F[]>;
 							} & {
 								readonly Shelver: {
 									"shelve"(arg0: unknown, arg1: F[][], arg2: F): undefined;
-									"rotate"(arg0: unknown, arg1: VecDeque<F>): undefined;
-									"first"(arg0: unknown, arg1: F[][]): Option<F[]>;
+									"rotate"(arg0: unknown, arg1: VecDequeType<F>): undefined;
+									"first"(arg0: unknown, arg1: F[][]): OptionType<F[]>;
 								};
 							} & {
 								[Dyn.DROP_GLUE]?(value: unknown): void;
@@ -216,15 +216,15 @@ function shelved<F extends {
 							}> = shelver;
 							const s2: F[][] = rows;
 							live = false;
-							const dyn: Dyn<{
+							const dyn: DynType<{
 								"shelve"(arg0: unknown, arg1: F[][], arg2: F): undefined;
-								"rotate"(arg0: unknown, arg1: VecDeque<F>): undefined;
-								"first"(arg0: unknown, arg1: F[][]): Option<F[]>;
+								"rotate"(arg0: unknown, arg1: VecDequeType<F>): undefined;
+								"first"(arg0: unknown, arg1: F[][]): OptionType<F[]>;
 							} & {
 								readonly Shelver: {
 									"shelve"(arg0: unknown, arg1: F[][], arg2: F): undefined;
-									"rotate"(arg0: unknown, arg1: VecDeque<F>): undefined;
-									"first"(arg0: unknown, arg1: F[][]): Option<F[]>;
+									"rotate"(arg0: unknown, arg1: VecDequeType<F>): undefined;
+									"first"(arg0: unknown, arg1: F[][]): OptionType<F[]>;
 								};
 							} & {
 								[Dyn.DROP_GLUE]?(value: unknown): void;
@@ -233,22 +233,22 @@ function shelved<F extends {
 							}> = deref(s);
 							dyn.vtable.shelve(dyn.data, s2, function_);
 							let first2!: F[];
-							const dyn2: Dyn<{
+							const dyn2: DynType<{
 								"shelve"(arg0: unknown, arg1: F[][], arg2: F): undefined;
-								"rotate"(arg0: unknown, arg1: VecDeque<F>): undefined;
-								"first"(arg0: unknown, arg1: F[][]): Option<F[]>;
+								"rotate"(arg0: unknown, arg1: VecDequeType<F>): undefined;
+								"first"(arg0: unknown, arg1: F[][]): OptionType<F[]>;
 							} & {
 								readonly Shelver: {
 									"shelve"(arg0: unknown, arg1: F[][], arg2: F): undefined;
-									"rotate"(arg0: unknown, arg1: VecDeque<F>): undefined;
-									"first"(arg0: unknown, arg1: F[][]): Option<F[]>;
+									"rotate"(arg0: unknown, arg1: VecDequeType<F>): undefined;
+									"first"(arg0: unknown, arg1: F[][]): OptionType<F[]>;
 								};
 							} & {
 								[Dyn.DROP_GLUE]?(value: unknown): void;
 								readonly [Dyn.COPY_KEY]?: string;
 								readonly [Dyn.PLACED]?: boolean;
 							}> = deref(shelver);
-							let patternValue: Option<F[]> = dyn2.vtable.first(dyn2.data, rows);
+							let patternValue: OptionType<F[]> = dyn2.vtable.first(dyn2.data, rows);
 							if (true && patternValue !== null && (first2 = patternValue, true)) {
 								const s3: F[] = first2;
 								live2 = false;
@@ -309,38 +309,38 @@ function shelved<F extends {
 	}
 }
 function rotated<F extends {
-	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
-}["call"]>(shelver: Dyn<{
+	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+}["call"]>(shelver: DynType<{
 	"shelve"(arg0: unknown, arg1: F[][], arg2: F): undefined;
-	"rotate"(arg0: unknown, arg1: VecDeque<F>): undefined;
-	"first"(arg0: unknown, arg1: F[][]): Option<F[]>;
+	"rotate"(arg0: unknown, arg1: VecDequeType<F>): undefined;
+	"first"(arg0: unknown, arg1: F[][]): OptionType<F[]>;
 } & {
 	readonly Shelver: {
 		"shelve"(arg0: unknown, arg1: F[][], arg2: F): undefined;
-		"rotate"(arg0: unknown, arg1: VecDeque<F>): undefined;
-		"first"(arg0: unknown, arg1: F[][]): Option<F[]>;
+		"rotate"(arg0: unknown, arg1: VecDequeType<F>): undefined;
+		"first"(arg0: unknown, arg1: F[][]): OptionType<F[]>;
 	};
 } & {
 	[Dyn.DROP_GLUE]?(value: unknown): void;
 	readonly [Dyn.COPY_KEY]?: string;
 	readonly [Dyn.PLACED]?: boolean;
-}>, queue: VecDeque<F>, function_: F, drop0?: (value: F) => void): undefined {
+}>, queue: VecDequeType<F>, function_: F, drop0?: (value: F) => void): undefined {
 	let live = true;
 	{
 		let unwound = false;
 		try {
-			const s: VecDeque<F> = queue;
+			const s: VecDequeType<F> = queue;
 			live = false;
 			VecDeque.pushFront(s, function_);
-			const dyn: Dyn<{
+			const dyn: DynType<{
 				"shelve"(arg0: unknown, arg1: F[][], arg2: F): undefined;
-				"rotate"(arg0: unknown, arg1: VecDeque<F>): undefined;
-				"first"(arg0: unknown, arg1: F[][]): Option<F[]>;
+				"rotate"(arg0: unknown, arg1: VecDequeType<F>): undefined;
+				"first"(arg0: unknown, arg1: F[][]): OptionType<F[]>;
 			} & {
 				readonly Shelver: {
 					"shelve"(arg0: unknown, arg1: F[][], arg2: F): undefined;
-					"rotate"(arg0: unknown, arg1: VecDeque<F>): undefined;
-					"first"(arg0: unknown, arg1: F[][]): Option<F[]>;
+					"rotate"(arg0: unknown, arg1: VecDequeType<F>): undefined;
+					"first"(arg0: unknown, arg1: F[][]): OptionType<F[]>;
 				};
 			} & {
 				[Dyn.DROP_GLUE]?(value: unknown): void;
@@ -371,31 +371,31 @@ function rotated<F extends {
 	}
 }
 function madeShelver<F extends {
-	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
-}["call"]>(start: number, layout0: SortLayout, drop0?: (value: F) => void): Dyn<{
+	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+}["call"]>(start: number, layout0: SortLayout, drop0?: (value: F) => void): DynType<{
 	"shelve"(arg0: unknown, arg1: F[][], arg2: F): undefined;
-	"rotate"(arg0: unknown, arg1: VecDeque<F>): undefined;
-	"first"(arg0: unknown, arg1: F[][]): Option<F[]>;
+	"rotate"(arg0: unknown, arg1: VecDequeType<F>): undefined;
+	"first"(arg0: unknown, arg1: F[][]): OptionType<F[]>;
 } & {
 	readonly Shelver: {
 		"shelve"(arg0: unknown, arg1: F[][], arg2: F): undefined;
-		"rotate"(arg0: unknown, arg1: VecDeque<F>): undefined;
-		"first"(arg0: unknown, arg1: F[][]): Option<F[]>;
+		"rotate"(arg0: unknown, arg1: VecDequeType<F>): undefined;
+		"first"(arg0: unknown, arg1: F[][]): OptionType<F[]>;
 	};
 } & {
 	[Dyn.DROP_GLUE]?(value: unknown): void;
 	readonly [Dyn.COPY_KEY]?: string;
 	readonly [Dyn.PLACED]?: boolean;
 }> {
-	let v!: Dyn<{
+	let v!: DynType<{
 		"shelve"(arg0: unknown, arg1: F[][], arg2: F): undefined;
-		"rotate"(arg0: unknown, arg1: VecDeque<F>): undefined;
-		"first"(arg0: unknown, arg1: F[][]): Option<F[]>;
+		"rotate"(arg0: unknown, arg1: VecDequeType<F>): undefined;
+		"first"(arg0: unknown, arg1: F[][]): OptionType<F[]>;
 	} & {
 		readonly Shelver: {
 			"shelve"(arg0: unknown, arg1: F[][], arg2: F): undefined;
-			"rotate"(arg0: unknown, arg1: VecDeque<F>): undefined;
-			"first"(arg0: unknown, arg1: F[][]): Option<F[]>;
+			"rotate"(arg0: unknown, arg1: VecDequeType<F>): undefined;
+			"first"(arg0: unknown, arg1: F[][]): OptionType<F[]>;
 		};
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
@@ -425,7 +425,7 @@ export function placedRows(): undefined {
 	const plain: Plain = { 0: 2 } satisfies Plain;
 	let v!: Arguments;
 	const vt = impl0<{
-		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>({
 		size: 1,
 		align: 1,
@@ -436,7 +436,7 @@ export function placedRows(): undefined {
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	const args: [number[][]] = [shelved<{
-		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>({
 		data: plain,
 		layout: {
@@ -453,7 +453,7 @@ export function placedRows(): undefined {
 			Shelver: vt
 		}
 	}, Vec.made([Vec.made([step(1)] satisfies {
-		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"][], {
 		size: 1,
 		align: 1,
@@ -471,9 +471,9 @@ export function placedRows(): undefined {
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}) satisfies {
-		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"][]] satisfies {
-		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"][][], {
 		size: 24,
 		align: 8,
@@ -502,10 +502,10 @@ export function placedRows(): undefined {
 		debugHex: null
 	}]);
 	print(v);
-	let queue: VecDeque<{
-		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	let queue: VecDequeType<{
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]> = VecDeque.from(Vec.made([step(4), step(5)] satisfies {
-		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"][], {
 		size: 1,
 		align: 1,
@@ -524,7 +524,7 @@ export function placedRows(): undefined {
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	const vt2 = impl0<{
-		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>({
 		size: 1,
 		align: 1,
@@ -535,7 +535,7 @@ export function placedRows(): undefined {
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	rotated<{
-		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>({
 		data: plain,
 		layout: {
@@ -554,7 +554,7 @@ export function placedRows(): undefined {
 	}, queue, step(6));
 	let v2!: Arguments;
 	const args3: [number[]] = [Iter.collectVec(Iter.map(VecDeque.iter(queue), (function_: {
-		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]): number => {
 		return function_(0, panicSite4, Location.stdAt(stdSite0));
 	}), void 0, {
@@ -579,34 +579,34 @@ export function placedRows(): undefined {
 		debugHex: null
 	}]);
 	print(v2);
-	const made: Dyn<{
+	const made: DynType<{
 		"shelve"(arg0: unknown, arg1: {
-			"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+			"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 		}["call"][][], arg2: {
-			"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+			"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 		}["call"]): undefined;
-		"rotate"(arg0: unknown, arg1: VecDeque<{
-			"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		"rotate"(arg0: unknown, arg1: VecDequeType<{
+			"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 		}["call"]>): undefined;
 		"first"(arg0: unknown, arg1: {
-			"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
-		}["call"][][]): Option<{
-			"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+			"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+		}["call"][][]): OptionType<{
+			"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 		}["call"][]>;
 	} & {
 		readonly Shelver: {
 			"shelve"(arg0: unknown, arg1: {
-				"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+				"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 			}["call"][][], arg2: {
-				"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+				"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 			}["call"]): undefined;
-			"rotate"(arg0: unknown, arg1: VecDeque<{
-				"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+			"rotate"(arg0: unknown, arg1: VecDequeType<{
+				"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 			}["call"]>): undefined;
 			"first"(arg0: unknown, arg1: {
-				"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
-			}["call"][][]): Option<{
-				"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+				"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+			}["call"][][]): OptionType<{
+				"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 			}["call"][]>;
 		};
 	} & {
@@ -614,7 +614,7 @@ export function placedRows(): undefined {
 		readonly [Dyn.COPY_KEY]?: string;
 		readonly [Dyn.PLACED]?: boolean;
 	}> = madeShelver<{
-		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>(1, {
 		size: 1,
 		align: 1,
@@ -628,7 +628,7 @@ export function placedRows(): undefined {
 		let unwound = false;
 		try {
 			let rows: {
-				"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+				"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 			}["call"][][] = Vec.made([Vec.made(Vec.new(), {
 				size: 1,
 				align: 1,
@@ -638,9 +638,9 @@ export function placedRows(): undefined {
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			}) satisfies {
-				"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+				"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 			}["call"][], Vec.made([step(7)] satisfies {
-				"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+				"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 			}["call"][], {
 				size: 1,
 				align: 1,
@@ -650,7 +650,7 @@ export function placedRows(): undefined {
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			})] satisfies {
-				"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+				"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 			}["call"][][], {
 				size: 24,
 				align: 8,
@@ -666,34 +666,34 @@ export function placedRows(): undefined {
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			});
-			const dyn: Dyn<{
+			const dyn: DynType<{
 				"shelve"(arg0: unknown, arg1: {
-					"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+					"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 				}["call"][][], arg2: {
-					"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+					"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 				}["call"]): undefined;
-				"rotate"(arg0: unknown, arg1: VecDeque<{
-					"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+				"rotate"(arg0: unknown, arg1: VecDequeType<{
+					"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 				}["call"]>): undefined;
 				"first"(arg0: unknown, arg1: {
-					"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
-				}["call"][][]): Option<{
-					"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+					"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+				}["call"][][]): OptionType<{
+					"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 				}["call"][]>;
 			} & {
 				readonly Shelver: {
 					"shelve"(arg0: unknown, arg1: {
-						"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+						"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 					}["call"][][], arg2: {
-						"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+						"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 					}["call"]): undefined;
-					"rotate"(arg0: unknown, arg1: VecDeque<{
-						"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+					"rotate"(arg0: unknown, arg1: VecDequeType<{
+						"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 					}["call"]>): undefined;
 					"first"(arg0: unknown, arg1: {
-						"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
-					}["call"][][]): Option<{
-						"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+						"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+					}["call"][][]): OptionType<{
+						"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 					}["call"][]>;
 				};
 			} & {
@@ -703,36 +703,36 @@ export function placedRows(): undefined {
 			}> = deref(made);
 			dyn.vtable.shelve(dyn.data, rows, step(8));
 			let first2!: {
-				"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+				"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 			}["call"][];
-			const dyn2: Dyn<{
+			const dyn2: DynType<{
 				"shelve"(arg0: unknown, arg1: {
-					"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+					"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 				}["call"][][], arg2: {
-					"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+					"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 				}["call"]): undefined;
-				"rotate"(arg0: unknown, arg1: VecDeque<{
-					"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+				"rotate"(arg0: unknown, arg1: VecDequeType<{
+					"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 				}["call"]>): undefined;
 				"first"(arg0: unknown, arg1: {
-					"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
-				}["call"][][]): Option<{
-					"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+					"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+				}["call"][][]): OptionType<{
+					"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 				}["call"][]>;
 			} & {
 				readonly Shelver: {
 					"shelve"(arg0: unknown, arg1: {
-						"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+						"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 					}["call"][][], arg2: {
-						"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+						"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 					}["call"]): undefined;
-					"rotate"(arg0: unknown, arg1: VecDeque<{
-						"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+					"rotate"(arg0: unknown, arg1: VecDequeType<{
+						"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 					}["call"]>): undefined;
 					"first"(arg0: unknown, arg1: {
-						"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
-					}["call"][][]): Option<{
-						"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+						"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+					}["call"][][]): OptionType<{
+						"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 					}["call"][]>;
 				};
 			} & {
@@ -740,8 +740,8 @@ export function placedRows(): undefined {
 				readonly [Dyn.COPY_KEY]?: string;
 				readonly [Dyn.PLACED]?: boolean;
 			}> = deref(made);
-			let patternValue: Option<{
-				"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+			let patternValue: OptionType<{
+				"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 			}["call"][]> = dyn2.vtable.first(dyn2.data, rows);
 			if (true && patternValue !== null && (first2 = patternValue, true)) {
 				Vec.push(first2, step(9));
@@ -750,7 +750,7 @@ export function placedRows(): undefined {
 			}
 			let v3!: Arguments;
 			const args5: [number[][]] = [applied<{
-				"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+				"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 			}["call"]>(rows, 10)] satisfies [number[][]];
 			const args6: Argument[] = [Fmt.arg(args5[0], Vec.Debug(Vec.Debug(U8.Debug)).fmt)] satisfies Argument[];
 			v3 = Fmt.compose(["", "\n"], args6, [{
@@ -765,34 +765,34 @@ export function placedRows(): undefined {
 				debugHex: null
 			}]);
 			print(v3);
-			const dyn3: Dyn<{
+			const dyn3: DynType<{
 				"shelve"(arg0: unknown, arg1: {
-					"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+					"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 				}["call"][][], arg2: {
-					"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+					"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 				}["call"]): undefined;
-				"rotate"(arg0: unknown, arg1: VecDeque<{
-					"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+				"rotate"(arg0: unknown, arg1: VecDequeType<{
+					"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 				}["call"]>): undefined;
 				"first"(arg0: unknown, arg1: {
-					"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
-				}["call"][][]): Option<{
-					"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+					"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+				}["call"][][]): OptionType<{
+					"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 				}["call"][]>;
 			} & {
 				readonly Shelver: {
 					"shelve"(arg0: unknown, arg1: {
-						"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+						"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 					}["call"][][], arg2: {
-						"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+						"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 					}["call"]): undefined;
-					"rotate"(arg0: unknown, arg1: VecDeque<{
-						"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+					"rotate"(arg0: unknown, arg1: VecDequeType<{
+						"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 					}["call"]>): undefined;
 					"first"(arg0: unknown, arg1: {
-						"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
-					}["call"][][]): Option<{
-						"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+						"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+					}["call"][][]): OptionType<{
+						"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 					}["call"][]>;
 				};
 			} & {
@@ -803,7 +803,7 @@ export function placedRows(): undefined {
 			dyn3.vtable.rotate(dyn3.data, queue);
 			let v4!: Arguments;
 			const args7: [number[]] = [Iter.collectVec(Iter.map(VecDeque.iter(queue), (function_2: {
-				"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+				"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 			}["call"]): number => {
 				return function_2(0, panicSite6, Location.stdAt(stdSite0));
 			}), void 0, {
@@ -843,27 +843,27 @@ export function placedRows(): undefined {
 	}
 }
 export function impl0<F extends {
-	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(layout0: SortLayout | undefined, drop0?: (value: F) => void): {
 	"shelve"(arg0: Plain, arg1: F[][], arg2: F): undefined;
-	"rotate"(arg0: Plain, arg1: VecDeque<F>): undefined;
-	"first"(arg0: Plain, arg1: F[][]): Option<F[]>;
+	"rotate"(arg0: Plain, arg1: VecDequeType<F>): undefined;
+	"first"(arg0: Plain, arg1: F[][]): OptionType<F[]>;
 } {
 	const record = {
-		shelve: (arg0: Plain, arg1: F[][], arg2: F) => {
+		shelve: (arg0: Plain, arg1: F[][], arg2: F): undefined => {
 			return shelve<F>(arg0, arg1, arg2, layout0, drop0);
 		},
-		rotate: (arg0: Plain, arg1: VecDeque<F>) => {
+		rotate: (arg0: Plain, arg1: VecDequeType<F>): undefined => {
 			return rotate<F>(arg0, arg1, drop0);
 		},
-		first: (arg0: Plain, arg1: F[][]) => {
+		first: (arg0: Plain, arg1: F[][]): OptionType<F[]> => {
 			return first<F>(arg0, arg1, layout0, drop0);
 		}
 	};
 	return record;
 }
 const closureOf$[crate]_80482 = (by2: number): {
-	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"] => {
 	const by3: number = by2;
 	return Island.closureMade("[crate]:80482", [by2], (value: number): number => {

@@ -1,20 +1,20 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "../../../testground.std-locations.ts";
 import { I32, Str, RustString, Fmt } from "@rydshift/mirror";
-import type { Arguments, Argument, Location } from "@rydshift/mirror";
+import type { Arguments, Argument, RustStringType, LocationType } from "@rydshift/mirror";
 import { ROOT } from "../../nested.ts";
 import { FIRST } from "../first.ts";
 import { VERSION } from "../../utilities.ts";
 import { map, scale } from "../../utilities/math.ts";
-export function report(value: number): RustString {
-	let v!: RustString;
+export function report(value: number): RustStringType {
+	let v!: RustStringType;
 	let v2!: Arguments;
 	const args: [string, number, string, string] = [
 		VERSION(),
 		map<number, number, {
-			"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+			"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 		}["call"]>(value, scale),
 		ROOT(),
 		FIRST()

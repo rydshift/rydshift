@@ -3,7 +3,7 @@ source: tooling/cli/tests/generated.rs
 ---
 import "./testground_islands.std-locations.ts";
 import { U8, U32, Bool, Str, Fmt, Dyn, print, Island, some, ok, err, panicLiteral, unwinding, Option, Result, Tuple, Never, Discriminant, Unwind, Location } from "@rydshift/mirror";
-import type { Arguments, Argument } from "@rydshift/mirror";
+import type { DynType, OptionType, ResultType, Arguments, Argument } from "@rydshift/mirror";
 import { island } from "./testground_islands.island.ts";
 const panicSite0 = Location.at("tooling/testground/islands/src/thread_panics.rs", 114, 50);
 const panicSite1 = Location.at("tooling/testground/islands/src/thread_panics.rs", 119, 51);
@@ -17,7 +17,7 @@ const panicSite8 = Location.at("tooling/testground/islands/src/thread_panics.rs"
 function dropGlue0(value: Noisy): void {
 	drop(value);
 }
-function dropGlue1(value: Result<number, Dyn<{
+function dropGlue1(value: ResultType<number, DynType<{
 	readonly typeId: string;
 } & {
 	readonly Any: {
@@ -84,7 +84,7 @@ function unwrapped(): number {
 	return Island.u32.lift(Island.call(island, "rydshift:lib:testground_islands:island:565"));
 }
 function caughtPayloads(): [boolean, number, boolean] {
-	const caught: Result<number, Dyn<{
+	const caught: ResultType<number, DynType<{
 		readonly typeId: string;
 	} & {
 		readonly Any: {
@@ -180,7 +180,7 @@ function caughtPayloads(): [boolean, number, boolean] {
 			live = false;
 			dropGlue1(caught);
 			print(Fmt.compose(["after dropping the payload of noisy 1\n"], [], []));
-			const payload: Dyn<{
+			const payload: DynType<{
 				readonly typeId: string;
 			} & {
 				readonly Any: {
@@ -273,7 +273,7 @@ function caughtPayloads(): [boolean, number, boolean] {
 				try {
 					let v!: number;
 					live2 = false;
-					const object_: Dyn<{
+					const object_: DynType<{
 						readonly typeId: string;
 					} & {
 						readonly Any: {
@@ -285,7 +285,7 @@ function caughtPayloads(): [boolean, number, boolean] {
 						readonly [Dyn.PLACED]?: boolean;
 					}> = payload;
 					const identity = "[identity]";
-					let patternValue: Result<Noisy, Dyn<{
+					let patternValue: ResultType<Noisy, DynType<{
 						readonly typeId: string;
 					} & {
 						readonly Any: {
@@ -317,7 +317,7 @@ function caughtPayloads(): [boolean, number, boolean] {
 							}
 						}
 					}
-					let other!: Dyn<{
+					let other!: DynType<{
 						readonly typeId: string;
 					} & {
 						readonly Any: {
@@ -333,7 +333,7 @@ function caughtPayloads(): [boolean, number, boolean] {
 							let unwound2 = false;
 							try {
 								matched = true;
-								const object_2: Dyn<{
+								const object_2: DynType<{
 									readonly typeId: string;
 								} & {
 									readonly Any: {
@@ -364,7 +364,7 @@ function caughtPayloads(): [boolean, number, boolean] {
 					}
 					const moved: number = v;
 					print(Fmt.compose(["after the downcast value dropped\n"], [], []));
-					const payload2: Dyn<{
+					const payload2: DynType<{
 						readonly typeId: string;
 					} & {
 						readonly Any: {
@@ -457,7 +457,7 @@ function caughtPayloads(): [boolean, number, boolean] {
 						try {
 							let v2!: boolean;
 							live3 = false;
-							const object_3: Dyn<{
+							const object_3: DynType<{
 								readonly typeId: string;
 							} & {
 								readonly Any: {
@@ -469,7 +469,7 @@ function caughtPayloads(): [boolean, number, boolean] {
 								readonly [Dyn.PLACED]?: boolean;
 							}> = payload2;
 							const identity3 = "[identity]";
-							let patternValue2: Result<string, Dyn<{
+							let patternValue2: ResultType<string, DynType<{
 								readonly typeId: string;
 							} & {
 								readonly Any: {
@@ -486,7 +486,7 @@ function caughtPayloads(): [boolean, number, boolean] {
 								matched2 = true;
 								v2 = Str.isEmpty(text);
 							}
-							let payload3!: Dyn<{
+							let payload3!: DynType<{
 								readonly typeId: string;
 							} & {
 								readonly Any: {
@@ -504,7 +504,7 @@ function caughtPayloads(): [boolean, number, boolean] {
 									try {
 										matched2 = true;
 										let v3!: Arguments;
-										const object_4: Dyn<{
+										const object_4: DynType<{
 											readonly typeId: string;
 										} & {
 											readonly Any: {
@@ -516,9 +516,9 @@ function caughtPayloads(): [boolean, number, boolean] {
 											readonly [Dyn.PLACED]?: boolean;
 										}> = payload3;
 										const identity4 = "[identity]";
-										const args: [Option<number>] = [Option.map(Dyn.holds<Noisy>(object_4.data, object_4.vtable, identity4) ? some(object_4.data) : null, (noisy2: Noisy): number => {
+										const args: [OptionType<number>] = [Option.map(Dyn.holds<Noisy>(object_4.data, object_4.vtable, identity4) ? some(object_4.data) : null, (noisy2: Noisy): number => {
 											return noisy2[0];
-										})] satisfies [Option<number>];
+										})] satisfies [OptionType<number>];
 										const args2: Argument[] = [Fmt.arg(args[0], Option.Debug(U32.Debug).fmt)] satisfies Argument[];
 										v3 = Fmt.compose(["given back holding noisy ", "\n"], args2, [{
 											arg: 0,
@@ -611,8 +611,8 @@ function caughtPayloads(): [boolean, number, boolean] {
 		}
 	}
 }
-function resumed(): Option<number> {
-	const second: Dyn<{
+function resumed(): OptionType<number> {
+	const second: DynType<{
 		readonly typeId: string;
 	} & {
 		readonly Any: {
@@ -623,7 +623,7 @@ function resumed(): Option<number> {
 		readonly [Dyn.COPY_KEY]?: string;
 		readonly [Dyn.PLACED]?: boolean;
 	}> = Result.unwrapErr(Unwind.catchUnwind((): number => {
-		const first: Dyn<{
+		const first: DynType<{
 			readonly typeId: string;
 		} & {
 			readonly Any: {
@@ -804,7 +804,7 @@ function resumed(): Option<number> {
 	{
 		let unwound2 = false;
 		try {
-			const object_: Dyn<{
+			const object_: DynType<{
 				readonly typeId: string;
 			} & {
 				readonly Any: {
@@ -816,7 +816,7 @@ function resumed(): Option<number> {
 				readonly [Dyn.PLACED]?: boolean;
 			}> = second;
 			const identity = "[identity]";
-			const held: Option<number> = Option.map(Dyn.holds<Noisy>(object_.data, object_.vtable, identity) ? some(object_.data) : null, (noisy: Noisy): number => {
+			const held: OptionType<number> = Option.map(Dyn.holds<Noisy>(object_.data, object_.vtable, identity) ? some(object_.data) : null, (noisy: Noisy): number => {
 				return noisy[0];
 			});
 			live2 = false;
@@ -910,11 +910,11 @@ export function main(): undefined {
 	}]);
 	print(v);
 	let v2!: Arguments;
-	const args3: [[boolean, number, boolean], Option<number>, [number, boolean]] = [
+	const args3: [[boolean, number, boolean], OptionType<number>, [number, boolean]] = [
 		caughtPayloads(),
 		resumed(),
 		threadPayloads()
-	] satisfies [[boolean, number, boolean], Option<number>, [number, boolean]];
+	] satisfies [[boolean, number, boolean], OptionType<number>, [number, boolean]];
 	const args4: Argument[] = [
 		Fmt.arg(args3[0], Tuple.Debug<[boolean, number, boolean]>([
 			Bool.Debug,

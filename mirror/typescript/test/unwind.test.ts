@@ -15,7 +15,7 @@ import {
 	resumeUnwind,
 	type PayloadObject,
 } from "../src/lang/unwind.ts";
-import type { Result } from "../src/result/index.ts";
+import type { ResultType } from "../src/result/index.ts";
 import type { SortLayout } from "../src/slice/sort/layout.ts";
 import { atMainThreadEnd, endPanickedMainThread } from "../src/process/main-thread-end.ts";
 
@@ -28,7 +28,7 @@ const NUMBER = "c".repeat(32);
 /** The layout of a `u32` payload, which the payload's object keeps. */
 const NUMBER_LAYOUT: SortLayout = { size: 4, align: 4, copy: true, freeze: true, name: "u32", identity: null };
 
-function caught<R>(result: Result<R, PayloadObject>): PayloadObject {
+function caught<R>(result: ResultType<R, PayloadObject>): PayloadObject {
 	if (result.ok) throw new Error("the call returned where it should have panicked");
 	return result.error;
 }

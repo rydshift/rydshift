@@ -171,7 +171,9 @@ export function drive(value: unknown): unknown {
 }
 
 /** The `Future` record, for generic code bounded by `F: Future`, which pins through a `Ref`. */
-export const FutureFuture = {
+export const FutureFuture: {
+	poll<T>(future: Future<T> | Ref<Future<T>>, context: Context, at?: Location): Poll<T>;
+} = {
 	poll<T>(future: Future<T> | Ref<Future<T>>, context: Context, at?: Location): Poll<T> {
 		return poll(deref(future), context, at);
 	},

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { copySome, intoIter as intoIterOption, type Some, some, unwrapSome } from "../src/option/option.ts";
 import { cell } from "../src/lang/ref.ts";
-import { Option, type Result } from "../src/index.ts";
+import { Option, type ResultType, type OptionType } from "../src/index.ts";
 import { collectVec } from "../src/iter/collect.ts";
 import { TEST_LOCATION } from "./std-locations-table.ts";
 import type { Location } from "../src/lang/location.ts";
@@ -64,9 +64,9 @@ describe("Option", () => {
 		expect(Option.andThen(2, (value) => some(value + 1))).toBe(3);
 		expect(Option.okOr(null, "missing")).toEqual({ ok: false, error: "missing" });
 		expect(Option.zip(1, "a")).toEqual([1, "a"]);
-		const absentZip: Option<[number, string]> = Option.zip(1, null);
+		const absentZip: OptionType<[number, string]> = Option.zip(1, null);
 		expect(absentZip).toBeNull();
-		const absentResult: Result<number, string> = Option.okOrElse(null, () => "missing");
+		const absentResult: ResultType<number, string> = Option.okOrElse(null, () => "missing");
 		expect(absentResult).toEqual({ ok: false, error: "missing" });
 		expect(Option.xor(1, null)).toBe(1);
 		expect(Option.unzip(some<[number, number | null]>([1, null]), false, true)).toEqual([1, some(null)]);

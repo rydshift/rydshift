@@ -1,9 +1,9 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
 import { Bool, RustString, Fmt, print, Process, ok, err, panicArguments, unwinding, Never, ExitCode, Location } from "@rydshift/mirror";
-import type { Result, Arguments, Argument } from "@rydshift/mirror";
+import type { ResultType, Arguments, Argument, RustStringType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/testground/src/exit_reports.rs", 42, 5);
 type Outcome = {
 	failed: boolean;
@@ -122,7 +122,7 @@ export function main(): undefined {
 	}]);
 	print(v4);
 	let v5!: Arguments;
-	const args9: [number] = [reported<Result<undefined, RustString>>(ok(void 0), Process.terminationResult(Process.TerminationUnit, RustString.Debug))] satisfies [number];
+	const args9: [number] = [reported<ResultType<undefined, RustStringType>>(ok(void 0), Process.terminationResult(Process.TerminationUnit, RustString.Debug))] satisfies [number];
 	const args10: Argument[] = [Fmt.arg(args9[0], ExitCode.DebugUnix.fmt)] satisfies Argument[];
 	v5 = Fmt.compose(["", "\n"], args10, [{
 		arg: 0,
@@ -158,7 +158,7 @@ export function main(): undefined {
 }
 export function panicCaseReportedError(): undefined {
 	let v!: Arguments;
-	const args: [number] = [reported<Result<undefined, RustString>>(err(RustString.from("refused")), Process.terminationResult(Process.TerminationUnit, RustString.Debug))] satisfies [number];
+	const args: [number] = [reported<ResultType<undefined, RustStringType>>(err(RustString.from("refused")), Process.terminationResult(Process.TerminationUnit, RustString.Debug))] satisfies [number];
 	const args2: Argument[] = [Fmt.arg(args[0], ExitCode.DebugUnix.fmt)] satisfies Argument[];
 	v = Fmt.compose(["", "\n"], args2, [{
 		arg: 0,
@@ -175,6 +175,6 @@ export function panicCaseReportedError(): undefined {
 	panicArguments(Fmt.compose(["reported"], [], []), panicSite0);
 	return Never.unreachable();
 }
-export const impl0 = { report: (arg0: Outcome) => {
+export const impl0 = { report: (arg0: Outcome): number => {
 	return report(arg0);
 } };

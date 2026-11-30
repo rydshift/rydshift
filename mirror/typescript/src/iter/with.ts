@@ -7,7 +7,7 @@ import { withCleanup } from "../lang/panic.ts";
 import { stdAt } from "../lang/std-site.ts";
 import { OPTION_CLONE_VALUE, REPEAT_WITH_CLONE } from "../lang/std-locations.ts";
 import type { Clone, Debug } from "../lang/traits.ts";
-import type { Option } from "../option/index.ts";
+import type { Option } from "../option/option.ts";
 import { some } from "../option/option.ts";
 import { Iter, USIZE_MAX } from "./iter.ts";
 

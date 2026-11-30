@@ -1,13 +1,25 @@
 import type { Formatter } from "../fmt/fmt.ts";
 import type { Location } from "./location.ts";
 import type { Clone } from "./traits.ts";
-import type { Dyn } from "./index.ts";
-import type { Option } from "../option/index.ts";
+import type { Option } from "../option/option.ts";
 import { some } from "../option/option.ts";
 import { type Ref, ref } from "./ref.ts";
 import { dropRc, Rc } from "../rc/rc.ts";
 import type { SortLayout } from "../slice/sort/layout.ts";
 import type { PLACED } from "./dyn-places.ts";
+
+/**
+ * A pointer to a trait object: the value and its vtable. For `&dyn Trait` and `Box<dyn Trait>`
+ * the data is the concrete value; for a trait object behind runtime wrappers
+ * (`Rc<RefCell<dyn Trait>>`) it is those wrappers around it. The vtable holds the principal
+ * trait's methods directly and every trait's record (principal and supertraits) under the
+ * trait's name, so `Debug::fmt` and `Display::fmt` of one object stay distinct.
+ */
+export interface Dyn<Vtable, Data = unknown> {
+	readonly data: Data;
+	readonly layout?: import("../slice/sort/layout.ts").SortLayout | undefined;
+	readonly vtable: Vtable;
+}
 
 interface FormatRecord {
   fmt(value: unknown, formatter: Formatter): unknown;
@@ -70,9 +82,12 @@ export type DynVtable<Trait extends FormatTrait> = {
   readonly [Key in Trait]: FormatRecord;
 };
 
-function through<Trait extends FormatTrait>(
-  trait: Trait,
-): { fmt(value: Dyn<DynVtable<Trait>>, formatter: Formatter): unknown } {
+/** The formatting record of a trait object, through its vtable. */
+export interface ThroughVtable<Trait extends FormatTrait> {
+  fmt(value: Dyn<DynVtable<Trait>>, formatter: Formatter): unknown;
+}
+
+function through<Trait extends FormatTrait>(trait: Trait): ThroughVtable<Trait> {
   return {
     fmt: (value, formatter) => value.vtable[trait].fmt(value.data, formatter),
   };
@@ -201,23 +216,23 @@ export function downcastMut<T>(
   }));
 }
 
-export const Debug = through("Debug");
+export const Debug: ThroughVtable<"Debug"> = through("Debug");
 
-export const Display = through("Display");
+export const Display: ThroughVtable<"Display"> = through("Display");
 
-export const LowerHex = through("LowerHex");
+export const LowerHex: ThroughVtable<"LowerHex"> = through("LowerHex");
 
-export const UpperHex = through("UpperHex");
+export const UpperHex: ThroughVtable<"UpperHex"> = through("UpperHex");
 
-export const Octal = through("Octal");
+export const Octal: ThroughVtable<"Octal"> = through("Octal");
 
-export const Binary = through("Binary");
+export const Binary: ThroughVtable<"Binary"> = through("Binary");
 
-export const LowerExp = through("LowerExp");
+export const LowerExp: ThroughVtable<"LowerExp"> = through("LowerExp");
 
-export const UpperExp = through("UpperExp");
+export const UpperExp: ThroughVtable<"UpperExp"> = through("UpperExp");
 
-export const Pointer = through("Pointer");
+export const Pointer: ThroughVtable<"Pointer"> = through("Pointer");
 
 /**
  * The `Clone` of a wrapper of the runtime's that holds a trait object, which is the pair of the wrapper and the

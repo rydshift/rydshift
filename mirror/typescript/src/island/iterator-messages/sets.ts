@@ -24,7 +24,7 @@ import { cloneArray } from "../../iter/clone.ts";
 import { ArrayIter, ChainIter, FilterIter, type Iter } from "../../iter/iter.ts";
 import type { Location } from "../../lang/location.ts";
 import { panic } from "../../lang/panic.ts";
-import type { Option } from "../../option/index.ts";
+import type { Option } from "../../option/option.ts";
 import { names, option, type Reader, readU8, type Wire, type Writer, writeU8 } from "../wire.ts";
 import { arrayIter } from "./array.ts";
 import type { Adapted } from "./items.ts";

@@ -1,4 +1,4 @@
-import type { Ordering } from "../cmp/index.ts";
+import type { Ordering } from "../cmp/cmp.ts";
 import { FORMATTED, LITERAL, unwinding, withCleanup } from "../lang/panic.ts";
 import type { Location } from "../lang/location.ts";
 import type { Buffer } from "../vec/capacity.ts";
@@ -317,9 +317,9 @@ import {
 	ZIP_NEXT_BACK_MISMATCH,
 } from "../lang/std-locations.ts";
 import type { Clone, PartialEq } from "../lang/traits.ts";
-import type { Option } from "../option/index.ts";
+import type { Option } from "../option/option.ts";
 import { some, unwrapSome } from "../option/option.ts";
-import type { Result } from "../result/index.ts";
+import type { Result } from "../result/result.ts";
 import type { Ref } from "../lang/ref.ts";
 import { cell, ref } from "../lang/ref.ts";
 import { panic } from "../lang/panic.ts";

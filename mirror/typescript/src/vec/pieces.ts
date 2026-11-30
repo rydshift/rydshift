@@ -9,7 +9,7 @@ import { Debug as DebugUsize } from "../num/integer/namespaces/usize.ts";
 import { stdAt } from "../lang/std-site.ts";
 import { SLICE_SPLIT_CLONE, SLICE_SPLIT_INCLUSIVE_CLONE } from "../lang/std-locations.ts";
 import { Iter } from "../iter/iter.ts";
-import type { Option } from "../option/index.ts";
+import type { Option } from "../option/option.ts";
 import { some } from "../option/option.ts";
 import { arrayOf, checked, length, type Slice, sliceMut } from "./indexing.ts";
 import type { SliceMut } from "./slice-mut.ts";

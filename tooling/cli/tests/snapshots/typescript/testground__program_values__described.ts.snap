@@ -1,9 +1,9 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "../testground.std-locations.ts";
 import { U8, U32, Str, RustString, Fmt, Closure, print, Vec, unwinding, Option, Tuple, ref, deref, Discriminant, Iter, Location } from "@rydshift/mirror";
-import type { DynBound, Result, Arguments, Argument, Ref, Formatter, FmtError } from "@rydshift/mirror";
+import type { DynBound, OptionType, ResultType, Arguments, Argument, Ref, FormatterType, FmtErrorType, RustStringType, LocationType } from "@rydshift/mirror";
 import { impl1 as impl1_2, call } from "../program_values.ts";
 import type { Adder } from "../program_values.ts";
 const panicSite0 = Location.at("tooling/testground/src/program_values/described.rs", 106, 16);
@@ -19,49 +19,49 @@ export function labelled<
 	Self,
 	Associated0 = unknown
 >(self: Self, dictionary1: {
-	"fmt"(value: Self, formatter: Formatter): unknown;
+	"fmt"(value: Self, formatter: FormatterType): unknown;
 } & {
 	readonly trustedRandomAccess?: boolean | undefined;
 }, dictionary2: DynBound<Self, {
-	"described"(arg0: Self): RustString;
+	"described"(arg0: Self): RustStringType;
 	"part"(arg0: Self): Associated0;
 	"bumped"(arg0: Self | Ref<Self>): undefined;
 	"doubled"(arg0: Self): Self;
 	"fresh"(): Self;
-	"labelled"(arg0: Self): RustString;
+	"labelled"(arg0: Self): RustStringType;
 	readonly KIND: () => string;
 	readonly Debug: {
-		"fmt"(value: Self, formatter: Formatter): unknown;
+		"fmt"(value: Self, formatter: FormatterType): unknown;
 	} & {
 		readonly trustedRandomAccess?: boolean | undefined;
 	};
 	readonly part_0: {
-		"fmt"(value: Associated0, formatter: Formatter): unknown;
+		"fmt"(value: Associated0, formatter: FormatterType): unknown;
 	} & {
 		readonly trustedRandomAccess?: boolean | undefined;
 	};
 	readonly Part_drop?: ((value: Associated0) => void) | undefined;
 }, {
-	"described"(arg0: Self): RustString;
+	"described"(arg0: Self): RustStringType;
 	"part"(arg0: Self): Associated0;
 	"bumped"(arg0: Self | Ref<Self>): undefined;
 	"doubled"(arg0: Self): Self;
 	"fresh"(): Self;
-	"labelled"(arg0: Self): RustString;
+	"labelled"(arg0: Self): RustStringType;
 	readonly KIND: () => string;
 	readonly Debug: {
-		"fmt"(value: Self, formatter: Formatter): unknown;
+		"fmt"(value: Self, formatter: FormatterType): unknown;
 	} & {
 		readonly trustedRandomAccess?: boolean | undefined;
 	};
 	readonly part_0: {
-		"fmt"(value: Associated0, formatter: Formatter): unknown;
+		"fmt"(value: Associated0, formatter: FormatterType): unknown;
 	} & {
 		readonly trustedRandomAccess?: boolean | undefined;
 	};
 	readonly Part_drop?: ((value: Associated0) => void) | undefined;
-}>, drop0?: (value: Self) => void): RustString {
-	let v!: RustString;
+}>, drop0?: (value: Self) => void): RustStringType {
+	let v!: RustStringType;
 	let v2!: Arguments;
 	const args: [string, Self] = [dictionary2.KIND(), self] satisfies [string, Self];
 	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt), Fmt.arg(args[1], dictionary1.fmt)] satisfies Argument[];
@@ -93,8 +93,8 @@ export function labelled<
 	v = RustString.format(v2);
 	return v;
 }
-export function described(self: Adder): RustString {
-	let v!: RustString;
+export function described(self: Adder): RustStringType {
+	let v!: RustStringType;
 	let v2!: Arguments;
 	const args: [number, number] = [self.step, self.calls] satisfies [number, number];
 	const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt), Fmt.arg(args[1], U32.Display.fmt)] satisfies Argument[];
@@ -158,7 +158,7 @@ export function KIND(): string {
 export type Counter = {
 	count: number;
 };
-export function fmt(self: Counter, f: Formatter): Result<undefined, FmtError> {
+export function fmt(self: Counter, f: FormatterType): ResultType<undefined, FmtErrorType> {
 	return Fmt.debugStructFieldsFinish(f, "Counter", ["count"], [self.count], [U32.Debug]);
 }
 export function default_(): Counter {
@@ -172,7 +172,7 @@ export function callMut(self: Counter, _arguments: undefined): number {
 	self.count = value;
 	return self.count;
 }
-export function next(self: Counter): Option<number> {
+export function next(self: Counter): OptionType<number> {
 	return Option.boolThen(self.count < 4, (): number => {
 		const value: number = U32.saturatingAdd(self.count, 1);
 		self.count = value;
@@ -191,9 +191,9 @@ export function addAssign(self: Adder, step: number): undefined {
 	return;
 }
 function combined<F extends {
-	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(first: F, second: F, dictionary2: {
-	readonly add: (left: F, right: F, at?: Location) => F;
+	readonly add: (left: F, right: F, at?: LocationType) => F;
 } & {
 	readonly Output_drop?: ((value: F) => void) | undefined;
 }, drop0?: (value: F) => void): [number, F] {
@@ -278,9 +278,9 @@ function combined<F extends {
 	}
 }
 function grown<F extends {
-	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(function_: F, dictionary2: {
-	"addAssign"(left: F | Ref<F>, right: number, at?: Location): undefined;
+	"addAssign"(left: F | Ref<F>, right: number, at?: LocationType): undefined;
 }, drop0?: (value: F) => void): number {
 	{
 		let unwound = false;
@@ -309,26 +309,26 @@ function grown<F extends {
 	}
 }
 function counted<F extends {
-	"call"(caller0?: Location, traitCaller?: Location): number;
+	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(dictionary2: {
-	readonly next: (iterator: F, caller0?: Location) => Option<number>;
-	readonly sizeHint?: ((iterator: F, caller0?: Location) => [number | bigint, Option<number | bigint>]) | undefined;
-	readonly count?: ((iterator: F, caller0?: Location) => number | bigint) | undefined;
-	readonly last?: ((iterator: F, caller0?: Location) => Option<number>) | undefined;
-	readonly nth?: ((iterator: F, index: number | bigint, caller0?: Location) => Option<number>) | undefined;
+	readonly next: (iterator: F, caller0?: LocationType) => OptionType<number>;
+	readonly sizeHint?: ((iterator: F, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
+	readonly count?: ((iterator: F, caller0?: LocationType) => number | bigint) | undefined;
+	readonly last?: ((iterator: F, caller0?: LocationType) => OptionType<number>) | undefined;
+	readonly nth?: ((iterator: F, index: number | bigint, caller0?: LocationType) => OptionType<number>) | undefined;
 	"fold"?<Folded>(iterator: F, initial: Folded, folder: (accumulated: Folded, value: number) => Folded): Folded;
-	"any"?(iterator: F, value: unknown, caller0?: Location): boolean;
-	"all"?(iterator: F, value: unknown, caller0?: Location): boolean;
-	"find"?(iterator: F, value: unknown, caller0?: Location): Option<number>;
-	"rfind"?(iterator: F, value: unknown, caller0?: Location): Option<number>;
-	"position"?(iterator: F, value: unknown, caller0?: Location): Option<number | bigint>;
-	"rposition"?(iterator: F, value: unknown, caller0?: Location): Option<number | bigint>;
-	"forEach"?(iterator: F, value: unknown, caller0?: Location): undefined;
-	"reduce"?(iterator: F, value: unknown, caller0?: Location): Option<number>;
-	"maxBy"?(iterator: F, value: unknown, caller0?: Location): Option<number>;
-	"minBy"?(iterator: F, value: unknown, caller0?: Location): Option<number>;
-	"nthBack"?(iterator: F, index: number | bigint, caller0?: Location): Option<number>;
-	"findMap"?<Mapped>(iterator: F, value: unknown, caller0?: Location): Option<Mapped>;
+	"any"?(iterator: F, value: unknown, caller0?: LocationType): boolean;
+	"all"?(iterator: F, value: unknown, caller0?: LocationType): boolean;
+	"find"?(iterator: F, value: unknown, caller0?: LocationType): OptionType<number>;
+	"rfind"?(iterator: F, value: unknown, caller0?: LocationType): OptionType<number>;
+	"position"?(iterator: F, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+	"rposition"?(iterator: F, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+	"forEach"?(iterator: F, value: unknown, caller0?: LocationType): undefined;
+	"reduce"?(iterator: F, value: unknown, caller0?: LocationType): OptionType<number>;
+	"maxBy"?(iterator: F, value: unknown, caller0?: LocationType): OptionType<number>;
+	"minBy"?(iterator: F, value: unknown, caller0?: LocationType): OptionType<number>;
+	"nthBack"?(iterator: F, index: number | bigint, caller0?: LocationType): OptionType<number>;
+	"findMap"?<Mapped>(iterator: F, value: unknown, caller0?: LocationType): OptionType<Mapped>;
 } & {
 	readonly Item_drop?: ((value: number) => void) | undefined;
 }, dictionary3: {
@@ -352,24 +352,24 @@ function counted<F extends {
 				>(iterator: Taken, takenRecord: {
 					readonly intoIter: (value: Taken) => Made;
 					readonly intoIter_0: {
-						readonly next: (iterator: Made, caller0?: Location) => Option<number>;
-						readonly sizeHint?: ((iterator: Made, caller0?: Location) => [number | bigint, Option<number | bigint>]) | undefined;
-						readonly count?: ((iterator: Made, caller0?: Location) => number | bigint) | undefined;
-						readonly last?: ((iterator: Made, caller0?: Location) => Option<number>) | undefined;
-						readonly nth?: ((iterator: Made, index: number | bigint, caller0?: Location) => Option<number>) | undefined;
+						readonly next: (iterator: Made, caller0?: LocationType) => OptionType<number>;
+						readonly sizeHint?: ((iterator: Made, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
+						readonly count?: ((iterator: Made, caller0?: LocationType) => number | bigint) | undefined;
+						readonly last?: ((iterator: Made, caller0?: LocationType) => OptionType<number>) | undefined;
+						readonly nth?: ((iterator: Made, index: number | bigint, caller0?: LocationType) => OptionType<number>) | undefined;
 						"fold"?<Folded>(iterator: Made, initial: Folded, folder: (accumulated: Folded, value: number) => Folded): Folded;
-						"any"?(iterator: Made, value: unknown, caller0?: Location): boolean;
-						"all"?(iterator: Made, value: unknown, caller0?: Location): boolean;
-						"find"?(iterator: Made, value: unknown, caller0?: Location): Option<number>;
-						"rfind"?(iterator: Made, value: unknown, caller0?: Location): Option<number>;
-						"position"?(iterator: Made, value: unknown, caller0?: Location): Option<number | bigint>;
-						"rposition"?(iterator: Made, value: unknown, caller0?: Location): Option<number | bigint>;
-						"forEach"?(iterator: Made, value: unknown, caller0?: Location): undefined;
-						"reduce"?(iterator: Made, value: unknown, caller0?: Location): Option<number>;
-						"maxBy"?(iterator: Made, value: unknown, caller0?: Location): Option<number>;
-						"minBy"?(iterator: Made, value: unknown, caller0?: Location): Option<number>;
-						"nthBack"?(iterator: Made, index: number | bigint, caller0?: Location): Option<number>;
-						"findMap"?<Mapped>(iterator: Made, value: unknown, caller0?: Location): Option<Mapped>;
+						"any"?(iterator: Made, value: unknown, caller0?: LocationType): boolean;
+						"all"?(iterator: Made, value: unknown, caller0?: LocationType): boolean;
+						"find"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<number>;
+						"rfind"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<number>;
+						"position"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+						"rposition"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+						"forEach"?(iterator: Made, value: unknown, caller0?: LocationType): undefined;
+						"reduce"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<number>;
+						"maxBy"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<number>;
+						"minBy"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<number>;
+						"nthBack"?(iterator: Made, index: number | bigint, caller0?: LocationType): OptionType<number>;
+						"findMap"?<Mapped>(iterator: Made, value: unknown, caller0?: LocationType): OptionType<Mapped>;
 						readonly Item_drop?: ((value: number) => void) | undefined;
 					};
 					readonly IntoIter_drop?: ((value: Made) => void) | undefined;
@@ -443,24 +443,24 @@ function counted<F extends {
 }
 function madeFresh<
 	F extends {
-		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"],
 	Associated0 = unknown
 >(dictionary2: {
-	"described"(arg0: F): RustString;
+	"described"(arg0: F): RustStringType;
 	"part"(arg0: F): Associated0;
 	"bumped"(arg0: F | Ref<F>): undefined;
 	"doubled"(arg0: F): F;
 	"fresh"(): F;
-	"labelled"(arg0: F): RustString;
+	"labelled"(arg0: F): RustStringType;
 	readonly KIND: () => string;
 	readonly Debug: {
-		"fmt"(value: F, formatter: Formatter): unknown;
+		"fmt"(value: F, formatter: FormatterType): unknown;
 	} & {
 		readonly trustedRandomAccess?: boolean | undefined;
 	};
 	readonly part_0: {
-		"fmt"(value: Associated0, formatter: Formatter): unknown;
+		"fmt"(value: Associated0, formatter: FormatterType): unknown;
 	} & {
 		readonly trustedRandomAccess?: boolean | undefined;
 	};
@@ -496,29 +496,29 @@ function madeFresh<
 }
 function describedAndApplied<
 	F extends {
-		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"],
 	Associated0 = unknown
 >(function_: F, dictionary2: {
-	"described"(arg0: F): RustString;
+	"described"(arg0: F): RustStringType;
 	"part"(arg0: F): Associated0;
 	"bumped"(arg0: F | Ref<F>): undefined;
 	"doubled"(arg0: F): F;
 	"fresh"(): F;
-	"labelled"(arg0: F): RustString;
+	"labelled"(arg0: F): RustStringType;
 	readonly KIND: () => string;
 	readonly Debug: {
-		"fmt"(value: F, formatter: Formatter): unknown;
+		"fmt"(value: F, formatter: FormatterType): unknown;
 	} & {
 		readonly trustedRandomAccess?: boolean | undefined;
 	};
 	readonly part_0: {
-		"fmt"(value: Associated0, formatter: Formatter): unknown;
+		"fmt"(value: Associated0, formatter: FormatterType): unknown;
 	} & {
 		readonly trustedRandomAccess?: boolean | undefined;
 	};
 	readonly Part_drop?: ((value: Associated0) => void) | undefined;
-}, drop0?: (value: F) => void): [RustString, number, F] {
+}, drop0?: (value: F) => void): [RustStringType, number, F] {
 	let live = true;
 	{
 		let unwound2 = false;
@@ -528,22 +528,22 @@ function describedAndApplied<
 			}, (value: F) => {
 				function_ = value;
 			}));
-			let v!: RustString;
+			let v!: RustStringType;
 			let tmp!: Associated0 | undefined;
 			{
 				let unwound = false;
 				try {
 					let v2!: Arguments;
 					const s: string = dictionary2.KIND();
-					const s2: RustString = dictionary2.described(function_);
+					const s2: RustStringType = dictionary2.described(function_);
 					const t: Associated0 = dictionary2.part(function_);
 					tmp = t;
-					const args: [string, RustString, Associated0, RustString] = [
+					const args: [string, RustStringType, Associated0, RustStringType] = [
 						s,
 						s2,
 						t,
 						dictionary2.labelled(function_)
-					] satisfies [string, RustString, Associated0, RustString];
+					] satisfies [string, RustStringType, Associated0, RustStringType];
 					const args2: Argument[] = [
 						Fmt.arg(args[0], Str.Display.fmt),
 						Fmt.arg(args[1], RustString.Display.fmt),
@@ -623,16 +623,16 @@ function describedAndApplied<
 					}
 				}
 			}
-			const text: RustString = v;
+			const text: RustStringType = v;
 			const applied: number = function_(1, panicSite6, Location.stdAt(stdSite0));
-			const s3: RustString = text;
+			const s3: RustStringType = text;
 			const s4: number = applied;
 			live = false;
 			return [
 				s3,
 				s4,
 				dictionary2.doubled(function_)
-			] satisfies [RustString, number, F];
+			] satisfies [RustStringType, number, F];
 		} catch (thrown2) {
 			unwound2 = true;
 			unwinding(thrown2, () => {
@@ -662,7 +662,7 @@ export function boundByCrateTraits(): undefined {
 	const callable = Closure.callable((argument0: number) => {
 		return call(held, [argument0]);
 	}, held);
-	const given: [RustString, number, Adder] = (((describedAndApplied as unknown) as (handed0: unknown, handed1: unknown) => unknown)(callable, Closure.heldRecord(impl0(impl1_2), (value: unknown) => {
+	const given: [RustStringType, number, Adder] = (((describedAndApplied as unknown) as (handed0: unknown, handed1: unknown) => unknown)(callable, Closure.heldRecord(impl0(impl1_2), (value: unknown) => {
 		const held2: Adder = value as Adder;
 		const callable2 = Closure.callable((argument0: number) => {
 			return call(held2, [argument0]);
@@ -671,18 +671,18 @@ export function boundByCrateTraits(): undefined {
 	}, {
 		doubled: "held",
 		fresh: "held"
-	}, {}, {}) as never) as unknown) as [RustString, number, Adder];
-	let text!: RustString;
+	}, {}, {}) as never) as unknown) as [RustStringType, number, Adder];
+	let text!: RustStringType;
 	let applied!: number;
 	let back!: Adder;
 	const patternValue = [
 		given[0],
 		given[1],
 		Closure.heldBy(given[2]) as Adder
-	] as [RustString, number, Adder];
+	] as [RustStringType, number, Adder];
 	true && (text = patternValue[0], true) && (applied = patternValue[1], true) && (back = patternValue[2], true);
 	let v!: Arguments;
-	const args: [RustString] = [text] satisfies [RustString];
+	const args: [RustStringType] = [text] satisfies [RustStringType];
 	const args2: Argument[] = [Fmt.arg(args[0], RustString.Display.fmt)] satisfies Argument[];
 	v = Fmt.compose(["", "\n"], args2, [{
 		arg: 0,
@@ -887,46 +887,46 @@ export function boundByOperators(): undefined {
 	return;
 }
 export function impl0(supertrait0: {
-	"fmt"(value: Adder, formatter: Formatter): unknown;
+	"fmt"(value: Adder, formatter: FormatterType): unknown;
 } & {
 	readonly trustedRandomAccess?: boolean | undefined;
 }): {
-	"described"(arg0: Adder): RustString;
+	"described"(arg0: Adder): RustStringType;
 	"part"(arg0: Adder): number;
 	"bumped"(arg0: Adder | Ref<Adder>): undefined;
 	"doubled"(arg0: Adder): Adder;
 	"fresh"(): Adder;
-	"labelled"(arg0: Adder): RustString;
+	"labelled"(arg0: Adder): RustStringType;
 	readonly KIND: () => string;
 	readonly Debug: {
-		"fmt"(value: Adder, formatter: Formatter): unknown;
+		"fmt"(value: Adder, formatter: FormatterType): unknown;
 	} & {
 		readonly trustedRandomAccess?: boolean | undefined;
 	};
 	readonly part_0: {
-		"fmt"(value: number, formatter: Formatter): unknown;
+		"fmt"(value: number, formatter: FormatterType): unknown;
 	} & {
 		readonly trustedRandomAccess?: boolean | undefined;
 	};
 	readonly Part_drop?: ((value: number) => void) | undefined;
 } {
 	const record = {
-		described: (arg0: Adder) => {
+		described: (arg0: Adder): RustStringType => {
 			return described(arg0);
 		},
-		part: (arg0: Adder) => {
+		part: (arg0: Adder): number => {
 			return part(arg0);
 		},
-		bumped: (arg0: Adder | Ref<Adder>) => {
+		bumped: (arg0: Adder | Ref<Adder>): undefined => {
 			return bumped(deref(arg0));
 		},
-		doubled: (arg0: Adder) => {
+		doubled: (arg0: Adder): Adder => {
 			return doubled(arg0);
 		},
-		fresh: () => {
+		fresh: (): Adder => {
 			return fresh();
 		},
-		labelled: (arg0: Adder) => {
+		labelled: (arg0: Adder): RustStringType => {
 			return labelled<Adder, number>(arg0, supertrait0, record);
 		},
 		KIND,
@@ -935,18 +935,18 @@ export function impl0(supertrait0: {
 	};
 	return record;
 }
-export const impl1 = { fmt: (arg0: Counter, arg1: Formatter) => {
+export const impl1 = { fmt: (arg0: Counter, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt(arg0, arg1);
 } };
-export const impl2 = { default: () => {
+export const impl2 = { default: (): Counter => {
 	return default_();
 } };
-export const impl5 = { next: (arg0: Counter | Ref<Counter>) => {
+export const impl5 = { next: (arg0: Counter | Ref<Counter>): OptionType<number> => {
 	return next(deref(arg0));
 } };
-export const impl6 = { add: (arg0: Adder, arg1: Adder) => {
+export const impl6 = { add: (arg0: Adder, arg1: Adder): Adder => {
 	return add(arg0, arg1);
 } };
-export const impl7 = { addAssign: (arg0: Adder | Ref<Adder>, arg1: number) => {
+export const impl7 = { addAssign: (arg0: Adder | Ref<Adder>, arg1: number): undefined => {
 	return addAssign(deref(arg0), arg1);
 } };

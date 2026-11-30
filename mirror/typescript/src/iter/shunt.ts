@@ -4,9 +4,9 @@
 
 import { stdAt } from "../lang/std-site.ts";
 import { GENERIC_SHUNT_SIZE_HINT, GENERIC_SHUNT_TRY_FOLD_TRY_FOLD } from "../lang/std-locations.ts";
-import type { Option } from "../option/index.ts";
+import type { Option } from "../option/option.ts";
 import { some, unwrapSome } from "../option/option.ts";
-import type { Result } from "../result/index.ts";
+import type { Result } from "../result/result.ts";
 import type { Buffer } from "../vec/capacity.ts";
 import { type ControlFlow, Iter, folded, isPresent, owning, proceed, stop } from "./iter.ts";
 

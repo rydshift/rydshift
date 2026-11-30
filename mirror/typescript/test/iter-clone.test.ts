@@ -17,7 +17,7 @@ import { collectVec } from "../src/iter/collect.ts";
 import { FuseIter } from "../src/iter/iter.ts";
 import { fromRecord, of, repeatN, successors, uncounted } from "../src/iter/sources.ts";
 import { cloneRemade, cloneShared, remade, type Remade } from "../src/lang/closure.ts";
-import type { Option } from "../src/option/index.ts";
+import type { OptionType } from "../src/option/index.ts";
 import { some } from "../src/option/option.ts";
 
 type Point = { x: number };
@@ -127,7 +127,7 @@ describe("clones of iterators and closures, as Rust's", () => {
     expect(values).toEqual([{ x: 7 }, { x: 7 }]);
     const growing = successors(some(1), (value: number) => (value < 4 ? some(value * 2) : null));
     growing.next();
-    const grown = cloneSuccessors(NumberClone, cloneShared<(value: number) => Option<number>>()).clone(growing);
+    const grown = cloneSuccessors(NumberClone, cloneShared<(value: number) => OptionType<number>>()).clone(growing);
     expect([collectVec(growing), collectVec(grown)]).toEqual([[2, 4], [2, 4]]);
     const pieces = uncounted(["a", "b"]);
     pieces.next();

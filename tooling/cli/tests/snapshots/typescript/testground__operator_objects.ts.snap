@@ -1,9 +1,9 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
 import { I64, U8, U32, Usize, IntegerCrossing, Bool, Str, RustString, Fmt, Dyn, print, Vec, Cmp, unwinding, Option, ref, deref as mirrorDeref, Ordering, Discriminant, Location } from "@rydshift/mirror";
-import type { Result, Arguments, Argument, Ref, Formatter, OrderingType, FmtError } from "@rydshift/mirror";
+import type { DynType, OptionType, ResultType, Arguments, Argument, Ref, FormatterType, OrderingType, FmtErrorType, RustStringType, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/testground/src/operator_objects.rs", 27, 19);
 const panicSite1 = Location.at("tooling/testground/src/operator_objects.rs", 27, 9);
 const panicSite2 = Location.at("tooling/testground/src/operator_objects.rs", 83, 29);
@@ -15,19 +15,19 @@ const panicSite7 = Location.at("tooling/testground/src/operator_objects.rs", 60,
 type Score = {
 	0: number;
 };
-export function fmt(self: Score, f: Formatter): Result<undefined, FmtError> {
+export function fmt(self: Score, f: FormatterType): ResultType<undefined, FmtErrorType> {
 	return Fmt.debugTupleFieldsFinish(f, "Score", [self[0]], [U32.Debug]);
 }
 export function eq(self: Score, other: Score): boolean {
 	return self[0] === other[0];
 }
-export function partialCmp(self: Score, other: Score): Option<OrderingType> {
+export function partialCmp(self: Score, other: Score): OptionType<OrderingType> {
 	return U32.PartialOrd.partialCmp(self[0], other[0]);
 }
 export function eq2(self: Score, other: number): boolean {
 	return self[0] === other;
 }
-export function partialCmp2(self: Score, other: number): Option<OrderingType> {
+export function partialCmp2(self: Score, other: number): OptionType<OrderingType> {
 	return U32.PartialOrd.partialCmp(self[0], other);
 }
 export function addAssign(self: Score, other: number): undefined {
@@ -36,17 +36,17 @@ export function addAssign(self: Score, other: number): undefined {
 	return;
 }
 type Holder = {
-	0: RustString;
+	0: RustStringType;
 };
-export function deref(self: Holder): RustString {
+export function deref(self: Holder): RustStringType {
 	return self[0];
 }
-export function derefMut(self: Holder): Ref<RustString> {
-	let v!: Ref<RustString>;
+export function derefMut(self: Holder): Ref<RustStringType> {
+	let v!: Ref<RustStringType>;
 	const place: Holder = self;
 	v = ref(() => {
 		return place[0];
-	}, (value: RustString) => {
+	}, (value: RustStringType) => {
 		place[0] = value;
 	});
 	return v;
@@ -54,22 +54,22 @@ export function derefMut(self: Holder): Ref<RustString> {
 type Backwards = {
 	0: number[];
 };
-export function index(self: Backwards, index2: number | bigint, caller0: Location): number {
+export function index(self: Backwards, index2: number | bigint, caller0: LocationType): number {
 	return Vec.index(self[0], Usize.sub(Usize.sub(IntegerCrossing.wideHybrid(Vec.len(self[0])), 1, caller0), index2, caller0), caller0);
 }
-export function indexMut(self: Backwards, index2: number | bigint, caller0: Location): Ref<number> {
+export function indexMut(self: Backwards, index2: number | bigint, caller0: LocationType): Ref<number> {
 	let v!: Ref<number>;
 	const last: number | bigint = Usize.sub(IntegerCrossing.wideHybrid(Vec.len(self[0])), 1, caller0);
 	v = Vec.indexMut(self[0], Usize.sub(last, index2, caller0), caller0);
 	return v;
 }
-function compared(equal: Dyn<({
-	"eq"(left: unknown, right: number, at?: Location): boolean;
+function compared(equal: DynType<({
+	"eq"(left: unknown, right: number, at?: LocationType): boolean;
 } & {
 	readonly isEq?: boolean | undefined;
 }) & {
 	readonly PartialEq: {
-		"eq"(left: unknown, right: number, at?: Location): boolean;
+		"eq"(left: unknown, right: number, at?: LocationType): boolean;
 	} & {
 		readonly isEq?: boolean | undefined;
 	};
@@ -77,14 +77,14 @@ function compared(equal: Dyn<({
 	[Dyn.DROP_GLUE]?(value: unknown): void;
 	readonly [Dyn.COPY_KEY]?: string;
 	readonly [Dyn.PLACED]?: boolean;
-}>, ordered: Dyn<{
-	"partialCmp"(left: unknown, right: number, at?: Location): Option<OrderingType>;
+}>, ordered: DynType<{
+	"partialCmp"(left: unknown, right: number, at?: LocationType): OptionType<OrderingType>;
 } & {
 	readonly PartialOrd: {
-		"partialCmp"(left: unknown, right: number, at?: Location): Option<OrderingType>;
+		"partialCmp"(left: unknown, right: number, at?: LocationType): OptionType<OrderingType>;
 	};
 	readonly PartialEq: {
-		"eq"(left: unknown, right: number, at?: Location): boolean;
+		"eq"(left: unknown, right: number, at?: LocationType): boolean;
 	} & {
 		readonly isEq?: boolean | undefined;
 	};
@@ -96,13 +96,13 @@ function compared(equal: Dyn<({
 	let v!: Arguments;
 	const args: [boolean, boolean, boolean] = [
 		{
-			...Dyn.objectPartialEq((value: Dyn<({
-				"eq"(left: unknown, right: number, at?: Location): boolean;
+			...Dyn.objectPartialEq((value: DynType<({
+				"eq"(left: unknown, right: number, at?: LocationType): boolean;
 			} & {
 				readonly isEq?: boolean | undefined;
 			}) & {
 				readonly PartialEq: {
-					"eq"(left: unknown, right: number, at?: Location): boolean;
+					"eq"(left: unknown, right: number, at?: LocationType): boolean;
 				} & {
 					readonly isEq?: boolean | undefined;
 				};
@@ -116,13 +116,13 @@ function compared(equal: Dyn<({
 			isEq: false
 		}.eq(equal, 3),
 		Cmp.ne({
-			...Dyn.objectPartialEq((value: Dyn<({
-				"eq"(left: unknown, right: number, at?: Location): boolean;
+			...Dyn.objectPartialEq((value: DynType<({
+				"eq"(left: unknown, right: number, at?: LocationType): boolean;
 			} & {
 				readonly isEq?: boolean | undefined;
 			}) & {
 				readonly PartialEq: {
-					"eq"(left: unknown, right: number, at?: Location): boolean;
+					"eq"(left: unknown, right: number, at?: LocationType): boolean;
 				} & {
 					readonly isEq?: boolean | undefined;
 				};
@@ -135,14 +135,14 @@ function compared(equal: Dyn<({
 			}),
 			isEq: false
 		}, equal, 3),
-		Cmp.lt(Dyn.objectPartialOrd((value: Dyn<{
-			"partialCmp"(left: unknown, right: number, at?: Location): Option<OrderingType>;
+		Cmp.lt(Dyn.objectPartialOrd((value: DynType<{
+			"partialCmp"(left: unknown, right: number, at?: LocationType): OptionType<OrderingType>;
 		} & {
 			readonly PartialOrd: {
-				"partialCmp"(left: unknown, right: number, at?: Location): Option<OrderingType>;
+				"partialCmp"(left: unknown, right: number, at?: LocationType): OptionType<OrderingType>;
 			};
 			readonly PartialEq: {
-				"eq"(left: unknown, right: number, at?: Location): boolean;
+				"eq"(left: unknown, right: number, at?: LocationType): boolean;
 			} & {
 				readonly isEq?: boolean | undefined;
 			};
@@ -201,15 +201,15 @@ function compared(equal: Dyn<({
 	]);
 	print(v);
 	let v2!: Arguments;
-	const args3: [Option<OrderingType>, boolean, boolean] = [
-		Dyn.objectPartialOrd((value: Dyn<{
-			"partialCmp"(left: unknown, right: number, at?: Location): Option<OrderingType>;
+	const args3: [OptionType<OrderingType>, boolean, boolean] = [
+		Dyn.objectPartialOrd((value: DynType<{
+			"partialCmp"(left: unknown, right: number, at?: LocationType): OptionType<OrderingType>;
 		} & {
 			readonly PartialOrd: {
-				"partialCmp"(left: unknown, right: number, at?: Location): Option<OrderingType>;
+				"partialCmp"(left: unknown, right: number, at?: LocationType): OptionType<OrderingType>;
 			};
 			readonly PartialEq: {
-				"eq"(left: unknown, right: number, at?: Location): boolean;
+				"eq"(left: unknown, right: number, at?: LocationType): boolean;
 			} & {
 				readonly isEq?: boolean | undefined;
 			};
@@ -220,14 +220,14 @@ function compared(equal: Dyn<({
 		}>) => {
 			return value.vtable;
 		}).partialCmp(ordered, 3),
-		Cmp.ge(Dyn.objectPartialOrd((value: Dyn<{
-			"partialCmp"(left: unknown, right: number, at?: Location): Option<OrderingType>;
+		Cmp.ge(Dyn.objectPartialOrd((value: DynType<{
+			"partialCmp"(left: unknown, right: number, at?: LocationType): OptionType<OrderingType>;
 		} & {
 			readonly PartialOrd: {
-				"partialCmp"(left: unknown, right: number, at?: Location): Option<OrderingType>;
+				"partialCmp"(left: unknown, right: number, at?: LocationType): OptionType<OrderingType>;
 			};
 			readonly PartialEq: {
-				"eq"(left: unknown, right: number, at?: Location): boolean;
+				"eq"(left: unknown, right: number, at?: LocationType): boolean;
 			} & {
 				readonly isEq?: boolean | undefined;
 			};
@@ -238,14 +238,14 @@ function compared(equal: Dyn<({
 		}>) => {
 			return value.vtable;
 		}), ordered, 3),
-		Cmp.gt(Dyn.objectPartialOrd((value: Dyn<{
-			"partialCmp"(left: unknown, right: number, at?: Location): Option<OrderingType>;
+		Cmp.gt(Dyn.objectPartialOrd((value: DynType<{
+			"partialCmp"(left: unknown, right: number, at?: LocationType): OptionType<OrderingType>;
 		} & {
 			readonly PartialOrd: {
-				"partialCmp"(left: unknown, right: number, at?: Location): Option<OrderingType>;
+				"partialCmp"(left: unknown, right: number, at?: LocationType): OptionType<OrderingType>;
 			};
 			readonly PartialEq: {
-				"eq"(left: unknown, right: number, at?: Location): boolean;
+				"eq"(left: unknown, right: number, at?: LocationType): boolean;
 			} & {
 				readonly isEq?: boolean | undefined;
 			};
@@ -256,7 +256,7 @@ function compared(equal: Dyn<({
 		}>) => {
 			return value.vtable;
 		}), ordered, 3)
-	] satisfies [Option<OrderingType>, boolean, boolean];
+	] satisfies [OptionType<OrderingType>, boolean, boolean];
 	const args4: Argument[] = [
 		Fmt.arg(args3[0], Option.Debug(Ordering.Debug).fmt),
 		Fmt.arg(args3[1], Bool.Display.fmt),
@@ -305,24 +305,24 @@ function compared(equal: Dyn<({
 	print(v2);
 	return;
 }
-function dereferenced(held: Dyn<{
-	"deref"(left: unknown): RustString;
+function dereferenced(held: DynType<{
+	"deref"(left: unknown): RustStringType;
 } & {
 	readonly Deref: {
-		"deref"(left: unknown): RustString;
+		"deref"(left: unknown): RustStringType;
 	};
 } & {
 	[Dyn.DROP_GLUE]?(value: unknown): void;
 	readonly [Dyn.COPY_KEY]?: string;
 	readonly [Dyn.PLACED]?: boolean;
-}>, changed: Dyn<{
-	"derefMut"(left: unknown): Ref<RustString>;
+}>, changed: DynType<{
+	"derefMut"(left: unknown): Ref<RustStringType>;
 } & {
 	readonly DerefMut: {
-		"derefMut"(left: unknown): Ref<RustString>;
+		"derefMut"(left: unknown): Ref<RustStringType>;
 	};
 	readonly Deref: {
-		"deref"(left: unknown): RustString;
+		"deref"(left: unknown): RustStringType;
 	};
 } & {
 	[Dyn.DROP_GLUE]?(value: unknown): void;
@@ -330,11 +330,11 @@ function dereferenced(held: Dyn<{
 	readonly [Dyn.PLACED]?: boolean;
 }>): undefined {
 	let v!: Arguments;
-	const args: [number | bigint, string] = [IntegerCrossing.wideHybrid(RustString.len(Dyn.objectDeref((value: Dyn<{
-		"deref"(left: unknown): RustString;
+	const args: [number | bigint, string] = [IntegerCrossing.wideHybrid(RustString.len(Dyn.objectDeref((value: DynType<{
+		"deref"(left: unknown): RustStringType;
 	} & {
 		readonly Deref: {
-			"deref"(left: unknown): RustString;
+			"deref"(left: unknown): RustStringType;
 		};
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
@@ -342,11 +342,11 @@ function dereferenced(held: Dyn<{
 		readonly [Dyn.PLACED]?: boolean;
 	}>) => {
 		return value.vtable;
-	}).deref(held))), Dyn.objectDeref((value: Dyn<{
-		"deref"(left: unknown): RustString;
+	}).deref(held))), Dyn.objectDeref((value: DynType<{
+		"deref"(left: unknown): RustStringType;
 	} & {
 		readonly Deref: {
-			"deref"(left: unknown): RustString;
+			"deref"(left: unknown): RustStringType;
 		};
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
@@ -382,14 +382,14 @@ function dereferenced(held: Dyn<{
 		debugHex: null
 	}]);
 	print(v);
-	const string_: Ref<RustString> = Dyn.objectDerefMut((value: Dyn<{
-		"derefMut"(left: unknown): Ref<RustString>;
+	const string_: Ref<RustStringType> = Dyn.objectDerefMut((value: DynType<{
+		"derefMut"(left: unknown): Ref<RustStringType>;
 	} & {
 		readonly DerefMut: {
-			"derefMut"(left: unknown): Ref<RustString>;
+			"derefMut"(left: unknown): Ref<RustStringType>;
 		};
 		readonly Deref: {
-			"deref"(left: unknown): RustString;
+			"deref"(left: unknown): RustStringType;
 		};
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
@@ -400,14 +400,14 @@ function dereferenced(held: Dyn<{
 	}).derefMut(changed);
 	string_.v = RustString.pushStr(string_.v, " more");
 	let v2!: Arguments;
-	const args3: [string] = [Dyn.objectDeref((value: Dyn<{
-		"derefMut"(left: unknown): Ref<RustString>;
+	const args3: [string] = [Dyn.objectDeref((value: DynType<{
+		"derefMut"(left: unknown): Ref<RustStringType>;
 	} & {
 		readonly DerefMut: {
-			"derefMut"(left: unknown): Ref<RustString>;
+			"derefMut"(left: unknown): Ref<RustStringType>;
 		};
 		readonly Deref: {
-			"deref"(left: unknown): RustString;
+			"deref"(left: unknown): RustStringType;
 		};
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
@@ -431,24 +431,24 @@ function dereferenced(held: Dyn<{
 	print(v2);
 	return;
 }
-function indexed(values: Dyn<{
-	"index"(left: unknown, right: number | bigint, at?: Location): number;
+function indexed(values: DynType<{
+	"index"(left: unknown, right: number | bigint, at?: LocationType): number;
 } & {
 	readonly Index: {
-		"index"(left: unknown, right: number | bigint, at?: Location): number;
+		"index"(left: unknown, right: number | bigint, at?: LocationType): number;
 	};
 } & {
 	[Dyn.DROP_GLUE]?(value: unknown): void;
 	readonly [Dyn.COPY_KEY]?: string;
 	readonly [Dyn.PLACED]?: boolean;
-}>, changed: Dyn<{
-	"indexMut"(left: unknown, right: number | bigint, at?: Location): Ref<number>;
+}>, changed: DynType<{
+	"indexMut"(left: unknown, right: number | bigint, at?: LocationType): Ref<number>;
 } & {
 	readonly IndexMut: {
-		"indexMut"(left: unknown, right: number | bigint, at?: Location): Ref<number>;
+		"indexMut"(left: unknown, right: number | bigint, at?: LocationType): Ref<number>;
 	};
 	readonly Index: {
-		"index"(left: unknown, right: number | bigint, at?: Location): number;
+		"index"(left: unknown, right: number | bigint, at?: LocationType): number;
 	};
 } & {
 	[Dyn.DROP_GLUE]?(value: unknown): void;
@@ -456,11 +456,11 @@ function indexed(values: Dyn<{
 	readonly [Dyn.PLACED]?: boolean;
 }>): undefined {
 	let v!: Arguments;
-	const args: [number, number] = [Dyn.objectIndex((value: Dyn<{
-		"index"(left: unknown, right: number | bigint, at?: Location): number;
+	const args: [number, number] = [Dyn.objectIndex((value: DynType<{
+		"index"(left: unknown, right: number | bigint, at?: LocationType): number;
 	} & {
 		readonly Index: {
-			"index"(left: unknown, right: number | bigint, at?: Location): number;
+			"index"(left: unknown, right: number | bigint, at?: LocationType): number;
 		};
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
@@ -468,11 +468,11 @@ function indexed(values: Dyn<{
 		readonly [Dyn.PLACED]?: boolean;
 	}>) => {
 		return value.vtable;
-	}).index(values, 0, panicSite2), Dyn.objectIndex((value: Dyn<{
-		"index"(left: unknown, right: number | bigint, at?: Location): number;
+	}).index(values, 0, panicSite2), Dyn.objectIndex((value: DynType<{
+		"index"(left: unknown, right: number | bigint, at?: LocationType): number;
 	} & {
 		readonly Index: {
-			"index"(left: unknown, right: number | bigint, at?: Location): number;
+			"index"(left: unknown, right: number | bigint, at?: LocationType): number;
 		};
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
@@ -508,14 +508,14 @@ function indexed(values: Dyn<{
 		debugHex: null
 	}]);
 	print(v);
-	Dyn.objectIndexMut((value: Dyn<{
-		"indexMut"(left: unknown, right: number | bigint, at?: Location): Ref<number>;
+	Dyn.objectIndexMut((value: DynType<{
+		"indexMut"(left: unknown, right: number | bigint, at?: LocationType): Ref<number>;
 	} & {
 		readonly IndexMut: {
-			"indexMut"(left: unknown, right: number | bigint, at?: Location): Ref<number>;
+			"indexMut"(left: unknown, right: number | bigint, at?: LocationType): Ref<number>;
 		};
 		readonly Index: {
-			"index"(left: unknown, right: number | bigint, at?: Location): number;
+			"index"(left: unknown, right: number | bigint, at?: LocationType): number;
 		};
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
@@ -525,14 +525,14 @@ function indexed(values: Dyn<{
 		return value.vtable;
 	}).indexMut(changed, 0, panicSite4).v = 99;
 	let v2!: Arguments;
-	const args3: [number] = [Dyn.objectIndex((value: Dyn<{
-		"indexMut"(left: unknown, right: number | bigint, at?: Location): Ref<number>;
+	const args3: [number] = [Dyn.objectIndex((value: DynType<{
+		"indexMut"(left: unknown, right: number | bigint, at?: LocationType): Ref<number>;
 	} & {
 		readonly IndexMut: {
-			"indexMut"(left: unknown, right: number | bigint, at?: Location): Ref<number>;
+			"indexMut"(left: unknown, right: number | bigint, at?: LocationType): Ref<number>;
 		};
 		readonly Index: {
-			"index"(left: unknown, right: number | bigint, at?: Location): number;
+			"index"(left: unknown, right: number | bigint, at?: LocationType): number;
 		};
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
@@ -556,32 +556,32 @@ function indexed(values: Dyn<{
 	print(v2);
 	return;
 }
-function assigned(sum: Dyn<{
-	"addAssign"(left: unknown, right: number, at?: Location): undefined;
+function assigned(sum: DynType<{
+	"addAssign"(left: unknown, right: number, at?: LocationType): undefined;
 } & {
 	readonly AddAssign: {
-		"addAssign"(left: unknown, right: number, at?: Location): undefined;
+		"addAssign"(left: unknown, right: number, at?: LocationType): undefined;
 	};
 } & {
 	[Dyn.DROP_GLUE]?(value: unknown): void;
 	readonly [Dyn.COPY_KEY]?: string;
 	readonly [Dyn.PLACED]?: boolean;
-}>, product: Dyn<{
-	"mulAssign"(left: unknown, right: bigint, at?: Location): undefined;
+}>, product: DynType<{
+	"mulAssign"(left: unknown, right: bigint, at?: LocationType): undefined;
 } & {
 	readonly MulAssign: {
-		"mulAssign"(left: unknown, right: bigint, at?: Location): undefined;
+		"mulAssign"(left: unknown, right: bigint, at?: LocationType): undefined;
 	};
 } & {
 	[Dyn.DROP_GLUE]?(value: unknown): void;
 	readonly [Dyn.COPY_KEY]?: string;
 	readonly [Dyn.PLACED]?: boolean;
 }>): undefined {
-	({ addAssign: (left: Dyn<{
-		"addAssign"(left: unknown, right: number, at?: Location): undefined;
+	({ addAssign: (left: DynType<{
+		"addAssign"(left: unknown, right: number, at?: LocationType): undefined;
 	} & {
 		readonly AddAssign: {
-			"addAssign"(left: unknown, right: number, at?: Location): undefined;
+			"addAssign"(left: unknown, right: number, at?: LocationType): undefined;
 		};
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
@@ -590,11 +590,11 @@ function assigned(sum: Dyn<{
 	}>, right: number) => {
 		return left.vtable.addAssign(Dyn.place(left), right);
 	} }).addAssign(sum, 5);
-	({ mulAssign: (left: Dyn<{
-		"mulAssign"(left: unknown, right: bigint, at?: Location): undefined;
+	({ mulAssign: (left: DynType<{
+		"mulAssign"(left: unknown, right: bigint, at?: LocationType): undefined;
 	} & {
 		readonly MulAssign: {
-			"mulAssign"(left: unknown, right: bigint, at?: Location): undefined;
+			"mulAssign"(left: unknown, right: bigint, at?: LocationType): undefined;
 		};
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
@@ -611,13 +611,13 @@ export function main(): undefined {
 		...impl4,
 		isEq: false
 	};
-	const s: Dyn<({
-		"eq"(left: unknown, right: number, at?: Location): boolean;
+	const s: DynType<({
+		"eq"(left: unknown, right: number, at?: LocationType): boolean;
 	} & {
 		readonly isEq?: boolean | undefined;
 	}) & {
 		readonly PartialEq: {
-			"eq"(left: unknown, right: number, at?: Location): boolean;
+			"eq"(left: unknown, right: number, at?: LocationType): boolean;
 		} & {
 			readonly isEq?: boolean | undefined;
 		};
@@ -666,13 +666,13 @@ export function main(): undefined {
 		...U32.PartialEq,
 		isEq: true
 	};
-	const s2: Dyn<({
-		"eq"(left: unknown, right: number, at?: Location): boolean;
+	const s2: DynType<({
+		"eq"(left: unknown, right: number, at?: LocationType): boolean;
 	} & {
 		readonly isEq?: boolean | undefined;
 	}) & {
 		readonly PartialEq: {
-			"eq"(left: unknown, right: number, at?: Location): boolean;
+			"eq"(left: unknown, right: number, at?: LocationType): boolean;
 		} & {
 			readonly isEq?: boolean | undefined;
 		};
@@ -723,13 +723,13 @@ export function main(): undefined {
 		...impl4,
 		isEq: false
 	};
-	const boxed: Dyn<({
-		"eq"(left: unknown, right: number, at?: Location): boolean;
+	const boxed: DynType<({
+		"eq"(left: unknown, right: number, at?: LocationType): boolean;
 	} & {
 		readonly isEq?: boolean | undefined;
 	}) & {
 		readonly PartialEq: {
-			"eq"(left: unknown, right: number, at?: Location): boolean;
+			"eq"(left: unknown, right: number, at?: LocationType): boolean;
 		} & {
 			readonly isEq?: boolean | undefined;
 		};
@@ -758,13 +758,13 @@ export function main(): undefined {
 		try {
 			let v!: Arguments;
 			const args: [boolean] = [{
-				...Dyn.objectPartialEq((value: Dyn<({
-					"eq"(left: unknown, right: number, at?: Location): boolean;
+				...Dyn.objectPartialEq((value: DynType<({
+					"eq"(left: unknown, right: number, at?: LocationType): boolean;
 				} & {
 					readonly isEq?: boolean | undefined;
 				}) & {
 					readonly PartialEq: {
-						"eq"(left: unknown, right: number, at?: Location): boolean;
+						"eq"(left: unknown, right: number, at?: LocationType): boolean;
 					} & {
 						readonly isEq?: boolean | undefined;
 					};
@@ -793,11 +793,11 @@ export function main(): undefined {
 			const holder: Holder = { 0: RustString.from("held") } satisfies Holder;
 			let changed: Holder = { 0: RustString.from("changed") } satisfies Holder;
 			const vt6 = impl7;
-			const s3: Dyn<{
-				"deref"(left: unknown): RustString;
+			const s3: DynType<{
+				"deref"(left: unknown): RustStringType;
 			} & {
 				readonly Deref: {
-					"deref"(left: unknown): RustString;
+					"deref"(left: unknown): RustStringType;
 				};
 			} & {
 				[Dyn.DROP_GLUE]?(value: unknown): void;
@@ -850,7 +850,7 @@ export function main(): undefined {
 				}
 			});
 			let v2!: Arguments;
-			const args3: [RustString] = [changed[0]] satisfies [RustString];
+			const args3: [RustStringType] = [changed[0]] satisfies [RustStringType];
 			const args4: Argument[] = [Fmt.arg(args3[0], RustString.Display.fmt)] satisfies Argument[];
 			v2 = Fmt.compose(["", "\n"], args4, [{
 				arg: 0,
@@ -864,15 +864,15 @@ export function main(): undefined {
 				debugHex: null
 			}]);
 			print(v2);
-			let boxedString: RustString = RustString.from("boxed");
-			const vt8 = { deref: (value: RustString) => {
+			let boxedString: RustStringType = RustString.from("boxed");
+			const vt8 = { deref: (value: RustStringType) => {
 				return value;
 			} };
-			const s4: Dyn<{
-				"deref"(left: unknown): RustString;
+			const s4: DynType<{
+				"deref"(left: unknown): RustStringType;
 			} & {
 				readonly Deref: {
-					"deref"(left: unknown): RustString;
+					"deref"(left: unknown): RustStringType;
 				};
 			} & {
 				[Dyn.DROP_GLUE]?(value: unknown): void;
@@ -901,12 +901,12 @@ export function main(): undefined {
 					[Dyn.PLACED]: true
 				}
 			};
-			const vt9 = { derefMut: (value: Ref<RustString>) => {
+			const vt9 = { derefMut: (value: Ref<RustStringType>) => {
 				return value;
 			} };
 			dereferenced(s4, Dyn.lent(ref(() => {
 				return boxedString;
-			}, (value: RustString) => {
+			}, (value: RustStringType) => {
 				boxedString = value;
 			}), {
 				size: 8,
@@ -925,13 +925,13 @@ export function main(): undefined {
 			}, {
 				...vt9,
 				DerefMut: vt9,
-				Deref: { deref: (value: RustString) => {
+				Deref: { deref: (value: RustStringType) => {
 					return value;
 				} },
 				[Dyn.PLACED]: true
 			}));
 			let v3!: Arguments;
-			const args5: [RustString] = [boxedString] satisfies [RustString];
+			const args5: [RustStringType] = [boxedString] satisfies [RustStringType];
 			const args6: Argument[] = [Fmt.arg(args5[0], RustString.Display.fmt)] satisfies Argument[];
 			v3 = Fmt.compose(["", "\n"], args6, [{
 				arg: 0,
@@ -972,11 +972,11 @@ export function main(): undefined {
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			}) } satisfies Backwards;
 			const vt10 = impl9;
-			const s5: Dyn<{
-				"index"(left: unknown, right: number | bigint, at?: Location): number;
+			const s5: DynType<{
+				"index"(left: unknown, right: number | bigint, at?: LocationType): number;
 			} & {
 				readonly Index: {
-					"index"(left: unknown, right: number | bigint, at?: Location): number;
+					"index"(left: unknown, right: number | bigint, at?: LocationType): number;
 				};
 			} & {
 				[Dyn.DROP_GLUE]?(value: unknown): void;
@@ -1052,14 +1052,14 @@ export function main(): undefined {
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			});
-			const vt12 = { index: (left: number[], right: number | bigint, at?: Location) => {
+			const vt12 = { index: (left: number[], right: number | bigint, at?: LocationType) => {
 				return Vec.index(left, right, at);
 			} };
-			const s6: Dyn<{
-				"index"(left: unknown, right: number | bigint, at?: Location): number;
+			const s6: DynType<{
+				"index"(left: unknown, right: number | bigint, at?: LocationType): number;
 			} & {
 				readonly Index: {
-					"index"(left: unknown, right: number | bigint, at?: Location): number;
+					"index"(left: unknown, right: number | bigint, at?: LocationType): number;
 				};
 			} & {
 				[Dyn.DROP_GLUE]?(value: unknown): void;
@@ -1095,7 +1095,7 @@ export function main(): undefined {
 					Index: vt12
 				}
 			};
-			const vt13 = { indexMut: (left: number[], right: number | bigint, at?: Location) => {
+			const vt13 = { indexMut: (left: number[], right: number | bigint, at?: LocationType) => {
 				return Vec.indexMut(mirrorDeref(left), right, at);
 			} };
 			indexed(s6, {
@@ -1118,7 +1118,7 @@ export function main(): undefined {
 				vtable: {
 					...vt13,
 					IndexMut: vt13,
-					Index: { index: (left: number[], right: number | bigint, at?: Location) => {
+					Index: { index: (left: number[], right: number | bigint, at?: LocationType) => {
 						return Vec.index(left, right, at);
 					} }
 				}
@@ -1141,11 +1141,11 @@ export function main(): undefined {
 			let sum: Score = { 0: 1 } satisfies Score;
 			let product: bigint = 2n;
 			const vt14 = impl6;
-			const s7: Dyn<{
-				"addAssign"(left: unknown, right: number, at?: Location): undefined;
+			const s7: DynType<{
+				"addAssign"(left: unknown, right: number, at?: LocationType): undefined;
 			} & {
 				readonly AddAssign: {
-					"addAssign"(left: unknown, right: number, at?: Location): undefined;
+					"addAssign"(left: unknown, right: number, at?: LocationType): undefined;
 				};
 			} & {
 				[Dyn.DROP_GLUE]?(value: unknown): void;
@@ -1191,11 +1191,11 @@ export function main(): undefined {
 			const vt16 = { addAssign: (left: Ref<number>, right: number): undefined => {
 				left.v = U32.Add.add(left.v, right);
 			} };
-			const s8: Dyn<{
-				"addAssign"(left: unknown, right: number, at?: Location): undefined;
+			const s8: DynType<{
+				"addAssign"(left: unknown, right: number, at?: LocationType): undefined;
 			} & {
 				readonly AddAssign: {
-					"addAssign"(left: unknown, right: number, at?: Location): undefined;
+					"addAssign"(left: unknown, right: number, at?: LocationType): undefined;
 				};
 			} & {
 				[Dyn.DROP_GLUE]?(value: unknown): void;
@@ -1304,33 +1304,33 @@ export function main(): undefined {
 		}
 	}
 }
-export const impl0 = { fmt: (arg0: Score, arg1: Formatter) => {
+export const impl0 = { fmt: (arg0: Score, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt(arg0, arg1);
 } };
-export const impl2 = { eq: (arg0: Score, arg1: Score, _at?: Location) => {
+export const impl2 = { eq: (arg0: Score, arg1: Score, _at?: LocationType): boolean => {
 	return eq(arg0, arg1);
 } };
-export const impl3 = { partialCmp: (arg0: Score, arg1: Score, _at?: Location) => {
+export const impl3 = { partialCmp: (arg0: Score, arg1: Score, _at?: LocationType): OptionType<OrderingType> => {
 	return partialCmp(arg0, arg1);
 } };
-export const impl4 = { eq: (arg0: Score, arg1: number, _at?: Location) => {
+export const impl4 = { eq: (arg0: Score, arg1: number, _at?: LocationType): boolean => {
 	return eq2(arg0, arg1);
 } };
-export const impl5 = { partialCmp: (arg0: Score, arg1: number, _at?: Location) => {
+export const impl5 = { partialCmp: (arg0: Score, arg1: number, _at?: LocationType): OptionType<OrderingType> => {
 	return partialCmp2(arg0, arg1);
 } };
-export const impl6 = { addAssign: (arg0: Score | Ref<Score>, arg1: number) => {
+export const impl6 = { addAssign: (arg0: Score | Ref<Score>, arg1: number): undefined => {
 	return addAssign(mirrorDeref(arg0), arg1);
 } };
-export const impl7 = { deref: (arg0: Holder) => {
+export const impl7 = { deref: (arg0: Holder): RustStringType => {
 	return deref(arg0);
 } };
-export const impl8 = { derefMut: (arg0: Holder | Ref<Holder>) => {
+export const impl8 = { derefMut: (arg0: Holder | Ref<Holder>): Ref<RustStringType> => {
 	return derefMut(mirrorDeref(arg0));
 } };
-export const impl9 = { index: (arg0: Backwards, arg1: number | bigint, caller0?: Location) => {
+export const impl9 = { index: (arg0: Backwards, arg1: number | bigint, caller0?: LocationType): number => {
 	return index(arg0, arg1, caller0 ?? panicSite6);
 } };
-export const impl10 = { indexMut: (arg0: Backwards | Ref<Backwards>, arg1: number | bigint, caller0?: Location) => {
+export const impl10 = { indexMut: (arg0: Backwards | Ref<Backwards>, arg1: number | bigint, caller0?: LocationType): Ref<number> => {
 	return indexMut(mirrorDeref(arg0), arg1, caller0 ?? panicSite7);
 } };

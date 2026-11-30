@@ -2,7 +2,7 @@
 // does: `sort` by `PartialOrd::lt`, `sort_by` by the closure giving `Less`, `sort_by_key` by
 // `lt` of two keys, made and dropped for every comparison.
 import type { PartialOrd } from "../lang/traits.ts";
-import type { Ordering } from "../cmp/index.ts";
+import type { Ordering } from "../cmp/cmp.ts";
 import { lessOrEqual, lessThan } from "../cmp/cmp.ts";
 import { SliceMut } from "./slice-mut.ts";
 import { type Slice, sliceMut } from "./indexing.ts";

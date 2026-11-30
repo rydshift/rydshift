@@ -1,7 +1,7 @@
 import { Formatter, toString as toStringFormatter } from "../fmt/fmt.ts";
 import { exit, inProcess, ProcessExit, writeStderr } from "../io/io.ts";
 import { reportPanics, RustPanic } from "../lang/panic.ts";
-import type { Result } from "../result/index.ts";
+import type { Result } from "../result/result.ts";
 import type { Debug } from "../lang/traits.ts";
 import { endMainThread, endPanickedMainThread } from "./main-thread-end.ts";
 

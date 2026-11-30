@@ -1,7 +1,7 @@
 // `io::Read`, `io::BufRead` and `io::Seek`: the records of an impl and Rust's defaults of the
 // methods an impl leaves out. A `&mut String` a read appends to is the place of the string, plain
 // text or a string object.
-import type { Result } from "../../result/index.ts";
+import type { Result } from "../../result/result.ts";
 import { err, ok } from "../../result/result.ts";
 import { BYTE_LAYOUT, intoBytes } from "../../string/bytes.ts";
 import { RustString } from "../../string/rust-string.ts";

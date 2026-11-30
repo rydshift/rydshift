@@ -1,9 +1,9 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "../testground.std-locations.ts";
 import { U8, U16, Usize, IntegerCrossing, Bool, Char, Str, RustString, Fmt, Dyn, print, Vec, Mem, some, panicArguments, unwinding, Result, Tuple, ref, RefRecord, deref, assignThrough, Discriminant, VecDeque, AssertUnwindSafe, Unwind, Layouts, Location } from "@rydshift/mirror";
-import type { DynBound, Option, Arguments, Argument, Ref, Formatter, TypeLambda, Applied, FmtError, SortLayout } from "@rydshift/mirror";
+import type { DynType, DynBound, OptionType, ResultType, Arguments, Argument, Ref, FormatterType, TypeLambda, Applied, FmtErrorType, VecDequeType, RustStringType, SortLayout, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/testground/src/associated_records/returned.rs", 59, 17);
 const panicSite1 = Location.at("tooling/testground/src/associated_records/returned.rs", 119, 10);
 const panicSite2 = Location.at("tooling/testground/src/associated_records/returned.rs", 127, 9);
@@ -14,7 +14,7 @@ const panicSite6 = Location.at("tooling/testground/src/associated_records/return
 const panicSite7 = Location.at("tooling/testground/src/associated_records/returned.rs", 169, 9);
 const panicSite8 = Location.at("tooling/testground/src/associated_records/returned.rs", 174, 13);
 const panicSite9 = Location.at("tooling/testground/src/associated_records/returned.rs", 175, 9);
-function dropGlue0(value: Result<undefined, Dyn<{
+function dropGlue0(value: ResultType<undefined, DynType<{
 	readonly typeId: string;
 } & {
 	readonly Any: {
@@ -40,13 +40,13 @@ function dropGlue1<V>(value: [V, number], drop0?: (value: V) => void): void {
 type Shelf<P> = {
 	0: P[];
 	1: number;
-	2: VecDeque<P>;
+	2: VecDequeType<P>;
 };
-export function fmt<P>(self: Shelf<P>, f: Formatter, dictionary1: {
-	"fmt"(value: P, formatter: Formatter): unknown;
+export function fmt<P>(self: Shelf<P>, f: FormatterType, dictionary1: {
+	"fmt"(value: P, formatter: FormatterType): unknown;
 } & {
 	readonly trustedRandomAccess?: boolean | undefined;
-}, drop0?: (value: P) => void): Result<undefined, FmtError> {
+}, drop0?: (value: P) => void): ResultType<undefined, FmtErrorType> {
 	return Fmt.debugTupleFieldsFinish(f, "Shelf", [
 		self[0],
 		self[1],
@@ -61,34 +61,34 @@ type Stock<V> = {
 	0: V;
 	1: [V, number][];
 };
-export function fmt2<V>(self: Stock<V>, f: Formatter, dictionary1: {
-	"fmt"(value: V, formatter: Formatter): unknown;
+export function fmt2<V>(self: Stock<V>, f: FormatterType, dictionary1: {
+	"fmt"(value: V, formatter: FormatterType): unknown;
 } & {
 	readonly trustedRandomAccess?: boolean | undefined;
-}, drop0?: (value: V) => void): Result<undefined, FmtError> {
+}, drop0?: (value: V) => void): ResultType<undefined, FmtErrorType> {
 	return Fmt.debugTupleFieldsFinish(f, "Stock", [self[0], self[1]], [dictionary1, Vec.Debug(Tuple.Debug<[V, number]>([dictionary1, U8.Debug]))]);
 }
 export function part<V>(self: Stock<V>, mark: number, dictionary1: {
-	"fmt"(value: V, formatter: Formatter): unknown;
+	"fmt"(value: V, formatter: FormatterType): unknown;
 } & {
 	readonly trustedRandomAccess?: boolean | undefined;
 }, dictionary2: {
-	readonly clone: (value: V, at?: Location) => V;
+	readonly clone: (value: V, at?: LocationType) => V;
 } & {
-	"cloneFrom"?(target: V | Ref<V>, source: V, at?: Location): undefined;
+	"cloneFrom"?(target: V | Ref<V>, source: V, at?: LocationType): undefined;
 }, dictionary3: {
 	readonly default: () => V;
 }, drop0?: (value: V) => void): [V, number] {
 	return [dictionary2.clone(self[0], panicSite0), mark] satisfies [V, number];
 }
 export function items<V>(self: Stock<V>, shelf2: Shelf<[V, number]>, dictionary1: {
-	"fmt"(value: V, formatter: Formatter): unknown;
+	"fmt"(value: V, formatter: FormatterType): unknown;
 } & {
 	readonly trustedRandomAccess?: boolean | undefined;
 }, dictionary2: {
-	readonly clone: (value: V, at?: Location) => V;
+	readonly clone: (value: V, at?: LocationType) => V;
 } & {
-	"cloneFrom"?(target: V | Ref<V>, source: V, at?: Location): undefined;
+	"cloneFrom"?(target: V | Ref<V>, source: V, at?: LocationType): undefined;
 }, dictionary3: {
 	readonly default: () => V;
 }, drop0?: (value: V) => void): [V, number][] {
@@ -97,28 +97,28 @@ export function items<V>(self: Stock<V>, shelf2: Shelf<[V, number]>, dictionary1
 	return v;
 }
 export function queue<V>(self: Stock<V>, shelf2: Shelf<[V, number]>, dictionary1: {
-	"fmt"(value: V, formatter: Formatter): unknown;
+	"fmt"(value: V, formatter: FormatterType): unknown;
 } & {
 	readonly trustedRandomAccess?: boolean | undefined;
 }, dictionary2: {
-	readonly clone: (value: V, at?: Location) => V;
+	readonly clone: (value: V, at?: LocationType) => V;
 } & {
-	"cloneFrom"?(target: V | Ref<V>, source: V, at?: Location): undefined;
+	"cloneFrom"?(target: V | Ref<V>, source: V, at?: LocationType): undefined;
 }, dictionary3: {
 	readonly default: () => V;
-}, drop0?: (value: V) => void): VecDeque<[V, number]> {
-	let v!: VecDeque<[V, number]>;
+}, drop0?: (value: V) => void): VecDequeType<[V, number]> {
+	let v!: VecDequeType<[V, number]>;
 	v = shelf2[2];
 	return v;
 }
 export function shelf<V>(self: Stock<V>, shelf2: Shelf<[V, number]>, dictionary1: {
-	"fmt"(value: V, formatter: Formatter): unknown;
+	"fmt"(value: V, formatter: FormatterType): unknown;
 } & {
 	readonly trustedRandomAccess?: boolean | undefined;
 }, dictionary2: {
-	readonly clone: (value: V, at?: Location) => V;
+	readonly clone: (value: V, at?: LocationType) => V;
 } & {
-	"cloneFrom"?(target: V | Ref<V>, source: V, at?: Location): undefined;
+	"cloneFrom"?(target: V | Ref<V>, source: V, at?: LocationType): undefined;
 }, dictionary3: {
 	readonly default: () => V;
 }, drop0?: (value: V) => void): Shelf<[V, number]> {
@@ -127,13 +127,13 @@ export function shelf<V>(self: Stock<V>, shelf2: Shelf<[V, number]>, dictionary1
 	return v;
 }
 export function split<V>(self: Stock<V>, shelf2: Shelf<[V, number]>, dictionary1: {
-	"fmt"(value: V, formatter: Formatter): unknown;
+	"fmt"(value: V, formatter: FormatterType): unknown;
 } & {
 	readonly trustedRandomAccess?: boolean | undefined;
 }, dictionary2: {
-	readonly clone: (value: V, at?: Location) => V;
+	readonly clone: (value: V, at?: LocationType) => V;
 } & {
-	"cloneFrom"?(target: V | Ref<V>, source: V, at?: Location): undefined;
+	"cloneFrom"?(target: V | Ref<V>, source: V, at?: LocationType): undefined;
 }, dictionary3: {
 	readonly default: () => V;
 }, drop0?: (value: V) => void): [[V, number][], Ref<number>] {
@@ -146,16 +146,16 @@ export function split<V>(self: Stock<V>, shelf2: Shelf<[V, number]>, dictionary1
 	})] satisfies [[V, number][], Ref<number>];
 }
 export function filled<V>(self: Stock<V>, shelf2: Shelf<[V, number]>, dictionary1: {
-	"fmt"(value: V, formatter: Formatter): unknown;
+	"fmt"(value: V, formatter: FormatterType): unknown;
 } & {
 	readonly trustedRandomAccess?: boolean | undefined;
 }, dictionary2: {
-	readonly clone: (value: V, at?: Location) => V;
+	readonly clone: (value: V, at?: LocationType) => V;
 } & {
-	"cloneFrom"?(target: V | Ref<V>, source: V, at?: Location): undefined;
+	"cloneFrom"?(target: V | Ref<V>, source: V, at?: LocationType): undefined;
 }, dictionary3: {
 	readonly default: () => V;
-}, drop0?: (value: V) => void): Option<[V, number][]> {
+}, drop0?: (value: V) => void): OptionType<[V, number][]> {
 	if (Vec.isEmpty(shelf2[0])) {
 		return null;
 	} else {
@@ -163,13 +163,13 @@ export function filled<V>(self: Stock<V>, shelf2: Shelf<[V, number]>, dictionary
 	}
 }
 export function own<V>(self: Stock<V>, dictionary1: {
-	"fmt"(value: V, formatter: Formatter): unknown;
+	"fmt"(value: V, formatter: FormatterType): unknown;
 } & {
 	readonly trustedRandomAccess?: boolean | undefined;
 }, dictionary2: {
-	readonly clone: (value: V, at?: Location) => V;
+	readonly clone: (value: V, at?: LocationType) => V;
 } & {
-	"cloneFrom"?(target: V | Ref<V>, source: V, at?: Location): undefined;
+	"cloneFrom"?(target: V | Ref<V>, source: V, at?: LocationType): undefined;
 }, dictionary3: {
 	readonly default: () => V;
 }, drop0?: (value: V) => void): [V, number][] {
@@ -178,17 +178,17 @@ export function own<V>(self: Stock<V>, dictionary1: {
 	return v;
 }
 export function counted<V>(self: Stock<V>, dictionary1: {
-	"fmt"(value: V, formatter: Formatter): unknown;
+	"fmt"(value: V, formatter: FormatterType): unknown;
 } & {
 	readonly trustedRandomAccess?: boolean | undefined;
 }, dictionary2: {
-	readonly clone: (value: V, at?: Location) => V;
+	readonly clone: (value: V, at?: LocationType) => V;
 } & {
-	"cloneFrom"?(target: V | Ref<V>, source: V, at?: Location): undefined;
+	"cloneFrom"?(target: V | Ref<V>, source: V, at?: LocationType): undefined;
 }, dictionary3: {
 	readonly default: () => V;
-}, drop0?: (value: V) => void): RustString {
-	let v!: RustString;
+}, drop0?: (value: V) => void): RustStringType {
+	let v!: RustStringType;
 	let v2!: Arguments;
 	const args: [number | bigint, [V, number][]] = [IntegerCrossing.wideHybrid(Vec.len(self[1])), self[1]] satisfies [number | bigint, [V, number][]];
 	const args2: Argument[] = [Fmt.arg(args[0], Usize.Display.fmt), Fmt.arg(args[1], Vec.Debug(Tuple.Debug<[V, number]>([dictionary1, U8.Debug])).fmt)] satisfies Argument[];
@@ -222,13 +222,13 @@ export function counted<V>(self: Stock<V>, dictionary1: {
 }
 type Stocking = {};
 export function hold<V>(self: Stocking, value: V, dictionary1: {
-	"fmt"(value: V, formatter: Formatter): unknown;
+	"fmt"(value: V, formatter: FormatterType): unknown;
 } & {
 	readonly trustedRandomAccess?: boolean | undefined;
 }, dictionary2: {
-	readonly clone: (value: V, at?: Location) => V;
+	readonly clone: (value: V, at?: LocationType) => V;
 } & {
-	"cloneFrom"?(target: V | Ref<V>, source: V, at?: Location): undefined;
+	"cloneFrom"?(target: V | Ref<V>, source: V, at?: LocationType): undefined;
 }, dictionary3: {
 	readonly default: () => V;
 }, layout0: SortLayout | undefined, drop0?: (value: V) => void): Stock<V> {
@@ -304,78 +304,78 @@ function lent<
 	Associated1 extends TypeLambda = TypeLambda
 >(stocker: S, dictionary1: {
 	"hold"<V>(arg0: S, arg1: V, dictionary3: {
-		"fmt"(value: V, formatter: Formatter): unknown;
+		"fmt"(value: V, formatter: FormatterType): unknown;
 	} & {
 		readonly trustedRandomAccess?: boolean | undefined;
 	}, dictionary4: {
-		readonly clone: (value: V, at?: Location) => V;
+		readonly clone: (value: V, at?: LocationType) => V;
 	} & {
-		"cloneFrom"?(target: V | Ref<V>, source: V, at?: Location): undefined;
+		"cloneFrom"?(target: V | Ref<V>, source: V, at?: LocationType): undefined;
 	}, dictionary5: {
 		readonly default: () => V;
 	}, required0: SortLayout | undefined, drop1?: (value: V) => void): Applied<Associated1, [V]>;
 	readonly held_0: <V>(dictionary1: {
-		"fmt"(value: V, formatter: Formatter): unknown;
+		"fmt"(value: V, formatter: FormatterType): unknown;
 	} & {
 		readonly trustedRandomAccess?: boolean | undefined;
 	}, dictionary2: {
-		readonly clone: (value: V, at?: Location) => V;
+		readonly clone: (value: V, at?: LocationType) => V;
 	} & {
-		"cloneFrom"?(target: V | Ref<V>, source: V, at?: Location): undefined;
+		"cloneFrom"?(target: V | Ref<V>, source: V, at?: LocationType): undefined;
 	}, dictionary3: {
 		readonly default: () => V;
 	}) => DynBound<Applied<Associated1, [V]>, {
 		"part"(arg0: Applied<Associated1, [V]>, arg1: number): Applied<Associated0, [V]>;
 		"items"(arg0: Applied<Associated1, [V]>, arg1: Shelf<Applied<Associated0, [V]>>): Applied<Associated0, [V]>[];
-		"queue"(arg0: Applied<Associated1, [V]>, arg1: Shelf<Applied<Associated0, [V]>>): VecDeque<Applied<Associated0, [V]>>;
+		"queue"(arg0: Applied<Associated1, [V]>, arg1: Shelf<Applied<Associated0, [V]>>): VecDequeType<Applied<Associated0, [V]>>;
 		"shelf"(arg0: Applied<Associated1, [V]>, arg1: Shelf<Applied<Associated0, [V]>>): Shelf<Applied<Associated0, [V]>>;
 		"split"(arg0: Applied<Associated1, [V]>, arg1: Shelf<Applied<Associated0, [V]>>): [Applied<Associated0, [V]>[], Ref<number>];
-		"filled"(arg0: Applied<Associated1, [V]>, arg1: Shelf<Applied<Associated0, [V]>>): Option<Applied<Associated0, [V]>[]>;
+		"filled"(arg0: Applied<Associated1, [V]>, arg1: Shelf<Applied<Associated0, [V]>>): OptionType<Applied<Associated0, [V]>[]>;
 		"own"(arg0: Applied<Associated1, [V]> | Ref<Applied<Associated1, [V]>>): Applied<Associated0, [V]>[];
-		"counted"(arg0: Applied<Associated1, [V]>): RustString;
+		"counted"(arg0: Applied<Associated1, [V]>): RustStringType;
 		readonly Debug: {
-			"fmt"(value: Applied<Associated1, [V]>, formatter: Formatter): unknown;
+			"fmt"(value: Applied<Associated1, [V]>, formatter: FormatterType): unknown;
 		} & {
 			readonly trustedRandomAccess?: boolean | undefined;
 		};
 		readonly part_0: {
-			"fmt"(value: Applied<Associated0, [V]>, formatter: Formatter): unknown;
+			"fmt"(value: Applied<Associated0, [V]>, formatter: FormatterType): unknown;
 		} & {
 			readonly trustedRandomAccess?: boolean | undefined;
 		};
 		readonly part_1: {
-			readonly clone: (value: Applied<Associated0, [V]>, at?: Location) => Applied<Associated0, [V]>;
+			readonly clone: (value: Applied<Associated0, [V]>, at?: LocationType) => Applied<Associated0, [V]>;
 		} & {
-			"cloneFrom"?(target: Applied<Associated0, [V]> | Ref<Applied<Associated0, [V]>>, source: Applied<Associated0, [V]>, at?: Location): undefined;
+			"cloneFrom"?(target: Applied<Associated0, [V]> | Ref<Applied<Associated0, [V]>>, source: Applied<Associated0, [V]>, at?: LocationType): undefined;
 		};
 		readonly Part_drop?: ((value: Applied<Associated0, [V]>) => void) | undefined;
 	}, {
 		"part"(arg0: Applied<Associated1, [V]>, arg1: number): Applied<Associated0, [V]>;
 		"items"(arg0: Applied<Associated1, [V]>, arg1: Shelf<Applied<Associated0, [V]>>): Applied<Associated0, [V]>[];
-		"queue"(arg0: Applied<Associated1, [V]>, arg1: Shelf<Applied<Associated0, [V]>>): VecDeque<Applied<Associated0, [V]>>;
+		"queue"(arg0: Applied<Associated1, [V]>, arg1: Shelf<Applied<Associated0, [V]>>): VecDequeType<Applied<Associated0, [V]>>;
 		"shelf"(arg0: Applied<Associated1, [V]>, arg1: Shelf<Applied<Associated0, [V]>>): Shelf<Applied<Associated0, [V]>>;
 		"split"(arg0: Applied<Associated1, [V]>, arg1: Shelf<Applied<Associated0, [V]>>): [Applied<Associated0, [V]>[], Ref<number>];
-		"filled"(arg0: Applied<Associated1, [V]>, arg1: Shelf<Applied<Associated0, [V]>>): Option<Applied<Associated0, [V]>[]>;
+		"filled"(arg0: Applied<Associated1, [V]>, arg1: Shelf<Applied<Associated0, [V]>>): OptionType<Applied<Associated0, [V]>[]>;
 		"own"(arg0: Applied<Associated1, [V]> | Ref<Applied<Associated1, [V]>>): Applied<Associated0, [V]>[];
-		"counted"(arg0: Applied<Associated1, [V]>): RustString;
+		"counted"(arg0: Applied<Associated1, [V]>): RustStringType;
 		readonly Debug: {
-			"fmt"(value: Applied<Associated1, [V]>, formatter: Formatter): unknown;
+			"fmt"(value: Applied<Associated1, [V]>, formatter: FormatterType): unknown;
 		} & {
 			readonly trustedRandomAccess?: boolean | undefined;
 		};
 		readonly part_0: {
-			"fmt"(value: Applied<Associated0, [V]>, formatter: Formatter): unknown;
+			"fmt"(value: Applied<Associated0, [V]>, formatter: FormatterType): unknown;
 		} & {
 			readonly trustedRandomAccess?: boolean | undefined;
 		};
 		readonly part_1: {
-			readonly clone: (value: Applied<Associated0, [V]>, at?: Location) => Applied<Associated0, [V]>;
+			readonly clone: (value: Applied<Associated0, [V]>, at?: LocationType) => Applied<Associated0, [V]>;
 		} & {
-			"cloneFrom"?(target: Applied<Associated0, [V]> | Ref<Applied<Associated0, [V]>>, source: Applied<Associated0, [V]>, at?: Location): undefined;
+			"cloneFrom"?(target: Applied<Associated0, [V]> | Ref<Applied<Associated0, [V]>>, source: Applied<Associated0, [V]>, at?: LocationType): undefined;
 		};
 		readonly Part_drop?: ((value: Applied<Associated0, [V]>) => void) | undefined;
 	}>;
-}, layout0: SortLayout | undefined, drop0?: (value: S) => void): RustString {
+}, layout0: SortLayout | undefined, drop0?: (value: S) => void): RustStringType {
 	const held: Applied<Associated1, [string]> = dictionary1.hold(stocker, "crate", Str.Debug, RefRecord.cloneShared<string>(), { default: () => {
 		return "";
 	} }, {
@@ -398,7 +398,7 @@ function lent<
 			return "";
 		} }).part(held, 1)] satisfies Applied<Associated0, [string]>[], layout0),
 		1: 4,
-		2: VecDeque.new(layout0) satisfies VecDeque<Applied<Associated0, [string]>>
+		2: VecDeque.new(layout0) satisfies VecDequeType<Applied<Associated0, [string]>>
 	} satisfies Shelf<Applied<Associated0, [string]>>;
 	const items2: Applied<Associated0, [string]>[] = dictionary1.held_0(Str.Debug, RefRecord.cloneShared<string>(), { default: () => {
 		return "";
@@ -410,7 +410,7 @@ function lent<
 		return "";
 	} }).part(held, 3);
 	assignThrough(Vec.indexMut(items2, 0, panicSite1), value);
-	let v!: RustString;
+	let v!: RustStringType;
 	let v2!: Arguments;
 	const args: [Shelf<Applied<Associated0, [string]>>] = [shelf2] satisfies [Shelf<Applied<Associated0, [string]>>];
 	const args2: Argument[] = [Fmt.arg(args[0], impl0<Applied<Associated0, [string]>>(dictionary1.held_0(Str.Debug, RefRecord.cloneShared<string>(), { default: () => {
@@ -428,11 +428,11 @@ function lent<
 		debugHex: null
 	}]);
 	v = RustString.format(v2);
-	const pushed: RustString = v;
+	const pushed: RustStringType = v;
 	Vec.clear(dictionary1.held_0(Str.Debug, RefRecord.cloneShared<string>(), { default: () => {
 		return "";
 	} }).items(held, shelf2));
-	let v3!: RustString;
+	let v3!: RustStringType;
 	let v4!: Arguments;
 	const args3: [Shelf<Applied<Associated0, [string]>>] = [shelf2] satisfies [Shelf<Applied<Associated0, [string]>>];
 	const args4: Argument[] = [Fmt.arg(args3[0], impl0<Applied<Associated0, [string]>>(dictionary1.held_0(Str.Debug, RefRecord.cloneShared<string>(), { default: () => {
@@ -450,8 +450,8 @@ function lent<
 		debugHex: null
 	}]);
 	v3 = RustString.format(v4);
-	const cleared: RustString = v3;
-	const caught: Result<undefined, Dyn<{
+	const cleared: RustStringType = v3;
+	const caught: ResultType<undefined, DynType<{
 		readonly typeId: string;
 	} & {
 		readonly Any: {
@@ -526,7 +526,7 @@ function lent<
 	{
 		let unwound2 = false;
 		try {
-			let v6!: RustString;
+			let v6!: RustStringType;
 			let v7!: Arguments;
 			const args7: [boolean, Shelf<Applied<Associated0, [string]>>] = [Result.isErr(caught), shelf2] satisfies [boolean, Shelf<Applied<Associated0, [string]>>];
 			const args8: Argument[] = [Fmt.arg(args7[0], Bool.Display.fmt), Fmt.arg(args7[1], impl0<Applied<Associated0, [string]>>(dictionary1.held_0(Str.Debug, RefRecord.cloneShared<string>(), { default: () => {
@@ -558,8 +558,8 @@ function lent<
 				debugHex: null
 			}]);
 			v6 = RustString.format(v7);
-			const unwound: RustString = v6;
-			const queue2: VecDeque<Applied<Associated0, [string]>> = dictionary1.held_0(Str.Debug, RefRecord.cloneShared<string>(), { default: () => {
+			const unwound: RustStringType = v6;
+			const queue2: VecDequeType<Applied<Associated0, [string]>> = dictionary1.held_0(Str.Debug, RefRecord.cloneShared<string>(), { default: () => {
 				return "";
 			} }).queue(held, shelf2);
 			VecDeque.pushBack(queue2, dictionary1.held_0(Str.Debug, RefRecord.cloneShared<string>(), { default: () => {
@@ -569,7 +569,7 @@ function lent<
 				return "";
 			} }).part(held, 8));
 			VecDeque.swap(queue2, IntegerCrossing.narrowHybrid(0), IntegerCrossing.narrowHybrid(1));
-			let v8!: RustString;
+			let v8!: RustStringType;
 			let v9!: Arguments;
 			const args9: [Shelf<Applied<Associated0, [string]>>] = [shelf2] satisfies [Shelf<Applied<Associated0, [string]>>];
 			const args10: Argument[] = [Fmt.arg(args9[0], impl0<Applied<Associated0, [string]>>(dictionary1.held_0(Str.Debug, RefRecord.cloneShared<string>(), { default: () => {
@@ -587,15 +587,15 @@ function lent<
 				debugHex: null
 			}]);
 			v8 = RustString.format(v9);
-			const queued: RustString = v8;
-			let v10!: RustString;
+			const queued: RustStringType = v8;
+			let v10!: RustStringType;
 			let v11!: Arguments;
-			const args11: [RustString, RustString, RustString, RustString] = [
+			const args11: [RustStringType, RustStringType, RustStringType, RustStringType] = [
 				pushed,
 				cleared,
 				unwound,
 				queued
-			] satisfies [RustString, RustString, RustString, RustString];
+			] satisfies [RustStringType, RustStringType, RustStringType, RustStringType];
 			const args12: Argument[] = [
 				Fmt.arg(args11[0], RustString.Display.fmt),
 				Fmt.arg(args11[1], RustString.Display.fmt),
@@ -675,78 +675,78 @@ function whole<
 	Associated1 extends TypeLambda = TypeLambda
 >(stocker: S, dictionary1: {
 	"hold"<V>(arg0: S, arg1: V, dictionary3: {
-		"fmt"(value: V, formatter: Formatter): unknown;
+		"fmt"(value: V, formatter: FormatterType): unknown;
 	} & {
 		readonly trustedRandomAccess?: boolean | undefined;
 	}, dictionary4: {
-		readonly clone: (value: V, at?: Location) => V;
+		readonly clone: (value: V, at?: LocationType) => V;
 	} & {
-		"cloneFrom"?(target: V | Ref<V>, source: V, at?: Location): undefined;
+		"cloneFrom"?(target: V | Ref<V>, source: V, at?: LocationType): undefined;
 	}, dictionary5: {
 		readonly default: () => V;
 	}, required0: SortLayout | undefined, drop1?: (value: V) => void): Applied<Associated1, [V]>;
 	readonly held_0: <V>(dictionary1: {
-		"fmt"(value: V, formatter: Formatter): unknown;
+		"fmt"(value: V, formatter: FormatterType): unknown;
 	} & {
 		readonly trustedRandomAccess?: boolean | undefined;
 	}, dictionary2: {
-		readonly clone: (value: V, at?: Location) => V;
+		readonly clone: (value: V, at?: LocationType) => V;
 	} & {
-		"cloneFrom"?(target: V | Ref<V>, source: V, at?: Location): undefined;
+		"cloneFrom"?(target: V | Ref<V>, source: V, at?: LocationType): undefined;
 	}, dictionary3: {
 		readonly default: () => V;
 	}) => DynBound<Applied<Associated1, [V]>, {
 		"part"(arg0: Applied<Associated1, [V]>, arg1: number): Applied<Associated0, [V]>;
 		"items"(arg0: Applied<Associated1, [V]>, arg1: Shelf<Applied<Associated0, [V]>>): Applied<Associated0, [V]>[];
-		"queue"(arg0: Applied<Associated1, [V]>, arg1: Shelf<Applied<Associated0, [V]>>): VecDeque<Applied<Associated0, [V]>>;
+		"queue"(arg0: Applied<Associated1, [V]>, arg1: Shelf<Applied<Associated0, [V]>>): VecDequeType<Applied<Associated0, [V]>>;
 		"shelf"(arg0: Applied<Associated1, [V]>, arg1: Shelf<Applied<Associated0, [V]>>): Shelf<Applied<Associated0, [V]>>;
 		"split"(arg0: Applied<Associated1, [V]>, arg1: Shelf<Applied<Associated0, [V]>>): [Applied<Associated0, [V]>[], Ref<number>];
-		"filled"(arg0: Applied<Associated1, [V]>, arg1: Shelf<Applied<Associated0, [V]>>): Option<Applied<Associated0, [V]>[]>;
+		"filled"(arg0: Applied<Associated1, [V]>, arg1: Shelf<Applied<Associated0, [V]>>): OptionType<Applied<Associated0, [V]>[]>;
 		"own"(arg0: Applied<Associated1, [V]> | Ref<Applied<Associated1, [V]>>): Applied<Associated0, [V]>[];
-		"counted"(arg0: Applied<Associated1, [V]>): RustString;
+		"counted"(arg0: Applied<Associated1, [V]>): RustStringType;
 		readonly Debug: {
-			"fmt"(value: Applied<Associated1, [V]>, formatter: Formatter): unknown;
+			"fmt"(value: Applied<Associated1, [V]>, formatter: FormatterType): unknown;
 		} & {
 			readonly trustedRandomAccess?: boolean | undefined;
 		};
 		readonly part_0: {
-			"fmt"(value: Applied<Associated0, [V]>, formatter: Formatter): unknown;
+			"fmt"(value: Applied<Associated0, [V]>, formatter: FormatterType): unknown;
 		} & {
 			readonly trustedRandomAccess?: boolean | undefined;
 		};
 		readonly part_1: {
-			readonly clone: (value: Applied<Associated0, [V]>, at?: Location) => Applied<Associated0, [V]>;
+			readonly clone: (value: Applied<Associated0, [V]>, at?: LocationType) => Applied<Associated0, [V]>;
 		} & {
-			"cloneFrom"?(target: Applied<Associated0, [V]> | Ref<Applied<Associated0, [V]>>, source: Applied<Associated0, [V]>, at?: Location): undefined;
+			"cloneFrom"?(target: Applied<Associated0, [V]> | Ref<Applied<Associated0, [V]>>, source: Applied<Associated0, [V]>, at?: LocationType): undefined;
 		};
 		readonly Part_drop?: ((value: Applied<Associated0, [V]>) => void) | undefined;
 	}, {
 		"part"(arg0: Applied<Associated1, [V]>, arg1: number): Applied<Associated0, [V]>;
 		"items"(arg0: Applied<Associated1, [V]>, arg1: Shelf<Applied<Associated0, [V]>>): Applied<Associated0, [V]>[];
-		"queue"(arg0: Applied<Associated1, [V]>, arg1: Shelf<Applied<Associated0, [V]>>): VecDeque<Applied<Associated0, [V]>>;
+		"queue"(arg0: Applied<Associated1, [V]>, arg1: Shelf<Applied<Associated0, [V]>>): VecDequeType<Applied<Associated0, [V]>>;
 		"shelf"(arg0: Applied<Associated1, [V]>, arg1: Shelf<Applied<Associated0, [V]>>): Shelf<Applied<Associated0, [V]>>;
 		"split"(arg0: Applied<Associated1, [V]>, arg1: Shelf<Applied<Associated0, [V]>>): [Applied<Associated0, [V]>[], Ref<number>];
-		"filled"(arg0: Applied<Associated1, [V]>, arg1: Shelf<Applied<Associated0, [V]>>): Option<Applied<Associated0, [V]>[]>;
+		"filled"(arg0: Applied<Associated1, [V]>, arg1: Shelf<Applied<Associated0, [V]>>): OptionType<Applied<Associated0, [V]>[]>;
 		"own"(arg0: Applied<Associated1, [V]> | Ref<Applied<Associated1, [V]>>): Applied<Associated0, [V]>[];
-		"counted"(arg0: Applied<Associated1, [V]>): RustString;
+		"counted"(arg0: Applied<Associated1, [V]>): RustStringType;
 		readonly Debug: {
-			"fmt"(value: Applied<Associated1, [V]>, formatter: Formatter): unknown;
+			"fmt"(value: Applied<Associated1, [V]>, formatter: FormatterType): unknown;
 		} & {
 			readonly trustedRandomAccess?: boolean | undefined;
 		};
 		readonly part_0: {
-			"fmt"(value: Applied<Associated0, [V]>, formatter: Formatter): unknown;
+			"fmt"(value: Applied<Associated0, [V]>, formatter: FormatterType): unknown;
 		} & {
 			readonly trustedRandomAccess?: boolean | undefined;
 		};
 		readonly part_1: {
-			readonly clone: (value: Applied<Associated0, [V]>, at?: Location) => Applied<Associated0, [V]>;
+			readonly clone: (value: Applied<Associated0, [V]>, at?: LocationType) => Applied<Associated0, [V]>;
 		} & {
-			"cloneFrom"?(target: Applied<Associated0, [V]> | Ref<Applied<Associated0, [V]>>, source: Applied<Associated0, [V]>, at?: Location): undefined;
+			"cloneFrom"?(target: Applied<Associated0, [V]> | Ref<Applied<Associated0, [V]>>, source: Applied<Associated0, [V]>, at?: LocationType): undefined;
 		};
 		readonly Part_drop?: ((value: Applied<Associated0, [V]>) => void) | undefined;
 	}>;
-}, layout0: SortLayout | undefined, drop0?: (value: S) => void): RustString {
+}, layout0: SortLayout | undefined, drop0?: (value: S) => void): RustStringType {
 	const held: Applied<Associated1, [string]> = dictionary1.hold(stocker, "w", Char.Debug, Char.Clone, Char.Default, {
 		size: 4,
 		align: 4,
@@ -765,14 +765,14 @@ function whole<
 	let shelf2: Shelf<Applied<Associated0, [string]>> = {
 		0: Vec.made(Vec.new(), layout0) satisfies Applied<Associated0, [string]>[],
 		1: 1,
-		2: VecDeque.new(layout0) satisfies VecDeque<Applied<Associated0, [string]>>
+		2: VecDeque.new(layout0) satisfies VecDequeType<Applied<Associated0, [string]>>
 	} satisfies Shelf<Applied<Associated0, [string]>>;
 	const lent2: Shelf<Applied<Associated0, [string]>> = dictionary1.held_0(Char.Debug, Char.Clone, Char.Default).shelf(held, shelf2);
 	Vec.push(lent2[0], dictionary1.held_0(Char.Debug, Char.Clone, Char.Default).part(held, 2));
 	lent2[1] = 9;
 	VecDeque.pushBack(lent2[2], dictionary1.held_0(Char.Debug, Char.Clone, Char.Default).part(held, 3));
 	Vec.push(lent2[0], dictionary1.held_0(Char.Debug, Char.Clone, Char.Default).part(held, 4));
-	let v!: RustString;
+	let v!: RustStringType;
 	let v2!: Arguments;
 	const args: [Shelf<Applied<Associated0, [string]>>] = [shelf2] satisfies [Shelf<Applied<Associated0, [string]>>];
 	const args2: Argument[] = [Fmt.arg(args[0], impl0<Applied<Associated0, [string]>>(dictionary1.held_0(Char.Debug, Char.Clone, Char.Default).part_0).fmt)] satisfies Argument[];
@@ -788,14 +788,14 @@ function whole<
 		debugHex: null
 	}]);
 	v = RustString.format(v2);
-	const changed: RustString = v;
+	const changed: RustStringType = v;
 	const value: Shelf<Applied<Associated0, [string]>> = {
 		0: Vec.made([dictionary1.held_0(Char.Debug, Char.Clone, Char.Default).part(held, 5)] satisfies Applied<Associated0, [string]>[], layout0),
 		1: 6,
-		2: VecDeque.new(layout0) satisfies VecDeque<Applied<Associated0, [string]>>
+		2: VecDeque.new(layout0) satisfies VecDequeType<Applied<Associated0, [string]>>
 	} satisfies Shelf<Applied<Associated0, [string]>>;
 	Mem.replaceObject(dictionary1.held_0(Char.Debug, Char.Clone, Char.Default).shelf(held, shelf2), value);
-	let v3!: RustString;
+	let v3!: RustStringType;
 	let v4!: Arguments;
 	const args3: [Shelf<Applied<Associated0, [string]>>] = [shelf2] satisfies [Shelf<Applied<Associated0, [string]>>];
 	const args4: Argument[] = [Fmt.arg(args3[0], impl0<Applied<Associated0, [string]>>(dictionary1.held_0(Char.Debug, Char.Clone, Char.Default).part_0).fmt)] satisfies Argument[];
@@ -811,7 +811,7 @@ function whole<
 		debugHex: null
 	}]);
 	v3 = RustString.format(v4);
-	const assigned: RustString = v3;
+	const assigned: RustStringType = v3;
 	let items2!: Applied<Associated0, [string]>[];
 	let mark!: Ref<number>;
 	const patternValue = dictionary1.held_0(Char.Debug, Char.Clone, Char.Default).split(held, shelf2);
@@ -819,13 +819,13 @@ function whole<
 	Vec.push(items2, dictionary1.held_0(Char.Debug, Char.Clone, Char.Default).part(held, 7));
 	mark.v = U8.add(mark.v, 1, panicSite3);
 	let items3!: Applied<Associated0, [string]>[];
-	let patternValue2: Option<Applied<Associated0, [string]>[]> = dictionary1.held_0(Char.Debug, Char.Clone, Char.Default).filled(held, shelf2);
+	let patternValue2: OptionType<Applied<Associated0, [string]>[]> = dictionary1.held_0(Char.Debug, Char.Clone, Char.Default).filled(held, shelf2);
 	if (true && patternValue2 !== null && (items3 = patternValue2, true)) {
 		Vec.swap(items3, IntegerCrossing.narrowHybrid(0), IntegerCrossing.narrowHybrid(1), panicSite4);
 		Vec.insert(items3, IntegerCrossing.narrowHybrid(1), dictionary1.held_0(Char.Debug, Char.Clone, Char.Default).part(held, 8), panicSite5);
 	}
 	Vec.truncate(dictionary1.held_0(Char.Debug, Char.Clone, Char.Default).items(held, shelf2), IntegerCrossing.narrowCountHybrid(2));
-	let v5!: RustString;
+	let v5!: RustStringType;
 	let v6!: Arguments;
 	const args5: [Shelf<Applied<Associated0, [string]>>] = [shelf2] satisfies [Shelf<Applied<Associated0, [string]>>];
 	const args6: Argument[] = [Fmt.arg(args5[0], impl0<Applied<Associated0, [string]>>(dictionary1.held_0(Char.Debug, Char.Clone, Char.Default).part_0).fmt)] satisfies Argument[];
@@ -841,14 +841,14 @@ function whole<
 		debugHex: null
 	}]);
 	v5 = RustString.format(v6);
-	const nested: RustString = v5;
-	let v7!: RustString;
+	const nested: RustStringType = v5;
+	let v7!: RustStringType;
 	let v8!: Arguments;
-	const args7: [RustString, RustString, RustString] = [
+	const args7: [RustStringType, RustStringType, RustStringType] = [
 		changed,
 		assigned,
 		nested
-	] satisfies [RustString, RustString, RustString];
+	] satisfies [RustStringType, RustStringType, RustStringType];
 	const args8: Argument[] = [
 		Fmt.arg(args7[0], RustString.Display.fmt),
 		Fmt.arg(args7[1], RustString.Display.fmt),
@@ -903,78 +903,78 @@ function owned<
 	Associated1 extends TypeLambda = TypeLambda
 >(stocker: S, dictionary1: {
 	"hold"<V>(arg0: S, arg1: V, dictionary3: {
-		"fmt"(value: V, formatter: Formatter): unknown;
+		"fmt"(value: V, formatter: FormatterType): unknown;
 	} & {
 		readonly trustedRandomAccess?: boolean | undefined;
 	}, dictionary4: {
-		readonly clone: (value: V, at?: Location) => V;
+		readonly clone: (value: V, at?: LocationType) => V;
 	} & {
-		"cloneFrom"?(target: V | Ref<V>, source: V, at?: Location): undefined;
+		"cloneFrom"?(target: V | Ref<V>, source: V, at?: LocationType): undefined;
 	}, dictionary5: {
 		readonly default: () => V;
 	}, required0: SortLayout | undefined, drop1?: (value: V) => void): Applied<Associated1, [V]>;
 	readonly held_0: <V>(dictionary1: {
-		"fmt"(value: V, formatter: Formatter): unknown;
+		"fmt"(value: V, formatter: FormatterType): unknown;
 	} & {
 		readonly trustedRandomAccess?: boolean | undefined;
 	}, dictionary2: {
-		readonly clone: (value: V, at?: Location) => V;
+		readonly clone: (value: V, at?: LocationType) => V;
 	} & {
-		"cloneFrom"?(target: V | Ref<V>, source: V, at?: Location): undefined;
+		"cloneFrom"?(target: V | Ref<V>, source: V, at?: LocationType): undefined;
 	}, dictionary3: {
 		readonly default: () => V;
 	}) => DynBound<Applied<Associated1, [V]>, {
 		"part"(arg0: Applied<Associated1, [V]>, arg1: number): Applied<Associated0, [V]>;
 		"items"(arg0: Applied<Associated1, [V]>, arg1: Shelf<Applied<Associated0, [V]>>): Applied<Associated0, [V]>[];
-		"queue"(arg0: Applied<Associated1, [V]>, arg1: Shelf<Applied<Associated0, [V]>>): VecDeque<Applied<Associated0, [V]>>;
+		"queue"(arg0: Applied<Associated1, [V]>, arg1: Shelf<Applied<Associated0, [V]>>): VecDequeType<Applied<Associated0, [V]>>;
 		"shelf"(arg0: Applied<Associated1, [V]>, arg1: Shelf<Applied<Associated0, [V]>>): Shelf<Applied<Associated0, [V]>>;
 		"split"(arg0: Applied<Associated1, [V]>, arg1: Shelf<Applied<Associated0, [V]>>): [Applied<Associated0, [V]>[], Ref<number>];
-		"filled"(arg0: Applied<Associated1, [V]>, arg1: Shelf<Applied<Associated0, [V]>>): Option<Applied<Associated0, [V]>[]>;
+		"filled"(arg0: Applied<Associated1, [V]>, arg1: Shelf<Applied<Associated0, [V]>>): OptionType<Applied<Associated0, [V]>[]>;
 		"own"(arg0: Applied<Associated1, [V]> | Ref<Applied<Associated1, [V]>>): Applied<Associated0, [V]>[];
-		"counted"(arg0: Applied<Associated1, [V]>): RustString;
+		"counted"(arg0: Applied<Associated1, [V]>): RustStringType;
 		readonly Debug: {
-			"fmt"(value: Applied<Associated1, [V]>, formatter: Formatter): unknown;
+			"fmt"(value: Applied<Associated1, [V]>, formatter: FormatterType): unknown;
 		} & {
 			readonly trustedRandomAccess?: boolean | undefined;
 		};
 		readonly part_0: {
-			"fmt"(value: Applied<Associated0, [V]>, formatter: Formatter): unknown;
+			"fmt"(value: Applied<Associated0, [V]>, formatter: FormatterType): unknown;
 		} & {
 			readonly trustedRandomAccess?: boolean | undefined;
 		};
 		readonly part_1: {
-			readonly clone: (value: Applied<Associated0, [V]>, at?: Location) => Applied<Associated0, [V]>;
+			readonly clone: (value: Applied<Associated0, [V]>, at?: LocationType) => Applied<Associated0, [V]>;
 		} & {
-			"cloneFrom"?(target: Applied<Associated0, [V]> | Ref<Applied<Associated0, [V]>>, source: Applied<Associated0, [V]>, at?: Location): undefined;
+			"cloneFrom"?(target: Applied<Associated0, [V]> | Ref<Applied<Associated0, [V]>>, source: Applied<Associated0, [V]>, at?: LocationType): undefined;
 		};
 		readonly Part_drop?: ((value: Applied<Associated0, [V]>) => void) | undefined;
 	}, {
 		"part"(arg0: Applied<Associated1, [V]>, arg1: number): Applied<Associated0, [V]>;
 		"items"(arg0: Applied<Associated1, [V]>, arg1: Shelf<Applied<Associated0, [V]>>): Applied<Associated0, [V]>[];
-		"queue"(arg0: Applied<Associated1, [V]>, arg1: Shelf<Applied<Associated0, [V]>>): VecDeque<Applied<Associated0, [V]>>;
+		"queue"(arg0: Applied<Associated1, [V]>, arg1: Shelf<Applied<Associated0, [V]>>): VecDequeType<Applied<Associated0, [V]>>;
 		"shelf"(arg0: Applied<Associated1, [V]>, arg1: Shelf<Applied<Associated0, [V]>>): Shelf<Applied<Associated0, [V]>>;
 		"split"(arg0: Applied<Associated1, [V]>, arg1: Shelf<Applied<Associated0, [V]>>): [Applied<Associated0, [V]>[], Ref<number>];
-		"filled"(arg0: Applied<Associated1, [V]>, arg1: Shelf<Applied<Associated0, [V]>>): Option<Applied<Associated0, [V]>[]>;
+		"filled"(arg0: Applied<Associated1, [V]>, arg1: Shelf<Applied<Associated0, [V]>>): OptionType<Applied<Associated0, [V]>[]>;
 		"own"(arg0: Applied<Associated1, [V]> | Ref<Applied<Associated1, [V]>>): Applied<Associated0, [V]>[];
-		"counted"(arg0: Applied<Associated1, [V]>): RustString;
+		"counted"(arg0: Applied<Associated1, [V]>): RustStringType;
 		readonly Debug: {
-			"fmt"(value: Applied<Associated1, [V]>, formatter: Formatter): unknown;
+			"fmt"(value: Applied<Associated1, [V]>, formatter: FormatterType): unknown;
 		} & {
 			readonly trustedRandomAccess?: boolean | undefined;
 		};
 		readonly part_0: {
-			"fmt"(value: Applied<Associated0, [V]>, formatter: Formatter): unknown;
+			"fmt"(value: Applied<Associated0, [V]>, formatter: FormatterType): unknown;
 		} & {
 			readonly trustedRandomAccess?: boolean | undefined;
 		};
 		readonly part_1: {
-			readonly clone: (value: Applied<Associated0, [V]>, at?: Location) => Applied<Associated0, [V]>;
+			readonly clone: (value: Applied<Associated0, [V]>, at?: LocationType) => Applied<Associated0, [V]>;
 		} & {
-			"cloneFrom"?(target: Applied<Associated0, [V]> | Ref<Applied<Associated0, [V]>>, source: Applied<Associated0, [V]>, at?: Location): undefined;
+			"cloneFrom"?(target: Applied<Associated0, [V]> | Ref<Applied<Associated0, [V]>>, source: Applied<Associated0, [V]>, at?: LocationType): undefined;
 		};
 		readonly Part_drop?: ((value: Applied<Associated0, [V]>) => void) | undefined;
 	}>;
-}, drop0?: (value: S) => void): RustString {
+}, drop0?: (value: S) => void): RustStringType {
 	let held: Applied<Associated1, [number]> = dictionary1.hold(stocker, 3, U16.Debug, U16.Clone, U16.Default, {
 		size: 2,
 		align: 2,
@@ -999,7 +999,7 @@ function owned<
 	Vec.push(own2, dictionary1.held_0(U16.Debug, U16.Clone, U16.Default).part_1.clone(second, panicSite6));
 	Vec.push(own2, second);
 	Vec.remove(own2, IntegerCrossing.narrowHybrid(0), panicSite7);
-	const caught: Result<undefined, Dyn<{
+	const caught: ResultType<undefined, DynType<{
 		readonly typeId: string;
 	} & {
 		readonly Any: {
@@ -1073,9 +1073,9 @@ function owned<
 	{
 		let unwound = false;
 		try {
-			let v2!: RustString;
+			let v2!: RustStringType;
 			let v3!: Arguments;
-			const args3: [boolean, RustString] = [Result.isErr(caught), dictionary1.held_0(U16.Debug, U16.Clone, U16.Default).counted(held)] satisfies [boolean, RustString];
+			const args3: [boolean, RustStringType] = [Result.isErr(caught), dictionary1.held_0(U16.Debug, U16.Clone, U16.Default).counted(held)] satisfies [boolean, RustStringType];
 			const args4: Argument[] = [Fmt.arg(args3[0], Bool.Display.fmt), Fmt.arg(args3[1], RustString.Display.fmt)] satisfies Argument[];
 			v3 = Fmt.compose([
 				"",
@@ -1119,7 +1119,7 @@ function owned<
 }
 export function returnedPlaces(): undefined {
 	let v!: Arguments;
-	const args: [RustString] = [lent<Stocking, impl3_Held_Part, impl3_Held>({} satisfies Stocking, impl3, {
+	const args: [RustStringType] = [lent<Stocking, impl3_Held_Part, impl3_Held>({} satisfies Stocking, impl3, {
 		size: 24,
 		align: 8,
 		niche: {
@@ -1133,7 +1133,7 @@ export function returnedPlaces(): undefined {
 		name: "(&str, u8)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	})] satisfies [RustString];
+	})] satisfies [RustStringType];
 	const args2: Argument[] = [Fmt.arg(args[0], RustString.Display.fmt)] satisfies Argument[];
 	v = Fmt.compose(["", "\n"], args2, [{
 		arg: 0,
@@ -1148,7 +1148,7 @@ export function returnedPlaces(): undefined {
 	}]);
 	print(v);
 	let v2!: Arguments;
-	const args3: [RustString] = [whole<Stocking, impl3_Held_Part, impl3_Held>({} satisfies Stocking, impl3, {
+	const args3: [RustStringType] = [whole<Stocking, impl3_Held_Part, impl3_Held>({} satisfies Stocking, impl3, {
 		size: 8,
 		align: 4,
 		niche: {
@@ -1162,7 +1162,7 @@ export function returnedPlaces(): undefined {
 		name: "(char, u8)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	})] satisfies [RustString];
+	})] satisfies [RustStringType];
 	const args4: Argument[] = [Fmt.arg(args3[0], RustString.Display.fmt)] satisfies Argument[];
 	v2 = Fmt.compose(["", "\n"], args4, [{
 		arg: 0,
@@ -1177,7 +1177,7 @@ export function returnedPlaces(): undefined {
 	}]);
 	print(v2);
 	let v3!: Arguments;
-	const args5: [RustString] = [owned<Stocking, impl3_Held_Part, impl3_Held>({} satisfies Stocking, impl3)] satisfies [RustString];
+	const args5: [RustStringType] = [owned<Stocking, impl3_Held_Part, impl3_Held>({} satisfies Stocking, impl3)] satisfies [RustStringType];
 	const args6: Argument[] = [Fmt.arg(args5[0], RustString.Display.fmt)] satisfies Argument[];
 	v3 = Fmt.compose(["", "\n"], args6, [{
 		arg: 0,
@@ -1194,103 +1194,119 @@ export function returnedPlaces(): undefined {
 	return;
 }
 export function impl0<P>(dictionary1: {
-	"fmt"(value: P, formatter: Formatter): unknown;
+	"fmt"(value: P, formatter: FormatterType): unknown;
 } & {
 	readonly trustedRandomAccess?: boolean | undefined;
 }, drop0?: (value: P) => void): {
-	"fmt"(value: Shelf<P>, formatter: Formatter): unknown;
+	"fmt"(value: Shelf<P>, formatter: FormatterType): unknown;
 } & {
 	readonly trustedRandomAccess?: boolean | undefined;
 } {
-	const record = { fmt: (arg0: Shelf<P>, arg1: Formatter) => {
+	const record = { fmt: (arg0: Shelf<P>, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 		return fmt<P>(arg0, arg1, dictionary1, drop0);
 	} };
 	return record;
 }
 export function impl1<V>(dictionary1: {
-	"fmt"(value: V, formatter: Formatter): unknown;
+	"fmt"(value: V, formatter: FormatterType): unknown;
 } & {
 	readonly trustedRandomAccess?: boolean | undefined;
 }, drop0?: (value: V) => void): {
-	"fmt"(value: Stock<V>, formatter: Formatter): unknown;
+	"fmt"(value: Stock<V>, formatter: FormatterType): unknown;
 } & {
 	readonly trustedRandomAccess?: boolean | undefined;
 } {
-	const record2 = { fmt: (arg0: Stock<V>, arg1: Formatter) => {
+	const record2 = { fmt: (arg0: Stock<V>, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 		return fmt2<V>(arg0, arg1, dictionary1, drop0);
 	} };
 	return record2;
 }
 export function impl2<V>(dictionary1: {
-	"fmt"(value: V, formatter: Formatter): unknown;
+	"fmt"(value: V, formatter: FormatterType): unknown;
 } & {
 	readonly trustedRandomAccess?: boolean | undefined;
 }, dictionary2: {
-	readonly clone: (value: V, at?: Location) => V;
+	readonly clone: (value: V, at?: LocationType) => V;
 } & {
-	"cloneFrom"?(target: V | Ref<V>, source: V, at?: Location): undefined;
+	"cloneFrom"?(target: V | Ref<V>, source: V, at?: LocationType): undefined;
 }, dictionary3: {
 	readonly default: () => V;
 }, supertrait0: {
-	"fmt"(value: Stock<V>, formatter: Formatter): unknown;
+	"fmt"(value: Stock<V>, formatter: FormatterType): unknown;
 } & {
 	readonly trustedRandomAccess?: boolean | undefined;
 }, drop0?: (value: V) => void): {
 	"part"(arg0: Stock<V>, arg1: number): [V, number];
 	"items"(arg0: Stock<V>, arg1: Shelf<[V, number]>): [V, number][];
-	"queue"(arg0: Stock<V>, arg1: Shelf<[V, number]>): VecDeque<[V, number]>;
+	"queue"(arg0: Stock<V>, arg1: Shelf<[V, number]>): VecDequeType<[V, number]>;
 	"shelf"(arg0: Stock<V>, arg1: Shelf<[V, number]>): Shelf<[V, number]>;
 	"split"(arg0: Stock<V>, arg1: Shelf<[V, number]>): [[V, number][], Ref<number>];
-	"filled"(arg0: Stock<V>, arg1: Shelf<[V, number]>): Option<[V, number][]>;
+	"filled"(arg0: Stock<V>, arg1: Shelf<[V, number]>): OptionType<[V, number][]>;
 	"own"(arg0: Stock<V> | Ref<Stock<V>>): [V, number][];
-	"counted"(arg0: Stock<V>): RustString;
+	"counted"(arg0: Stock<V>): RustStringType;
 	readonly Debug: {
-		"fmt"(value: Stock<V>, formatter: Formatter): unknown;
+		"fmt"(value: Stock<V>, formatter: FormatterType): unknown;
 	} & {
 		readonly trustedRandomAccess?: boolean | undefined;
 	};
 	readonly part_0: {
-		"fmt"(value: [V, number], formatter: Formatter): unknown;
+		"fmt"(value: [V, number], formatter: FormatterType): unknown;
 	} & {
 		readonly trustedRandomAccess?: boolean | undefined;
 	};
 	readonly part_1: {
-		readonly clone: (value: [V, number], at?: Location) => [V, number];
+		readonly clone: (value: [V, number], at?: LocationType) => [V, number];
 	} & {
-		"cloneFrom"?(target: [V, number] | Ref<[V, number]>, source: [V, number], at?: Location): undefined;
+		"cloneFrom"?(target: [V, number] | Ref<[V, number]>, source: [V, number], at?: LocationType): undefined;
 	};
 	readonly Part_drop?: ((value: [V, number]) => void) | undefined;
 } {
 	const record3 = {
-		part: (arg0: Stock<V>, arg1: number) => {
+		part: (arg0: Stock<V>, arg1: number): [V, number] => {
 			return part<V>(arg0, arg1, dictionary1, dictionary2, dictionary3, drop0);
 		},
-		items: (arg0: Stock<V>, arg1: Shelf<[V, number]>) => {
+		items: (arg0: Stock<V>, arg1: Shelf<[V, number]>): [V, number][] => {
 			return items<V>(arg0, arg1, dictionary1, dictionary2, dictionary3, drop0);
 		},
-		queue: (arg0: Stock<V>, arg1: Shelf<[V, number]>) => {
+		queue: (arg0: Stock<V>, arg1: Shelf<[V, number]>): VecDequeType<[V, number]> => {
 			return queue<V>(arg0, arg1, dictionary1, dictionary2, dictionary3, drop0);
 		},
-		shelf: (arg0: Stock<V>, arg1: Shelf<[V, number]>) => {
+		shelf: (arg0: Stock<V>, arg1: Shelf<[V, number]>): Shelf<[V, number]> => {
 			return shelf<V>(arg0, arg1, dictionary1, dictionary2, dictionary3, drop0);
 		},
-		split: (arg0: Stock<V>, arg1: Shelf<[V, number]>) => {
+		split: (arg0: Stock<V>, arg1: Shelf<[V, number]>): [[V, number][], Ref<number>] => {
 			return split<V>(arg0, arg1, dictionary1, dictionary2, dictionary3, drop0);
 		},
-		filled: (arg0: Stock<V>, arg1: Shelf<[V, number]>) => {
+		filled: (arg0: Stock<V>, arg1: Shelf<[V, number]>): OptionType<[V, number][]> => {
 			return filled<V>(arg0, arg1, dictionary1, dictionary2, dictionary3, drop0);
 		},
-		own: (arg0: Stock<V> | Ref<Stock<V>>) => {
+		own: (arg0: Stock<V> | Ref<Stock<V>>): [V, number][] => {
 			return own<V>(deref(arg0), dictionary1, dictionary2, dictionary3, drop0);
 		},
-		counted: (arg0: Stock<V>) => {
+		counted: (arg0: Stock<V>): RustStringType => {
 			return counted<V>(arg0, dictionary1, dictionary2, dictionary3, drop0);
 		},
 		Part_drop: (value: [V, number]): void => {
 			dropGlue1(value, drop0);
 		},
-		part_0: Tuple.Debug<[V, number]>([dictionary1, U8.Debug]),
-		part_1: Tuple.Clone<[V, number]>([dictionary2, U8.Clone], [drop0, void 0]),
+		part_0: (Tuple.Debug<[V, number]>([dictionary1, U8.Debug]) satisfies {
+			"fmt"(value: [V, number], formatter: FormatterType): unknown;
+		} & {
+			readonly trustedRandomAccess?: boolean | undefined;
+		}) as {
+			"fmt"(value: [V, number], formatter: FormatterType): unknown;
+		} & {
+			readonly trustedRandomAccess?: boolean | undefined;
+		},
+		part_1: (Tuple.Clone<[V, number]>([dictionary2, U8.Clone], [drop0, void 0]) satisfies {
+			readonly clone: (value: [V, number], at?: LocationType) => [V, number];
+		} & {
+			"cloneFrom"?(target: Ref<[V, number]>, source: [V, number], at?: LocationType): undefined;
+		}) as {
+			readonly clone: (value: [V, number], at?: LocationType) => [V, number];
+		} & {
+			"cloneFrom"?(target: Ref<[V, number]>, source: [V, number], at?: LocationType): undefined;
+		},
 		Debug: supertrait0
 	};
 	return record3;
@@ -1303,29 +1319,60 @@ export interface impl3_Held_Part extends TypeLambda {
 }
 export const impl3 = {
 	hold: <V>(arg0: Stocking, arg1: V, dictionary1: {
-		"fmt"(value: V, formatter: Formatter): unknown;
+		"fmt"(value: V, formatter: FormatterType): unknown;
 	} & {
 		readonly trustedRandomAccess?: boolean | undefined;
 	}, dictionary2: {
-		readonly clone: (value: V, at?: Location) => V;
+		readonly clone: (value: V, at?: LocationType) => V;
 	} & {
-		"cloneFrom"?(target: V | Ref<V>, source: V, at?: Location): undefined;
+		"cloneFrom"?(target: V | Ref<V>, source: V, at?: LocationType): undefined;
 	}, dictionary3: {
 		readonly default: () => V;
 	}, required0: SortLayout | undefined, drop0?: (value: V) => void): Stock<V> => {
 		return hold(arg0, arg1, dictionary1, dictionary2, dictionary3, required0, drop0);
 	},
 	held_0: <V>(dictionary1: {
-		"fmt"(value: V, formatter: Formatter): unknown;
+		"fmt"(value: V, formatter: FormatterType): unknown;
 	} & {
 		readonly trustedRandomAccess?: boolean | undefined;
 	}, dictionary2: {
-		readonly clone: (value: V, at?: Location) => V;
+		readonly clone: (value: V, at?: LocationType) => V;
 	} & {
-		"cloneFrom"?(target: V | Ref<V>, source: V, at?: Location): undefined;
+		"cloneFrom"?(target: V | Ref<V>, source: V, at?: LocationType): undefined;
 	}, dictionary3: {
 		readonly default: () => V;
-	}) => {
+	}): {
+		"part"(arg0: Stock<V>, arg1: number): [V, number];
+		"items"(arg0: Stock<V>, arg1: Shelf<[V, number]>): [V, number][];
+		"queue"(arg0: Stock<V>, arg1: Shelf<[V, number]>): VecDequeType<[V, number]>;
+		"shelf"(arg0: Stock<V>, arg1: Shelf<[V, number]>): Shelf<[V, number]>;
+		"split"(arg0: Stock<V>, arg1: Shelf<[V, number]>): [[V, number][], Ref<number>];
+		"filled"(arg0: Stock<V>, arg1: Shelf<[V, number]>): OptionType<[V, number][]>;
+		"own"(arg0: Stock<V> | Ref<Stock<V>>): [V, number][];
+		"counted"(arg0: Stock<V>): RustStringType;
+		readonly Debug: {
+			"fmt"(value: Stock<V>, formatter: FormatterType): unknown;
+		} & {
+			readonly trustedRandomAccess?: boolean | undefined;
+		};
+		readonly part_0: {
+			"fmt"(value: [V, number], formatter: FormatterType): unknown;
+		} & {
+			readonly trustedRandomAccess?: boolean | undefined;
+		};
+		readonly part_1: {
+			readonly clone: (value: [V, number], at?: LocationType) => [V, number];
+		} & {
+			"cloneFrom"?(target: [V, number] | Ref<[V, number]>, source: [V, number], at?: LocationType): undefined;
+		};
+		readonly Part_drop?: ((value: [V, number]) => void) | undefined;
+	} & {
+		readonly Debug: {
+			"fmt"(value: Stock<V>, formatter: FormatterType): unknown;
+		} & {
+			readonly trustedRandomAccess?: boolean | undefined;
+		};
+	} => {
 		return {
 			...impl2<V>(dictionary1, dictionary2, dictionary3, impl1<V>(dictionary1)),
 			Debug: impl1<V>(dictionary1)

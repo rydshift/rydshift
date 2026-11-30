@@ -1,7 +1,7 @@
 import type { Formatter } from "../fmt/fmt.ts";
 import type { Clone, Debug, Hash, Ord, PartialEq, PartialOrd } from "../lang/traits.ts";
 import { writeI8 as writeI8Hasher } from "../hash/hash.ts";
-import type { Ordering } from "./index.ts";
+import type { Ordering } from "./cmp.ts";
 import { writeStrFormatter } from "../fmt/fmt.ts";
 import { drop as dropClosure } from "../lang/closure.ts";
 import { withCleanup } from "../lang/panic.ts";

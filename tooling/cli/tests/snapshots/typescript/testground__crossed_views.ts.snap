@@ -3,7 +3,7 @@ source: tooling/cli/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
 import { I32, U8, Bool, RustString, Fmt, Formatter, Dyn, print, Island, unwinding, Tuple, RefRecord, deref, Discriminant, Location } from "@rydshift/mirror";
-import type { Result, Arguments, Argument, FmtError } from "@rydshift/mirror";
+import type { DynType, ResultType, Arguments, Argument, FormatterType, FmtErrorType, RustStringType, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/testground/src/crossed_views.rs", 9, 13);
 const panicSite1 = Location.at("tooling/testground/src/crossed_views.rs", 26, 9);
 const stdSite0 = Location.librarySite("library/core/src/ops/function.rs", 79, 5);
@@ -14,7 +14,7 @@ const panicSite5 = Location.at("tooling/testground/src/crossed_views.rs", 77, 9)
 const panicSite6 = Location.at("tooling/testground/src/crossed_views.rs", 79, 9);
 const panicSite7 = Location.at("tooling/testground/src/crossed_views.rs", 80, 9);
 function offset(base: number, by: number): {
-	"call"(caller0?: Location, traitCaller?: Location): number;
+	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"] {
 	return closureOf$[crate]_82628(base, by);
 }
@@ -26,12 +26,12 @@ export function asRef<F>(self: Holder<F>, drop0?: (value: F) => void): F {
 	return self[0];
 }
 export function eq<F extends {
-	"call"(caller0?: Location, traitCaller?: Location): number;
+	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(self: Holder<F>, other: F, drop0?: (value: F) => void): boolean {
 	return other(panicSite1, Location.stdAt(stdSite0)) === self[0](panicSite2, Location.stdAt(stdSite0));
 }
-export function fmt<F>(self: Holder<F>, formatter: Formatter, drop0?: (value: F) => void): Result<undefined, FmtError> {
-	const s: Formatter = formatter;
+export function fmt<F>(self: Holder<F>, formatter: FormatterType, drop0?: (value: F) => void): ResultType<undefined, FmtErrorType> {
+	const s: FormatterType = formatter;
 	let v!: Arguments;
 	const args: [number] = [self[1]] satisfies [number];
 	const args2: Argument[] = [Fmt.arg(args[0], I32.Display.fmt)] satisfies Argument[];
@@ -49,13 +49,13 @@ export function fmt<F>(self: Holder<F>, formatter: Formatter, drop0?: (value: F)
 	return Formatter.writeFmt(s, v);
 }
 export function label<F extends {
-	"call"(caller0?: Location, traitCaller?: Location): number;
+	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(self: Holder<F>, drop0?: (value: F) => void): number {
 	return self[1];
 }
 function viewed<F extends {
-	"call"(caller0?: Location, traitCaller?: Location): number;
-}["call"]>(object_: Dyn<{
+	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
+}["call"]>(object_: DynType<{
 	"label"(arg0: unknown): number;
 } & {
 	readonly Viewing: {
@@ -65,19 +65,19 @@ function viewed<F extends {
 		"asRef"(value: unknown): F;
 	};
 	readonly PartialEq: {
-		"eq"(left: unknown, right: F, at?: Location): boolean;
+		"eq"(left: unknown, right: F, at?: LocationType): boolean;
 	} & {
 		readonly isEq?: boolean | undefined;
 	};
 	readonly Display: {
-		"fmt"(value: unknown, formatter: Formatter): unknown;
+		"fmt"(value: unknown, formatter: FormatterType): unknown;
 	};
 } & {
 	[Dyn.DROP_GLUE]?(value: unknown): void;
 	readonly [Dyn.COPY_KEY]?: string;
 	readonly [Dyn.PLACED]?: boolean;
-}>, other: F, drop0?: (value: F) => void): RustString {
-	const held: F = { asRef: (value: Dyn<{
+}>, other: F, drop0?: (value: F) => void): RustStringType {
+	const held: F = { asRef: (value: DynType<{
 		"label"(arg0: unknown): number;
 	} & {
 		readonly Viewing: {
@@ -87,12 +87,12 @@ function viewed<F extends {
 			"asRef"(value: unknown): F;
 		};
 		readonly PartialEq: {
-			"eq"(left: unknown, right: F, at?: Location): boolean;
+			"eq"(left: unknown, right: F, at?: LocationType): boolean;
 		} & {
 			readonly isEq?: boolean | undefined;
 		};
 		readonly Display: {
-			"fmt"(value: unknown, formatter: Formatter): unknown;
+			"fmt"(value: unknown, formatter: FormatterType): unknown;
 		};
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
@@ -101,10 +101,10 @@ function viewed<F extends {
 	}>) => {
 		return value.vtable.AsRef.asRef(value.data);
 	} }.asRef(object_);
-	let v!: RustString;
+	let v!: RustStringType;
 	let v2!: Arguments;
 	const s: number = held(panicSite3, Location.stdAt(stdSite0));
-	const s2: boolean = RefRecord.sharedPartialEq(Dyn.objectPartialEq((value: Dyn<{
+	const s2: boolean = RefRecord.sharedPartialEq(Dyn.objectPartialEq((value: DynType<{
 		"label"(arg0: unknown): number;
 	} & {
 		readonly Viewing: {
@@ -114,12 +114,12 @@ function viewed<F extends {
 			"asRef"(value: unknown): F;
 		};
 		readonly PartialEq: {
-			"eq"(left: unknown, right: F, at?: Location): boolean;
+			"eq"(left: unknown, right: F, at?: LocationType): boolean;
 		} & {
 			readonly isEq?: boolean | undefined;
 		};
 		readonly Display: {
-			"fmt"(value: unknown, formatter: Formatter): unknown;
+			"fmt"(value: unknown, formatter: FormatterType): unknown;
 		};
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
@@ -128,7 +128,7 @@ function viewed<F extends {
 	}>) => {
 		return value.vtable.PartialEq;
 	})).eq(object_, other);
-	const dyn: Dyn<{
+	const dyn: DynType<{
 		"label"(arg0: unknown): number;
 	} & {
 		readonly Viewing: {
@@ -138,19 +138,19 @@ function viewed<F extends {
 			"asRef"(value: unknown): F;
 		};
 		readonly PartialEq: {
-			"eq"(left: unknown, right: F, at?: Location): boolean;
+			"eq"(left: unknown, right: F, at?: LocationType): boolean;
 		} & {
 			readonly isEq?: boolean | undefined;
 		};
 		readonly Display: {
-			"fmt"(value: unknown, formatter: Formatter): unknown;
+			"fmt"(value: unknown, formatter: FormatterType): unknown;
 		};
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
 		readonly [Dyn.COPY_KEY]?: string;
 		readonly [Dyn.PLACED]?: boolean;
 	}> = deref(object_);
-	const args: [number, boolean, number, Dyn<{
+	const args: [number, boolean, number, DynType<{
 		"label"(arg0: unknown): number;
 	} & {
 		readonly Viewing: {
@@ -160,12 +160,12 @@ function viewed<F extends {
 			"asRef"(value: unknown): F;
 		};
 		readonly PartialEq: {
-			"eq"(left: unknown, right: F, at?: Location): boolean;
+			"eq"(left: unknown, right: F, at?: LocationType): boolean;
 		} & {
 			readonly isEq?: boolean | undefined;
 		};
 		readonly Display: {
-			"fmt"(value: unknown, formatter: Formatter): unknown;
+			"fmt"(value: unknown, formatter: FormatterType): unknown;
 		};
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
@@ -176,7 +176,7 @@ function viewed<F extends {
 		s2,
 		dyn.vtable.label(dyn.data),
 		object_
-	] satisfies [number, boolean, number, Dyn<{
+	] satisfies [number, boolean, number, DynType<{
 		"label"(arg0: unknown): number;
 	} & {
 		readonly Viewing: {
@@ -186,12 +186,12 @@ function viewed<F extends {
 			"asRef"(value: unknown): F;
 		};
 		readonly PartialEq: {
-			"eq"(left: unknown, right: F, at?: Location): boolean;
+			"eq"(left: unknown, right: F, at?: LocationType): boolean;
 		} & {
 			readonly isEq?: boolean | undefined;
 		};
 		readonly Display: {
-			"fmt"(value: unknown, formatter: Formatter): unknown;
+			"fmt"(value: unknown, formatter: FormatterType): unknown;
 		};
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
@@ -200,7 +200,7 @@ function viewed<F extends {
 	}>];
 	const args2: Argument[] = [
 		Fmt.arg(args[3], RustString.unspecialized(Dyn.Display as {
-			"fmt"(value: Dyn<{
+			"fmt"(value: DynType<{
 				"label"(arg0: unknown): number;
 			} & {
 				readonly Viewing: {
@@ -210,18 +210,18 @@ function viewed<F extends {
 					"asRef"(value: unknown): F;
 				};
 				readonly PartialEq: {
-					"eq"(left: unknown, right: F, at?: Location): boolean;
+					"eq"(left: unknown, right: F, at?: LocationType): boolean;
 				} & {
 					readonly isEq?: boolean | undefined;
 				};
 				readonly Display: {
-					"fmt"(value: unknown, formatter: Formatter): unknown;
+					"fmt"(value: unknown, formatter: FormatterType): unknown;
 				};
 			} & {
 				[Dyn.DROP_GLUE]?(value: unknown): void;
 				readonly [Dyn.COPY_KEY]?: string;
 				readonly [Dyn.PLACED]?: boolean;
-			}>, formatter: Formatter): unknown;
+			}>, formatter: FormatterType): unknown;
 		}).fmt),
 		Fmt.arg(args[0], I32.Display.fmt),
 		Fmt.arg(args[1], Bool.Display.fmt),
@@ -283,8 +283,8 @@ function viewed<F extends {
 	return v;
 }
 function boxedViewed<F extends {
-	"call"(caller0?: Location, traitCaller?: Location): number;
-}["call"]>(object_: Dyn<{
+	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
+}["call"]>(object_: DynType<{
 	"label"(arg0: unknown): number;
 } & {
 	readonly Viewing: {
@@ -294,12 +294,12 @@ function boxedViewed<F extends {
 		"asRef"(value: unknown): F;
 	};
 	readonly PartialEq: {
-		"eq"(left: unknown, right: F, at?: Location): boolean;
+		"eq"(left: unknown, right: F, at?: LocationType): boolean;
 	} & {
 		readonly isEq?: boolean | undefined;
 	};
 	readonly Display: {
-		"fmt"(value: unknown, formatter: Formatter): unknown;
+		"fmt"(value: unknown, formatter: FormatterType): unknown;
 	};
 } & {
 	[Dyn.DROP_GLUE]?(value: unknown): void;
@@ -312,7 +312,7 @@ function boxedViewed<F extends {
 			{
 				let unwound = false;
 				try {
-					return Dyn.objectPartialEq((value: Dyn<{
+					return Dyn.objectPartialEq((value: DynType<{
 						"label"(arg0: unknown): number;
 					} & {
 						readonly Viewing: {
@@ -322,12 +322,12 @@ function boxedViewed<F extends {
 							"asRef"(value: unknown): F;
 						};
 						readonly PartialEq: {
-							"eq"(left: unknown, right: F, at?: Location): boolean;
+							"eq"(left: unknown, right: F, at?: LocationType): boolean;
 						} & {
 							readonly isEq?: boolean | undefined;
 						};
 						readonly Display: {
-							"fmt"(value: unknown, formatter: Formatter): unknown;
+							"fmt"(value: unknown, formatter: FormatterType): unknown;
 						};
 					} & {
 						[Dyn.DROP_GLUE]?(value: unknown): void;
@@ -366,8 +366,8 @@ function boxedViewed<F extends {
 	}
 }
 function standard<F extends {
-	"call"(caller0?: Location, traitCaller?: Location): number;
-}["call"]>(view: Dyn<{
+	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
+}["call"]>(view: DynType<{
 	"asRef"(left: unknown): F;
 } & {
 	readonly AsRef: {
@@ -377,13 +377,13 @@ function standard<F extends {
 	[Dyn.DROP_GLUE]?(value: unknown): void;
 	readonly [Dyn.COPY_KEY]?: string;
 	readonly [Dyn.PLACED]?: boolean;
-}>, compared: Dyn<({
-	"eq"(left: unknown, right: F, at?: Location): boolean;
+}>, compared: DynType<({
+	"eq"(left: unknown, right: F, at?: LocationType): boolean;
 } & {
 	readonly isEq?: boolean | undefined;
 }) & {
 	readonly PartialEq: {
-		"eq"(left: unknown, right: F, at?: Location): boolean;
+		"eq"(left: unknown, right: F, at?: LocationType): boolean;
 	} & {
 		readonly isEq?: boolean | undefined;
 	};
@@ -392,7 +392,7 @@ function standard<F extends {
 	readonly [Dyn.COPY_KEY]?: string;
 	readonly [Dyn.PLACED]?: boolean;
 }>, other: F, drop0?: (value: F) => void): [number, boolean] {
-	return [{ asRef: (value: Dyn<{
+	return [{ asRef: (value: DynType<{
 		"asRef"(left: unknown): F;
 	} & {
 		readonly AsRef: {
@@ -404,13 +404,13 @@ function standard<F extends {
 		readonly [Dyn.PLACED]?: boolean;
 	}>) => {
 		return value.vtable.asRef(value.data);
-	} }.asRef(view)(panicSite4, Location.stdAt(stdSite0)), RefRecord.sharedPartialEq(Dyn.objectPartialEq((value: Dyn<({
-		"eq"(left: unknown, right: F, at?: Location): boolean;
+	} }.asRef(view)(panicSite4, Location.stdAt(stdSite0)), RefRecord.sharedPartialEq(Dyn.objectPartialEq((value: DynType<({
+		"eq"(left: unknown, right: F, at?: LocationType): boolean;
 	} & {
 		readonly isEq?: boolean | undefined;
 	}) & {
 		readonly PartialEq: {
-			"eq"(left: unknown, right: F, at?: Location): boolean;
+			"eq"(left: unknown, right: F, at?: LocationType): boolean;
 		} & {
 			readonly isEq?: boolean | undefined;
 		};
@@ -433,28 +433,28 @@ function through<
 export function main(): undefined {
 	const base: number = 7;
 	const holder: Holder<{
-		"call"(caller0?: Location, traitCaller?: Location): number;
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]> = {
 		0: offset(base, 1),
 		1: 3
 	} satisfies Holder<{
-		"call"(caller0?: Location, traitCaller?: Location): number;
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>;
 	let v!: Arguments;
 	const vt = impl3<{
-		"call"(caller0?: Location, traitCaller?: Location): number;
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>(impl0<{
-		"call"(caller0?: Location, traitCaller?: Location): number;
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>(), {
 		...impl1<{
-			"call"(caller0?: Location, traitCaller?: Location): number;
+			"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 		}["call"]>(),
 		isEq: false
 	}, impl2<{
-		"call"(caller0?: Location, traitCaller?: Location): number;
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>());
-	const args: [RustString] = [viewed<{
-		"call"(caller0?: Location, traitCaller?: Location): number;
+	const args: [RustStringType] = [viewed<{
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>({
 		data: holder,
 		layout: {
@@ -470,19 +470,19 @@ export function main(): undefined {
 			...vt,
 			Viewing: vt,
 			AsRef: impl0<{
-				"call"(caller0?: Location, traitCaller?: Location): number;
+				"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 			}["call"]>(),
 			PartialEq: {
 				...impl1<{
-					"call"(caller0?: Location, traitCaller?: Location): number;
+					"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 				}["call"]>(),
 				isEq: false
 			},
 			Display: impl2<{
-				"call"(caller0?: Location, traitCaller?: Location): number;
+				"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 			}["call"]>()
 		}
-	}, offset(base, 1))] satisfies [RustString];
+	}, offset(base, 1))] satisfies [RustStringType];
 	const args2: Argument[] = [Fmt.arg(args[0], RustString.Display.fmt)] satisfies Argument[];
 	v = Fmt.compose(["", "\n"], args2, [{
 		arg: 0,
@@ -498,19 +498,19 @@ export function main(): undefined {
 	print(v);
 	let v2!: Arguments;
 	const vt2 = impl3<{
-		"call"(caller0?: Location, traitCaller?: Location): number;
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>(impl0<{
-		"call"(caller0?: Location, traitCaller?: Location): number;
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>(), {
 		...impl1<{
-			"call"(caller0?: Location, traitCaller?: Location): number;
+			"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 		}["call"]>(),
 		isEq: false
 	}, impl2<{
-		"call"(caller0?: Location, traitCaller?: Location): number;
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>());
-	const args3: [RustString] = [viewed<{
-		"call"(caller0?: Location, traitCaller?: Location): number;
+	const args3: [RustStringType] = [viewed<{
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>({
 		data: holder,
 		layout: {
@@ -526,19 +526,19 @@ export function main(): undefined {
 			...vt2,
 			Viewing: vt2,
 			AsRef: impl0<{
-				"call"(caller0?: Location, traitCaller?: Location): number;
+				"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 			}["call"]>(),
 			PartialEq: {
 				...impl1<{
-					"call"(caller0?: Location, traitCaller?: Location): number;
+					"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 				}["call"]>(),
 				isEq: false
 			},
 			Display: impl2<{
-				"call"(caller0?: Location, traitCaller?: Location): number;
+				"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 			}["call"]>()
 		}
-	}, offset(base, 2))] satisfies [RustString];
+	}, offset(base, 2))] satisfies [RustStringType];
 	const args4: Argument[] = [Fmt.arg(args3[0], RustString.Display.fmt)] satisfies Argument[];
 	v2 = Fmt.compose(["", "\n"], args4, [{
 		arg: 0,
@@ -554,18 +554,18 @@ export function main(): undefined {
 	print(v2);
 	let v3!: Arguments;
 	const vt3 = impl3<{
-		"call"(caller0?: Location, traitCaller?: Location): number;
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>(impl0<{
-		"call"(caller0?: Location, traitCaller?: Location): number;
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>(), {
 		...impl1<{
-			"call"(caller0?: Location, traitCaller?: Location): number;
+			"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 		}["call"]>(),
 		isEq: false
 	}, impl2<{
-		"call"(caller0?: Location, traitCaller?: Location): number;
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>());
-	const held: Dyn<{
+	const held: DynType<{
 		"label"(arg0: unknown): number;
 	} & {
 		readonly Viewing: {
@@ -573,18 +573,18 @@ export function main(): undefined {
 		};
 		readonly AsRef: {
 			"asRef"(value: unknown): {
-				"call"(caller0?: Location, traitCaller?: Location): number;
+				"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 			}["call"];
 		};
 		readonly PartialEq: {
 			"eq"(left: unknown, right: {
-				"call"(caller0?: Location, traitCaller?: Location): number;
-			}["call"], at?: Location): boolean;
+				"call"(caller0?: LocationType, traitCaller?: LocationType): number;
+			}["call"], at?: LocationType): boolean;
 		} & {
 			readonly isEq?: boolean | undefined;
 		};
 		readonly Display: {
-			"fmt"(value: unknown, formatter: Formatter): unknown;
+			"fmt"(value: unknown, formatter: FormatterType): unknown;
 		};
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
@@ -595,7 +595,7 @@ export function main(): undefined {
 			0: offset(base, 4),
 			1: 5
 		} satisfies Holder<{
-			"call"(caller0?: Location, traitCaller?: Location): number;
+			"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 		}["call"]>,
 		layout: {
 			size: 12,
@@ -610,21 +610,21 @@ export function main(): undefined {
 			...vt3,
 			Viewing: vt3,
 			AsRef: impl0<{
-				"call"(caller0?: Location, traitCaller?: Location): number;
+				"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 			}["call"]>(),
 			PartialEq: {
 				...impl1<{
-					"call"(caller0?: Location, traitCaller?: Location): number;
+					"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 				}["call"]>(),
 				isEq: false
 			},
 			Display: impl2<{
-				"call"(caller0?: Location, traitCaller?: Location): number;
+				"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 			}["call"]>()
 		}
 	};
 	let s!: {
-		"call"(caller0?: Location, traitCaller?: Location): number;
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"];
 	let live = true;
 	{
@@ -649,7 +649,7 @@ export function main(): undefined {
 		}
 	}
 	const args5: [boolean] = [boxedViewed<{
-		"call"(caller0?: Location, traitCaller?: Location): number;
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>(held, s)] satisfies [boolean];
 	const args6: Argument[] = [Fmt.arg(args5[0], Bool.Display.fmt)] satisfies Argument[];
 	v3 = Fmt.compose(["", "\n"], args6, [{
@@ -666,16 +666,16 @@ export function main(): undefined {
 	print(v3);
 	let v4!: Arguments;
 	const vt4 = impl0<{
-		"call"(caller0?: Location, traitCaller?: Location): number;
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>();
-	const s2: Dyn<{
+	const s2: DynType<{
 		"asRef"(left: unknown): {
-			"call"(caller0?: Location, traitCaller?: Location): number;
+			"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 		}["call"];
 	} & {
 		readonly AsRef: {
 			"asRef"(left: unknown): {
-				"call"(caller0?: Location, traitCaller?: Location): number;
+				"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 			}["call"];
 		};
 	} & {
@@ -700,12 +700,12 @@ export function main(): undefined {
 	};
 	const vt5 = {
 		...impl1<{
-			"call"(caller0?: Location, traitCaller?: Location): number;
+			"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 		}["call"]>(),
 		isEq: false
 	};
 	const args7: [[number, boolean]] = [standard<{
-		"call"(caller0?: Location, traitCaller?: Location): number;
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>(s2, {
 		data: holder,
 		layout: {
@@ -736,18 +736,18 @@ export function main(): undefined {
 	}]);
 	print(v4);
 	const vt6 = impl3<{
-		"call"(caller0?: Location, traitCaller?: Location): number;
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>(impl0<{
-		"call"(caller0?: Location, traitCaller?: Location): number;
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>(), {
 		...impl1<{
-			"call"(caller0?: Location, traitCaller?: Location): number;
+			"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 		}["call"]>(),
 		isEq: false
 	}, impl2<{
-		"call"(caller0?: Location, traitCaller?: Location): number;
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>());
-	const object_: Dyn<{
+	const object_: DynType<{
 		"label"(arg0: unknown): number;
 	} & {
 		readonly Viewing: {
@@ -755,18 +755,18 @@ export function main(): undefined {
 		};
 		readonly AsRef: {
 			"asRef"(value: unknown): {
-				"call"(caller0?: Location, traitCaller?: Location): number;
+				"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 			}["call"];
 		};
 		readonly PartialEq: {
 			"eq"(left: unknown, right: {
-				"call"(caller0?: Location, traitCaller?: Location): number;
-			}["call"], at?: Location): boolean;
+				"call"(caller0?: LocationType, traitCaller?: LocationType): number;
+			}["call"], at?: LocationType): boolean;
 		} & {
 			readonly isEq?: boolean | undefined;
 		};
 		readonly Display: {
-			"fmt"(value: unknown, formatter: Formatter): unknown;
+			"fmt"(value: unknown, formatter: FormatterType): unknown;
 		};
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
@@ -787,28 +787,28 @@ export function main(): undefined {
 			...vt6,
 			Viewing: vt6,
 			AsRef: impl0<{
-				"call"(caller0?: Location, traitCaller?: Location): number;
+				"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 			}["call"]>(),
 			PartialEq: {
 				...impl1<{
-					"call"(caller0?: Location, traitCaller?: Location): number;
+					"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 				}["call"]>(),
 				isEq: false
 			},
 			Display: impl2<{
-				"call"(caller0?: Location, traitCaller?: Location): number;
+				"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 			}["call"]>()
 		}
 	};
 	const dyn = object_;
-	const view: Dyn<{
+	const view: DynType<{
 		"asRef"(left: unknown): {
-			"call"(caller0?: Location, traitCaller?: Location): number;
+			"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 		}["call"];
 	} & {
 		readonly AsRef: {
 			"asRef"(left: unknown): {
-				"call"(caller0?: Location, traitCaller?: Location): number;
+				"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 			}["call"];
 		};
 	} & {
@@ -821,7 +821,7 @@ export function main(): undefined {
 	});
 	let v5!: Arguments;
 	const args9: [number, boolean, number, number] = [
-		{ asRef: (value: Dyn<{
+		{ asRef: (value: DynType<{
 			"label"(arg0: unknown): number;
 		} & {
 			readonly Viewing: {
@@ -829,18 +829,18 @@ export function main(): undefined {
 			};
 			readonly AsRef: {
 				"asRef"(value: unknown): {
-					"call"(caller0?: Location, traitCaller?: Location): number;
+					"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 				}["call"];
 			};
 			readonly PartialEq: {
 				"eq"(left: unknown, right: {
-					"call"(caller0?: Location, traitCaller?: Location): number;
-				}["call"], at?: Location): boolean;
+					"call"(caller0?: LocationType, traitCaller?: LocationType): number;
+				}["call"], at?: LocationType): boolean;
 			} & {
 				readonly isEq?: boolean | undefined;
 			};
 			readonly Display: {
-				"fmt"(value: unknown, formatter: Formatter): unknown;
+				"fmt"(value: unknown, formatter: FormatterType): unknown;
 			};
 		} & {
 			[Dyn.DROP_GLUE]?(value: unknown): void;
@@ -851,7 +851,7 @@ export function main(): undefined {
 		} }.asRef(object_)(panicSite5, Location.stdAt(stdSite0)),
 		{
 			...RefRecord.sharedPartialEq({
-				...Dyn.objectPartialEq((value: Dyn<{
+				...Dyn.objectPartialEq((value: DynType<{
 					"label"(arg0: unknown): number;
 				} & {
 					readonly Viewing: {
@@ -859,18 +859,18 @@ export function main(): undefined {
 					};
 					readonly AsRef: {
 						"asRef"(value: unknown): {
-							"call"(caller0?: Location, traitCaller?: Location): number;
+							"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 						}["call"];
 					};
 					readonly PartialEq: {
 						"eq"(left: unknown, right: {
-							"call"(caller0?: Location, traitCaller?: Location): number;
-						}["call"], at?: Location): boolean;
+							"call"(caller0?: LocationType, traitCaller?: LocationType): number;
+						}["call"], at?: LocationType): boolean;
 					} & {
 						readonly isEq?: boolean | undefined;
 					};
 					readonly Display: {
-						"fmt"(value: unknown, formatter: Formatter): unknown;
+						"fmt"(value: unknown, formatter: FormatterType): unknown;
 					};
 				} & {
 					[Dyn.DROP_GLUE]?(value: unknown): void;
@@ -883,14 +883,14 @@ export function main(): undefined {
 			}),
 			isEq: false
 		}.eq(object_, offset(base, 2)),
-		{ asRef: (value: Dyn<{
+		{ asRef: (value: DynType<{
 			"asRef"(left: unknown): {
-				"call"(caller0?: Location, traitCaller?: Location): number;
+				"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 			}["call"];
 		} & {
 			readonly AsRef: {
 				"asRef"(left: unknown): {
-					"call"(caller0?: Location, traitCaller?: Location): number;
+					"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 				}["call"];
 			};
 		} & {
@@ -901,8 +901,8 @@ export function main(): undefined {
 			return value.vtable.asRef(value.data);
 		} }.asRef(view)(panicSite6, Location.stdAt(stdSite0)),
 		through<{
-			"call"(caller0?: Location, traitCaller?: Location): number;
-		}["call"], Dyn<{
+			"call"(caller0?: LocationType, traitCaller?: LocationType): number;
+		}["call"], DynType<{
 			"label"(arg0: unknown): number;
 		} & {
 			readonly Viewing: {
@@ -910,24 +910,24 @@ export function main(): undefined {
 			};
 			readonly AsRef: {
 				"asRef"(value: unknown): {
-					"call"(caller0?: Location, traitCaller?: Location): number;
+					"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 				}["call"];
 			};
 			readonly PartialEq: {
 				"eq"(left: unknown, right: {
-					"call"(caller0?: Location, traitCaller?: Location): number;
-				}["call"], at?: Location): boolean;
+					"call"(caller0?: LocationType, traitCaller?: LocationType): number;
+				}["call"], at?: LocationType): boolean;
 			} & {
 				readonly isEq?: boolean | undefined;
 			};
 			readonly Display: {
-				"fmt"(value: unknown, formatter: Formatter): unknown;
+				"fmt"(value: unknown, formatter: FormatterType): unknown;
 			};
 		} & {
 			[Dyn.DROP_GLUE]?(value: unknown): void;
 			readonly [Dyn.COPY_KEY]?: string;
 			readonly [Dyn.PLACED]?: boolean;
-		}>>(object_, { asRef: (value: Dyn<{
+		}>>(object_, { asRef: (value: DynType<{
 			"label"(arg0: unknown): number;
 		} & {
 			readonly Viewing: {
@@ -935,18 +935,18 @@ export function main(): undefined {
 			};
 			readonly AsRef: {
 				"asRef"(value: unknown): {
-					"call"(caller0?: Location, traitCaller?: Location): number;
+					"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 				}["call"];
 			};
 			readonly PartialEq: {
 				"eq"(left: unknown, right: {
-					"call"(caller0?: Location, traitCaller?: Location): number;
-				}["call"], at?: Location): boolean;
+					"call"(caller0?: LocationType, traitCaller?: LocationType): number;
+				}["call"], at?: LocationType): boolean;
 			} & {
 				readonly isEq?: boolean | undefined;
 			};
 			readonly Display: {
-				"fmt"(value: unknown, formatter: Formatter): unknown;
+				"fmt"(value: unknown, formatter: FormatterType): unknown;
 			};
 		} & {
 			[Dyn.DROP_GLUE]?(value: unknown): void;
@@ -954,7 +954,7 @@ export function main(): undefined {
 			readonly [Dyn.PLACED]?: boolean;
 		}>) => {
 			return value.vtable.AsRef.asRef(value.data);
-		} }, void 0, (value: Dyn<{
+		} }, void 0, (value: DynType<{
 			"label"(arg0: unknown): number;
 		} & {
 			readonly Viewing: {
@@ -962,18 +962,18 @@ export function main(): undefined {
 			};
 			readonly AsRef: {
 				"asRef"(value: unknown): {
-					"call"(caller0?: Location, traitCaller?: Location): number;
+					"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 				}["call"];
 			};
 			readonly PartialEq: {
 				"eq"(left: unknown, right: {
-					"call"(caller0?: Location, traitCaller?: Location): number;
-				}["call"], at?: Location): boolean;
+					"call"(caller0?: LocationType, traitCaller?: LocationType): number;
+				}["call"], at?: LocationType): boolean;
 			} & {
 				readonly isEq?: boolean | undefined;
 			};
 			readonly Display: {
-				"fmt"(value: unknown, formatter: Formatter): unknown;
+				"fmt"(value: unknown, formatter: FormatterType): unknown;
 			};
 		} & {
 			[Dyn.DROP_GLUE]?(value: unknown): void;
@@ -1047,57 +1047,57 @@ export function main(): undefined {
 export function impl0<F>(drop0?: (value: F) => void): {
 	"asRef"(value: Holder<F>): F;
 } {
-	const record = { asRef: (arg0: Holder<F>) => {
+	const record = { asRef: (arg0: Holder<F>): F => {
 		return asRef<F>(arg0, drop0);
 	} };
 	return record;
 }
 export function impl1<F extends {
-	"call"(caller0?: Location, traitCaller?: Location): number;
+	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(drop0?: (value: F) => void): {
-	readonly eq: (left: Holder<F>, right: F, at?: Location) => boolean;
+	readonly eq: (left: Holder<F>, right: F, at?: LocationType) => boolean;
 } & {
 	readonly isEq?: boolean | undefined;
 } {
-	const record2 = { eq: (arg0: Holder<F>, arg1: F, _at?: Location) => {
+	const record2 = { eq: (arg0: Holder<F>, arg1: F, _at?: LocationType): boolean => {
 		return eq<F>(arg0, arg1, drop0);
 	} };
 	return record2;
 }
 export function impl2<F>(drop0?: (value: F) => void): {
-	"fmt"(value: Holder<F>, formatter: Formatter): unknown;
+	"fmt"(value: Holder<F>, formatter: FormatterType): unknown;
 } {
-	const record3 = { fmt: (arg0: Holder<F>, arg1: Formatter) => {
+	const record3 = { fmt: (arg0: Holder<F>, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 		return fmt<F>(arg0, arg1, drop0);
 	} };
 	return record3;
 }
 export function impl3<F extends {
-	"call"(caller0?: Location, traitCaller?: Location): number;
+	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(supertrait0: {
 	"asRef"(value: Holder<F>): F;
 }, supertrait1: {
-	readonly eq: (left: Holder<F>, right: F, at?: Location) => boolean;
+	readonly eq: (left: Holder<F>, right: F, at?: LocationType) => boolean;
 } & {
 	readonly isEq?: boolean | undefined;
 }, supertrait2: {
-	"fmt"(value: Holder<F>, formatter: Formatter): unknown;
+	"fmt"(value: Holder<F>, formatter: FormatterType): unknown;
 }, drop0?: (value: F) => void): {
 	"label"(arg0: Holder<F>): number;
 	readonly AsRef: {
 		"asRef"(value: Holder<F>): F;
 	};
 	readonly PartialEq: {
-		readonly eq: (left: Holder<F>, right: F, at?: Location) => boolean;
+		readonly eq: (left: Holder<F>, right: F, at?: LocationType) => boolean;
 	} & {
 		readonly isEq?: boolean | undefined;
 	};
 	readonly Display: {
-		"fmt"(value: Holder<F>, formatter: Formatter): unknown;
+		"fmt"(value: Holder<F>, formatter: FormatterType): unknown;
 	};
 } {
 	const record4 = {
-		label: (arg0: Holder<F>) => {
+		label: (arg0: Holder<F>): number => {
 			return label<F>(arg0, drop0);
 		},
 		AsRef: supertrait0,
@@ -1107,7 +1107,7 @@ export function impl3<F extends {
 	return record4;
 }
 const closureOf$[crate]_82628 = (base2: number, by2: number): {
-	"call"(caller0?: Location, traitCaller?: Location): number;
+	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"] => {
 	const base3: number = base2;
 	const by3: number = by2;

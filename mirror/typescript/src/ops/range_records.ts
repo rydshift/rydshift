@@ -1,4 +1,4 @@
-import type { Formatter } from "../fmt/fmt.ts";
+import type { FmtResult, Formatter } from "../fmt/fmt.ts";
 import { writeStr as writeStrFormatter } from "../fmt/fmt.ts";
 import type { Hasher } from "../hash/hash.ts";
 import { writeU8 as writeU8Hasher } from "../hash/hash.ts";
@@ -37,7 +37,7 @@ import type {
   RangeInclusive,
   RangeTo,
   RangeToInclusive,
-} from "./index.ts";
+} from "./range-types.ts";
 import {
   type RangeBounds,
   RangeFromImpl,
@@ -400,7 +400,7 @@ export const PartialEqRangeFull = {
 } satisfies PartialEq<RangeFull>;
 
 export const CloneRangeFull = {
-  clone: (_value: RangeFull) => new RangeFullImpl(),
+  clone: (_value: RangeFull): RangeFull => new RangeFullImpl(),
 } satisfies Clone<RangeFull>;
 
 export const HashRangeFull = {
@@ -408,10 +408,10 @@ export const HashRangeFull = {
 } satisfies Hash<RangeFull>;
 
 export const DebugRangeFull = {
-  fmt: (_value: RangeFull, formatter: Formatter) =>
+  fmt: (_value: RangeFull, formatter: Formatter): FmtResult =>
     writeStrFormatter(formatter, ".."),
 } satisfies Debug<RangeFull>;
 
 export const DefaultRangeFull = {
-  default: () => new RangeFullImpl(),
+  default: (): RangeFull => new RangeFullImpl(),
 } satisfies Default<RangeFull>;

@@ -3,11 +3,11 @@
 // `Continue` first, and of a `Poll` of a `Result` or of an optional `Result`. A residual is the
 // type of the family that holds no output: `None`, an `Err`.
 
-import type { Option } from "../option/index.ts";
+import type { Option } from "../option/option.ts";
 import { some, unwrapSome } from "../option/option.ts";
 import type { Poll } from "../future/future.ts";
 import type { Location } from "../lang/location.ts";
-import type { Result } from "./index.ts";
+import type { Result } from "./result.ts";
 
 /** `Try` of `S`: what it goes on with, `O`, and what stops it, `R`, of which it is made again. */
 export interface TryRecord<S, O, R> {

@@ -1,9 +1,9 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
 import { I32, U8, U32, U64, Usize, IntegerCrossing, Char, Str, RustString, Fmt, Dyn, print, Io, Vec, ok, err, unwinding, Option, Result, Unit, RangeFrom, ref, deref, FmtError, Discriminant, VecDeque, BinaryHeap, RangeTo, Iter, Location, Cow } from "@rydshift/mirror";
-import type { ErrorKind, IoError, Arguments, Argument, Ref, Formatter, SliceMut, IoWriteRecord } from "@rydshift/mirror";
+import type { DynType, ErrorKind, IoError, OptionType, ResultType, Arguments, Argument, Ref, FormatterType, SliceMut, FmtErrorType, VecDequeType, BinaryHeapType, RustStringType, IoWriteRecord, CowType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/testground/src/writers.rs", 21, 9);
 const panicSite1 = Location.at("tooling/testground/src/writers.rs", 79, 12);
 const panicSite2 = Location.at("tooling/testground/src/writers.rs", 176, 44);
@@ -12,7 +12,7 @@ type Partial = {
 	calls: number;
 	limit: number | bigint;
 };
-export function write(self: Partial, buf: number[] | SliceMut<number>): Result<number | bigint, IoError> {
+export function write(self: Partial, buf: number[] | SliceMut<number>): ResultType<number | bigint, IoError> {
 	self.calls = U32.add(self.calls, 1, panicSite0);
 	const taken: number | bigint = Usize.min(IntegerCrossing.wideHybrid(Vec.len(buf)), self.limit);
 	Vec.extendFromSlice(self.bytes, Option.unwrapOr(Vec.getRange(buf, IntegerCrossing.range(RangeTo.new(taken), (crossed) => {
@@ -20,7 +20,7 @@ export function write(self: Partial, buf: number[] | SliceMut<number>): Result<n
 	})), []), U8.Clone);
 	return ok(taken);
 }
-export function flush(self: Partial): Result<undefined, IoError> {
+export function flush(self: Partial): ResultType<undefined, IoError> {
 	let v!: Arguments;
 	const args: [number] = [self.calls] satisfies [number];
 	const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt)] satisfies Argument[];
@@ -39,17 +39,17 @@ export function flush(self: Partial): Result<undefined, IoError> {
 	return ok(void 0);
 }
 type Refusing = {};
-export function write2(self: Refusing, _buf: number[] | SliceMut<number>): Result<number | bigint, IoError> {
+export function write2(self: Refusing, _buf: number[] | SliceMut<number>): ResultType<number | bigint, IoError> {
 	return ok(0);
 }
-export function flush2(self: Refusing): Result<undefined, IoError> {
+export function flush2(self: Refusing): ResultType<undefined, IoError> {
 	return ok(void 0);
 }
 type Pieces = {
-	pieces: RustString[];
+	pieces: RustStringType[];
 };
 export function default_(): Pieces {
-	return { pieces: Vec.Default<RustString>({
+	return { pieces: Vec.Default<RustStringType>({
 		size: 24,
 		align: 8,
 		niche: {
@@ -63,11 +63,11 @@ export function default_(): Pieces {
 		name: "alloc::string::String",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	}).default() satisfies RustString[] } satisfies Pieces;
+	}).default() satisfies RustStringType[] } satisfies Pieces;
 }
-export function write3(self: Pieces, buf: number[] | SliceMut<number>): Result<number | bigint, IoError> {
-	const s: RustString[] = self.pieces;
-	let v!: RustString;
+export function write3(self: Pieces, buf: number[] | SliceMut<number>): ResultType<number | bigint, IoError> {
+	const s: RustStringType[] = self.pieces;
+	let v!: RustStringType;
 	let v2!: Arguments;
 	const args: [number | bigint] = [IntegerCrossing.wideHybrid(Vec.len(buf))] satisfies [number | bigint];
 	const args2: Argument[] = [Fmt.arg(args[0], Usize.Display.fmt)] satisfies Argument[];
@@ -86,29 +86,29 @@ export function write3(self: Pieces, buf: number[] | SliceMut<number>): Result<n
 	Vec.push(s, v);
 	return ok(IntegerCrossing.wideHybrid(Vec.len(buf)));
 }
-export function writeAll(self: Pieces, buf: number[] | SliceMut<number>): Result<undefined, IoError> {
+export function writeAll(self: Pieces, buf: number[] | SliceMut<number>): ResultType<undefined, IoError> {
 	Vec.push(self.pieces, Cow.intoOwned(RustString.fromUtf8Lossy(buf), {
 		toOwned: (value: string) => {
 			return RustString.from(value);
 		},
-		owned_0: { borrow: (value: RustString) => {
+		owned_0: { borrow: (value: RustStringType) => {
 			return value.text;
 		} }
 	}));
 	return ok(void 0);
 }
-export function flush3(self: Pieces): Result<undefined, IoError> {
+export function flush3(self: Pieces): ResultType<undefined, IoError> {
 	return ok(void 0);
 }
 type Failing = {};
-export function fmt(self: Failing, _formatter: Formatter): Result<undefined, FmtError> {
+export function fmt(self: Failing, _formatter: FormatterType): ResultType<undefined, FmtErrorType> {
 	return err(FmtError.error());
 }
 type OverCounting = {};
-export function write4(self: OverCounting, buf: number[] | SliceMut<number>): Result<number | bigint, IoError> {
+export function write4(self: OverCounting, buf: number[] | SliceMut<number>): ResultType<number | bigint, IoError> {
 	return ok(Usize.add(IntegerCrossing.wideHybrid(Vec.len(buf)), 2, panicSite1));
 }
-export function flush4(self: OverCounting): Result<undefined, IoError> {
+export function flush4(self: OverCounting): ResultType<undefined, IoError> {
 	return ok(void 0);
 }
 function fill<W>(out: W | Ref<W>, dictionary1: IoWriteRecord<W | Ref<W>, number | bigint>, drop0?: (value: W) => void): number | bigint {
@@ -118,7 +118,7 @@ function fill<W>(out: W | Ref<W>, dictionary1: IoWriteRecord<W | Ref<W>, number 
 		99
 	]), 0);
 }
-function report<W>(out: W | Ref<W>, value: number, dictionary1: IoWriteRecord<W | Ref<W>, number | bigint>, drop0?: (value: W) => void): Result<undefined, IoError> {
+function report<W>(out: W | Ref<W>, value: number, dictionary1: IoWriteRecord<W | Ref<W>, number | bigint>, drop0?: (value: W) => void): ResultType<undefined, IoError> {
 	const s: W | Ref<W> = out;
 	let v!: Arguments;
 	const args: [number] = [value] satisfies [number];
@@ -134,12 +134,12 @@ function report<W>(out: W | Ref<W>, value: number, dictionary1: IoWriteRecord<W 
 		precision: null,
 		debugHex: null
 	}]);
-	const try_: Result<undefined, IoError> = dictionary1.writeFmt(s, v);
+	const try_: ResultType<undefined, IoError> = dictionary1.writeFmt(s, v);
 	if (!try_.ok) {
 		return err(try_.error);
 	}
 	try_.value;
-	const try_2: Result<undefined, IoError> = dictionary1.writeAll(out, [
+	const try_2: ResultType<undefined, IoError> = dictionary1.writeAll(out, [
 		114,
 		97,
 		119,
@@ -149,7 +149,7 @@ function report<W>(out: W | Ref<W>, value: number, dictionary1: IoWriteRecord<W 
 		return err(try_2.error);
 	}
 	try_2.value;
-	const try_3: Result<number | bigint, IoError> = dictionary1.write(out, [
+	const try_3: ResultType<number | bigint, IoError> = dictionary1.write(out, [
 		112,
 		97,
 		114,
@@ -177,22 +177,22 @@ function report<W>(out: W | Ref<W>, value: number, dictionary1: IoWriteRecord<W 
 		precision: null,
 		debugHex: null
 	}]);
-	const try_4: Result<undefined, IoError> = dictionary1.writeFmt(s2, v2);
+	const try_4: ResultType<undefined, IoError> = dictionary1.writeFmt(s2, v2);
 	if (!try_4.ok) {
 		return err(try_4.error);
 	}
 	try_4.value;
 	return dictionary1.flush(out);
 }
-function throughObject(out: Dyn<{
+function throughObject(out: DynType<{
 	readonly IoWrite: IoWriteRecord<unknown, number | bigint>;
 } & {
 	[Dyn.DROP_GLUE]?(value: unknown): void;
 	readonly [Dyn.COPY_KEY]?: string;
 	readonly [Dyn.PLACED]?: boolean;
-}>): Result<undefined, IoError> {
-	const try_: Result<undefined, IoError> = {
-		write: (writer: Dyn<{
+}>): ResultType<undefined, IoError> {
+	const try_: ResultType<undefined, IoError> = {
+		write: (writer: DynType<{
 			readonly IoWrite: IoWriteRecord<unknown, number | bigint>;
 		} & {
 			[Dyn.DROP_GLUE]?(value: unknown): void;
@@ -201,7 +201,7 @@ function throughObject(out: Dyn<{
 		}>, operand: number[] | SliceMut<number>) => {
 			return writer.vtable.IoWrite.write(Dyn.place(writer), operand);
 		},
-		writeAll: (writer: Dyn<{
+		writeAll: (writer: DynType<{
 			readonly IoWrite: IoWriteRecord<unknown, number | bigint>;
 		} & {
 			[Dyn.DROP_GLUE]?(value: unknown): void;
@@ -210,7 +210,7 @@ function throughObject(out: Dyn<{
 		}>, operand: number[] | SliceMut<number>) => {
 			return writer.vtable.IoWrite.writeAll(Dyn.place(writer), operand);
 		},
-		writeVectored: (writer: Dyn<{
+		writeVectored: (writer: DynType<{
 			readonly IoWrite: IoWriteRecord<unknown, number | bigint>;
 		} & {
 			[Dyn.DROP_GLUE]?(value: unknown): void;
@@ -219,7 +219,7 @@ function throughObject(out: Dyn<{
 		}>, operand: (number[] | SliceMut<number>)[] | SliceMut<number[] | SliceMut<number>>) => {
 			return writer.vtable.IoWrite.writeVectored(Dyn.place(writer), operand);
 		},
-		writeAllVectored: (writer: Dyn<{
+		writeAllVectored: (writer: DynType<{
 			readonly IoWrite: IoWriteRecord<unknown, number | bigint>;
 		} & {
 			[Dyn.DROP_GLUE]?(value: unknown): void;
@@ -228,7 +228,7 @@ function throughObject(out: Dyn<{
 		}>, operand: (number[] | SliceMut<number>)[] | SliceMut<number[] | SliceMut<number>>) => {
 			return writer.vtable.IoWrite.writeAllVectored(Dyn.place(writer), operand);
 		},
-		isWriteVectored: (writer: Dyn<{
+		isWriteVectored: (writer: DynType<{
 			readonly IoWrite: IoWriteRecord<unknown, number | bigint>;
 		} & {
 			[Dyn.DROP_GLUE]?(value: unknown): void;
@@ -237,7 +237,7 @@ function throughObject(out: Dyn<{
 		}>) => {
 			return writer.vtable.IoWrite.isWriteVectored(Dyn.place(writer));
 		},
-		writeFmt: (writer: Dyn<{
+		writeFmt: (writer: DynType<{
 			readonly IoWrite: IoWriteRecord<unknown, number | bigint>;
 		} & {
 			[Dyn.DROP_GLUE]?(value: unknown): void;
@@ -246,7 +246,7 @@ function throughObject(out: Dyn<{
 		}>, operand: Arguments) => {
 			return writer.vtable.IoWrite.writeFmt(Dyn.place(writer), operand);
 		},
-		flush: (writer: Dyn<{
+		flush: (writer: DynType<{
 			readonly IoWrite: IoWriteRecord<unknown, number | bigint>;
 		} & {
 			[Dyn.DROP_GLUE]?(value: unknown): void;
@@ -260,8 +260,8 @@ function throughObject(out: Dyn<{
 		return err(try_.error);
 	}
 	try_.value;
-	const try_2: Result<number | bigint, IoError> = {
-		write: (writer: Dyn<{
+	const try_2: ResultType<number | bigint, IoError> = {
+		write: (writer: DynType<{
 			readonly IoWrite: IoWriteRecord<unknown, number | bigint>;
 		} & {
 			[Dyn.DROP_GLUE]?(value: unknown): void;
@@ -270,7 +270,7 @@ function throughObject(out: Dyn<{
 		}>, operand: number[] | SliceMut<number>) => {
 			return writer.vtable.IoWrite.write(Dyn.place(writer), operand);
 		},
-		writeAll: (writer: Dyn<{
+		writeAll: (writer: DynType<{
 			readonly IoWrite: IoWriteRecord<unknown, number | bigint>;
 		} & {
 			[Dyn.DROP_GLUE]?(value: unknown): void;
@@ -279,7 +279,7 @@ function throughObject(out: Dyn<{
 		}>, operand: number[] | SliceMut<number>) => {
 			return writer.vtable.IoWrite.writeAll(Dyn.place(writer), operand);
 		},
-		writeVectored: (writer: Dyn<{
+		writeVectored: (writer: DynType<{
 			readonly IoWrite: IoWriteRecord<unknown, number | bigint>;
 		} & {
 			[Dyn.DROP_GLUE]?(value: unknown): void;
@@ -288,7 +288,7 @@ function throughObject(out: Dyn<{
 		}>, operand: (number[] | SliceMut<number>)[] | SliceMut<number[] | SliceMut<number>>) => {
 			return writer.vtable.IoWrite.writeVectored(Dyn.place(writer), operand);
 		},
-		writeAllVectored: (writer: Dyn<{
+		writeAllVectored: (writer: DynType<{
 			readonly IoWrite: IoWriteRecord<unknown, number | bigint>;
 		} & {
 			[Dyn.DROP_GLUE]?(value: unknown): void;
@@ -297,7 +297,7 @@ function throughObject(out: Dyn<{
 		}>, operand: (number[] | SliceMut<number>)[] | SliceMut<number[] | SliceMut<number>>) => {
 			return writer.vtable.IoWrite.writeAllVectored(Dyn.place(writer), operand);
 		},
-		isWriteVectored: (writer: Dyn<{
+		isWriteVectored: (writer: DynType<{
 			readonly IoWrite: IoWriteRecord<unknown, number | bigint>;
 		} & {
 			[Dyn.DROP_GLUE]?(value: unknown): void;
@@ -306,7 +306,7 @@ function throughObject(out: Dyn<{
 		}>) => {
 			return writer.vtable.IoWrite.isWriteVectored(Dyn.place(writer));
 		},
-		writeFmt: (writer: Dyn<{
+		writeFmt: (writer: DynType<{
 			readonly IoWrite: IoWriteRecord<unknown, number | bigint>;
 		} & {
 			[Dyn.DROP_GLUE]?(value: unknown): void;
@@ -315,7 +315,7 @@ function throughObject(out: Dyn<{
 		}>, operand: Arguments) => {
 			return writer.vtable.IoWrite.writeFmt(Dyn.place(writer), operand);
 		},
-		flush: (writer: Dyn<{
+		flush: (writer: DynType<{
 			readonly IoWrite: IoWriteRecord<unknown, number | bigint>;
 		} & {
 			[Dyn.DROP_GLUE]?(value: unknown): void;
@@ -333,7 +333,7 @@ function throughObject(out: Dyn<{
 		return err(try_2.error);
 	}
 	const written: number | bigint = try_2.value;
-	const s: Dyn<{
+	const s: DynType<{
 		readonly IoWrite: IoWriteRecord<unknown, number | bigint>;
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
@@ -355,7 +355,7 @@ function throughObject(out: Dyn<{
 		debugHex: null
 	}]);
 	return {
-		write: (writer: Dyn<{
+		write: (writer: DynType<{
 			readonly IoWrite: IoWriteRecord<unknown, number | bigint>;
 		} & {
 			[Dyn.DROP_GLUE]?(value: unknown): void;
@@ -364,7 +364,7 @@ function throughObject(out: Dyn<{
 		}>, operand: number[] | SliceMut<number>) => {
 			return writer.vtable.IoWrite.write(Dyn.place(writer), operand);
 		},
-		writeAll: (writer: Dyn<{
+		writeAll: (writer: DynType<{
 			readonly IoWrite: IoWriteRecord<unknown, number | bigint>;
 		} & {
 			[Dyn.DROP_GLUE]?(value: unknown): void;
@@ -373,7 +373,7 @@ function throughObject(out: Dyn<{
 		}>, operand: number[] | SliceMut<number>) => {
 			return writer.vtable.IoWrite.writeAll(Dyn.place(writer), operand);
 		},
-		writeVectored: (writer: Dyn<{
+		writeVectored: (writer: DynType<{
 			readonly IoWrite: IoWriteRecord<unknown, number | bigint>;
 		} & {
 			[Dyn.DROP_GLUE]?(value: unknown): void;
@@ -382,7 +382,7 @@ function throughObject(out: Dyn<{
 		}>, operand: (number[] | SliceMut<number>)[] | SliceMut<number[] | SliceMut<number>>) => {
 			return writer.vtable.IoWrite.writeVectored(Dyn.place(writer), operand);
 		},
-		writeAllVectored: (writer: Dyn<{
+		writeAllVectored: (writer: DynType<{
 			readonly IoWrite: IoWriteRecord<unknown, number | bigint>;
 		} & {
 			[Dyn.DROP_GLUE]?(value: unknown): void;
@@ -391,7 +391,7 @@ function throughObject(out: Dyn<{
 		}>, operand: (number[] | SliceMut<number>)[] | SliceMut<number[] | SliceMut<number>>) => {
 			return writer.vtable.IoWrite.writeAllVectored(Dyn.place(writer), operand);
 		},
-		isWriteVectored: (writer: Dyn<{
+		isWriteVectored: (writer: DynType<{
 			readonly IoWrite: IoWriteRecord<unknown, number | bigint>;
 		} & {
 			[Dyn.DROP_GLUE]?(value: unknown): void;
@@ -400,7 +400,7 @@ function throughObject(out: Dyn<{
 		}>) => {
 			return writer.vtable.IoWrite.isWriteVectored(Dyn.place(writer));
 		},
-		writeFmt: (writer: Dyn<{
+		writeFmt: (writer: DynType<{
 			readonly IoWrite: IoWriteRecord<unknown, number | bigint>;
 		} & {
 			[Dyn.DROP_GLUE]?(value: unknown): void;
@@ -409,7 +409,7 @@ function throughObject(out: Dyn<{
 		}>, operand: Arguments) => {
 			return writer.vtable.IoWrite.writeFmt(Dyn.place(writer), operand);
 		},
-		flush: (writer: Dyn<{
+		flush: (writer: DynType<{
 			readonly IoWrite: IoWriteRecord<unknown, number | bigint>;
 		} & {
 			[Dyn.DROP_GLUE]?(value: unknown): void;
@@ -420,7 +420,7 @@ function throughObject(out: Dyn<{
 		}
 	}.writeFmt(s, v);
 }
-function writers(): Result<undefined, IoError> {
+function writers(): ResultType<undefined, IoError> {
 	let partial: Partial = {
 		bytes: Vec.made(Vec.new(), {
 			size: 1,
@@ -434,18 +434,18 @@ function writers(): Result<undefined, IoError> {
 		calls: 0,
 		limit: 3
 	} satisfies Partial;
-	const try_: Result<undefined, IoError> = report<Partial>(partial, 42, impl0);
+	const try_: ResultType<undefined, IoError> = report<Partial>(partial, 42, impl0);
 	if (!try_.ok) {
 		return err(try_.error);
 	}
 	try_.value;
 	let v!: Arguments;
-	const args: [Cow<string, RustString>, number] = [RustString.fromUtf8Lossy(partial.bytes), partial.calls] satisfies [Cow<string, RustString>, number];
+	const args: [CowType<string, RustStringType>, number] = [RustString.fromUtf8Lossy(partial.bytes), partial.calls] satisfies [CowType<string, RustStringType>, number];
 	const args2: Argument[] = [Fmt.arg(args[0], Cow.Debug(Str.Debug, {
 		toOwned: (value: string) => {
 			return RustString.from(value);
 		},
-		owned_0: { borrow: (value: RustString) => {
+		owned_0: { borrow: (value: RustStringType) => {
 			return value.text;
 		} }
 	}, RustString.Debug).fmt), Fmt.arg(args[1], U32.Display.fmt)] satisfies Argument[];
@@ -484,12 +484,12 @@ function writers(): Result<undefined, IoError> {
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}) satisfies number[];
-	const try_2: Result<undefined, IoError> = report<number[]>(buffer, 7, Io.VecWrite);
+	const try_2: ResultType<undefined, IoError> = report<number[]>(buffer, 7, Io.VecWrite);
 	if (!try_2.ok) {
 		return err(try_2.error);
 	}
 	try_2.value;
-	const try_3: Result<undefined, IoError> = Io.VecWrite.writeAll(buffer, [
+	const try_3: ResultType<undefined, IoError> = Io.VecWrite.writeAll(buffer, [
 		116,
 		97,
 		105,
@@ -499,7 +499,7 @@ function writers(): Result<undefined, IoError> {
 		return err(try_3.error);
 	}
 	try_3.value;
-	const try_4: Result<number | bigint, IoError> = Result.map(Io.VecWrite.write(buffer, [
+	const try_4: ResultType<number | bigint, IoError> = Result.map(Io.VecWrite.write(buffer, [
 		97,
 		98,
 		99
@@ -511,17 +511,17 @@ function writers(): Result<undefined, IoError> {
 	}
 	const count: number | bigint = try_4.value;
 	let v2!: Arguments;
-	const args3: [Cow<string, RustString>, number | bigint, number | bigint] = [
+	const args3: [CowType<string, RustStringType>, number | bigint, number | bigint] = [
 		RustString.fromUtf8Lossy(buffer),
 		IntegerCrossing.wideHybrid(Vec.len(buffer)),
 		count
-	] satisfies [Cow<string, RustString>, number | bigint, number | bigint];
+	] satisfies [CowType<string, RustStringType>, number | bigint, number | bigint];
 	const args4: Argument[] = [
 		Fmt.arg(args3[0], Cow.Debug(Str.Debug, {
 			toOwned: (value: string) => {
 				return RustString.from(value);
 			},
-			owned_0: { borrow: (value: RustString) => {
+			owned_0: { borrow: (value: RustStringType) => {
 				return value.text;
 			} }
 		}, RustString.Debug).fmt),
@@ -570,7 +570,7 @@ function writers(): Result<undefined, IoError> {
 	]);
 	print(v2);
 	let error!: IoError;
-	let patternValue: Result<undefined, IoError> = impl1.writeAll({} satisfies Refusing, [120, 121]);
+	let patternValue: ResultType<undefined, IoError> = impl1.writeAll({} satisfies Refusing, [120, 121]);
 	if (true && !patternValue.ok && (error = patternValue.error, true)) {
 		let v3!: Arguments;
 		const args5: [ErrorKind, IoError] = [Io.kind(error), error] satisfies [ErrorKind, IoError];
@@ -622,7 +622,7 @@ function writers(): Result<undefined, IoError> {
 		print(v3);
 	}
 	let error2!: IoError;
-	let patternValue2: Result<undefined, IoError> = impl1.writeFmt({} satisfies Refusing, Fmt.compose(["z1"], [], []));
+	let patternValue2: ResultType<undefined, IoError> = impl1.writeFmt({} satisfies Refusing, Fmt.compose(["z1"], [], []));
 	if (true && !patternValue2.ok && (error2 = patternValue2.error, true)) {
 		let v4!: Arguments;
 		const args7: [ErrorKind, IoError] = [Io.kind(error2), error2] satisfies [ErrorKind, IoError];
@@ -655,7 +655,7 @@ function writers(): Result<undefined, IoError> {
 		print(v4);
 	}
 	let v5!: Arguments;
-	const args9: [Result<undefined, IoError>] = [impl1.writeAll({} satisfies Refusing, [])] satisfies [Result<undefined, IoError>];
+	const args9: [ResultType<undefined, IoError>] = [impl1.writeAll({} satisfies Refusing, [])] satisfies [ResultType<undefined, IoError>];
 	const args10: Argument[] = [Fmt.arg(args9[0], Result.Debug(Unit.Debug, Io.Debug).fmt)] satisfies Argument[];
 	v5 = Fmt.compose(["", "\n"], args10, [{
 		arg: 0,
@@ -685,13 +685,13 @@ function writers(): Result<undefined, IoError> {
 		precision: null,
 		debugHex: null
 	}]);
-	const try_5: Result<undefined, IoError> = impl3.writeFmt(s, v6);
+	const try_5: ResultType<undefined, IoError> = impl3.writeFmt(s, v6);
 	if (!try_5.ok) {
 		return err(try_5.error);
 	}
 	try_5.value;
 	let v7!: Arguments;
-	const args13: [RustString[]] = [pieces.pieces] satisfies [RustString[]];
+	const args13: [RustStringType[]] = [pieces.pieces] satisfies [RustStringType[]];
 	const args14: Argument[] = [Fmt.arg(args13[0], Vec.Debug(RustString.Debug).fmt)] satisfies Argument[];
 	v7 = Fmt.compose(["", "\n"], args14, [{
 		arg: 0,
@@ -707,7 +707,7 @@ function writers(): Result<undefined, IoError> {
 	print(v7);
 	const stdout: undefined = void 0;
 	let borrow: undefined = void 0;
-	const try_6: Result<undefined, IoError> = report<undefined>(ref(() => {
+	const try_6: ResultType<undefined, IoError> = report<undefined>(ref(() => {
 		return borrow;
 	}, (value: undefined) => {
 		borrow = value;
@@ -717,7 +717,7 @@ function writers(): Result<undefined, IoError> {
 	}
 	try_6.value;
 	let borrow2: undefined = void 0;
-	const try_7: Result<undefined, IoError> = report<undefined>(ref(() => {
+	const try_7: ResultType<undefined, IoError> = report<undefined>(ref(() => {
 		return borrow2;
 	}, (value2: undefined) => {
 		borrow2 = value2;
@@ -727,7 +727,7 @@ function writers(): Result<undefined, IoError> {
 	}
 	try_7.value;
 	let borrow3: undefined = stdout;
-	const try_8: Result<undefined, IoError> = report<undefined>(ref(() => {
+	const try_8: ResultType<undefined, IoError> = report<undefined>(ref(() => {
 		return borrow3;
 	}, (value3: undefined) => {
 		borrow3 = value3;
@@ -737,7 +737,7 @@ function writers(): Result<undefined, IoError> {
 	}
 	try_8.value;
 	let borrow4: undefined = void 0;
-	const try_9: Result<undefined, IoError> = report<undefined>(ref(() => {
+	const try_9: ResultType<undefined, IoError> = report<undefined>(ref(() => {
 		return borrow4;
 	}, (value4: undefined) => {
 		borrow4 = value4;
@@ -748,7 +748,7 @@ function writers(): Result<undefined, IoError> {
 	try_9.value;
 	let v8!: Arguments;
 	let borrow5: undefined = void 0;
-	const try_10: Result<number | bigint, IoError> = Result.map(Io.StdoutWrite.write(ref(() => {
+	const try_10: ResultType<number | bigint, IoError> = Result.map(Io.StdoutWrite.write(ref(() => {
 		return borrow5;
 	}, (value5: undefined) => {
 		borrow5 = value5;
@@ -781,7 +781,7 @@ function writers(): Result<undefined, IoError> {
 	}]);
 	print(v8);
 	const vt = Io.VecWrite;
-	let boxed: Dyn<{
+	let boxed: DynType<{
 		readonly IoWrite: IoWriteRecord<unknown, number | bigint>;
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
@@ -821,7 +821,7 @@ function writers(): Result<undefined, IoError> {
 		let unwound = false;
 		try {
 			const vt2 = {
-				write: (writer: Dyn<{
+				write: (writer: DynType<{
 					readonly IoWrite: IoWriteRecord<unknown, number | bigint>;
 				} & {
 					[Dyn.DROP_GLUE]?(value: unknown): void;
@@ -830,7 +830,7 @@ function writers(): Result<undefined, IoError> {
 				}>, operand: number[] | SliceMut<number>) => {
 					return writer.vtable.IoWrite.write(Dyn.place(writer), operand);
 				},
-				writeAll: (writer: Dyn<{
+				writeAll: (writer: DynType<{
 					readonly IoWrite: IoWriteRecord<unknown, number | bigint>;
 				} & {
 					[Dyn.DROP_GLUE]?(value: unknown): void;
@@ -839,7 +839,7 @@ function writers(): Result<undefined, IoError> {
 				}>, operand: number[] | SliceMut<number>) => {
 					return writer.vtable.IoWrite.writeAll(Dyn.place(writer), operand);
 				},
-				writeVectored: (writer: Dyn<{
+				writeVectored: (writer: DynType<{
 					readonly IoWrite: IoWriteRecord<unknown, number | bigint>;
 				} & {
 					[Dyn.DROP_GLUE]?(value: unknown): void;
@@ -848,7 +848,7 @@ function writers(): Result<undefined, IoError> {
 				}>, operand: (number[] | SliceMut<number>)[] | SliceMut<number[] | SliceMut<number>>) => {
 					return writer.vtable.IoWrite.writeVectored(Dyn.place(writer), operand);
 				},
-				writeAllVectored: (writer: Dyn<{
+				writeAllVectored: (writer: DynType<{
 					readonly IoWrite: IoWriteRecord<unknown, number | bigint>;
 				} & {
 					[Dyn.DROP_GLUE]?(value: unknown): void;
@@ -857,7 +857,7 @@ function writers(): Result<undefined, IoError> {
 				}>, operand: (number[] | SliceMut<number>)[] | SliceMut<number[] | SliceMut<number>>) => {
 					return writer.vtable.IoWrite.writeAllVectored(Dyn.place(writer), operand);
 				},
-				isWriteVectored: (writer: Dyn<{
+				isWriteVectored: (writer: DynType<{
 					readonly IoWrite: IoWriteRecord<unknown, number | bigint>;
 				} & {
 					[Dyn.DROP_GLUE]?(value: unknown): void;
@@ -866,7 +866,7 @@ function writers(): Result<undefined, IoError> {
 				}>) => {
 					return writer.vtable.IoWrite.isWriteVectored(Dyn.place(writer));
 				},
-				writeFmt: (writer: Dyn<{
+				writeFmt: (writer: DynType<{
 					readonly IoWrite: IoWriteRecord<unknown, number | bigint>;
 				} & {
 					[Dyn.DROP_GLUE]?(value: unknown): void;
@@ -875,7 +875,7 @@ function writers(): Result<undefined, IoError> {
 				}>, operand: Arguments) => {
 					return writer.vtable.IoWrite.writeFmt(Dyn.place(writer), operand);
 				},
-				flush: (writer: Dyn<{
+				flush: (writer: DynType<{
 					readonly IoWrite: IoWriteRecord<unknown, number | bigint>;
 				} & {
 					[Dyn.DROP_GLUE]?(value: unknown): void;
@@ -885,7 +885,7 @@ function writers(): Result<undefined, IoError> {
 					return writer.vtable.IoWrite.flush(Dyn.place(writer));
 				}
 			};
-			const try_11: Result<undefined, IoError> = throughObject({
+			const try_11: ResultType<undefined, IoError> = throughObject({
 				data: boxed,
 				layout: {
 					size: 16,
@@ -912,7 +912,7 @@ function writers(): Result<undefined, IoError> {
 			}
 			try_11.value;
 			const vt3 = impl0;
-			const try_12: Result<undefined, IoError> = throughObject({
+			const try_12: ResultType<undefined, IoError> = throughObject({
 				data: partial,
 				layout: {
 					size: 40,
@@ -951,18 +951,18 @@ function writers(): Result<undefined, IoError> {
 				calls: 0,
 				limit: 2
 			} satisfies Partial;
-			const try_13: Result<undefined, IoError> = report<Partial>(boxedPartial, 3, impl0);
+			const try_13: ResultType<undefined, IoError> = report<Partial>(boxedPartial, 3, impl0);
 			if (!try_13.ok) {
 				return err(try_13.error);
 			}
 			try_13.value;
 			let v9!: Arguments;
-			const args17: [number, Cow<string, RustString>] = [partial.calls, RustString.fromUtf8Lossy(boxedPartial.bytes)] satisfies [number, Cow<string, RustString>];
+			const args17: [number, CowType<string, RustStringType>] = [partial.calls, RustString.fromUtf8Lossy(boxedPartial.bytes)] satisfies [number, CowType<string, RustStringType>];
 			const args18: Argument[] = [Fmt.arg(args17[0], U32.Display.fmt), Fmt.arg(args17[1], Cow.Debug(Str.Debug, {
 				toOwned: (value: string) => {
 					return RustString.from(value);
 				},
-				owned_0: { borrow: (value: RustString) => {
+				owned_0: { borrow: (value: RustStringType) => {
 					return value.text;
 				} }
 			}, RustString.Debug).fmt)] satisfies Argument[];
@@ -992,7 +992,7 @@ function writers(): Result<undefined, IoError> {
 				debugHex: null
 			}]);
 			print(v9);
-			let deque: VecDeque<number> = VecDeque.from([120].slice(), {
+			let deque: VecDequeType<number> = VecDeque.from([120].slice(), {
 				size: 1,
 				align: 1,
 				copy: true,
@@ -1002,7 +1002,7 @@ function writers(): Result<undefined, IoError> {
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			});
 			let v10!: Arguments;
-			const args19: [number | bigint, number[]] = [fill<VecDeque<number>>(deque, Io.VecDequeWrite), Iter.collectVec(VecDeque.intoIter(deque), void 0, {
+			const args19: [number | bigint, number[]] = [fill<VecDequeType<number>>(deque, Io.VecDequeWrite), Iter.collectVec(VecDeque.intoIter(deque), void 0, {
 				size: 1,
 				align: 1,
 				copy: true,
@@ -1078,7 +1078,7 @@ function writers(): Result<undefined, IoError> {
 			}]);
 			print(v11);
 			let v12!: Arguments;
-			const args23: [Result<undefined, ErrorKind>] = [Result.mapErr(Io.SliceWrite.writeAll(ref(() => {
+			const args23: [ResultType<undefined, ErrorKind>] = [Result.mapErr(Io.SliceWrite.writeAll(ref(() => {
 				return slice2;
 			}, (value7: number[] | SliceMut<number>) => {
 				slice2 = value7;
@@ -1088,7 +1088,7 @@ function writers(): Result<undefined, IoError> {
 				122
 			]), (error3: IoError): ErrorKind => {
 				return Io.kind(error3);
-			})] satisfies [Result<undefined, ErrorKind>];
+			})] satisfies [ResultType<undefined, ErrorKind>];
 			const args24: Argument[] = [Fmt.arg(args23[0], Result.Debug(Unit.Debug, Io.ErrorKindDebug).fmt)] satisfies Argument[];
 			v12 = Fmt.compose(["", "\n"], args24, [{
 				arg: 0,
@@ -1103,7 +1103,7 @@ function writers(): Result<undefined, IoError> {
 			}]);
 			print(v12);
 			let v13!: Arguments;
-			const args25: [number | bigint, Option<number | bigint>] = [IntegerCrossing.wideHybrid(Vec.len(slice2)), Result.ok(Result.map(Io.SliceWrite.write(ref(() => {
+			const args25: [number | bigint, OptionType<number | bigint>] = [IntegerCrossing.wideHybrid(Vec.len(slice2)), Result.ok(Result.map(Io.SliceWrite.write(ref(() => {
 				return slice2;
 			}, (value8: number[] | SliceMut<number>) => {
 				slice2 = value8;
@@ -1114,7 +1114,7 @@ function writers(): Result<undefined, IoError> {
 				101
 			]), (crossed3) => {
 				return IntegerCrossing.wideHybrid(crossed3);
-			}))] satisfies [number | bigint, Option<number | bigint>];
+			}))] satisfies [number | bigint, OptionType<number | bigint>];
 			const args26: Argument[] = [Fmt.arg(args25[0], Usize.Display.fmt), Fmt.arg(args25[1], Option.Debug(Usize.Debug).fmt)] satisfies Argument[];
 			v13 = Fmt.compose([
 				"",
@@ -1163,17 +1163,17 @@ function writers(): Result<undefined, IoError> {
 			});
 			const slice3: number[] = buffer2;
 			let cursor: number[] | SliceMut<number> = Vec.sliceMut(slice3, 0, Vec.len(slice3));
-			const written: Result<undefined, IoError> = Io.SliceWrite.writeFmt(ref(() => {
+			const written: ResultType<undefined, IoError> = Io.SliceWrite.writeFmt(ref(() => {
 				return cursor;
 			}, (value9: number[] | SliceMut<number>) => {
 				cursor = value9;
 			}), Fmt.compose(["12"], [], []));
 			let v15!: Arguments;
-			const args29: [number | bigint, Result<undefined, IoError>, number[]] = [
+			const args29: [number | bigint, ResultType<undefined, IoError>, number[]] = [
 				IntegerCrossing.wideHybrid(Vec.len(cursor)),
 				written,
 				buffer2
-			] satisfies [number | bigint, Result<undefined, IoError>, number[]];
+			] satisfies [number | bigint, ResultType<undefined, IoError>, number[]];
 			const args30: Argument[] = [
 				Fmt.arg(args29[1], Result.Debug(Unit.Debug, Io.Debug).fmt),
 				Fmt.arg(args29[0], Usize.Display.fmt),
@@ -1231,7 +1231,7 @@ function writers(): Result<undefined, IoError> {
 			});
 			let window: number[] | SliceMut<number> = Vec.indexMutRange(vector, IntegerCrossing.narrowRangeHybrid(RangeFrom.new<number | bigint>(1, Usize.MAX)), panicSite2);
 			let v16!: Arguments;
-			const args31: [Option<undefined>, number | bigint, number[]] = [
+			const args31: [OptionType<undefined>, number | bigint, number[]] = [
 				Result.ok(Io.SliceWrite.flush(ref(() => {
 					return window;
 				}, (value10: number[] | SliceMut<number>) => {
@@ -1243,7 +1243,7 @@ function writers(): Result<undefined, IoError> {
 					window = value11;
 				}), Io.SliceWrite),
 				vector
-			] satisfies [Option<undefined>, number | bigint, number[]];
+			] satisfies [OptionType<undefined>, number | bigint, number[]];
 			const args32: Argument[] = [
 				Fmt.arg(args31[0], Option.Debug(Unit.Debug).fmt),
 				Fmt.arg(args31[1], Usize.Debug.fmt),
@@ -1305,34 +1305,34 @@ function writers(): Result<undefined, IoError> {
 	}
 }
 function room(): undefined {
-	let text: RustString = RustString.withCapacity(4);
-	const string_: Ref<RustString> = ref(() => {
+	let text: RustStringType = RustString.withCapacity(4);
+	const string_: Ref<RustStringType> = ref(() => {
 		return text;
-	}, (value: RustString) => {
+	}, (value: RustStringType) => {
 		text = value;
 	});
 	string_.v = RustString.pushStr(string_.v, "room");
-	const string_2: Ref<RustString> = ref(() => {
+	const string_2: Ref<RustStringType> = ref(() => {
 		return text;
-	}, (value2: RustString) => {
+	}, (value2: RustStringType) => {
 		text = value2;
 	});
 	string_2.v = RustString.reserve(string_2.v, 16);
-	const string_3: Ref<RustString> = ref(() => {
+	const string_3: Ref<RustStringType> = ref(() => {
 		return text;
-	}, (value3: RustString) => {
+	}, (value3: RustStringType) => {
 		text = value3;
 	});
 	string_3.v = RustString.reserveExact(string_3.v, 2);
-	const string_4: Ref<RustString> = ref(() => {
+	const string_4: Ref<RustStringType> = ref(() => {
 		return text;
-	}, (value4: RustString) => {
+	}, (value4: RustStringType) => {
 		text = value4;
 	});
 	string_4.v = RustString.shrinkToFit(string_4.v);
-	const string_5: Ref<RustString> = ref(() => {
+	const string_5: Ref<RustStringType> = ref(() => {
 		return text;
-	}, (value5: RustString) => {
+	}, (value5: RustStringType) => {
 		text = value5;
 	});
 	string_5.v = RustString.shrinkTo(string_5.v, IntegerCrossing.narrowHybrid(1));
@@ -1370,7 +1370,7 @@ function room(): undefined {
 	});
 	Vec.shrinkToFit(values);
 	Vec.shrinkTo(values, IntegerCrossing.narrowHybrid(0));
-	let deque: VecDeque<number> = VecDeque.withCapacity(1, {
+	let deque: VecDequeType<number> = VecDeque.withCapacity(1, {
 		size: 1,
 		align: 1,
 		copy: true,
@@ -1399,7 +1399,7 @@ function room(): undefined {
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	VecDeque.shrinkToFit(deque);
-	let heap: BinaryHeap<number> = BinaryHeap.withCapacity(1, I32.PartialOrd, {
+	let heap: BinaryHeapType<number> = BinaryHeap.withCapacity(1, I32.PartialOrd, {
 		size: 4,
 		align: 4,
 		copy: true,
@@ -1443,13 +1443,13 @@ function room(): undefined {
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v!: Arguments;
-	const args: [Option<number>, number | bigint, RustString, bigint[], VecDeque<number>] = [
+	const args: [OptionType<number>, number | bigint, RustStringType, bigint[], VecDequeType<number>] = [
 		BinaryHeap.peek(heap),
 		IntegerCrossing.wideHybrid(Vec.len(units)),
 		text,
 		values,
 		deque
-	] satisfies [Option<number>, number | bigint, RustString, bigint[], VecDeque<number>];
+	] satisfies [OptionType<number>, number | bigint, RustStringType, bigint[], VecDequeType<number>];
 	const args2: Argument[] = [
 		Fmt.arg(args[2], RustString.Display.fmt),
 		Fmt.arg(args[3], Vec.Debug(U64.Debug).fmt),
@@ -1526,7 +1526,7 @@ function room(): undefined {
 }
 export function main(): undefined {
 	let error!: IoError;
-	let patternValue: Result<undefined, IoError> = writers();
+	let patternValue: ResultType<undefined, IoError> = writers();
 	if (true && !patternValue.ok && (error = patternValue.error, true)) {
 		let v!: Arguments;
 		const args: [IoError] = [error] satisfies [IoError];
@@ -1584,9 +1584,9 @@ export function panicCaseOvercountingWriter(): undefined {
 	return;
 }
 export function panicCaseStringPastIsize(): undefined {
-	const text: RustString = RustString.withCapacity(18446744073709551615n);
+	const text: RustStringType = RustString.withCapacity(18446744073709551615n);
 	let v!: Arguments;
-	const args: [RustString] = [text] satisfies [RustString];
+	const args: [RustStringType] = [text] satisfies [RustStringType];
 	const args2: Argument[] = [Fmt.arg(args[0], RustString.Display.fmt)] satisfies Argument[];
 	v = Fmt.compose(["", "\n"], args2, [{
 		arg: 0,
@@ -1603,10 +1603,10 @@ export function panicCaseStringPastIsize(): undefined {
 	return;
 }
 export function panicCaseStringReserveOverflows(): undefined {
-	let text: RustString = RustString.from("ab");
-	const string_: Ref<RustString> = ref(() => {
+	let text: RustStringType = RustString.from("ab");
+	const string_: Ref<RustStringType> = ref(() => {
 		return text;
-	}, (value: RustString) => {
+	}, (value: RustStringType) => {
 		text = value;
 	});
 	string_.v = RustString.reserve(string_.v, 18446744073709551615n);
@@ -1682,7 +1682,7 @@ export function panicCaseUnitsReserveOverflows(): undefined {
 	return;
 }
 export function panicCaseDequeReserveOverflows(): undefined {
-	let deque: VecDeque<number> = VecDeque.from([1, 2] satisfies number[], {
+	let deque: VecDequeType<number> = VecDeque.from([1, 2] satisfies number[], {
 		size: 1,
 		align: 1,
 		copy: true,
@@ -1703,7 +1703,7 @@ export function panicCaseDequeReserveOverflows(): undefined {
 	return;
 }
 export function panicCaseHeapPastIsize(): undefined {
-	const heap: BinaryHeap<bigint> = BinaryHeap.withCapacity(18446744073709551615n, U64.PartialOrd, {
+	const heap: BinaryHeapType<bigint> = BinaryHeap.withCapacity(18446744073709551615n, U64.PartialOrd, {
 		size: 8,
 		align: 8,
 		copy: true,
@@ -1730,100 +1730,100 @@ export function panicCaseHeapPastIsize(): undefined {
 	return;
 }
 export const impl0 = {
-	write: (arg0: Partial | Ref<Partial>, arg1: number[] | SliceMut<number>) => {
+	write: (arg0: Partial | Ref<Partial>, arg1: number[] | SliceMut<number>): ResultType<number | bigint, IoError> => {
 		return write(deref(arg0), arg1);
 	},
-	flush: (arg0: Partial | Ref<Partial>) => {
+	flush: (arg0: Partial | Ref<Partial>): ResultType<undefined, IoError> => {
 		return flush(deref(arg0));
 	},
-	writeAll: (writer: Partial, bytes: number[] | SliceMut<number>) => {
+	writeAll: (writer: Partial, bytes: number[] | SliceMut<number>): ResultType<undefined, IoError> => {
 		return Io.defaultWriteAll(impl0, writer, bytes);
 	},
-	writeFmt: (writer: Partial, argumentsValue: Arguments) => {
+	writeFmt: (writer: Partial, argumentsValue: Arguments): ResultType<undefined, IoError> => {
 		return Io.defaultWriteFmt(impl0, writer, argumentsValue);
 	},
-	writeVectored: (writer: Partial, buffers: (number[] | SliceMut<number>)[] | SliceMut<number[] | SliceMut<number>>) => {
+	writeVectored: (writer: Partial, buffers: (number[] | SliceMut<number>)[] | SliceMut<number[] | SliceMut<number>>): ResultType<number | bigint, IoError> => {
 		return Io.defaultWriteVectored(impl0, writer, buffers);
 	},
-	writeAllVectored: (writer: Partial, buffers: (number[] | SliceMut<number>)[] | SliceMut<number[] | SliceMut<number>>) => {
+	writeAllVectored: (writer: Partial, buffers: (number[] | SliceMut<number>)[] | SliceMut<number[] | SliceMut<number>>): ResultType<undefined, IoError> => {
 		return Io.defaultWriteAllVectored(impl0, writer, buffers);
 	},
-	isWriteVectored: (writer: Partial) => {
+	isWriteVectored: (writer: Partial): boolean => {
 		return false;
 	}
 };
 export const impl1 = {
-	write: (arg0: Refusing | Ref<Refusing>, arg1: number[] | SliceMut<number>) => {
+	write: (arg0: Refusing | Ref<Refusing>, arg1: number[] | SliceMut<number>): ResultType<number | bigint, IoError> => {
 		return write2(deref(arg0), arg1);
 	},
-	flush: (arg0: Refusing | Ref<Refusing>) => {
+	flush: (arg0: Refusing | Ref<Refusing>): ResultType<undefined, IoError> => {
 		return flush2(deref(arg0));
 	},
-	writeAll: (writer: Refusing, bytes: number[] | SliceMut<number>) => {
+	writeAll: (writer: Refusing, bytes: number[] | SliceMut<number>): ResultType<undefined, IoError> => {
 		return Io.defaultWriteAll(impl1, writer, bytes);
 	},
-	writeFmt: (writer: Refusing, argumentsValue: Arguments) => {
+	writeFmt: (writer: Refusing, argumentsValue: Arguments): ResultType<undefined, IoError> => {
 		return Io.defaultWriteFmt(impl1, writer, argumentsValue);
 	},
-	writeVectored: (writer: Refusing, buffers: (number[] | SliceMut<number>)[] | SliceMut<number[] | SliceMut<number>>) => {
+	writeVectored: (writer: Refusing, buffers: (number[] | SliceMut<number>)[] | SliceMut<number[] | SliceMut<number>>): ResultType<number | bigint, IoError> => {
 		return Io.defaultWriteVectored(impl1, writer, buffers);
 	},
-	writeAllVectored: (writer: Refusing, buffers: (number[] | SliceMut<number>)[] | SliceMut<number[] | SliceMut<number>>) => {
+	writeAllVectored: (writer: Refusing, buffers: (number[] | SliceMut<number>)[] | SliceMut<number[] | SliceMut<number>>): ResultType<undefined, IoError> => {
 		return Io.defaultWriteAllVectored(impl1, writer, buffers);
 	},
-	isWriteVectored: (writer: Refusing) => {
+	isWriteVectored: (writer: Refusing): boolean => {
 		return false;
 	}
 };
-export const impl2 = { default: () => {
+export const impl2 = { default: (): Pieces => {
 	return default_();
 } };
 export const impl3 = {
-	write: (arg0: Pieces | Ref<Pieces>, arg1: number[] | SliceMut<number>) => {
+	write: (arg0: Pieces | Ref<Pieces>, arg1: number[] | SliceMut<number>): ResultType<number | bigint, IoError> => {
 		return write3(deref(arg0), arg1);
 	},
-	writeAll: (arg0: Pieces | Ref<Pieces>, arg1: number[] | SliceMut<number>) => {
+	writeAll: (arg0: Pieces | Ref<Pieces>, arg1: number[] | SliceMut<number>): ResultType<undefined, IoError> => {
 		return writeAll(deref(arg0), arg1);
 	},
-	flush: (arg0: Pieces | Ref<Pieces>) => {
+	flush: (arg0: Pieces | Ref<Pieces>): ResultType<undefined, IoError> => {
 		return flush3(deref(arg0));
 	},
-	writeFmt: (writer: Pieces, argumentsValue: Arguments) => {
+	writeFmt: (writer: Pieces, argumentsValue: Arguments): ResultType<undefined, IoError> => {
 		return Io.defaultWriteFmt(impl3, writer, argumentsValue);
 	},
-	writeVectored: (writer: Pieces, buffers: (number[] | SliceMut<number>)[] | SliceMut<number[] | SliceMut<number>>) => {
+	writeVectored: (writer: Pieces, buffers: (number[] | SliceMut<number>)[] | SliceMut<number[] | SliceMut<number>>): ResultType<number | bigint, IoError> => {
 		return Io.defaultWriteVectored(impl3, writer, buffers);
 	},
-	writeAllVectored: (writer: Pieces, buffers: (number[] | SliceMut<number>)[] | SliceMut<number[] | SliceMut<number>>) => {
+	writeAllVectored: (writer: Pieces, buffers: (number[] | SliceMut<number>)[] | SliceMut<number[] | SliceMut<number>>): ResultType<undefined, IoError> => {
 		return Io.defaultWriteAllVectored(impl3, writer, buffers);
 	},
-	isWriteVectored: (writer: Pieces) => {
+	isWriteVectored: (writer: Pieces): boolean => {
 		return false;
 	}
 };
-export const impl4 = { fmt: (arg0: Failing, arg1: Formatter) => {
+export const impl4 = { fmt: (arg0: Failing, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt(arg0, arg1);
 } };
 export const impl5 = {
-	write: (arg0: OverCounting | Ref<OverCounting>, arg1: number[] | SliceMut<number>) => {
+	write: (arg0: OverCounting | Ref<OverCounting>, arg1: number[] | SliceMut<number>): ResultType<number | bigint, IoError> => {
 		return write4(deref(arg0), arg1);
 	},
-	flush: (arg0: OverCounting | Ref<OverCounting>) => {
+	flush: (arg0: OverCounting | Ref<OverCounting>): ResultType<undefined, IoError> => {
 		return flush4(deref(arg0));
 	},
-	writeAll: (writer: OverCounting, bytes: number[] | SliceMut<number>) => {
+	writeAll: (writer: OverCounting, bytes: number[] | SliceMut<number>): ResultType<undefined, IoError> => {
 		return Io.defaultWriteAll(impl5, writer, bytes);
 	},
-	writeFmt: (writer: OverCounting, argumentsValue: Arguments) => {
+	writeFmt: (writer: OverCounting, argumentsValue: Arguments): ResultType<undefined, IoError> => {
 		return Io.defaultWriteFmt(impl5, writer, argumentsValue);
 	},
-	writeVectored: (writer: OverCounting, buffers: (number[] | SliceMut<number>)[] | SliceMut<number[] | SliceMut<number>>) => {
+	writeVectored: (writer: OverCounting, buffers: (number[] | SliceMut<number>)[] | SliceMut<number[] | SliceMut<number>>): ResultType<number | bigint, IoError> => {
 		return Io.defaultWriteVectored(impl5, writer, buffers);
 	},
-	writeAllVectored: (writer: OverCounting, buffers: (number[] | SliceMut<number>)[] | SliceMut<number[] | SliceMut<number>>) => {
+	writeAllVectored: (writer: OverCounting, buffers: (number[] | SliceMut<number>)[] | SliceMut<number[] | SliceMut<number>>): ResultType<undefined, IoError> => {
 		return Io.defaultWriteAllVectored(impl5, writer, buffers);
 	},
-	isWriteVectored: (writer: OverCounting) => {
+	isWriteVectored: (writer: OverCounting): boolean => {
 		return false;
 	}
 };

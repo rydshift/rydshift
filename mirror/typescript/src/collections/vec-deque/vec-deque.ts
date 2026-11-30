@@ -6,7 +6,7 @@
 // Rust keeps it in a capacity of `usize::MAX`, which the slices read. A slot no element is in is a
 // hole of the array.
 import { hasElement } from "../../vec/element.ts";
-import type { Option } from "../../option/index.ts";
+import type { Option } from "../../option/option.ts";
 import { some } from "../../option/option.ts";
 import { LITERAL, panic } from "../../lang/panic.ts";
 import type { Location } from "../../lang/location.ts";
@@ -22,7 +22,7 @@ import { of } from "../../iter/sources.ts";
 import type { SortLayout } from "../../slice/sort/layout.ts";
 import { fits, reserveRing } from "../../vec/room.ts";
 import { reservation, type TryReserveError } from "../try-reserve-error/try-reserve-error.ts";
-import type { Result } from "../../result/index.ts";
+import type { Result } from "../../result/result.ts";
 import { DequeIter } from "./iter.ts";
 import {
   type Buffer, bufferOf, capacity as bufferCapacity, type Count, exactCount, growBufferByOne, layoutOf, madeBuffer,

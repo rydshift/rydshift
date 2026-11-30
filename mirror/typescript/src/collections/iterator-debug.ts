@@ -17,7 +17,7 @@ import { Debug as DebugUsize } from "../num/integer/namespaces/usize.ts";
 import { DebugStr } from "../str/records.ts";
 import { DequeDrain } from "./vec-deque/drain.ts";
 import type { Debug } from "../lang/traits.ts";
-import type { Option } from "../option/index.ts";
+import type { Option } from "../option/option.ts";
 import { Debug as DebugOption, some } from "../option/option.ts";
 import { hasElement } from "../vec/element.ts";
 import type { HashDrain } from "./hash-map/drain.ts";

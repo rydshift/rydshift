@@ -2,7 +2,7 @@ import type { Iter as IterClass } from "./iter.ts";
 
 export * as Iter from "./namespaces/iter.ts";
 export * as IterDebug from "./namespaces/iter-debug.ts";
-export type Iter<T> = IterClass<T>;
+export type IterType<T> = IterClass<T>;
 
 export { Peekable, branched, proceed, stop } from "./iter.ts";
 export type { OnceWith, RepeatWith } from "./with.ts";

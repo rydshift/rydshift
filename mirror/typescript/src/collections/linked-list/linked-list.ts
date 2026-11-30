@@ -14,7 +14,7 @@ import {
 } from "../../lang/std-locations.ts";
 import { consumeForEach } from "../../iter/consume.ts";
 import type { PartialEq } from "../../lang/traits.ts";
-import type { Option } from "../../option/index.ts";
+import type { Option } from "../../option/option.ts";
 import { some } from "../../option/option.ts";
 import { dropEach } from "../../vec/element.ts";
 

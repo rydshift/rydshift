@@ -1,15 +1,15 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
 import { U8, U32, RustString, Fmt, print, Vec, panicArguments, Option, RefRecord, deref, Never, Discriminant, Iter, Location } from "@rydshift/mirror";
-import type { Arguments, Argument, Ref, Peekable, ArrayIter } from "@rydshift/mirror";
+import type { OptionType, Arguments, Argument, Ref, RustStringType, Peekable, ArrayIter, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/testground/src/peeked_mut.rs", 26, 9);
 const panicSite1 = Location.at("tooling/testground/src/peeked_mut.rs", 18, 5);
 export type Tracked = {};
-export function next(self: Tracked, caller0: Location): Option<number> {
+export function next(self: Tracked, caller0: LocationType): OptionType<number> {
 	let v!: Arguments;
-	const args: [Location] = [caller0] satisfies [Location];
+	const args: [LocationType] = [caller0] satisfies [LocationType];
 	const args2: Argument[] = [Fmt.arg(args[0], RustString.unspecialized(Location.Display).fmt)] satisfies Argument[];
 	v = Fmt.compose(["next called at ", ""], args2, [{
 		arg: 0,
@@ -32,12 +32,12 @@ export function main(): undefined {
 		3
 	] satisfies number[], void 0, "positional"));
 	let first!: Ref<number>;
-	let patternValue: Option<Ref<number>> = Iter.peekMut(items);
+	let patternValue: OptionType<Ref<number>> = Iter.peekMut(items);
 	if (true && patternValue !== null && (first = patternValue, true)) {
 		first.v = U32.mul(first.v, 10, panicSite0);
 	}
 	let v!: Arguments;
-	const args: [Option<number>] = [Iter.next(items)] satisfies [Option<number>];
+	const args: [OptionType<number>] = [Iter.next(items)] satisfies [OptionType<number>];
 	const args2: Argument[] = [Fmt.arg(args[0], Option.Debug(U32.Debug).fmt)] satisfies Argument[];
 	v = Fmt.compose(["", "\n"], args2, [{
 		arg: 0,
@@ -52,9 +52,9 @@ export function main(): undefined {
 	}]);
 	print(v);
 	let v2!: Arguments;
-	const args3: [Option<number>] = [Option.map(Iter.peekMut(items), (value: Ref<number>): number => {
+	const args3: [OptionType<number>] = [Option.map(Iter.peekMut(items), (value: Ref<number>): number => {
 		return value.v;
-	})] satisfies [Option<number>];
+	})] satisfies [OptionType<number>];
 	const args4: Argument[] = [Fmt.arg(args3[0], Option.Debug(U32.Debug).fmt)] satisfies Argument[];
 	v2 = Fmt.compose(["", "\n"], args4, [{
 		arg: 0,
@@ -93,7 +93,7 @@ export function main(): undefined {
 	print(v3);
 	let empty: Peekable<number> = Iter.peekable(Iter.empty<number>() satisfies ArrayIter<number>);
 	let v4!: Arguments;
-	const args7: [Option<Ref<number>>] = [Iter.peekMut(empty)] satisfies [Option<Ref<number>>];
+	const args7: [OptionType<Ref<number>>] = [Iter.peekMut(empty)] satisfies [OptionType<Ref<number>>];
 	const args8: Argument[] = [Fmt.arg(args7[0], Option.Debug(RefRecord.fmt(U32.Debug)).fmt)] satisfies Argument[];
 	v4 = Fmt.compose(["", "\n"], args8, [{
 		arg: 0,
@@ -107,7 +107,7 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v4);
-	let words: Peekable<RustString> = Iter.peekable(Vec.intoIter<RustString>(Vec.made([RustString.from("a"), RustString.from("b")] satisfies RustString[], {
+	let words: Peekable<RustStringType> = Iter.peekable(Vec.intoIter<RustStringType>(Vec.made([RustString.from("a"), RustString.from("b")] satisfies RustStringType[], {
 		size: 24,
 		align: 8,
 		niche: {
@@ -122,14 +122,14 @@ export function main(): undefined {
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	})));
-	let word!: Ref<RustString>;
-	let patternValue2: Option<Ref<RustString>> = Iter.peekMut(words);
+	let word!: Ref<RustStringType>;
+	let patternValue2: OptionType<Ref<RustStringType>> = Iter.peekMut(words);
 	if (true && patternValue2 !== null && (word = patternValue2, true)) {
-		const string_: Ref<RustString> = word;
+		const string_: Ref<RustStringType> = word;
 		string_.v = RustString.push(string_.v, "!");
 	}
 	let v5!: Arguments;
-	const args9: [RustString[]] = [Iter.collectVec(words, void 0, {
+	const args9: [RustStringType[]] = [Iter.collectVec(words, void 0, {
 		size: 24,
 		align: 8,
 		niche: {
@@ -143,7 +143,7 @@ export function main(): undefined {
 		name: "alloc::string::String",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	})] satisfies [RustString[]];
+	})] satisfies [RustStringType[]];
 	const args10: Argument[] = [Fmt.arg(args9[0], Vec.Debug(RustString.Debug).fmt)] satisfies Argument[];
 	v5 = Fmt.compose(["", "\n"], args10, [{
 		arg: 0,
@@ -160,11 +160,11 @@ export function main(): undefined {
 	return;
 }
 export function panicCasePeekMutReachesNext(): undefined {
-	const _answer: boolean = Option.isSome(Iter.peekMut(Iter.peekable(Iter.fromRecordHybrid({} satisfies Tracked, { next: (iterator: Tracked, caller0?: Location) => {
+	const _answer: boolean = Option.isSome(Iter.peekMut(Iter.peekable(Iter.fromRecordHybrid({} satisfies Tracked, { next: (iterator: Tracked, caller0?: LocationType) => {
 		return next(iterator, caller0 ?? panicSite1);
 	} }))));
 	return;
 }
-export const impl0 = { next: (arg0: Tracked | Ref<Tracked>, caller0?: Location) => {
+export const impl0 = { next: (arg0: Tracked | Ref<Tracked>, caller0?: LocationType): OptionType<number> => {
 	return next(deref(arg0), caller0 ?? panicSite1);
 } };

@@ -3,7 +3,7 @@ source: tooling/cli/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
 import { U8, U32, U64, Usize, IntegerCrossing, Bool, Fmt, Closure, print, Island, Vec, unwinding, continued, continueUnwinding, Option, Tuple, Range, Discriminant, HashMap, HashSet, Iter, Location, RandomState } from "@rydshift/mirror";
-import type { Result, Arguments, Argument, Formatter, FmtError, Entry, Hasher, HashDrain, Remade } from "@rydshift/mirror";
+import type { OptionType, ResultType, Arguments, Argument, RangeType, FormatterType, FmtErrorType, HashMapType, HashSetType, EntryType, HasherType, RandomStateType, HashDrain, Remade, LocationType } from "@rydshift/mirror";
 import { reset, panicAfter, hashed, impl17, impl19, drop_3, counted, tagged, drop_4, measured } from "./hash_tables.ts";
 import type { Counted, Value } from "./hash_tables.ts";
 const stdSite0 = Location.librarySite("library/core/src/clone.rs", 236, 5);
@@ -17,17 +17,17 @@ function dropGlue0(value: Counted): void {
 function dropGlue1(value: Value): void {
 	drop_4(value);
 }
-function dropGlue2(value: Option<Value>): void {
+function dropGlue2(value: OptionType<Value>): void {
 	if (value !== null) {
 		dropGlue1(value);
 	}
 }
-function dropGlue3(value: Entry<Counted, Value>): void {
+function dropGlue3(value: EntryType<Counted, Value>): void {
 	HashMap.dropVacant(value, (key: Counted): void => {
 		dropGlue0(key);
 	});
 }
-function dropGlue4(value: HashMap<Counted, Value, RandomState>): void {
+function dropGlue4(value: HashMapType<Counted, Value, RandomStateType>): void {
 	for (const entry of value) {
 		let failure!: unknown;
 		try {
@@ -64,7 +64,7 @@ function dropGlue5(value: [Counted, Value]): void {
 type Tiny = {
 	0: number;
 };
-export function fmt(self: Tiny, f: Formatter): Result<undefined, FmtError> {
+export function fmt(self: Tiny, f: FormatterType): ResultType<undefined, FmtErrorType> {
 	return Fmt.debugTupleFieldsFinish(f, "Tiny", [self[0]], [U8.Debug]);
 }
 export function assertFieldsAreEq(self: Tiny): undefined {
@@ -73,14 +73,14 @@ export function assertFieldsAreEq(self: Tiny): undefined {
 export function eq(self: Tiny, other: Tiny): boolean {
 	return self[0] === other[0];
 }
-export function hash<H>(self: Tiny, state: Hasher, drop0?: (value: Hasher) => void): undefined {
+export function hash<H>(self: Tiny, state: HasherType, drop0?: (value: HasherType) => void): undefined {
 	hashed();
 	U8.Hash.hash(self[0], state);
 	return;
 }
 function growth(): undefined {
 	reset();
-	let map: HashMap<Counted, Value, RandomState> = HashMap.new(impl19, {
+	let map: HashMapType<Counted, Value, RandomStateType> = HashMap.new(impl19, {
 		...impl17,
 		isEq: true
 	}, {
@@ -91,15 +91,15 @@ function growth(): undefined {
 		name: "(testground::hash_tables::Counted, testground::hash_tables::Value)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	}, HashMap.WIDE) satisfies HashMap<Counted, Value, RandomState>;
+	}, HashMap.WIDE) satisfies HashMapType<Counted, Value, RandomStateType>;
 	{
 		let unwound29 = false;
 		try {
 			measured<{
-				"call"(caller0?: Location, traitCaller?: Location): undefined;
+				"call"(caller0?: LocationType, traitCaller?: LocationType): undefined;
 			}["call"]>("inserts", (): undefined => {
 				return Iter.forEach(Range.new<bigint>(0n, 100n), (key: bigint): undefined => {
-					const s: HashMap<Counted, Value, RandomState> = map;
+					const s: HashMapType<Counted, Value, RandomStateType> = map;
 					const held: Counted = tagged(key, 0);
 					let s2!: Value;
 					let live = true;
@@ -132,10 +132,10 @@ function growth(): undefined {
 				});
 			});
 			measured<{
-				"call"(caller0?: Location, traitCaller?: Location): undefined;
+				"call"(caller0?: LocationType, traitCaller?: LocationType): undefined;
 			}["call"]>("repeats", (): undefined => {
 				return Iter.forEach(Range.new<bigint>(0n, 20n), (key2: bigint): undefined => {
-					const s3: HashMap<Counted, Value, RandomState> = map;
+					const s3: HashMapType<Counted, Value, RandomStateType> = map;
 					const held2: Counted = tagged(key2, 0);
 					let s4!: Value;
 					let live2 = true;
@@ -168,20 +168,20 @@ function growth(): undefined {
 				});
 			});
 			const make2 = (): Remade<{
-				"call"(caller0?: Location, traitCaller?: Location): undefined;
+				"call"(caller0?: LocationType, traitCaller?: LocationType): undefined;
 			}["call"]> => {
 				return Closure.remade((): undefined => {
 					let v!: Arguments;
-					const s6: Range<bigint> = Range.new<bigint>(0n, 150n);
+					const s6: RangeType<bigint> = Range.new<bigint>(0n, 150n);
 					const make = (): Remade<{
-						"call"(arg0: bigint, caller0?: Location, traitCaller?: Location): boolean;
+						"call"(arg0: bigint, caller0?: LocationType, traitCaller?: LocationType): boolean;
 					}["call"]> => {
 						return Closure.remade((key3: bigint): boolean => {
 							let tmp!: Counted | undefined;
 							{
 								let unwound3 = false;
 								try {
-									const s5: HashMap<Counted, Value, RandomState> = map;
+									const s5: HashMapType<Counted, Value, RandomStateType> = map;
 									const t: Counted = counted(key3);
 									tmp = t;
 									return HashMap.containsKeyBorrowed(s5, t, { borrow: (value: Counted) => {
@@ -207,7 +207,7 @@ function growth(): undefined {
 								}
 							}
 						}, (): Remade<{
-							"call"(arg0: bigint, caller0?: Location, traitCaller?: Location): boolean;
+							"call"(arg0: bigint, caller0?: LocationType, traitCaller?: LocationType): boolean;
 						}["call"]> => {
 							const made: [] = Tuple.Clone<[]>([], [], Location.stdAt(stdSite0)).clone([]);
 							return make();
@@ -229,21 +229,21 @@ function growth(): undefined {
 					print(v);
 					return;
 				}, (): Remade<{
-					"call"(caller0?: Location, traitCaller?: Location): undefined;
+					"call"(caller0?: LocationType, traitCaller?: LocationType): undefined;
 				}["call"]> => {
 					const made2: [] = Tuple.Clone<[]>([], [], Location.stdAt(stdSite0)).clone([]);
 					return make2();
 				});
 			};
 			measured<Remade<{
-				"call"(caller0?: Location, traitCaller?: Location): undefined;
+				"call"(caller0?: LocationType, traitCaller?: LocationType): undefined;
 			}["call"]>>("gets", make2());
 			measured<{
-				"call"(caller0?: Location, traitCaller?: Location): undefined;
+				"call"(caller0?: LocationType, traitCaller?: LocationType): undefined;
 			}["call"]>("entries", (): undefined => {
 				loop: for (const item of Range.new<bigint>(200n, 260n)) {
 					const key4: bigint = item;
-					const held3: Entry<Counted, Value> = HashMap.entry(map, counted(key4), {
+					const held3: EntryType<Counted, Value> = HashMap.entry(map, counted(key4), {
 						key: dropGlue0,
 						value: dropGlue1
 					});
@@ -275,14 +275,14 @@ function growth(): undefined {
 				return;
 			});
 			measured<{
-				"call"(caller0?: Location, traitCaller?: Location): undefined;
+				"call"(caller0?: LocationType, traitCaller?: LocationType): undefined;
 			}["call"]>("removals", (): undefined => {
 				return Iter.forEach(Range.new<bigint>(0n, 40n), (key5: bigint): undefined => {
 					let tmp2!: Counted | undefined;
 					{
 						let unwound5 = false;
 						try {
-							const s8: HashMap<Counted, Value, RandomState> = map;
+							const s8: HashMapType<Counted, Value, RandomStateType> = map;
 							const t2: Counted = counted(key5);
 							tmp2 = t2;
 							dropGlue2(HashMap.removeBorrowed(s8, t2, { borrow: (value: Counted) => {
@@ -314,9 +314,9 @@ function growth(): undefined {
 				});
 			});
 			measured<{
-				"call"(caller0?: Location, traitCaller?: Location): undefined;
+				"call"(caller0?: LocationType, traitCaller?: LocationType): undefined;
 			}["call"]>("small refill", (): undefined => {
-				let refilled: HashMap<Counted, Value, RandomState> = HashMap.new(impl19, {
+				let refilled: HashMapType<Counted, Value, RandomStateType> = HashMap.new(impl19, {
 					...impl17,
 					isEq: true
 				}, {
@@ -327,12 +327,12 @@ function growth(): undefined {
 					name: "(testground::hash_tables::Counted, testground::hash_tables::Value)",
 					identity: "[identity]",
 					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-				}, HashMap.WIDE) satisfies HashMap<Counted, Value, RandomState>;
+				}, HashMap.WIDE) satisfies HashMapType<Counted, Value, RandomStateType>;
 				{
 					let unwound9 = false;
 					try {
 						Iter.forEach(Range.new<bigint>(0n, 12n), (key6: bigint): undefined => {
-							const s9: HashMap<Counted, Value, RandomState> = refilled;
+							const s9: HashMapType<Counted, Value, RandomStateType> = refilled;
 							const held4: Counted = counted(key6);
 							let s10!: Value;
 							let live4 = true;
@@ -368,7 +368,7 @@ function growth(): undefined {
 							{
 								let unwound7 = false;
 								try {
-									const s11: HashMap<Counted, Value, RandomState> = refilled;
+									const s11: HashMapType<Counted, Value, RandomStateType> = refilled;
 									const t3: Counted = counted(key7);
 									tmp3 = t3;
 									dropGlue2(HashMap.removeBorrowed(s11, t3, { borrow: (value: Counted) => {
@@ -399,7 +399,7 @@ function growth(): undefined {
 							}
 						});
 						Iter.forEach(Range.new<bigint>(20n, 40n), (key8: bigint): undefined => {
-							const s12: HashMap<Counted, Value, RandomState> = refilled;
+							const s12: HashMapType<Counted, Value, RandomStateType> = refilled;
 							const held5: Counted = counted(key8);
 							let s13!: Value;
 							let live5 = true;
@@ -460,9 +460,9 @@ function growth(): undefined {
 				}
 			});
 			measured<{
-				"call"(caller0?: Location, traitCaller?: Location): undefined;
+				"call"(caller0?: LocationType, traitCaller?: LocationType): undefined;
 			}["call"]>("drain and grow", (): undefined => {
-				let copy: HashMap<Counted, Value, RandomState> = HashMap.new(impl19, {
+				let copy: HashMapType<Counted, Value, RandomStateType> = HashMap.new(impl19, {
 					...impl17,
 					isEq: true
 				}, {
@@ -473,11 +473,11 @@ function growth(): undefined {
 					name: "(testground::hash_tables::Counted, testground::hash_tables::Value)",
 					identity: "[identity]",
 					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-				}, HashMap.WIDE) satisfies HashMap<Counted, Value, RandomState>;
+				}, HashMap.WIDE) satisfies HashMapType<Counted, Value, RandomStateType>;
 				{
 					let unwound12 = false;
 					try {
-						const s15: HashMap<Counted, Value, RandomState> = copy;
+						const s15: HashMapType<Counted, Value, RandomStateType> = copy;
 						const held6: HashDrain<[Counted, Value]> = HashMap.drain(map, dropGlue5);
 						let s14!: number;
 						let live6 = true;
@@ -507,7 +507,7 @@ function growth(): undefined {
 							value: dropGlue1
 						});
 						Iter.forEach(Range.new<bigint>(300n, 340n), (key9: bigint): undefined => {
-							const s16: HashMap<Counted, Value, RandomState> = copy;
+							const s16: HashMapType<Counted, Value, RandomStateType> = copy;
 							const held7: Counted = counted(key9);
 							let s17!: Value;
 							let live7 = true;
@@ -582,9 +582,9 @@ function growth(): undefined {
 				}
 			});
 			measured<{
-				"call"(caller0?: Location, traitCaller?: Location): undefined;
+				"call"(caller0?: LocationType, traitCaller?: LocationType): undefined;
 			}["call"]>("with capacity", (): undefined => {
-				let sized: HashMap<Counted, Value, RandomState> = HashMap.withCapacity(50, impl19, {
+				let sized: HashMapType<Counted, Value, RandomStateType> = HashMap.withCapacity(50, impl19, {
 					...impl17,
 					isEq: true
 				}, {
@@ -600,7 +600,7 @@ function growth(): undefined {
 					let unwound14 = false;
 					try {
 						Iter.forEach(Range.new<bigint>(0n, 60n), (key10: bigint): undefined => {
-							const s18: HashMap<Counted, Value, RandomState> = sized;
+							const s18: HashMapType<Counted, Value, RandomStateType> = sized;
 							const held8: Counted = counted(key10);
 							let s19!: Value;
 							let live8 = true;
@@ -646,9 +646,9 @@ function growth(): undefined {
 				}
 			});
 			measured<{
-				"call"(caller0?: Location, traitCaller?: Location): undefined;
+				"call"(caller0?: LocationType, traitCaller?: LocationType): undefined;
 			}["call"]>("collected", (): undefined => {
-				const built: HashMap<Counted, Value, RandomState> = Iter.collectHashMap(Iter.map(Range.new<bigint>(0n, 70n), (key11: bigint): [Counted, Value] => {
+				const built: HashMapType<Counted, Value, RandomStateType> = Iter.collectHashMap(Iter.map(Range.new<bigint>(0n, 70n), (key11: bigint): [Counted, Value] => {
 					const held9: Counted = counted(U64.rem(key11, 50n, panicSite1));
 					let s20!: Value;
 					let live9 = true;
@@ -722,9 +722,9 @@ function growth(): undefined {
 				}
 			});
 			measured<{
-				"call"(caller0?: Location, traitCaller?: Location): undefined;
+				"call"(caller0?: LocationType, traitCaller?: LocationType): undefined;
 			}["call"]>("small entries", (): undefined => {
-				const tiny: HashSet<Tiny, RandomState> = Iter.collectHashSet(Iter.map(Range.new<number>(0, 40), pointed$[crate]_269236), impl4, {
+				const tiny: HashSetType<Tiny, RandomStateType> = Iter.collectHashSet(Iter.map(Range.new<number>(0, 40), pointed$[crate]_269236), impl4, {
 					...impl3,
 					isEq: true
 				}, RandomState.Default, RandomState.BuildHasher, {
@@ -754,9 +754,9 @@ function growth(): undefined {
 				return;
 			});
 			measured<{
-				"call"(caller0?: Location, traitCaller?: Location): undefined;
+				"call"(caller0?: LocationType, traitCaller?: LocationType): undefined;
 			}["call"]>("sets", (): undefined => {
-				const left: HashSet<Tiny, RandomState> = Iter.collectHashSet(Iter.map(Range.new<number>(20, 30), pointed$[crate]_269273), impl4, {
+				const left: HashSetType<Tiny, RandomStateType> = Iter.collectHashSet(Iter.map(Range.new<number>(20, 30), pointed$[crate]_269273), impl4, {
 					...impl3,
 					isEq: true
 				}, RandomState.Default, RandomState.BuildHasher, {
@@ -768,7 +768,7 @@ function growth(): undefined {
 					identity: "[identity]",
 					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 				}, HashMap.WIDE);
-				const right: HashSet<Tiny, RandomState> = Iter.collectHashSet(Iter.map(Range.new<number>(0, 60), pointed$[crate]_269280), impl4, {
+				const right: HashSetType<Tiny, RandomStateType> = Iter.collectHashSet(Iter.map(Range.new<number>(0, 60), pointed$[crate]_269280), impl4, {
 					...impl3,
 					isEq: true
 				}, RandomState.Default, RandomState.BuildHasher, {
@@ -780,7 +780,7 @@ function growth(): undefined {
 					identity: "[identity]",
 					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 				}, HashMap.WIDE);
-				const apart: HashSet<Tiny, RandomState> = Iter.collectHashSet(Iter.map(Range.new<number>(100, 110), pointed$[crate]_269287), impl4, {
+				const apart: HashSetType<Tiny, RandomStateType> = Iter.collectHashSet(Iter.map(Range.new<number>(100, 110), pointed$[crate]_269287), impl4, {
 					...impl3,
 					isEq: true
 				}, RandomState.Default, RandomState.BuildHasher, {
@@ -860,7 +860,7 @@ function growth(): undefined {
 				print(v6);
 				return;
 			});
-			let small: HashMap<Counted, Value, RandomState> = HashMap.new(impl19, {
+			let small: HashMapType<Counted, Value, RandomStateType> = HashMap.new(impl19, {
 				...impl17,
 				isEq: true
 			}, {
@@ -871,15 +871,15 @@ function growth(): undefined {
 				name: "(testground::hash_tables::Counted, testground::hash_tables::Value)",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-			}, HashMap.WIDE) satisfies HashMap<Counted, Value, RandomState>;
+			}, HashMap.WIDE) satisfies HashMapType<Counted, Value, RandomStateType>;
 			{
 				let unwound28 = false;
 				try {
-					let tmp4!: Option<Value> | undefined;
+					let tmp4!: OptionType<Value> | undefined;
 					{
 						let unwound18 = false;
 						try {
-							const s21: HashMap<Counted, Value, RandomState> = small;
+							const s21: HashMapType<Counted, Value, RandomStateType> = small;
 							const held10: Counted = tagged(1n, 1001);
 							let s22!: Value;
 							let live10 = true;
@@ -904,7 +904,7 @@ function growth(): undefined {
 									}
 								}
 							}
-							const t4: Option<Value> = HashMap.insert(s21, held10, s22, {
+							const t4: OptionType<Value> = HashMap.insert(s21, held10, s22, {
 								key: dropGlue0,
 								value: dropGlue1
 							});
@@ -925,11 +925,11 @@ function growth(): undefined {
 							}
 						}
 					}
-					let tmp5!: Option<Value> | undefined;
+					let tmp5!: OptionType<Value> | undefined;
 					{
 						let unwound20 = false;
 						try {
-							const s23: HashMap<Counted, Value, RandomState> = small;
+							const s23: HashMapType<Counted, Value, RandomStateType> = small;
 							const held11: Counted = tagged(2n, 1002);
 							let s24!: Value;
 							let live11 = true;
@@ -954,7 +954,7 @@ function growth(): undefined {
 									}
 								}
 							}
-							const t5: Option<Value> = HashMap.insert(s23, held11, s24, {
+							const t5: OptionType<Value> = HashMap.insert(s23, held11, s24, {
 								key: dropGlue0,
 								value: dropGlue1
 							});
@@ -976,7 +976,7 @@ function growth(): undefined {
 						}
 					}
 					let v7!: Arguments;
-					const held12: Entry<Counted, Value> = HashMap.entry(small, tagged(1n, 1003), {
+					const held12: EntryType<Counted, Value> = HashMap.entry(small, tagged(1n, 1003), {
 						key: dropGlue0,
 						value: dropGlue1
 					});
@@ -1018,7 +1018,7 @@ function growth(): undefined {
 					}]);
 					print(v7);
 					let v8!: Arguments;
-					const s26: HashMap<Counted, Value, RandomState> = small;
+					const s26: HashMapType<Counted, Value, RandomStateType> = small;
 					const held13: Counted = tagged(2n, 1005);
 					let s27!: Value;
 					let live13 = true;
@@ -1043,12 +1043,12 @@ function growth(): undefined {
 							}
 						}
 					}
-					const held14: Option<Value> = HashMap.insert(s26, held13, s27, {
+					const held14: OptionType<Value> = HashMap.insert(s26, held13, s27, {
 						key: dropGlue0,
 						value: dropGlue1
 					});
 					let s28!: {
-						"call"(arg0: Value, caller0?: Location, traitCaller?: Location): number;
+						"call"(arg0: Value, caller0?: LocationType, traitCaller?: LocationType): number;
 					}["call"];
 					let live14 = true;
 					{
@@ -1089,7 +1089,7 @@ function growth(): undefined {
 							}
 						}
 					}
-					const args15: [Option<number>] = [Option.map(held14, s28)] satisfies [Option<number>];
+					const args15: [OptionType<number>] = [Option.map(held14, s28)] satisfies [OptionType<number>];
 					const args16: Argument[] = [Fmt.arg(args15[0], Option.Debug(U32.Debug).fmt)] satisfies Argument[];
 					v8 = Fmt.compose(["insert ", "\n"], args16, [{
 						arg: 0,
@@ -1108,10 +1108,10 @@ function growth(): undefined {
 						let unwound27 = false;
 						try {
 							let v9!: Arguments;
-							const s29: HashMap<Counted, Value, RandomState> = small;
+							const s29: HashMapType<Counted, Value, RandomStateType> = small;
 							const t6: Counted = counted(1n);
 							tmp6 = t6;
-							const held15: Option<Value> = HashMap.removeBorrowed(s29, t6, { borrow: (value: Counted) => {
+							const held15: OptionType<Value> = HashMap.removeBorrowed(s29, t6, { borrow: (value: Counted) => {
 								return value;
 							} }, impl19, {
 								...impl17,
@@ -1121,7 +1121,7 @@ function growth(): undefined {
 								value: dropGlue1
 							});
 							let s30!: {
-								"call"(arg0: Value, caller0?: Location, traitCaller?: Location): number;
+								"call"(arg0: Value, caller0?: LocationType, traitCaller?: LocationType): number;
 							}["call"];
 							let live15 = true;
 							{
@@ -1162,7 +1162,7 @@ function growth(): undefined {
 									}
 								}
 							}
-							const args17: [Option<number>] = [Option.map(held15, s30)] satisfies [Option<number>];
+							const args17: [OptionType<number>] = [Option.map(held15, s30)] satisfies [OptionType<number>];
 							const args18: Argument[] = [Fmt.arg(args17[0], Option.Debug(U32.Debug).fmt)] satisfies Argument[];
 							v9 = Fmt.compose(["removed ", "\n"], args18, [{
 								arg: 0,
@@ -1259,7 +1259,7 @@ export function main(): undefined {
 }
 export function panicCaseInsertHash(): undefined {
 	reset();
-	let map: HashMap<Counted, Value, RandomState> = HashMap.new(impl19, {
+	let map: HashMapType<Counted, Value, RandomStateType> = HashMap.new(impl19, {
 		...impl17,
 		isEq: true
 	}, {
@@ -1270,15 +1270,15 @@ export function panicCaseInsertHash(): undefined {
 		name: "(testground::hash_tables::Counted, testground::hash_tables::Value)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	}, HashMap.WIDE) satisfies HashMap<Counted, Value, RandomState>;
+	}, HashMap.WIDE) satisfies HashMapType<Counted, Value, RandomStateType>;
 	{
 		let unwound5 = false;
 		try {
-			let tmp!: Option<Value> | undefined;
+			let tmp!: OptionType<Value> | undefined;
 			{
 				let unwound2 = false;
 				try {
-					const s: HashMap<Counted, Value, RandomState> = map;
+					const s: HashMapType<Counted, Value, RandomStateType> = map;
 					const held: Counted = tagged(1n, 1001);
 					let s2!: Value;
 					let live = true;
@@ -1303,7 +1303,7 @@ export function panicCaseInsertHash(): undefined {
 							}
 						}
 					}
-					const t: Option<Value> = HashMap.insert(s, held, s2, {
+					const t: OptionType<Value> = HashMap.insert(s, held, s2, {
 						key: dropGlue0,
 						value: dropGlue1
 					});
@@ -1325,11 +1325,11 @@ export function panicCaseInsertHash(): undefined {
 				}
 			}
 			panicAfter(1);
-			let tmp2!: Option<Value> | undefined;
+			let tmp2!: OptionType<Value> | undefined;
 			{
 				let unwound4 = false;
 				try {
-					const s3: HashMap<Counted, Value, RandomState> = map;
+					const s3: HashMapType<Counted, Value, RandomStateType> = map;
 					const held2: Counted = tagged(7n, 1500);
 					let s4!: Value;
 					let live2 = true;
@@ -1354,7 +1354,7 @@ export function panicCaseInsertHash(): undefined {
 							}
 						}
 					}
-					const t2: Option<Value> = HashMap.insert(s3, held2, s4, {
+					const t2: OptionType<Value> = HashMap.insert(s3, held2, s4, {
 						key: dropGlue0,
 						value: dropGlue1
 					});
@@ -1391,7 +1391,7 @@ export function panicCaseInsertHash(): undefined {
 }
 export function panicCaseGrowthHash(): undefined {
 	reset();
-	let map: HashMap<Counted, Value, RandomState> = HashMap.new(impl19, {
+	let map: HashMapType<Counted, Value, RandomStateType> = HashMap.new(impl19, {
 		...impl17,
 		isEq: true
 	}, {
@@ -1402,17 +1402,17 @@ export function panicCaseGrowthHash(): undefined {
 		name: "(testground::hash_tables::Counted, testground::hash_tables::Value)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	}, HashMap.WIDE) satisfies HashMap<Counted, Value, RandomState>;
+	}, HashMap.WIDE) satisfies HashMapType<Counted, Value, RandomStateType>;
 	{
 		let unwound5 = false;
 		try {
 			loop: for (const item of Range.new<bigint>(0n, 3n)) {
 				const key: bigint = item;
-				let tmp!: Option<Value> | undefined;
+				let tmp!: OptionType<Value> | undefined;
 				{
 					let unwound2 = false;
 					try {
-						const s: HashMap<Counted, Value, RandomState> = map;
+						const s: HashMapType<Counted, Value, RandomStateType> = map;
 						const held: Counted = counted(key);
 						let s2!: Value;
 						let live = true;
@@ -1437,7 +1437,7 @@ export function panicCaseGrowthHash(): undefined {
 								}
 							}
 						}
-						const t: Option<Value> = HashMap.insert(s, held, s2, {
+						const t: OptionType<Value> = HashMap.insert(s, held, s2, {
 							key: dropGlue0,
 							value: dropGlue1
 						});
@@ -1460,11 +1460,11 @@ export function panicCaseGrowthHash(): undefined {
 				}
 			}
 			panicAfter(2);
-			let tmp2!: Option<Value> | undefined;
+			let tmp2!: OptionType<Value> | undefined;
 			{
 				let unwound4 = false;
 				try {
-					const s3: HashMap<Counted, Value, RandomState> = map;
+					const s3: HashMapType<Counted, Value, RandomStateType> = map;
 					const held2: Counted = tagged(9n, 1009);
 					let s4!: Value;
 					let live2 = true;
@@ -1489,7 +1489,7 @@ export function panicCaseGrowthHash(): undefined {
 							}
 						}
 					}
-					const t2: Option<Value> = HashMap.insert(s3, held2, s4, {
+					const t2: OptionType<Value> = HashMap.insert(s3, held2, s4, {
 						key: dropGlue0,
 						value: dropGlue1
 					});
@@ -1524,35 +1524,35 @@ export function panicCaseGrowthHash(): undefined {
 		}
 	}
 }
-export const impl0 = { fmt: (arg0: Tiny, arg1: Formatter) => {
+export const impl0 = { fmt: (arg0: Tiny, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt(arg0, arg1);
 } };
-export const impl3 = { eq: (arg0: Tiny, arg1: Tiny, _at?: Location) => {
+export const impl3 = { eq: (arg0: Tiny, arg1: Tiny, _at?: LocationType): boolean => {
 	return eq(arg0, arg1);
 } };
-export const impl4 = { hash: <H>(arg0: Tiny, arg1: Hasher, drop0?: (value: Hasher) => void): undefined => {
+export const impl4 = { hash: <H>(arg0: Tiny, arg1: HasherType, drop0?: (value: HasherType) => void): undefined => {
 	return hash(arg0, arg1, drop0);
 } };
 const pointed$[crate]_269236: {
-	"call"(arg0: number, caller0?: Location, traitCaller?: Location): Tiny;
+	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): Tiny;
 }["call"] = (argument0: number) => {
 	return { 0: argument0 };
 };
 Island.registerValue("[crate]:269236", pointed$[crate]_269236);
 const pointed$[crate]_269273: {
-	"call"(arg0: number, caller0?: Location, traitCaller?: Location): Tiny;
+	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): Tiny;
 }["call"] = (argument0: number) => {
 	return { 0: argument0 };
 };
 Island.registerValue("[crate]:269273", pointed$[crate]_269273);
 const pointed$[crate]_269280: {
-	"call"(arg0: number, caller0?: Location, traitCaller?: Location): Tiny;
+	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): Tiny;
 }["call"] = (argument0: number) => {
 	return { 0: argument0 };
 };
 Island.registerValue("[crate]:269280", pointed$[crate]_269280);
 const pointed$[crate]_269287: {
-	"call"(arg0: number, caller0?: Location, traitCaller?: Location): Tiny;
+	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): Tiny;
 }["call"] = (argument0: number) => {
 	return { 0: argument0 };
 };

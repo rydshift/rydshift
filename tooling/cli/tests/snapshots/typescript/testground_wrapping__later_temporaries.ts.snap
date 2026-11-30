@@ -1,9 +1,9 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./testground_wrapping.std-locations.ts";
 import { Usize, IntegerCrossing, Str, Fmt, print, some, panicLiteral, unwinding, Option } from "@rydshift/mirror";
-import type { Arguments, Argument } from "@rydshift/mirror";
+import type { OptionType, Arguments, Argument } from "@rydshift/mirror";
 function dropGlue0(value: Noisy): void {
 	drop(value);
 }
@@ -171,7 +171,7 @@ export function main(): undefined {
 			let length!: number | bigint;
 			const t2: Noisy = make("scrutinee");
 			tmp2 = t2;
-			let patternValue: Option<number | bigint> = Option.filter(some(Noisy.len(t2)), (length2: number | bigint): boolean => {
+			let patternValue: OptionType<number | bigint> = Option.filter(some(Noisy.len(t2)), (length2: number | bigint): boolean => {
 				return length2 > 100;
 			});
 			if (true && patternValue !== null && (length = patternValue, true)) {

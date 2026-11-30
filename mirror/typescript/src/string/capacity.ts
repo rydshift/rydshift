@@ -2,7 +2,7 @@ import type { Count } from "../vec/capacity.ts";
 import { amortizedByteCapacity, checkedByteCapacity, exactByteCapacity, triedBuffer } from "../vec/capacity.ts";
 import type { Ref } from "../lang/ref.ts";
 import { reservation, type TryReserveError } from "../collections/try-reserve-error/try-reserve-error.ts";
-import type { Result } from "../result/index.ts";
+import type { Result } from "../result/result.ts";
 import { RustString } from "./rust-string.ts";
 
 export function withCapacityValue(capacityValue: Count): number {

@@ -5,7 +5,7 @@ import { failed, writeStrFormatter } from "../fmt/fmt.ts";
 import { Iter } from "../iter/iter.ts";
 import type { Clone, Debug, PartialEq } from "../lang/traits.ts";
 import { Debug as DebugU8 } from "../num/integer/namespaces/u8.ts";
-import type { Option } from "../option/index.ts";
+import type { Option } from "../option/option.ts";
 import { some } from "../option/option.ts";
 import { escapeCharDebug } from "../char/char.ts";
 import { listOf } from "../iter/debug.ts";

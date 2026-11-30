@@ -1,11 +1,11 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "../testground.std-locations.ts";
 import { U8, Str, RustString, Fmt, Dyn, print, Vec, unwrapSome, unwinding, Tuple, RefRecord, deref, Discriminant, HashMap, BTreeMap, BTreeSet, Iter, Layouts, Location, RandomState } from "@rydshift/mirror";
-import type { DynBound, Option, Result, Arguments, Argument, Ref, Formatter, OrderingType, SliceMut, TypeLambda, Applied, FmtError, SortLayout } from "@rydshift/mirror";
+import type { DynType, DynBound, OptionType, ResultType, Arguments, Argument, Ref, FormatterType, OrderingType, SliceMut, TypeLambda, Applied, FmtErrorType, HashMapType, BTreeMapType, BTreeSetType, RustStringType, RandomStateType, SortLayout, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/testground/src/associated_records/charted.rs", 96, 17);
-function dropGlue0<P>(value: Option<P>, drop0?: (value: P) => void): void {
+function dropGlue0<P>(value: OptionType<P>, drop0?: (value: P) => void): void {
 	if (value !== null) {
 		{
 			const dropped = unwrapSome(value) as P;
@@ -22,7 +22,7 @@ function dropGlue1<P>(value: P[], drop0?: (value: P) => void): void {
 		}
 	});
 }
-function dropGlue2<P>(value: Option<P[]>, drop0?: (value: P) => void): void {
+function dropGlue2<P>(value: OptionType<P[]>, drop0?: (value: P) => void): void {
 	if (value !== null) {
 		dropGlue1(value, drop0);
 	}
@@ -46,34 +46,34 @@ function dropGlue6<V>(value: [V, number][], drop0?: (value: V) => void): void {
 function dropGlue5<V>(value: [number, [V, number][]], drop0?: (value: V) => void): void {
 	dropGlue6(value[1], drop0);
 }
-function dropGlue8<V>(value: BTreeSet<[V, number]>, drop0?: (value: V) => void): void {
+function dropGlue8<V>(value: BTreeSetType<[V, number]>, drop0?: (value: V) => void): void {
 	Vec.dropEach(BTreeSet.dropOrder(value), (element) => {
 		dropGlue4(element, drop0);
 	});
 }
-function dropGlue7<V>(value: BTreeSet<[V, number]>[], drop0?: (value: V) => void): void {
+function dropGlue7<V>(value: BTreeSetType<[V, number]>[], drop0?: (value: V) => void): void {
 	Vec.dropEach(value, (element) => {
 		dropGlue8(element, drop0);
 	});
 }
-function dropGlue9<V>(value: BTreeMap<number, [V, number][]>, drop0?: (value: V) => void): void {
+function dropGlue9<V>(value: BTreeMapType<number, [V, number][]>, drop0?: (value: V) => void): void {
 	Vec.dropEach(BTreeMap.dropOrder(value), (entry) => {
 		dropGlue6(entry[1], drop0);
 	});
 }
-function dropGlue11<V>(value: HashMap<number, [V, number], RandomState>, drop0?: (value: V) => void): void {
+function dropGlue11<V>(value: HashMapType<number, [V, number], RandomStateType>, drop0?: (value: V) => void): void {
 	for (const entry of value) {
 		dropGlue4(entry[1], drop0);
 	}
 }
-function dropGlue10<V>(value: HashMap<number, [V, number], RandomState>[], drop0?: (value: V) => void): void {
+function dropGlue10<V>(value: HashMapType<number, [V, number], RandomStateType>[], drop0?: (value: V) => void): void {
 	Vec.dropEach(value, (element) => {
 		dropGlue11(element, drop0);
 	});
 }
 type Plain = {};
-export function chart<P>(self: Plain, charts: HashMap<number, P, RandomState>[], part2: P, more: P, dictionary1: {
-	"fmt"(value: P, formatter: Formatter): unknown;
+export function chart<P>(self: Plain, charts: HashMapType<number, P, RandomStateType>[], part2: P, more: P, dictionary1: {
+	"fmt"(value: P, formatter: FormatterType): unknown;
 } & {
 	readonly trustedRandomAccess?: boolean | undefined;
 }, layout0: SortLayout | undefined, drop0?: (value: P) => void): undefined {
@@ -85,16 +85,16 @@ export function chart<P>(self: Plain, charts: HashMap<number, P, RandomState>[],
 			{
 				let unwound4 = false;
 				try {
-					let first!: HashMap<number, P, RandomState>;
-					let patternValue: Option<HashMap<number, P, RandomState>> = Vec.first(charts);
+					let first!: HashMapType<number, P, RandomStateType>;
+					let patternValue: OptionType<HashMapType<number, P, RandomStateType>> = Vec.first(charts);
 					if (true && patternValue !== null && (first = patternValue, true)) {
-						let tmp!: Option<P> | undefined;
+						let tmp!: OptionType<P> | undefined;
 						{
 							let unwound = false;
 							try {
-								const s: HashMap<number, P, RandomState> = first;
+								const s: HashMapType<number, P, RandomStateType> = first;
 								live = false;
-								const t: Option<P> = HashMap.insert(s, 1, part2, { value: drop0 });
+								const t: OptionType<P> = HashMap.insert(s, 1, part2, { value: drop0 });
 								tmp = t;
 							} catch (thrown) {
 								unwound = true;
@@ -112,11 +112,11 @@ export function chart<P>(self: Plain, charts: HashMap<number, P, RandomState>[],
 								}
 							}
 						}
-						let tmp2!: Option<P> | undefined;
+						let tmp2!: OptionType<P> | undefined;
 						{
 							let unwound2 = false;
 							try {
-								const t2: Option<P> = HashMap.removeBorrowed(first, 0, { borrow: (value: number) => {
+								const t2: OptionType<P> = HashMap.removeBorrowed(first, 0, { borrow: (value: number) => {
 									return value;
 								} }, U8.Hash, {
 									...U8.PartialEq,
@@ -151,17 +151,17 @@ export function chart<P>(self: Plain, charts: HashMap<number, P, RandomState>[],
 						name: "u8",
 						identity: "[identity]",
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-					}, layout0]), HashMap.WIDE) satisfies HashMap<number, P, RandomState>);
-					let last!: HashMap<number, P, RandomState>;
-					let patternValue2: Option<HashMap<number, P, RandomState>> = Vec.last(charts);
+					}, layout0]), HashMap.WIDE) satisfies HashMapType<number, P, RandomStateType>);
+					let last!: HashMapType<number, P, RandomStateType>;
+					let patternValue2: OptionType<HashMapType<number, P, RandomStateType>> = Vec.last(charts);
 					if (true && patternValue2 !== null && (last = patternValue2, true)) {
-						let tmp3!: Option<P> | undefined;
+						let tmp3!: OptionType<P> | undefined;
 						{
 							let unwound3 = false;
 							try {
-								const s2: HashMap<number, P, RandomState> = last;
+								const s2: HashMapType<number, P, RandomStateType> = last;
 								live2 = false;
-								const t3: Option<P> = HashMap.insert(s2, 9, more, { value: drop0 });
+								const t3: OptionType<P> = HashMap.insert(s2, 9, more, { value: drop0 });
 								tmp3 = t3;
 							} catch (thrown3) {
 								unwound3 = true;
@@ -222,8 +222,8 @@ export function chart<P>(self: Plain, charts: HashMap<number, P, RandomState>[],
 		}
 	}
 }
-export function file<P>(self: Plain, files: BTreeMap<number, P[]>, part2: P, more: P, dictionary1: {
-	"fmt"(value: P, formatter: Formatter): unknown;
+export function file<P>(self: Plain, files: BTreeMapType<number, P[]>, part2: P, more: P, dictionary1: {
+	"fmt"(value: P, formatter: FormatterType): unknown;
 } & {
 	readonly trustedRandomAccess?: boolean | undefined;
 }, layout0: SortLayout | undefined, drop0?: (value: P) => void): undefined {
@@ -238,11 +238,11 @@ export function file<P>(self: Plain, files: BTreeMap<number, P[]>, part2: P, mor
 					const s: P[] = BTreeMap.orDefaultValue(BTreeMap.entry(files, 1), Vec.Default<P>(layout0));
 					live = false;
 					Vec.push(s, part2);
-					let tmp!: Option<P[]> | undefined;
+					let tmp!: OptionType<P[]> | undefined;
 					{
 						let unwound = false;
 						try {
-							const t: Option<P[]> = BTreeMap.removeBorrowed(files, 0, { borrow: (value: number) => {
+							const t: OptionType<P[]> = BTreeMap.removeBorrowed(files, 0, { borrow: (value: number) => {
 								return value;
 							} }, U8.Ord, { value: (value: P[]): void => {
 								dropGlue1(value, drop0);
@@ -265,7 +265,7 @@ export function file<P>(self: Plain, files: BTreeMap<number, P[]>, part2: P, mor
 						}
 					}
 					let last!: P[];
-					let patternValue: Option<P[]> = Iter.nextBack(BTreeMap.valuesMutValue(files));
+					let patternValue: OptionType<P[]> = Iter.nextBack(BTreeMap.valuesMutValue(files));
 					if (true && patternValue !== null && (last = patternValue, true)) {
 						const s2: P[] = last;
 						live2 = false;
@@ -314,16 +314,16 @@ export function file<P>(self: Plain, files: BTreeMap<number, P[]>, part2: P, mor
 		}
 	}
 }
-export function sort<P>(self: Plain, sets: BTreeSet<P>[], part2: P, more: P, dictionary1: {
-	"fmt"(value: P, formatter: Formatter): unknown;
+export function sort<P>(self: Plain, sets: BTreeSetType<P>[], part2: P, more: P, dictionary1: {
+	"fmt"(value: P, formatter: FormatterType): unknown;
 } & {
 	readonly trustedRandomAccess?: boolean | undefined;
 }, dictionary2: {
 	readonly cmp: (left: P, right: P) => OrderingType;
 }, dictionary3: {
-	readonly partialCmp: (left: P, right: P, at?: Location) => Option<OrderingType>;
+	readonly partialCmp: (left: P, right: P, at?: LocationType) => OptionType<OrderingType>;
 }, dictionary4: {
-	readonly eq: (left: P, right: P, at?: Location) => boolean;
+	readonly eq: (left: P, right: P, at?: LocationType) => boolean;
 } & {
 	readonly isEq?: boolean | undefined;
 }, drop0?: (value: P) => void): undefined {
@@ -335,17 +335,17 @@ export function sort<P>(self: Plain, sets: BTreeSet<P>[], part2: P, more: P, dic
 			{
 				let unwound2 = false;
 				try {
-					let first!: BTreeSet<P>;
-					let patternValue: Option<BTreeSet<P>> = Vec.first(sets);
+					let first!: BTreeSetType<P>;
+					let patternValue: OptionType<BTreeSetType<P>> = Vec.first(sets);
 					if (true && patternValue !== null && (first = patternValue, true)) {
-						const s: BTreeSet<P> = first;
+						const s: BTreeSetType<P> = first;
 						live = false;
 						BTreeSet.insert(s, part2, drop0);
-						let tmp!: Option<P> | undefined;
+						let tmp!: OptionType<P> | undefined;
 						{
 							let unwound = false;
 							try {
-								const t: Option<P> = BTreeSet.popFirst(first);
+								const t: OptionType<P> = BTreeSet.popFirst(first);
 								tmp = t;
 							} catch (thrown) {
 								unwound = true;
@@ -364,11 +364,11 @@ export function sort<P>(self: Plain, sets: BTreeSet<P>[], part2: P, more: P, dic
 							}
 						}
 					}
-					Vec.push(sets, BTreeSet.new(dictionary2) satisfies BTreeSet<P>);
-					let last!: BTreeSet<P>;
-					let patternValue2: Option<BTreeSet<P>> = Vec.last(sets);
+					Vec.push(sets, BTreeSet.new(dictionary2) satisfies BTreeSetType<P>);
+					let last!: BTreeSetType<P>;
+					let patternValue2: OptionType<BTreeSetType<P>> = Vec.last(sets);
 					if (true && patternValue2 !== null && (last = patternValue2, true)) {
-						const s2: BTreeSet<P> = last;
+						const s2: BTreeSetType<P> = last;
 						live2 = false;
 						BTreeSet.insert(s2, more, drop0);
 						return;
@@ -414,12 +414,12 @@ export function sort<P>(self: Plain, sets: BTreeSet<P>[], part2: P, more: P, dic
 		}
 	}
 }
-function charted<P>(charts: HashMap<number, P, RandomState>[] | SliceMut<HashMap<number, P, RandomState>>, dictionary1: {
-	"fmt"(value: P, formatter: Formatter): unknown;
+function charted<P>(charts: HashMapType<number, P, RandomStateType>[] | SliceMut<HashMapType<number, P, RandomStateType>>, dictionary1: {
+	"fmt"(value: P, formatter: FormatterType): unknown;
 } & {
 	readonly trustedRandomAccess?: boolean | undefined;
-}, layout0: SortLayout, drop0?: (value: P) => void): RustString {
-	const sorted: [number, P][][] = Iter.collectVec(Iter.map(Vec.iter(charts), (chart2: HashMap<number, P, RandomState>): [number, P][] => {
+}, layout0: SortLayout, drop0?: (value: P) => void): RustStringType {
+	const sorted: [number, P][][] = Iter.collectVec(Iter.map(Vec.iter(charts), (chart2: HashMapType<number, P, RandomStateType>): [number, P][] => {
 		let pairs: [number, P][] = Iter.collectVec(HashMap.iter(chart2), void 0, Layouts.laid({
 			size: 16,
 			align: 8,
@@ -468,7 +468,7 @@ function charted<P>(charts: HashMap<number, P, RandomState>[] | SliceMut<HashMap
 		layout0,
 		")>"
 	]));
-	let v!: RustString;
+	let v!: RustStringType;
 	let v2!: Arguments;
 	const args: [[number, P][][]] = [sorted] satisfies [[number, P][][]];
 	const args2: Argument[] = [Fmt.arg(args[0], Vec.Debug(Vec.Debug(Tuple.Debug<[number, P]>([U8.Debug, dictionary1]))).fmt)] satisfies Argument[];
@@ -489,54 +489,54 @@ function charted<P>(charts: HashMap<number, P, RandomState>[] | SliceMut<HashMap
 type Holder<V> = {
 	0: V;
 };
-export function fmt<V>(self: Holder<V>, f: Formatter, dictionary1: {
-	"fmt"(value: V, formatter: Formatter): unknown;
+export function fmt<V>(self: Holder<V>, f: FormatterType, dictionary1: {
+	"fmt"(value: V, formatter: FormatterType): unknown;
 } & {
 	readonly trustedRandomAccess?: boolean | undefined;
-}, drop0?: (value: V) => void): Result<undefined, FmtError> {
+}, drop0?: (value: V) => void): ResultType<undefined, FmtErrorType> {
 	return Fmt.debugTupleFieldsFinish(f, "Holder", [self[0]], [dictionary1]);
 }
 export function part<V>(self: Holder<V>, mark: number, dictionary1: {
-	"fmt"(value: V, formatter: Formatter): unknown;
+	"fmt"(value: V, formatter: FormatterType): unknown;
 } & {
 	readonly trustedRandomAccess?: boolean | undefined;
 }, dictionary2: {
-	readonly clone: (value: V, at?: Location) => V;
+	readonly clone: (value: V, at?: LocationType) => V;
 } & {
-	"cloneFrom"?(target: V | Ref<V>, source: V, at?: Location): undefined;
+	"cloneFrom"?(target: V | Ref<V>, source: V, at?: LocationType): undefined;
 }, dictionary3: {
 	readonly cmp: (left: V, right: V) => OrderingType;
 }, dictionary4: {
-	readonly partialCmp: (left: V, right: V, at?: Location) => Option<OrderingType>;
+	readonly partialCmp: (left: V, right: V, at?: LocationType) => OptionType<OrderingType>;
 }, dictionary5: {
-	readonly eq: (left: V, right: V, at?: Location) => boolean;
+	readonly eq: (left: V, right: V, at?: LocationType) => boolean;
 } & {
 	readonly isEq?: boolean | undefined;
 }, drop0?: (value: V) => void): [V, number] {
 	return [dictionary2.clone(self[0], panicSite0), mark] satisfies [V, number];
 }
-export function filed<V>(self: Holder<V>, charter2: Dyn<{
-	"chart"(arg0: unknown, arg1: HashMap<number, [V, number], RandomState>[], arg2: [V, number], arg3: [V, number]): undefined;
-	"file"(arg0: unknown, arg1: BTreeMap<number, [V, number][]>, arg2: [V, number], arg3: [V, number]): undefined;
-	"sort"(arg0: unknown, arg1: BTreeSet<[V, number]>[], arg2: [V, number], arg3: [V, number], dictionary3: {
+export function filed<V>(self: Holder<V>, charter2: DynType<{
+	"chart"(arg0: unknown, arg1: HashMapType<number, [V, number], RandomStateType>[], arg2: [V, number], arg3: [V, number]): undefined;
+	"file"(arg0: unknown, arg1: BTreeMapType<number, [V, number][]>, arg2: [V, number], arg3: [V, number]): undefined;
+	"sort"(arg0: unknown, arg1: BTreeSetType<[V, number]>[], arg2: [V, number], arg3: [V, number], dictionary3: {
 		readonly cmp: (left: [V, number], right: [V, number]) => OrderingType;
 	}, dictionary4: {
-		readonly partialCmp: (left: [V, number], right: [V, number], at?: Location) => Option<OrderingType>;
+		readonly partialCmp: (left: [V, number], right: [V, number], at?: LocationType) => OptionType<OrderingType>;
 	}, dictionary5: {
-		readonly eq: (left: [V, number], right: [V, number], at?: Location) => boolean;
+		readonly eq: (left: [V, number], right: [V, number], at?: LocationType) => boolean;
 	} & {
 		readonly isEq?: boolean | undefined;
 	}): undefined;
 } & {
 	readonly Charter: {
-		"chart"(arg0: unknown, arg1: HashMap<number, [V, number], RandomState>[], arg2: [V, number], arg3: [V, number]): undefined;
-		"file"(arg0: unknown, arg1: BTreeMap<number, [V, number][]>, arg2: [V, number], arg3: [V, number]): undefined;
-		"sort"(arg0: unknown, arg1: BTreeSet<[V, number]>[], arg2: [V, number], arg3: [V, number], dictionary3: {
+		"chart"(arg0: unknown, arg1: HashMapType<number, [V, number], RandomStateType>[], arg2: [V, number], arg3: [V, number]): undefined;
+		"file"(arg0: unknown, arg1: BTreeMapType<number, [V, number][]>, arg2: [V, number], arg3: [V, number]): undefined;
+		"sort"(arg0: unknown, arg1: BTreeSetType<[V, number]>[], arg2: [V, number], arg3: [V, number], dictionary3: {
 			readonly cmp: (left: [V, number], right: [V, number]) => OrderingType;
 		}, dictionary4: {
-			readonly partialCmp: (left: [V, number], right: [V, number], at?: Location) => Option<OrderingType>;
+			readonly partialCmp: (left: [V, number], right: [V, number], at?: LocationType) => OptionType<OrderingType>;
 		}, dictionary5: {
-			readonly eq: (left: [V, number], right: [V, number], at?: Location) => boolean;
+			readonly eq: (left: [V, number], right: [V, number], at?: LocationType) => boolean;
 		} & {
 			readonly isEq?: boolean | undefined;
 		}): undefined;
@@ -546,22 +546,22 @@ export function filed<V>(self: Holder<V>, charter2: Dyn<{
 	readonly [Dyn.COPY_KEY]?: string;
 	readonly [Dyn.PLACED]?: boolean;
 }>, dictionary1: {
-	"fmt"(value: V, formatter: Formatter): unknown;
+	"fmt"(value: V, formatter: FormatterType): unknown;
 } & {
 	readonly trustedRandomAccess?: boolean | undefined;
 }, dictionary2: {
-	readonly clone: (value: V, at?: Location) => V;
+	readonly clone: (value: V, at?: LocationType) => V;
 } & {
-	"cloneFrom"?(target: V | Ref<V>, source: V, at?: Location): undefined;
+	"cloneFrom"?(target: V | Ref<V>, source: V, at?: LocationType): undefined;
 }, dictionary3: {
 	readonly cmp: (left: V, right: V) => OrderingType;
 }, dictionary4: {
-	readonly partialCmp: (left: V, right: V, at?: Location) => Option<OrderingType>;
+	readonly partialCmp: (left: V, right: V, at?: LocationType) => OptionType<OrderingType>;
 }, dictionary5: {
-	readonly eq: (left: V, right: V, at?: Location) => boolean;
+	readonly eq: (left: V, right: V, at?: LocationType) => boolean;
 } & {
 	readonly isEq?: boolean | undefined;
-}, layout0: SortLayout, drop0?: (value: V) => void): RustString {
+}, layout0: SortLayout, drop0?: (value: V) => void): RustStringType {
 	const s2: unknown = Vec.new() satisfies unknown;
 	const held: [number, [V, number]] = [0, part<V>(self, 1, dictionary1, dictionary2, dictionary3, dictionary4, {
 		...dictionary5,
@@ -593,7 +593,7 @@ export function filed<V>(self: Holder<V>, charter2: Dyn<{
 			}
 		}
 	}
-	let charts: HashMap<number, [V, number], RandomState>[] = Vec.made([HashMap.from([held, s] satisfies [number, [V, number]][], U8.Hash, {
+	let charts: HashMapType<number, [V, number], RandomStateType>[] = Vec.made([HashMap.from([held, s] satisfies [number, [V, number]][], U8.Hash, {
 		...U8.PartialEq,
 		isEq: true
 	}, Layouts.tuple([{
@@ -614,7 +614,7 @@ export function filed<V>(self: Holder<V>, charter2: Dyn<{
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}])]), HashMap.WIDE, { value: (value: [V, number]): void => {
 		dropGlue4(value, drop0);
-	} })] satisfies HashMap<number, [V, number], RandomState>[], Layouts.laid({
+	} })] satisfies HashMapType<number, [V, number], RandomStateType>[], Layouts.laid({
 		size: 48,
 		align: 8,
 		niche: {
@@ -631,28 +631,28 @@ export function filed<V>(self: Holder<V>, charter2: Dyn<{
 	{
 		let unwound9 = false;
 		try {
-			const s3: Dyn<{
-				"chart"(arg0: unknown, arg1: HashMap<number, [V, number], RandomState>[], arg2: [V, number], arg3: [V, number]): undefined;
-				"file"(arg0: unknown, arg1: BTreeMap<number, [V, number][]>, arg2: [V, number], arg3: [V, number]): undefined;
-				"sort"(arg0: unknown, arg1: BTreeSet<[V, number]>[], arg2: [V, number], arg3: [V, number], dictionary3: {
+			const s3: DynType<{
+				"chart"(arg0: unknown, arg1: HashMapType<number, [V, number], RandomStateType>[], arg2: [V, number], arg3: [V, number]): undefined;
+				"file"(arg0: unknown, arg1: BTreeMapType<number, [V, number][]>, arg2: [V, number], arg3: [V, number]): undefined;
+				"sort"(arg0: unknown, arg1: BTreeSetType<[V, number]>[], arg2: [V, number], arg3: [V, number], dictionary3: {
 					readonly cmp: (left: [V, number], right: [V, number]) => OrderingType;
 				}, dictionary4: {
-					readonly partialCmp: (left: [V, number], right: [V, number], at?: Location) => Option<OrderingType>;
+					readonly partialCmp: (left: [V, number], right: [V, number], at?: LocationType) => OptionType<OrderingType>;
 				}, dictionary5: {
-					readonly eq: (left: [V, number], right: [V, number], at?: Location) => boolean;
+					readonly eq: (left: [V, number], right: [V, number], at?: LocationType) => boolean;
 				} & {
 					readonly isEq?: boolean | undefined;
 				}): undefined;
 			} & {
 				readonly Charter: {
-					"chart"(arg0: unknown, arg1: HashMap<number, [V, number], RandomState>[], arg2: [V, number], arg3: [V, number]): undefined;
-					"file"(arg0: unknown, arg1: BTreeMap<number, [V, number][]>, arg2: [V, number], arg3: [V, number]): undefined;
-					"sort"(arg0: unknown, arg1: BTreeSet<[V, number]>[], arg2: [V, number], arg3: [V, number], dictionary3: {
+					"chart"(arg0: unknown, arg1: HashMapType<number, [V, number], RandomStateType>[], arg2: [V, number], arg3: [V, number]): undefined;
+					"file"(arg0: unknown, arg1: BTreeMapType<number, [V, number][]>, arg2: [V, number], arg3: [V, number]): undefined;
+					"sort"(arg0: unknown, arg1: BTreeSetType<[V, number]>[], arg2: [V, number], arg3: [V, number], dictionary3: {
 						readonly cmp: (left: [V, number], right: [V, number]) => OrderingType;
 					}, dictionary4: {
-						readonly partialCmp: (left: [V, number], right: [V, number], at?: Location) => Option<OrderingType>;
+						readonly partialCmp: (left: [V, number], right: [V, number], at?: LocationType) => OptionType<OrderingType>;
 					}, dictionary5: {
-						readonly eq: (left: [V, number], right: [V, number], at?: Location) => boolean;
+						readonly eq: (left: [V, number], right: [V, number], at?: LocationType) => boolean;
 					} & {
 						readonly isEq?: boolean | undefined;
 					}): undefined;
@@ -662,7 +662,7 @@ export function filed<V>(self: Holder<V>, charter2: Dyn<{
 				readonly [Dyn.COPY_KEY]?: string;
 				readonly [Dyn.PLACED]?: boolean;
 			}> = charter2;
-			const s4: HashMap<number, [V, number], RandomState>[] = charts;
+			const s4: HashMapType<number, [V, number], RandomStateType>[] = charts;
 			const held2: [V, number] = part<V>(self, 3, dictionary1, dictionary2, dictionary3, dictionary4, {
 				...dictionary5,
 				isEq: true
@@ -693,28 +693,28 @@ export function filed<V>(self: Holder<V>, charter2: Dyn<{
 					}
 				}
 			}
-			const dyn: Dyn<{
-				"chart"(arg0: unknown, arg1: HashMap<number, [V, number], RandomState>[], arg2: [V, number], arg3: [V, number]): undefined;
-				"file"(arg0: unknown, arg1: BTreeMap<number, [V, number][]>, arg2: [V, number], arg3: [V, number]): undefined;
-				"sort"(arg0: unknown, arg1: BTreeSet<[V, number]>[], arg2: [V, number], arg3: [V, number], dictionary3: {
+			const dyn: DynType<{
+				"chart"(arg0: unknown, arg1: HashMapType<number, [V, number], RandomStateType>[], arg2: [V, number], arg3: [V, number]): undefined;
+				"file"(arg0: unknown, arg1: BTreeMapType<number, [V, number][]>, arg2: [V, number], arg3: [V, number]): undefined;
+				"sort"(arg0: unknown, arg1: BTreeSetType<[V, number]>[], arg2: [V, number], arg3: [V, number], dictionary3: {
 					readonly cmp: (left: [V, number], right: [V, number]) => OrderingType;
 				}, dictionary4: {
-					readonly partialCmp: (left: [V, number], right: [V, number], at?: Location) => Option<OrderingType>;
+					readonly partialCmp: (left: [V, number], right: [V, number], at?: LocationType) => OptionType<OrderingType>;
 				}, dictionary5: {
-					readonly eq: (left: [V, number], right: [V, number], at?: Location) => boolean;
+					readonly eq: (left: [V, number], right: [V, number], at?: LocationType) => boolean;
 				} & {
 					readonly isEq?: boolean | undefined;
 				}): undefined;
 			} & {
 				readonly Charter: {
-					"chart"(arg0: unknown, arg1: HashMap<number, [V, number], RandomState>[], arg2: [V, number], arg3: [V, number]): undefined;
-					"file"(arg0: unknown, arg1: BTreeMap<number, [V, number][]>, arg2: [V, number], arg3: [V, number]): undefined;
-					"sort"(arg0: unknown, arg1: BTreeSet<[V, number]>[], arg2: [V, number], arg3: [V, number], dictionary3: {
+					"chart"(arg0: unknown, arg1: HashMapType<number, [V, number], RandomStateType>[], arg2: [V, number], arg3: [V, number]): undefined;
+					"file"(arg0: unknown, arg1: BTreeMapType<number, [V, number][]>, arg2: [V, number], arg3: [V, number]): undefined;
+					"sort"(arg0: unknown, arg1: BTreeSetType<[V, number]>[], arg2: [V, number], arg3: [V, number], dictionary3: {
 						readonly cmp: (left: [V, number], right: [V, number]) => OrderingType;
 					}, dictionary4: {
-						readonly partialCmp: (left: [V, number], right: [V, number], at?: Location) => Option<OrderingType>;
+						readonly partialCmp: (left: [V, number], right: [V, number], at?: LocationType) => OptionType<OrderingType>;
 					}, dictionary5: {
-						readonly eq: (left: [V, number], right: [V, number], at?: Location) => boolean;
+						readonly eq: (left: [V, number], right: [V, number], at?: LocationType) => boolean;
 					} & {
 						readonly isEq?: boolean | undefined;
 					}): undefined;
@@ -768,7 +768,7 @@ export function filed<V>(self: Holder<V>, charter2: Dyn<{
 					}
 				}
 			}
-			let files: BTreeMap<number, [V, number][]> = BTreeMap.from([held3, s6] satisfies [number, [V, number][]][], U8.Ord, {
+			let files: BTreeMapType<number, [V, number][]> = BTreeMap.from([held3, s6] satisfies [number, [V, number][]][], U8.Ord, {
 				...U8.PartialEq,
 				isEq: true
 			}, Layouts.laid({
@@ -790,28 +790,28 @@ export function filed<V>(self: Holder<V>, charter2: Dyn<{
 			{
 				let unwound8 = false;
 				try {
-					const s7: Dyn<{
-						"chart"(arg0: unknown, arg1: HashMap<number, [V, number], RandomState>[], arg2: [V, number], arg3: [V, number]): undefined;
-						"file"(arg0: unknown, arg1: BTreeMap<number, [V, number][]>, arg2: [V, number], arg3: [V, number]): undefined;
-						"sort"(arg0: unknown, arg1: BTreeSet<[V, number]>[], arg2: [V, number], arg3: [V, number], dictionary3: {
+					const s7: DynType<{
+						"chart"(arg0: unknown, arg1: HashMapType<number, [V, number], RandomStateType>[], arg2: [V, number], arg3: [V, number]): undefined;
+						"file"(arg0: unknown, arg1: BTreeMapType<number, [V, number][]>, arg2: [V, number], arg3: [V, number]): undefined;
+						"sort"(arg0: unknown, arg1: BTreeSetType<[V, number]>[], arg2: [V, number], arg3: [V, number], dictionary3: {
 							readonly cmp: (left: [V, number], right: [V, number]) => OrderingType;
 						}, dictionary4: {
-							readonly partialCmp: (left: [V, number], right: [V, number], at?: Location) => Option<OrderingType>;
+							readonly partialCmp: (left: [V, number], right: [V, number], at?: LocationType) => OptionType<OrderingType>;
 						}, dictionary5: {
-							readonly eq: (left: [V, number], right: [V, number], at?: Location) => boolean;
+							readonly eq: (left: [V, number], right: [V, number], at?: LocationType) => boolean;
 						} & {
 							readonly isEq?: boolean | undefined;
 						}): undefined;
 					} & {
 						readonly Charter: {
-							"chart"(arg0: unknown, arg1: HashMap<number, [V, number], RandomState>[], arg2: [V, number], arg3: [V, number]): undefined;
-							"file"(arg0: unknown, arg1: BTreeMap<number, [V, number][]>, arg2: [V, number], arg3: [V, number]): undefined;
-							"sort"(arg0: unknown, arg1: BTreeSet<[V, number]>[], arg2: [V, number], arg3: [V, number], dictionary3: {
+							"chart"(arg0: unknown, arg1: HashMapType<number, [V, number], RandomStateType>[], arg2: [V, number], arg3: [V, number]): undefined;
+							"file"(arg0: unknown, arg1: BTreeMapType<number, [V, number][]>, arg2: [V, number], arg3: [V, number]): undefined;
+							"sort"(arg0: unknown, arg1: BTreeSetType<[V, number]>[], arg2: [V, number], arg3: [V, number], dictionary3: {
 								readonly cmp: (left: [V, number], right: [V, number]) => OrderingType;
 							}, dictionary4: {
-								readonly partialCmp: (left: [V, number], right: [V, number], at?: Location) => Option<OrderingType>;
+								readonly partialCmp: (left: [V, number], right: [V, number], at?: LocationType) => OptionType<OrderingType>;
 							}, dictionary5: {
-								readonly eq: (left: [V, number], right: [V, number], at?: Location) => boolean;
+								readonly eq: (left: [V, number], right: [V, number], at?: LocationType) => boolean;
 							} & {
 								readonly isEq?: boolean | undefined;
 							}): undefined;
@@ -821,7 +821,7 @@ export function filed<V>(self: Holder<V>, charter2: Dyn<{
 						readonly [Dyn.COPY_KEY]?: string;
 						readonly [Dyn.PLACED]?: boolean;
 					}> = charter2;
-					const s8: BTreeMap<number, [V, number][]> = files;
+					const s8: BTreeMapType<number, [V, number][]> = files;
 					const held4: [V, number] = part<V>(self, 6, dictionary1, dictionary2, dictionary3, dictionary4, {
 						...dictionary5,
 						isEq: true
@@ -852,28 +852,28 @@ export function filed<V>(self: Holder<V>, charter2: Dyn<{
 							}
 						}
 					}
-					const dyn2: Dyn<{
-						"chart"(arg0: unknown, arg1: HashMap<number, [V, number], RandomState>[], arg2: [V, number], arg3: [V, number]): undefined;
-						"file"(arg0: unknown, arg1: BTreeMap<number, [V, number][]>, arg2: [V, number], arg3: [V, number]): undefined;
-						"sort"(arg0: unknown, arg1: BTreeSet<[V, number]>[], arg2: [V, number], arg3: [V, number], dictionary3: {
+					const dyn2: DynType<{
+						"chart"(arg0: unknown, arg1: HashMapType<number, [V, number], RandomStateType>[], arg2: [V, number], arg3: [V, number]): undefined;
+						"file"(arg0: unknown, arg1: BTreeMapType<number, [V, number][]>, arg2: [V, number], arg3: [V, number]): undefined;
+						"sort"(arg0: unknown, arg1: BTreeSetType<[V, number]>[], arg2: [V, number], arg3: [V, number], dictionary3: {
 							readonly cmp: (left: [V, number], right: [V, number]) => OrderingType;
 						}, dictionary4: {
-							readonly partialCmp: (left: [V, number], right: [V, number], at?: Location) => Option<OrderingType>;
+							readonly partialCmp: (left: [V, number], right: [V, number], at?: LocationType) => OptionType<OrderingType>;
 						}, dictionary5: {
-							readonly eq: (left: [V, number], right: [V, number], at?: Location) => boolean;
+							readonly eq: (left: [V, number], right: [V, number], at?: LocationType) => boolean;
 						} & {
 							readonly isEq?: boolean | undefined;
 						}): undefined;
 					} & {
 						readonly Charter: {
-							"chart"(arg0: unknown, arg1: HashMap<number, [V, number], RandomState>[], arg2: [V, number], arg3: [V, number]): undefined;
-							"file"(arg0: unknown, arg1: BTreeMap<number, [V, number][]>, arg2: [V, number], arg3: [V, number]): undefined;
-							"sort"(arg0: unknown, arg1: BTreeSet<[V, number]>[], arg2: [V, number], arg3: [V, number], dictionary3: {
+							"chart"(arg0: unknown, arg1: HashMapType<number, [V, number], RandomStateType>[], arg2: [V, number], arg3: [V, number]): undefined;
+							"file"(arg0: unknown, arg1: BTreeMapType<number, [V, number][]>, arg2: [V, number], arg3: [V, number]): undefined;
+							"sort"(arg0: unknown, arg1: BTreeSetType<[V, number]>[], arg2: [V, number], arg3: [V, number], dictionary3: {
 								readonly cmp: (left: [V, number], right: [V, number]) => OrderingType;
 							}, dictionary4: {
-								readonly partialCmp: (left: [V, number], right: [V, number], at?: Location) => Option<OrderingType>;
+								readonly partialCmp: (left: [V, number], right: [V, number], at?: LocationType) => OptionType<OrderingType>;
 							}, dictionary5: {
-								readonly eq: (left: [V, number], right: [V, number], at?: Location) => boolean;
+								readonly eq: (left: [V, number], right: [V, number], at?: LocationType) => boolean;
 							} & {
 								readonly isEq?: boolean | undefined;
 							}): undefined;
@@ -915,7 +915,7 @@ export function filed<V>(self: Holder<V>, charter2: Dyn<{
 							}
 						}
 					}
-					let sets: BTreeSet<[V, number]>[] = Vec.made([BTreeSet.from([held5, s10] satisfies [V, number][], Tuple.Ord<[V, number]>([dictionary3, U8.Ord]), Tuple.PartialOrd<[V, number]>([dictionary4, U8.PartialOrd]), {
+					let sets: BTreeSetType<[V, number]>[] = Vec.made([BTreeSet.from([held5, s10] satisfies [V, number][], Tuple.Ord<[V, number]>([dictionary3, U8.Ord]), Tuple.PartialOrd<[V, number]>([dictionary4, U8.PartialOrd]), {
 						...Tuple.PartialEq<[V, number]>([{
 							...dictionary5,
 							isEq: true
@@ -934,7 +934,7 @@ export function filed<V>(self: Holder<V>, charter2: Dyn<{
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 					}]), (value: [V, number]): void => {
 						dropGlue4(value, drop0);
-					})] satisfies BTreeSet<[V, number]>[], Layouts.laid({
+					})] satisfies BTreeSetType<[V, number]>[], Layouts.laid({
 						size: 24,
 						align: 8
 					}, false, true, [
@@ -945,28 +945,28 @@ export function filed<V>(self: Holder<V>, charter2: Dyn<{
 					{
 						let unwound7 = false;
 						try {
-							const s12: Dyn<{
-								"chart"(arg0: unknown, arg1: HashMap<number, [V, number], RandomState>[], arg2: [V, number], arg3: [V, number]): undefined;
-								"file"(arg0: unknown, arg1: BTreeMap<number, [V, number][]>, arg2: [V, number], arg3: [V, number]): undefined;
-								"sort"(arg0: unknown, arg1: BTreeSet<[V, number]>[], arg2: [V, number], arg3: [V, number], dictionary3: {
+							const s12: DynType<{
+								"chart"(arg0: unknown, arg1: HashMapType<number, [V, number], RandomStateType>[], arg2: [V, number], arg3: [V, number]): undefined;
+								"file"(arg0: unknown, arg1: BTreeMapType<number, [V, number][]>, arg2: [V, number], arg3: [V, number]): undefined;
+								"sort"(arg0: unknown, arg1: BTreeSetType<[V, number]>[], arg2: [V, number], arg3: [V, number], dictionary3: {
 									readonly cmp: (left: [V, number], right: [V, number]) => OrderingType;
 								}, dictionary4: {
-									readonly partialCmp: (left: [V, number], right: [V, number], at?: Location) => Option<OrderingType>;
+									readonly partialCmp: (left: [V, number], right: [V, number], at?: LocationType) => OptionType<OrderingType>;
 								}, dictionary5: {
-									readonly eq: (left: [V, number], right: [V, number], at?: Location) => boolean;
+									readonly eq: (left: [V, number], right: [V, number], at?: LocationType) => boolean;
 								} & {
 									readonly isEq?: boolean | undefined;
 								}): undefined;
 							} & {
 								readonly Charter: {
-									"chart"(arg0: unknown, arg1: HashMap<number, [V, number], RandomState>[], arg2: [V, number], arg3: [V, number]): undefined;
-									"file"(arg0: unknown, arg1: BTreeMap<number, [V, number][]>, arg2: [V, number], arg3: [V, number]): undefined;
-									"sort"(arg0: unknown, arg1: BTreeSet<[V, number]>[], arg2: [V, number], arg3: [V, number], dictionary3: {
+									"chart"(arg0: unknown, arg1: HashMapType<number, [V, number], RandomStateType>[], arg2: [V, number], arg3: [V, number]): undefined;
+									"file"(arg0: unknown, arg1: BTreeMapType<number, [V, number][]>, arg2: [V, number], arg3: [V, number]): undefined;
+									"sort"(arg0: unknown, arg1: BTreeSetType<[V, number]>[], arg2: [V, number], arg3: [V, number], dictionary3: {
 										readonly cmp: (left: [V, number], right: [V, number]) => OrderingType;
 									}, dictionary4: {
-										readonly partialCmp: (left: [V, number], right: [V, number], at?: Location) => Option<OrderingType>;
+										readonly partialCmp: (left: [V, number], right: [V, number], at?: LocationType) => OptionType<OrderingType>;
 									}, dictionary5: {
-										readonly eq: (left: [V, number], right: [V, number], at?: Location) => boolean;
+										readonly eq: (left: [V, number], right: [V, number], at?: LocationType) => boolean;
 									} & {
 										readonly isEq?: boolean | undefined;
 									}): undefined;
@@ -976,7 +976,7 @@ export function filed<V>(self: Holder<V>, charter2: Dyn<{
 								readonly [Dyn.COPY_KEY]?: string;
 								readonly [Dyn.PLACED]?: boolean;
 							}> = charter2;
-							const s13: BTreeSet<[V, number]>[] = sets;
+							const s13: BTreeSetType<[V, number]>[] = sets;
 							const held6: [V, number] = part<V>(self, 10, dictionary1, dictionary2, dictionary3, dictionary4, {
 								...dictionary5,
 								isEq: true
@@ -1007,28 +1007,28 @@ export function filed<V>(self: Holder<V>, charter2: Dyn<{
 									}
 								}
 							}
-							const dyn3: Dyn<{
-								"chart"(arg0: unknown, arg1: HashMap<number, [V, number], RandomState>[], arg2: [V, number], arg3: [V, number]): undefined;
-								"file"(arg0: unknown, arg1: BTreeMap<number, [V, number][]>, arg2: [V, number], arg3: [V, number]): undefined;
-								"sort"(arg0: unknown, arg1: BTreeSet<[V, number]>[], arg2: [V, number], arg3: [V, number], dictionary3: {
+							const dyn3: DynType<{
+								"chart"(arg0: unknown, arg1: HashMapType<number, [V, number], RandomStateType>[], arg2: [V, number], arg3: [V, number]): undefined;
+								"file"(arg0: unknown, arg1: BTreeMapType<number, [V, number][]>, arg2: [V, number], arg3: [V, number]): undefined;
+								"sort"(arg0: unknown, arg1: BTreeSetType<[V, number]>[], arg2: [V, number], arg3: [V, number], dictionary3: {
 									readonly cmp: (left: [V, number], right: [V, number]) => OrderingType;
 								}, dictionary4: {
-									readonly partialCmp: (left: [V, number], right: [V, number], at?: Location) => Option<OrderingType>;
+									readonly partialCmp: (left: [V, number], right: [V, number], at?: LocationType) => OptionType<OrderingType>;
 								}, dictionary5: {
-									readonly eq: (left: [V, number], right: [V, number], at?: Location) => boolean;
+									readonly eq: (left: [V, number], right: [V, number], at?: LocationType) => boolean;
 								} & {
 									readonly isEq?: boolean | undefined;
 								}): undefined;
 							} & {
 								readonly Charter: {
-									"chart"(arg0: unknown, arg1: HashMap<number, [V, number], RandomState>[], arg2: [V, number], arg3: [V, number]): undefined;
-									"file"(arg0: unknown, arg1: BTreeMap<number, [V, number][]>, arg2: [V, number], arg3: [V, number]): undefined;
-									"sort"(arg0: unknown, arg1: BTreeSet<[V, number]>[], arg2: [V, number], arg3: [V, number], dictionary3: {
+									"chart"(arg0: unknown, arg1: HashMapType<number, [V, number], RandomStateType>[], arg2: [V, number], arg3: [V, number]): undefined;
+									"file"(arg0: unknown, arg1: BTreeMapType<number, [V, number][]>, arg2: [V, number], arg3: [V, number]): undefined;
+									"sort"(arg0: unknown, arg1: BTreeSetType<[V, number]>[], arg2: [V, number], arg3: [V, number], dictionary3: {
 										readonly cmp: (left: [V, number], right: [V, number]) => OrderingType;
 									}, dictionary4: {
-										readonly partialCmp: (left: [V, number], right: [V, number], at?: Location) => Option<OrderingType>;
+										readonly partialCmp: (left: [V, number], right: [V, number], at?: LocationType) => OptionType<OrderingType>;
 									}, dictionary5: {
-										readonly eq: (left: [V, number], right: [V, number], at?: Location) => boolean;
+										readonly eq: (left: [V, number], right: [V, number], at?: LocationType) => boolean;
 									} & {
 										readonly isEq?: boolean | undefined;
 									}): undefined;
@@ -1048,9 +1048,9 @@ export function filed<V>(self: Holder<V>, charter2: Dyn<{
 								}]),
 								isEq: true
 							});
-							let v!: RustString;
+							let v!: RustStringType;
 							let v2!: Arguments;
-							const args: [RustString, BTreeMap<number, [V, number][]>, BTreeSet<[V, number]>[]] = [
+							const args: [RustStringType, BTreeMapType<number, [V, number][]>, BTreeSetType<[V, number]>[]] = [
 								charted<[V, number]>(charts, Tuple.Debug<[V, number]>([dictionary1, U8.Debug]), Layouts.tuple([layout0, {
 									size: 1,
 									align: 1,
@@ -1064,7 +1064,7 @@ export function filed<V>(self: Holder<V>, charter2: Dyn<{
 								}),
 								files,
 								sets
-							] satisfies [RustString, BTreeMap<number, [V, number][]>, BTreeSet<[V, number]>[]];
+							] satisfies [RustStringType, BTreeMapType<number, [V, number][]>, BTreeSetType<[V, number]>[]];
 							const args2: Argument[] = [
 								Fmt.arg(args[0], RustString.Display.fmt),
 								Fmt.arg(args[1], BTreeMap.Debug(U8.Debug, Vec.Debug(Tuple.Debug<[V, number]>([dictionary1, U8.Debug]))).fmt),
@@ -1150,43 +1150,43 @@ export function filed<V>(self: Holder<V>, charter2: Dyn<{
 	}
 }
 export function charter<V>(self: Holder<V>, dictionary1: {
-	"fmt"(value: V, formatter: Formatter): unknown;
+	"fmt"(value: V, formatter: FormatterType): unknown;
 } & {
 	readonly trustedRandomAccess?: boolean | undefined;
 }, dictionary2: {
-	readonly clone: (value: V, at?: Location) => V;
+	readonly clone: (value: V, at?: LocationType) => V;
 } & {
-	"cloneFrom"?(target: V | Ref<V>, source: V, at?: Location): undefined;
+	"cloneFrom"?(target: V | Ref<V>, source: V, at?: LocationType): undefined;
 }, dictionary3: {
 	readonly cmp: (left: V, right: V) => OrderingType;
 }, dictionary4: {
-	readonly partialCmp: (left: V, right: V, at?: Location) => Option<OrderingType>;
+	readonly partialCmp: (left: V, right: V, at?: LocationType) => OptionType<OrderingType>;
 }, dictionary5: {
-	readonly eq: (left: V, right: V, at?: Location) => boolean;
+	readonly eq: (left: V, right: V, at?: LocationType) => boolean;
 } & {
 	readonly isEq?: boolean | undefined;
-}, layout0: SortLayout, drop0?: (value: V) => void): Dyn<{
-	"chart"(arg0: unknown, arg1: HashMap<number, [V, number], RandomState>[], arg2: [V, number], arg3: [V, number]): undefined;
-	"file"(arg0: unknown, arg1: BTreeMap<number, [V, number][]>, arg2: [V, number], arg3: [V, number]): undefined;
-	"sort"(arg0: unknown, arg1: BTreeSet<[V, number]>[], arg2: [V, number], arg3: [V, number], dictionary3: {
+}, layout0: SortLayout, drop0?: (value: V) => void): DynType<{
+	"chart"(arg0: unknown, arg1: HashMapType<number, [V, number], RandomStateType>[], arg2: [V, number], arg3: [V, number]): undefined;
+	"file"(arg0: unknown, arg1: BTreeMapType<number, [V, number][]>, arg2: [V, number], arg3: [V, number]): undefined;
+	"sort"(arg0: unknown, arg1: BTreeSetType<[V, number]>[], arg2: [V, number], arg3: [V, number], dictionary3: {
 		readonly cmp: (left: [V, number], right: [V, number]) => OrderingType;
 	}, dictionary4: {
-		readonly partialCmp: (left: [V, number], right: [V, number], at?: Location) => Option<OrderingType>;
+		readonly partialCmp: (left: [V, number], right: [V, number], at?: LocationType) => OptionType<OrderingType>;
 	}, dictionary5: {
-		readonly eq: (left: [V, number], right: [V, number], at?: Location) => boolean;
+		readonly eq: (left: [V, number], right: [V, number], at?: LocationType) => boolean;
 	} & {
 		readonly isEq?: boolean | undefined;
 	}): undefined;
 } & {
 	readonly Charter: {
-		"chart"(arg0: unknown, arg1: HashMap<number, [V, number], RandomState>[], arg2: [V, number], arg3: [V, number]): undefined;
-		"file"(arg0: unknown, arg1: BTreeMap<number, [V, number][]>, arg2: [V, number], arg3: [V, number]): undefined;
-		"sort"(arg0: unknown, arg1: BTreeSet<[V, number]>[], arg2: [V, number], arg3: [V, number], dictionary3: {
+		"chart"(arg0: unknown, arg1: HashMapType<number, [V, number], RandomStateType>[], arg2: [V, number], arg3: [V, number]): undefined;
+		"file"(arg0: unknown, arg1: BTreeMapType<number, [V, number][]>, arg2: [V, number], arg3: [V, number]): undefined;
+		"sort"(arg0: unknown, arg1: BTreeSetType<[V, number]>[], arg2: [V, number], arg3: [V, number], dictionary3: {
 			readonly cmp: (left: [V, number], right: [V, number]) => OrderingType;
 		}, dictionary4: {
-			readonly partialCmp: (left: [V, number], right: [V, number], at?: Location) => Option<OrderingType>;
+			readonly partialCmp: (left: [V, number], right: [V, number], at?: LocationType) => OptionType<OrderingType>;
 		}, dictionary5: {
-			readonly eq: (left: [V, number], right: [V, number], at?: Location) => boolean;
+			readonly eq: (left: [V, number], right: [V, number], at?: LocationType) => boolean;
 		} & {
 			readonly isEq?: boolean | undefined;
 		}): undefined;
@@ -1196,28 +1196,28 @@ export function charter<V>(self: Holder<V>, dictionary1: {
 	readonly [Dyn.COPY_KEY]?: string;
 	readonly [Dyn.PLACED]?: boolean;
 }> {
-	let v!: Dyn<{
-		"chart"(arg0: unknown, arg1: HashMap<number, [V, number], RandomState>[], arg2: [V, number], arg3: [V, number]): undefined;
-		"file"(arg0: unknown, arg1: BTreeMap<number, [V, number][]>, arg2: [V, number], arg3: [V, number]): undefined;
-		"sort"(arg0: unknown, arg1: BTreeSet<[V, number]>[], arg2: [V, number], arg3: [V, number], dictionary3: {
+	let v!: DynType<{
+		"chart"(arg0: unknown, arg1: HashMapType<number, [V, number], RandomStateType>[], arg2: [V, number], arg3: [V, number]): undefined;
+		"file"(arg0: unknown, arg1: BTreeMapType<number, [V, number][]>, arg2: [V, number], arg3: [V, number]): undefined;
+		"sort"(arg0: unknown, arg1: BTreeSetType<[V, number]>[], arg2: [V, number], arg3: [V, number], dictionary3: {
 			readonly cmp: (left: [V, number], right: [V, number]) => OrderingType;
 		}, dictionary4: {
-			readonly partialCmp: (left: [V, number], right: [V, number], at?: Location) => Option<OrderingType>;
+			readonly partialCmp: (left: [V, number], right: [V, number], at?: LocationType) => OptionType<OrderingType>;
 		}, dictionary5: {
-			readonly eq: (left: [V, number], right: [V, number], at?: Location) => boolean;
+			readonly eq: (left: [V, number], right: [V, number], at?: LocationType) => boolean;
 		} & {
 			readonly isEq?: boolean | undefined;
 		}): undefined;
 	} & {
 		readonly Charter: {
-			"chart"(arg0: unknown, arg1: HashMap<number, [V, number], RandomState>[], arg2: [V, number], arg3: [V, number]): undefined;
-			"file"(arg0: unknown, arg1: BTreeMap<number, [V, number][]>, arg2: [V, number], arg3: [V, number]): undefined;
-			"sort"(arg0: unknown, arg1: BTreeSet<[V, number]>[], arg2: [V, number], arg3: [V, number], dictionary3: {
+			"chart"(arg0: unknown, arg1: HashMapType<number, [V, number], RandomStateType>[], arg2: [V, number], arg3: [V, number]): undefined;
+			"file"(arg0: unknown, arg1: BTreeMapType<number, [V, number][]>, arg2: [V, number], arg3: [V, number]): undefined;
+			"sort"(arg0: unknown, arg1: BTreeSetType<[V, number]>[], arg2: [V, number], arg3: [V, number], dictionary3: {
 				readonly cmp: (left: [V, number], right: [V, number]) => OrderingType;
 			}, dictionary4: {
-				readonly partialCmp: (left: [V, number], right: [V, number], at?: Location) => Option<OrderingType>;
+				readonly partialCmp: (left: [V, number], right: [V, number], at?: LocationType) => OptionType<OrderingType>;
 			}, dictionary5: {
-				readonly eq: (left: [V, number], right: [V, number], at?: Location) => boolean;
+				readonly eq: (left: [V, number], right: [V, number], at?: LocationType) => boolean;
 			} & {
 				readonly isEq?: boolean | undefined;
 			}): undefined;
@@ -1258,19 +1258,19 @@ export function charter<V>(self: Holder<V>, dictionary1: {
 }
 type Holding = {};
 export function hold<V>(self: Holding, value: V, dictionary1: {
-	"fmt"(value: V, formatter: Formatter): unknown;
+	"fmt"(value: V, formatter: FormatterType): unknown;
 } & {
 	readonly trustedRandomAccess?: boolean | undefined;
 }, dictionary2: {
-	readonly clone: (value: V, at?: Location) => V;
+	readonly clone: (value: V, at?: LocationType) => V;
 } & {
-	"cloneFrom"?(target: V | Ref<V>, source: V, at?: Location): undefined;
+	"cloneFrom"?(target: V | Ref<V>, source: V, at?: LocationType): undefined;
 }, dictionary3: {
 	readonly cmp: (left: V, right: V) => OrderingType;
 }, dictionary4: {
-	readonly partialCmp: (left: V, right: V, at?: Location) => Option<OrderingType>;
+	readonly partialCmp: (left: V, right: V, at?: LocationType) => OptionType<OrderingType>;
 }, dictionary5: {
-	readonly eq: (left: V, right: V, at?: Location) => boolean;
+	readonly eq: (left: V, right: V, at?: LocationType) => boolean;
 } & {
 	readonly isEq?: boolean | undefined;
 }, drop0?: (value: V) => void): Holder<V> {
@@ -1307,62 +1307,62 @@ function filed2<
 	Associated1 extends TypeLambda = TypeLambda
 >(filing: S, dictionary1: {
 	"hold"<V>(arg0: S, arg1: V, dictionary3: {
-		"fmt"(value: V, formatter: Formatter): unknown;
+		"fmt"(value: V, formatter: FormatterType): unknown;
 	} & {
 		readonly trustedRandomAccess?: boolean | undefined;
 	}, dictionary4: {
-		readonly clone: (value: V, at?: Location) => V;
+		readonly clone: (value: V, at?: LocationType) => V;
 	} & {
-		"cloneFrom"?(target: V | Ref<V>, source: V, at?: Location): undefined;
+		"cloneFrom"?(target: V | Ref<V>, source: V, at?: LocationType): undefined;
 	}, dictionary5: {
 		readonly cmp: (left: V, right: V) => OrderingType;
 	}, dictionary6: {
-		readonly partialCmp: (left: V, right: V, at?: Location) => Option<OrderingType>;
+		readonly partialCmp: (left: V, right: V, at?: LocationType) => OptionType<OrderingType>;
 	}, dictionary7: {
-		readonly eq: (left: V, right: V, at?: Location) => boolean;
+		readonly eq: (left: V, right: V, at?: LocationType) => boolean;
 	} & {
 		readonly isEq?: boolean | undefined;
 	}, drop1?: (value: V) => void): Applied<Associated1, [V]>;
 	readonly held_0: <V>(dictionary1: {
-		"fmt"(value: V, formatter: Formatter): unknown;
+		"fmt"(value: V, formatter: FormatterType): unknown;
 	} & {
 		readonly trustedRandomAccess?: boolean | undefined;
 	}, dictionary2: {
-		readonly clone: (value: V, at?: Location) => V;
+		readonly clone: (value: V, at?: LocationType) => V;
 	} & {
-		"cloneFrom"?(target: V | Ref<V>, source: V, at?: Location): undefined;
+		"cloneFrom"?(target: V | Ref<V>, source: V, at?: LocationType): undefined;
 	}, dictionary3: {
 		readonly cmp: (left: V, right: V) => OrderingType;
 	}, dictionary4: {
-		readonly partialCmp: (left: V, right: V, at?: Location) => Option<OrderingType>;
+		readonly partialCmp: (left: V, right: V, at?: LocationType) => OptionType<OrderingType>;
 	}, dictionary5: {
-		readonly eq: (left: V, right: V, at?: Location) => boolean;
+		readonly eq: (left: V, right: V, at?: LocationType) => boolean;
 	} & {
 		readonly isEq?: boolean | undefined;
 	}, required0: SortLayout) => DynBound<Applied<Associated1, [V]>, {
 		"part"(arg0: Applied<Associated1, [V]>, arg1: number): Applied<Associated0, [V]>;
-		"filed"(arg0: Applied<Associated1, [V]>, arg1: Dyn<{
-			"chart"(arg0: unknown, arg1: HashMap<number, Applied<Associated0, [V]>, RandomState>[], arg2: Applied<Associated0, [V]>, arg3: Applied<Associated0, [V]>): undefined;
-			"file"(arg0: unknown, arg1: BTreeMap<number, Applied<Associated0, [V]>[]>, arg2: Applied<Associated0, [V]>, arg3: Applied<Associated0, [V]>): undefined;
-			"sort"(arg0: unknown, arg1: BTreeSet<Applied<Associated0, [V]>>[], arg2: Applied<Associated0, [V]>, arg3: Applied<Associated0, [V]>, dictionary3: {
+		"filed"(arg0: Applied<Associated1, [V]>, arg1: DynType<{
+			"chart"(arg0: unknown, arg1: HashMapType<number, Applied<Associated0, [V]>, RandomStateType>[], arg2: Applied<Associated0, [V]>, arg3: Applied<Associated0, [V]>): undefined;
+			"file"(arg0: unknown, arg1: BTreeMapType<number, Applied<Associated0, [V]>[]>, arg2: Applied<Associated0, [V]>, arg3: Applied<Associated0, [V]>): undefined;
+			"sort"(arg0: unknown, arg1: BTreeSetType<Applied<Associated0, [V]>>[], arg2: Applied<Associated0, [V]>, arg3: Applied<Associated0, [V]>, dictionary3: {
 				readonly cmp: (left: Applied<Associated0, [V]>, right: Applied<Associated0, [V]>) => OrderingType;
 			}, dictionary4: {
-				readonly partialCmp: (left: Applied<Associated0, [V]>, right: Applied<Associated0, [V]>, at?: Location) => Option<OrderingType>;
+				readonly partialCmp: (left: Applied<Associated0, [V]>, right: Applied<Associated0, [V]>, at?: LocationType) => OptionType<OrderingType>;
 			}, dictionary5: {
-				readonly eq: (left: Applied<Associated0, [V]>, right: Applied<Associated0, [V]>, at?: Location) => boolean;
+				readonly eq: (left: Applied<Associated0, [V]>, right: Applied<Associated0, [V]>, at?: LocationType) => boolean;
 			} & {
 				readonly isEq?: boolean | undefined;
 			}): undefined;
 		} & {
 			readonly Charter: {
-				"chart"(arg0: unknown, arg1: HashMap<number, Applied<Associated0, [V]>, RandomState>[], arg2: Applied<Associated0, [V]>, arg3: Applied<Associated0, [V]>): undefined;
-				"file"(arg0: unknown, arg1: BTreeMap<number, Applied<Associated0, [V]>[]>, arg2: Applied<Associated0, [V]>, arg3: Applied<Associated0, [V]>): undefined;
-				"sort"(arg0: unknown, arg1: BTreeSet<Applied<Associated0, [V]>>[], arg2: Applied<Associated0, [V]>, arg3: Applied<Associated0, [V]>, dictionary3: {
+				"chart"(arg0: unknown, arg1: HashMapType<number, Applied<Associated0, [V]>, RandomStateType>[], arg2: Applied<Associated0, [V]>, arg3: Applied<Associated0, [V]>): undefined;
+				"file"(arg0: unknown, arg1: BTreeMapType<number, Applied<Associated0, [V]>[]>, arg2: Applied<Associated0, [V]>, arg3: Applied<Associated0, [V]>): undefined;
+				"sort"(arg0: unknown, arg1: BTreeSetType<Applied<Associated0, [V]>>[], arg2: Applied<Associated0, [V]>, arg3: Applied<Associated0, [V]>, dictionary3: {
 					readonly cmp: (left: Applied<Associated0, [V]>, right: Applied<Associated0, [V]>) => OrderingType;
 				}, dictionary4: {
-					readonly partialCmp: (left: Applied<Associated0, [V]>, right: Applied<Associated0, [V]>, at?: Location) => Option<OrderingType>;
+					readonly partialCmp: (left: Applied<Associated0, [V]>, right: Applied<Associated0, [V]>, at?: LocationType) => OptionType<OrderingType>;
 				}, dictionary5: {
-					readonly eq: (left: Applied<Associated0, [V]>, right: Applied<Associated0, [V]>, at?: Location) => boolean;
+					readonly eq: (left: Applied<Associated0, [V]>, right: Applied<Associated0, [V]>, at?: LocationType) => boolean;
 				} & {
 					readonly isEq?: boolean | undefined;
 				}): undefined;
@@ -1371,29 +1371,29 @@ function filed2<
 			[Dyn.DROP_GLUE]?(value: unknown): void;
 			readonly [Dyn.COPY_KEY]?: string;
 			readonly [Dyn.PLACED]?: boolean;
-		}>): RustString;
-		"charter"(arg0: Applied<Associated1, [V]>): Dyn<{
-			"chart"(arg0: unknown, arg1: HashMap<number, Applied<Associated0, [V]>, RandomState>[], arg2: Applied<Associated0, [V]>, arg3: Applied<Associated0, [V]>): undefined;
-			"file"(arg0: unknown, arg1: BTreeMap<number, Applied<Associated0, [V]>[]>, arg2: Applied<Associated0, [V]>, arg3: Applied<Associated0, [V]>): undefined;
-			"sort"(arg0: unknown, arg1: BTreeSet<Applied<Associated0, [V]>>[], arg2: Applied<Associated0, [V]>, arg3: Applied<Associated0, [V]>, dictionary3: {
+		}>): RustStringType;
+		"charter"(arg0: Applied<Associated1, [V]>): DynType<{
+			"chart"(arg0: unknown, arg1: HashMapType<number, Applied<Associated0, [V]>, RandomStateType>[], arg2: Applied<Associated0, [V]>, arg3: Applied<Associated0, [V]>): undefined;
+			"file"(arg0: unknown, arg1: BTreeMapType<number, Applied<Associated0, [V]>[]>, arg2: Applied<Associated0, [V]>, arg3: Applied<Associated0, [V]>): undefined;
+			"sort"(arg0: unknown, arg1: BTreeSetType<Applied<Associated0, [V]>>[], arg2: Applied<Associated0, [V]>, arg3: Applied<Associated0, [V]>, dictionary3: {
 				readonly cmp: (left: Applied<Associated0, [V]>, right: Applied<Associated0, [V]>) => OrderingType;
 			}, dictionary4: {
-				readonly partialCmp: (left: Applied<Associated0, [V]>, right: Applied<Associated0, [V]>, at?: Location) => Option<OrderingType>;
+				readonly partialCmp: (left: Applied<Associated0, [V]>, right: Applied<Associated0, [V]>, at?: LocationType) => OptionType<OrderingType>;
 			}, dictionary5: {
-				readonly eq: (left: Applied<Associated0, [V]>, right: Applied<Associated0, [V]>, at?: Location) => boolean;
+				readonly eq: (left: Applied<Associated0, [V]>, right: Applied<Associated0, [V]>, at?: LocationType) => boolean;
 			} & {
 				readonly isEq?: boolean | undefined;
 			}): undefined;
 		} & {
 			readonly Charter: {
-				"chart"(arg0: unknown, arg1: HashMap<number, Applied<Associated0, [V]>, RandomState>[], arg2: Applied<Associated0, [V]>, arg3: Applied<Associated0, [V]>): undefined;
-				"file"(arg0: unknown, arg1: BTreeMap<number, Applied<Associated0, [V]>[]>, arg2: Applied<Associated0, [V]>, arg3: Applied<Associated0, [V]>): undefined;
-				"sort"(arg0: unknown, arg1: BTreeSet<Applied<Associated0, [V]>>[], arg2: Applied<Associated0, [V]>, arg3: Applied<Associated0, [V]>, dictionary3: {
+				"chart"(arg0: unknown, arg1: HashMapType<number, Applied<Associated0, [V]>, RandomStateType>[], arg2: Applied<Associated0, [V]>, arg3: Applied<Associated0, [V]>): undefined;
+				"file"(arg0: unknown, arg1: BTreeMapType<number, Applied<Associated0, [V]>[]>, arg2: Applied<Associated0, [V]>, arg3: Applied<Associated0, [V]>): undefined;
+				"sort"(arg0: unknown, arg1: BTreeSetType<Applied<Associated0, [V]>>[], arg2: Applied<Associated0, [V]>, arg3: Applied<Associated0, [V]>, dictionary3: {
 					readonly cmp: (left: Applied<Associated0, [V]>, right: Applied<Associated0, [V]>) => OrderingType;
 				}, dictionary4: {
-					readonly partialCmp: (left: Applied<Associated0, [V]>, right: Applied<Associated0, [V]>, at?: Location) => Option<OrderingType>;
+					readonly partialCmp: (left: Applied<Associated0, [V]>, right: Applied<Associated0, [V]>, at?: LocationType) => OptionType<OrderingType>;
 				}, dictionary5: {
-					readonly eq: (left: Applied<Associated0, [V]>, right: Applied<Associated0, [V]>, at?: Location) => boolean;
+					readonly eq: (left: Applied<Associated0, [V]>, right: Applied<Associated0, [V]>, at?: LocationType) => boolean;
 				} & {
 					readonly isEq?: boolean | undefined;
 				}): undefined;
@@ -1404,56 +1404,56 @@ function filed2<
 			readonly [Dyn.PLACED]?: boolean;
 		}>;
 		readonly Debug: {
-			"fmt"(value: Applied<Associated1, [V]>, formatter: Formatter): unknown;
+			"fmt"(value: Applied<Associated1, [V]>, formatter: FormatterType): unknown;
 		} & {
 			readonly trustedRandomAccess?: boolean | undefined;
 		};
 		readonly part_0: {
-			"fmt"(value: Applied<Associated0, [V]>, formatter: Formatter): unknown;
+			"fmt"(value: Applied<Associated0, [V]>, formatter: FormatterType): unknown;
 		} & {
 			readonly trustedRandomAccess?: boolean | undefined;
 		};
 		readonly part_1: {
-			readonly clone: (value: Applied<Associated0, [V]>, at?: Location) => Applied<Associated0, [V]>;
+			readonly clone: (value: Applied<Associated0, [V]>, at?: LocationType) => Applied<Associated0, [V]>;
 		} & {
-			"cloneFrom"?(target: Applied<Associated0, [V]> | Ref<Applied<Associated0, [V]>>, source: Applied<Associated0, [V]>, at?: Location): undefined;
+			"cloneFrom"?(target: Applied<Associated0, [V]> | Ref<Applied<Associated0, [V]>>, source: Applied<Associated0, [V]>, at?: LocationType): undefined;
 		};
 		readonly part_2: {
 			readonly cmp: (left: Applied<Associated0, [V]>, right: Applied<Associated0, [V]>) => OrderingType;
 		};
 		readonly part_3: {
-			readonly partialCmp: (left: Applied<Associated0, [V]>, right: Applied<Associated0, [V]>, at?: Location) => Option<OrderingType>;
+			readonly partialCmp: (left: Applied<Associated0, [V]>, right: Applied<Associated0, [V]>, at?: LocationType) => OptionType<OrderingType>;
 		};
 		readonly part_4: {
-			readonly eq: (left: Applied<Associated0, [V]>, right: Applied<Associated0, [V]>, at?: Location) => boolean;
+			readonly eq: (left: Applied<Associated0, [V]>, right: Applied<Associated0, [V]>, at?: LocationType) => boolean;
 		} & {
 			readonly isEq?: boolean | undefined;
 		};
 		readonly Part_drop?: ((value: Applied<Associated0, [V]>) => void) | undefined;
 	}, {
 		"part"(arg0: Applied<Associated1, [V]>, arg1: number): Applied<Associated0, [V]>;
-		"filed"(arg0: Applied<Associated1, [V]>, arg1: Dyn<{
-			"chart"(arg0: unknown, arg1: HashMap<number, Applied<Associated0, [V]>, RandomState>[], arg2: Applied<Associated0, [V]>, arg3: Applied<Associated0, [V]>): undefined;
-			"file"(arg0: unknown, arg1: BTreeMap<number, Applied<Associated0, [V]>[]>, arg2: Applied<Associated0, [V]>, arg3: Applied<Associated0, [V]>): undefined;
-			"sort"(arg0: unknown, arg1: BTreeSet<Applied<Associated0, [V]>>[], arg2: Applied<Associated0, [V]>, arg3: Applied<Associated0, [V]>, dictionary3: {
+		"filed"(arg0: Applied<Associated1, [V]>, arg1: DynType<{
+			"chart"(arg0: unknown, arg1: HashMapType<number, Applied<Associated0, [V]>, RandomStateType>[], arg2: Applied<Associated0, [V]>, arg3: Applied<Associated0, [V]>): undefined;
+			"file"(arg0: unknown, arg1: BTreeMapType<number, Applied<Associated0, [V]>[]>, arg2: Applied<Associated0, [V]>, arg3: Applied<Associated0, [V]>): undefined;
+			"sort"(arg0: unknown, arg1: BTreeSetType<Applied<Associated0, [V]>>[], arg2: Applied<Associated0, [V]>, arg3: Applied<Associated0, [V]>, dictionary3: {
 				readonly cmp: (left: Applied<Associated0, [V]>, right: Applied<Associated0, [V]>) => OrderingType;
 			}, dictionary4: {
-				readonly partialCmp: (left: Applied<Associated0, [V]>, right: Applied<Associated0, [V]>, at?: Location) => Option<OrderingType>;
+				readonly partialCmp: (left: Applied<Associated0, [V]>, right: Applied<Associated0, [V]>, at?: LocationType) => OptionType<OrderingType>;
 			}, dictionary5: {
-				readonly eq: (left: Applied<Associated0, [V]>, right: Applied<Associated0, [V]>, at?: Location) => boolean;
+				readonly eq: (left: Applied<Associated0, [V]>, right: Applied<Associated0, [V]>, at?: LocationType) => boolean;
 			} & {
 				readonly isEq?: boolean | undefined;
 			}): undefined;
 		} & {
 			readonly Charter: {
-				"chart"(arg0: unknown, arg1: HashMap<number, Applied<Associated0, [V]>, RandomState>[], arg2: Applied<Associated0, [V]>, arg3: Applied<Associated0, [V]>): undefined;
-				"file"(arg0: unknown, arg1: BTreeMap<number, Applied<Associated0, [V]>[]>, arg2: Applied<Associated0, [V]>, arg3: Applied<Associated0, [V]>): undefined;
-				"sort"(arg0: unknown, arg1: BTreeSet<Applied<Associated0, [V]>>[], arg2: Applied<Associated0, [V]>, arg3: Applied<Associated0, [V]>, dictionary3: {
+				"chart"(arg0: unknown, arg1: HashMapType<number, Applied<Associated0, [V]>, RandomStateType>[], arg2: Applied<Associated0, [V]>, arg3: Applied<Associated0, [V]>): undefined;
+				"file"(arg0: unknown, arg1: BTreeMapType<number, Applied<Associated0, [V]>[]>, arg2: Applied<Associated0, [V]>, arg3: Applied<Associated0, [V]>): undefined;
+				"sort"(arg0: unknown, arg1: BTreeSetType<Applied<Associated0, [V]>>[], arg2: Applied<Associated0, [V]>, arg3: Applied<Associated0, [V]>, dictionary3: {
 					readonly cmp: (left: Applied<Associated0, [V]>, right: Applied<Associated0, [V]>) => OrderingType;
 				}, dictionary4: {
-					readonly partialCmp: (left: Applied<Associated0, [V]>, right: Applied<Associated0, [V]>, at?: Location) => Option<OrderingType>;
+					readonly partialCmp: (left: Applied<Associated0, [V]>, right: Applied<Associated0, [V]>, at?: LocationType) => OptionType<OrderingType>;
 				}, dictionary5: {
-					readonly eq: (left: Applied<Associated0, [V]>, right: Applied<Associated0, [V]>, at?: Location) => boolean;
+					readonly eq: (left: Applied<Associated0, [V]>, right: Applied<Associated0, [V]>, at?: LocationType) => boolean;
 				} & {
 					readonly isEq?: boolean | undefined;
 				}): undefined;
@@ -1462,29 +1462,29 @@ function filed2<
 			[Dyn.DROP_GLUE]?(value: unknown): void;
 			readonly [Dyn.COPY_KEY]?: string;
 			readonly [Dyn.PLACED]?: boolean;
-		}>): RustString;
-		"charter"(arg0: Applied<Associated1, [V]>): Dyn<{
-			"chart"(arg0: unknown, arg1: HashMap<number, Applied<Associated0, [V]>, RandomState>[], arg2: Applied<Associated0, [V]>, arg3: Applied<Associated0, [V]>): undefined;
-			"file"(arg0: unknown, arg1: BTreeMap<number, Applied<Associated0, [V]>[]>, arg2: Applied<Associated0, [V]>, arg3: Applied<Associated0, [V]>): undefined;
-			"sort"(arg0: unknown, arg1: BTreeSet<Applied<Associated0, [V]>>[], arg2: Applied<Associated0, [V]>, arg3: Applied<Associated0, [V]>, dictionary3: {
+		}>): RustStringType;
+		"charter"(arg0: Applied<Associated1, [V]>): DynType<{
+			"chart"(arg0: unknown, arg1: HashMapType<number, Applied<Associated0, [V]>, RandomStateType>[], arg2: Applied<Associated0, [V]>, arg3: Applied<Associated0, [V]>): undefined;
+			"file"(arg0: unknown, arg1: BTreeMapType<number, Applied<Associated0, [V]>[]>, arg2: Applied<Associated0, [V]>, arg3: Applied<Associated0, [V]>): undefined;
+			"sort"(arg0: unknown, arg1: BTreeSetType<Applied<Associated0, [V]>>[], arg2: Applied<Associated0, [V]>, arg3: Applied<Associated0, [V]>, dictionary3: {
 				readonly cmp: (left: Applied<Associated0, [V]>, right: Applied<Associated0, [V]>) => OrderingType;
 			}, dictionary4: {
-				readonly partialCmp: (left: Applied<Associated0, [V]>, right: Applied<Associated0, [V]>, at?: Location) => Option<OrderingType>;
+				readonly partialCmp: (left: Applied<Associated0, [V]>, right: Applied<Associated0, [V]>, at?: LocationType) => OptionType<OrderingType>;
 			}, dictionary5: {
-				readonly eq: (left: Applied<Associated0, [V]>, right: Applied<Associated0, [V]>, at?: Location) => boolean;
+				readonly eq: (left: Applied<Associated0, [V]>, right: Applied<Associated0, [V]>, at?: LocationType) => boolean;
 			} & {
 				readonly isEq?: boolean | undefined;
 			}): undefined;
 		} & {
 			readonly Charter: {
-				"chart"(arg0: unknown, arg1: HashMap<number, Applied<Associated0, [V]>, RandomState>[], arg2: Applied<Associated0, [V]>, arg3: Applied<Associated0, [V]>): undefined;
-				"file"(arg0: unknown, arg1: BTreeMap<number, Applied<Associated0, [V]>[]>, arg2: Applied<Associated0, [V]>, arg3: Applied<Associated0, [V]>): undefined;
-				"sort"(arg0: unknown, arg1: BTreeSet<Applied<Associated0, [V]>>[], arg2: Applied<Associated0, [V]>, arg3: Applied<Associated0, [V]>, dictionary3: {
+				"chart"(arg0: unknown, arg1: HashMapType<number, Applied<Associated0, [V]>, RandomStateType>[], arg2: Applied<Associated0, [V]>, arg3: Applied<Associated0, [V]>): undefined;
+				"file"(arg0: unknown, arg1: BTreeMapType<number, Applied<Associated0, [V]>[]>, arg2: Applied<Associated0, [V]>, arg3: Applied<Associated0, [V]>): undefined;
+				"sort"(arg0: unknown, arg1: BTreeSetType<Applied<Associated0, [V]>>[], arg2: Applied<Associated0, [V]>, arg3: Applied<Associated0, [V]>, dictionary3: {
 					readonly cmp: (left: Applied<Associated0, [V]>, right: Applied<Associated0, [V]>) => OrderingType;
 				}, dictionary4: {
-					readonly partialCmp: (left: Applied<Associated0, [V]>, right: Applied<Associated0, [V]>, at?: Location) => Option<OrderingType>;
+					readonly partialCmp: (left: Applied<Associated0, [V]>, right: Applied<Associated0, [V]>, at?: LocationType) => OptionType<OrderingType>;
 				}, dictionary5: {
-					readonly eq: (left: Applied<Associated0, [V]>, right: Applied<Associated0, [V]>, at?: Location) => boolean;
+					readonly eq: (left: Applied<Associated0, [V]>, right: Applied<Associated0, [V]>, at?: LocationType) => boolean;
 				} & {
 					readonly isEq?: boolean | undefined;
 				}): undefined;
@@ -1495,34 +1495,34 @@ function filed2<
 			readonly [Dyn.PLACED]?: boolean;
 		}>;
 		readonly Debug: {
-			"fmt"(value: Applied<Associated1, [V]>, formatter: Formatter): unknown;
+			"fmt"(value: Applied<Associated1, [V]>, formatter: FormatterType): unknown;
 		} & {
 			readonly trustedRandomAccess?: boolean | undefined;
 		};
 		readonly part_0: {
-			"fmt"(value: Applied<Associated0, [V]>, formatter: Formatter): unknown;
+			"fmt"(value: Applied<Associated0, [V]>, formatter: FormatterType): unknown;
 		} & {
 			readonly trustedRandomAccess?: boolean | undefined;
 		};
 		readonly part_1: {
-			readonly clone: (value: Applied<Associated0, [V]>, at?: Location) => Applied<Associated0, [V]>;
+			readonly clone: (value: Applied<Associated0, [V]>, at?: LocationType) => Applied<Associated0, [V]>;
 		} & {
-			"cloneFrom"?(target: Applied<Associated0, [V]> | Ref<Applied<Associated0, [V]>>, source: Applied<Associated0, [V]>, at?: Location): undefined;
+			"cloneFrom"?(target: Applied<Associated0, [V]> | Ref<Applied<Associated0, [V]>>, source: Applied<Associated0, [V]>, at?: LocationType): undefined;
 		};
 		readonly part_2: {
 			readonly cmp: (left: Applied<Associated0, [V]>, right: Applied<Associated0, [V]>) => OrderingType;
 		};
 		readonly part_3: {
-			readonly partialCmp: (left: Applied<Associated0, [V]>, right: Applied<Associated0, [V]>, at?: Location) => Option<OrderingType>;
+			readonly partialCmp: (left: Applied<Associated0, [V]>, right: Applied<Associated0, [V]>, at?: LocationType) => OptionType<OrderingType>;
 		};
 		readonly part_4: {
-			readonly eq: (left: Applied<Associated0, [V]>, right: Applied<Associated0, [V]>, at?: Location) => boolean;
+			readonly eq: (left: Applied<Associated0, [V]>, right: Applied<Associated0, [V]>, at?: LocationType) => boolean;
 		} & {
 			readonly isEq?: boolean | undefined;
 		};
 		readonly Part_drop?: ((value: Applied<Associated0, [V]>) => void) | undefined;
 	}>;
-}, layout0: SortLayout, drop0?: (value: S) => void): RustString {
+}, layout0: SortLayout, drop0?: (value: S) => void): RustStringType {
 	const held: Applied<Associated1, [string]> = dictionary1.hold(filing, "tab", Str.Debug, RefRecord.cloneShared<string>(), Str.Ord, RefRecord.sharedPartialOrd(Str.PartialOrd), {
 		...RefRecord.sharedPartialEq({
 			...Str.PartialEq,
@@ -1552,7 +1552,7 @@ function filed2<
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}).part_0, layout0);
-	const inside: RustString = dictionary1.held_0(Str.Debug, RefRecord.cloneShared<string>(), Str.Ord, RefRecord.sharedPartialOrd(Str.PartialOrd), {
+	const inside: RustStringType = dictionary1.held_0(Str.Debug, RefRecord.cloneShared<string>(), Str.Ord, RefRecord.sharedPartialOrd(Str.PartialOrd), {
 		...RefRecord.sharedPartialEq({
 			...Str.PartialEq,
 			isEq: true
@@ -1588,28 +1588,28 @@ function filed2<
 			Charter: vt
 		}
 	});
-	const charter2: Dyn<{
-		"chart"(arg0: unknown, arg1: HashMap<number, Applied<Associated0, [string]>, RandomState>[], arg2: Applied<Associated0, [string]>, arg3: Applied<Associated0, [string]>): undefined;
-		"file"(arg0: unknown, arg1: BTreeMap<number, Applied<Associated0, [string]>[]>, arg2: Applied<Associated0, [string]>, arg3: Applied<Associated0, [string]>): undefined;
-		"sort"(arg0: unknown, arg1: BTreeSet<Applied<Associated0, [string]>>[], arg2: Applied<Associated0, [string]>, arg3: Applied<Associated0, [string]>, dictionary3: {
+	const charter2: DynType<{
+		"chart"(arg0: unknown, arg1: HashMapType<number, Applied<Associated0, [string]>, RandomStateType>[], arg2: Applied<Associated0, [string]>, arg3: Applied<Associated0, [string]>): undefined;
+		"file"(arg0: unknown, arg1: BTreeMapType<number, Applied<Associated0, [string]>[]>, arg2: Applied<Associated0, [string]>, arg3: Applied<Associated0, [string]>): undefined;
+		"sort"(arg0: unknown, arg1: BTreeSetType<Applied<Associated0, [string]>>[], arg2: Applied<Associated0, [string]>, arg3: Applied<Associated0, [string]>, dictionary3: {
 			readonly cmp: (left: Applied<Associated0, [string]>, right: Applied<Associated0, [string]>) => OrderingType;
 		}, dictionary4: {
-			readonly partialCmp: (left: Applied<Associated0, [string]>, right: Applied<Associated0, [string]>, at?: Location) => Option<OrderingType>;
+			readonly partialCmp: (left: Applied<Associated0, [string]>, right: Applied<Associated0, [string]>, at?: LocationType) => OptionType<OrderingType>;
 		}, dictionary5: {
-			readonly eq: (left: Applied<Associated0, [string]>, right: Applied<Associated0, [string]>, at?: Location) => boolean;
+			readonly eq: (left: Applied<Associated0, [string]>, right: Applied<Associated0, [string]>, at?: LocationType) => boolean;
 		} & {
 			readonly isEq?: boolean | undefined;
 		}): undefined;
 	} & {
 		readonly Charter: {
-			"chart"(arg0: unknown, arg1: HashMap<number, Applied<Associated0, [string]>, RandomState>[], arg2: Applied<Associated0, [string]>, arg3: Applied<Associated0, [string]>): undefined;
-			"file"(arg0: unknown, arg1: BTreeMap<number, Applied<Associated0, [string]>[]>, arg2: Applied<Associated0, [string]>, arg3: Applied<Associated0, [string]>): undefined;
-			"sort"(arg0: unknown, arg1: BTreeSet<Applied<Associated0, [string]>>[], arg2: Applied<Associated0, [string]>, arg3: Applied<Associated0, [string]>, dictionary3: {
+			"chart"(arg0: unknown, arg1: HashMapType<number, Applied<Associated0, [string]>, RandomStateType>[], arg2: Applied<Associated0, [string]>, arg3: Applied<Associated0, [string]>): undefined;
+			"file"(arg0: unknown, arg1: BTreeMapType<number, Applied<Associated0, [string]>[]>, arg2: Applied<Associated0, [string]>, arg3: Applied<Associated0, [string]>): undefined;
+			"sort"(arg0: unknown, arg1: BTreeSetType<Applied<Associated0, [string]>>[], arg2: Applied<Associated0, [string]>, arg3: Applied<Associated0, [string]>, dictionary3: {
 				readonly cmp: (left: Applied<Associated0, [string]>, right: Applied<Associated0, [string]>) => OrderingType;
 			}, dictionary4: {
-				readonly partialCmp: (left: Applied<Associated0, [string]>, right: Applied<Associated0, [string]>, at?: Location) => Option<OrderingType>;
+				readonly partialCmp: (left: Applied<Associated0, [string]>, right: Applied<Associated0, [string]>, at?: LocationType) => OptionType<OrderingType>;
 			}, dictionary5: {
-				readonly eq: (left: Applied<Associated0, [string]>, right: Applied<Associated0, [string]>, at?: Location) => boolean;
+				readonly eq: (left: Applied<Associated0, [string]>, right: Applied<Associated0, [string]>, at?: LocationType) => boolean;
 			} & {
 				readonly isEq?: boolean | undefined;
 			}): undefined;
@@ -1642,7 +1642,7 @@ function filed2<
 	{
 		let unwound = false;
 		try {
-			let charts: HashMap<number, Applied<Associated0, [string]>, RandomState>[] = Vec.made([HashMap.from([[0, dictionary1.held_0(Str.Debug, RefRecord.cloneShared<string>(), Str.Ord, RefRecord.sharedPartialOrd(Str.PartialOrd), {
+			let charts: HashMapType<number, Applied<Associated0, [string]>, RandomStateType>[] = Vec.made([HashMap.from([[0, dictionary1.held_0(Str.Debug, RefRecord.cloneShared<string>(), Str.Ord, RefRecord.sharedPartialOrd(Str.PartialOrd), {
 				...RefRecord.sharedPartialEq({
 					...Str.PartialEq,
 					isEq: true
@@ -1684,7 +1684,7 @@ function filed2<
 				name: "u8",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-			}, layout0]), HashMap.WIDE) satisfies HashMap<number, Applied<Associated0, [string]>, RandomState>] satisfies HashMap<number, Applied<Associated0, [string]>, RandomState>[], Layouts.laid({
+			}, layout0]), HashMap.WIDE) satisfies HashMapType<number, Applied<Associated0, [string]>, RandomStateType>] satisfies HashMapType<number, Applied<Associated0, [string]>, RandomStateType>[], Layouts.laid({
 				size: 48,
 				align: 8,
 				niche: {
@@ -1698,28 +1698,28 @@ function filed2<
 				layout0,
 				">"
 			]));
-			const dyn: Dyn<{
-				"chart"(arg0: unknown, arg1: HashMap<number, Applied<Associated0, [string]>, RandomState>[], arg2: Applied<Associated0, [string]>, arg3: Applied<Associated0, [string]>): undefined;
-				"file"(arg0: unknown, arg1: BTreeMap<number, Applied<Associated0, [string]>[]>, arg2: Applied<Associated0, [string]>, arg3: Applied<Associated0, [string]>): undefined;
-				"sort"(arg0: unknown, arg1: BTreeSet<Applied<Associated0, [string]>>[], arg2: Applied<Associated0, [string]>, arg3: Applied<Associated0, [string]>, dictionary3: {
+			const dyn: DynType<{
+				"chart"(arg0: unknown, arg1: HashMapType<number, Applied<Associated0, [string]>, RandomStateType>[], arg2: Applied<Associated0, [string]>, arg3: Applied<Associated0, [string]>): undefined;
+				"file"(arg0: unknown, arg1: BTreeMapType<number, Applied<Associated0, [string]>[]>, arg2: Applied<Associated0, [string]>, arg3: Applied<Associated0, [string]>): undefined;
+				"sort"(arg0: unknown, arg1: BTreeSetType<Applied<Associated0, [string]>>[], arg2: Applied<Associated0, [string]>, arg3: Applied<Associated0, [string]>, dictionary3: {
 					readonly cmp: (left: Applied<Associated0, [string]>, right: Applied<Associated0, [string]>) => OrderingType;
 				}, dictionary4: {
-					readonly partialCmp: (left: Applied<Associated0, [string]>, right: Applied<Associated0, [string]>, at?: Location) => Option<OrderingType>;
+					readonly partialCmp: (left: Applied<Associated0, [string]>, right: Applied<Associated0, [string]>, at?: LocationType) => OptionType<OrderingType>;
 				}, dictionary5: {
-					readonly eq: (left: Applied<Associated0, [string]>, right: Applied<Associated0, [string]>, at?: Location) => boolean;
+					readonly eq: (left: Applied<Associated0, [string]>, right: Applied<Associated0, [string]>, at?: LocationType) => boolean;
 				} & {
 					readonly isEq?: boolean | undefined;
 				}): undefined;
 			} & {
 				readonly Charter: {
-					"chart"(arg0: unknown, arg1: HashMap<number, Applied<Associated0, [string]>, RandomState>[], arg2: Applied<Associated0, [string]>, arg3: Applied<Associated0, [string]>): undefined;
-					"file"(arg0: unknown, arg1: BTreeMap<number, Applied<Associated0, [string]>[]>, arg2: Applied<Associated0, [string]>, arg3: Applied<Associated0, [string]>): undefined;
-					"sort"(arg0: unknown, arg1: BTreeSet<Applied<Associated0, [string]>>[], arg2: Applied<Associated0, [string]>, arg3: Applied<Associated0, [string]>, dictionary3: {
+					"chart"(arg0: unknown, arg1: HashMapType<number, Applied<Associated0, [string]>, RandomStateType>[], arg2: Applied<Associated0, [string]>, arg3: Applied<Associated0, [string]>): undefined;
+					"file"(arg0: unknown, arg1: BTreeMapType<number, Applied<Associated0, [string]>[]>, arg2: Applied<Associated0, [string]>, arg3: Applied<Associated0, [string]>): undefined;
+					"sort"(arg0: unknown, arg1: BTreeSetType<Applied<Associated0, [string]>>[], arg2: Applied<Associated0, [string]>, arg3: Applied<Associated0, [string]>, dictionary3: {
 						readonly cmp: (left: Applied<Associated0, [string]>, right: Applied<Associated0, [string]>) => OrderingType;
 					}, dictionary4: {
-						readonly partialCmp: (left: Applied<Associated0, [string]>, right: Applied<Associated0, [string]>, at?: Location) => Option<OrderingType>;
+						readonly partialCmp: (left: Applied<Associated0, [string]>, right: Applied<Associated0, [string]>, at?: LocationType) => OptionType<OrderingType>;
 					}, dictionary5: {
-						readonly eq: (left: Applied<Associated0, [string]>, right: Applied<Associated0, [string]>, at?: Location) => boolean;
+						readonly eq: (left: Applied<Associated0, [string]>, right: Applied<Associated0, [string]>, at?: LocationType) => boolean;
 					} & {
 						readonly isEq?: boolean | undefined;
 					}): undefined;
@@ -1770,8 +1770,8 @@ function filed2<
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			}).part(held, 14));
-			let last!: HashMap<number, Applied<Associated0, [string]>, RandomState>;
-			let patternValue: Option<HashMap<number, Applied<Associated0, [string]>, RandomState>> = Vec.last(charts);
+			let last!: HashMapType<number, Applied<Associated0, [string]>, RandomStateType>;
+			let patternValue: OptionType<HashMapType<number, Applied<Associated0, [string]>, RandomStateType>> = Vec.last(charts);
 			if (true && patternValue !== null && (last = patternValue, true)) {
 				HashMap.insert(last, 2, dictionary1.held_0(Str.Debug, RefRecord.cloneShared<string>(), Str.Ord, RefRecord.sharedPartialOrd(Str.PartialOrd), {
 					...RefRecord.sharedPartialEq({
@@ -1795,29 +1795,29 @@ function filed2<
 					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 				}).part(held, 15));
 			}
-			let files: BTreeMap<number, Applied<Associated0, [string]>[]> = BTreeMap.new(U8.Ord) satisfies BTreeMap<number, Applied<Associated0, [string]>[]>;
-			const dyn2: Dyn<{
-				"chart"(arg0: unknown, arg1: HashMap<number, Applied<Associated0, [string]>, RandomState>[], arg2: Applied<Associated0, [string]>, arg3: Applied<Associated0, [string]>): undefined;
-				"file"(arg0: unknown, arg1: BTreeMap<number, Applied<Associated0, [string]>[]>, arg2: Applied<Associated0, [string]>, arg3: Applied<Associated0, [string]>): undefined;
-				"sort"(arg0: unknown, arg1: BTreeSet<Applied<Associated0, [string]>>[], arg2: Applied<Associated0, [string]>, arg3: Applied<Associated0, [string]>, dictionary3: {
+			let files: BTreeMapType<number, Applied<Associated0, [string]>[]> = BTreeMap.new(U8.Ord) satisfies BTreeMapType<number, Applied<Associated0, [string]>[]>;
+			const dyn2: DynType<{
+				"chart"(arg0: unknown, arg1: HashMapType<number, Applied<Associated0, [string]>, RandomStateType>[], arg2: Applied<Associated0, [string]>, arg3: Applied<Associated0, [string]>): undefined;
+				"file"(arg0: unknown, arg1: BTreeMapType<number, Applied<Associated0, [string]>[]>, arg2: Applied<Associated0, [string]>, arg3: Applied<Associated0, [string]>): undefined;
+				"sort"(arg0: unknown, arg1: BTreeSetType<Applied<Associated0, [string]>>[], arg2: Applied<Associated0, [string]>, arg3: Applied<Associated0, [string]>, dictionary3: {
 					readonly cmp: (left: Applied<Associated0, [string]>, right: Applied<Associated0, [string]>) => OrderingType;
 				}, dictionary4: {
-					readonly partialCmp: (left: Applied<Associated0, [string]>, right: Applied<Associated0, [string]>, at?: Location) => Option<OrderingType>;
+					readonly partialCmp: (left: Applied<Associated0, [string]>, right: Applied<Associated0, [string]>, at?: LocationType) => OptionType<OrderingType>;
 				}, dictionary5: {
-					readonly eq: (left: Applied<Associated0, [string]>, right: Applied<Associated0, [string]>, at?: Location) => boolean;
+					readonly eq: (left: Applied<Associated0, [string]>, right: Applied<Associated0, [string]>, at?: LocationType) => boolean;
 				} & {
 					readonly isEq?: boolean | undefined;
 				}): undefined;
 			} & {
 				readonly Charter: {
-					"chart"(arg0: unknown, arg1: HashMap<number, Applied<Associated0, [string]>, RandomState>[], arg2: Applied<Associated0, [string]>, arg3: Applied<Associated0, [string]>): undefined;
-					"file"(arg0: unknown, arg1: BTreeMap<number, Applied<Associated0, [string]>[]>, arg2: Applied<Associated0, [string]>, arg3: Applied<Associated0, [string]>): undefined;
-					"sort"(arg0: unknown, arg1: BTreeSet<Applied<Associated0, [string]>>[], arg2: Applied<Associated0, [string]>, arg3: Applied<Associated0, [string]>, dictionary3: {
+					"chart"(arg0: unknown, arg1: HashMapType<number, Applied<Associated0, [string]>, RandomStateType>[], arg2: Applied<Associated0, [string]>, arg3: Applied<Associated0, [string]>): undefined;
+					"file"(arg0: unknown, arg1: BTreeMapType<number, Applied<Associated0, [string]>[]>, arg2: Applied<Associated0, [string]>, arg3: Applied<Associated0, [string]>): undefined;
+					"sort"(arg0: unknown, arg1: BTreeSetType<Applied<Associated0, [string]>>[], arg2: Applied<Associated0, [string]>, arg3: Applied<Associated0, [string]>, dictionary3: {
 						readonly cmp: (left: Applied<Associated0, [string]>, right: Applied<Associated0, [string]>) => OrderingType;
 					}, dictionary4: {
-						readonly partialCmp: (left: Applied<Associated0, [string]>, right: Applied<Associated0, [string]>, at?: Location) => Option<OrderingType>;
+						readonly partialCmp: (left: Applied<Associated0, [string]>, right: Applied<Associated0, [string]>, at?: LocationType) => OptionType<OrderingType>;
 					}, dictionary5: {
-						readonly eq: (left: Applied<Associated0, [string]>, right: Applied<Associated0, [string]>, at?: Location) => boolean;
+						readonly eq: (left: Applied<Associated0, [string]>, right: Applied<Associated0, [string]>, at?: LocationType) => boolean;
 					} & {
 						readonly isEq?: boolean | undefined;
 					}): undefined;
@@ -1868,7 +1868,7 @@ function filed2<
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			}).part(held, 17));
-			let sets: BTreeSet<Applied<Associated0, [string]>>[] = Vec.made([BTreeSet.new(dictionary1.held_0(Str.Debug, RefRecord.cloneShared<string>(), Str.Ord, RefRecord.sharedPartialOrd(Str.PartialOrd), {
+			let sets: BTreeSetType<Applied<Associated0, [string]>>[] = Vec.made([BTreeSet.new(dictionary1.held_0(Str.Debug, RefRecord.cloneShared<string>(), Str.Ord, RefRecord.sharedPartialOrd(Str.PartialOrd), {
 				...RefRecord.sharedPartialEq({
 					...Str.PartialEq,
 					isEq: true
@@ -1888,7 +1888,7 @@ function filed2<
 				name: "&str",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-			}).part_2) satisfies BTreeSet<Applied<Associated0, [string]>>] satisfies BTreeSet<Applied<Associated0, [string]>>[], Layouts.laid({
+			}).part_2) satisfies BTreeSetType<Applied<Associated0, [string]>>] satisfies BTreeSetType<Applied<Associated0, [string]>>[], Layouts.laid({
 				size: 24,
 				align: 8
 			}, false, true, [
@@ -1896,28 +1896,28 @@ function filed2<
 				layout0,
 				">"
 			]));
-			const dyn3: Dyn<{
-				"chart"(arg0: unknown, arg1: HashMap<number, Applied<Associated0, [string]>, RandomState>[], arg2: Applied<Associated0, [string]>, arg3: Applied<Associated0, [string]>): undefined;
-				"file"(arg0: unknown, arg1: BTreeMap<number, Applied<Associated0, [string]>[]>, arg2: Applied<Associated0, [string]>, arg3: Applied<Associated0, [string]>): undefined;
-				"sort"(arg0: unknown, arg1: BTreeSet<Applied<Associated0, [string]>>[], arg2: Applied<Associated0, [string]>, arg3: Applied<Associated0, [string]>, dictionary3: {
+			const dyn3: DynType<{
+				"chart"(arg0: unknown, arg1: HashMapType<number, Applied<Associated0, [string]>, RandomStateType>[], arg2: Applied<Associated0, [string]>, arg3: Applied<Associated0, [string]>): undefined;
+				"file"(arg0: unknown, arg1: BTreeMapType<number, Applied<Associated0, [string]>[]>, arg2: Applied<Associated0, [string]>, arg3: Applied<Associated0, [string]>): undefined;
+				"sort"(arg0: unknown, arg1: BTreeSetType<Applied<Associated0, [string]>>[], arg2: Applied<Associated0, [string]>, arg3: Applied<Associated0, [string]>, dictionary3: {
 					readonly cmp: (left: Applied<Associated0, [string]>, right: Applied<Associated0, [string]>) => OrderingType;
 				}, dictionary4: {
-					readonly partialCmp: (left: Applied<Associated0, [string]>, right: Applied<Associated0, [string]>, at?: Location) => Option<OrderingType>;
+					readonly partialCmp: (left: Applied<Associated0, [string]>, right: Applied<Associated0, [string]>, at?: LocationType) => OptionType<OrderingType>;
 				}, dictionary5: {
-					readonly eq: (left: Applied<Associated0, [string]>, right: Applied<Associated0, [string]>, at?: Location) => boolean;
+					readonly eq: (left: Applied<Associated0, [string]>, right: Applied<Associated0, [string]>, at?: LocationType) => boolean;
 				} & {
 					readonly isEq?: boolean | undefined;
 				}): undefined;
 			} & {
 				readonly Charter: {
-					"chart"(arg0: unknown, arg1: HashMap<number, Applied<Associated0, [string]>, RandomState>[], arg2: Applied<Associated0, [string]>, arg3: Applied<Associated0, [string]>): undefined;
-					"file"(arg0: unknown, arg1: BTreeMap<number, Applied<Associated0, [string]>[]>, arg2: Applied<Associated0, [string]>, arg3: Applied<Associated0, [string]>): undefined;
-					"sort"(arg0: unknown, arg1: BTreeSet<Applied<Associated0, [string]>>[], arg2: Applied<Associated0, [string]>, arg3: Applied<Associated0, [string]>, dictionary3: {
+					"chart"(arg0: unknown, arg1: HashMapType<number, Applied<Associated0, [string]>, RandomStateType>[], arg2: Applied<Associated0, [string]>, arg3: Applied<Associated0, [string]>): undefined;
+					"file"(arg0: unknown, arg1: BTreeMapType<number, Applied<Associated0, [string]>[]>, arg2: Applied<Associated0, [string]>, arg3: Applied<Associated0, [string]>): undefined;
+					"sort"(arg0: unknown, arg1: BTreeSetType<Applied<Associated0, [string]>>[], arg2: Applied<Associated0, [string]>, arg3: Applied<Associated0, [string]>, dictionary3: {
 						readonly cmp: (left: Applied<Associated0, [string]>, right: Applied<Associated0, [string]>) => OrderingType;
 					}, dictionary4: {
-						readonly partialCmp: (left: Applied<Associated0, [string]>, right: Applied<Associated0, [string]>, at?: Location) => Option<OrderingType>;
+						readonly partialCmp: (left: Applied<Associated0, [string]>, right: Applied<Associated0, [string]>, at?: LocationType) => OptionType<OrderingType>;
 					}, dictionary5: {
-						readonly eq: (left: Applied<Associated0, [string]>, right: Applied<Associated0, [string]>, at?: Location) => boolean;
+						readonly eq: (left: Applied<Associated0, [string]>, right: Applied<Associated0, [string]>, at?: LocationType) => boolean;
 					} & {
 						readonly isEq?: boolean | undefined;
 					}): undefined;
@@ -2031,9 +2031,9 @@ function filed2<
 				}).part_4,
 				isEq: true
 			});
-			let v!: RustString;
+			let v!: RustStringType;
 			let v2!: Arguments;
-			const args: [RustString, RustString, BTreeMap<number, Applied<Associated0, [string]>[]>, BTreeSet<Applied<Associated0, [string]>>[]] = [
+			const args: [RustStringType, RustStringType, BTreeMapType<number, Applied<Associated0, [string]>[]>, BTreeSetType<Applied<Associated0, [string]>>[]] = [
 				charted<Applied<Associated0, [string]>>(charts, dictionary1.held_0(Str.Debug, RefRecord.cloneShared<string>(), Str.Ord, RefRecord.sharedPartialOrd(Str.PartialOrd), {
 					...RefRecord.sharedPartialEq({
 						...Str.PartialEq,
@@ -2058,7 +2058,7 @@ function filed2<
 				inside,
 				files,
 				sets
-			] satisfies [RustString, RustString, BTreeMap<number, Applied<Associated0, [string]>[]>, BTreeSet<Applied<Associated0, [string]>>[]];
+			] satisfies [RustStringType, RustStringType, BTreeMapType<number, Applied<Associated0, [string]>[]>, BTreeSetType<Applied<Associated0, [string]>>[]];
 			const args2: Argument[] = [
 				Fmt.arg(args[1], RustString.Display.fmt),
 				Fmt.arg(args[0], RustString.Display.fmt),
@@ -2174,7 +2174,7 @@ function filed2<
 }
 export function chartedPlaces(): undefined {
 	let v!: Arguments;
-	const args: [RustString] = [filed2<Holding, impl3_Held_Part, impl3_Held>({} satisfies Holding, impl3, {
+	const args: [RustStringType] = [filed2<Holding, impl3_Held_Part, impl3_Held>({} satisfies Holding, impl3, {
 		size: 24,
 		align: 8,
 		niche: {
@@ -2188,7 +2188,7 @@ export function chartedPlaces(): undefined {
 		name: "(&str, u8)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	})] satisfies [RustString];
+	})] satisfies [RustStringType];
 	const args2: Argument[] = [Fmt.arg(args[0], RustString.Display.fmt)] satisfies Argument[];
 	v = Fmt.compose(["", "\n"], args2, [{
 		arg: 0,
@@ -2205,101 +2205,101 @@ export function chartedPlaces(): undefined {
 	return;
 }
 export function impl0<P>(dictionary1: {
-	"fmt"(value: P, formatter: Formatter): unknown;
+	"fmt"(value: P, formatter: FormatterType): unknown;
 } & {
 	readonly trustedRandomAccess?: boolean | undefined;
 }, layout0: SortLayout | undefined, drop0?: (value: P) => void): {
-	"chart"(arg0: Plain, arg1: HashMap<number, P, RandomState>[], arg2: P, arg3: P): undefined;
-	"file"(arg0: Plain, arg1: BTreeMap<number, P[]>, arg2: P, arg3: P): undefined;
-	"sort"(arg0: Plain, arg1: BTreeSet<P>[], arg2: P, arg3: P, dictionary3: {
+	"chart"(arg0: Plain, arg1: HashMapType<number, P, RandomStateType>[], arg2: P, arg3: P): undefined;
+	"file"(arg0: Plain, arg1: BTreeMapType<number, P[]>, arg2: P, arg3: P): undefined;
+	"sort"(arg0: Plain, arg1: BTreeSetType<P>[], arg2: P, arg3: P, dictionary3: {
 		readonly cmp: (left: P, right: P) => OrderingType;
 	}, dictionary4: {
-		readonly partialCmp: (left: P, right: P, at?: Location) => Option<OrderingType>;
+		readonly partialCmp: (left: P, right: P, at?: LocationType) => OptionType<OrderingType>;
 	}, dictionary5: {
-		readonly eq: (left: P, right: P, at?: Location) => boolean;
+		readonly eq: (left: P, right: P, at?: LocationType) => boolean;
 	} & {
 		readonly isEq?: boolean | undefined;
 	}): undefined;
 } {
 	const record = {
-		chart: (arg0: Plain, arg1: HashMap<number, P, RandomState>[], arg2: P, arg3: P) => {
+		chart: (arg0: Plain, arg1: HashMapType<number, P, RandomStateType>[], arg2: P, arg3: P): undefined => {
 			return chart<P>(arg0, arg1, arg2, arg3, dictionary1, layout0, drop0);
 		},
-		file: (arg0: Plain, arg1: BTreeMap<number, P[]>, arg2: P, arg3: P) => {
+		file: (arg0: Plain, arg1: BTreeMapType<number, P[]>, arg2: P, arg3: P): undefined => {
 			return file<P>(arg0, arg1, arg2, arg3, dictionary1, layout0, drop0);
 		},
-		sort: (arg0: Plain, arg1: BTreeSet<P>[], arg2: P, arg3: P, dictionary2: {
+		sort: (arg0: Plain, arg1: BTreeSetType<P>[], arg2: P, arg3: P, dictionary2: {
 			readonly cmp: (left: P, right: P) => OrderingType;
 		}, dictionary3: {
-			readonly partialCmp: (left: P, right: P, at?: Location) => Option<OrderingType>;
+			readonly partialCmp: (left: P, right: P, at?: LocationType) => OptionType<OrderingType>;
 		}, dictionary4: {
-			readonly eq: (left: P, right: P, at?: Location) => boolean;
+			readonly eq: (left: P, right: P, at?: LocationType) => boolean;
 		} & {
 			readonly isEq?: boolean | undefined;
-		}) => {
+		}): undefined => {
 			return sort<P>(arg0, arg1, arg2, arg3, dictionary1, dictionary2, dictionary3, dictionary4, drop0);
 		}
 	};
 	return record;
 }
 export function impl1<V>(dictionary1: {
-	"fmt"(value: V, formatter: Formatter): unknown;
+	"fmt"(value: V, formatter: FormatterType): unknown;
 } & {
 	readonly trustedRandomAccess?: boolean | undefined;
 }, drop0?: (value: V) => void): {
-	"fmt"(value: Holder<V>, formatter: Formatter): unknown;
+	"fmt"(value: Holder<V>, formatter: FormatterType): unknown;
 } & {
 	readonly trustedRandomAccess?: boolean | undefined;
 } {
-	const record2 = { fmt: (arg0: Holder<V>, arg1: Formatter) => {
+	const record2 = { fmt: (arg0: Holder<V>, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 		return fmt<V>(arg0, arg1, dictionary1, drop0);
 	} };
 	return record2;
 }
 export function impl2<V>(dictionary1: {
-	"fmt"(value: V, formatter: Formatter): unknown;
+	"fmt"(value: V, formatter: FormatterType): unknown;
 } & {
 	readonly trustedRandomAccess?: boolean | undefined;
 }, dictionary2: {
-	readonly clone: (value: V, at?: Location) => V;
+	readonly clone: (value: V, at?: LocationType) => V;
 } & {
-	"cloneFrom"?(target: V | Ref<V>, source: V, at?: Location): undefined;
+	"cloneFrom"?(target: V | Ref<V>, source: V, at?: LocationType): undefined;
 }, dictionary3: {
 	readonly cmp: (left: V, right: V) => OrderingType;
 }, dictionary4: {
-	readonly partialCmp: (left: V, right: V, at?: Location) => Option<OrderingType>;
+	readonly partialCmp: (left: V, right: V, at?: LocationType) => OptionType<OrderingType>;
 }, dictionary5: {
-	readonly eq: (left: V, right: V, at?: Location) => boolean;
+	readonly eq: (left: V, right: V, at?: LocationType) => boolean;
 } & {
 	readonly isEq?: boolean | undefined;
 }, supertrait0: {
-	"fmt"(value: Holder<V>, formatter: Formatter): unknown;
+	"fmt"(value: Holder<V>, formatter: FormatterType): unknown;
 } & {
 	readonly trustedRandomAccess?: boolean | undefined;
 }, layout0: SortLayout, drop0?: (value: V) => void): {
 	"part"(arg0: Holder<V>, arg1: number): [V, number];
-	"filed"(arg0: Holder<V>, arg1: Dyn<{
-		"chart"(arg0: unknown, arg1: HashMap<number, [V, number], RandomState>[], arg2: [V, number], arg3: [V, number]): undefined;
-		"file"(arg0: unknown, arg1: BTreeMap<number, [V, number][]>, arg2: [V, number], arg3: [V, number]): undefined;
-		"sort"(arg0: unknown, arg1: BTreeSet<[V, number]>[], arg2: [V, number], arg3: [V, number], dictionary3: {
+	"filed"(arg0: Holder<V>, arg1: DynType<{
+		"chart"(arg0: unknown, arg1: HashMapType<number, [V, number], RandomStateType>[], arg2: [V, number], arg3: [V, number]): undefined;
+		"file"(arg0: unknown, arg1: BTreeMapType<number, [V, number][]>, arg2: [V, number], arg3: [V, number]): undefined;
+		"sort"(arg0: unknown, arg1: BTreeSetType<[V, number]>[], arg2: [V, number], arg3: [V, number], dictionary3: {
 			readonly cmp: (left: [V, number], right: [V, number]) => OrderingType;
 		}, dictionary4: {
-			readonly partialCmp: (left: [V, number], right: [V, number], at?: Location) => Option<OrderingType>;
+			readonly partialCmp: (left: [V, number], right: [V, number], at?: LocationType) => OptionType<OrderingType>;
 		}, dictionary5: {
-			readonly eq: (left: [V, number], right: [V, number], at?: Location) => boolean;
+			readonly eq: (left: [V, number], right: [V, number], at?: LocationType) => boolean;
 		} & {
 			readonly isEq?: boolean | undefined;
 		}): undefined;
 	} & {
 		readonly Charter: {
-			"chart"(arg0: unknown, arg1: HashMap<number, [V, number], RandomState>[], arg2: [V, number], arg3: [V, number]): undefined;
-			"file"(arg0: unknown, arg1: BTreeMap<number, [V, number][]>, arg2: [V, number], arg3: [V, number]): undefined;
-			"sort"(arg0: unknown, arg1: BTreeSet<[V, number]>[], arg2: [V, number], arg3: [V, number], dictionary3: {
+			"chart"(arg0: unknown, arg1: HashMapType<number, [V, number], RandomStateType>[], arg2: [V, number], arg3: [V, number]): undefined;
+			"file"(arg0: unknown, arg1: BTreeMapType<number, [V, number][]>, arg2: [V, number], arg3: [V, number]): undefined;
+			"sort"(arg0: unknown, arg1: BTreeSetType<[V, number]>[], arg2: [V, number], arg3: [V, number], dictionary3: {
 				readonly cmp: (left: [V, number], right: [V, number]) => OrderingType;
 			}, dictionary4: {
-				readonly partialCmp: (left: [V, number], right: [V, number], at?: Location) => Option<OrderingType>;
+				readonly partialCmp: (left: [V, number], right: [V, number], at?: LocationType) => OptionType<OrderingType>;
 			}, dictionary5: {
-				readonly eq: (left: [V, number], right: [V, number], at?: Location) => boolean;
+				readonly eq: (left: [V, number], right: [V, number], at?: LocationType) => boolean;
 			} & {
 				readonly isEq?: boolean | undefined;
 			}): undefined;
@@ -2308,29 +2308,29 @@ export function impl2<V>(dictionary1: {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
 		readonly [Dyn.COPY_KEY]?: string;
 		readonly [Dyn.PLACED]?: boolean;
-	}>): RustString;
-	"charter"(arg0: Holder<V>): Dyn<{
-		"chart"(arg0: unknown, arg1: HashMap<number, [V, number], RandomState>[], arg2: [V, number], arg3: [V, number]): undefined;
-		"file"(arg0: unknown, arg1: BTreeMap<number, [V, number][]>, arg2: [V, number], arg3: [V, number]): undefined;
-		"sort"(arg0: unknown, arg1: BTreeSet<[V, number]>[], arg2: [V, number], arg3: [V, number], dictionary3: {
+	}>): RustStringType;
+	"charter"(arg0: Holder<V>): DynType<{
+		"chart"(arg0: unknown, arg1: HashMapType<number, [V, number], RandomStateType>[], arg2: [V, number], arg3: [V, number]): undefined;
+		"file"(arg0: unknown, arg1: BTreeMapType<number, [V, number][]>, arg2: [V, number], arg3: [V, number]): undefined;
+		"sort"(arg0: unknown, arg1: BTreeSetType<[V, number]>[], arg2: [V, number], arg3: [V, number], dictionary3: {
 			readonly cmp: (left: [V, number], right: [V, number]) => OrderingType;
 		}, dictionary4: {
-			readonly partialCmp: (left: [V, number], right: [V, number], at?: Location) => Option<OrderingType>;
+			readonly partialCmp: (left: [V, number], right: [V, number], at?: LocationType) => OptionType<OrderingType>;
 		}, dictionary5: {
-			readonly eq: (left: [V, number], right: [V, number], at?: Location) => boolean;
+			readonly eq: (left: [V, number], right: [V, number], at?: LocationType) => boolean;
 		} & {
 			readonly isEq?: boolean | undefined;
 		}): undefined;
 	} & {
 		readonly Charter: {
-			"chart"(arg0: unknown, arg1: HashMap<number, [V, number], RandomState>[], arg2: [V, number], arg3: [V, number]): undefined;
-			"file"(arg0: unknown, arg1: BTreeMap<number, [V, number][]>, arg2: [V, number], arg3: [V, number]): undefined;
-			"sort"(arg0: unknown, arg1: BTreeSet<[V, number]>[], arg2: [V, number], arg3: [V, number], dictionary3: {
+			"chart"(arg0: unknown, arg1: HashMapType<number, [V, number], RandomStateType>[], arg2: [V, number], arg3: [V, number]): undefined;
+			"file"(arg0: unknown, arg1: BTreeMapType<number, [V, number][]>, arg2: [V, number], arg3: [V, number]): undefined;
+			"sort"(arg0: unknown, arg1: BTreeSetType<[V, number]>[], arg2: [V, number], arg3: [V, number], dictionary3: {
 				readonly cmp: (left: [V, number], right: [V, number]) => OrderingType;
 			}, dictionary4: {
-				readonly partialCmp: (left: [V, number], right: [V, number], at?: Location) => Option<OrderingType>;
+				readonly partialCmp: (left: [V, number], right: [V, number], at?: LocationType) => OptionType<OrderingType>;
 			}, dictionary5: {
-				readonly eq: (left: [V, number], right: [V, number], at?: Location) => boolean;
+				readonly eq: (left: [V, number], right: [V, number], at?: LocationType) => boolean;
 			} & {
 				readonly isEq?: boolean | undefined;
 			}): undefined;
@@ -2341,59 +2341,59 @@ export function impl2<V>(dictionary1: {
 		readonly [Dyn.PLACED]?: boolean;
 	}>;
 	readonly Debug: {
-		"fmt"(value: Holder<V>, formatter: Formatter): unknown;
+		"fmt"(value: Holder<V>, formatter: FormatterType): unknown;
 	} & {
 		readonly trustedRandomAccess?: boolean | undefined;
 	};
 	readonly part_0: {
-		"fmt"(value: [V, number], formatter: Formatter): unknown;
+		"fmt"(value: [V, number], formatter: FormatterType): unknown;
 	} & {
 		readonly trustedRandomAccess?: boolean | undefined;
 	};
 	readonly part_1: {
-		readonly clone: (value: [V, number], at?: Location) => [V, number];
+		readonly clone: (value: [V, number], at?: LocationType) => [V, number];
 	} & {
-		"cloneFrom"?(target: [V, number] | Ref<[V, number]>, source: [V, number], at?: Location): undefined;
+		"cloneFrom"?(target: [V, number] | Ref<[V, number]>, source: [V, number], at?: LocationType): undefined;
 	};
 	readonly part_2: {
 		readonly cmp: (left: [V, number], right: [V, number]) => OrderingType;
 	};
 	readonly part_3: {
-		readonly partialCmp: (left: [V, number], right: [V, number], at?: Location) => Option<OrderingType>;
+		readonly partialCmp: (left: [V, number], right: [V, number], at?: LocationType) => OptionType<OrderingType>;
 	};
 	readonly part_4: {
-		readonly eq: (left: [V, number], right: [V, number], at?: Location) => boolean;
+		readonly eq: (left: [V, number], right: [V, number], at?: LocationType) => boolean;
 	} & {
 		readonly isEq?: boolean | undefined;
 	};
 	readonly Part_drop?: ((value: [V, number]) => void) | undefined;
 } {
 	const record3 = {
-		part: (arg0: Holder<V>, arg1: number) => {
+		part: (arg0: Holder<V>, arg1: number): [V, number] => {
 			return part<V>(arg0, arg1, dictionary1, dictionary2, dictionary3, dictionary4, dictionary5, drop0);
 		},
-		filed: (arg0: Holder<V>, arg1: Dyn<{
-			"chart"(arg0: unknown, arg1: HashMap<number, [V, number], RandomState>[], arg2: [V, number], arg3: [V, number]): undefined;
-			"file"(arg0: unknown, arg1: BTreeMap<number, [V, number][]>, arg2: [V, number], arg3: [V, number]): undefined;
-			"sort"(arg0: unknown, arg1: BTreeSet<[V, number]>[], arg2: [V, number], arg3: [V, number], dictionary3: {
+		filed: (arg0: Holder<V>, arg1: DynType<{
+			"chart"(arg0: unknown, arg1: HashMapType<number, [V, number], RandomStateType>[], arg2: [V, number], arg3: [V, number]): undefined;
+			"file"(arg0: unknown, arg1: BTreeMapType<number, [V, number][]>, arg2: [V, number], arg3: [V, number]): undefined;
+			"sort"(arg0: unknown, arg1: BTreeSetType<[V, number]>[], arg2: [V, number], arg3: [V, number], dictionary3: {
 				readonly cmp: (left: [V, number], right: [V, number]) => OrderingType;
 			}, dictionary4: {
-				readonly partialCmp: (left: [V, number], right: [V, number], at?: Location) => Option<OrderingType>;
+				readonly partialCmp: (left: [V, number], right: [V, number], at?: LocationType) => OptionType<OrderingType>;
 			}, dictionary5: {
-				readonly eq: (left: [V, number], right: [V, number], at?: Location) => boolean;
+				readonly eq: (left: [V, number], right: [V, number], at?: LocationType) => boolean;
 			} & {
 				readonly isEq?: boolean | undefined;
 			}): undefined;
 		} & {
 			readonly Charter: {
-				"chart"(arg0: unknown, arg1: HashMap<number, [V, number], RandomState>[], arg2: [V, number], arg3: [V, number]): undefined;
-				"file"(arg0: unknown, arg1: BTreeMap<number, [V, number][]>, arg2: [V, number], arg3: [V, number]): undefined;
-				"sort"(arg0: unknown, arg1: BTreeSet<[V, number]>[], arg2: [V, number], arg3: [V, number], dictionary3: {
+				"chart"(arg0: unknown, arg1: HashMapType<number, [V, number], RandomStateType>[], arg2: [V, number], arg3: [V, number]): undefined;
+				"file"(arg0: unknown, arg1: BTreeMapType<number, [V, number][]>, arg2: [V, number], arg3: [V, number]): undefined;
+				"sort"(arg0: unknown, arg1: BTreeSetType<[V, number]>[], arg2: [V, number], arg3: [V, number], dictionary3: {
 					readonly cmp: (left: [V, number], right: [V, number]) => OrderingType;
 				}, dictionary4: {
-					readonly partialCmp: (left: [V, number], right: [V, number], at?: Location) => Option<OrderingType>;
+					readonly partialCmp: (left: [V, number], right: [V, number], at?: LocationType) => OptionType<OrderingType>;
 				}, dictionary5: {
-					readonly eq: (left: [V, number], right: [V, number], at?: Location) => boolean;
+					readonly eq: (left: [V, number], right: [V, number], at?: LocationType) => boolean;
 				} & {
 					readonly isEq?: boolean | undefined;
 				}): undefined;
@@ -2402,18 +2402,64 @@ export function impl2<V>(dictionary1: {
 			[Dyn.DROP_GLUE]?(value: unknown): void;
 			readonly [Dyn.COPY_KEY]?: string;
 			readonly [Dyn.PLACED]?: boolean;
-		}>) => {
+		}>): RustStringType => {
 			return filed<V>(arg0, arg1, dictionary1, dictionary2, dictionary3, dictionary4, dictionary5, layout0, drop0);
 		},
-		charter: (arg0: Holder<V>) => {
+		charter: (arg0: Holder<V>): DynType<{
+			"chart"(arg0: unknown, arg1: HashMapType<number, [V, number], RandomStateType>[], arg2: [V, number], arg3: [V, number]): undefined;
+			"file"(arg0: unknown, arg1: BTreeMapType<number, [V, number][]>, arg2: [V, number], arg3: [V, number]): undefined;
+			"sort"(arg0: unknown, arg1: BTreeSetType<[V, number]>[], arg2: [V, number], arg3: [V, number], dictionary3: {
+				readonly cmp: (left: [V, number], right: [V, number]) => OrderingType;
+			}, dictionary4: {
+				readonly partialCmp: (left: [V, number], right: [V, number], at?: LocationType) => OptionType<OrderingType>;
+			}, dictionary5: {
+				readonly eq: (left: [V, number], right: [V, number], at?: LocationType) => boolean;
+			} & {
+				readonly isEq?: boolean | undefined;
+			}): undefined;
+		} & {
+			readonly Charter: {
+				"chart"(arg0: unknown, arg1: HashMapType<number, [V, number], RandomStateType>[], arg2: [V, number], arg3: [V, number]): undefined;
+				"file"(arg0: unknown, arg1: BTreeMapType<number, [V, number][]>, arg2: [V, number], arg3: [V, number]): undefined;
+				"sort"(arg0: unknown, arg1: BTreeSetType<[V, number]>[], arg2: [V, number], arg3: [V, number], dictionary3: {
+					readonly cmp: (left: [V, number], right: [V, number]) => OrderingType;
+				}, dictionary4: {
+					readonly partialCmp: (left: [V, number], right: [V, number], at?: LocationType) => OptionType<OrderingType>;
+				}, dictionary5: {
+					readonly eq: (left: [V, number], right: [V, number], at?: LocationType) => boolean;
+				} & {
+					readonly isEq?: boolean | undefined;
+				}): undefined;
+			};
+		} & {
+			[Dyn.DROP_GLUE]?(value: unknown): void;
+			readonly [Dyn.COPY_KEY]?: string;
+			readonly [Dyn.PLACED]?: boolean;
+		}> => {
 			return charter<V>(arg0, dictionary1, dictionary2, dictionary3, dictionary4, dictionary5, layout0, drop0);
 		},
 		Part_drop: (value: [V, number]): void => {
 			dropGlue4(value, drop0);
 		},
-		part_0: Tuple.Debug<[V, number]>([dictionary1, U8.Debug]),
-		part_1: Tuple.Clone<[V, number]>([dictionary2, U8.Clone], [drop0, void 0]),
-		part_2: {
+		part_0: (Tuple.Debug<[V, number]>([dictionary1, U8.Debug]) satisfies {
+			"fmt"(value: [V, number], formatter: FormatterType): unknown;
+		} & {
+			readonly trustedRandomAccess?: boolean | undefined;
+		}) as {
+			"fmt"(value: [V, number], formatter: FormatterType): unknown;
+		} & {
+			readonly trustedRandomAccess?: boolean | undefined;
+		},
+		part_1: (Tuple.Clone<[V, number]>([dictionary2, U8.Clone], [drop0, void 0]) satisfies {
+			readonly clone: (value: [V, number], at?: LocationType) => [V, number];
+		} & {
+			"cloneFrom"?(target: Ref<[V, number]>, source: [V, number], at?: LocationType): undefined;
+		}) as {
+			readonly clone: (value: [V, number], at?: LocationType) => [V, number];
+		} & {
+			"cloneFrom"?(target: Ref<[V, number]>, source: [V, number], at?: LocationType): undefined;
+		},
+		part_2: ({
 			...Tuple.Ord<[V, number]>([dictionary3, U8.Ord]),
 			PartialEq: {
 				...Tuple.PartialEq<[V, number]>([{
@@ -2426,8 +2472,30 @@ export function impl2<V>(dictionary1: {
 				isEq: true
 			},
 			PartialOrd: Tuple.PartialOrd<[V, number]>([dictionary4, U8.PartialOrd])
+		} satisfies {
+			readonly cmp: (left: [V, number], right: [V, number]) => OrderingType;
+		} & {
+			readonly PartialEq: {
+				readonly eq: (left: [V, number], right: [V, number], at?: LocationType) => boolean;
+			} & {
+				readonly isEq?: boolean | undefined;
+			};
+			readonly PartialOrd: {
+				readonly partialCmp: (left: [V, number], right: [V, number], at?: LocationType) => OptionType<OrderingType>;
+			};
+		}) as {
+			readonly cmp: (left: [V, number], right: [V, number]) => OrderingType;
+		} & {
+			readonly PartialEq: {
+				readonly eq: (left: [V, number], right: [V, number], at?: LocationType) => boolean;
+			} & {
+				readonly isEq?: boolean | undefined;
+			};
+			readonly PartialOrd: {
+				readonly partialCmp: (left: [V, number], right: [V, number], at?: LocationType) => OptionType<OrderingType>;
+			};
 		},
-		part_3: {
+		part_3: ({
 			...Tuple.PartialOrd<[V, number]>([dictionary4, U8.PartialOrd]),
 			PartialEq: {
 				...Tuple.PartialEq<[V, number]>([{
@@ -2439,8 +2507,24 @@ export function impl2<V>(dictionary1: {
 				}]),
 				isEq: true
 			}
+		} satisfies {
+			readonly partialCmp: (left: [V, number], right: [V, number], at?: LocationType) => OptionType<OrderingType>;
+		} & {
+			readonly PartialEq: {
+				readonly eq: (left: [V, number], right: [V, number], at?: LocationType) => boolean;
+			} & {
+				readonly isEq?: boolean | undefined;
+			};
+		}) as {
+			readonly partialCmp: (left: [V, number], right: [V, number], at?: LocationType) => OptionType<OrderingType>;
+		} & {
+			readonly PartialEq: {
+				readonly eq: (left: [V, number], right: [V, number], at?: LocationType) => boolean;
+			} & {
+				readonly isEq?: boolean | undefined;
+			};
 		},
-		part_4: {
+		part_4: ({
 			...Tuple.PartialEq<[V, number]>([{
 				...dictionary5,
 				isEq: true
@@ -2449,6 +2533,14 @@ export function impl2<V>(dictionary1: {
 				isEq: true
 			}]),
 			isEq: true
+		} satisfies {
+			readonly eq: (left: [V, number], right: [V, number], at?: LocationType) => boolean;
+		} & {
+			readonly isEq?: boolean | undefined;
+		}) as {
+			readonly eq: (left: [V, number], right: [V, number], at?: LocationType) => boolean;
+		} & {
+			readonly isEq?: boolean | undefined;
 		},
 		Debug: supertrait0
 	};
@@ -2462,41 +2554,138 @@ export interface impl3_Held_Part extends TypeLambda {
 }
 export const impl3 = {
 	hold: <V>(arg0: Holding, arg1: V, dictionary1: {
-		"fmt"(value: V, formatter: Formatter): unknown;
+		"fmt"(value: V, formatter: FormatterType): unknown;
 	} & {
 		readonly trustedRandomAccess?: boolean | undefined;
 	}, dictionary2: {
-		readonly clone: (value: V, at?: Location) => V;
+		readonly clone: (value: V, at?: LocationType) => V;
 	} & {
-		"cloneFrom"?(target: V | Ref<V>, source: V, at?: Location): undefined;
+		"cloneFrom"?(target: V | Ref<V>, source: V, at?: LocationType): undefined;
 	}, dictionary3: {
 		readonly cmp: (left: V, right: V) => OrderingType;
 	}, dictionary4: {
-		readonly partialCmp: (left: V, right: V, at?: Location) => Option<OrderingType>;
+		readonly partialCmp: (left: V, right: V, at?: LocationType) => OptionType<OrderingType>;
 	}, dictionary5: {
-		readonly eq: (left: V, right: V, at?: Location) => boolean;
+		readonly eq: (left: V, right: V, at?: LocationType) => boolean;
 	} & {
 		readonly isEq?: boolean | undefined;
 	}, drop0?: (value: V) => void): Holder<V> => {
 		return hold(arg0, arg1, dictionary1, dictionary2, dictionary3, dictionary4, dictionary5, drop0);
 	},
 	held_0: <V>(dictionary1: {
-		"fmt"(value: V, formatter: Formatter): unknown;
+		"fmt"(value: V, formatter: FormatterType): unknown;
 	} & {
 		readonly trustedRandomAccess?: boolean | undefined;
 	}, dictionary2: {
-		readonly clone: (value: V, at?: Location) => V;
+		readonly clone: (value: V, at?: LocationType) => V;
 	} & {
-		"cloneFrom"?(target: V | Ref<V>, source: V, at?: Location): undefined;
+		"cloneFrom"?(target: V | Ref<V>, source: V, at?: LocationType): undefined;
 	}, dictionary3: {
 		readonly cmp: (left: V, right: V) => OrderingType;
 	}, dictionary4: {
-		readonly partialCmp: (left: V, right: V, at?: Location) => Option<OrderingType>;
+		readonly partialCmp: (left: V, right: V, at?: LocationType) => OptionType<OrderingType>;
 	}, dictionary5: {
-		readonly eq: (left: V, right: V, at?: Location) => boolean;
+		readonly eq: (left: V, right: V, at?: LocationType) => boolean;
 	} & {
 		readonly isEq?: boolean | undefined;
-	}, required0: SortLayout) => {
+	}, required0: SortLayout): {
+		"part"(arg0: Holder<V>, arg1: number): [V, number];
+		"filed"(arg0: Holder<V>, arg1: DynType<{
+			"chart"(arg0: unknown, arg1: HashMapType<number, [V, number], RandomStateType>[], arg2: [V, number], arg3: [V, number]): undefined;
+			"file"(arg0: unknown, arg1: BTreeMapType<number, [V, number][]>, arg2: [V, number], arg3: [V, number]): undefined;
+			"sort"(arg0: unknown, arg1: BTreeSetType<[V, number]>[], arg2: [V, number], arg3: [V, number], dictionary3: {
+				readonly cmp: (left: [V, number], right: [V, number]) => OrderingType;
+			}, dictionary4: {
+				readonly partialCmp: (left: [V, number], right: [V, number], at?: LocationType) => OptionType<OrderingType>;
+			}, dictionary5: {
+				readonly eq: (left: [V, number], right: [V, number], at?: LocationType) => boolean;
+			} & {
+				readonly isEq?: boolean | undefined;
+			}): undefined;
+		} & {
+			readonly Charter: {
+				"chart"(arg0: unknown, arg1: HashMapType<number, [V, number], RandomStateType>[], arg2: [V, number], arg3: [V, number]): undefined;
+				"file"(arg0: unknown, arg1: BTreeMapType<number, [V, number][]>, arg2: [V, number], arg3: [V, number]): undefined;
+				"sort"(arg0: unknown, arg1: BTreeSetType<[V, number]>[], arg2: [V, number], arg3: [V, number], dictionary3: {
+					readonly cmp: (left: [V, number], right: [V, number]) => OrderingType;
+				}, dictionary4: {
+					readonly partialCmp: (left: [V, number], right: [V, number], at?: LocationType) => OptionType<OrderingType>;
+				}, dictionary5: {
+					readonly eq: (left: [V, number], right: [V, number], at?: LocationType) => boolean;
+				} & {
+					readonly isEq?: boolean | undefined;
+				}): undefined;
+			};
+		} & {
+			[Dyn.DROP_GLUE]?(value: unknown): void;
+			readonly [Dyn.COPY_KEY]?: string;
+			readonly [Dyn.PLACED]?: boolean;
+		}>): RustStringType;
+		"charter"(arg0: Holder<V>): DynType<{
+			"chart"(arg0: unknown, arg1: HashMapType<number, [V, number], RandomStateType>[], arg2: [V, number], arg3: [V, number]): undefined;
+			"file"(arg0: unknown, arg1: BTreeMapType<number, [V, number][]>, arg2: [V, number], arg3: [V, number]): undefined;
+			"sort"(arg0: unknown, arg1: BTreeSetType<[V, number]>[], arg2: [V, number], arg3: [V, number], dictionary3: {
+				readonly cmp: (left: [V, number], right: [V, number]) => OrderingType;
+			}, dictionary4: {
+				readonly partialCmp: (left: [V, number], right: [V, number], at?: LocationType) => OptionType<OrderingType>;
+			}, dictionary5: {
+				readonly eq: (left: [V, number], right: [V, number], at?: LocationType) => boolean;
+			} & {
+				readonly isEq?: boolean | undefined;
+			}): undefined;
+		} & {
+			readonly Charter: {
+				"chart"(arg0: unknown, arg1: HashMapType<number, [V, number], RandomStateType>[], arg2: [V, number], arg3: [V, number]): undefined;
+				"file"(arg0: unknown, arg1: BTreeMapType<number, [V, number][]>, arg2: [V, number], arg3: [V, number]): undefined;
+				"sort"(arg0: unknown, arg1: BTreeSetType<[V, number]>[], arg2: [V, number], arg3: [V, number], dictionary3: {
+					readonly cmp: (left: [V, number], right: [V, number]) => OrderingType;
+				}, dictionary4: {
+					readonly partialCmp: (left: [V, number], right: [V, number], at?: LocationType) => OptionType<OrderingType>;
+				}, dictionary5: {
+					readonly eq: (left: [V, number], right: [V, number], at?: LocationType) => boolean;
+				} & {
+					readonly isEq?: boolean | undefined;
+				}): undefined;
+			};
+		} & {
+			[Dyn.DROP_GLUE]?(value: unknown): void;
+			readonly [Dyn.COPY_KEY]?: string;
+			readonly [Dyn.PLACED]?: boolean;
+		}>;
+		readonly Debug: {
+			"fmt"(value: Holder<V>, formatter: FormatterType): unknown;
+		} & {
+			readonly trustedRandomAccess?: boolean | undefined;
+		};
+		readonly part_0: {
+			"fmt"(value: [V, number], formatter: FormatterType): unknown;
+		} & {
+			readonly trustedRandomAccess?: boolean | undefined;
+		};
+		readonly part_1: {
+			readonly clone: (value: [V, number], at?: LocationType) => [V, number];
+		} & {
+			"cloneFrom"?(target: [V, number] | Ref<[V, number]>, source: [V, number], at?: LocationType): undefined;
+		};
+		readonly part_2: {
+			readonly cmp: (left: [V, number], right: [V, number]) => OrderingType;
+		};
+		readonly part_3: {
+			readonly partialCmp: (left: [V, number], right: [V, number], at?: LocationType) => OptionType<OrderingType>;
+		};
+		readonly part_4: {
+			readonly eq: (left: [V, number], right: [V, number], at?: LocationType) => boolean;
+		} & {
+			readonly isEq?: boolean | undefined;
+		};
+		readonly Part_drop?: ((value: [V, number]) => void) | undefined;
+	} & {
+		readonly Debug: {
+			"fmt"(value: Holder<V>, formatter: FormatterType): unknown;
+		} & {
+			readonly trustedRandomAccess?: boolean | undefined;
+		};
+	} => {
 		return {
 			...impl2<V>(dictionary1, dictionary2, dictionary3, dictionary4, {
 				...dictionary5,

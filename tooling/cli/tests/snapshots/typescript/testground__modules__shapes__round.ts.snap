@@ -1,9 +1,9 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "../../testground.std-locations.ts";
 import { I64, U32, RustString, Fmt, Location } from "@rydshift/mirror";
-import type { Arguments, Argument } from "@rydshift/mirror";
+import type { Arguments, Argument, RustStringType } from "@rydshift/mirror";
 import { area as area2 } from "../shapes.ts";
 const panicSite0 = Location.at("tooling/testground/src/modules.rs", 59, 13);
 var FACTORCell: {
@@ -21,8 +21,8 @@ export function bounded(value: bigint): bigint {
 export function area(radius: number): number {
 	return U32.mul(U32.mul(3, radius, panicSite0), radius, panicSite0);
 }
-export function describe(): RustString {
-	let v!: RustString;
+export function describe(): RustStringType {
+	let v!: RustStringType;
 	let v2!: Arguments;
 	const args: [number, number] = [area(2), area2(2, 3)] satisfies [number, number];
 	const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt), Fmt.arg(args[1], U32.Display.fmt)] satisfies Argument[];

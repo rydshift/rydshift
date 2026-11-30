@@ -178,13 +178,11 @@ impl<'a> TsCodegen<'_, 'a> {
             let call =
                 self.js
                     .call_typed(self.symbol(default.symbol, span), type_arguments, arguments);
-            let output = (!own_type_params.is_empty()).then(|| {
-                self.compile_type(&substitute_trait_type(
-                    &method.output,
-                    declaration,
-                    trait_ref,
-                ))
-            });
+            let output = Some(self.compile_type(&substitute_trait_type(
+                &method.output,
+                declaration,
+                trait_ref,
+            )));
             // A parameter that stands for a callable is one of its signature, as the default's.
             let type_params = self.callable_type_params(
                 &own_type_params,

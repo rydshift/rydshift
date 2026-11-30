@@ -23,7 +23,7 @@ import type { Glue } from "../lang/closure.ts";
 import { atMainThreadEnd } from "../process/main-thread-end.ts";
 import { stdAt } from "../lang/std-site.ts";
 import { REF_CELL_THREAD_LOCAL, THREAD_LOCAL_ACCESS } from "../lang/std-locations.ts";
-import type { Result } from "../result/index.ts";
+import type { Result } from "../result/result.ts";
 import type { Debug, Default, Display } from "../lang/traits.ts";
 import { pad as padFormatter, writeStrFormatter } from "../fmt/fmt.ts";
 

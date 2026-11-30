@@ -4,13 +4,13 @@ import type { Utf8Chunk as Utf8ChunkObject } from "./lossy.ts";
 
 export * as Str from "./namespaces/str.ts";
 export * as Utf8Error from "./namespaces/utf8-error.ts";
-export type Utf8Error = Utf8ErrorObject;
+export type Utf8ErrorType = Utf8ErrorObject;
 export * as FromUtf8Error from "./namespaces/from-utf8-error.ts";
-export type FromUtf8Error = FromUtf8ErrorObject;
+export type FromUtf8ErrorType = FromUtf8ErrorObject;
 export * as DecodeUtf16Error from "./namespaces/decode-utf16-error.ts";
-export type DecodeUtf16Error = DecodeUtf16ErrorObject;
+export type DecodeUtf16ErrorType = DecodeUtf16ErrorObject;
 export * as Utf8Chunk from "./namespaces/utf8-chunk.ts";
-export type Utf8Chunk = Utf8ChunkObject;
+export type Utf8ChunkType = Utf8ChunkObject;
 
 export type { StrPattern } from "./str.ts";
 export type { DecodeUtf16, EncodeUtf16 } from "./utf16.ts";

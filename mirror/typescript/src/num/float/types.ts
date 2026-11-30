@@ -1,4 +1,4 @@
-import type { Result } from "../../result/index.ts";
+import type { Result } from "../../result/result.ts";
 import type {
   Binary,
   Clone,
@@ -13,7 +13,7 @@ import type {
   UpperExp,
   UpperHex,
 } from "../../lang/traits.ts";
-import type { Ordering } from "../../cmp/index.ts";
+import type { Ordering } from "../../cmp/cmp.ts";
 import type { ParseFloatError } from "./parse.ts";
 
 export interface FloatNamespace<Bits extends number | bigint> {

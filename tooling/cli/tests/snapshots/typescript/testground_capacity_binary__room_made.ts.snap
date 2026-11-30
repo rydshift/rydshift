@@ -1,26 +1,26 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./testground_capacity_binary.std-locations.ts";
 import { RustString, Fmt, print, Range, ref } from "@rydshift/mirror";
-import type { Arguments, Argument, Ref } from "@rydshift/mirror";
-export function roomy(): RustString {
-	let text: RustString = RustString.withCapacity(40);
-	const string_: Ref<RustString> = ref(() => {
+import type { Arguments, Argument, Ref, RustStringType } from "@rydshift/mirror";
+export function roomy(): RustStringType {
+	let text: RustStringType = RustString.withCapacity(40);
+	const string_: Ref<RustStringType> = ref(() => {
 		return text;
-	}, (value: RustString) => {
+	}, (value: RustStringType) => {
 		text = value;
 	});
 	string_.v = RustString.pushStr(string_.v, "ab");
 	return text;
 }
-export function grown(count: number | bigint): RustString {
-	let text: RustString = RustString.new();
+export function grown(count: number | bigint): RustStringType {
+	let text: RustStringType = RustString.new();
 	loop: for (const item of Range.new<number | bigint>(0, count)) {
 		const _: number | bigint = item;
-		const string_: Ref<RustString> = ref(() => {
+		const string_: Ref<RustStringType> = ref(() => {
 			return text;
-		}, (value: RustString) => {
+		}, (value: RustStringType) => {
 			text = value;
 		});
 		string_.v = RustString.push(string_.v, "x");
@@ -29,7 +29,7 @@ export function grown(count: number | bigint): RustString {
 }
 export function main(): undefined {
 	let v!: Arguments;
-	const args: [RustString, RustString] = [roomy(), grown(9)] satisfies [RustString, RustString];
+	const args: [RustStringType, RustStringType] = [roomy(), grown(9)] satisfies [RustStringType, RustStringType];
 	const args2: Argument[] = [Fmt.arg(args[0], RustString.Display.fmt), Fmt.arg(args[1], RustString.Display.fmt)] satisfies Argument[];
 	v = Fmt.compose([
 		"",

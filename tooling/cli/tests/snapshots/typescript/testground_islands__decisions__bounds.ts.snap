@@ -1,9 +1,9 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "../testground_islands.std-locations.ts";
 import { U8, U32, Usize, IntegerCrossing, Str, Fmt, print, Vec, some, ok, err, Option, Result, Tuple, Range, RangeFrom, Discriminant, Location } from "@rydshift/mirror";
-import type { Arguments, Argument, Ref, SliceMut } from "@rydshift/mirror";
+import type { OptionType, ResultType, Arguments, Argument, Ref, SliceMut } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/testground/islands/src/decisions.rs", 65, 13);
 const panicSite1 = Location.at("tooling/testground/islands/src/decisions.rs", 66, 13);
 const panicSite2 = Location.at("tooling/testground/islands/src/decisions.rs", 67, 13);
@@ -67,16 +67,16 @@ function picked(index: number | bigint): [number, number, number, number | bigin
 		IntegerCrossing.wideHybrid(Vec.len(Vec.indexUnchecked(nested, IntegerCrossing.narrowHybrid(index))))
 	] satisfies [number, number, number, number | bigint];
 }
-function unwrapped(nested: Option<Option<number>>, present: Option<number>, parsed: Result<number, string>, failed: Result<number, string>): [number, number, string, string, number, number] {
+function unwrapped(nested: OptionType<OptionType<number>>, present: OptionType<number>, parsed: ResultType<number, string>, failed: ResultType<number, string>): [number, number, string, string, number, number] {
 	let asked: number = 0;
-	const s: Option<number> = Option.unwrapUnchecked(nested);
+	const s: OptionType<number> = Option.unwrapUnchecked(nested);
 	let v!: string;
 	asked = U32.add(asked, 1, panicSite5);
 	v = "the inner option is there";
 	const s3: number = Option.expectUnchecked(s, v);
 	const s4: number = Option.unwrapUnchecked(present);
 	const s5: string = Result.unwrapErrUnchecked(Result.Clone(U32.Clone, Str.Clone).clone(failed));
-	const s2: Result<number, string> = failed;
+	const s2: ResultType<number, string> = failed;
 	let v2!: string;
 	asked = U32.add(asked, 1, panicSite6);
 	v2 = "the error is there";
@@ -84,7 +84,7 @@ function unwrapped(nested: Option<Option<number>>, present: Option<number>, pars
 	const s8: number = s4;
 	const s9: string = s5;
 	const s10: string = Result.expectErrUnchecked(s2, v2);
-	const s6: Result<number, string> = parsed;
+	const s6: ResultType<number, string> = parsed;
 	let v3!: string;
 	asked = U32.add(asked, 1, panicSite7);
 	v3 = "the parse is there";

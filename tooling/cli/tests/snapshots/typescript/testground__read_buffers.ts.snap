@@ -1,9 +1,9 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
 import { U8, U64, Usize, IntegerCrossing, Bool, Str, RustString, Fmt, print, Io, BufReader, BorrowedBuf, BorrowedCursor, Vec, Mem, ok, err, Result, Unit, ref, deref, RangeFull, Discriminant, Location, Cow } from "@rydshift/mirror";
-import type { ErrorKind, IoError, ReadCursor, Arguments, Argument, Ref, SliceMut, Cursor, IoChain } from "@rydshift/mirror";
+import type { ErrorKind, IoError, ReadCursor, BufReaderType, BorrowedBufType, BorrowedCursorType, ResultType, Arguments, Argument, Ref, SliceMut, RustStringType, CursorType, IoChainType, CowType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/testground/src/read_buffers.rs", 24, 73);
 const panicSite1 = Location.at("tooling/testground/src/read_buffers.rs", 39, 64);
 const panicSite2 = Location.at("tooling/testground/src/read_buffers.rs", 42, 29);
@@ -22,22 +22,22 @@ const panicSite14 = Location.at("tooling/testground/src/read_buffers.rs", 137, 7
 type Lying = {
 	claimed: number | bigint;
 };
-export function read(self: Lying, _buffer: number[] | SliceMut<number>): Result<number | bigint, IoError> {
+export function read(self: Lying, _buffer: number[] | SliceMut<number>): ResultType<number | bigint, IoError> {
 	return ok(self.claimed);
 }
-function borrowed(): Result<undefined, IoError> {
+function borrowed(): ResultType<undefined, IoError> {
 	const repeat: number = ((void 0 as unknown) as number) satisfies number;
 	let storage: number[] = Array.from({ length: 6 }, () => {
 		return repeat;
 	});
-	let buffer: BorrowedBuf<number> = BorrowedBuf.fromUninit(Vec.indexMutRange(storage, RangeFull.new(), panicSite0));
+	let buffer: BorrowedBufType<number> = BorrowedBuf.fromUninit(Vec.indexMutRange(storage, RangeFull.new(), panicSite0));
 	let v!: Arguments;
-	const args: [number | bigint, number | bigint, boolean, BorrowedBuf<number>] = [
+	const args: [number | bigint, number | bigint, boolean, BorrowedBufType<number>] = [
 		IntegerCrossing.wideHybrid(IntegerCrossing.wideHybrid(BorrowedBuf.capacity(buffer))),
 		IntegerCrossing.wideHybrid(IntegerCrossing.wideHybrid(BorrowedBuf.len(buffer))),
 		BorrowedBuf.isInit(buffer),
 		buffer
-	] satisfies [number | bigint, number | bigint, boolean, BorrowedBuf<number>];
+	] satisfies [number | bigint, number | bigint, boolean, BorrowedBufType<number>];
 	const args2: Argument[] = [
 		Fmt.arg(args[0], Usize.Display.fmt),
 		Fmt.arg(args[1], Usize.Display.fmt),
@@ -103,7 +103,7 @@ function borrowed(): Result<undefined, IoError> {
 		99,
 		100
 	];
-	const try_: Result<undefined, IoError> = Io.readBuf(ref(() => {
+	const try_: ResultType<undefined, IoError> = Io.readBuf(ref(() => {
 		return source;
 	}, (value: number[] | SliceMut<number>) => {
 		source = value;
@@ -164,7 +164,7 @@ function borrowed(): Result<undefined, IoError> {
 		}
 	]);
 	print(v2);
-	let cursor: Cursor<number[]> = Io.cursorNew(Vec.made(Vec.toVec([
+	let cursor: CursorType<number[]> = Io.cursorNew(Vec.made(Vec.toVec([
 		101,
 		102,
 		103,
@@ -180,7 +180,7 @@ function borrowed(): Result<undefined, IoError> {
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}));
-	const try_2: Result<undefined, IoError> = Io.readBuf(cursor, Io.cursorRead({ asRef: (value: number[]) => {
+	const try_2: ResultType<undefined, IoError> = Io.readBuf(cursor, Io.cursorRead({ asRef: (value: number[]) => {
 		return value;
 	} }), BorrowedBuf.unfilled(buffer));
 	if (!try_2.ok) {
@@ -218,7 +218,7 @@ function borrowed(): Result<undefined, IoError> {
 	print(v3);
 	BorrowedBuf.clear(buffer);
 	let v4!: Arguments;
-	const args7: [number | bigint, BorrowedBuf<number>] = [IntegerCrossing.wideHybrid(IntegerCrossing.wideHybrid(BorrowedBuf.len(buffer))), buffer] satisfies [number | bigint, BorrowedBuf<number>];
+	const args7: [number | bigint, BorrowedBufType<number>] = [IntegerCrossing.wideHybrid(IntegerCrossing.wideHybrid(BorrowedBuf.len(buffer))), buffer] satisfies [number | bigint, BorrowedBufType<number>];
 	const args8: Argument[] = [Fmt.arg(args7[0], Usize.Display.fmt), Fmt.arg(args7[1], BorrowedBuf.Debug.fmt)] satisfies Argument[];
 	v4 = Fmt.compose([
 		"",
@@ -246,7 +246,7 @@ function borrowed(): Result<undefined, IoError> {
 		debugHex: null
 	}]);
 	print(v4);
-	let buffered: BufReader<number[] | SliceMut<number>> = BufReader.withCapacity(IntegerCrossing.narrowHybrid(3), Vec.indexRange([
+	let buffered: BufReaderType<number[] | SliceMut<number>> = BufReader.withCapacity(IntegerCrossing.narrowHybrid(3), Vec.indexRange([
 		98,
 		117,
 		102,
@@ -256,7 +256,7 @@ function borrowed(): Result<undefined, IoError> {
 		101,
 		100
 	], RangeFull.new(), panicSite1));
-	const try_3: Result<undefined, IoError> = Io.readBuf(buffered, BufReader.Read(Io.SliceRead, Io.placedReach), BorrowedBuf.unfilled(buffer));
+	const try_3: ResultType<undefined, IoError> = Io.readBuf(buffered, BufReader.Read(Io.SliceRead, Io.placedReach), BorrowedBuf.unfilled(buffer));
 	if (!try_3.ok) {
 		return err(try_3.error);
 	}
@@ -290,13 +290,13 @@ function borrowed(): Result<undefined, IoError> {
 		debugHex: null
 	}]);
 	print(v5);
-	let chained: IoChain<number[] | SliceMut<number>, number[] | SliceMut<number>> = Io.chain(Vec.indexRange([120], RangeFull.new(), panicSite2), Vec.indexRange([121, 122], RangeFull.new(), panicSite3));
+	let chained: IoChainType<number[] | SliceMut<number>, number[] | SliceMut<number>> = Io.chain(Vec.indexRange([120], RangeFull.new(), panicSite2), Vec.indexRange([121, 122], RangeFull.new(), panicSite3));
 	const repeat2: number = ((void 0 as unknown) as number) satisfies number;
 	let more: number[] = Array.from({ length: 4 }, () => {
 		return repeat2;
 	});
-	let target: BorrowedBuf<number> = BorrowedBuf.fromUninit(Vec.indexMutRange(more, RangeFull.new(), panicSite4));
-	const try_4: Result<undefined, IoError> = Io.readBuf(chained, Io.chainRead(Io.SliceRead, Io.SliceRead, Io.placedReach, Io.placedReach), BorrowedBuf.unfilled(target));
+	let target: BorrowedBufType<number> = BorrowedBuf.fromUninit(Vec.indexMutRange(more, RangeFull.new(), panicSite4));
+	const try_4: ResultType<undefined, IoError> = Io.readBuf(chained, Io.chainRead(Io.SliceRead, Io.SliceRead, Io.placedReach, Io.placedReach), BorrowedBuf.unfilled(target));
 	if (!try_4.ok) {
 		return err(try_4.error);
 	}
@@ -320,16 +320,16 @@ function borrowed(): Result<undefined, IoError> {
 	let exact: number[] = Array.from({ length: 2 }, () => {
 		return repeat3;
 	});
-	let wanted: BorrowedBuf<number> = BorrowedBuf.fromUninit(Vec.indexMutRange(exact, RangeFull.new(), panicSite5));
+	let wanted: BorrowedBufType<number> = BorrowedBuf.fromUninit(Vec.indexMutRange(exact, RangeFull.new(), panicSite5));
 	let v7!: Arguments;
 	let borrow: number[] | SliceMut<number> = Vec.indexRange([113], RangeFull.new(), panicSite6);
-	const args13: [Result<undefined, ErrorKind>, number[] | SliceMut<number>] = [Result.mapErr(Io.readBufExact(ref(() => {
+	const args13: [ResultType<undefined, ErrorKind>, number[] | SliceMut<number>] = [Result.mapErr(Io.readBufExact(ref(() => {
 		return borrow;
 	}, (value2: number[] | SliceMut<number>) => {
 		borrow = value2;
 	}), Io.SliceRead, BorrowedBuf.unfilled(wanted)), (error: IoError): ErrorKind => {
 		return Io.kind(error);
-	}), BorrowedBuf.filled(wanted)] satisfies [Result<undefined, ErrorKind>, number[] | SliceMut<number>];
+	}), BorrowedBuf.filled(wanted)] satisfies [ResultType<undefined, ErrorKind>, number[] | SliceMut<number>];
 	const args14: Argument[] = [Fmt.arg(args13[0], Result.Debug(Unit.Debug, Io.ErrorKindDebug).fmt), Fmt.arg(args13[1], Vec.Debug(U8.Debug).fmt)] satisfies Argument[];
 	v7 = Fmt.compose([
 		"",
@@ -361,8 +361,8 @@ function borrowed(): Result<undefined, IoError> {
 	let lent: number[] = Array.from({ length: 5 }, () => {
 		return repeat4;
 	});
-	let honest: BorrowedBuf<number> = BorrowedBuf.fromUninit(Vec.indexMutRange(lent, RangeFull.new(), panicSite7));
-	const try_5: Result<undefined, IoError> = Io.readBuf({ claimed: 2 } satisfies Lying, impl0, BorrowedBuf.unfilled(honest));
+	let honest: BorrowedBufType<number> = BorrowedBuf.fromUninit(Vec.indexMutRange(lent, RangeFull.new(), panicSite7));
+	const try_5: ResultType<undefined, IoError> = Io.readBuf({ claimed: 2 } satisfies Lying, impl0, BorrowedBuf.unfilled(honest));
 	if (!try_5.ok) {
 		return err(try_5.error);
 	}
@@ -403,15 +403,15 @@ function cursors(): undefined {
 	let storage: number[] = Array.from({ length: 6 }, () => {
 		return repeat;
 	});
-	let buffer: BorrowedBuf<number> = BorrowedBuf.fromInit(Vec.indexMutRange(storage, RangeFull.new(), panicSite8));
-	let cursor: BorrowedCursor<number> = BorrowedBuf.unfilled(buffer);
+	let buffer: BorrowedBufType<number> = BorrowedBuf.fromInit(Vec.indexMutRange(storage, RangeFull.new(), panicSite8));
+	let cursor: BorrowedCursorType<number> = BorrowedBuf.unfilled(buffer);
 	let v!: Arguments;
-	const args: [number | bigint, number | bigint, boolean, BorrowedCursor<number>] = [
+	const args: [number | bigint, number | bigint, boolean, BorrowedCursorType<number>] = [
 		IntegerCrossing.wideHybrid(IntegerCrossing.wideHybrid(BorrowedCursor.capacity(cursor))),
 		IntegerCrossing.wideHybrid(IntegerCrossing.wideHybrid(BorrowedCursor.written(cursor))),
 		BorrowedCursor.isInit(cursor),
 		cursor
-	] satisfies [number | bigint, number | bigint, boolean, BorrowedCursor<number>];
+	] satisfies [number | bigint, number | bigint, boolean, BorrowedCursorType<number>];
 	const args2: Argument[] = [
 		Fmt.arg(args[0], Usize.Display.fmt),
 		Fmt.arg(args[1], Usize.Display.fmt),
@@ -501,7 +501,7 @@ function cursors(): undefined {
 		debugHex: null
 	}]);
 	print(v2);
-	let again: BorrowedCursor<number> = BorrowedCursor.reborrow(cursor);
+	let again: BorrowedCursorType<number> = BorrowedCursor.reborrow(cursor);
 	BorrowedCursor.advanceChecked(again, IntegerCrossing.narrowHybrid(1));
 	let v3!: Arguments;
 	const args5: [number | bigint, number | bigint] = [IntegerCrossing.wideHybrid(IntegerCrossing.wideHybrid(BorrowedCursor.capacity(again))), IntegerCrossing.wideHybrid(IntegerCrossing.wideHybrid(BorrowedCursor.written(again)))] satisfies [number | bigint, number | bigint];
@@ -532,7 +532,7 @@ function cursors(): undefined {
 		debugHex: null
 	}]);
 	print(v3);
-	const made: number | bigint = BorrowedCursor.withUnfilledBuf(cursor, (inner: BorrowedBuf<number>): number | bigint => {
+	const made: number | bigint = BorrowedCursor.withUnfilledBuf(cursor, (inner: BorrowedBufType<number>): number | bigint => {
 		const before: number | bigint = IntegerCrossing.wideHybrid(IntegerCrossing.wideHybrid(BorrowedBuf.capacity(inner)));
 		BorrowedCursor.append(BorrowedBuf.unfilled(inner), [122]);
 		return before;
@@ -624,8 +624,8 @@ function cursors(): undefined {
 	let fresh: number[] = Array.from({ length: 3 }, () => {
 		return repeat2;
 	});
-	let unknown_: BorrowedBuf<number> = BorrowedBuf.fromUninit(Vec.indexMutRange(fresh, RangeFull.new(), panicSite9));
-	let writing: BorrowedCursor<number> = BorrowedBuf.unfilled(unknown_);
+	let unknown_: BorrowedBufType<number> = BorrowedBuf.fromUninit(Vec.indexMutRange(fresh, RangeFull.new(), panicSite9));
+	let writing: BorrowedCursorType<number> = BorrowedBuf.unfilled(unknown_);
 	const initialized: number[] = Vec.made(Vec.toVec(BorrowedCursor.ensureInit(writing, () => {
 		return 0;
 	}), U8.Clone), {
@@ -666,9 +666,9 @@ function cursors(): undefined {
 		debugHex: null
 	}]);
 	print(v6);
-	const fromCursor: BorrowedBuf<number> = BorrowedBuf.fromCursor(writing);
+	const fromCursor: BorrowedBufType<number> = BorrowedBuf.fromCursor(writing);
 	let v7!: Arguments;
-	const args13: [BorrowedBuf<number>] = [fromCursor] satisfies [BorrowedBuf<number>];
+	const args13: [BorrowedBufType<number>] = [fromCursor] satisfies [BorrowedBufType<number>];
 	const args14: Argument[] = [Fmt.arg(args13[0], BorrowedBuf.Debug.fmt)] satisfies Argument[];
 	v7 = Fmt.compose(["", "\n"], args14, [{
 		arg: 0,
@@ -684,7 +684,7 @@ function cursors(): undefined {
 	print(v7);
 	return;
 }
-function toEnd(): Result<undefined, IoError> {
+function toEnd(): ResultType<undefined, IoError> {
 	let read2: number[] = Vec.withCapacity(4, {
 		size: 1,
 		align: 1,
@@ -711,7 +711,7 @@ function toEnd(): Result<undefined, IoError> {
 		110,
 		100
 	], RangeFull.new(), panicSite10);
-	const try_: Result<number | bigint, IoError> = Result.map(Io.SliceRead.readToEnd(ref(() => {
+	const try_: ResultType<number | bigint, IoError> = Result.map(Io.SliceRead.readToEnd(ref(() => {
 		return borrow;
 	}, (value: number[] | SliceMut<number>) => {
 		borrow = value;
@@ -723,18 +723,18 @@ function toEnd(): Result<undefined, IoError> {
 	}
 	const count: number | bigint = try_.value;
 	let v!: Arguments;
-	const args: [Cow<string, RustString>, boolean, number | bigint] = [
+	const args: [CowType<string, RustStringType>, boolean, number | bigint] = [
 		RustString.fromUtf8Lossy(read2),
 		IntegerCrossing.wideHybrid(Vec.capacity(read2)) >= count,
 		count
-	] satisfies [Cow<string, RustString>, boolean, number | bigint];
+	] satisfies [CowType<string, RustStringType>, boolean, number | bigint];
 	const args2: Argument[] = [
 		Fmt.arg(args[2], Usize.Display.fmt),
 		Fmt.arg(args[0], Cow.Debug(Str.Debug, {
 			toOwned: (value: string) => {
 				return RustString.from(value);
 			},
-			owned_0: { borrow: (value: RustString) => {
+			owned_0: { borrow: (value: RustStringType) => {
 				return value.text;
 			} }
 		}, RustString.Debug).fmt),
@@ -781,26 +781,26 @@ function toEnd(): Result<undefined, IoError> {
 		}
 	]);
 	print(v);
-	let text: RustString = RustString.new();
+	let text: RustStringType = RustString.new();
 	let borrow2: number[] | SliceMut<number> = Vec.indexRange([
 		116,
 		101,
 		120,
 		116
 	], RangeFull.new(), panicSite11);
-	const readText: Result<number | bigint, IoError> = Result.map(Io.SliceRead.readToString(ref(() => {
+	const readText: ResultType<number | bigint, IoError> = Result.map(Io.SliceRead.readToString(ref(() => {
 		return borrow2;
 	}, (value2: number[] | SliceMut<number>) => {
 		borrow2 = value2;
 	}), ref(() => {
 		return text;
-	}, (value3: RustString) => {
+	}, (value3: RustStringType) => {
 		text = value3;
 	})), (crossed2) => {
 		return IntegerCrossing.wideHybrid(crossed2);
 	});
 	let v2!: Arguments;
-	const args3: [Result<number | bigint, IoError>, RustString] = [readText, text] satisfies [Result<number | bigint, IoError>, RustString];
+	const args3: [ResultType<number | bigint, IoError>, RustStringType] = [readText, text] satisfies [ResultType<number | bigint, IoError>, RustStringType];
 	const args4: Argument[] = [Fmt.arg(args3[0], Result.Debug(Usize.Debug, Io.Debug).fmt), Fmt.arg(args3[1], RustString.Debug.fmt)] satisfies Argument[];
 	v2 = Fmt.compose([
 		"",
@@ -832,7 +832,7 @@ function toEnd(): Result<undefined, IoError> {
 }
 export function main(): undefined {
 	let v!: Arguments;
-	const args: [Result<undefined, IoError>] = [borrowed()] satisfies [Result<undefined, IoError>];
+	const args: [ResultType<undefined, IoError>] = [borrowed()] satisfies [ResultType<undefined, IoError>];
 	const args2: Argument[] = [Fmt.arg(args[0], Result.Debug(Unit.Debug, Io.Debug).fmt)] satisfies Argument[];
 	v = Fmt.compose(["", "\n"], args2, [{
 		arg: 0,
@@ -848,7 +848,7 @@ export function main(): undefined {
 	print(v);
 	cursors();
 	let v2!: Arguments;
-	const args3: [Result<undefined, IoError>] = [toEnd()] satisfies [Result<undefined, IoError>];
+	const args3: [ResultType<undefined, IoError>] = [toEnd()] satisfies [ResultType<undefined, IoError>];
 	const args4: Argument[] = [Fmt.arg(args3[0], Result.Debug(Unit.Debug, Io.Debug).fmt)] satisfies Argument[];
 	v2 = Fmt.compose(["", "\n"], args4, [{
 		arg: 0,
@@ -869,7 +869,7 @@ export function panicCaseCursorAppendPastRoom(): undefined {
 	let storage: number[] = Array.from({ length: 2 }, () => {
 		return repeat;
 	});
-	let buffer: BorrowedBuf<number> = BorrowedBuf.fromInit(Vec.indexMutRange(storage, RangeFull.new(), panicSite12));
+	let buffer: BorrowedBufType<number> = BorrowedBuf.fromInit(Vec.indexMutRange(storage, RangeFull.new(), panicSite12));
 	BorrowedCursor.append(BorrowedBuf.unfilled(buffer), [
 		97,
 		98,
@@ -882,9 +882,9 @@ export function panicCaseUnfilledBufReplaced(): undefined {
 	let storage: number[] = Array.from({ length: 2 }, () => {
 		return repeat;
 	});
-	let buffer: BorrowedBuf<number> = BorrowedBuf.fromInit(Vec.indexMutRange(storage, RangeFull.new(), panicSite13));
-	BorrowedCursor.withUnfilledBuf(BorrowedBuf.unfilled(buffer), (inner: BorrowedBuf<number>): undefined => {
-		const value: BorrowedBuf<number> = BorrowedBuf.fromInit(Vec.made(Vec.fromElem(0, IntegerCrossing.narrowHybrid(1), U8.Clone), {
+	let buffer: BorrowedBufType<number> = BorrowedBuf.fromInit(Vec.indexMutRange(storage, RangeFull.new(), panicSite13));
+	BorrowedCursor.withUnfilledBuf(BorrowedBuf.unfilled(buffer), (inner: BorrowedBufType<number>): undefined => {
+		const value: BorrowedBufType<number> = BorrowedBuf.fromInit(Vec.made(Vec.fromElem(0, IntegerCrossing.narrowHybrid(1), U8.Clone), {
 			size: 1,
 			align: 1,
 			copy: true,
@@ -903,7 +903,7 @@ export function panicCaseCursorAdvancePastInit(): undefined {
 	let storage: number[] = Array.from({ length: 2 }, () => {
 		return repeat;
 	});
-	let buffer: BorrowedBuf<number> = BorrowedBuf.fromUninit(Vec.indexMutRange(storage, RangeFull.new(), panicSite14));
+	let buffer: BorrowedBufType<number> = BorrowedBuf.fromUninit(Vec.indexMutRange(storage, RangeFull.new(), panicSite14));
 	BorrowedCursor.advanceChecked(BorrowedBuf.unfilled(buffer), IntegerCrossing.narrowHybrid(1));
 	return;
 }
@@ -931,7 +931,7 @@ export function panicCaseReadExactCountPastBuffer(): undefined {
 	return;
 }
 export function panicCaseBufReaderCountPastBuffer(): undefined {
-	let reader: BufReader<Lying> = BufReader.withCapacity(IntegerCrossing.narrowHybrid(4), { claimed: 18446744073709551615n } satisfies Lying);
+	let reader: BufReaderType<Lying> = BufReader.withCapacity(IntegerCrossing.narrowHybrid(4), { claimed: 18446744073709551615n } satisfies Lying);
 	BufReader.BufRead(impl0, Io.heldReach).fillBuf(reader);
 	return;
 }
@@ -945,25 +945,25 @@ export function panicCaseConsumePastSlice(): undefined {
 	return;
 }
 export const impl0 = {
-	read: (arg0: Lying | Ref<Lying>, arg1: number[] | SliceMut<number>) => {
+	read: (arg0: Lying | Ref<Lying>, arg1: number[] | SliceMut<number>): ResultType<number | bigint, IoError> => {
 		return read(deref(arg0), arg1);
 	},
-	readBuf: (reader: Lying, buf: number[] | SliceMut<number>, cursor: ReadCursor) => {
+	readBuf: (reader: Lying, buf: number[] | SliceMut<number>, cursor: ReadCursor): ResultType<number | bigint, IoError> => {
 		return Io.defaultReadBuf(impl0, reader, buf, cursor);
 	},
-	readExact: (reader: Lying, buf: number[] | SliceMut<number>) => {
+	readExact: (reader: Lying, buf: number[] | SliceMut<number>): ResultType<undefined, IoError> => {
 		return Io.defaultReadExact(impl0, reader, buf);
 	},
-	readVectored: (reader: Lying, buffers: (number[] | SliceMut<number>)[] | SliceMut<number[] | SliceMut<number>>) => {
+	readVectored: (reader: Lying, buffers: (number[] | SliceMut<number>)[] | SliceMut<number[] | SliceMut<number>>): ResultType<number | bigint, IoError> => {
 		return Io.defaultReadVectored(impl0, reader, buffers);
 	},
-	readToEnd: (reader: Lying, buf: number[]) => {
+	readToEnd: (reader: Lying, buf: number[]): ResultType<number | bigint, IoError> => {
 		return Io.defaultReadToEnd(impl0, reader, buf);
 	},
-	readToString: (reader: Lying, buf: Ref<RustString>) => {
+	readToString: (reader: Lying, buf: Ref<RustStringType>): ResultType<number | bigint, IoError> => {
 		return Io.defaultReadToString(impl0, reader, buf);
 	},
-	isReadVectored: (reader: Lying) => {
+	isReadVectored: (reader: Lying): boolean => {
 		return false;
 	}
 };

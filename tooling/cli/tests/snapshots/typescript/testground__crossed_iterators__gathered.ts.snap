@@ -1,9 +1,9 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "../testground.std-locations.ts";
 import { I32, U8, IntegerCrossing, Fmt, Dyn, print, Vec, some, unwrapSome, unwinding, Option, Result, Tuple, deref, Discriminant, Iter, Location } from "@rydshift/mirror";
-import type { DynBound, Arguments, Argument, SortLayout, ArrayIter, MapIter } from "@rydshift/mirror";
+import type { DynType, DynBound, OptionType, Arguments, Argument, SortLayout, ArrayIter, MapIter, LocationType } from "@rydshift/mirror";
 import { offset } from "../crossed_iterators.ts";
 const panicSite0 = Location.at("tooling/testground/src/crossed_iterators/gathered.rs", 13, 52);
 const stdSite0 = Location.librarySite("library/core/src/ops/function.rs", 79, 5);
@@ -19,7 +19,7 @@ function dropGlue0<F>(value: F[], drop0?: (value: F) => void): void {
 		}
 	});
 }
-function dropGlue1<F>(value: Option<F>, drop0?: (value: F) => void): void {
+function dropGlue1<F>(value: OptionType<F>, drop0?: (value: F) => void): void {
 	if (value !== null) {
 		{
 			const dropped = unwrapSome(value) as F;
@@ -44,7 +44,7 @@ function dropGlue3<E>(value: E[], drop0?: (value: E) => void): void {
 		}
 	});
 }
-function dropGlue4<E>(value: Option<E>, drop0?: (value: E) => void): void {
+function dropGlue4<E>(value: OptionType<E>, drop0?: (value: E) => void): void {
 	if (value !== null) {
 		{
 			const dropped = unwrapSome(value) as E;
@@ -63,7 +63,7 @@ function dropGlue5<E>(value: [E, number], drop0?: (value: E) => void): void {
 	}
 }
 export function took<F extends {
-	"call"(caller0?: Location, traitCaller?: Location): number;
+	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(self: ArrayIter<F>, with_: F[], drop0?: (value: F) => void): number {
 	{
 		let unwound = false;
@@ -86,17 +86,17 @@ export function took<F extends {
 	}
 }
 export function took2<F extends {
-	"call"(caller0?: Location, traitCaller?: Location): number;
-}["call"]>(self: ArrayIter<F>, with_: Option<F>, drop0?: (value: F) => void): number {
+	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
+}["call"]>(self: ArrayIter<F>, with_: OptionType<F>, drop0?: (value: F) => void): number {
 	let live = true;
 	{
 		let unwound3 = false;
 		try {
 			live = false;
-			const held: Option<F> = with_;
+			const held: OptionType<F> = with_;
 			let s!: number;
 			let s2!: {
-				"call"(arg0: F, caller0?: Location, traitCaller?: Location): number;
+				"call"(arg0: F, caller0?: LocationType, traitCaller?: LocationType): number;
 			}["call"];
 			let live2 = true;
 			{
@@ -161,7 +161,7 @@ export function took2<F extends {
 	}
 }
 export function took3<F extends {
-	"call"(caller0?: Location, traitCaller?: Location): number;
+	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(self: ArrayIter<F>, with_: [F, number], drop0?: (value: F) => void): number {
 	{
 		let unwound = false;
@@ -214,8 +214,8 @@ export function many<
 export function maybe<
 	T,
 	E
->(self: Collector, with_: T, other: Option<E>, dictionary2: {
-	"took"(arg0: T, arg1: Option<E>): number;
+>(self: Collector, with_: T, other: OptionType<E>, dictionary2: {
+	"took"(arg0: T, arg1: OptionType<E>): number;
 }, drop0?: (value: T) => void, drop1?: (value: E) => void): number {
 	let live = true;
 	{
@@ -272,13 +272,13 @@ export function tagged<
 	}
 }
 export function collector<F extends {
-	"call"(caller0?: Location, traitCaller?: Location): number;
-}["call"]>(self: ArrayIter<F>, layout0: SortLayout, drop0?: (value: F) => void): Dyn<{
+	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
+}["call"]>(self: ArrayIter<F>, layout0: SortLayout, drop0?: (value: F) => void): DynType<{
 	"many"(arg0: unknown, arg1: ArrayIter<F>, arg2: F[], dictionary4: {
 		"took"(arg0: ArrayIter<F>, arg1: F[]): number;
 	}): number;
-	"maybe"(arg0: unknown, arg1: ArrayIter<F>, arg2: Option<F>, dictionary4: {
-		"took"(arg0: ArrayIter<F>, arg1: Option<F>): number;
+	"maybe"(arg0: unknown, arg1: ArrayIter<F>, arg2: OptionType<F>, dictionary4: {
+		"took"(arg0: ArrayIter<F>, arg1: OptionType<F>): number;
 	}): number;
 	"tagged"(arg0: unknown, arg1: ArrayIter<F>, arg2: [F, number], dictionary4: {
 		"took"(arg0: ArrayIter<F>, arg1: [F, number]): number;
@@ -288,8 +288,8 @@ export function collector<F extends {
 		"many"(arg0: unknown, arg1: ArrayIter<F>, arg2: F[], dictionary4: {
 			"took"(arg0: ArrayIter<F>, arg1: F[]): number;
 		}): number;
-		"maybe"(arg0: unknown, arg1: ArrayIter<F>, arg2: Option<F>, dictionary4: {
-			"took"(arg0: ArrayIter<F>, arg1: Option<F>): number;
+		"maybe"(arg0: unknown, arg1: ArrayIter<F>, arg2: OptionType<F>, dictionary4: {
+			"took"(arg0: ArrayIter<F>, arg1: OptionType<F>): number;
 		}): number;
 		"tagged"(arg0: unknown, arg1: ArrayIter<F>, arg2: [F, number], dictionary4: {
 			"took"(arg0: ArrayIter<F>, arg1: [F, number]): number;
@@ -300,12 +300,12 @@ export function collector<F extends {
 	readonly [Dyn.COPY_KEY]?: string;
 	readonly [Dyn.PLACED]?: boolean;
 }> {
-	let v!: Dyn<{
+	let v!: DynType<{
 		"many"(arg0: unknown, arg1: ArrayIter<F>, arg2: F[], dictionary4: {
 			"took"(arg0: ArrayIter<F>, arg1: F[]): number;
 		}): number;
-		"maybe"(arg0: unknown, arg1: ArrayIter<F>, arg2: Option<F>, dictionary4: {
-			"took"(arg0: ArrayIter<F>, arg1: Option<F>): number;
+		"maybe"(arg0: unknown, arg1: ArrayIter<F>, arg2: OptionType<F>, dictionary4: {
+			"took"(arg0: ArrayIter<F>, arg1: OptionType<F>): number;
 		}): number;
 		"tagged"(arg0: unknown, arg1: ArrayIter<F>, arg2: [F, number], dictionary4: {
 			"took"(arg0: ArrayIter<F>, arg1: [F, number]): number;
@@ -315,8 +315,8 @@ export function collector<F extends {
 			"many"(arg0: unknown, arg1: ArrayIter<F>, arg2: F[], dictionary4: {
 				"took"(arg0: ArrayIter<F>, arg1: F[]): number;
 			}): number;
-			"maybe"(arg0: unknown, arg1: ArrayIter<F>, arg2: Option<F>, dictionary4: {
-				"took"(arg0: ArrayIter<F>, arg1: Option<F>): number;
+			"maybe"(arg0: unknown, arg1: ArrayIter<F>, arg2: OptionType<F>, dictionary4: {
+				"took"(arg0: ArrayIter<F>, arg1: OptionType<F>): number;
 			}): number;
 			"tagged"(arg0: unknown, arg1: ArrayIter<F>, arg2: [F, number], dictionary4: {
 				"took"(arg0: ArrayIter<F>, arg1: [F, number]): number;
@@ -351,36 +351,36 @@ export function collector<F extends {
 function collectedOf<
 	I,
 	F extends {
-		"call"(caller0?: Location, traitCaller?: Location): number;
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]
 >(items: I, first: F, second: F, third: F, dictionary2: {
-	readonly next: (iterator: I, caller0?: Location) => Option<F>;
-	readonly sizeHint?: ((iterator: I, caller0?: Location) => [number | bigint, Option<number | bigint>]) | undefined;
-	readonly count?: ((iterator: I, caller0?: Location) => number | bigint) | undefined;
-	readonly last?: ((iterator: I, caller0?: Location) => Option<F>) | undefined;
-	readonly nth?: ((iterator: I, index: number | bigint, caller0?: Location) => Option<F>) | undefined;
+	readonly next: (iterator: I, caller0?: LocationType) => OptionType<F>;
+	readonly sizeHint?: ((iterator: I, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
+	readonly count?: ((iterator: I, caller0?: LocationType) => number | bigint) | undefined;
+	readonly last?: ((iterator: I, caller0?: LocationType) => OptionType<F>) | undefined;
+	readonly nth?: ((iterator: I, index: number | bigint, caller0?: LocationType) => OptionType<F>) | undefined;
 	"fold"?<Folded>(iterator: I, initial: Folded, folder: (accumulated: Folded, value: F) => Folded): Folded;
-	"any"?(iterator: I, value: unknown, caller0?: Location): boolean;
-	"all"?(iterator: I, value: unknown, caller0?: Location): boolean;
-	"find"?(iterator: I, value: unknown, caller0?: Location): Option<F>;
-	"rfind"?(iterator: I, value: unknown, caller0?: Location): Option<F>;
-	"position"?(iterator: I, value: unknown, caller0?: Location): Option<number | bigint>;
-	"rposition"?(iterator: I, value: unknown, caller0?: Location): Option<number | bigint>;
-	"forEach"?(iterator: I, value: unknown, caller0?: Location): undefined;
-	"reduce"?(iterator: I, value: unknown, caller0?: Location): Option<F>;
-	"maxBy"?(iterator: I, value: unknown, caller0?: Location): Option<F>;
-	"minBy"?(iterator: I, value: unknown, caller0?: Location): Option<F>;
-	"nthBack"?(iterator: I, index: number | bigint, caller0?: Location): Option<F>;
-	"findMap"?<Mapped>(iterator: I, value: unknown, caller0?: Location): Option<Mapped>;
+	"any"?(iterator: I, value: unknown, caller0?: LocationType): boolean;
+	"all"?(iterator: I, value: unknown, caller0?: LocationType): boolean;
+	"find"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<F>;
+	"rfind"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<F>;
+	"position"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+	"rposition"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+	"forEach"?(iterator: I, value: unknown, caller0?: LocationType): undefined;
+	"reduce"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<F>;
+	"maxBy"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<F>;
+	"minBy"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<F>;
+	"nthBack"?(iterator: I, index: number | bigint, caller0?: LocationType): OptionType<F>;
+	"findMap"?<Mapped>(iterator: I, value: unknown, caller0?: LocationType): OptionType<Mapped>;
 } & {
 	readonly Item_drop?: ((value: F) => void) | undefined;
 }, dictionary3: {
-	"collector"(arg0: I): Dyn<{
+	"collector"(arg0: I): DynType<{
 		"many"(arg0: unknown, arg1: I, arg2: F[], dictionary4: {
 			"took"(arg0: I, arg1: F[]): number;
 		}): number;
-		"maybe"(arg0: unknown, arg1: I, arg2: Option<F>, dictionary4: {
-			"took"(arg0: I, arg1: Option<F>): number;
+		"maybe"(arg0: unknown, arg1: I, arg2: OptionType<F>, dictionary4: {
+			"took"(arg0: I, arg1: OptionType<F>): number;
 		}): number;
 		"tagged"(arg0: unknown, arg1: I, arg2: [F, number], dictionary4: {
 			"took"(arg0: I, arg1: [F, number]): number;
@@ -390,8 +390,8 @@ function collectedOf<
 			"many"(arg0: unknown, arg1: I, arg2: F[], dictionary4: {
 				"took"(arg0: I, arg1: F[]): number;
 			}): number;
-			"maybe"(arg0: unknown, arg1: I, arg2: Option<F>, dictionary4: {
-				"took"(arg0: I, arg1: Option<F>): number;
+			"maybe"(arg0: unknown, arg1: I, arg2: OptionType<F>, dictionary4: {
+				"took"(arg0: I, arg1: OptionType<F>): number;
 			}): number;
 			"tagged"(arg0: unknown, arg1: I, arg2: [F, number], dictionary4: {
 				"took"(arg0: I, arg1: [F, number]): number;
@@ -405,7 +405,7 @@ function collectedOf<
 }, dictionary4: {
 	"took"(arg0: I, arg1: F[]): number;
 }, dictionary5: {
-	"took"(arg0: I, arg1: Option<F>): number;
+	"took"(arg0: I, arg1: OptionType<F>): number;
 }, dictionary6: {
 	"took"(arg0: I, arg1: [F, number]): number;
 }, layout0: SortLayout | undefined, drop0?: (value: I) => void, drop1?: (value: F) => void): [number, number, number, number] {
@@ -425,12 +425,12 @@ function collectedOf<
 							{
 								let unwound6 = false;
 								try {
-									const collector2: Dyn<{
+									const collector2: DynType<{
 										"many"(arg0: unknown, arg1: I, arg2: F[], dictionary4: {
 											"took"(arg0: I, arg1: F[]): number;
 										}): number;
-										"maybe"(arg0: unknown, arg1: I, arg2: Option<F>, dictionary4: {
-											"took"(arg0: I, arg1: Option<F>): number;
+										"maybe"(arg0: unknown, arg1: I, arg2: OptionType<F>, dictionary4: {
+											"took"(arg0: I, arg1: OptionType<F>): number;
 										}): number;
 										"tagged"(arg0: unknown, arg1: I, arg2: [F, number], dictionary4: {
 											"took"(arg0: I, arg1: [F, number]): number;
@@ -440,8 +440,8 @@ function collectedOf<
 											"many"(arg0: unknown, arg1: I, arg2: F[], dictionary4: {
 												"took"(arg0: I, arg1: F[]): number;
 											}): number;
-											"maybe"(arg0: unknown, arg1: I, arg2: Option<F>, dictionary4: {
-												"took"(arg0: I, arg1: Option<F>): number;
+											"maybe"(arg0: unknown, arg1: I, arg2: OptionType<F>, dictionary4: {
+												"took"(arg0: I, arg1: OptionType<F>): number;
 											}): number;
 											"tagged"(arg0: unknown, arg1: I, arg2: [F, number], dictionary4: {
 												"took"(arg0: I, arg1: [F, number]): number;
@@ -455,12 +455,12 @@ function collectedOf<
 									{
 										let unwound5 = false;
 										try {
-											const s2: Dyn<{
+											const s2: DynType<{
 												"many"(arg0: unknown, arg1: I, arg2: F[], dictionary4: {
 													"took"(arg0: I, arg1: F[]): number;
 												}): number;
-												"maybe"(arg0: unknown, arg1: I, arg2: Option<F>, dictionary4: {
-													"took"(arg0: I, arg1: Option<F>): number;
+												"maybe"(arg0: unknown, arg1: I, arg2: OptionType<F>, dictionary4: {
+													"took"(arg0: I, arg1: OptionType<F>): number;
 												}): number;
 												"tagged"(arg0: unknown, arg1: I, arg2: [F, number], dictionary4: {
 													"took"(arg0: I, arg1: [F, number]): number;
@@ -470,8 +470,8 @@ function collectedOf<
 													"many"(arg0: unknown, arg1: I, arg2: F[], dictionary4: {
 														"took"(arg0: I, arg1: F[]): number;
 													}): number;
-													"maybe"(arg0: unknown, arg1: I, arg2: Option<F>, dictionary4: {
-														"took"(arg0: I, arg1: Option<F>): number;
+													"maybe"(arg0: unknown, arg1: I, arg2: OptionType<F>, dictionary4: {
+														"took"(arg0: I, arg1: OptionType<F>): number;
 													}): number;
 													"tagged"(arg0: unknown, arg1: I, arg2: [F, number], dictionary4: {
 														"took"(arg0: I, arg1: [F, number]): number;
@@ -485,12 +485,12 @@ function collectedOf<
 											const s3: I = items;
 											const s: unknown = Vec.new() satisfies unknown;
 											live2 = false;
-											const dyn: Dyn<{
+											const dyn: DynType<{
 												"many"(arg0: unknown, arg1: I, arg2: F[], dictionary4: {
 													"took"(arg0: I, arg1: F[]): number;
 												}): number;
-												"maybe"(arg0: unknown, arg1: I, arg2: Option<F>, dictionary4: {
-													"took"(arg0: I, arg1: Option<F>): number;
+												"maybe"(arg0: unknown, arg1: I, arg2: OptionType<F>, dictionary4: {
+													"took"(arg0: I, arg1: OptionType<F>): number;
 												}): number;
 												"tagged"(arg0: unknown, arg1: I, arg2: [F, number], dictionary4: {
 													"took"(arg0: I, arg1: [F, number]): number;
@@ -500,8 +500,8 @@ function collectedOf<
 													"many"(arg0: unknown, arg1: I, arg2: F[], dictionary4: {
 														"took"(arg0: I, arg1: F[]): number;
 													}): number;
-													"maybe"(arg0: unknown, arg1: I, arg2: Option<F>, dictionary4: {
-														"took"(arg0: I, arg1: Option<F>): number;
+													"maybe"(arg0: unknown, arg1: I, arg2: OptionType<F>, dictionary4: {
+														"took"(arg0: I, arg1: OptionType<F>): number;
 													}): number;
 													"tagged"(arg0: unknown, arg1: I, arg2: [F, number], dictionary4: {
 														"took"(arg0: I, arg1: [F, number]): number;
@@ -513,12 +513,12 @@ function collectedOf<
 												readonly [Dyn.PLACED]?: boolean;
 											}> = deref(s2);
 											const s6: number = dyn.vtable.many(dyn.data, s3, Vec.made([first] satisfies F[], layout0), dictionary4);
-											const s4: Dyn<{
+											const s4: DynType<{
 												"many"(arg0: unknown, arg1: I, arg2: F[], dictionary4: {
 													"took"(arg0: I, arg1: F[]): number;
 												}): number;
-												"maybe"(arg0: unknown, arg1: I, arg2: Option<F>, dictionary4: {
-													"took"(arg0: I, arg1: Option<F>): number;
+												"maybe"(arg0: unknown, arg1: I, arg2: OptionType<F>, dictionary4: {
+													"took"(arg0: I, arg1: OptionType<F>): number;
 												}): number;
 												"tagged"(arg0: unknown, arg1: I, arg2: [F, number], dictionary4: {
 													"took"(arg0: I, arg1: [F, number]): number;
@@ -528,8 +528,8 @@ function collectedOf<
 													"many"(arg0: unknown, arg1: I, arg2: F[], dictionary4: {
 														"took"(arg0: I, arg1: F[]): number;
 													}): number;
-													"maybe"(arg0: unknown, arg1: I, arg2: Option<F>, dictionary4: {
-														"took"(arg0: I, arg1: Option<F>): number;
+													"maybe"(arg0: unknown, arg1: I, arg2: OptionType<F>, dictionary4: {
+														"took"(arg0: I, arg1: OptionType<F>): number;
 													}): number;
 													"tagged"(arg0: unknown, arg1: I, arg2: [F, number], dictionary4: {
 														"took"(arg0: I, arg1: [F, number]): number;
@@ -542,12 +542,12 @@ function collectedOf<
 											}> = collector2;
 											const s5: I = items;
 											live3 = false;
-											const dyn2: Dyn<{
+											const dyn2: DynType<{
 												"many"(arg0: unknown, arg1: I, arg2: F[], dictionary4: {
 													"took"(arg0: I, arg1: F[]): number;
 												}): number;
-												"maybe"(arg0: unknown, arg1: I, arg2: Option<F>, dictionary4: {
-													"took"(arg0: I, arg1: Option<F>): number;
+												"maybe"(arg0: unknown, arg1: I, arg2: OptionType<F>, dictionary4: {
+													"took"(arg0: I, arg1: OptionType<F>): number;
 												}): number;
 												"tagged"(arg0: unknown, arg1: I, arg2: [F, number], dictionary4: {
 													"took"(arg0: I, arg1: [F, number]): number;
@@ -557,8 +557,8 @@ function collectedOf<
 													"many"(arg0: unknown, arg1: I, arg2: F[], dictionary4: {
 														"took"(arg0: I, arg1: F[]): number;
 													}): number;
-													"maybe"(arg0: unknown, arg1: I, arg2: Option<F>, dictionary4: {
-														"took"(arg0: I, arg1: Option<F>): number;
+													"maybe"(arg0: unknown, arg1: I, arg2: OptionType<F>, dictionary4: {
+														"took"(arg0: I, arg1: OptionType<F>): number;
 													}): number;
 													"tagged"(arg0: unknown, arg1: I, arg2: [F, number], dictionary4: {
 														"took"(arg0: I, arg1: [F, number]): number;
@@ -571,12 +571,12 @@ function collectedOf<
 											}> = deref(s4);
 											const s9: number = s6;
 											const s10: number = dyn2.vtable.maybe(dyn2.data, s5, some(second), dictionary5);
-											const s7: Dyn<{
+											const s7: DynType<{
 												"many"(arg0: unknown, arg1: I, arg2: F[], dictionary4: {
 													"took"(arg0: I, arg1: F[]): number;
 												}): number;
-												"maybe"(arg0: unknown, arg1: I, arg2: Option<F>, dictionary4: {
-													"took"(arg0: I, arg1: Option<F>): number;
+												"maybe"(arg0: unknown, arg1: I, arg2: OptionType<F>, dictionary4: {
+													"took"(arg0: I, arg1: OptionType<F>): number;
 												}): number;
 												"tagged"(arg0: unknown, arg1: I, arg2: [F, number], dictionary4: {
 													"took"(arg0: I, arg1: [F, number]): number;
@@ -586,8 +586,8 @@ function collectedOf<
 													"many"(arg0: unknown, arg1: I, arg2: F[], dictionary4: {
 														"took"(arg0: I, arg1: F[]): number;
 													}): number;
-													"maybe"(arg0: unknown, arg1: I, arg2: Option<F>, dictionary4: {
-														"took"(arg0: I, arg1: Option<F>): number;
+													"maybe"(arg0: unknown, arg1: I, arg2: OptionType<F>, dictionary4: {
+														"took"(arg0: I, arg1: OptionType<F>): number;
 													}): number;
 													"tagged"(arg0: unknown, arg1: I, arg2: [F, number], dictionary4: {
 														"took"(arg0: I, arg1: [F, number]): number;
@@ -600,12 +600,12 @@ function collectedOf<
 											}> = collector2;
 											const s8: I = items;
 											live4 = false;
-											const dyn3: Dyn<{
+											const dyn3: DynType<{
 												"many"(arg0: unknown, arg1: I, arg2: F[], dictionary4: {
 													"took"(arg0: I, arg1: F[]): number;
 												}): number;
-												"maybe"(arg0: unknown, arg1: I, arg2: Option<F>, dictionary4: {
-													"took"(arg0: I, arg1: Option<F>): number;
+												"maybe"(arg0: unknown, arg1: I, arg2: OptionType<F>, dictionary4: {
+													"took"(arg0: I, arg1: OptionType<F>): number;
 												}): number;
 												"tagged"(arg0: unknown, arg1: I, arg2: [F, number], dictionary4: {
 													"took"(arg0: I, arg1: [F, number]): number;
@@ -615,8 +615,8 @@ function collectedOf<
 													"many"(arg0: unknown, arg1: I, arg2: F[], dictionary4: {
 														"took"(arg0: I, arg1: F[]): number;
 													}): number;
-													"maybe"(arg0: unknown, arg1: I, arg2: Option<F>, dictionary4: {
-														"took"(arg0: I, arg1: Option<F>): number;
+													"maybe"(arg0: unknown, arg1: I, arg2: OptionType<F>, dictionary4: {
+														"took"(arg0: I, arg1: OptionType<F>): number;
 													}): number;
 													"tagged"(arg0: unknown, arg1: I, arg2: [F, number], dictionary4: {
 														"took"(arg0: I, arg1: [F, number]): number;
@@ -637,7 +637,7 @@ function collectedOf<
 												live = false;
 												const held2: I = items;
 												let s12!: {
-													"call"(arg0: F, caller0?: Location, traitCaller?: Location): number;
+													"call"(arg0: F, caller0?: LocationType, traitCaller?: LocationType): number;
 												}["call"];
 												let live6 = true;
 												{
@@ -691,7 +691,7 @@ function collectedOf<
 												live = false;
 												const held: I = items;
 												let s11!: {
-													"call"(arg0: F, caller0?: Location, traitCaller?: Location): number;
+													"call"(arg0: F, caller0?: LocationType, traitCaller?: LocationType): number;
 												}["call"];
 												let live5 = true;
 												{
@@ -845,13 +845,13 @@ export function gatheredObjects(): undefined {
 	const base: number = 160;
 	let v!: Arguments;
 	const args: [[number, number, number, number]] = [collectedOf<ArrayIter<{
-		"call"(caller0?: Location, traitCaller?: Location): number;
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>, {
-		"call"(caller0?: Location, traitCaller?: Location): number;
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>(Vec.intoIter<{
-		"call"(caller0?: Location, traitCaller?: Location): number;
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>(Vec.made([offset(base, 1), offset(base, 2)] satisfies {
-		"call"(caller0?: Location, traitCaller?: Location): number;
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"][], {
 		size: 8,
 		align: 4,
@@ -862,12 +862,12 @@ export function gatheredObjects(): undefined {
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	})), offset(base, 3), offset(base, 4), offset(base, 5), {
 		next: (iterator: ArrayIter<{
-			"call"(caller0?: Location, traitCaller?: Location): number;
+			"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 		}["call"]>) => {
 			return Iter.next(iterator);
 		},
 		sizeHint: (iterator: ArrayIter<{
-			"call"(caller0?: Location, traitCaller?: Location): number;
+			"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 		}["call"]>) => {
 			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed) => {
 				return IntegerCrossing.wideHybrid(crossed);
@@ -878,7 +878,7 @@ export function gatheredObjects(): undefined {
 			});
 		}
 	}, impl4<{
-		"call"(caller0?: Location, traitCaller?: Location): number;
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>({
 		size: 8,
 		align: 4,
@@ -888,11 +888,11 @@ export function gatheredObjects(): undefined {
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}), impl0<{
-		"call"(caller0?: Location, traitCaller?: Location): number;
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>(), impl1<{
-		"call"(caller0?: Location, traitCaller?: Location): number;
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>(), impl2<{
-		"call"(caller0?: Location, traitCaller?: Location): number;
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>(), {
 		size: 8,
 		align: 4,
@@ -923,31 +923,31 @@ export function gatheredObjects(): undefined {
 	return;
 }
 export function impl0<F extends {
-	"call"(caller0?: Location, traitCaller?: Location): number;
+	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(drop0?: (value: F) => void): {
 	"took"(arg0: ArrayIter<F>, arg1: F[]): number;
 } {
-	const record = { took: (arg0: ArrayIter<F>, arg1: F[]) => {
+	const record = { took: (arg0: ArrayIter<F>, arg1: F[]): number => {
 		return took<F>(arg0, arg1, drop0);
 	} };
 	return record;
 }
 export function impl1<F extends {
-	"call"(caller0?: Location, traitCaller?: Location): number;
+	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(drop0?: (value: F) => void): {
-	"took"(arg0: ArrayIter<F>, arg1: Option<F>): number;
+	"took"(arg0: ArrayIter<F>, arg1: OptionType<F>): number;
 } {
-	const record2 = { took: (arg0: ArrayIter<F>, arg1: Option<F>) => {
+	const record2 = { took: (arg0: ArrayIter<F>, arg1: OptionType<F>): number => {
 		return took2<F>(arg0, arg1, drop0);
 	} };
 	return record2;
 }
 export function impl2<F extends {
-	"call"(caller0?: Location, traitCaller?: Location): number;
+	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(drop0?: (value: F) => void): {
 	"took"(arg0: ArrayIter<F>, arg1: [F, number]): number;
 } {
-	const record3 = { took: (arg0: ArrayIter<F>, arg1: [F, number]) => {
+	const record3 = { took: (arg0: ArrayIter<F>, arg1: [F, number]): number => {
 		return took3<F>(arg0, arg1, drop0);
 	} };
 	return record3;
@@ -959,8 +959,8 @@ export function impl3<
 	"many"(arg0: Collector, arg1: T, arg2: E[], dictionary4: {
 		"took"(arg0: T, arg1: E[]): number;
 	}): number;
-	"maybe"(arg0: Collector, arg1: T, arg2: Option<E>, dictionary4: {
-		"took"(arg0: T, arg1: Option<E>): number;
+	"maybe"(arg0: Collector, arg1: T, arg2: OptionType<E>, dictionary4: {
+		"took"(arg0: T, arg1: OptionType<E>): number;
 	}): number;
 	"tagged"(arg0: Collector, arg1: T, arg2: [E, number], dictionary4: {
 		"took"(arg0: T, arg1: [E, number]): number;
@@ -969,31 +969,31 @@ export function impl3<
 	const record4 = {
 		many: (arg0: Collector, arg1: T, arg2: E[], dictionary2: {
 			"took"(arg0: T, arg1: E[]): number;
-		}) => {
+		}): number => {
 			return many<T, E>(arg0, arg1, arg2, dictionary2, drop0, drop1);
 		},
-		maybe: (arg0: Collector, arg1: T, arg2: Option<E>, dictionary2: {
-			"took"(arg0: T, arg1: Option<E>): number;
-		}) => {
+		maybe: (arg0: Collector, arg1: T, arg2: OptionType<E>, dictionary2: {
+			"took"(arg0: T, arg1: OptionType<E>): number;
+		}): number => {
 			return maybe<T, E>(arg0, arg1, arg2, dictionary2, drop0, drop1);
 		},
 		tagged: (arg0: Collector, arg1: T, arg2: [E, number], dictionary2: {
 			"took"(arg0: T, arg1: [E, number]): number;
-		}) => {
+		}): number => {
 			return tagged<T, E>(arg0, arg1, arg2, dictionary2, drop0, drop1);
 		}
 	};
 	return record4;
 }
 export function impl4<F extends {
-	"call"(caller0?: Location, traitCaller?: Location): number;
+	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(layout0: SortLayout, drop0?: (value: F) => void): {
-	"collector"(arg0: ArrayIter<F>): Dyn<{
+	"collector"(arg0: ArrayIter<F>): DynType<{
 		"many"(arg0: unknown, arg1: ArrayIter<F>, arg2: F[], dictionary4: {
 			"took"(arg0: ArrayIter<F>, arg1: F[]): number;
 		}): number;
-		"maybe"(arg0: unknown, arg1: ArrayIter<F>, arg2: Option<F>, dictionary4: {
-			"took"(arg0: ArrayIter<F>, arg1: Option<F>): number;
+		"maybe"(arg0: unknown, arg1: ArrayIter<F>, arg2: OptionType<F>, dictionary4: {
+			"took"(arg0: ArrayIter<F>, arg1: OptionType<F>): number;
 		}): number;
 		"tagged"(arg0: unknown, arg1: ArrayIter<F>, arg2: [F, number], dictionary4: {
 			"took"(arg0: ArrayIter<F>, arg1: [F, number]): number;
@@ -1003,8 +1003,8 @@ export function impl4<F extends {
 			"many"(arg0: unknown, arg1: ArrayIter<F>, arg2: F[], dictionary4: {
 				"took"(arg0: ArrayIter<F>, arg1: F[]): number;
 			}): number;
-			"maybe"(arg0: unknown, arg1: ArrayIter<F>, arg2: Option<F>, dictionary4: {
-				"took"(arg0: ArrayIter<F>, arg1: Option<F>): number;
+			"maybe"(arg0: unknown, arg1: ArrayIter<F>, arg2: OptionType<F>, dictionary4: {
+				"took"(arg0: ArrayIter<F>, arg1: OptionType<F>): number;
 			}): number;
 			"tagged"(arg0: unknown, arg1: ArrayIter<F>, arg2: [F, number], dictionary4: {
 				"took"(arg0: ArrayIter<F>, arg1: [F, number]): number;
@@ -1016,7 +1016,33 @@ export function impl4<F extends {
 		readonly [Dyn.PLACED]?: boolean;
 	}>;
 } {
-	const record5 = { collector: (arg0: ArrayIter<F>) => {
+	const record5 = { collector: (arg0: ArrayIter<F>): DynType<{
+		"many"(arg0: unknown, arg1: ArrayIter<F>, arg2: F[], dictionary4: {
+			"took"(arg0: ArrayIter<F>, arg1: F[]): number;
+		}): number;
+		"maybe"(arg0: unknown, arg1: ArrayIter<F>, arg2: OptionType<F>, dictionary4: {
+			"took"(arg0: ArrayIter<F>, arg1: OptionType<F>): number;
+		}): number;
+		"tagged"(arg0: unknown, arg1: ArrayIter<F>, arg2: [F, number], dictionary4: {
+			"took"(arg0: ArrayIter<F>, arg1: [F, number]): number;
+		}): number;
+	} & {
+		readonly Collects: {
+			"many"(arg0: unknown, arg1: ArrayIter<F>, arg2: F[], dictionary4: {
+				"took"(arg0: ArrayIter<F>, arg1: F[]): number;
+			}): number;
+			"maybe"(arg0: unknown, arg1: ArrayIter<F>, arg2: OptionType<F>, dictionary4: {
+				"took"(arg0: ArrayIter<F>, arg1: OptionType<F>): number;
+			}): number;
+			"tagged"(arg0: unknown, arg1: ArrayIter<F>, arg2: [F, number], dictionary4: {
+				"took"(arg0: ArrayIter<F>, arg1: [F, number]): number;
+			}): number;
+		};
+	} & {
+		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
+	}> => {
 		return collector<F>(arg0, layout0, drop0);
 	} };
 	return record5;

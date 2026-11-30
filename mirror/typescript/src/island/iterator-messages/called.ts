@@ -40,7 +40,7 @@ import type { Location } from "../../lang/location.ts";
 import { panic } from "../../lang/panic.ts";
 import type { Ref } from "../../lang/ref.ts";
 import type { Clone } from "../../lang/traits.ts";
-import type { Option } from "../../option/index.ts";
+import type { Option } from "../../option/option.ts";
 import { option, type Reader, readU8, type Wire, type Writer, writeU8 } from "../wire.ts";
 import { steppedClone } from "./clone.ts";
 import { type Adapted, itemClone, type Items } from "./items.ts";

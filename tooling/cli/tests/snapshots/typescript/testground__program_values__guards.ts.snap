@@ -1,9 +1,9 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "../testground.std-locations.ts";
 import { U8, U32, Str, Fmt, Closure, print, panicLiteral, unwinding, RefCell, BorrowRef, Mutex, MutexGuard, Discriminant, HashMap, Location } from "@rydshift/mirror";
-import type { Result, Arguments, Argument, PoisonError, Entry, RandomState } from "@rydshift/mirror";
+import type { ResultType, Arguments, Argument, RefCellType, BorrowRefType, MutexType, MutexGuardType, PoisonErrorType, HashMapType, EntryType, RandomStateType, LocationType } from "@rydshift/mirror";
 import { call as call2 } from "../program_values.ts";
 import type { Adder } from "../program_values.ts";
 const panicSite0 = Location.at("tooling/testground/src/program_values/guards.rs", 18, 66);
@@ -17,15 +17,15 @@ function dropGlue0(value: Loud): void {
 	drop(value);
 }
 function entered<F extends {
-	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
-}["call"]>(steps: HashMap<number, F, RandomState>, drop0?: (value: F) => void): Entry<number, F> {
+	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+}["call"]>(steps: HashMapType<number, F, RandomStateType>, drop0?: (value: F) => void): EntryType<number, F> {
 	return HashMap.entry(steps, 1, { value: drop0 });
 }
 function appliedEntry<F extends {
-	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
-}["call"]>(entry: Entry<number, F>, drop0?: (value: F) => void): number {
+	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+}["call"]>(entry: EntryType<number, F>, drop0?: (value: F) => void): number {
 	let matched: boolean = false;
-	let occupied!: Entry<number, F>;
+	let occupied!: EntryType<number, F>;
 	if (!matched && true && HashMap.isOccupied(entry) && (occupied = entry, true)) {
 		matched = true;
 		return HashMap.occupiedGet(occupied)(1, panicSite0, Location.stdAt(stdSite0));
@@ -37,7 +37,7 @@ function appliedEntry<F extends {
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
 export function heldInEntries(): undefined {
-	let steps: HashMap<number, Adder, RandomState> = HashMap.from([[1, {
+	let steps: HashMapType<number, Adder, RandomStateType> = HashMap.from([[1, {
 		step: 3,
 		calls: 0
 	} satisfies Adder] satisfies [number, Adder]] satisfies [number, Adder][], U32.Hash, {
@@ -53,7 +53,7 @@ export function heldInEntries(): undefined {
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, HashMap.WIDE);
 	let v!: Arguments;
-	const held: Entry<number, Adder> = HashMap.entry(steps, 1);
+	const held: EntryType<number, Adder> = HashMap.entry(steps, 1);
 	Closure.mapHashEntry(held, (element: Adder) => {
 		const held2: Adder = element;
 		const callable = Closure.callable((argument0: number) => {
@@ -96,7 +96,7 @@ export function heldInEntries(): undefined {
 		debugHex: null
 	}]);
 	print(v);
-	const held3: HashMap<number, Adder, RandomState> = steps;
+	const held3: HashMapType<number, Adder, RandomStateType> = steps;
 	Closure.mapHashValues(held3, (element3: Adder) => {
 		const held4: Adder = element3;
 		const callable2 = Closure.callable((argument0: number) => {
@@ -104,11 +104,11 @@ export function heldInEntries(): undefined {
 		}, held4);
 		return callable2;
 	});
-	let given2!: Entry<number, Adder>;
+	let given2!: EntryType<number, Adder>;
 	{
 		let unwound2 = false;
 		try {
-			given2 = (((entered as unknown) as (handed0: unknown) => unknown)(held3) as unknown) as Entry<number, Adder>;
+			given2 = (((entered as unknown) as (handed0: unknown) => unknown)(held3) as unknown) as EntryType<number, Adder>;
 		} catch (thrown2) {
 			unwound2 = true;
 			unwinding(thrown2, () => {
@@ -125,13 +125,13 @@ export function heldInEntries(): undefined {
 			}
 		}
 	}
-	const held5: Entry<number, Adder> = given2;
+	const held5: EntryType<number, Adder> = given2;
 	Closure.mapHashEntry(held5, (element5) => {
 		return Closure.heldBy(element5) as Adder;
 	});
-	let patternValue: Entry<number, Adder> = held5;
+	let patternValue: EntryType<number, Adder> = held5;
 	let matched: boolean = false;
-	let occupied!: Entry<number, Adder>;
+	let occupied!: EntryType<number, Adder>;
 	if (!matched && true && HashMap.isOccupied(patternValue) && (occupied = patternValue, true)) {
 		matched = true;
 		let v2!: Arguments;
@@ -158,7 +158,7 @@ export function heldInEntries(): undefined {
 		panicLiteral("internal error: entered unreachable code: no match arm matched");
 	}
 	let v3!: Arguments;
-	const held6: Entry<number, Adder> = HashMap.entry(steps, 2);
+	const held6: EntryType<number, Adder> = HashMap.entry(steps, 2);
 	Closure.mapHashEntry(held6, (element6: Adder) => {
 		const held7: Adder = element6;
 		const callable3 = Closure.callable((argument0: number) => {
@@ -204,13 +204,13 @@ export function heldInEntries(): undefined {
 	return;
 }
 function borrowed<F extends {
-	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
-}["call"]>(cell2: RefCell<F>, drop0?: (value: F) => void): BorrowRef<F> {
+	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+}["call"]>(cell2: RefCellType<F>, drop0?: (value: F) => void): BorrowRefType<F> {
 	return RefCell.borrow(cell2, panicSite1);
 }
 function appliedBorrow<F extends {
-	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
-}["call"]>(step: BorrowRef<F>, drop0?: (value: F) => void): number {
+	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+}["call"]>(step: BorrowRefType<F>, drop0?: (value: F) => void): number {
 	{
 		let unwound = false;
 		try {
@@ -229,8 +229,8 @@ function appliedBorrow<F extends {
 	}
 }
 function appliedLock<F extends {
-	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
-}["call"]>(guard: MutexGuard<F>, drop0?: (value: F) => void): number {
+	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+}["call"]>(guard: MutexGuardType<F>, drop0?: (value: F) => void): number {
 	{
 		let unwound = false;
 		try {
@@ -249,12 +249,12 @@ function appliedLock<F extends {
 	}
 }
 export function heldInGuards(): undefined {
-	const cell2: RefCell<Adder> = RefCell.new({
+	const cell2: RefCellType<Adder> = RefCell.new({
 		step: 4,
 		calls: 0
 	} satisfies Adder);
 	let v!: Arguments;
-	const held: BorrowRef<Adder> = RefCell.borrow(cell2, panicSite4);
+	const held: BorrowRefType<Adder> = RefCell.borrow(cell2, panicSite4);
 	Closure.mapBorrowed(held, (element: Adder) => {
 		const held2: Adder = element;
 		const callable = Closure.callable((argument0: number) => {
@@ -297,7 +297,7 @@ export function heldInGuards(): undefined {
 		debugHex: null
 	}]);
 	print(v);
-	const held3: RefCell<Adder> = cell2;
+	const held3: RefCellType<Adder> = cell2;
 	Closure.mapHeld(held3, (element3: Adder) => {
 		const held4: Adder = element3;
 		const callable2 = Closure.callable((argument0: number) => {
@@ -305,11 +305,11 @@ export function heldInGuards(): undefined {
 		}, held4);
 		return callable2;
 	});
-	let given2!: BorrowRef<Adder>;
+	let given2!: BorrowRefType<Adder>;
 	{
 		let unwound2 = false;
 		try {
-			given2 = (((borrowed as unknown) as (handed0: unknown) => unknown)(held3) as unknown) as BorrowRef<Adder>;
+			given2 = (((borrowed as unknown) as (handed0: unknown) => unknown)(held3) as unknown) as BorrowRefType<Adder>;
 		} catch (thrown2) {
 			unwound2 = true;
 			unwinding(thrown2, () => {
@@ -326,11 +326,11 @@ export function heldInGuards(): undefined {
 			}
 		}
 	}
-	const held5: BorrowRef<Adder> = given2;
+	const held5: BorrowRefType<Adder> = given2;
 	Closure.mapBorrowed(held5, (element5) => {
 		return Closure.heldBy(element5) as Adder;
 	});
-	const step: BorrowRef<Adder> = held5;
+	const step: BorrowRefType<Adder> = held5;
 	let live = true;
 	{
 		let unwound6 = false;
@@ -352,12 +352,12 @@ export function heldInGuards(): undefined {
 			print(v2);
 			live = false;
 			BorrowRef.drop(step);
-			let tmp!: BorrowRef<Adder> | undefined;
+			let tmp!: BorrowRefType<Adder> | undefined;
 			{
 				let unwound3 = false;
 				try {
 					let v3!: Arguments;
-					const t: BorrowRef<Adder> = RefCell.borrow(cell2, panicSite5);
+					const t: BorrowRefType<Adder> = RefCell.borrow(cell2, panicSite5);
 					tmp = t;
 					const args5: [number] = [t.v.step] satisfies [number];
 					const args6: Argument[] = [Fmt.arg(args5[0], U32.Display.fmt)] satisfies Argument[];
@@ -389,20 +389,20 @@ export function heldInGuards(): undefined {
 					}
 				}
 			}
-			const lock: Mutex<Adder> = Mutex.new({
+			const lock: MutexType<Adder> = Mutex.new({
 				step: 5,
 				calls: 0
 			} satisfies Adder);
-			let guard!: MutexGuard<Adder>;
+			let guard!: MutexGuardType<Adder>;
 			let live2 = false;
-			let patternValue: Result<MutexGuard<Adder>, PoisonError<MutexGuard<Adder>>> = Mutex.lock(lock);
+			let patternValue: ResultType<MutexGuardType<Adder>, PoisonErrorType<MutexGuardType<Adder>>> = Mutex.lock(lock);
 			if (true && patternValue.ok && (guard = patternValue.value, live2 = true, true)) {
 				{
 					let unwound5 = false;
 					try {
 						let v4!: Arguments;
 						live2 = false;
-						const held6: MutexGuard<Adder> = guard;
+						const held6: MutexGuardType<Adder> = guard;
 						Closure.mapGuarded(held6, (element6: Adder) => {
 							const held7: Adder = element6;
 							const callable3 = Closure.callable((argument0: number) => {

@@ -5,7 +5,7 @@
 // program that holds `usize` exactly holds a count as the runtime does; one that holds it as a
 // number gives only numbers, and is given only the numbers it gave or the runtime counted.
 
-import type { Result } from "../result/index.ts";
+import type { Result } from "../result/result.ts";
 import { ok } from "../result/result.ts";
 import { type ByteCount, exactCount } from "./count.ts";
 import type { IoError } from "./error.ts";

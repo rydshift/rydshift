@@ -3,7 +3,7 @@
 // `Clone` impl of that type asks for, in its order.
 
 import type { Clone } from "../lang/traits.ts";
-import type { Option } from "../option/index.ts";
+import type { Option } from "../option/option.ts";
 import type { Ref } from "../lang/ref.ts";
 import { some, unwrapSome } from "../option/option.ts";
 import { cloneEach } from "../vec/element.ts";

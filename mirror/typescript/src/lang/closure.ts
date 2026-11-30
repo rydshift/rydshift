@@ -6,7 +6,7 @@ import { isRef, ref } from "./ref.ts";
 import type { LazyCell, OnceCell } from "../cell/once.ts";
 import { bufferOf, made as madeIn } from "../vec/capacity.ts";
 import { checked, length, set, type Slice } from "../vec/indexing.ts";
-import type { Range, RangeFrom, RangeInclusive, RangeTo, RangeToInclusive } from "../ops/index.ts";
+import type { Range, RangeFrom, RangeInclusive, RangeTo, RangeToInclusive } from "../ops/range-types.ts";
 import { RangeFromImpl, RangeImpl, RangeInclusiveImpl, RangeToImpl, RangeToInclusiveImpl } from "../ops/range.ts";
 
 /** What each closure that owns captured values drops when it is dropped. */

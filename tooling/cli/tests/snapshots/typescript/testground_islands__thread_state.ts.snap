@@ -3,7 +3,7 @@ source: tooling/cli/tests/generated.rs
 ---
 import "./testground_islands.std-locations.ts";
 import { Fmt, Dyn, print, Island } from "@rydshift/mirror";
-import type { Context, Poll, Handle } from "@rydshift/mirror";
+import type { DynType, ContextType, PollType, Handle } from "@rydshift/mirror";
 import { island } from "./testground_islands.island.ts";
 type Noisy = Handle;
 type Early = Handle;
@@ -13,11 +13,11 @@ export function drop(self: Gone): undefined {
 	return;
 }
 type Late = Handle;
-type Shared = Dyn<{
-	"poll"(value: unknown, right: Context): Poll<number>;
+type Shared = DynType<{
+	"poll"(value: unknown, right: ContextType): PollType<number>;
 } & {
 	readonly Future: {
-		"poll"(value: unknown, right: Context): Poll<number>;
+		"poll"(value: unknown, right: ContextType): PollType<number>;
 	};
 } & {
 	[Dyn.DROP_GLUE]?(value: never): void;

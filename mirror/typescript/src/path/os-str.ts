@@ -14,8 +14,8 @@ import {
 	OS_STR_SPLIT_AT_BOUNDARY,
 } from "../lang/std-locations.ts";
 import { toAsciiUppercase as upperByte, toLowercase as lowerByte } from "../num/ascii.ts";
-import type { Option } from "../option/index.ts";
-import type { Result } from "../result/index.ts";
+import type { Option } from "../option/option.ts";
+import type { Result } from "../result/result.ts";
 import { err, ok } from "../result/result.ts";
 import type { SliceRange } from "../slice/range.ts";
 import { sliceRange } from "../slice/range.ts";

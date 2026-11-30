@@ -1,9 +1,9 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./testground_numbers.std-locations.ts";
 import { I16, I32, I64, I64Number, I128Number, U8, U32, U64, U64Number, U128, U128Number, IntegerCrossing, F64, Bool, Str, Fmt, format, print, Vec, Option, Result, Tuple, RangeInclusive, Range, RangeFrom, ref, RefRecord, Duration, ParseIntError, Discriminant, HashMap, BTreeMap, Iter, Location } from "@rydshift/mirror";
-import type { Arguments, Argument, Ref, SliceMut, RandomState } from "@rydshift/mirror";
+import type { OptionType, ResultType, Arguments, Argument, Ref, ParseIntErrorType, DurationType, SliceMut, HashMapType, BTreeMapType, RandomStateType, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/testground/numbers/src/held_numbers.rs", 64, 44);
 function narrow(dividend: number, divisor: number, left: number, right: number, small: number, by: number): string {
 	let v!: string;
@@ -175,15 +175,15 @@ function casts(value: number): [number, number, number, number] {
 	] satisfies [number, number, number, number];
 }
 function total<T>(values: T[] | SliceMut<T>, start: T, dictionary1: {
-	readonly add: (left: T, right: T, at?: Location) => T;
+	readonly add: (left: T, right: T, at?: LocationType) => T;
 } & {
 	readonly Output_drop?: ((value: T) => void) | undefined;
 }, dictionary2: {
 	readonly clone: (value: T) => T;
 }, dictionary3: {
-	readonly clone: (value: T, at?: Location) => T;
+	readonly clone: (value: T, at?: LocationType) => T;
 } & {
-	"cloneFrom"?(target: T | Ref<T>, source: T, at?: Location): undefined;
+	"cloneFrom"?(target: T | Ref<T>, source: T, at?: LocationType): undefined;
 }): T {
 	return Iter.fold(Vec.iter(values), dictionary2.clone(start), (sum: T, value: T): T => {
 		return dictionary1.add(dictionary2.clone(sum), dictionary2.clone(value), panicSite0);
@@ -780,13 +780,13 @@ export function main(): undefined {
 	]);
 	print(v8);
 	let v9!: Arguments;
-	const args17: [Option<number>, Option<number>, number, boolean, [number, boolean]] = [
+	const args17: [OptionType<number>, OptionType<number>, number, boolean, [number, boolean]] = [
 		U64Number.checkedAdd(9e12, 1),
 		U64Number.checkedAdd(0x10000000000000000, 1),
 		U64Number.wrappingAdd(0x10000000000000000, 1),
 		U64Number.wrappingSub(0, 1) === 0x10000000000000000,
 		I64Number.overflowingMul(3e9, 1e3)
-	] satisfies [Option<number>, Option<number>, number, boolean, [number, boolean]];
+	] satisfies [OptionType<number>, OptionType<number>, number, boolean, [number, boolean]];
 	const args18: Argument[] = [
 		Fmt.arg(args17[0], Option.Debug(U64Number.Debug).fmt),
 		Fmt.arg(args17[1], Option.Debug(U64Number.Debug).fmt),
@@ -1062,13 +1062,13 @@ export function main(): undefined {
 	]);
 	print(v11);
 	let v12!: Arguments;
-	const args23: [Result<number, ParseIntError>, Result<number, ParseIntError>, boolean, boolean, boolean] = [
+	const args23: [ResultType<number, ParseIntErrorType>, ResultType<number, ParseIntErrorType>, boolean, boolean, boolean] = [
 		U64Number.fromStr("12345678901234"),
 		I64Number.fromStr("-9007199254740991"),
 		Result.isErr(U64Number.fromStr("18446744073709551616")),
 		Result.isErr(U32.tryCast(5e9, "u64")),
 		Result.isErr(U64Number.tryCast(-1, "i64"))
-	] satisfies [Result<number, ParseIntError>, Result<number, ParseIntError>, boolean, boolean, boolean];
+	] satisfies [ResultType<number, ParseIntErrorType>, ResultType<number, ParseIntErrorType>, boolean, boolean, boolean];
 	const args24: Argument[] = [
 		Fmt.arg(args23[0], Result.Debug(U64Number.Debug, ParseIntError.Debug).fmt),
 		Fmt.arg(args23[1], Result.Debug(I64Number.Debug, ParseIntError.Debug).fmt),
@@ -1170,7 +1170,7 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v13);
-	let balances: HashMap<number, number, RandomState> = HashMap.new(U64Number.Hash, {
+	let balances: HashMapType<number, number, RandomStateType> = HashMap.new(U64Number.Hash, {
 		...U64Number.PartialEq,
 		isEq: true
 	}, {
@@ -1181,7 +1181,7 @@ export function main(): undefined {
 		name: "(u64, i64)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	}, HashMap.WIDE) satisfies HashMap<number, number, RandomState>;
+	}, HashMap.WIDE) satisfies HashMapType<number, number, RandomStateType>;
 	loop2: for (const item3 of [
 		[9000000001, 50] satisfies [number, number],
 		[12, -7] satisfies [number, number],
@@ -1225,7 +1225,7 @@ export function main(): undefined {
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
-	const ordered: BTreeMap<number, string> = BTreeMap.from([
+	const ordered: BTreeMapType<number, string> = BTreeMap.from([
 		[-4e9, "low"] satisfies [number, string],
 		[4e9, "high"] satisfies [number, string],
 		[0, "zero"] satisfies [number, string]
@@ -1248,14 +1248,14 @@ export function main(): undefined {
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v14!: Arguments;
-	const args27: [Option<[number, string]>, [number, number][], BTreeMap<number, string>] = [
+	const args27: [OptionType<[number, string]>, [number, number][], BTreeMapType<number, string>] = [
 		Iter.next(BTreeMap.range(ordered, RangeFrom.new<number>(-1, I64Number.MAX), I64Number.PartialOrd, {
 			...I64Number.PartialEq,
 			isEq: true
 		})),
 		accounts,
 		ordered
-	] satisfies [Option<[number, string]>, [number, number][], BTreeMap<number, string>];
+	] satisfies [OptionType<[number, string]>, [number, number][], BTreeMapType<number, string>];
 	const args28: Argument[] = [
 		Fmt.arg(args27[1], Vec.Debug(Tuple.Debug<[number, number]>([U64Number.Debug, I64Number.Debug])).fmt),
 		Fmt.arg(args27[2], BTreeMap.Debug(I64Number.Debug, Str.Debug).fmt),
@@ -1302,14 +1302,14 @@ export function main(): undefined {
 		}
 	]);
 	print(v14);
-	const duration: Duration = Duration.Add.add(Duration.fromSecs(IntegerCrossing.bigU64(90061)), Duration.fromMillis(IntegerCrossing.bigU64(1500)));
+	const duration: DurationType = Duration.Add.add(Duration.fromSecs(IntegerCrossing.bigU64(90061)), Duration.fromMillis(IntegerCrossing.bigU64(1500)));
 	let v15!: Arguments;
-	const args29: [number, number, number, Duration] = [
+	const args29: [number, number, number, DurationType] = [
 		IntegerCrossing.rounded(Duration.asSecs(duration)),
 		IntegerCrossing.rounded(Duration.asMillis(duration)),
 		Duration.subsecNanos(duration),
 		Duration.fromMicros(IntegerCrossing.bigU64(25e8))
-	] satisfies [number, number, number, Duration];
+	] satisfies [number, number, number, DurationType];
 	const args30: Argument[] = [
 		Fmt.arg(args29[0], U64Number.Display.fmt),
 		Fmt.arg(args29[1], U128Number.Display.fmt),
@@ -1452,13 +1452,13 @@ export function main(): undefined {
 		3
 	] satisfies number[], 0, { add: U64Number.wrappingAdd }, U64Number.Clone, U64Number.Clone);
 	const s3: number = total<number>([-1, -2] satisfies number[], 10, { add: I64Number.wrappingAdd }, I64Number.Clone, I64Number.Clone);
-	const s4: Option<number> = Iter.max(Vec.iter([
+	const s4: OptionType<number> = Iter.max(Vec.iter([
 		3,
 		90,
 		7
 	] satisfies number[]), U128Number.Ord, RefRecord.sharedPartialOrd(U128Number.PartialOrd));
 	const repeat: number = 0;
-	const args33: [number, number, number, Option<number>, Option<number>] = [
+	const args33: [number, number, number, OptionType<number>, OptionType<number>] = [
 		s,
 		s2,
 		s3,
@@ -1466,7 +1466,7 @@ export function main(): undefined {
 		Iter.max(Vec.iter(Array.from({ length: 0 }, () => {
 			return repeat;
 		})), I64Number.Ord, RefRecord.sharedPartialOrd(I64Number.PartialOrd))
-	] satisfies [number, number, number, Option<number>, Option<number>];
+	] satisfies [number, number, number, OptionType<number>, OptionType<number>];
 	const args34: Argument[] = [
 		Fmt.arg(args33[0], I128Number.Display.fmt),
 		Fmt.arg(args33[1], U64Number.Display.fmt),

@@ -7,7 +7,7 @@ mod value;
 mod writes;
 
 use oxc_ast::ast::Statement;
-use rydshift_ir::call::{ProofSource, TraitId};
+use rydshift_ir::call::ProofSource;
 use rydshift_ir::generics::{GenericParamKind, TraitRef};
 use rydshift_ir::item::Impl;
 use rydshift_ir::types::Type;
@@ -212,10 +212,7 @@ impl<'a> TsCodegen<'_, 'a> {
             .collect();
         params.extend(runtime_bounds.iter().map(|(index, bound)| JsParam {
             name: Positional::Dictionary.name(index),
-            ty: Some(match bound.trait_id {
-                TraitId::User(symbol) => self.user_dictionary_type(symbol, bound),
-                TraitId::Std(_) => self.std_dictionary_type(bound),
-            }),
+            ty: Some(self.record_type(bound)),
             optional: false,
         }));
         let supertrait_params: Option<Vec<_>> = runtime_supertraits
@@ -226,10 +223,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 let selected = substitute_trait_ref(bound, declaration, trait_ref);
                 Some(JsParam {
                     name: Positional::Supertrait.name(index),
-                    ty: Some(match selected.trait_id {
-                        TraitId::User(symbol) => self.user_dictionary_type(symbol, &selected),
-                        TraitId::Std(_) => self.std_dictionary_type(&selected),
-                    }),
+                    ty: Some(self.record_type(&selected)),
                     optional: false,
                 })
             })
@@ -242,10 +236,7 @@ impl<'a> TsCodegen<'_, 'a> {
             self.js.let_decl(&record_name, None, Some(value), true),
             self.js.ret(Some(self.js.ident(&record_name))),
         ];
-        let return_type = match trait_ref.trait_id {
-            TraitId::User(symbol) => self.user_dictionary_type(symbol, trait_ref),
-            TraitId::Std(_) => self.std_dictionary_type(trait_ref),
-        };
+        let return_type = self.record_type(trait_ref);
         Some(
             self.js.function_decl(
                 name,

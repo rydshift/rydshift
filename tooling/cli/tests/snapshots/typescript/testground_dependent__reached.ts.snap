@@ -3,7 +3,7 @@ source: tooling/cli/tests/generated.rs
 ---
 import "./testground_dependent.std-locations.ts";
 import { I32, U8, U32, U64, Usize, IntegerCrossing, F64, Bool, Char, Str, Fmt, Dyn, Closure, format, print, Island, Vec, Cmp, some, unwrapSome, panicArguments, panicLiteral, unwinding, continued, continueUnwinding, Option, Tuple, Range, RangeFrom, ref, RefRecord, deref, Never, TypeId, Discriminant, BTreeSet, Iter, Layouts, Location, Future } from "@rydshift/mirror";
-import type { Result, Arguments, Argument, Ref, Formatter, OrderingType, SliceMut, FmtError, Context, Poll, SortLayout, ArrayIter, TextIter, MapIter } from "@rydshift/mirror";
+import type { DynType, OptionType, ResultType, Arguments, Argument, Ref, FormatterType, OrderingType, SliceMut, FmtErrorType, BTreeSetType, FutureType, ContextType, PollType, SortLayout, ArrayIter, TextIter, MapIter, LocationType } from "@rydshift/mirror";
 import { Either } from "./deps/either-1.19.0-[crate]/index.ts";
 import { encodedLen } from "./deps/base16ct-1.0.0-[crate]/index.ts";
 import { Either as Either2 } from "./deps/either-2.0.0-[crate]/index.ts";
@@ -60,7 +60,7 @@ function dropGlue2<
 function dropGlue6<
 	I,
 	Associated0
->(value: Option<Associated0>, drop0?: (value: Associated0) => void): void {
+>(value: OptionType<Associated0>, drop0?: (value: Associated0) => void): void {
 	if (value !== null) {
 		{
 			const dropped3 = unwrapSome(value) as Associated0;
@@ -73,9 +73,9 @@ function dropGlue6<
 function dropGlue5<
 	I,
 	Associated0
->(value: Option<Option<Associated0>>, drop0?: (value: Associated0) => void): void {
+>(value: OptionType<OptionType<Associated0>>, drop0?: (value: Associated0) => void): void {
 	if (value !== null) {
-		dropGlue6(unwrapSome(value) as Option<Associated0>, drop0);
+		dropGlue6(unwrapSome(value) as OptionType<Associated0>, drop0);
 	}
 }
 function dropGlue4<
@@ -103,7 +103,7 @@ function dropGlue4<
 	}
 }
 function dropGlue7<T>(value: [T, {
-	"call"(caller0?: Location, traitCaller?: Location): number;
+	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]], drop0?: (value: T) => void): void {
 	let failure!: unknown;
 	try {
@@ -134,7 +134,7 @@ function dropGlue8<T>(value: [T, number], drop0?: (value: T) => void): void {
 	}
 }
 function dropGlue9<T>(value: [T, {
-	"call"(caller0?: Location, traitCaller?: Location): number;
+	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]][], drop0?: (value: T) => void): void {
 	Vec.dropEach(value, (element) => {
 		dropGlue7(element, drop0);
@@ -143,13 +143,13 @@ function dropGlue9<T>(value: [T, {
 function dropGlue10(value: Loud): void {
 	drop(value);
 }
-function dropGlue11(value: Dyn<{
-	"describe"(arg0: unknown, caller0?: Location): string;
-	"shout"(arg0: unknown, caller0?: Location): string;
+function dropGlue11(value: DynType<{
+	"describe"(arg0: unknown, caller0?: LocationType): string;
+	"shout"(arg0: unknown, caller0?: LocationType): string;
 } & {
 	readonly Describe: {
-		"describe"(arg0: unknown, caller0?: Location): string;
-		"shout"(arg0: unknown, caller0?: Location): string;
+		"describe"(arg0: unknown, caller0?: LocationType): string;
+		"shout"(arg0: unknown, caller0?: LocationType): string;
 	};
 } & {
 	[Dyn.DROP_GLUE]?(value: unknown): void;
@@ -161,12 +161,12 @@ function dropGlue11(value: Dyn<{
 	});
 }
 function dropGlue12(value: [number, {
-	"call"(caller0?: Location, traitCaller?: Location): number;
+	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]]): void {
 	Closure.drop(value[1]);
 }
 function dropGlue13(value: [number, {
-	"call"(caller0?: Location, traitCaller?: Location): number;
+	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]][]): void {
 	Vec.dropEach(value, (element) => {
 		dropGlue12(element);
@@ -205,7 +205,7 @@ export function describe3(self: Choice): string {
 type Shown = {
 	0: number;
 };
-export function fmt(self: Shown, f: Formatter): Result<undefined, FmtError> {
+export function fmt(self: Shown, f: FormatterType): ResultType<undefined, FmtErrorType> {
 	return Fmt.debugTupleFieldsFinish(f, "Shown", [self[0]], [U8.Debug]);
 }
 export function assertFieldsAreEq(self: Shown): undefined {
@@ -214,7 +214,7 @@ export function assertFieldsAreEq(self: Shown): undefined {
 export function eq(self: Shown, other: Shown): boolean {
 	return self[0] === other[0];
 }
-export function partialCmp(self: Shown, other: Shown): Option<OrderingType> {
+export function partialCmp(self: Shown, other: Shown): OptionType<OrderingType> {
 	return some(cmp(self, other));
 }
 export function cmp(self: Shown, other: Shown): OrderingType {
@@ -250,16 +250,16 @@ export function cmp(self: Shown, other: Shown): OrderingType {
 	return U8.Ord.cmp(self[0], other[0]);
 }
 type Tracked = {};
-export function untrackedName(self: Tracked, caller0: Location): number {
+export function untrackedName(self: Tracked, caller0: LocationType): number {
 	panicArguments(Fmt.compose(["tracked dependency impl"], [], []), caller0);
 	return Never.unreachable();
 }
 function rankedMarked<T>(items: T[], dictionary1: {
 	readonly cmp: (left: T, right: T) => OrderingType;
 }, dictionary2: {
-	readonly partialCmp: (left: T, right: T, at?: Location) => Option<OrderingType>;
+	readonly partialCmp: (left: T, right: T, at?: LocationType) => OptionType<OrderingType>;
 }, dictionary3: {
-	readonly eq: (left: T, right: T, at?: Location) => boolean;
+	readonly eq: (left: T, right: T, at?: LocationType) => boolean;
 } & {
 	readonly isEq?: boolean | undefined;
 }, layout0: SortLayout, drop0?: (value: T) => void): [T, string][] {
@@ -270,7 +270,7 @@ function rankedMarked<T>(items: T[], dictionary1: {
 			live = false;
 			const held: ArrayIter<T> = Vec.intoIter<T>(items, drop0);
 			let s!: {
-				"call"(arg0: T, caller0?: Location, traitCaller?: Location): [T, string];
+				"call"(arg0: T, caller0?: LocationType, traitCaller?: LocationType): [T, string];
 			}["call"];
 			let live3 = true;
 			{
@@ -384,24 +384,24 @@ function withMore<
 	I,
 	Associated0 = unknown
 >(items: I, dictionary1: {
-	readonly next: (iterator: I, caller0?: Location) => Option<Associated0>;
-	readonly sizeHint?: ((iterator: I, caller0?: Location) => [number | bigint, Option<number | bigint>]) | undefined;
-	readonly count?: ((iterator: I, caller0?: Location) => number | bigint) | undefined;
-	readonly last?: ((iterator: I, caller0?: Location) => Option<Associated0>) | undefined;
-	readonly nth?: ((iterator: I, index: number | bigint, caller0?: Location) => Option<Associated0>) | undefined;
+	readonly next: (iterator: I, caller0?: LocationType) => OptionType<Associated0>;
+	readonly sizeHint?: ((iterator: I, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
+	readonly count?: ((iterator: I, caller0?: LocationType) => number | bigint) | undefined;
+	readonly last?: ((iterator: I, caller0?: LocationType) => OptionType<Associated0>) | undefined;
+	readonly nth?: ((iterator: I, index: number | bigint, caller0?: LocationType) => OptionType<Associated0>) | undefined;
 	"fold"?<Folded>(iterator: I, initial: Folded, folder: (accumulated: Folded, value: Associated0) => Folded): Folded;
-	"any"?(iterator: I, value: unknown, caller0?: Location): boolean;
-	"all"?(iterator: I, value: unknown, caller0?: Location): boolean;
-	"find"?(iterator: I, value: unknown, caller0?: Location): Option<Associated0>;
-	"rfind"?(iterator: I, value: unknown, caller0?: Location): Option<Associated0>;
-	"position"?(iterator: I, value: unknown, caller0?: Location): Option<number | bigint>;
-	"rposition"?(iterator: I, value: unknown, caller0?: Location): Option<number | bigint>;
-	"forEach"?(iterator: I, value: unknown, caller0?: Location): undefined;
-	"reduce"?(iterator: I, value: unknown, caller0?: Location): Option<Associated0>;
-	"maxBy"?(iterator: I, value: unknown, caller0?: Location): Option<Associated0>;
-	"minBy"?(iterator: I, value: unknown, caller0?: Location): Option<Associated0>;
-	"nthBack"?(iterator: I, index: number | bigint, caller0?: Location): Option<Associated0>;
-	"findMap"?<Mapped>(iterator: I, value: unknown, caller0?: Location): Option<Mapped>;
+	"any"?(iterator: I, value: unknown, caller0?: LocationType): boolean;
+	"all"?(iterator: I, value: unknown, caller0?: LocationType): boolean;
+	"find"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<Associated0>;
+	"rfind"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<Associated0>;
+	"position"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+	"rposition"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+	"forEach"?(iterator: I, value: unknown, caller0?: LocationType): undefined;
+	"reduce"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<Associated0>;
+	"maxBy"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<Associated0>;
+	"minBy"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<Associated0>;
+	"nthBack"?(iterator: I, index: number | bigint, caller0?: LocationType): OptionType<Associated0>;
+	"findMap"?<Mapped>(iterator: I, value: unknown, caller0?: LocationType): OptionType<Mapped>;
 } & {
 	readonly Item_drop?: ((value: Associated0) => void) | undefined;
 }, layout0: SortLayout | undefined, drop0?: (value: I) => void): [Associated0, boolean][] {
@@ -436,7 +436,7 @@ function withMore<
 							loop: while (true) {
 								let item!: Associated0;
 								let live3 = false;
-								let patternValue: Option<Associated0> = next<I, Associated0>(peeking, dictionary1, drop0);
+								let patternValue: OptionType<Associated0> = next<I, Associated0>(peeking, dictionary1, drop0);
 								if (true && patternValue !== null && (item = unwrapSome<Associated0>(patternValue), live3 = true, true)) {
 									{
 										let unwound = false;
@@ -523,24 +523,24 @@ function withMore<
 function called<T>(keys: T[] | SliceMut<T>, dictionary1: {
 	readonly cmp: (left: T, right: T) => OrderingType;
 }, dictionary2: {
-	readonly partialCmp: (left: T, right: T, at?: Location) => Option<OrderingType>;
+	readonly partialCmp: (left: T, right: T, at?: LocationType) => OptionType<OrderingType>;
 }, dictionary3: {
-	readonly eq: (left: T, right: T, at?: Location) => boolean;
+	readonly eq: (left: T, right: T, at?: LocationType) => boolean;
 } & {
 	readonly isEq?: boolean | undefined;
 }, dictionary4: {
-	readonly clone: (value: T, at?: Location) => T;
+	readonly clone: (value: T, at?: LocationType) => T;
 } & {
-	"cloneFrom"?(target: T | Ref<T>, source: T, at?: Location): undefined;
+	"cloneFrom"?(target: T | Ref<T>, source: T, at?: LocationType): undefined;
 }, dictionary5: {
-	"fmt"(value: T, formatter: Formatter): unknown;
+	"fmt"(value: T, formatter: FormatterType): unknown;
 } & {
 	readonly trustedRandomAccess?: boolean | undefined;
 }, layout0: SortLayout, drop0?: (value: T) => void): [T, number][] {
 	const callbacks: [T, {
-		"call"(caller0?: Location, traitCaller?: Location): number;
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]][] = Iter.collectVec(Iter.map(Iter.zip(Vec.iter(keys), RangeFrom.new<number>(0, U8.MAX)), (parameter: [T, number]): [T, {
-		"call"(caller0?: Location, traitCaller?: Location): number;
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]] => {
 		let key!: T;
 		let position!: number;
@@ -548,7 +548,7 @@ function called<T>(keys: T[] | SliceMut<T>, dictionary1: {
 		true && (key = patternValue[0], true) && (position = patternValue[1], true);
 		const position2: number = position;
 		const callback: {
-			"call"(caller0?: Location, traitCaller?: Location): number;
+			"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 		}["call"] = (): number => {
 			return U8.wrappingMul(position2, 10);
 		};
@@ -559,7 +559,7 @@ function called<T>(keys: T[] | SliceMut<T>, dictionary1: {
 				const s: T = dictionary4.clone(key, panicSite0);
 				live = false;
 				return [s, callback] satisfies [T, {
-					"call"(caller0?: Location, traitCaller?: Location): number;
+					"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 				}["call"]];
 			} catch (thrown) {
 				unwound = true;
@@ -578,7 +578,7 @@ function called<T>(keys: T[] | SliceMut<T>, dictionary1: {
 			}
 		}
 	}), (value: [T, {
-		"call"(caller0?: Location, traitCaller?: Location): number;
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]]): void => {
 		dropGlue7(value, drop0);
 	}, Layouts.tuple([layout0, {
@@ -602,28 +602,28 @@ function called<T>(keys: T[] | SliceMut<T>, dictionary1: {
 		try {
 			live2 = false;
 			const held2: ArrayIter<[T, {
-				"call"(caller0?: Location, traitCaller?: Location): number;
+				"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 			}["call"]]> = Vec.intoIter<[T, {
-				"call"(caller0?: Location, traitCaller?: Location): number;
+				"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 			}["call"]]>(byKey<T>(callbacks, dictionary1, dictionary2, {
 				...dictionary3,
 				isEq: true
 			}, layout0, drop0), (value: [T, {
-				"call"(caller0?: Location, traitCaller?: Location): number;
+				"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 			}["call"]]): void => {
 				dropGlue7(value, drop0);
 			});
 			let s3!: {
 				"call"(arg0: [T, {
-					"call"(caller0?: Location, traitCaller?: Location): number;
-				}["call"]], caller0?: Location, traitCaller?: Location): [T, number];
+					"call"(caller0?: LocationType, traitCaller?: LocationType): number;
+				}["call"]], caller0?: LocationType, traitCaller?: LocationType): [T, number];
 			}["call"];
 			let live5 = true;
 			{
 				let unwound5 = false;
 				try {
 					s3 = (parameter2: [T, {
-						"call"(caller0?: Location, traitCaller?: Location): number;
+						"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 					}["call"]]): [T, number] => {
 						let moved = false;
 						let moved2 = false;
@@ -632,7 +632,7 @@ function called<T>(keys: T[] | SliceMut<T>, dictionary1: {
 						let key2!: T;
 						let live3 = false;
 						let callback2!: {
-							"call"(caller0?: Location, traitCaller?: Location): number;
+							"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 						}["call"];
 						const patternValue2 = parameter2;
 						true && (key2 = patternValue2[0], live3 = true, true) && (callback2 = patternValue2[1], true);
@@ -834,7 +834,7 @@ function crates(): undefined {
 	Counter.bump(counter);
 	let baseCounter: Counter = Counter.make();
 	let v!: Arguments;
-	const args: [string, number, number, Option<number>, Option<number>, string] = [
+	const args: [string, number, number, OptionType<number>, OptionType<number>, string] = [
 		baseGreeting(),
 		Counter.bump(counter),
 		Counter.bump(baseCounter),
@@ -851,7 +851,7 @@ function crates(): undefined {
 			isEq: false
 		}, F64.Clone, F64.Clone),
 		GREETING()
-	] satisfies [string, number, number, Option<number>, Option<number>, string];
+	] satisfies [string, number, number, OptionType<number>, OptionType<number>, string];
 	const args2: Argument[] = [
 		Fmt.arg(args[5], Str.Display.fmt),
 		Fmt.arg(args[0], Str.Display.fmt),
@@ -1025,7 +1025,7 @@ function crates(): undefined {
 	{
 		let unwound2 = false;
 		try {
-			const macroMade: Loud = { 0: widened<number>(7, { into: (value: number, at?: Location) => {
+			const macroMade: Loud = { 0: widened<number>(7, { into: (value: number, at?: LocationType) => {
 				return U64.cast(value, "u8");
 			} }) } satisfies Loud;
 			{
@@ -1228,7 +1228,7 @@ function crates(): undefined {
 			]);
 			print(v5);
 			const shown: {
-				"call"(arg0: number[] | SliceMut<number>, caller0?: Location, traitCaller?: Location): Shown[];
+				"call"(arg0: number[] | SliceMut<number>, caller0?: LocationType, traitCaller?: LocationType): Shown[];
 			}["call"] = (values: number[] | SliceMut<number>): Shown[] => {
 				return Iter.collectVec(Iter.map(Vec.iter(values), (value: number): Shown => {
 					return { 0: value } satisfies Shown;
@@ -1330,10 +1330,10 @@ function forms(): undefined {
 			1,
 			2,
 			3
-		] satisfies number[], U8.Clone, U8.Clone, { into: (value: number, at?: Location) => {
+		] satisfies number[], U8.Clone, U8.Clone, { into: (value: number, at?: LocationType) => {
 			return U64.cast(value, "u8");
 		} }),
-		total<number>([7e4, 1] satisfies number[], U32.Clone, U32.Clone, { into: (value: number, at?: Location) => {
+		total<number>([7e4, 1] satisfies number[], U32.Clone, U32.Clone, { into: (value: number, at?: LocationType) => {
 			return U64.cast(value, "u32");
 		} })
 	] satisfies [string, string, string, bigint, bigint];
@@ -1460,14 +1460,14 @@ function forms(): undefined {
 		0: 1
 	} satisfies Either2<number, undefined>) as Either2<number, undefined>;
 	let v4!: Arguments;
-	const args7: [Option<string>, string, string] = [
+	const args7: [OptionType<string>, string, string] = [
 		Either.left<string, number>(Either.flip<number, string>(sided(6))),
 		Either2.side<number, undefined>(later),
 		Either2.side<undefined, number>(({
 			tag: "Right",
 			0: 2
 		} satisfies Either2<undefined, number>) as Either2<undefined, number>)
-	] satisfies [Option<string>, string, string];
+	] satisfies [OptionType<string>, string, string];
 	const args8: Argument[] = [
 		Fmt.arg(args7[0], Option.Debug(Str.Debug).fmt),
 		Fmt.arg(args7[1], Str.Display.fmt),
@@ -1561,7 +1561,7 @@ function forms(): undefined {
 		} satisfies Point;
 	});
 	const copy3: Point = moved;
-	const unique: BTreeSet<Point> = Iter.collectBTreeSet(Iter.chain(s4, [{
+	const unique: BTreeSetType<Point> = Iter.collectBTreeSet(Iter.chain(s4, [{
 		x: copy3.x,
 		y: copy3.y
 	} satisfies Point] satisfies Point[], void 0, "positional"), impl9_2, impl8_2, {
@@ -1578,7 +1578,7 @@ function forms(): undefined {
 	});
 	const converted: Point = impl12.from([7, 8] satisfies [number, number], panicSite1);
 	let v5!: Arguments;
-	const args9: [boolean, Point, Option<Point>, number | bigint, Point, Point[], Point] = [
+	const args9: [boolean, Point, OptionType<Point>, number | bigint, Point, Point[], Point] = [
 		eq2(moved, {
 			x: 4,
 			y: 6
@@ -1589,7 +1589,7 @@ function forms(): undefined {
 		moved,
 		points,
 		converted
-	] satisfies [boolean, Point, Option<Point>, number | bigint, Point, Point[], Point];
+	] satisfies [boolean, Point, OptionType<Point>, number | bigint, Point, Point[], Point];
 	const args10: Argument[] = [
 		Fmt.arg(args9[4], impl3_2.fmt),
 		Fmt.arg(args9[0], Bool.Display.fmt),
@@ -1689,7 +1689,7 @@ function forms(): undefined {
 	]);
 	print(v5);
 	let v6!: Arguments;
-	const args11: [number[], number, Option<number>] = [
+	const args11: [number[], number, OptionType<number>] = [
 		Iter.collectVec(Iter.fromRecordHybrid({ 0: 3 } satisfies Countdown, { next: (iterator: Countdown) => {
 			return next2(iterator);
 		} }), void 0, {
@@ -1707,7 +1707,7 @@ function forms(): undefined {
 		Iter.last(Iter.fromRecordHybrid({ 0: 2 } satisfies Countdown, { next: (iterator: Countdown) => {
 			return next2(iterator);
 		} }), void 0, panicSite2)
-	] satisfies [number[], number, Option<number>];
+	] satisfies [number[], number, OptionType<number>];
 	const args12: Argument[] = [
 		Fmt.arg(args11[0], Vec.Debug(U8.Debug).fmt),
 		Fmt.arg(args11[1], U32.Display.fmt),
@@ -1755,39 +1755,39 @@ function forms(): undefined {
 	]);
 	print(v6);
 	const s8: unknown = Vec.new() satisfies unknown;
-	const held2: Dyn<{
-		"describe"(arg0: unknown, caller0?: Location): string;
-		"shout"(arg0: unknown, caller0?: Location): string;
+	const held2: DynType<{
+		"describe"(arg0: unknown, caller0?: LocationType): string;
+		"shout"(arg0: unknown, caller0?: LocationType): string;
 	} & {
 		readonly Describe: {
-			"describe"(arg0: unknown, caller0?: Location): string;
-			"shout"(arg0: unknown, caller0?: Location): string;
+			"describe"(arg0: unknown, caller0?: LocationType): string;
+			"shout"(arg0: unknown, caller0?: LocationType): string;
 		};
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
 		readonly [Dyn.COPY_KEY]?: string;
 		readonly [Dyn.PLACED]?: boolean;
 	}> = boxedNamed("bo");
-	let s6!: Dyn<{
-		"describe"(arg0: unknown, caller0?: Location): string;
-		"shout"(arg0: unknown, caller0?: Location): string;
+	let s6!: DynType<{
+		"describe"(arg0: unknown, caller0?: LocationType): string;
+		"shout"(arg0: unknown, caller0?: LocationType): string;
 	} & {
 		readonly Describe: {
-			"describe"(arg0: unknown, caller0?: Location): string;
-			"shout"(arg0: unknown, caller0?: Location): string;
+			"describe"(arg0: unknown, caller0?: LocationType): string;
+			"shout"(arg0: unknown, caller0?: LocationType): string;
 		};
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
 		readonly [Dyn.COPY_KEY]?: string;
 		readonly [Dyn.PLACED]?: boolean;
 	}>;
-	let s7!: Dyn<{
-		"describe"(arg0: unknown, caller0?: Location): string;
-		"shout"(arg0: unknown, caller0?: Location): string;
+	let s7!: DynType<{
+		"describe"(arg0: unknown, caller0?: LocationType): string;
+		"shout"(arg0: unknown, caller0?: LocationType): string;
 	} & {
 		readonly Describe: {
-			"describe"(arg0: unknown, caller0?: Location): string;
-			"shout"(arg0: unknown, caller0?: Location): string;
+			"describe"(arg0: unknown, caller0?: LocationType): string;
+			"shout"(arg0: unknown, caller0?: LocationType): string;
 		};
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
@@ -1799,13 +1799,13 @@ function forms(): undefined {
 		let unwound2 = false;
 		try {
 			const vt = impl1;
-			const held: Dyn<{
-				"describe"(arg0: unknown, caller0?: Location): string;
-				"shout"(arg0: unknown, caller0?: Location): string;
+			const held: DynType<{
+				"describe"(arg0: unknown, caller0?: LocationType): string;
+				"shout"(arg0: unknown, caller0?: LocationType): string;
 			} & {
 				readonly Describe: {
-					"describe"(arg0: unknown, caller0?: Location): string;
-					"shout"(arg0: unknown, caller0?: Location): string;
+					"describe"(arg0: unknown, caller0?: LocationType): string;
+					"shout"(arg0: unknown, caller0?: LocationType): string;
 				};
 			} & {
 				[Dyn.DROP_GLUE]?(value: unknown): void;
@@ -1827,13 +1827,13 @@ function forms(): undefined {
 					Describe: vt
 				}
 			};
-			let s5!: Dyn<{
-				"describe"(arg0: unknown, caller0?: Location): string;
-				"shout"(arg0: unknown, caller0?: Location): string;
+			let s5!: DynType<{
+				"describe"(arg0: unknown, caller0?: LocationType): string;
+				"shout"(arg0: unknown, caller0?: LocationType): string;
 			} & {
 				readonly Describe: {
-					"describe"(arg0: unknown, caller0?: Location): string;
-					"shout"(arg0: unknown, caller0?: Location): string;
+					"describe"(arg0: unknown, caller0?: LocationType): string;
+					"shout"(arg0: unknown, caller0?: LocationType): string;
 				};
 			} & {
 				[Dyn.DROP_GLUE]?(value: unknown): void;
@@ -1897,13 +1897,13 @@ function forms(): undefined {
 			}
 		}
 	}
-	const described: Dyn<{
-		"describe"(arg0: unknown, caller0?: Location): string;
-		"shout"(arg0: unknown, caller0?: Location): string;
+	const described: DynType<{
+		"describe"(arg0: unknown, caller0?: LocationType): string;
+		"shout"(arg0: unknown, caller0?: LocationType): string;
 	} & {
 		readonly Describe: {
-			"describe"(arg0: unknown, caller0?: Location): string;
-			"shout"(arg0: unknown, caller0?: Location): string;
+			"describe"(arg0: unknown, caller0?: LocationType): string;
+			"shout"(arg0: unknown, caller0?: LocationType): string;
 		};
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
@@ -1913,13 +1913,13 @@ function forms(): undefined {
 		held2,
 		s6,
 		s7
-	] satisfies Dyn<{
-		"describe"(arg0: unknown, caller0?: Location): string;
-		"shout"(arg0: unknown, caller0?: Location): string;
+	] satisfies DynType<{
+		"describe"(arg0: unknown, caller0?: LocationType): string;
+		"shout"(arg0: unknown, caller0?: LocationType): string;
 	} & {
 		readonly Describe: {
-			"describe"(arg0: unknown, caller0?: Location): string;
-			"shout"(arg0: unknown, caller0?: Location): string;
+			"describe"(arg0: unknown, caller0?: LocationType): string;
+			"shout"(arg0: unknown, caller0?: LocationType): string;
 		};
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
@@ -1944,13 +1944,13 @@ function forms(): undefined {
 		let unwound3 = false;
 		try {
 			loop2: for (const item2 of described) {
-				const item3: Dyn<{
-					"describe"(arg0: unknown, caller0?: Location): string;
-					"shout"(arg0: unknown, caller0?: Location): string;
+				const item3: DynType<{
+					"describe"(arg0: unknown, caller0?: LocationType): string;
+					"shout"(arg0: unknown, caller0?: LocationType): string;
 				} & {
 					readonly Describe: {
-						"describe"(arg0: unknown, caller0?: Location): string;
-						"shout"(arg0: unknown, caller0?: Location): string;
+						"describe"(arg0: unknown, caller0?: LocationType): string;
+						"shout"(arg0: unknown, caller0?: LocationType): string;
 					};
 				} & {
 					[Dyn.DROP_GLUE]?(value: unknown): void;
@@ -1958,13 +1958,13 @@ function forms(): undefined {
 					readonly [Dyn.PLACED]?: boolean;
 				}> = item2;
 				let v7!: Arguments;
-				const dyn: Dyn<{
-					"describe"(arg0: unknown, caller0?: Location): string;
-					"shout"(arg0: unknown, caller0?: Location): string;
+				const dyn: DynType<{
+					"describe"(arg0: unknown, caller0?: LocationType): string;
+					"shout"(arg0: unknown, caller0?: LocationType): string;
 				} & {
 					readonly Describe: {
-						"describe"(arg0: unknown, caller0?: Location): string;
-						"shout"(arg0: unknown, caller0?: Location): string;
+						"describe"(arg0: unknown, caller0?: LocationType): string;
+						"shout"(arg0: unknown, caller0?: LocationType): string;
 					};
 				} & {
 					[Dyn.DROP_GLUE]?(value: unknown): void;
@@ -1972,13 +1972,13 @@ function forms(): undefined {
 					readonly [Dyn.PLACED]?: boolean;
 				}> = deref(item3);
 				const s9: string = dyn.vtable.describe(dyn.data, void 0);
-				const dyn2: Dyn<{
-					"describe"(arg0: unknown, caller0?: Location): string;
-					"shout"(arg0: unknown, caller0?: Location): string;
+				const dyn2: DynType<{
+					"describe"(arg0: unknown, caller0?: LocationType): string;
+					"shout"(arg0: unknown, caller0?: LocationType): string;
 				} & {
 					readonly Describe: {
-						"describe"(arg0: unknown, caller0?: Location): string;
-						"shout"(arg0: unknown, caller0?: Location): string;
+						"describe"(arg0: unknown, caller0?: LocationType): string;
+						"shout"(arg0: unknown, caller0?: LocationType): string;
 					};
 				} & {
 					[Dyn.DROP_GLUE]?(value: unknown): void;
@@ -2365,7 +2365,7 @@ function layouts(): undefined {
 		}
 	});
 	let v5!: Arguments;
-	const args9: [Option<string>] = [Peeking.peek<ArrayIter<string>, string>(peeking, {
+	const args9: [OptionType<string>] = [Peeking.peek<ArrayIter<string>, string>(peeking, {
 		next: (iterator: ArrayIter<string>) => {
 			return Iter.next(iterator);
 		},
@@ -2378,7 +2378,7 @@ function layouts(): undefined {
 				});
 			});
 		}
-	})] satisfies [Option<string>];
+	})] satisfies [OptionType<string>];
 	const args10: Argument[] = [Fmt.arg(args9[0], Option.Debug(Str.Debug).fmt)] satisfies Argument[];
 	v5 = Fmt.compose(["", "\n"], args10, [{
 		arg: 0,
@@ -2393,7 +2393,7 @@ function layouts(): undefined {
 	}]);
 	print(v5);
 	let v6!: Arguments;
-	const args11: [Option<string>] = [next<ArrayIter<string>, string>(peeking, {
+	const args11: [OptionType<string>] = [next<ArrayIter<string>, string>(peeking, {
 		next: (iterator: ArrayIter<string>) => {
 			return Iter.next(iterator);
 		},
@@ -2406,7 +2406,7 @@ function layouts(): undefined {
 				});
 			});
 		}
-	})] satisfies [Option<string>];
+	})] satisfies [OptionType<string>];
 	const args12: Argument[] = [Fmt.arg(args11[0], Option.Debug(Str.Debug).fmt)] satisfies Argument[];
 	v6 = Fmt.compose(["", "\n"], args12, [{
 		arg: 0,
@@ -2555,7 +2555,7 @@ function layouts(): undefined {
 	]);
 	print(v7);
 	const first: {
-		"call"(caller0?: Location, traitCaller?: Location): number;
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"] = (): number => {
 		return 1;
 	};
@@ -2564,7 +2564,7 @@ function layouts(): undefined {
 		let unwound4 = false;
 		try {
 			const second: {
-				"call"(caller0?: Location, traitCaller?: Location): number;
+				"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 			}["call"] = (): number => {
 				return 2;
 			};
@@ -2574,7 +2574,7 @@ function layouts(): undefined {
 				try {
 					let v8!: [number, number][];
 					let tmp!: [number, {
-						"call"(caller0?: Location, traitCaller?: Location): number;
+						"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 					}["call"]][] | undefined;
 					{
 						let unwound2 = false;
@@ -2582,12 +2582,12 @@ function layouts(): undefined {
 							const s2: unknown = Vec.new() satisfies unknown;
 							live = false;
 							const held: [number, {
-								"call"(caller0?: Location, traitCaller?: Location): number;
+								"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 							}["call"]] = [2, first] satisfies [number, {
-								"call"(caller0?: Location, traitCaller?: Location): number;
+								"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 							}["call"]];
 							let s!: [number, {
-								"call"(caller0?: Location, traitCaller?: Location): number;
+								"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 							}["call"]];
 							let live3 = true;
 							{
@@ -2595,7 +2595,7 @@ function layouts(): undefined {
 								try {
 									live2 = false;
 									s = [1, second] satisfies [number, {
-										"call"(caller0?: Location, traitCaller?: Location): number;
+										"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 									}["call"]];
 									live3 = false;
 								} catch (thrown) {
@@ -2615,9 +2615,9 @@ function layouts(): undefined {
 								}
 							}
 							const t: [number, {
-								"call"(caller0?: Location, traitCaller?: Location): number;
+								"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 							}["call"]][] = byKey<number>(Vec.made([held, s] satisfies [number, {
-								"call"(caller0?: Location, traitCaller?: Location): number;
+								"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 							}["call"]][], {
 								size: 24,
 								align: 8,
@@ -2646,11 +2646,11 @@ function layouts(): undefined {
 							});
 							tmp = t;
 							v8 = Iter.collectVec(Iter.map(Vec.iter(t), (parameter: [number, {
-								"call"(caller0?: Location, traitCaller?: Location): number;
+								"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 							}["call"]]): [number, number] => {
 								let key!: number;
 								let callback!: {
-									"call"(caller0?: Location, traitCaller?: Location): number;
+									"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 								}["call"];
 								const patternValue = parameter;
 								true && (key = patternValue[0], true) && (callback = patternValue[1], true);
@@ -2884,25 +2884,25 @@ function layouts(): undefined {
 		}
 	}
 }
-export function mainFuture(): Future<undefined> {
-	return Future.fromCoroutine(function* (_taskContext: Context): Generator<undefined, undefined, Context> {
+export function mainFuture(): FutureType<undefined> {
+	return Future.fromCoroutine(function* (_taskContext: ContextType): Generator<undefined, undefined, ContextType> {
 		crates();
 		forms();
 		layouts();
 		let v!: Arguments;
 		let v2!: number;
-		let patternValue: Future<number> = doubledFuture(21);
+		let patternValue: FutureType<number> = doubledFuture(21);
 		let matched: boolean = false;
-		let __awaitee!: Future<number>;
+		let __awaitee!: FutureType<number>;
 		if (!matched && (__awaitee = patternValue, true)) {
 			matched = true;
-			let polled!: Poll<number>;
+			let polled!: PollType<number>;
 			while (true) {
-				polled = { poll: (value: Future<number> | Ref<Future<number>>, right: Context, at?: Location) => {
+				polled = { poll: (value: FutureType<number> | Ref<FutureType<number>>, right: ContextType, at?: LocationType) => {
 					return Future.Future.poll(value, deref(right), at);
 				} }.poll(ref(() => {
 					return __awaitee;
-				}, (value: Future<number>) => {
+				}, (value: FutureType<number>) => {
 					__awaitee = value;
 				}), _taskContext, panicSite4);
 				if (polled.tag !== "Pending") {
@@ -2978,52 +2978,52 @@ export function panicCaseTrackedThroughDependencyBound(): undefined {
 	return;
 }
 export const impl0 = {
-	describe: (arg0: Local, caller0?: Location) => {
+	describe: (arg0: Local, caller0?: LocationType): string => {
 		return describe(arg0);
 	},
-	shout: (arg0: Local, caller0?: Location) => {
+	shout: (arg0: Local, caller0?: LocationType): string => {
 		return shout<Local>(arg0, impl0);
 	}
 };
 export const impl1 = {
-	describe: (arg0: Plain, caller0?: Location) => {
+	describe: (arg0: Plain, caller0?: LocationType): string => {
 		return describe2(arg0);
 	},
-	shout: (arg0: Plain, caller0?: Location) => {
+	shout: (arg0: Plain, caller0?: LocationType): string => {
 		return shout<Plain>(arg0, impl1);
 	}
 };
 export const impl2 = {
-	describe: (arg0: Choice, caller0?: Location) => {
+	describe: (arg0: Choice, caller0?: LocationType): string => {
 		return describe3(arg0);
 	},
-	shout: (arg0: Choice, caller0?: Location) => {
+	shout: (arg0: Choice, caller0?: LocationType): string => {
 		return shout<Choice>(arg0, impl2);
 	}
 };
-export const impl3 = { fmt: (arg0: Shown, arg1: Formatter) => {
+export const impl3 = { fmt: (arg0: Shown, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt(arg0, arg1);
 } };
-export const impl6 = { eq: (arg0: Shown, arg1: Shown, _at?: Location) => {
+export const impl6 = { eq: (arg0: Shown, arg1: Shown, _at?: LocationType): boolean => {
 	return eq(arg0, arg1);
 } };
-export const impl7 = { partialCmp: (arg0: Shown, arg1: Shown, _at?: Location) => {
+export const impl7 = { partialCmp: (arg0: Shown, arg1: Shown, _at?: LocationType): OptionType<OrderingType> => {
 	return partialCmp(arg0, arg1);
 } };
-export const impl8 = { cmp: (arg0: Shown, arg1: Shown) => {
+export const impl8 = { cmp: (arg0: Shown, arg1: Shown): OrderingType => {
 	return cmp(arg0, arg1);
 } };
-export const impl9 = { untrackedName: (arg0: Tracked, caller0?: Location) => {
+export const impl9 = { untrackedName: (arg0: Tracked, caller0?: LocationType): number => {
 	return untrackedName(arg0, caller0 ?? panicSite6);
 } };
 const pointed$[crate]_1117: {
-	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"] = (argument0_: number): number => {
 	return U32.cast(argument0_, "u8");
 };
 Island.registerValue("[crate]:1117", pointed$[crate]_1117);
 const pointed$[crate]_1580: {
-	"call"(arg0: string, caller0?: Location, traitCaller?: Location): string;
+	"call"(arg0: string, caller0?: LocationType, traitCaller?: LocationType): string;
 }["call"] = (argument0_: string): string => {
 	return argument0_;
 };

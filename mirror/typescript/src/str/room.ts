@@ -2,7 +2,7 @@
 import { fits, room } from "../vec/room.ts";
 import { type Count, exactCount } from "../vec/capacity.ts";
 import { reservation, type TryReserveError } from "../collections/try-reserve-error/try-reserve-error.ts";
-import type { Result } from "../result/index.ts";
+import type { Result } from "../result/result.ts";
 import { textLength } from "./utf8.ts";
 
 /** `String::with_capacity`: an empty string, whose room in bytes must fit an `isize`. */

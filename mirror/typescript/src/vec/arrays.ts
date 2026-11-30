@@ -2,7 +2,7 @@
 // a slice, a vector, a boxed slice or an `Rc` of a slice: each holds exactly as many elements as
 // the array's length.
 import type { Rc } from "../rc/rc.ts";
-import type { Result } from "../result/index.ts";
+import type { Result } from "../result/result.ts";
 import { TryFromSliceError } from "../slice/try-from-slice-error.ts";
 import { arrayMut } from "./array-chunks.ts";
 import { SliceMut } from "./slice-mut.ts";

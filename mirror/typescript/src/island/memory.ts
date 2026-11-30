@@ -3,15 +3,6 @@
 // is addressed by 64 bits, as a pointer is where its crate was analysed, so its places and sizes
 // are big integers wherever they cross into JavaScript.
 
-declare global {
-	namespace WebAssembly {
-		interface Memory {
-			/** A memory addressed by 64 bits grows by a count of pages given and said as big integers. */
-			grow(delta: bigint): bigint;
-		}
-	}
-}
-
 const HEADER = [0x00, 0x61, 0x73, 0x6d, 0x01, 0x00, 0x00, 0x00];
 const IMPORT_SECTION = 2;
 const FUNCTION = 0;
@@ -143,10 +134,12 @@ export function importedMemory(bytes: Uint8Array): MemoryLimits | undefined {
 /**
  * The buffer of `memory`, holding at least `end` bytes. Another thread may have grown a
  * shared memory since this one last asked for its buffer, which then still has the old
- * length: growing it by nothing gives the buffer as large as the memory is.
+ * length: growing it by nothing gives the buffer as large as the memory is. A memory addressed by
+ * 64 bits grows by a count of pages given as a big integer, which the platform's declarations do
+ * not know.
  */
-export function buffer(memory: WebAssembly.Memory, end: number): ArrayBuffer {
-	if (memory.buffer.byteLength < end) memory.grow(0n);
+export function buffer(memory: WebAssembly.Memory, end: number): ArrayBufferLike {
+	if (memory.buffer.byteLength < end) Reflect.apply(memory.grow, memory, [0n]);
 	return memory.buffer;
 }
 

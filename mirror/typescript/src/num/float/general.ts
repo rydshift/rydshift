@@ -1,7 +1,7 @@
 import { panic } from "../../lang/panic.ts";
 import type { Clone, Debug, Default, Display, FromStr, LowerExp, LowerHex, PartialEq, PartialOrd, UpperHex, Binary } from "../../lang/traits.ts";
-import type { Ordering } from "../../cmp/index.ts";
-import type { Result } from "../../result/index.ts";
+import type { Ordering } from "../../cmp/cmp.ts";
+import type { Result } from "../../result/result.ts";
 import { bitsOf, displayFloat, exponentFloat, floatFromBits } from "./format.ts";
 import { bigintSide, roundToF32 } from "./narrow.ts";
 import { type ParseFloatError, parseFloatValue } from "./parse.ts";

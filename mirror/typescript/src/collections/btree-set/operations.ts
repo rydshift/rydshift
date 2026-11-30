@@ -3,7 +3,7 @@
 // Rust picks for the sets' lengths and ends.
 
 import type { Clone } from "../../lang/traits.ts";
-import type { Option } from "../../option/index.ts";
+import type { Option } from "../../option/option.ts";
 import { some, unwrapSome } from "../../option/option.ts";
 import { ArrayIter, Iter, isPresent } from "../../iter/iter.ts";
 import { of } from "../../iter/sources.ts";

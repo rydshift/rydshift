@@ -1,6 +1,6 @@
 import { panic } from "../lang/panic.ts";
 import type { Debug } from "../lang/traits.ts";
-import type { Result } from "../result/index.ts";
+import type { Result } from "../result/result.ts";
 import type { Arguments } from "./arguments.ts";
 import { type Formatted, formattedLength } from "./numfmt.ts";
 

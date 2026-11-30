@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { Formatter, toString as toStringFormatter, writeStrFormatter } from "../src/fmt/fmt.ts";
 import { continued, continueUnwinding, panic, panicking, RustPanic, unwinding, withCleanup } from "../src/lang/panic.ts";
 import type { Debug, Display } from "../src/lang/traits.ts";
-import type { Result } from "../src/result/index.ts";
+import type { ResultType } from "../src/result/index.ts";
 import { dropEach } from "../src/vec/element.ts";
 import {
 	DebugMutex,
@@ -44,12 +44,12 @@ function rendered<T>(value: T, record: Debug<T> | Display<T>): string {
 	return toStringFormatter(formatter);
 }
 
-function okValue<T, E>(result: Result<T, E>): T {
+function okValue<T, E>(result: ResultType<T, E>): T {
 	if (!result.ok) throw new Error("expected Ok");
 	return result.value;
 }
 
-function errValue<T, E>(result: Result<T, E>): E {
+function errValue<T, E>(result: ResultType<T, E>): E {
 	if (result.ok) throw new Error("expected Err");
 	return result.error;
 }

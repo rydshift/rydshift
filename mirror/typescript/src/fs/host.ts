@@ -3,7 +3,7 @@
 // Rust's `unsupported()` does.
 
 import type { IoError } from "../io/error.ts";
-import type { Result } from "../result/index.ts";
+import type { Result } from "../result/result.ts";
 import { hosted, interiorNul, unsupported } from "../env/host.ts";
 
 /** Node's bigint `Stats`: what `stat` gives, its times in nanoseconds. */

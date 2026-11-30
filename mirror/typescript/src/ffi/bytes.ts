@@ -7,7 +7,7 @@ import { pointer } from "../fmt/pointer.ts";
 import { Iter } from "../iter/iter.ts";
 import { address } from "../lang/address.ts";
 import type { Clone, Debug } from "../lang/traits.ts";
-import type { Option } from "../option/index.ts";
+import type { Option } from "../option/option.ts";
 
 /** `ffi::c_str::Bytes`: the C string, with its nul, and where it points into it. What it was made
  * of stands for the C string's place, whose address its `Debug` writes. */

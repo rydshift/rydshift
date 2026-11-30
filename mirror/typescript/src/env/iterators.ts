@@ -11,11 +11,11 @@ import type { Location } from "../lang/location.ts";
 import { stdAt } from "../lang/std-site.ts";
 import { ENV_ARGS_NEXT, ENV_ARGS_NEXT_BACK, ENV_VARS_KEY, ENV_VARS_VALUE } from "../lang/std-locations.ts";
 import type { Debug } from "../lang/traits.ts";
-import type { Option } from "../option/index.ts";
+import type { Option } from "../option/option.ts";
 import { some } from "../option/option.ts";
 import { DebugOsStr } from "../path/display.ts";
 import { type OsBytes, toOsString } from "../path/os-str.ts";
-import type { Result } from "../result/index.ts";
+import type { Result } from "../result/result.ts";
 
 /** A string the program holds, of operating-system text: plain, or with its room. */
 export interface StringHolding<T> {

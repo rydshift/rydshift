@@ -3,7 +3,7 @@ source: tooling/cli/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
 import { U8, U32, IntegerCrossing, Bool, Str, Fmt, Dyn, print, Island, some, panicArguments, panicLiteral, unwinding, RefRecord, deref, Ordering, Discriminant, Reverse, Iter, Location } from "@rydshift/mirror";
-import type { Option, Result, Arguments, Argument, Range, Formatter, OrderingType, FmtError, Hasher } from "@rydshift/mirror";
+import type { DynType, OptionType, ResultType, Arguments, Argument, RangeType, FormatterType, OrderingType, FmtErrorType, ReverseType, HasherType, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/testground/src/kit.rs", 77, 13);
 const panicSite1 = Location.at("tooling/testground/src/kit.rs", 132, 13);
 const panicSite2 = Location.at("tooling/testground/src/kit.rs", 135, 16);
@@ -13,7 +13,7 @@ function dropGlue0(value: Tick): void {
 function dropGlue1(value: Loud): void {
 	drop(value);
 }
-function dropGlue2(value: [Reverse<Loud>, number]): void {
+function dropGlue2(value: [ReverseType<Loud>, number]): void {
 	dropGlue1(value[0][0]);
 }
 export type Loud = {
@@ -23,7 +23,7 @@ export const Loud = {
 	name: function(self: Loud): string {
 		return self[0];
 	},
-	checked: function(self: Loud, present: boolean): Option<string> {
+	checked: function(self: Loud, present: boolean): OptionType<string> {
 		let v!: Arguments;
 		const args: [string] = [self[0]] satisfies [string];
 		const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
@@ -63,13 +63,13 @@ export const Loud = {
 export function clone(self: Loud): Loud {
 	return { 0: RefRecord.cloneShared<string>().clone(self[0]) } satisfies Loud;
 }
-export function fmt(self: Loud, f: Formatter): Result<undefined, FmtError> {
+export function fmt(self: Loud, f: FormatterType): ResultType<undefined, FmtErrorType> {
 	return Fmt.debugTupleFieldsFinish(f, "Loud", [self[0]], [Str.Debug]);
 }
 export function assertFieldsAreEq(self: Loud): undefined {
 	return;
 }
-export function hash<__H>(self: Loud, state: Hasher, drop0?: (value: Hasher) => void): undefined {
+export function hash<__H>(self: Loud, state: HasherType, drop0?: (value: HasherType) => void): undefined {
 	return Str.Hash.hash(self[0], state);
 }
 export function cmp(self: Loud, other: Loud): OrderingType {
@@ -84,7 +84,7 @@ export function eq(self: Loud, other: Loud): boolean {
 		isEq: true
 	}.eq(self[0], other[0]);
 }
-export function partialCmp(self: Loud, other: Loud): Option<OrderingType> {
+export function partialCmp(self: Loud, other: Loud): OptionType<OrderingType> {
 	return some(cmp(self, other));
 }
 export function drop(self: Loud): undefined {
@@ -141,13 +141,13 @@ export const Brittle = {
 		} satisfies Brittle;
 	}
 };
-export function fmt2(self: Brittle, f: Formatter): Result<undefined, FmtError> {
+export function fmt2(self: Brittle, f: FormatterType): ResultType<undefined, FmtErrorType> {
 	return Fmt.debugStructFieldsFinish(f, "Brittle", ["name", "panics"], [self.name, self.panics], [Str.Debug, Bool.Debug]);
 }
 export function assertFieldsAreEq2(self: Brittle): undefined {
 	return;
 }
-export function hash2<__H>(self: Brittle, state: Hasher, drop0?: (value: Hasher) => void): undefined {
+export function hash2<__H>(self: Brittle, state: HasherType, drop0?: (value: HasherType) => void): undefined {
 	Str.Hash.hash(self.name, state);
 	return Bool.Hash.hash(self.panics, state);
 }
@@ -174,7 +174,7 @@ export function eq2(self: Brittle, other: Brittle): boolean {
 		isEq: true
 	}.eq(self.name, other.name);
 }
-export function partialCmp2(self: Brittle, other: Brittle): Option<OrderingType> {
+export function partialCmp2(self: Brittle, other: Brittle): OptionType<OrderingType> {
 	return some(cmp2(self, other));
 }
 export function default_(): Brittle {
@@ -247,13 +247,13 @@ export function PANIC_ON(): {
 export type Cloned = {
 	0: number;
 };
-export function fmt3(self: Cloned, f: Formatter): Result<undefined, FmtError> {
+export function fmt3(self: Cloned, f: FormatterType): ResultType<undefined, FmtErrorType> {
 	return Fmt.debugTupleFieldsFinish(f, "Cloned", [self[0]], [U32.Debug]);
 }
 export function assertFieldsAreEq3(self: Cloned): undefined {
 	return;
 }
-export function hash3<__H>(self: Cloned, state: Hasher, drop0?: (value: Hasher) => void): undefined {
+export function hash3<__H>(self: Cloned, state: HasherType, drop0?: (value: HasherType) => void): undefined {
 	return U32.Hash.hash(self[0], state);
 }
 export function cmp3(self: Cloned, other: Cloned): OrderingType {
@@ -262,7 +262,7 @@ export function cmp3(self: Cloned, other: Cloned): OrderingType {
 export function eq3(self: Cloned, other: Cloned): boolean {
 	return self[0] === other[0];
 }
-export function partialCmp3(self: Cloned, other: Cloned): Option<OrderingType> {
+export function partialCmp3(self: Cloned, other: Cloned): OptionType<OrderingType> {
 	return some(cmp3(self, other));
 }
 export function panicOn(value: number): undefined {
@@ -328,13 +328,13 @@ export function drop_3(self: Cloned): undefined {
 export type Tick = {
 	0: number;
 };
-export function fmt4(self: Tick, f: Formatter): Result<undefined, FmtError> {
+export function fmt4(self: Tick, f: FormatterType): ResultType<undefined, FmtErrorType> {
 	return Fmt.debugTupleFieldsFinish(f, "Tick", [self[0]], [U8.Debug]);
 }
 export function assertFieldsAreEq4(self: Tick): undefined {
 	return;
 }
-export function hash4<__H>(self: Tick, state: Hasher, drop0?: (value: Hasher) => void): undefined {
+export function hash4<__H>(self: Tick, state: HasherType, drop0?: (value: HasherType) => void): undefined {
 	return U8.Hash.hash(self[0], state);
 }
 export function cmp4(self: Tick, other: Tick): OrderingType {
@@ -343,7 +343,7 @@ export function cmp4(self: Tick, other: Tick): OrderingType {
 export function eq4(self: Tick, other: Tick): boolean {
 	return self[0] === other[0];
 }
-export function partialCmp4(self: Tick, other: Tick): Option<OrderingType> {
+export function partialCmp4(self: Tick, other: Tick): OptionType<OrderingType> {
 	return some(cmp4(self, other));
 }
 export function drop_4(self: Tick): undefined {
@@ -364,7 +364,7 @@ export function drop_4(self: Tick): undefined {
 	print(v);
 	return;
 }
-export function ticks(range: Range<number>): Tick[] {
+export function ticks(range: RangeType<number>): Tick[] {
 	return Iter.collectVec(Iter.map(range, pointed$[crate]_163173), dropGlue0, {
 		size: 1,
 		align: 1,
@@ -401,12 +401,12 @@ function later(): number {
 	return 3;
 }
 export function main(): undefined {
-	let tmp!: Reverse<Loud> | undefined;
+	let tmp!: ReverseType<Loud> | undefined;
 	{
 		let unwound = false;
 		try {
 			let v!: Arguments;
-			const t: Reverse<Loud> = Reverse.new({ 0: "reverse temporary" } satisfies Loud);
+			const t: ReverseType<Loud> = Reverse.new({ 0: "reverse temporary" } satisfies Loud);
 			tmp = t;
 			const args: [string] = [t[0][0]] satisfies [string];
 			const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
@@ -438,7 +438,7 @@ export function main(): undefined {
 			}
 		}
 	}
-	const _kept: Reverse<Loud> = Reverse.new({ 0: "reverse scoped" } satisfies Loud);
+	const _kept: ReverseType<Loud> = Reverse.new({ 0: "reverse scoped" } satisfies Loud);
 	{
 		let unwound2 = false;
 		try {
@@ -455,7 +455,7 @@ export function main(): undefined {
 			}
 		}
 	}
-	const held: Reverse<Loud> = Reverse.new({ 0: "reverse in tuple" } satisfies Loud);
+	const held: ReverseType<Loud> = Reverse.new({ 0: "reverse in tuple" } satisfies Loud);
 	let s!: number;
 	let live = true;
 	{
@@ -479,7 +479,7 @@ export function main(): undefined {
 			}
 		}
 	}
-	const pair: [Reverse<Loud>, number] = [held, s] satisfies [Reverse<Loud>, number];
+	const pair: [ReverseType<Loud>, number] = [held, s] satisfies [ReverseType<Loud>, number];
 	let live2 = true;
 	{
 		let unwound5 = false;
@@ -502,11 +502,11 @@ export function main(): undefined {
 			live2 = false;
 			dropGlue2(pair);
 			const vt = impl38;
-			const boxed: Dyn<{
-				"get"(arg0: unknown, caller0?: Location): string;
+			const boxed: DynType<{
+				"get"(arg0: unknown, caller0?: LocationType): string;
 			} & {
 				readonly drop_glue: {
-					"get"(arg0: unknown, caller0?: Location): string;
+					"get"(arg0: unknown, caller0?: LocationType): string;
 				};
 			} & {
 				[Dyn.DROP_GLUE]?(value: unknown): void;
@@ -540,11 +540,11 @@ export function main(): undefined {
 				let unwound4 = false;
 				try {
 					let v3!: Arguments;
-					const dyn: Dyn<{
-						"get"(arg0: unknown, caller0?: Location): string;
+					const dyn: DynType<{
+						"get"(arg0: unknown, caller0?: LocationType): string;
 					} & {
 						readonly drop_glue: {
-							"get"(arg0: unknown, caller0?: Location): string;
+							"get"(arg0: unknown, caller0?: LocationType): string;
 						};
 					} & {
 						[Dyn.DROP_GLUE]?(value: unknown): void;
@@ -601,83 +601,83 @@ export function main(): undefined {
 		}
 	}
 }
-export const impl0 = { clone: (arg0: Loud, _at?: Location) => {
+export const impl0 = { clone: (arg0: Loud, _at?: LocationType): Loud => {
 	return clone(arg0);
 } };
-export const impl1 = { fmt: (arg0: Loud, arg1: Formatter) => {
+export const impl1 = { fmt: (arg0: Loud, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt(arg0, arg1);
 } };
-export const impl6 = { eq: (arg0: Loud, arg1: Loud, _at?: Location) => {
+export const impl6 = { eq: (arg0: Loud, arg1: Loud, _at?: LocationType): boolean => {
 	return eq(arg0, arg1);
 } };
-export const impl3 = { hash: <__H>(arg0: Loud, arg1: Hasher, drop0?: (value: Hasher) => void): undefined => {
+export const impl3 = { hash: <__H>(arg0: Loud, arg1: HasherType, drop0?: (value: HasherType) => void): undefined => {
 	return hash(arg0, arg1, drop0);
 } };
-export const impl7 = { partialCmp: (arg0: Loud, arg1: Loud, _at?: Location) => {
+export const impl7 = { partialCmp: (arg0: Loud, arg1: Loud, _at?: LocationType): OptionType<OrderingType> => {
 	return partialCmp(arg0, arg1);
 } };
-export const impl4 = { cmp: (arg0: Loud, arg1: Loud) => {
+export const impl4 = { cmp: (arg0: Loud, arg1: Loud): OrderingType => {
 	return cmp(arg0, arg1);
 } };
-export const impl10 = { fmt: (arg0: Brittle, arg1: Formatter) => {
+export const impl10 = { fmt: (arg0: Brittle, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt2(arg0, arg1);
 } };
-export const impl15 = { eq: (arg0: Brittle, arg1: Brittle, _at?: Location) => {
+export const impl15 = { eq: (arg0: Brittle, arg1: Brittle, _at?: LocationType): boolean => {
 	return eq2(arg0, arg1);
 } };
-export const impl12 = { hash: <__H>(arg0: Brittle, arg1: Hasher, drop0?: (value: Hasher) => void): undefined => {
+export const impl12 = { hash: <__H>(arg0: Brittle, arg1: HasherType, drop0?: (value: HasherType) => void): undefined => {
 	return hash2(arg0, arg1, drop0);
 } };
-export const impl16 = { partialCmp: (arg0: Brittle, arg1: Brittle, _at?: Location) => {
+export const impl16 = { partialCmp: (arg0: Brittle, arg1: Brittle, _at?: LocationType): OptionType<OrderingType> => {
 	return partialCmp2(arg0, arg1);
 } };
-export const impl13 = { cmp: (arg0: Brittle, arg1: Brittle) => {
+export const impl13 = { cmp: (arg0: Brittle, arg1: Brittle): OrderingType => {
 	return cmp2(arg0, arg1);
 } };
-export const impl18 = { default: () => {
+export const impl18 = { default: (): Brittle => {
 	return default_();
 } };
-export const impl19 = { clone: (arg0: Brittle, _at?: Location) => {
+export const impl19 = { clone: (arg0: Brittle, _at?: LocationType): Brittle => {
 	return clone2(arg0);
 } };
-export const impl21 = { fmt: (arg0: Cloned, arg1: Formatter) => {
+export const impl21 = { fmt: (arg0: Cloned, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt3(arg0, arg1);
 } };
-export const impl26 = { eq: (arg0: Cloned, arg1: Cloned, _at?: Location) => {
+export const impl26 = { eq: (arg0: Cloned, arg1: Cloned, _at?: LocationType): boolean => {
 	return eq3(arg0, arg1);
 } };
-export const impl23 = { hash: <__H>(arg0: Cloned, arg1: Hasher, drop0?: (value: Hasher) => void): undefined => {
+export const impl23 = { hash: <__H>(arg0: Cloned, arg1: HasherType, drop0?: (value: HasherType) => void): undefined => {
 	return hash3(arg0, arg1, drop0);
 } };
-export const impl27 = { partialCmp: (arg0: Cloned, arg1: Cloned, _at?: Location) => {
+export const impl27 = { partialCmp: (arg0: Cloned, arg1: Cloned, _at?: LocationType): OptionType<OrderingType> => {
 	return partialCmp3(arg0, arg1);
 } };
-export const impl24 = { cmp: (arg0: Cloned, arg1: Cloned) => {
+export const impl24 = { cmp: (arg0: Cloned, arg1: Cloned): OrderingType => {
 	return cmp3(arg0, arg1);
 } };
-export const impl28 = { clone: (arg0: Cloned, _at?: Location) => {
+export const impl28 = { clone: (arg0: Cloned, _at?: LocationType): Cloned => {
 	return clone3(arg0);
 } };
-export const impl30 = { fmt: (arg0: Tick, arg1: Formatter) => {
+export const impl30 = { fmt: (arg0: Tick, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt4(arg0, arg1);
 } };
-export const impl35 = { eq: (arg0: Tick, arg1: Tick, _at?: Location) => {
+export const impl35 = { eq: (arg0: Tick, arg1: Tick, _at?: LocationType): boolean => {
 	return eq4(arg0, arg1);
 } };
-export const impl32 = { hash: <__H>(arg0: Tick, arg1: Hasher, drop0?: (value: Hasher) => void): undefined => {
+export const impl32 = { hash: <__H>(arg0: Tick, arg1: HasherType, drop0?: (value: HasherType) => void): undefined => {
 	return hash4(arg0, arg1, drop0);
 } };
-export const impl36 = { partialCmp: (arg0: Tick, arg1: Tick, _at?: Location) => {
+export const impl36 = { partialCmp: (arg0: Tick, arg1: Tick, _at?: LocationType): OptionType<OrderingType> => {
 	return partialCmp4(arg0, arg1);
 } };
-export const impl33 = { cmp: (arg0: Tick, arg1: Tick) => {
+export const impl33 = { cmp: (arg0: Tick, arg1: Tick): OrderingType => {
 	return cmp4(arg0, arg1);
 } };
-export const impl38 = { get: (arg0: Loud, caller0?: Location) => {
+export const impl38 = { get: (arg0: Loud, caller0?: LocationType): string => {
 	return get(arg0);
 } };
 const pointed$[crate]_163173: {
-	"call"(arg0: number, caller0?: Location, traitCaller?: Location): Tick;
+	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): Tick;
 }["call"] = (argument0: number) => {
 	return { 0: argument0 };
 };

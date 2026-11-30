@@ -3,7 +3,7 @@ source: tooling/cli/tests/generated.rs
 ---
 import "./testground_islands.std-locations.ts";
 import { I32, I64, U8, U16, U32, IntegerCrossing, F64, Bool, Str, Fmt, Formatter, print, Island, Vec, some, ok, panicLiteral, unwinding, Option, Result, Tuple, Range, ref, assignInPlace, Discriminant, Location } from "@rydshift/mirror";
-import type { Arguments, Argument, Ref, SliceMut, FmtError } from "@rydshift/mirror";
+import type { OptionType, ResultType, Arguments, Argument, Ref, FormatterType, SliceMut, FmtErrorType, LocationType } from "@rydshift/mirror";
 import { beforeMoreCode } from "./lent_mutably/crowded.ts";
 import { inAModuleFromAMacro } from "./lent_mutably/expanded.ts";
 import { island } from "./testground_islands.island.ts";
@@ -23,15 +23,15 @@ export function clone(self: Point): Point {
 		y: I32.Clone.clone(self.y)
 	} satisfies Point;
 }
-export function fmt(self: Point, f: Formatter): Result<undefined, FmtError> {
+export function fmt(self: Point, f: FormatterType): ResultType<undefined, FmtErrorType> {
 	return Fmt.debugStructFieldsFinish(f, "Point", ["x", "y"], [self.x, self.y], [I32.Debug, I32.Debug]);
 }
 type Direction = "North" | "East" | "South" | "West";
 export function clone2(self: Direction): Direction {
 	return self;
 }
-export function fmt2(self: Direction, f: Formatter): Result<undefined, FmtError> {
-	const s: Formatter = f;
+export function fmt2(self: Direction, f: FormatterType): ResultType<undefined, FmtErrorType> {
+	const s: FormatterType = f;
 	let v!: string;
 	let matched: boolean = false;
 	if (!matched && self === "North") {
@@ -70,7 +70,7 @@ type Shape = {
 	readonly tag: "Label";
 	0: string;
 };
-export function fmt3(self: Shape, f: Formatter): Result<undefined, FmtError> {
+export function fmt3(self: Shape, f: FormatterType): ResultType<undefined, FmtErrorType> {
 	let matched: boolean = false;
 	if (!matched && true && self.tag === "Empty") {
 		matched = true;
@@ -125,7 +125,7 @@ const Counter = { advance: function(self: Counter, by: number): number {
 	Island.finish(answer);
 	return value3;
 } };
-export function fmt4(self: Counter, f: Formatter): Result<undefined, FmtError> {
+export function fmt4(self: Counter, f: FormatterType): ResultType<undefined, FmtErrorType> {
 	return Fmt.debugStructFieldsFinish(f, "Counter", ["count", "history"], [self.count, self.history], [U32.Debug, Vec.Debug(U32.Debug)]);
 }
 function bump(count: Ref<number>): undefined {
@@ -303,7 +303,7 @@ function grow(shape: Shape): undefined {
 	});
 	Island.finish(answer);
 }
-function taken(slot: Ref<Option<string>>): Option<string> {
+function taken(slot: Ref<OptionType<string>>): OptionType<string> {
 	const call = Island.begin();
 	Island.option(Island.string).encode(call, slot.v);
 	const answer = Island.sendChanging(island, "rydshift:lib:testground_islands:island:524", call, (changed) => {
@@ -313,7 +313,7 @@ function taken(slot: Ref<Option<string>>): Option<string> {
 	Island.finish(answer);
 	return value;
 }
-function settled(outcome: Ref<Result<number, string>>): undefined {
+function settled(outcome: Ref<ResultType<number, string>>): undefined {
 	const call = Island.begin();
 	Island.result(Island.u8, Island.string).encode(call, outcome.v);
 	const answer = Island.sendChanging(island, "rydshift:lib:testground_islands:island:525", call, (changed) => {
@@ -429,7 +429,7 @@ function inAConstant(): number {
 export function after(): undefined {
 	return;
 }
-export function asksForItsCaller(caller0: Location): number {
+export function asksForItsCaller(caller0: LocationType): number {
 	return U32.add(Location.line(caller0), U32.cast({
 		size: 4,
 		align: 4,
@@ -816,23 +816,23 @@ export function main(): undefined {
 		}]);
 		print(v6);
 	}
-	let slot: Option<string> = some("held");
-	const first: Option<string> = taken(ref(() => {
+	let slot: OptionType<string> = some("held");
+	const first: OptionType<string> = taken(ref(() => {
 		return slot;
-	}, (value6: Option<string>) => {
+	}, (value6: OptionType<string>) => {
 		slot = value6;
 	}));
-	const second: Option<string> = taken(ref(() => {
+	const second: OptionType<string> = taken(ref(() => {
 		return slot;
-	}, (value7: Option<string>) => {
+	}, (value7: OptionType<string>) => {
 		slot = value7;
 	}));
 	let v7!: Arguments;
-	const args13: [Option<string>, Option<string>, Option<string>] = [
+	const args13: [OptionType<string>, OptionType<string>, OptionType<string>] = [
 		first,
 		second,
 		slot
-	] satisfies [Option<string>, Option<string>, Option<string>];
+	] satisfies [OptionType<string>, OptionType<string>, OptionType<string>];
 	const args14: Argument[] = [
 		Fmt.arg(args13[0], Option.Debug(Str.Debug).fmt),
 		Fmt.arg(args13[1], Option.Debug(Str.Debug).fmt),
@@ -879,14 +879,14 @@ export function main(): undefined {
 		}
 	]);
 	print(v7);
-	let outcome: Result<number, string> = ok(7);
+	let outcome: ResultType<number, string> = ok(7);
 	settled(ref(() => {
 		return outcome;
-	}, (value8: Result<number, string>) => {
+	}, (value8: ResultType<number, string>) => {
 		outcome = value8;
 	}));
 	let v8!: Arguments;
-	const args15: [Result<number, string>] = [outcome] satisfies [Result<number, string>];
+	const args15: [ResultType<number, string>] = [outcome] satisfies [ResultType<number, string>];
 	const args16: Argument[] = [Fmt.arg(args15[0], Result.Debug(U8.Debug, Str.Debug).fmt)] satisfies Argument[];
 	v8 = Fmt.compose(["", " "], args16, [{
 		arg: 0,
@@ -902,7 +902,7 @@ export function main(): undefined {
 	print(v8);
 	settled(ref(() => {
 		return outcome;
-	}, (value9: Result<number, string>) => {
+	}, (value9: ResultType<number, string>) => {
 		outcome = value9;
 	}));
 	let values: number[] = [
@@ -932,13 +932,13 @@ export function main(): undefined {
 	} satisfies Counter;
 	const advanced: [number, number] = [Counter.advance(counter, 2), Counter.advance(counter, 5)] satisfies [number, number];
 	let v9!: Arguments;
-	const args17: [Result<number, string>, number[], [number, string], [number, number], Counter] = [
+	const args17: [ResultType<number, string>, number[], [number, string], [number, number], Counter] = [
 		outcome,
 		values,
 		pair,
 		advanced,
 		counter
-	] satisfies [Result<number, string>, number[], [number, string], [number, number], Counter];
+	] satisfies [ResultType<number, string>, number[], [number, string], [number, number], Counter];
 	const args18: Argument[] = [
 		Fmt.arg(args17[0], Result.Debug(U8.Debug, Str.Debug).fmt),
 		Fmt.arg(args17[1], Vec.Debug(U8.Debug).fmt),
@@ -1125,27 +1125,27 @@ export function panicCaseWhatWasChangedBeforeAPanicStaysChanged(): undefined {
 		}
 	}
 }
-export const impl0 = { clone: (arg0: Point, _at?: Location) => {
+export const impl0 = { clone: (arg0: Point, _at?: LocationType): Point => {
 	return clone(arg0);
 } };
-export const impl1 = { fmt: (arg0: Point, arg1: Formatter) => {
+export const impl1 = { fmt: (arg0: Point, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt(arg0, arg1);
 } };
-export const impl3 = { clone: (arg0: Direction, _at?: Location) => {
+export const impl3 = { clone: (arg0: Direction, _at?: LocationType): Direction => {
 	return clone2(arg0);
 } };
 export const impl4 = { clone: (value: Direction): Direction => {
 	return value;
 } };
-export const impl5 = { fmt: (arg0: Direction, arg1: Formatter) => {
+export const impl5 = { fmt: (arg0: Direction, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt2(arg0, arg1);
 } };
-export const impl7 = { eq: (arg0: Direction, arg1: Direction, _at?: Location) => {
+export const impl7 = { eq: (arg0: Direction, arg1: Direction, _at?: LocationType): boolean => {
 	return eq(arg0, arg1);
 } };
-export const impl8 = { fmt: (arg0: Shape, arg1: Formatter) => {
+export const impl8 = { fmt: (arg0: Shape, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt3(arg0, arg1);
 } };
-export const impl9 = { fmt: (arg0: Counter, arg1: Formatter) => {
+export const impl9 = { fmt: (arg0: Counter, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt4(arg0, arg1);
 } };

@@ -11,7 +11,7 @@ import { BUF_READER_PEEK_CAPACITY, BUF_READER_STREAM_POSITION } from "../../lang
 import { debugStruct, fieldDebugStruct, finishDebugStruct } from "../../fmt/builders.ts";
 import type { Debug } from "../../lang/traits.ts";
 import { ref, type Ref } from "../../lang/ref.ts";
-import type { Result } from "../../result/index.ts";
+import type { Result } from "../../result/result.ts";
 import { err, ok } from "../../result/result.ts";
 import { arrayOf, length, type MutSlice, set, sliceMut } from "../../vec/indexing.ts";
 import { extendFromSlice } from "../../vec/basics.ts";

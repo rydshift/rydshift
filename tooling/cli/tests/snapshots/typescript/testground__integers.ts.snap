@@ -3,7 +3,7 @@ source: tooling/cli/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
 import { I8, I16, I32, I64, I128, Isize, U8, U16, U32, U64, U128, Usize, IntegerCrossing, F32, F64, Bool, Char, RustString, Fmt, print, Island, Vec, Mem, unwinding, Option, Result, Tuple, ParseIntError, ParseFloatError, Discriminant, Iter, Location } from "@rydshift/mirror";
-import type { Arguments, Argument, Ref, SliceMut } from "@rydshift/mirror";
+import type { OptionType, ResultType, Arguments, Argument, Ref, ParseIntErrorType, ParseFloatErrorType, SliceMut, RustStringType, LocationType } from "@rydshift/mirror";
 import { pointerSized } from "./integers/pointer_sized.ts";
 const panicSite0 = Location.at("tooling/testground/src/integers.rs", 17, 6);
 const panicSite1 = Location.at("tooling/testground/src/integers.rs", 17, 17);
@@ -63,9 +63,9 @@ const panicSite54 = Location.at("tooling/testground/src/integers.rs", 478, 26);
 function edges<T>(values2: T[] | SliceMut<T>, dictionary1: {
 	readonly clone: (value: T) => T;
 }, dictionary2: {
-	readonly clone: (value: T, at?: Location) => T;
+	readonly clone: (value: T, at?: LocationType) => T;
 } & {
-	"cloneFrom"?(target: T | Ref<T>, source: T, at?: Location): undefined;
+	"cloneFrom"?(target: T | Ref<T>, source: T, at?: LocationType): undefined;
 }): [T, T] {
 	return [dictionary1.clone(Vec.index(values2, IntegerCrossing.narrowHybrid(0), panicSite0)), dictionary1.clone(Vec.index(values2, IntegerCrossing.narrowHybrid(1), panicSite1))] satisfies [T, T];
 }
@@ -105,12 +105,12 @@ function widths(): undefined {
 	}]);
 	print(v);
 	let v2!: Arguments;
-	const args3: [Option<number>, Option<number>, Option<number>, Option<number>] = [
+	const args3: [OptionType<number>, OptionType<number>, OptionType<number>, OptionType<number>] = [
 		I8.checkedAdd(high, one),
 		I8.checkedSub(low, one),
 		I8.checkedMul(high, high),
 		I8.checkedDiv(low, one)
-	] satisfies [Option<number>, Option<number>, Option<number>, Option<number>];
+	] satisfies [OptionType<number>, OptionType<number>, OptionType<number>, OptionType<number>];
 	const args4: Argument[] = [
 		Fmt.arg(args3[0], Option.Debug(I8.Debug).fmt),
 		Fmt.arg(args3[1], Option.Debug(I8.Debug).fmt),
@@ -516,12 +516,12 @@ function widths(): undefined {
 	}]);
 	print(v8);
 	let v9!: Arguments;
-	const args17: [number, number, Option<number>, Option<number>] = [
+	const args17: [number, number, OptionType<number>, OptionType<number>] = [
 		I8.remEuclid(high, 7, panicSite2),
 		I8.divEuclid(low, 3, panicSite2),
 		I8.checkedRemEuclid(low, 0),
 		I8.checkedDivEuclid(high, one)
-	] satisfies [number, number, Option<number>, Option<number>];
+	] satisfies [number, number, OptionType<number>, OptionType<number>];
 	const args18: Argument[] = [
 		Fmt.arg(args17[0], I8.Display.fmt),
 		Fmt.arg(args17[1], I8.Display.fmt),
@@ -582,11 +582,11 @@ function widths(): undefined {
 	]);
 	print(v9);
 	let v10!: Arguments;
-	const args19: [number, number, Option<number>] = [
+	const args19: [number, number, OptionType<number>] = [
 		I8.ilog2(high, panicSite2),
 		I8.ilog10(high, panicSite2),
 		I8.checkedIlog2(low)
-	] satisfies [number, number, Option<number>];
+	] satisfies [number, number, OptionType<number>];
 	const args20: Argument[] = [
 		Fmt.arg(args19[0], U32.Display.fmt),
 		Fmt.arg(args19[1], U32.Display.fmt),
@@ -634,11 +634,11 @@ function widths(): undefined {
 	]);
 	print(v10);
 	let v11!: Arguments;
-	const args21: [Option<number>, number, [number, boolean]] = [
+	const args21: [OptionType<number>, number, [number, boolean]] = [
 		I8.checkedPow(2, U32.sub(8, 1, panicSite2)),
 		I8.wrappingPow(2, 8),
 		I8.overflowingPow(3, 8)
-	] satisfies [Option<number>, number, [number, boolean]];
+	] satisfies [OptionType<number>, number, [number, boolean]];
 	const args22: Argument[] = [
 		Fmt.arg(args21[0], Option.Debug(I8.Debug).fmt),
 		Fmt.arg(args21[1], I8.Display.fmt),
@@ -738,7 +738,7 @@ function widths(): undefined {
 	]);
 	print(v12);
 	let v13!: Arguments;
-	let v14!: RustString;
+	let v14!: RustStringType;
 	let v15!: Arguments;
 	const args25: [number] = [high] satisfies [number];
 	const args26: Argument[] = [Fmt.arg(args25[0], I8.LowerHex.fmt)] satisfies Argument[];
@@ -754,8 +754,8 @@ function widths(): undefined {
 		debugHex: null
 	}]);
 	v14 = RustString.format(v15);
-	const s: Result<number, ParseIntError> = I8.fromStrRadix(v14.text, 16);
-	let v16!: RustString;
+	const s: ResultType<number, ParseIntErrorType> = I8.fromStrRadix(v14.text, 16);
+	let v16!: RustStringType;
 	let v17!: Arguments;
 	const args27: [number] = [low] satisfies [number];
 	const args28: Argument[] = [Fmt.arg(args27[0], I8.Octal.fmt)] satisfies Argument[];
@@ -771,9 +771,9 @@ function widths(): undefined {
 		debugHex: null
 	}]);
 	v16 = RustString.format(v17);
-	const s2: Result<number, ParseIntError> = s;
-	const s3: Result<number, ParseIntError> = I8.fromStrRadix(v16.text, 8);
-	let v18!: RustString;
+	const s2: ResultType<number, ParseIntErrorType> = s;
+	const s3: ResultType<number, ParseIntErrorType> = I8.fromStrRadix(v16.text, 8);
+	let v18!: RustStringType;
 	let v19!: Arguments;
 	const args29: [number] = [high] satisfies [number];
 	const args30: Argument[] = [Fmt.arg(args29[0], I8.Binary.fmt)] satisfies Argument[];
@@ -789,12 +789,12 @@ function widths(): undefined {
 		debugHex: null
 	}]);
 	v18 = RustString.format(v19);
-	const args31: [Result<number, ParseIntError>, Result<number, ParseIntError>, Result<number, ParseIntError>, Result<number, ParseIntError>] = [
+	const args31: [ResultType<number, ParseIntErrorType>, ResultType<number, ParseIntErrorType>, ResultType<number, ParseIntErrorType>, ResultType<number, ParseIntErrorType>] = [
 		s2,
 		s3,
 		I8.fromStrRadix(v18.text, 2),
 		I8.fromStrRadix("zz", 36)
-	] satisfies [Result<number, ParseIntError>, Result<number, ParseIntError>, Result<number, ParseIntError>, Result<number, ParseIntError>];
+	] satisfies [ResultType<number, ParseIntErrorType>, ResultType<number, ParseIntErrorType>, ResultType<number, ParseIntErrorType>, ResultType<number, ParseIntErrorType>];
 	const args32: Argument[] = [
 		Fmt.arg(args31[0], Result.Debug(I8.Debug, ParseIntError.Debug).fmt),
 		Fmt.arg(args31[1], Result.Debug(I8.Debug, ParseIntError.Debug).fmt),
@@ -941,7 +941,7 @@ function widths(): undefined {
 	]);
 	print(v20);
 	let v21!: Arguments;
-	const args35: [Result<number, ParseIntError>, Result<number, ParseIntError>] = [I8.fromStr("99"), I8.fromStr("-8")] satisfies [Result<number, ParseIntError>, Result<number, ParseIntError>];
+	const args35: [ResultType<number, ParseIntErrorType>, ResultType<number, ParseIntErrorType>] = [I8.fromStr("99"), I8.fromStr("-8")] satisfies [ResultType<number, ParseIntErrorType>, ResultType<number, ParseIntErrorType>];
 	const args36: Argument[] = [Fmt.arg(args35[0], Result.Debug(I8.Debug, ParseIntError.Debug).fmt), Fmt.arg(args35[1], Result.Debug(I8.Debug, ParseIntError.Debug).fmt)] satisfies Argument[];
 	v21 = Fmt.compose([
 		"  parse ",
@@ -978,14 +978,14 @@ function widths(): undefined {
 	let patternValue3: [number, number] = edges<number>([7, 2] satisfies number[], I8.Clone, I8.Clone);
 	true && (seven = patternValue3[0], true) && (two = patternValue3[1], true);
 	let v22!: Arguments;
-	const args37: [number, Option<number>, Option<number>, number, number, number] = [
+	const args37: [number, OptionType<number>, OptionType<number>, number, number, number] = [
 		I8.unsignedAbs(low2),
 		I8.checkedNeg(low2),
 		I8.checkedAbs(low2),
 		I8.signum(high2),
 		I8.signum(low2),
 		I8.wrappingAbs(low2)
-	] satisfies [number, Option<number>, Option<number>, number, number, number];
+	] satisfies [number, OptionType<number>, OptionType<number>, number, number, number];
 	const args38: Argument[] = [
 		Fmt.arg(args37[0], U8.Display.fmt),
 		Fmt.arg(args37[1], Option.Debug(I8.Debug).fmt),
@@ -1124,11 +1124,11 @@ function widths(): undefined {
 	]);
 	print(v23);
 	let v24!: Arguments;
-	const args41: [Option<number>, Option<number>, number] = [
+	const args41: [OptionType<number>, OptionType<number>, number] = [
 		I8.checkedDiv(low2, -1),
 		I8.checkedRem(low2, -1),
 		I8.wrappingRem(low2, -1, panicSite3)
-	] satisfies [Option<number>, Option<number>, number];
+	] satisfies [OptionType<number>, OptionType<number>, number];
 	const args42: Argument[] = [
 		Fmt.arg(args41[0], Option.Debug(I8.Debug).fmt),
 		Fmt.arg(args41[1], Option.Debug(I8.Debug).fmt),
@@ -1239,12 +1239,12 @@ function widths(): undefined {
 	}]);
 	print(v26);
 	let v27!: Arguments;
-	const args47: [Option<number>, Option<number>, Option<number>, Option<number>] = [
+	const args47: [OptionType<number>, OptionType<number>, OptionType<number>, OptionType<number>] = [
 		U8.checkedAdd(high3, one2),
 		U8.checkedSub(low3, one2),
 		U8.checkedMul(high3, high3),
 		U8.checkedDiv(low3, one2)
-	] satisfies [Option<number>, Option<number>, Option<number>, Option<number>];
+	] satisfies [OptionType<number>, OptionType<number>, OptionType<number>, OptionType<number>];
 	const args48: Argument[] = [
 		Fmt.arg(args47[0], Option.Debug(U8.Debug).fmt),
 		Fmt.arg(args47[1], Option.Debug(U8.Debug).fmt),
@@ -1650,12 +1650,12 @@ function widths(): undefined {
 	}]);
 	print(v33);
 	let v34!: Arguments;
-	const args61: [number, number, Option<number>, Option<number>] = [
+	const args61: [number, number, OptionType<number>, OptionType<number>] = [
 		U8.remEuclid(high3, 7, panicSite4),
 		U8.divEuclid(low3, 3, panicSite4),
 		U8.checkedRemEuclid(low3, 0),
 		U8.checkedDivEuclid(high3, one2)
-	] satisfies [number, number, Option<number>, Option<number>];
+	] satisfies [number, number, OptionType<number>, OptionType<number>];
 	const args62: Argument[] = [
 		Fmt.arg(args61[0], U8.Display.fmt),
 		Fmt.arg(args61[1], U8.Display.fmt),
@@ -1716,11 +1716,11 @@ function widths(): undefined {
 	]);
 	print(v34);
 	let v35!: Arguments;
-	const args63: [number, number, Option<number>] = [
+	const args63: [number, number, OptionType<number>] = [
 		U8.ilog2(high3, panicSite4),
 		U8.ilog10(high3, panicSite4),
 		U8.checkedIlog2(low3)
-	] satisfies [number, number, Option<number>];
+	] satisfies [number, number, OptionType<number>];
 	const args64: Argument[] = [
 		Fmt.arg(args63[0], U32.Display.fmt),
 		Fmt.arg(args63[1], U32.Display.fmt),
@@ -1768,11 +1768,11 @@ function widths(): undefined {
 	]);
 	print(v35);
 	let v36!: Arguments;
-	const args65: [Option<number>, number, [number, boolean]] = [
+	const args65: [OptionType<number>, number, [number, boolean]] = [
 		U8.checkedPow(2, U32.sub(8, 1, panicSite4)),
 		U8.wrappingPow(2, 8),
 		U8.overflowingPow(3, 8)
-	] satisfies [Option<number>, number, [number, boolean]];
+	] satisfies [OptionType<number>, number, [number, boolean]];
 	const args66: Argument[] = [
 		Fmt.arg(args65[0], Option.Debug(U8.Debug).fmt),
 		Fmt.arg(args65[1], U8.Display.fmt),
@@ -1872,7 +1872,7 @@ function widths(): undefined {
 	]);
 	print(v37);
 	let v38!: Arguments;
-	let v39!: RustString;
+	let v39!: RustStringType;
 	let v40!: Arguments;
 	const args69: [number] = [high3] satisfies [number];
 	const args70: Argument[] = [Fmt.arg(args69[0], U8.LowerHex.fmt)] satisfies Argument[];
@@ -1888,8 +1888,8 @@ function widths(): undefined {
 		debugHex: null
 	}]);
 	v39 = RustString.format(v40);
-	const s4: Result<number, ParseIntError> = U8.fromStrRadix(v39.text, 16);
-	let v41!: RustString;
+	const s4: ResultType<number, ParseIntErrorType> = U8.fromStrRadix(v39.text, 16);
+	let v41!: RustStringType;
 	let v42!: Arguments;
 	const args71: [number] = [low3] satisfies [number];
 	const args72: Argument[] = [Fmt.arg(args71[0], U8.Octal.fmt)] satisfies Argument[];
@@ -1905,9 +1905,9 @@ function widths(): undefined {
 		debugHex: null
 	}]);
 	v41 = RustString.format(v42);
-	const s5: Result<number, ParseIntError> = s4;
-	const s6: Result<number, ParseIntError> = U8.fromStrRadix(v41.text, 8);
-	let v43!: RustString;
+	const s5: ResultType<number, ParseIntErrorType> = s4;
+	const s6: ResultType<number, ParseIntErrorType> = U8.fromStrRadix(v41.text, 8);
+	let v43!: RustStringType;
 	let v44!: Arguments;
 	const args73: [number] = [high3] satisfies [number];
 	const args74: Argument[] = [Fmt.arg(args73[0], U8.Binary.fmt)] satisfies Argument[];
@@ -1923,12 +1923,12 @@ function widths(): undefined {
 		debugHex: null
 	}]);
 	v43 = RustString.format(v44);
-	const args75: [Result<number, ParseIntError>, Result<number, ParseIntError>, Result<number, ParseIntError>, Result<number, ParseIntError>] = [
+	const args75: [ResultType<number, ParseIntErrorType>, ResultType<number, ParseIntErrorType>, ResultType<number, ParseIntErrorType>, ResultType<number, ParseIntErrorType>] = [
 		s5,
 		s6,
 		U8.fromStrRadix(v43.text, 2),
 		U8.fromStrRadix("zz", 36)
-	] satisfies [Result<number, ParseIntError>, Result<number, ParseIntError>, Result<number, ParseIntError>, Result<number, ParseIntError>];
+	] satisfies [ResultType<number, ParseIntErrorType>, ResultType<number, ParseIntErrorType>, ResultType<number, ParseIntErrorType>, ResultType<number, ParseIntErrorType>];
 	const args76: Argument[] = [
 		Fmt.arg(args75[0], Result.Debug(U8.Debug, ParseIntError.Debug).fmt),
 		Fmt.arg(args75[1], Result.Debug(U8.Debug, ParseIntError.Debug).fmt),
@@ -2075,7 +2075,7 @@ function widths(): undefined {
 	]);
 	print(v45);
 	let v46!: Arguments;
-	const args79: [Result<number, ParseIntError>, Result<number, ParseIntError>] = [U8.fromStr("99"), U8.fromStr("-8")] satisfies [Result<number, ParseIntError>, Result<number, ParseIntError>];
+	const args79: [ResultType<number, ParseIntErrorType>, ResultType<number, ParseIntErrorType>] = [U8.fromStr("99"), U8.fromStr("-8")] satisfies [ResultType<number, ParseIntErrorType>, ResultType<number, ParseIntErrorType>];
 	const args80: Argument[] = [Fmt.arg(args79[0], Result.Debug(U8.Debug, ParseIntError.Debug).fmt), Fmt.arg(args79[1], Result.Debug(U8.Debug, ParseIntError.Debug).fmt)] satisfies Argument[];
 	v46 = Fmt.compose([
 		"  parse ",
@@ -2138,12 +2138,12 @@ function widths(): undefined {
 	}]);
 	print(v47);
 	let v48!: Arguments;
-	const args83: [Option<number>, Option<number>, Option<number>, Option<number>] = [
+	const args83: [OptionType<number>, OptionType<number>, OptionType<number>, OptionType<number>] = [
 		I16.checkedAdd(high4, one3),
 		I16.checkedSub(low4, one3),
 		I16.checkedMul(high4, high4),
 		I16.checkedDiv(low4, one3)
-	] satisfies [Option<number>, Option<number>, Option<number>, Option<number>];
+	] satisfies [OptionType<number>, OptionType<number>, OptionType<number>, OptionType<number>];
 	const args84: Argument[] = [
 		Fmt.arg(args83[0], Option.Debug(I16.Debug).fmt),
 		Fmt.arg(args83[1], Option.Debug(I16.Debug).fmt),
@@ -2549,12 +2549,12 @@ function widths(): undefined {
 	}]);
 	print(v54);
 	let v55!: Arguments;
-	const args97: [number, number, Option<number>, Option<number>] = [
+	const args97: [number, number, OptionType<number>, OptionType<number>] = [
 		I16.remEuclid(high4, 7, panicSite5),
 		I16.divEuclid(low4, 3, panicSite5),
 		I16.checkedRemEuclid(low4, 0),
 		I16.checkedDivEuclid(high4, one3)
-	] satisfies [number, number, Option<number>, Option<number>];
+	] satisfies [number, number, OptionType<number>, OptionType<number>];
 	const args98: Argument[] = [
 		Fmt.arg(args97[0], I16.Display.fmt),
 		Fmt.arg(args97[1], I16.Display.fmt),
@@ -2615,11 +2615,11 @@ function widths(): undefined {
 	]);
 	print(v55);
 	let v56!: Arguments;
-	const args99: [number, number, Option<number>] = [
+	const args99: [number, number, OptionType<number>] = [
 		I16.ilog2(high4, panicSite5),
 		I16.ilog10(high4, panicSite5),
 		I16.checkedIlog2(low4)
-	] satisfies [number, number, Option<number>];
+	] satisfies [number, number, OptionType<number>];
 	const args100: Argument[] = [
 		Fmt.arg(args99[0], U32.Display.fmt),
 		Fmt.arg(args99[1], U32.Display.fmt),
@@ -2667,11 +2667,11 @@ function widths(): undefined {
 	]);
 	print(v56);
 	let v57!: Arguments;
-	const args101: [Option<number>, number, [number, boolean]] = [
+	const args101: [OptionType<number>, number, [number, boolean]] = [
 		I16.checkedPow(2, U32.sub(16, 1, panicSite5)),
 		I16.wrappingPow(2, 16),
 		I16.overflowingPow(3, 16)
-	] satisfies [Option<number>, number, [number, boolean]];
+	] satisfies [OptionType<number>, number, [number, boolean]];
 	const args102: Argument[] = [
 		Fmt.arg(args101[0], Option.Debug(I16.Debug).fmt),
 		Fmt.arg(args101[1], I16.Display.fmt),
@@ -2771,7 +2771,7 @@ function widths(): undefined {
 	]);
 	print(v58);
 	let v59!: Arguments;
-	let v60!: RustString;
+	let v60!: RustStringType;
 	let v61!: Arguments;
 	const args105: [number] = [high4] satisfies [number];
 	const args106: Argument[] = [Fmt.arg(args105[0], I16.LowerHex.fmt)] satisfies Argument[];
@@ -2787,8 +2787,8 @@ function widths(): undefined {
 		debugHex: null
 	}]);
 	v60 = RustString.format(v61);
-	const s7: Result<number, ParseIntError> = I16.fromStrRadix(v60.text, 16);
-	let v62!: RustString;
+	const s7: ResultType<number, ParseIntErrorType> = I16.fromStrRadix(v60.text, 16);
+	let v62!: RustStringType;
 	let v63!: Arguments;
 	const args107: [number] = [low4] satisfies [number];
 	const args108: Argument[] = [Fmt.arg(args107[0], I16.Octal.fmt)] satisfies Argument[];
@@ -2804,9 +2804,9 @@ function widths(): undefined {
 		debugHex: null
 	}]);
 	v62 = RustString.format(v63);
-	const s8: Result<number, ParseIntError> = s7;
-	const s9: Result<number, ParseIntError> = I16.fromStrRadix(v62.text, 8);
-	let v64!: RustString;
+	const s8: ResultType<number, ParseIntErrorType> = s7;
+	const s9: ResultType<number, ParseIntErrorType> = I16.fromStrRadix(v62.text, 8);
+	let v64!: RustStringType;
 	let v65!: Arguments;
 	const args109: [number] = [high4] satisfies [number];
 	const args110: Argument[] = [Fmt.arg(args109[0], I16.Binary.fmt)] satisfies Argument[];
@@ -2822,12 +2822,12 @@ function widths(): undefined {
 		debugHex: null
 	}]);
 	v64 = RustString.format(v65);
-	const args111: [Result<number, ParseIntError>, Result<number, ParseIntError>, Result<number, ParseIntError>, Result<number, ParseIntError>] = [
+	const args111: [ResultType<number, ParseIntErrorType>, ResultType<number, ParseIntErrorType>, ResultType<number, ParseIntErrorType>, ResultType<number, ParseIntErrorType>] = [
 		s8,
 		s9,
 		I16.fromStrRadix(v64.text, 2),
 		I16.fromStrRadix("zz", 36)
-	] satisfies [Result<number, ParseIntError>, Result<number, ParseIntError>, Result<number, ParseIntError>, Result<number, ParseIntError>];
+	] satisfies [ResultType<number, ParseIntErrorType>, ResultType<number, ParseIntErrorType>, ResultType<number, ParseIntErrorType>, ResultType<number, ParseIntErrorType>];
 	const args112: Argument[] = [
 		Fmt.arg(args111[0], Result.Debug(I16.Debug, ParseIntError.Debug).fmt),
 		Fmt.arg(args111[1], Result.Debug(I16.Debug, ParseIntError.Debug).fmt),
@@ -2974,7 +2974,7 @@ function widths(): undefined {
 	]);
 	print(v66);
 	let v67!: Arguments;
-	const args115: [Result<number, ParseIntError>, Result<number, ParseIntError>] = [I16.fromStr("99"), I16.fromStr("-8")] satisfies [Result<number, ParseIntError>, Result<number, ParseIntError>];
+	const args115: [ResultType<number, ParseIntErrorType>, ResultType<number, ParseIntErrorType>] = [I16.fromStr("99"), I16.fromStr("-8")] satisfies [ResultType<number, ParseIntErrorType>, ResultType<number, ParseIntErrorType>];
 	const args116: Argument[] = [Fmt.arg(args115[0], Result.Debug(I16.Debug, ParseIntError.Debug).fmt), Fmt.arg(args115[1], Result.Debug(I16.Debug, ParseIntError.Debug).fmt)] satisfies Argument[];
 	v67 = Fmt.compose([
 		"  parse ",
@@ -3011,14 +3011,14 @@ function widths(): undefined {
 	let patternValue7: [number, number] = edges<number>([7, 2] satisfies number[], I16.Clone, I16.Clone);
 	true && (seven2 = patternValue7[0], true) && (two2 = patternValue7[1], true);
 	let v68!: Arguments;
-	const args117: [number, Option<number>, Option<number>, number, number, number] = [
+	const args117: [number, OptionType<number>, OptionType<number>, number, number, number] = [
 		I16.unsignedAbs(low5),
 		I16.checkedNeg(low5),
 		I16.checkedAbs(low5),
 		I16.signum(high5),
 		I16.signum(low5),
 		I16.wrappingAbs(low5)
-	] satisfies [number, Option<number>, Option<number>, number, number, number];
+	] satisfies [number, OptionType<number>, OptionType<number>, number, number, number];
 	const args118: Argument[] = [
 		Fmt.arg(args117[0], U16.Display.fmt),
 		Fmt.arg(args117[1], Option.Debug(I16.Debug).fmt),
@@ -3157,11 +3157,11 @@ function widths(): undefined {
 	]);
 	print(v69);
 	let v70!: Arguments;
-	const args121: [Option<number>, Option<number>, number] = [
+	const args121: [OptionType<number>, OptionType<number>, number] = [
 		I16.checkedDiv(low5, -1),
 		I16.checkedRem(low5, -1),
 		I16.wrappingRem(low5, -1, panicSite6)
-	] satisfies [Option<number>, Option<number>, number];
+	] satisfies [OptionType<number>, OptionType<number>, number];
 	const args122: Argument[] = [
 		Fmt.arg(args121[0], Option.Debug(I16.Debug).fmt),
 		Fmt.arg(args121[1], Option.Debug(I16.Debug).fmt),
@@ -3272,12 +3272,12 @@ function widths(): undefined {
 	}]);
 	print(v72);
 	let v73!: Arguments;
-	const args127: [Option<number>, Option<number>, Option<number>, Option<number>] = [
+	const args127: [OptionType<number>, OptionType<number>, OptionType<number>, OptionType<number>] = [
 		U16.checkedAdd(high6, one4),
 		U16.checkedSub(low6, one4),
 		U16.checkedMul(high6, high6),
 		U16.checkedDiv(low6, one4)
-	] satisfies [Option<number>, Option<number>, Option<number>, Option<number>];
+	] satisfies [OptionType<number>, OptionType<number>, OptionType<number>, OptionType<number>];
 	const args128: Argument[] = [
 		Fmt.arg(args127[0], Option.Debug(U16.Debug).fmt),
 		Fmt.arg(args127[1], Option.Debug(U16.Debug).fmt),
@@ -3683,12 +3683,12 @@ function widths(): undefined {
 	}]);
 	print(v79);
 	let v80!: Arguments;
-	const args141: [number, number, Option<number>, Option<number>] = [
+	const args141: [number, number, OptionType<number>, OptionType<number>] = [
 		U16.remEuclid(high6, 7, panicSite7),
 		U16.divEuclid(low6, 3, panicSite7),
 		U16.checkedRemEuclid(low6, 0),
 		U16.checkedDivEuclid(high6, one4)
-	] satisfies [number, number, Option<number>, Option<number>];
+	] satisfies [number, number, OptionType<number>, OptionType<number>];
 	const args142: Argument[] = [
 		Fmt.arg(args141[0], U16.Display.fmt),
 		Fmt.arg(args141[1], U16.Display.fmt),
@@ -3749,11 +3749,11 @@ function widths(): undefined {
 	]);
 	print(v80);
 	let v81!: Arguments;
-	const args143: [number, number, Option<number>] = [
+	const args143: [number, number, OptionType<number>] = [
 		U16.ilog2(high6, panicSite7),
 		U16.ilog10(high6, panicSite7),
 		U16.checkedIlog2(low6)
-	] satisfies [number, number, Option<number>];
+	] satisfies [number, number, OptionType<number>];
 	const args144: Argument[] = [
 		Fmt.arg(args143[0], U32.Display.fmt),
 		Fmt.arg(args143[1], U32.Display.fmt),
@@ -3801,11 +3801,11 @@ function widths(): undefined {
 	]);
 	print(v81);
 	let v82!: Arguments;
-	const args145: [Option<number>, number, [number, boolean]] = [
+	const args145: [OptionType<number>, number, [number, boolean]] = [
 		U16.checkedPow(2, U32.sub(16, 1, panicSite7)),
 		U16.wrappingPow(2, 16),
 		U16.overflowingPow(3, 16)
-	] satisfies [Option<number>, number, [number, boolean]];
+	] satisfies [OptionType<number>, number, [number, boolean]];
 	const args146: Argument[] = [
 		Fmt.arg(args145[0], Option.Debug(U16.Debug).fmt),
 		Fmt.arg(args145[1], U16.Display.fmt),
@@ -3905,7 +3905,7 @@ function widths(): undefined {
 	]);
 	print(v83);
 	let v84!: Arguments;
-	let v85!: RustString;
+	let v85!: RustStringType;
 	let v86!: Arguments;
 	const args149: [number] = [high6] satisfies [number];
 	const args150: Argument[] = [Fmt.arg(args149[0], U16.LowerHex.fmt)] satisfies Argument[];
@@ -3921,8 +3921,8 @@ function widths(): undefined {
 		debugHex: null
 	}]);
 	v85 = RustString.format(v86);
-	const s10: Result<number, ParseIntError> = U16.fromStrRadix(v85.text, 16);
-	let v87!: RustString;
+	const s10: ResultType<number, ParseIntErrorType> = U16.fromStrRadix(v85.text, 16);
+	let v87!: RustStringType;
 	let v88!: Arguments;
 	const args151: [number] = [low6] satisfies [number];
 	const args152: Argument[] = [Fmt.arg(args151[0], U16.Octal.fmt)] satisfies Argument[];
@@ -3938,9 +3938,9 @@ function widths(): undefined {
 		debugHex: null
 	}]);
 	v87 = RustString.format(v88);
-	const s11: Result<number, ParseIntError> = s10;
-	const s12: Result<number, ParseIntError> = U16.fromStrRadix(v87.text, 8);
-	let v89!: RustString;
+	const s11: ResultType<number, ParseIntErrorType> = s10;
+	const s12: ResultType<number, ParseIntErrorType> = U16.fromStrRadix(v87.text, 8);
+	let v89!: RustStringType;
 	let v90!: Arguments;
 	const args153: [number] = [high6] satisfies [number];
 	const args154: Argument[] = [Fmt.arg(args153[0], U16.Binary.fmt)] satisfies Argument[];
@@ -3956,12 +3956,12 @@ function widths(): undefined {
 		debugHex: null
 	}]);
 	v89 = RustString.format(v90);
-	const args155: [Result<number, ParseIntError>, Result<number, ParseIntError>, Result<number, ParseIntError>, Result<number, ParseIntError>] = [
+	const args155: [ResultType<number, ParseIntErrorType>, ResultType<number, ParseIntErrorType>, ResultType<number, ParseIntErrorType>, ResultType<number, ParseIntErrorType>] = [
 		s11,
 		s12,
 		U16.fromStrRadix(v89.text, 2),
 		U16.fromStrRadix("zz", 36)
-	] satisfies [Result<number, ParseIntError>, Result<number, ParseIntError>, Result<number, ParseIntError>, Result<number, ParseIntError>];
+	] satisfies [ResultType<number, ParseIntErrorType>, ResultType<number, ParseIntErrorType>, ResultType<number, ParseIntErrorType>, ResultType<number, ParseIntErrorType>];
 	const args156: Argument[] = [
 		Fmt.arg(args155[0], Result.Debug(U16.Debug, ParseIntError.Debug).fmt),
 		Fmt.arg(args155[1], Result.Debug(U16.Debug, ParseIntError.Debug).fmt),
@@ -4108,7 +4108,7 @@ function widths(): undefined {
 	]);
 	print(v91);
 	let v92!: Arguments;
-	const args159: [Result<number, ParseIntError>, Result<number, ParseIntError>] = [U16.fromStr("99"), U16.fromStr("-8")] satisfies [Result<number, ParseIntError>, Result<number, ParseIntError>];
+	const args159: [ResultType<number, ParseIntErrorType>, ResultType<number, ParseIntErrorType>] = [U16.fromStr("99"), U16.fromStr("-8")] satisfies [ResultType<number, ParseIntErrorType>, ResultType<number, ParseIntErrorType>];
 	const args160: Argument[] = [Fmt.arg(args159[0], Result.Debug(U16.Debug, ParseIntError.Debug).fmt), Fmt.arg(args159[1], Result.Debug(U16.Debug, ParseIntError.Debug).fmt)] satisfies Argument[];
 	v92 = Fmt.compose([
 		"  parse ",
@@ -4171,12 +4171,12 @@ function widths(): undefined {
 	}]);
 	print(v93);
 	let v94!: Arguments;
-	const args163: [Option<number>, Option<number>, Option<number>, Option<number>] = [
+	const args163: [OptionType<number>, OptionType<number>, OptionType<number>, OptionType<number>] = [
 		I32.checkedAdd(high7, one5),
 		I32.checkedSub(low7, one5),
 		I32.checkedMul(high7, high7),
 		I32.checkedDiv(low7, one5)
-	] satisfies [Option<number>, Option<number>, Option<number>, Option<number>];
+	] satisfies [OptionType<number>, OptionType<number>, OptionType<number>, OptionType<number>];
 	const args164: Argument[] = [
 		Fmt.arg(args163[0], Option.Debug(I32.Debug).fmt),
 		Fmt.arg(args163[1], Option.Debug(I32.Debug).fmt),
@@ -4582,12 +4582,12 @@ function widths(): undefined {
 	}]);
 	print(v100);
 	let v101!: Arguments;
-	const args177: [number, number, Option<number>, Option<number>] = [
+	const args177: [number, number, OptionType<number>, OptionType<number>] = [
 		I32.remEuclid(high7, 7, panicSite8),
 		I32.divEuclid(low7, 3, panicSite8),
 		I32.checkedRemEuclid(low7, 0),
 		I32.checkedDivEuclid(high7, one5)
-	] satisfies [number, number, Option<number>, Option<number>];
+	] satisfies [number, number, OptionType<number>, OptionType<number>];
 	const args178: Argument[] = [
 		Fmt.arg(args177[0], I32.Display.fmt),
 		Fmt.arg(args177[1], I32.Display.fmt),
@@ -4648,11 +4648,11 @@ function widths(): undefined {
 	]);
 	print(v101);
 	let v102!: Arguments;
-	const args179: [number, number, Option<number>] = [
+	const args179: [number, number, OptionType<number>] = [
 		I32.ilog2(high7, panicSite8),
 		I32.ilog10(high7, panicSite8),
 		I32.checkedIlog2(low7)
-	] satisfies [number, number, Option<number>];
+	] satisfies [number, number, OptionType<number>];
 	const args180: Argument[] = [
 		Fmt.arg(args179[0], U32.Display.fmt),
 		Fmt.arg(args179[1], U32.Display.fmt),
@@ -4700,11 +4700,11 @@ function widths(): undefined {
 	]);
 	print(v102);
 	let v103!: Arguments;
-	const args181: [Option<number>, number, [number, boolean]] = [
+	const args181: [OptionType<number>, number, [number, boolean]] = [
 		I32.checkedPow(2, U32.sub(32, 1, panicSite8)),
 		I32.wrappingPow(2, 32),
 		I32.overflowingPow(3, 32)
-	] satisfies [Option<number>, number, [number, boolean]];
+	] satisfies [OptionType<number>, number, [number, boolean]];
 	const args182: Argument[] = [
 		Fmt.arg(args181[0], Option.Debug(I32.Debug).fmt),
 		Fmt.arg(args181[1], I32.Display.fmt),
@@ -4804,7 +4804,7 @@ function widths(): undefined {
 	]);
 	print(v104);
 	let v105!: Arguments;
-	let v106!: RustString;
+	let v106!: RustStringType;
 	let v107!: Arguments;
 	const args185: [number] = [high7] satisfies [number];
 	const args186: Argument[] = [Fmt.arg(args185[0], I32.LowerHex.fmt)] satisfies Argument[];
@@ -4820,8 +4820,8 @@ function widths(): undefined {
 		debugHex: null
 	}]);
 	v106 = RustString.format(v107);
-	const s13: Result<number, ParseIntError> = I32.fromStrRadix(v106.text, 16);
-	let v108!: RustString;
+	const s13: ResultType<number, ParseIntErrorType> = I32.fromStrRadix(v106.text, 16);
+	let v108!: RustStringType;
 	let v109!: Arguments;
 	const args187: [number] = [low7] satisfies [number];
 	const args188: Argument[] = [Fmt.arg(args187[0], I32.Octal.fmt)] satisfies Argument[];
@@ -4837,9 +4837,9 @@ function widths(): undefined {
 		debugHex: null
 	}]);
 	v108 = RustString.format(v109);
-	const s14: Result<number, ParseIntError> = s13;
-	const s15: Result<number, ParseIntError> = I32.fromStrRadix(v108.text, 8);
-	let v110!: RustString;
+	const s14: ResultType<number, ParseIntErrorType> = s13;
+	const s15: ResultType<number, ParseIntErrorType> = I32.fromStrRadix(v108.text, 8);
+	let v110!: RustStringType;
 	let v111!: Arguments;
 	const args189: [number] = [high7] satisfies [number];
 	const args190: Argument[] = [Fmt.arg(args189[0], I32.Binary.fmt)] satisfies Argument[];
@@ -4855,12 +4855,12 @@ function widths(): undefined {
 		debugHex: null
 	}]);
 	v110 = RustString.format(v111);
-	const args191: [Result<number, ParseIntError>, Result<number, ParseIntError>, Result<number, ParseIntError>, Result<number, ParseIntError>] = [
+	const args191: [ResultType<number, ParseIntErrorType>, ResultType<number, ParseIntErrorType>, ResultType<number, ParseIntErrorType>, ResultType<number, ParseIntErrorType>] = [
 		s14,
 		s15,
 		I32.fromStrRadix(v110.text, 2),
 		I32.fromStrRadix("zz", 36)
-	] satisfies [Result<number, ParseIntError>, Result<number, ParseIntError>, Result<number, ParseIntError>, Result<number, ParseIntError>];
+	] satisfies [ResultType<number, ParseIntErrorType>, ResultType<number, ParseIntErrorType>, ResultType<number, ParseIntErrorType>, ResultType<number, ParseIntErrorType>];
 	const args192: Argument[] = [
 		Fmt.arg(args191[0], Result.Debug(I32.Debug, ParseIntError.Debug).fmt),
 		Fmt.arg(args191[1], Result.Debug(I32.Debug, ParseIntError.Debug).fmt),
@@ -5007,7 +5007,7 @@ function widths(): undefined {
 	]);
 	print(v112);
 	let v113!: Arguments;
-	const args195: [Result<number, ParseIntError>, Result<number, ParseIntError>] = [I32.fromStr("99"), I32.fromStr("-8")] satisfies [Result<number, ParseIntError>, Result<number, ParseIntError>];
+	const args195: [ResultType<number, ParseIntErrorType>, ResultType<number, ParseIntErrorType>] = [I32.fromStr("99"), I32.fromStr("-8")] satisfies [ResultType<number, ParseIntErrorType>, ResultType<number, ParseIntErrorType>];
 	const args196: Argument[] = [Fmt.arg(args195[0], Result.Debug(I32.Debug, ParseIntError.Debug).fmt), Fmt.arg(args195[1], Result.Debug(I32.Debug, ParseIntError.Debug).fmt)] satisfies Argument[];
 	v113 = Fmt.compose([
 		"  parse ",
@@ -5044,14 +5044,14 @@ function widths(): undefined {
 	let patternValue11: [number, number] = edges<number>([7, 2] satisfies number[], I32.Clone, I32.Clone);
 	true && (seven3 = patternValue11[0], true) && (two3 = patternValue11[1], true);
 	let v114!: Arguments;
-	const args197: [number, Option<number>, Option<number>, number, number, number] = [
+	const args197: [number, OptionType<number>, OptionType<number>, number, number, number] = [
 		I32.unsignedAbs(low8),
 		I32.checkedNeg(low8),
 		I32.checkedAbs(low8),
 		I32.signum(high8),
 		I32.signum(low8),
 		I32.wrappingAbs(low8)
-	] satisfies [number, Option<number>, Option<number>, number, number, number];
+	] satisfies [number, OptionType<number>, OptionType<number>, number, number, number];
 	const args198: Argument[] = [
 		Fmt.arg(args197[0], U32.Display.fmt),
 		Fmt.arg(args197[1], Option.Debug(I32.Debug).fmt),
@@ -5190,11 +5190,11 @@ function widths(): undefined {
 	]);
 	print(v115);
 	let v116!: Arguments;
-	const args201: [Option<number>, Option<number>, number] = [
+	const args201: [OptionType<number>, OptionType<number>, number] = [
 		I32.checkedDiv(low8, -1),
 		I32.checkedRem(low8, -1),
 		I32.wrappingRem(low8, -1, panicSite9)
-	] satisfies [Option<number>, Option<number>, number];
+	] satisfies [OptionType<number>, OptionType<number>, number];
 	const args202: Argument[] = [
 		Fmt.arg(args201[0], Option.Debug(I32.Debug).fmt),
 		Fmt.arg(args201[1], Option.Debug(I32.Debug).fmt),
@@ -5305,12 +5305,12 @@ function widths(): undefined {
 	}]);
 	print(v118);
 	let v119!: Arguments;
-	const args207: [Option<number>, Option<number>, Option<number>, Option<number>] = [
+	const args207: [OptionType<number>, OptionType<number>, OptionType<number>, OptionType<number>] = [
 		U32.checkedAdd(high9, one6),
 		U32.checkedSub(low9, one6),
 		U32.checkedMul(high9, high9),
 		U32.checkedDiv(low9, one6)
-	] satisfies [Option<number>, Option<number>, Option<number>, Option<number>];
+	] satisfies [OptionType<number>, OptionType<number>, OptionType<number>, OptionType<number>];
 	const args208: Argument[] = [
 		Fmt.arg(args207[0], Option.Debug(U32.Debug).fmt),
 		Fmt.arg(args207[1], Option.Debug(U32.Debug).fmt),
@@ -5716,12 +5716,12 @@ function widths(): undefined {
 	}]);
 	print(v125);
 	let v126!: Arguments;
-	const args221: [number, number, Option<number>, Option<number>] = [
+	const args221: [number, number, OptionType<number>, OptionType<number>] = [
 		U32.remEuclid(high9, 7, panicSite10),
 		U32.divEuclid(low9, 3, panicSite10),
 		U32.checkedRemEuclid(low9, 0),
 		U32.checkedDivEuclid(high9, one6)
-	] satisfies [number, number, Option<number>, Option<number>];
+	] satisfies [number, number, OptionType<number>, OptionType<number>];
 	const args222: Argument[] = [
 		Fmt.arg(args221[0], U32.Display.fmt),
 		Fmt.arg(args221[1], U32.Display.fmt),
@@ -5782,11 +5782,11 @@ function widths(): undefined {
 	]);
 	print(v126);
 	let v127!: Arguments;
-	const args223: [number, number, Option<number>] = [
+	const args223: [number, number, OptionType<number>] = [
 		U32.ilog2(high9, panicSite10),
 		U32.ilog10(high9, panicSite10),
 		U32.checkedIlog2(low9)
-	] satisfies [number, number, Option<number>];
+	] satisfies [number, number, OptionType<number>];
 	const args224: Argument[] = [
 		Fmt.arg(args223[0], U32.Display.fmt),
 		Fmt.arg(args223[1], U32.Display.fmt),
@@ -5834,11 +5834,11 @@ function widths(): undefined {
 	]);
 	print(v127);
 	let v128!: Arguments;
-	const args225: [Option<number>, number, [number, boolean]] = [
+	const args225: [OptionType<number>, number, [number, boolean]] = [
 		U32.checkedPow(2, U32.sub(32, 1, panicSite10)),
 		U32.wrappingPow(2, 32),
 		U32.overflowingPow(3, 32)
-	] satisfies [Option<number>, number, [number, boolean]];
+	] satisfies [OptionType<number>, number, [number, boolean]];
 	const args226: Argument[] = [
 		Fmt.arg(args225[0], Option.Debug(U32.Debug).fmt),
 		Fmt.arg(args225[1], U32.Display.fmt),
@@ -5938,7 +5938,7 @@ function widths(): undefined {
 	]);
 	print(v129);
 	let v130!: Arguments;
-	let v131!: RustString;
+	let v131!: RustStringType;
 	let v132!: Arguments;
 	const args229: [number] = [high9] satisfies [number];
 	const args230: Argument[] = [Fmt.arg(args229[0], U32.LowerHex.fmt)] satisfies Argument[];
@@ -5954,8 +5954,8 @@ function widths(): undefined {
 		debugHex: null
 	}]);
 	v131 = RustString.format(v132);
-	const s16: Result<number, ParseIntError> = U32.fromStrRadix(v131.text, 16);
-	let v133!: RustString;
+	const s16: ResultType<number, ParseIntErrorType> = U32.fromStrRadix(v131.text, 16);
+	let v133!: RustStringType;
 	let v134!: Arguments;
 	const args231: [number] = [low9] satisfies [number];
 	const args232: Argument[] = [Fmt.arg(args231[0], U32.Octal.fmt)] satisfies Argument[];
@@ -5971,9 +5971,9 @@ function widths(): undefined {
 		debugHex: null
 	}]);
 	v133 = RustString.format(v134);
-	const s17: Result<number, ParseIntError> = s16;
-	const s18: Result<number, ParseIntError> = U32.fromStrRadix(v133.text, 8);
-	let v135!: RustString;
+	const s17: ResultType<number, ParseIntErrorType> = s16;
+	const s18: ResultType<number, ParseIntErrorType> = U32.fromStrRadix(v133.text, 8);
+	let v135!: RustStringType;
 	let v136!: Arguments;
 	const args233: [number] = [high9] satisfies [number];
 	const args234: Argument[] = [Fmt.arg(args233[0], U32.Binary.fmt)] satisfies Argument[];
@@ -5989,12 +5989,12 @@ function widths(): undefined {
 		debugHex: null
 	}]);
 	v135 = RustString.format(v136);
-	const args235: [Result<number, ParseIntError>, Result<number, ParseIntError>, Result<number, ParseIntError>, Result<number, ParseIntError>] = [
+	const args235: [ResultType<number, ParseIntErrorType>, ResultType<number, ParseIntErrorType>, ResultType<number, ParseIntErrorType>, ResultType<number, ParseIntErrorType>] = [
 		s17,
 		s18,
 		U32.fromStrRadix(v135.text, 2),
 		U32.fromStrRadix("zz", 36)
-	] satisfies [Result<number, ParseIntError>, Result<number, ParseIntError>, Result<number, ParseIntError>, Result<number, ParseIntError>];
+	] satisfies [ResultType<number, ParseIntErrorType>, ResultType<number, ParseIntErrorType>, ResultType<number, ParseIntErrorType>, ResultType<number, ParseIntErrorType>];
 	const args236: Argument[] = [
 		Fmt.arg(args235[0], Result.Debug(U32.Debug, ParseIntError.Debug).fmt),
 		Fmt.arg(args235[1], Result.Debug(U32.Debug, ParseIntError.Debug).fmt),
@@ -6141,7 +6141,7 @@ function widths(): undefined {
 	]);
 	print(v137);
 	let v138!: Arguments;
-	const args239: [Result<number, ParseIntError>, Result<number, ParseIntError>] = [U32.fromStr("99"), U32.fromStr("-8")] satisfies [Result<number, ParseIntError>, Result<number, ParseIntError>];
+	const args239: [ResultType<number, ParseIntErrorType>, ResultType<number, ParseIntErrorType>] = [U32.fromStr("99"), U32.fromStr("-8")] satisfies [ResultType<number, ParseIntErrorType>, ResultType<number, ParseIntErrorType>];
 	const args240: Argument[] = [Fmt.arg(args239[0], Result.Debug(U32.Debug, ParseIntError.Debug).fmt), Fmt.arg(args239[1], Result.Debug(U32.Debug, ParseIntError.Debug).fmt)] satisfies Argument[];
 	v138 = Fmt.compose([
 		"  parse ",
@@ -6204,12 +6204,12 @@ function widths(): undefined {
 	}]);
 	print(v139);
 	let v140!: Arguments;
-	const args243: [Option<bigint>, Option<bigint>, Option<bigint>, Option<bigint>] = [
+	const args243: [OptionType<bigint>, OptionType<bigint>, OptionType<bigint>, OptionType<bigint>] = [
 		I64.checkedAdd(high10, one7),
 		I64.checkedSub(low10, one7),
 		I64.checkedMul(high10, high10),
 		I64.checkedDiv(low10, one7)
-	] satisfies [Option<bigint>, Option<bigint>, Option<bigint>, Option<bigint>];
+	] satisfies [OptionType<bigint>, OptionType<bigint>, OptionType<bigint>, OptionType<bigint>];
 	const args244: Argument[] = [
 		Fmt.arg(args243[0], Option.Debug(I64.Debug).fmt),
 		Fmt.arg(args243[1], Option.Debug(I64.Debug).fmt),
@@ -6615,12 +6615,12 @@ function widths(): undefined {
 	}]);
 	print(v146);
 	let v147!: Arguments;
-	const args257: [bigint, bigint, Option<bigint>, Option<bigint>] = [
+	const args257: [bigint, bigint, OptionType<bigint>, OptionType<bigint>] = [
 		I64.remEuclid(high10, 7n, panicSite11),
 		I64.divEuclid(low10, 3n, panicSite11),
 		I64.checkedRemEuclid(low10, 0n),
 		I64.checkedDivEuclid(high10, one7)
-	] satisfies [bigint, bigint, Option<bigint>, Option<bigint>];
+	] satisfies [bigint, bigint, OptionType<bigint>, OptionType<bigint>];
 	const args258: Argument[] = [
 		Fmt.arg(args257[0], I64.Display.fmt),
 		Fmt.arg(args257[1], I64.Display.fmt),
@@ -6681,11 +6681,11 @@ function widths(): undefined {
 	]);
 	print(v147);
 	let v148!: Arguments;
-	const args259: [number, number, Option<number>] = [
+	const args259: [number, number, OptionType<number>] = [
 		I64.ilog2(high10, panicSite11),
 		I64.ilog10(high10, panicSite11),
 		I64.checkedIlog2(low10)
-	] satisfies [number, number, Option<number>];
+	] satisfies [number, number, OptionType<number>];
 	const args260: Argument[] = [
 		Fmt.arg(args259[0], U32.Display.fmt),
 		Fmt.arg(args259[1], U32.Display.fmt),
@@ -6733,11 +6733,11 @@ function widths(): undefined {
 	]);
 	print(v148);
 	let v149!: Arguments;
-	const args261: [Option<bigint>, bigint, [bigint, boolean]] = [
+	const args261: [OptionType<bigint>, bigint, [bigint, boolean]] = [
 		I64.checkedPow(2n, U32.sub(64, 1, panicSite11)),
 		I64.wrappingPow(2n, 64),
 		I64.overflowingPow(3n, 64)
-	] satisfies [Option<bigint>, bigint, [bigint, boolean]];
+	] satisfies [OptionType<bigint>, bigint, [bigint, boolean]];
 	const args262: Argument[] = [
 		Fmt.arg(args261[0], Option.Debug(I64.Debug).fmt),
 		Fmt.arg(args261[1], I64.Display.fmt),
@@ -6837,7 +6837,7 @@ function widths(): undefined {
 	]);
 	print(v150);
 	let v151!: Arguments;
-	let v152!: RustString;
+	let v152!: RustStringType;
 	let v153!: Arguments;
 	const args265: [bigint] = [high10] satisfies [bigint];
 	const args266: Argument[] = [Fmt.arg(args265[0], I64.LowerHex.fmt)] satisfies Argument[];
@@ -6853,8 +6853,8 @@ function widths(): undefined {
 		debugHex: null
 	}]);
 	v152 = RustString.format(v153);
-	const s19: Result<bigint, ParseIntError> = I64.fromStrRadix(v152.text, 16);
-	let v154!: RustString;
+	const s19: ResultType<bigint, ParseIntErrorType> = I64.fromStrRadix(v152.text, 16);
+	let v154!: RustStringType;
 	let v155!: Arguments;
 	const args267: [bigint] = [low10] satisfies [bigint];
 	const args268: Argument[] = [Fmt.arg(args267[0], I64.Octal.fmt)] satisfies Argument[];
@@ -6870,9 +6870,9 @@ function widths(): undefined {
 		debugHex: null
 	}]);
 	v154 = RustString.format(v155);
-	const s20: Result<bigint, ParseIntError> = s19;
-	const s21: Result<bigint, ParseIntError> = I64.fromStrRadix(v154.text, 8);
-	let v156!: RustString;
+	const s20: ResultType<bigint, ParseIntErrorType> = s19;
+	const s21: ResultType<bigint, ParseIntErrorType> = I64.fromStrRadix(v154.text, 8);
+	let v156!: RustStringType;
 	let v157!: Arguments;
 	const args269: [bigint] = [high10] satisfies [bigint];
 	const args270: Argument[] = [Fmt.arg(args269[0], I64.Binary.fmt)] satisfies Argument[];
@@ -6888,12 +6888,12 @@ function widths(): undefined {
 		debugHex: null
 	}]);
 	v156 = RustString.format(v157);
-	const args271: [Result<bigint, ParseIntError>, Result<bigint, ParseIntError>, Result<bigint, ParseIntError>, Result<bigint, ParseIntError>] = [
+	const args271: [ResultType<bigint, ParseIntErrorType>, ResultType<bigint, ParseIntErrorType>, ResultType<bigint, ParseIntErrorType>, ResultType<bigint, ParseIntErrorType>] = [
 		s20,
 		s21,
 		I64.fromStrRadix(v156.text, 2),
 		I64.fromStrRadix("zz", 36)
-	] satisfies [Result<bigint, ParseIntError>, Result<bigint, ParseIntError>, Result<bigint, ParseIntError>, Result<bigint, ParseIntError>];
+	] satisfies [ResultType<bigint, ParseIntErrorType>, ResultType<bigint, ParseIntErrorType>, ResultType<bigint, ParseIntErrorType>, ResultType<bigint, ParseIntErrorType>];
 	const args272: Argument[] = [
 		Fmt.arg(args271[0], Result.Debug(I64.Debug, ParseIntError.Debug).fmt),
 		Fmt.arg(args271[1], Result.Debug(I64.Debug, ParseIntError.Debug).fmt),
@@ -7040,7 +7040,7 @@ function widths(): undefined {
 	]);
 	print(v158);
 	let v159!: Arguments;
-	const args275: [Result<bigint, ParseIntError>, Result<bigint, ParseIntError>] = [I64.fromStr("99"), I64.fromStr("-8")] satisfies [Result<bigint, ParseIntError>, Result<bigint, ParseIntError>];
+	const args275: [ResultType<bigint, ParseIntErrorType>, ResultType<bigint, ParseIntErrorType>] = [I64.fromStr("99"), I64.fromStr("-8")] satisfies [ResultType<bigint, ParseIntErrorType>, ResultType<bigint, ParseIntErrorType>];
 	const args276: Argument[] = [Fmt.arg(args275[0], Result.Debug(I64.Debug, ParseIntError.Debug).fmt), Fmt.arg(args275[1], Result.Debug(I64.Debug, ParseIntError.Debug).fmt)] satisfies Argument[];
 	v159 = Fmt.compose([
 		"  parse ",
@@ -7077,14 +7077,14 @@ function widths(): undefined {
 	let patternValue15: [bigint, bigint] = edges<bigint>([7n, 2n] satisfies bigint[], I64.Clone, I64.Clone);
 	true && (seven4 = patternValue15[0], true) && (two4 = patternValue15[1], true);
 	let v160!: Arguments;
-	const args277: [bigint, Option<bigint>, Option<bigint>, bigint, bigint, bigint] = [
+	const args277: [bigint, OptionType<bigint>, OptionType<bigint>, bigint, bigint, bigint] = [
 		I64.unsignedAbs(low11),
 		I64.checkedNeg(low11),
 		I64.checkedAbs(low11),
 		I64.signum(high11),
 		I64.signum(low11),
 		I64.wrappingAbs(low11)
-	] satisfies [bigint, Option<bigint>, Option<bigint>, bigint, bigint, bigint];
+	] satisfies [bigint, OptionType<bigint>, OptionType<bigint>, bigint, bigint, bigint];
 	const args278: Argument[] = [
 		Fmt.arg(args277[0], U64.Display.fmt),
 		Fmt.arg(args277[1], Option.Debug(I64.Debug).fmt),
@@ -7223,11 +7223,11 @@ function widths(): undefined {
 	]);
 	print(v161);
 	let v162!: Arguments;
-	const args281: [Option<bigint>, Option<bigint>, bigint] = [
+	const args281: [OptionType<bigint>, OptionType<bigint>, bigint] = [
 		I64.checkedDiv(low11, -1n),
 		I64.checkedRem(low11, -1n),
 		I64.wrappingRem(low11, -1n, panicSite12)
-	] satisfies [Option<bigint>, Option<bigint>, bigint];
+	] satisfies [OptionType<bigint>, OptionType<bigint>, bigint];
 	const args282: Argument[] = [
 		Fmt.arg(args281[0], Option.Debug(I64.Debug).fmt),
 		Fmt.arg(args281[1], Option.Debug(I64.Debug).fmt),
@@ -7338,12 +7338,12 @@ function widths(): undefined {
 	}]);
 	print(v164);
 	let v165!: Arguments;
-	const args287: [Option<bigint>, Option<bigint>, Option<bigint>, Option<bigint>] = [
+	const args287: [OptionType<bigint>, OptionType<bigint>, OptionType<bigint>, OptionType<bigint>] = [
 		U64.checkedAdd(high12, one8),
 		U64.checkedSub(low12, one8),
 		U64.checkedMul(high12, high12),
 		U64.checkedDiv(low12, one8)
-	] satisfies [Option<bigint>, Option<bigint>, Option<bigint>, Option<bigint>];
+	] satisfies [OptionType<bigint>, OptionType<bigint>, OptionType<bigint>, OptionType<bigint>];
 	const args288: Argument[] = [
 		Fmt.arg(args287[0], Option.Debug(U64.Debug).fmt),
 		Fmt.arg(args287[1], Option.Debug(U64.Debug).fmt),
@@ -7749,12 +7749,12 @@ function widths(): undefined {
 	}]);
 	print(v171);
 	let v172!: Arguments;
-	const args301: [bigint, bigint, Option<bigint>, Option<bigint>] = [
+	const args301: [bigint, bigint, OptionType<bigint>, OptionType<bigint>] = [
 		U64.remEuclid(high12, 7n, panicSite13),
 		U64.divEuclid(low12, 3n, panicSite13),
 		U64.checkedRemEuclid(low12, 0n),
 		U64.checkedDivEuclid(high12, one8)
-	] satisfies [bigint, bigint, Option<bigint>, Option<bigint>];
+	] satisfies [bigint, bigint, OptionType<bigint>, OptionType<bigint>];
 	const args302: Argument[] = [
 		Fmt.arg(args301[0], U64.Display.fmt),
 		Fmt.arg(args301[1], U64.Display.fmt),
@@ -7815,11 +7815,11 @@ function widths(): undefined {
 	]);
 	print(v172);
 	let v173!: Arguments;
-	const args303: [number, number, Option<number>] = [
+	const args303: [number, number, OptionType<number>] = [
 		U64.ilog2(high12, panicSite13),
 		U64.ilog10(high12, panicSite13),
 		U64.checkedIlog2(low12)
-	] satisfies [number, number, Option<number>];
+	] satisfies [number, number, OptionType<number>];
 	const args304: Argument[] = [
 		Fmt.arg(args303[0], U32.Display.fmt),
 		Fmt.arg(args303[1], U32.Display.fmt),
@@ -7867,11 +7867,11 @@ function widths(): undefined {
 	]);
 	print(v173);
 	let v174!: Arguments;
-	const args305: [Option<bigint>, bigint, [bigint, boolean]] = [
+	const args305: [OptionType<bigint>, bigint, [bigint, boolean]] = [
 		U64.checkedPow(2n, U32.sub(64, 1, panicSite13)),
 		U64.wrappingPow(2n, 64),
 		U64.overflowingPow(3n, 64)
-	] satisfies [Option<bigint>, bigint, [bigint, boolean]];
+	] satisfies [OptionType<bigint>, bigint, [bigint, boolean]];
 	const args306: Argument[] = [
 		Fmt.arg(args305[0], Option.Debug(U64.Debug).fmt),
 		Fmt.arg(args305[1], U64.Display.fmt),
@@ -7971,7 +7971,7 @@ function widths(): undefined {
 	]);
 	print(v175);
 	let v176!: Arguments;
-	let v177!: RustString;
+	let v177!: RustStringType;
 	let v178!: Arguments;
 	const args309: [bigint] = [high12] satisfies [bigint];
 	const args310: Argument[] = [Fmt.arg(args309[0], U64.LowerHex.fmt)] satisfies Argument[];
@@ -7987,8 +7987,8 @@ function widths(): undefined {
 		debugHex: null
 	}]);
 	v177 = RustString.format(v178);
-	const s22: Result<bigint, ParseIntError> = U64.fromStrRadix(v177.text, 16);
-	let v179!: RustString;
+	const s22: ResultType<bigint, ParseIntErrorType> = U64.fromStrRadix(v177.text, 16);
+	let v179!: RustStringType;
 	let v180!: Arguments;
 	const args311: [bigint] = [low12] satisfies [bigint];
 	const args312: Argument[] = [Fmt.arg(args311[0], U64.Octal.fmt)] satisfies Argument[];
@@ -8004,9 +8004,9 @@ function widths(): undefined {
 		debugHex: null
 	}]);
 	v179 = RustString.format(v180);
-	const s23: Result<bigint, ParseIntError> = s22;
-	const s24: Result<bigint, ParseIntError> = U64.fromStrRadix(v179.text, 8);
-	let v181!: RustString;
+	const s23: ResultType<bigint, ParseIntErrorType> = s22;
+	const s24: ResultType<bigint, ParseIntErrorType> = U64.fromStrRadix(v179.text, 8);
+	let v181!: RustStringType;
 	let v182!: Arguments;
 	const args313: [bigint] = [high12] satisfies [bigint];
 	const args314: Argument[] = [Fmt.arg(args313[0], U64.Binary.fmt)] satisfies Argument[];
@@ -8022,12 +8022,12 @@ function widths(): undefined {
 		debugHex: null
 	}]);
 	v181 = RustString.format(v182);
-	const args315: [Result<bigint, ParseIntError>, Result<bigint, ParseIntError>, Result<bigint, ParseIntError>, Result<bigint, ParseIntError>] = [
+	const args315: [ResultType<bigint, ParseIntErrorType>, ResultType<bigint, ParseIntErrorType>, ResultType<bigint, ParseIntErrorType>, ResultType<bigint, ParseIntErrorType>] = [
 		s23,
 		s24,
 		U64.fromStrRadix(v181.text, 2),
 		U64.fromStrRadix("zz", 36)
-	] satisfies [Result<bigint, ParseIntError>, Result<bigint, ParseIntError>, Result<bigint, ParseIntError>, Result<bigint, ParseIntError>];
+	] satisfies [ResultType<bigint, ParseIntErrorType>, ResultType<bigint, ParseIntErrorType>, ResultType<bigint, ParseIntErrorType>, ResultType<bigint, ParseIntErrorType>];
 	const args316: Argument[] = [
 		Fmt.arg(args315[0], Result.Debug(U64.Debug, ParseIntError.Debug).fmt),
 		Fmt.arg(args315[1], Result.Debug(U64.Debug, ParseIntError.Debug).fmt),
@@ -8174,7 +8174,7 @@ function widths(): undefined {
 	]);
 	print(v183);
 	let v184!: Arguments;
-	const args319: [Result<bigint, ParseIntError>, Result<bigint, ParseIntError>] = [U64.fromStr("99"), U64.fromStr("-8")] satisfies [Result<bigint, ParseIntError>, Result<bigint, ParseIntError>];
+	const args319: [ResultType<bigint, ParseIntErrorType>, ResultType<bigint, ParseIntErrorType>] = [U64.fromStr("99"), U64.fromStr("-8")] satisfies [ResultType<bigint, ParseIntErrorType>, ResultType<bigint, ParseIntErrorType>];
 	const args320: Argument[] = [Fmt.arg(args319[0], Result.Debug(U64.Debug, ParseIntError.Debug).fmt), Fmt.arg(args319[1], Result.Debug(U64.Debug, ParseIntError.Debug).fmt)] satisfies Argument[];
 	v184 = Fmt.compose([
 		"  parse ",
@@ -8237,12 +8237,12 @@ function widths(): undefined {
 	}]);
 	print(v185);
 	let v186!: Arguments;
-	const args323: [Option<bigint>, Option<bigint>, Option<bigint>, Option<bigint>] = [
+	const args323: [OptionType<bigint>, OptionType<bigint>, OptionType<bigint>, OptionType<bigint>] = [
 		I128.checkedAdd(high13, one9),
 		I128.checkedSub(low13, one9),
 		I128.checkedMul(high13, high13),
 		I128.checkedDiv(low13, one9)
-	] satisfies [Option<bigint>, Option<bigint>, Option<bigint>, Option<bigint>];
+	] satisfies [OptionType<bigint>, OptionType<bigint>, OptionType<bigint>, OptionType<bigint>];
 	const args324: Argument[] = [
 		Fmt.arg(args323[0], Option.Debug(I128.Debug).fmt),
 		Fmt.arg(args323[1], Option.Debug(I128.Debug).fmt),
@@ -8648,12 +8648,12 @@ function widths(): undefined {
 	}]);
 	print(v192);
 	let v193!: Arguments;
-	const args337: [bigint, bigint, Option<bigint>, Option<bigint>] = [
+	const args337: [bigint, bigint, OptionType<bigint>, OptionType<bigint>] = [
 		I128.remEuclid(high13, 7n, panicSite14),
 		I128.divEuclid(low13, 3n, panicSite14),
 		I128.checkedRemEuclid(low13, 0n),
 		I128.checkedDivEuclid(high13, one9)
-	] satisfies [bigint, bigint, Option<bigint>, Option<bigint>];
+	] satisfies [bigint, bigint, OptionType<bigint>, OptionType<bigint>];
 	const args338: Argument[] = [
 		Fmt.arg(args337[0], I128.Display.fmt),
 		Fmt.arg(args337[1], I128.Display.fmt),
@@ -8714,11 +8714,11 @@ function widths(): undefined {
 	]);
 	print(v193);
 	let v194!: Arguments;
-	const args339: [number, number, Option<number>] = [
+	const args339: [number, number, OptionType<number>] = [
 		I128.ilog2(high13, panicSite14),
 		I128.ilog10(high13, panicSite14),
 		I128.checkedIlog2(low13)
-	] satisfies [number, number, Option<number>];
+	] satisfies [number, number, OptionType<number>];
 	const args340: Argument[] = [
 		Fmt.arg(args339[0], U32.Display.fmt),
 		Fmt.arg(args339[1], U32.Display.fmt),
@@ -8766,11 +8766,11 @@ function widths(): undefined {
 	]);
 	print(v194);
 	let v195!: Arguments;
-	const args341: [Option<bigint>, bigint, [bigint, boolean]] = [
+	const args341: [OptionType<bigint>, bigint, [bigint, boolean]] = [
 		I128.checkedPow(2n, U32.sub(128, 1, panicSite14)),
 		I128.wrappingPow(2n, 128),
 		I128.overflowingPow(3n, 128)
-	] satisfies [Option<bigint>, bigint, [bigint, boolean]];
+	] satisfies [OptionType<bigint>, bigint, [bigint, boolean]];
 	const args342: Argument[] = [
 		Fmt.arg(args341[0], Option.Debug(I128.Debug).fmt),
 		Fmt.arg(args341[1], I128.Display.fmt),
@@ -8870,7 +8870,7 @@ function widths(): undefined {
 	]);
 	print(v196);
 	let v197!: Arguments;
-	let v198!: RustString;
+	let v198!: RustStringType;
 	let v199!: Arguments;
 	const args345: [bigint] = [high13] satisfies [bigint];
 	const args346: Argument[] = [Fmt.arg(args345[0], I128.LowerHex.fmt)] satisfies Argument[];
@@ -8886,8 +8886,8 @@ function widths(): undefined {
 		debugHex: null
 	}]);
 	v198 = RustString.format(v199);
-	const s25: Result<bigint, ParseIntError> = I128.fromStrRadix(v198.text, 16);
-	let v200!: RustString;
+	const s25: ResultType<bigint, ParseIntErrorType> = I128.fromStrRadix(v198.text, 16);
+	let v200!: RustStringType;
 	let v201!: Arguments;
 	const args347: [bigint] = [low13] satisfies [bigint];
 	const args348: Argument[] = [Fmt.arg(args347[0], I128.Octal.fmt)] satisfies Argument[];
@@ -8903,9 +8903,9 @@ function widths(): undefined {
 		debugHex: null
 	}]);
 	v200 = RustString.format(v201);
-	const s26: Result<bigint, ParseIntError> = s25;
-	const s27: Result<bigint, ParseIntError> = I128.fromStrRadix(v200.text, 8);
-	let v202!: RustString;
+	const s26: ResultType<bigint, ParseIntErrorType> = s25;
+	const s27: ResultType<bigint, ParseIntErrorType> = I128.fromStrRadix(v200.text, 8);
+	let v202!: RustStringType;
 	let v203!: Arguments;
 	const args349: [bigint] = [high13] satisfies [bigint];
 	const args350: Argument[] = [Fmt.arg(args349[0], I128.Binary.fmt)] satisfies Argument[];
@@ -8921,12 +8921,12 @@ function widths(): undefined {
 		debugHex: null
 	}]);
 	v202 = RustString.format(v203);
-	const args351: [Result<bigint, ParseIntError>, Result<bigint, ParseIntError>, Result<bigint, ParseIntError>, Result<bigint, ParseIntError>] = [
+	const args351: [ResultType<bigint, ParseIntErrorType>, ResultType<bigint, ParseIntErrorType>, ResultType<bigint, ParseIntErrorType>, ResultType<bigint, ParseIntErrorType>] = [
 		s26,
 		s27,
 		I128.fromStrRadix(v202.text, 2),
 		I128.fromStrRadix("zz", 36)
-	] satisfies [Result<bigint, ParseIntError>, Result<bigint, ParseIntError>, Result<bigint, ParseIntError>, Result<bigint, ParseIntError>];
+	] satisfies [ResultType<bigint, ParseIntErrorType>, ResultType<bigint, ParseIntErrorType>, ResultType<bigint, ParseIntErrorType>, ResultType<bigint, ParseIntErrorType>];
 	const args352: Argument[] = [
 		Fmt.arg(args351[0], Result.Debug(I128.Debug, ParseIntError.Debug).fmt),
 		Fmt.arg(args351[1], Result.Debug(I128.Debug, ParseIntError.Debug).fmt),
@@ -9073,7 +9073,7 @@ function widths(): undefined {
 	]);
 	print(v204);
 	let v205!: Arguments;
-	const args355: [Result<bigint, ParseIntError>, Result<bigint, ParseIntError>] = [I128.fromStr("99"), I128.fromStr("-8")] satisfies [Result<bigint, ParseIntError>, Result<bigint, ParseIntError>];
+	const args355: [ResultType<bigint, ParseIntErrorType>, ResultType<bigint, ParseIntErrorType>] = [I128.fromStr("99"), I128.fromStr("-8")] satisfies [ResultType<bigint, ParseIntErrorType>, ResultType<bigint, ParseIntErrorType>];
 	const args356: Argument[] = [Fmt.arg(args355[0], Result.Debug(I128.Debug, ParseIntError.Debug).fmt), Fmt.arg(args355[1], Result.Debug(I128.Debug, ParseIntError.Debug).fmt)] satisfies Argument[];
 	v205 = Fmt.compose([
 		"  parse ",
@@ -9110,14 +9110,14 @@ function widths(): undefined {
 	let patternValue19: [bigint, bigint] = edges<bigint>([7n, 2n] satisfies bigint[], I128.Clone, I128.Clone);
 	true && (seven5 = patternValue19[0], true) && (two5 = patternValue19[1], true);
 	let v206!: Arguments;
-	const args357: [bigint, Option<bigint>, Option<bigint>, bigint, bigint, bigint] = [
+	const args357: [bigint, OptionType<bigint>, OptionType<bigint>, bigint, bigint, bigint] = [
 		I128.unsignedAbs(low14),
 		I128.checkedNeg(low14),
 		I128.checkedAbs(low14),
 		I128.signum(high14),
 		I128.signum(low14),
 		I128.wrappingAbs(low14)
-	] satisfies [bigint, Option<bigint>, Option<bigint>, bigint, bigint, bigint];
+	] satisfies [bigint, OptionType<bigint>, OptionType<bigint>, bigint, bigint, bigint];
 	const args358: Argument[] = [
 		Fmt.arg(args357[0], U128.Display.fmt),
 		Fmt.arg(args357[1], Option.Debug(I128.Debug).fmt),
@@ -9256,11 +9256,11 @@ function widths(): undefined {
 	]);
 	print(v207);
 	let v208!: Arguments;
-	const args361: [Option<bigint>, Option<bigint>, bigint] = [
+	const args361: [OptionType<bigint>, OptionType<bigint>, bigint] = [
 		I128.checkedDiv(low14, -1n),
 		I128.checkedRem(low14, -1n),
 		I128.wrappingRem(low14, -1n, panicSite15)
-	] satisfies [Option<bigint>, Option<bigint>, bigint];
+	] satisfies [OptionType<bigint>, OptionType<bigint>, bigint];
 	const args362: Argument[] = [
 		Fmt.arg(args361[0], Option.Debug(I128.Debug).fmt),
 		Fmt.arg(args361[1], Option.Debug(I128.Debug).fmt),
@@ -9371,12 +9371,12 @@ function widths(): undefined {
 	}]);
 	print(v210);
 	let v211!: Arguments;
-	const args367: [Option<bigint>, Option<bigint>, Option<bigint>, Option<bigint>] = [
+	const args367: [OptionType<bigint>, OptionType<bigint>, OptionType<bigint>, OptionType<bigint>] = [
 		U128.checkedAdd(high15, one10),
 		U128.checkedSub(low15, one10),
 		U128.checkedMul(high15, high15),
 		U128.checkedDiv(low15, one10)
-	] satisfies [Option<bigint>, Option<bigint>, Option<bigint>, Option<bigint>];
+	] satisfies [OptionType<bigint>, OptionType<bigint>, OptionType<bigint>, OptionType<bigint>];
 	const args368: Argument[] = [
 		Fmt.arg(args367[0], Option.Debug(U128.Debug).fmt),
 		Fmt.arg(args367[1], Option.Debug(U128.Debug).fmt),
@@ -9782,12 +9782,12 @@ function widths(): undefined {
 	}]);
 	print(v217);
 	let v218!: Arguments;
-	const args381: [bigint, bigint, Option<bigint>, Option<bigint>] = [
+	const args381: [bigint, bigint, OptionType<bigint>, OptionType<bigint>] = [
 		U128.remEuclid(high15, 7n, panicSite16),
 		U128.divEuclid(low15, 3n, panicSite16),
 		U128.checkedRemEuclid(low15, 0n),
 		U128.checkedDivEuclid(high15, one10)
-	] satisfies [bigint, bigint, Option<bigint>, Option<bigint>];
+	] satisfies [bigint, bigint, OptionType<bigint>, OptionType<bigint>];
 	const args382: Argument[] = [
 		Fmt.arg(args381[0], U128.Display.fmt),
 		Fmt.arg(args381[1], U128.Display.fmt),
@@ -9848,11 +9848,11 @@ function widths(): undefined {
 	]);
 	print(v218);
 	let v219!: Arguments;
-	const args383: [number, number, Option<number>] = [
+	const args383: [number, number, OptionType<number>] = [
 		U128.ilog2(high15, panicSite16),
 		U128.ilog10(high15, panicSite16),
 		U128.checkedIlog2(low15)
-	] satisfies [number, number, Option<number>];
+	] satisfies [number, number, OptionType<number>];
 	const args384: Argument[] = [
 		Fmt.arg(args383[0], U32.Display.fmt),
 		Fmt.arg(args383[1], U32.Display.fmt),
@@ -9900,11 +9900,11 @@ function widths(): undefined {
 	]);
 	print(v219);
 	let v220!: Arguments;
-	const args385: [Option<bigint>, bigint, [bigint, boolean]] = [
+	const args385: [OptionType<bigint>, bigint, [bigint, boolean]] = [
 		U128.checkedPow(2n, U32.sub(128, 1, panicSite16)),
 		U128.wrappingPow(2n, 128),
 		U128.overflowingPow(3n, 128)
-	] satisfies [Option<bigint>, bigint, [bigint, boolean]];
+	] satisfies [OptionType<bigint>, bigint, [bigint, boolean]];
 	const args386: Argument[] = [
 		Fmt.arg(args385[0], Option.Debug(U128.Debug).fmt),
 		Fmt.arg(args385[1], U128.Display.fmt),
@@ -10004,7 +10004,7 @@ function widths(): undefined {
 	]);
 	print(v221);
 	let v222!: Arguments;
-	let v223!: RustString;
+	let v223!: RustStringType;
 	let v224!: Arguments;
 	const args389: [bigint] = [high15] satisfies [bigint];
 	const args390: Argument[] = [Fmt.arg(args389[0], U128.LowerHex.fmt)] satisfies Argument[];
@@ -10020,8 +10020,8 @@ function widths(): undefined {
 		debugHex: null
 	}]);
 	v223 = RustString.format(v224);
-	const s28: Result<bigint, ParseIntError> = U128.fromStrRadix(v223.text, 16);
-	let v225!: RustString;
+	const s28: ResultType<bigint, ParseIntErrorType> = U128.fromStrRadix(v223.text, 16);
+	let v225!: RustStringType;
 	let v226!: Arguments;
 	const args391: [bigint] = [low15] satisfies [bigint];
 	const args392: Argument[] = [Fmt.arg(args391[0], U128.Octal.fmt)] satisfies Argument[];
@@ -10037,9 +10037,9 @@ function widths(): undefined {
 		debugHex: null
 	}]);
 	v225 = RustString.format(v226);
-	const s29: Result<bigint, ParseIntError> = s28;
-	const s30: Result<bigint, ParseIntError> = U128.fromStrRadix(v225.text, 8);
-	let v227!: RustString;
+	const s29: ResultType<bigint, ParseIntErrorType> = s28;
+	const s30: ResultType<bigint, ParseIntErrorType> = U128.fromStrRadix(v225.text, 8);
+	let v227!: RustStringType;
 	let v228!: Arguments;
 	const args393: [bigint] = [high15] satisfies [bigint];
 	const args394: Argument[] = [Fmt.arg(args393[0], U128.Binary.fmt)] satisfies Argument[];
@@ -10055,12 +10055,12 @@ function widths(): undefined {
 		debugHex: null
 	}]);
 	v227 = RustString.format(v228);
-	const args395: [Result<bigint, ParseIntError>, Result<bigint, ParseIntError>, Result<bigint, ParseIntError>, Result<bigint, ParseIntError>] = [
+	const args395: [ResultType<bigint, ParseIntErrorType>, ResultType<bigint, ParseIntErrorType>, ResultType<bigint, ParseIntErrorType>, ResultType<bigint, ParseIntErrorType>] = [
 		s29,
 		s30,
 		U128.fromStrRadix(v227.text, 2),
 		U128.fromStrRadix("zz", 36)
-	] satisfies [Result<bigint, ParseIntError>, Result<bigint, ParseIntError>, Result<bigint, ParseIntError>, Result<bigint, ParseIntError>];
+	] satisfies [ResultType<bigint, ParseIntErrorType>, ResultType<bigint, ParseIntErrorType>, ResultType<bigint, ParseIntErrorType>, ResultType<bigint, ParseIntErrorType>];
 	const args396: Argument[] = [
 		Fmt.arg(args395[0], Result.Debug(U128.Debug, ParseIntError.Debug).fmt),
 		Fmt.arg(args395[1], Result.Debug(U128.Debug, ParseIntError.Debug).fmt),
@@ -10207,7 +10207,7 @@ function widths(): undefined {
 	]);
 	print(v229);
 	let v230!: Arguments;
-	const args399: [Result<bigint, ParseIntError>, Result<bigint, ParseIntError>] = [U128.fromStr("99"), U128.fromStr("-8")] satisfies [Result<bigint, ParseIntError>, Result<bigint, ParseIntError>];
+	const args399: [ResultType<bigint, ParseIntErrorType>, ResultType<bigint, ParseIntErrorType>] = [U128.fromStr("99"), U128.fromStr("-8")] satisfies [ResultType<bigint, ParseIntErrorType>, ResultType<bigint, ParseIntErrorType>];
 	const args400: Argument[] = [Fmt.arg(args399[0], Result.Debug(U128.Debug, ParseIntError.Debug).fmt), Fmt.arg(args399[1], Result.Debug(U128.Debug, ParseIntError.Debug).fmt)] satisfies Argument[];
 	v230 = Fmt.compose([
 		"  parse ",
@@ -10270,12 +10270,12 @@ function widths(): undefined {
 	}]);
 	print(v231);
 	let v232!: Arguments;
-	const args403: [Option<number | bigint>, Option<number | bigint>, Option<number | bigint>, Option<number | bigint>] = [
+	const args403: [OptionType<number | bigint>, OptionType<number | bigint>, OptionType<number | bigint>, OptionType<number | bigint>] = [
 		Isize.checkedAdd(high16, one11),
 		Isize.checkedSub(low16, one11),
 		Isize.checkedMul(high16, high16),
 		Isize.checkedDiv(low16, one11)
-	] satisfies [Option<number | bigint>, Option<number | bigint>, Option<number | bigint>, Option<number | bigint>];
+	] satisfies [OptionType<number | bigint>, OptionType<number | bigint>, OptionType<number | bigint>, OptionType<number | bigint>];
 	const args404: Argument[] = [
 		Fmt.arg(args403[0], Option.Debug(Isize.Debug).fmt),
 		Fmt.arg(args403[1], Option.Debug(Isize.Debug).fmt),
@@ -10681,12 +10681,12 @@ function widths(): undefined {
 	}]);
 	print(v238);
 	let v239!: Arguments;
-	const args417: [number | bigint, number | bigint, Option<number | bigint>, Option<number | bigint>] = [
+	const args417: [number | bigint, number | bigint, OptionType<number | bigint>, OptionType<number | bigint>] = [
 		Isize.remEuclid(high16, 7, panicSite17),
 		Isize.divEuclid(low16, 3, panicSite17),
 		Isize.checkedRemEuclid(low16, 0),
 		Isize.checkedDivEuclid(high16, one11)
-	] satisfies [number | bigint, number | bigint, Option<number | bigint>, Option<number | bigint>];
+	] satisfies [number | bigint, number | bigint, OptionType<number | bigint>, OptionType<number | bigint>];
 	const args418: Argument[] = [
 		Fmt.arg(args417[0], Isize.Display.fmt),
 		Fmt.arg(args417[1], Isize.Display.fmt),
@@ -10747,11 +10747,11 @@ function widths(): undefined {
 	]);
 	print(v239);
 	let v240!: Arguments;
-	const args419: [number, number, Option<number>] = [
+	const args419: [number, number, OptionType<number>] = [
 		Isize.ilog2(high16, panicSite17),
 		Isize.ilog10(high16, panicSite17),
 		Isize.checkedIlog2(low16)
-	] satisfies [number, number, Option<number>];
+	] satisfies [number, number, OptionType<number>];
 	const args420: Argument[] = [
 		Fmt.arg(args419[0], U32.Display.fmt),
 		Fmt.arg(args419[1], U32.Display.fmt),
@@ -10799,11 +10799,11 @@ function widths(): undefined {
 	]);
 	print(v240);
 	let v241!: Arguments;
-	const args421: [Option<number | bigint>, number | bigint, [number | bigint, boolean]] = [
+	const args421: [OptionType<number | bigint>, number | bigint, [number | bigint, boolean]] = [
 		Isize.checkedPow(2, U32.sub(64, 1, panicSite17)),
 		Isize.wrappingPow(2, 64),
 		Isize.overflowingPow(3, 64)
-	] satisfies [Option<number | bigint>, number | bigint, [number | bigint, boolean]];
+	] satisfies [OptionType<number | bigint>, number | bigint, [number | bigint, boolean]];
 	const args422: Argument[] = [
 		Fmt.arg(args421[0], Option.Debug(Isize.Debug).fmt),
 		Fmt.arg(args421[1], Isize.Display.fmt),
@@ -10903,7 +10903,7 @@ function widths(): undefined {
 	]);
 	print(v242);
 	let v243!: Arguments;
-	let v244!: RustString;
+	let v244!: RustStringType;
 	let v245!: Arguments;
 	const args425: [number | bigint] = [high16] satisfies [number | bigint];
 	const args426: Argument[] = [Fmt.arg(args425[0], Isize.LowerHex.fmt)] satisfies Argument[];
@@ -10919,8 +10919,8 @@ function widths(): undefined {
 		debugHex: null
 	}]);
 	v244 = RustString.format(v245);
-	const s31: Result<number | bigint, ParseIntError> = Isize.fromStrRadix(v244.text, 16);
-	let v246!: RustString;
+	const s31: ResultType<number | bigint, ParseIntErrorType> = Isize.fromStrRadix(v244.text, 16);
+	let v246!: RustStringType;
 	let v247!: Arguments;
 	const args427: [number | bigint] = [low16] satisfies [number | bigint];
 	const args428: Argument[] = [Fmt.arg(args427[0], Isize.Octal.fmt)] satisfies Argument[];
@@ -10936,9 +10936,9 @@ function widths(): undefined {
 		debugHex: null
 	}]);
 	v246 = RustString.format(v247);
-	const s32: Result<number | bigint, ParseIntError> = s31;
-	const s33: Result<number | bigint, ParseIntError> = Isize.fromStrRadix(v246.text, 8);
-	let v248!: RustString;
+	const s32: ResultType<number | bigint, ParseIntErrorType> = s31;
+	const s33: ResultType<number | bigint, ParseIntErrorType> = Isize.fromStrRadix(v246.text, 8);
+	let v248!: RustStringType;
 	let v249!: Arguments;
 	const args429: [number | bigint] = [high16] satisfies [number | bigint];
 	const args430: Argument[] = [Fmt.arg(args429[0], Isize.Binary.fmt)] satisfies Argument[];
@@ -10954,12 +10954,12 @@ function widths(): undefined {
 		debugHex: null
 	}]);
 	v248 = RustString.format(v249);
-	const args431: [Result<number | bigint, ParseIntError>, Result<number | bigint, ParseIntError>, Result<number | bigint, ParseIntError>, Result<number | bigint, ParseIntError>] = [
+	const args431: [ResultType<number | bigint, ParseIntErrorType>, ResultType<number | bigint, ParseIntErrorType>, ResultType<number | bigint, ParseIntErrorType>, ResultType<number | bigint, ParseIntErrorType>] = [
 		s32,
 		s33,
 		Isize.fromStrRadix(v248.text, 2),
 		Isize.fromStrRadix("zz", 36)
-	] satisfies [Result<number | bigint, ParseIntError>, Result<number | bigint, ParseIntError>, Result<number | bigint, ParseIntError>, Result<number | bigint, ParseIntError>];
+	] satisfies [ResultType<number | bigint, ParseIntErrorType>, ResultType<number | bigint, ParseIntErrorType>, ResultType<number | bigint, ParseIntErrorType>, ResultType<number | bigint, ParseIntErrorType>];
 	const args432: Argument[] = [
 		Fmt.arg(args431[0], Result.Debug(Isize.Debug, ParseIntError.Debug).fmt),
 		Fmt.arg(args431[1], Result.Debug(Isize.Debug, ParseIntError.Debug).fmt),
@@ -11106,7 +11106,7 @@ function widths(): undefined {
 	]);
 	print(v250);
 	let v251!: Arguments;
-	const args435: [Result<number | bigint, ParseIntError>, Result<number | bigint, ParseIntError>] = [Isize.fromStr("99"), Isize.fromStr("-8")] satisfies [Result<number | bigint, ParseIntError>, Result<number | bigint, ParseIntError>];
+	const args435: [ResultType<number | bigint, ParseIntErrorType>, ResultType<number | bigint, ParseIntErrorType>] = [Isize.fromStr("99"), Isize.fromStr("-8")] satisfies [ResultType<number | bigint, ParseIntErrorType>, ResultType<number | bigint, ParseIntErrorType>];
 	const args436: Argument[] = [Fmt.arg(args435[0], Result.Debug(Isize.Debug, ParseIntError.Debug).fmt), Fmt.arg(args435[1], Result.Debug(Isize.Debug, ParseIntError.Debug).fmt)] satisfies Argument[];
 	v251 = Fmt.compose([
 		"  parse ",
@@ -11143,14 +11143,14 @@ function widths(): undefined {
 	let patternValue23: [number | bigint, number | bigint] = edges<number | bigint>([7, 2] satisfies (number | bigint)[], Isize.Clone, Isize.Clone);
 	true && (seven6 = patternValue23[0], true) && (two6 = patternValue23[1], true);
 	let v252!: Arguments;
-	const args437: [number | bigint, Option<number | bigint>, Option<number | bigint>, number | bigint, number | bigint, number | bigint] = [
+	const args437: [number | bigint, OptionType<number | bigint>, OptionType<number | bigint>, number | bigint, number | bigint, number | bigint] = [
 		Isize.unsignedAbs(low17),
 		Isize.checkedNeg(low17),
 		Isize.checkedAbs(low17),
 		Isize.signum(high17),
 		Isize.signum(low17),
 		Isize.wrappingAbs(low17)
-	] satisfies [number | bigint, Option<number | bigint>, Option<number | bigint>, number | bigint, number | bigint, number | bigint];
+	] satisfies [number | bigint, OptionType<number | bigint>, OptionType<number | bigint>, number | bigint, number | bigint, number | bigint];
 	const args438: Argument[] = [
 		Fmt.arg(args437[0], Usize.Display.fmt),
 		Fmt.arg(args437[1], Option.Debug(Isize.Debug).fmt),
@@ -11289,11 +11289,11 @@ function widths(): undefined {
 	]);
 	print(v253);
 	let v254!: Arguments;
-	const args441: [Option<number | bigint>, Option<number | bigint>, number | bigint] = [
+	const args441: [OptionType<number | bigint>, OptionType<number | bigint>, number | bigint] = [
 		Isize.checkedDiv(low17, -1),
 		Isize.checkedRem(low17, -1),
 		Isize.wrappingRem(low17, -1, panicSite18)
-	] satisfies [Option<number | bigint>, Option<number | bigint>, number | bigint];
+	] satisfies [OptionType<number | bigint>, OptionType<number | bigint>, number | bigint];
 	const args442: Argument[] = [
 		Fmt.arg(args441[0], Option.Debug(Isize.Debug).fmt),
 		Fmt.arg(args441[1], Option.Debug(Isize.Debug).fmt),
@@ -11404,12 +11404,12 @@ function widths(): undefined {
 	}]);
 	print(v256);
 	let v257!: Arguments;
-	const args447: [Option<number | bigint>, Option<number | bigint>, Option<number | bigint>, Option<number | bigint>] = [
+	const args447: [OptionType<number | bigint>, OptionType<number | bigint>, OptionType<number | bigint>, OptionType<number | bigint>] = [
 		Usize.checkedAdd(high18, one12),
 		Usize.checkedSub(low18, one12),
 		Usize.checkedMul(high18, high18),
 		Usize.checkedDiv(low18, one12)
-	] satisfies [Option<number | bigint>, Option<number | bigint>, Option<number | bigint>, Option<number | bigint>];
+	] satisfies [OptionType<number | bigint>, OptionType<number | bigint>, OptionType<number | bigint>, OptionType<number | bigint>];
 	const args448: Argument[] = [
 		Fmt.arg(args447[0], Option.Debug(Usize.Debug).fmt),
 		Fmt.arg(args447[1], Option.Debug(Usize.Debug).fmt),
@@ -11815,12 +11815,12 @@ function widths(): undefined {
 	}]);
 	print(v263);
 	let v264!: Arguments;
-	const args461: [number | bigint, number | bigint, Option<number | bigint>, Option<number | bigint>] = [
+	const args461: [number | bigint, number | bigint, OptionType<number | bigint>, OptionType<number | bigint>] = [
 		Usize.remEuclid(high18, 7, panicSite19),
 		Usize.divEuclid(low18, 3, panicSite19),
 		Usize.checkedRemEuclid(low18, 0),
 		Usize.checkedDivEuclid(high18, one12)
-	] satisfies [number | bigint, number | bigint, Option<number | bigint>, Option<number | bigint>];
+	] satisfies [number | bigint, number | bigint, OptionType<number | bigint>, OptionType<number | bigint>];
 	const args462: Argument[] = [
 		Fmt.arg(args461[0], Usize.Display.fmt),
 		Fmt.arg(args461[1], Usize.Display.fmt),
@@ -11881,11 +11881,11 @@ function widths(): undefined {
 	]);
 	print(v264);
 	let v265!: Arguments;
-	const args463: [number, number, Option<number>] = [
+	const args463: [number, number, OptionType<number>] = [
 		Usize.ilog2(high18, panicSite19),
 		Usize.ilog10(high18, panicSite19),
 		Usize.checkedIlog2(low18)
-	] satisfies [number, number, Option<number>];
+	] satisfies [number, number, OptionType<number>];
 	const args464: Argument[] = [
 		Fmt.arg(args463[0], U32.Display.fmt),
 		Fmt.arg(args463[1], U32.Display.fmt),
@@ -11933,11 +11933,11 @@ function widths(): undefined {
 	]);
 	print(v265);
 	let v266!: Arguments;
-	const args465: [Option<number | bigint>, number | bigint, [number | bigint, boolean]] = [
+	const args465: [OptionType<number | bigint>, number | bigint, [number | bigint, boolean]] = [
 		Usize.checkedPow(2, U32.sub(64, 1, panicSite19)),
 		Usize.wrappingPow(2, 64),
 		Usize.overflowingPow(3, 64)
-	] satisfies [Option<number | bigint>, number | bigint, [number | bigint, boolean]];
+	] satisfies [OptionType<number | bigint>, number | bigint, [number | bigint, boolean]];
 	const args466: Argument[] = [
 		Fmt.arg(args465[0], Option.Debug(Usize.Debug).fmt),
 		Fmt.arg(args465[1], Usize.Display.fmt),
@@ -12037,7 +12037,7 @@ function widths(): undefined {
 	]);
 	print(v267);
 	let v268!: Arguments;
-	let v269!: RustString;
+	let v269!: RustStringType;
 	let v270!: Arguments;
 	const args469: [number | bigint] = [high18] satisfies [number | bigint];
 	const args470: Argument[] = [Fmt.arg(args469[0], Usize.LowerHex.fmt)] satisfies Argument[];
@@ -12053,8 +12053,8 @@ function widths(): undefined {
 		debugHex: null
 	}]);
 	v269 = RustString.format(v270);
-	const s34: Result<number | bigint, ParseIntError> = Usize.fromStrRadix(v269.text, 16);
-	let v271!: RustString;
+	const s34: ResultType<number | bigint, ParseIntErrorType> = Usize.fromStrRadix(v269.text, 16);
+	let v271!: RustStringType;
 	let v272!: Arguments;
 	const args471: [number | bigint] = [low18] satisfies [number | bigint];
 	const args472: Argument[] = [Fmt.arg(args471[0], Usize.Octal.fmt)] satisfies Argument[];
@@ -12070,9 +12070,9 @@ function widths(): undefined {
 		debugHex: null
 	}]);
 	v271 = RustString.format(v272);
-	const s35: Result<number | bigint, ParseIntError> = s34;
-	const s36: Result<number | bigint, ParseIntError> = Usize.fromStrRadix(v271.text, 8);
-	let v273!: RustString;
+	const s35: ResultType<number | bigint, ParseIntErrorType> = s34;
+	const s36: ResultType<number | bigint, ParseIntErrorType> = Usize.fromStrRadix(v271.text, 8);
+	let v273!: RustStringType;
 	let v274!: Arguments;
 	const args473: [number | bigint] = [high18] satisfies [number | bigint];
 	const args474: Argument[] = [Fmt.arg(args473[0], Usize.Binary.fmt)] satisfies Argument[];
@@ -12088,12 +12088,12 @@ function widths(): undefined {
 		debugHex: null
 	}]);
 	v273 = RustString.format(v274);
-	const args475: [Result<number | bigint, ParseIntError>, Result<number | bigint, ParseIntError>, Result<number | bigint, ParseIntError>, Result<number | bigint, ParseIntError>] = [
+	const args475: [ResultType<number | bigint, ParseIntErrorType>, ResultType<number | bigint, ParseIntErrorType>, ResultType<number | bigint, ParseIntErrorType>, ResultType<number | bigint, ParseIntErrorType>] = [
 		s35,
 		s36,
 		Usize.fromStrRadix(v273.text, 2),
 		Usize.fromStrRadix("zz", 36)
-	] satisfies [Result<number | bigint, ParseIntError>, Result<number | bigint, ParseIntError>, Result<number | bigint, ParseIntError>, Result<number | bigint, ParseIntError>];
+	] satisfies [ResultType<number | bigint, ParseIntErrorType>, ResultType<number | bigint, ParseIntErrorType>, ResultType<number | bigint, ParseIntErrorType>, ResultType<number | bigint, ParseIntErrorType>];
 	const args476: Argument[] = [
 		Fmt.arg(args475[0], Result.Debug(Usize.Debug, ParseIntError.Debug).fmt),
 		Fmt.arg(args475[1], Result.Debug(Usize.Debug, ParseIntError.Debug).fmt),
@@ -12240,7 +12240,7 @@ function widths(): undefined {
 	]);
 	print(v275);
 	let v276!: Arguments;
-	const args479: [Result<number | bigint, ParseIntError>, Result<number | bigint, ParseIntError>] = [Usize.fromStr("99"), Usize.fromStr("-8")] satisfies [Result<number | bigint, ParseIntError>, Result<number | bigint, ParseIntError>];
+	const args479: [ResultType<number | bigint, ParseIntErrorType>, ResultType<number | bigint, ParseIntErrorType>] = [Usize.fromStr("99"), Usize.fromStr("-8")] satisfies [ResultType<number | bigint, ParseIntErrorType>, ResultType<number | bigint, ParseIntErrorType>];
 	const args480: Argument[] = [Fmt.arg(args479[0], Result.Debug(Usize.Debug, ParseIntError.Debug).fmt), Fmt.arg(args479[1], Result.Debug(Usize.Debug, ParseIntError.Debug).fmt)] satisfies Argument[];
 	v276 = Fmt.compose([
 		"  parse ",
@@ -13743,10 +13743,10 @@ function pointedValue(): number {
 	return 3;
 }
 function genericAddress<T>(function_: {
-	"call"(arg0: T, caller0?: Location, traitCaller?: Location): T;
+	"call"(arg0: T, caller0?: LocationType, traitCaller?: LocationType): T;
 }["call"], drop0?: (value: T) => void): [boolean, boolean, boolean] {
 	const same: {
-		"call"(arg0: T, caller0?: Location, traitCaller?: Location): T;
+		"call"(arg0: T, caller0?: LocationType, traitCaller?: LocationType): T;
 	}["call"] = function_;
 	return [
 		Mem.functionAddressNumber(function_) === Mem.functionAddressNumber(same),
@@ -13784,10 +13784,10 @@ function kept<T>(value: T, drop0?: (value: T) => void): T {
 }
 function values(): undefined {
 	const function_: {
-		"call"(caller0?: Location, traitCaller?: Location): number;
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"] = pointedValue;
 	const same: {
-		"call"(caller0?: Location, traitCaller?: Location): number;
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"] = function_;
 	let firstAddress!: number | bigint;
 	let secondAddress!: number | bigint;
@@ -14112,7 +14112,7 @@ function values(): undefined {
 	}]);
 	print(v8);
 	let v9!: Arguments;
-	const args17: [[bigint, bigint, bigint], Result<number, ParseFloatError>, Result<number, ParseFloatError>] = [
+	const args17: [[bigint, bigint, bigint], ResultType<number, ParseFloatErrorType>, ResultType<number, ParseFloatErrorType>] = [
 		[
 			I64.max(1n, 2n),
 			U64.max(1n, 2n),
@@ -14120,7 +14120,7 @@ function values(): undefined {
 		] satisfies [bigint, bigint, bigint],
 		F32.fromStr("1.25"),
 		F64.fromStr("-2.5")
-	] satisfies [[bigint, bigint, bigint], Result<number, ParseFloatError>, Result<number, ParseFloatError>];
+	] satisfies [[bigint, bigint, bigint], ResultType<number, ParseFloatErrorType>, ResultType<number, ParseFloatErrorType>];
 	const args18: Argument[] = [
 		Fmt.arg(args17[0], Tuple.Debug<[bigint, bigint, bigint]>([
 			I64.Debug,
@@ -14173,11 +14173,11 @@ function values(): undefined {
 	print(v9);
 	const below: number | bigint = 9007199254740990;
 	let v10!: Arguments;
-	const args19: [Option<number | bigint>, Option<number | bigint>, number | bigint] = [
+	const args19: [OptionType<number | bigint>, OptionType<number | bigint>, number | bigint] = [
 		Usize.checkedAdd(below, 1),
 		Usize.checkedSub(below, Usize.add(below, 1, panicSite30)),
 		below
-	] satisfies [Option<number | bigint>, Option<number | bigint>, number | bigint];
+	] satisfies [OptionType<number | bigint>, OptionType<number | bigint>, number | bigint];
 	const args20: Argument[] = [
 		Fmt.arg(args19[2], Usize.Display.fmt),
 		Fmt.arg(args19[0], Option.Debug(Usize.Debug).fmt),
@@ -14817,7 +14817,7 @@ export function panicCaseU8Sum(): undefined {
 }
 Island.registerValue("[crate]:4061", pointedValue);
 const pointed$[crate]_145102: {
-	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"] = (argument0: number): number => {
 	return kept<number>(argument0);
 };

@@ -1,9 +1,9 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./testground_decided.std-locations.ts";
 import { U8, Usize, IntegerCrossing, Bool, Char, Str, Fmt, print, Vec, measureInUtf16, Option, Tuple, Range, ref, Discriminant, Iter, Location } from "@rydshift/mirror";
-import type { Arguments, Argument, Ref } from "@rydshift/mirror";
+import type { OptionType, Arguments, Argument, IterType, Ref } from "@rydshift/mirror";
 measureInUtf16();
 const panicSite0 = Location.at("tooling/testground/decided/src/utf16_offsets.rs", 12, 14);
 const panicSite1 = Location.at("tooling/testground/decided/src/utf16_offsets.rs", 30, 11);
@@ -16,7 +16,7 @@ const panicSite7 = Location.at("tooling/testground/decided/src/utf16_offsets.rs"
 export function main(): undefined {
 	const text: string = "the quick brown fox";
 	let v!: Arguments;
-	const args: [number | bigint, Option<number | bigint>, Option<number | bigint>, string, Option<string>] = [
+	const args: [number | bigint, OptionType<number | bigint>, OptionType<number | bigint>, string, OptionType<string>] = [
 		IntegerCrossing.wideHybrid(Str.len(text)),
 		Option.map(Str.find(text, "quick"), (crossed) => {
 			return IntegerCrossing.wideHybrid(crossed);
@@ -28,7 +28,7 @@ export function main(): undefined {
 		Str.getRange(text, IntegerCrossing.range(Range.new<number | bigint>(10, 15), (crossed3) => {
 			return IntegerCrossing.narrowHybrid(crossed3);
 		}))
-	] satisfies [number | bigint, Option<number | bigint>, Option<number | bigint>, string, Option<string>];
+	] satisfies [number | bigint, OptionType<number | bigint>, OptionType<number | bigint>, string, OptionType<string>];
 	const args2: Argument[] = [
 		Fmt.arg(args[0], Usize.Display.fmt),
 		Fmt.arg(args[1], Option.Debug(Usize.Debug).fmt),
@@ -180,7 +180,7 @@ export function main(): undefined {
 	]);
 	print(v2);
 	let v3!: Arguments;
-	const args5: [[number | bigint, string][], [string, string], Option<[string, string]>] = [
+	const args5: [[number | bigint, string][], [string, string], OptionType<[string, string]>] = [
 		Iter.collectVec(IntegerCrossing.iterator(Str.matchIndices(text, "o", "str"), (crossed6) => {
 			return IntegerCrossing.pair(crossed6, (crossed7) => {
 				return IntegerCrossing.wideHybrid(crossed7);
@@ -202,7 +202,7 @@ export function main(): undefined {
 		}),
 		Str.splitAt(text, IntegerCrossing.narrowHybrid(9)),
 		Str.splitOnce(text, " ")
-	] satisfies [[number | bigint, string][], [string, string], Option<[string, string]>];
+	] satisfies [[number | bigint, string][], [string, string], OptionType<[string, string]>];
 	const args6: Argument[] = [
 		Fmt.arg(args5[0], Vec.Debug(Tuple.Debug<[number | bigint, string]>([Usize.Debug, Str.Debug])).fmt),
 		Fmt.arg(args5[1], Tuple.Debug<[string, string]>([Str.Debug, Str.Debug]).fmt),
@@ -310,7 +310,7 @@ export function main(): undefined {
 	}, (value5: string) => {
 		owned = value5;
 	});
-	const stringMutation2: [string, Iter<string>] = Str.drainIterRange(string_5.v, IntegerCrossing.range(Range.new<number | bigint>(3, 6), (crossed8) => {
+	const stringMutation2: [string, IterType<string>] = Str.drainIterRange(string_5.v, IntegerCrossing.range(Range.new<number | bigint>(3, 6), (crossed8) => {
 		return IntegerCrossing.narrowHybrid(crossed8);
 	}), panicSite5);
 	string_5.v = stringMutation2[0];

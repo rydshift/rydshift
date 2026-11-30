@@ -268,12 +268,14 @@ impl<'a> TsCodegen<'_, 'a> {
             vec![self.compile_type(ty)],
             [self.js.ident(value)],
         );
-        self.js.arrow_expr(
+        self.js.typed_arrow_expr(
+            &[],
             vec![JsParam {
                 name: value.to_string(),
                 ty: Some(self.runtime_type(RuntimeType::Hasher)),
                 optional: false,
             }],
+            Some(self.js.ty_void()),
             self.js.call(glue, [original]),
         )
     }

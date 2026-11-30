@@ -3,12 +3,12 @@ source: tooling/cli/tests/generated.rs
 ---
 import "../testground.std-locations.ts";
 import { I32, U8, IntegerCrossing, RustString, Fmt, Closure, print, Island, Vec, unwrapSome, unwinding, Option, Tuple, ref, deref, Discriminant, Iter, Location } from "@rydshift/mirror";
-import type { Arguments, Argument, Ref, Formatter, TypeLambda, Applied, ArrayIter, Remade } from "@rydshift/mirror";
+import type { OptionType, Arguments, Argument, Ref, FormatterType, TypeLambda, Applied, RustStringType, ArrayIter, Remade, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/testground/src/associated_records/held.rs", 33, 48);
 const stdSite0 = Location.librarySite("library/core/src/ops/function.rs", 79, 5);
 const stdSite1 = Location.librarySite("library/core/src/clone.rs", 236, 5);
 const panicSite1 = Location.at("tooling/testground/src/associated_records/held.rs", 38, 13);
-function dropGlue0<F>(value: Option<F>, drop0?: (value: F) => void): void {
+function dropGlue0<F>(value: OptionType<F>, drop0?: (value: F) => void): void {
 	if (value !== null) {
 		{
 			const dropped2 = unwrapSome(value) as F;
@@ -31,45 +31,45 @@ type Packed<
 export function advance<
 	I,
 	F extends {
-		"call"(caller0?: Location, traitCaller?: Location): number;
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"],
 	S,
 	Associated0 extends TypeLambda = TypeLambda
 >(self: Packed<I, S, Applied<Associated0, [number]>>, dictionary1: {
-	readonly next: (iterator: I, caller0?: Location) => Option<F>;
-	readonly sizeHint?: ((iterator: I, caller0?: Location) => [number | bigint, Option<number | bigint>]) | undefined;
-	readonly count?: ((iterator: I, caller0?: Location) => number | bigint) | undefined;
-	readonly last?: ((iterator: I, caller0?: Location) => Option<F>) | undefined;
-	readonly nth?: ((iterator: I, index: number | bigint, caller0?: Location) => Option<F>) | undefined;
+	readonly next: (iterator: I, caller0?: LocationType) => OptionType<F>;
+	readonly sizeHint?: ((iterator: I, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
+	readonly count?: ((iterator: I, caller0?: LocationType) => number | bigint) | undefined;
+	readonly last?: ((iterator: I, caller0?: LocationType) => OptionType<F>) | undefined;
+	readonly nth?: ((iterator: I, index: number | bigint, caller0?: LocationType) => OptionType<F>) | undefined;
 	"fold"?<Folded>(iterator: I, initial: Folded, folder: (accumulated: Folded, value: F) => Folded): Folded;
-	"any"?(iterator: I, value: unknown, caller0?: Location): boolean;
-	"all"?(iterator: I, value: unknown, caller0?: Location): boolean;
-	"find"?(iterator: I, value: unknown, caller0?: Location): Option<F>;
-	"rfind"?(iterator: I, value: unknown, caller0?: Location): Option<F>;
-	"position"?(iterator: I, value: unknown, caller0?: Location): Option<number | bigint>;
-	"rposition"?(iterator: I, value: unknown, caller0?: Location): Option<number | bigint>;
-	"forEach"?(iterator: I, value: unknown, caller0?: Location): undefined;
-	"reduce"?(iterator: I, value: unknown, caller0?: Location): Option<F>;
-	"maxBy"?(iterator: I, value: unknown, caller0?: Location): Option<F>;
-	"minBy"?(iterator: I, value: unknown, caller0?: Location): Option<F>;
-	"nthBack"?(iterator: I, index: number | bigint, caller0?: Location): Option<F>;
-	"findMap"?<Mapped>(iterator: I, value: unknown, caller0?: Location): Option<Mapped>;
+	"any"?(iterator: I, value: unknown, caller0?: LocationType): boolean;
+	"all"?(iterator: I, value: unknown, caller0?: LocationType): boolean;
+	"find"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<F>;
+	"rfind"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<F>;
+	"position"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+	"rposition"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+	"forEach"?(iterator: I, value: unknown, caller0?: LocationType): undefined;
+	"reduce"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<F>;
+	"maxBy"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<F>;
+	"minBy"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<F>;
+	"nthBack"?(iterator: I, index: number | bigint, caller0?: LocationType): OptionType<F>;
+	"findMap"?<Mapped>(iterator: I, value: unknown, caller0?: LocationType): OptionType<Mapped>;
 } & {
 	readonly Item_drop?: ((value: F) => void) | undefined;
 }, dictionary5: {
 	readonly shape_0: <U>(dictionary1: {
-		"fmt"(value: U, formatter: Formatter): unknown;
+		"fmt"(value: U, formatter: FormatterType): unknown;
 	} & {
 		readonly trustedRandomAccess?: boolean | undefined;
 	}) => {
-		"fmt"(value: Applied<Associated0, [U]>, formatter: Formatter): unknown;
+		"fmt"(value: Applied<Associated0, [U]>, formatter: FormatterType): unknown;
 	} & {
 		readonly trustedRandomAccess?: boolean | undefined;
 	};
-}, drop0?: (value: I) => void, drop1?: (value: F) => void, drop2?: (value: S) => void): Option<RustString> {
-	const held: Option<F> = Iter.next(Iter.fromRecordHybrid(self[0], dictionary1));
+}, drop0?: (value: I) => void, drop1?: (value: F) => void, drop2?: (value: S) => void): OptionType<RustStringType> {
+	const held: OptionType<F> = Iter.next(Iter.fromRecordHybrid(self[0], dictionary1));
 	let s!: Remade<{
-		"call"(arg0: F, caller0?: Location, traitCaller?: Location): RustString;
+		"call"(arg0: F, caller0?: LocationType, traitCaller?: LocationType): RustStringType;
 	}["call"]>;
 	let live = true;
 	{
@@ -77,13 +77,13 @@ export function advance<
 		try {
 			const self2: Applied<Associated0, [number]> = self[2];
 			const make = (): Remade<{
-				"call"(arg0: F, caller0?: Location, traitCaller?: Location): RustString;
+				"call"(arg0: F, caller0?: LocationType, traitCaller?: LocationType): RustStringType;
 			}["call"]> => {
-				return Closure.remade((function_: F): RustString => {
+				return Closure.remade((function_: F): RustStringType => {
 					{
 						let unwound = false;
 						try {
-							let v!: RustString;
+							let v!: RustStringType;
 							let v2!: Arguments;
 							const args: [number, Applied<Associated0, [number]>] = [function_(panicSite0, Location.stdAt(stdSite0)), self2] satisfies [number, Applied<Associated0, [number]>];
 							const args2: Argument[] = [Fmt.arg(args[0], I32.Display.fmt), Fmt.arg(args[1], dictionary5.shape_0(U8.Debug).fmt)] satisfies Argument[];
@@ -131,7 +131,7 @@ export function advance<
 						}
 					}
 				}, (): Remade<{
-					"call"(arg0: F, caller0?: Location, traitCaller?: Location): RustString;
+					"call"(arg0: F, caller0?: LocationType, traitCaller?: LocationType): RustStringType;
 				}["call"]> => {
 					const made: [] = Tuple.Clone<[]>([], [], Location.stdAt(stdSite1)).clone([]);
 					return make();
@@ -158,18 +158,18 @@ export function advance<
 	return Option.map(held, s);
 }
 function offset(base: number, by: number): {
-	"call"(caller0?: Location, traitCaller?: Location): number;
+	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"] {
 	return closureOf$[crate]_18446(base, by);
 }
 function advanced<T>(value: T | Ref<T>, dictionary1: {
-	"advance"(arg0: T | Ref<T>): Option<RustString>;
-}, drop0?: (value: T) => void): Option<RustString> {
+	"advance"(arg0: T | Ref<T>): OptionType<RustStringType>;
+}, drop0?: (value: T) => void): OptionType<RustStringType> {
 	return dictionary1.advance(value);
 }
 function dropped<T>(value: T, dictionary1: {
-	"advance"(arg0: T | Ref<T>): Option<RustString>;
-}, drop0?: (value: T) => void): Option<RustString> {
+	"advance"(arg0: T | Ref<T>): OptionType<RustStringType>;
+}, drop0?: (value: T) => void): OptionType<RustStringType> {
 	{
 		let unwound = false;
 		try {
@@ -197,12 +197,12 @@ function dropped<T>(value: T, dictionary1: {
 }
 export function heldProjections(): undefined {
 	let packed: Packed<ArrayIter<{
-		"call"(caller0?: Location, traitCaller?: Location): number;
-	}["call"]>, Boxy, [RustString, number[]]> = {
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
+	}["call"]>, Boxy, [RustStringType, number[]]> = {
 		0: Vec.intoIter<{
-			"call"(caller0?: Location, traitCaller?: Location): number;
+			"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 		}["call"]>(Vec.made([offset(10, 1), offset(10, 2)] satisfies {
-			"call"(caller0?: Location, traitCaller?: Location): number;
+			"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 		}["call"][], {
 			size: 8,
 			align: 4,
@@ -221,21 +221,21 @@ export function heldProjections(): undefined {
 			name: "u8",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-		})] satisfies [RustString, number[]]
+		})] satisfies [RustStringType, number[]]
 	} satisfies Packed<ArrayIter<{
-		"call"(caller0?: Location, traitCaller?: Location): number;
-	}["call"]>, Boxy, [RustString, number[]]>;
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
+	}["call"]>, Boxy, [RustStringType, number[]]>;
 	let v!: Arguments;
-	const args: [Option<RustString>] = [advanced<Packed<ArrayIter<{
-		"call"(caller0?: Location, traitCaller?: Location): number;
-	}["call"]>, Boxy, [RustString, number[]]>>(packed, impl1({
+	const args: [OptionType<RustStringType>] = [advanced<Packed<ArrayIter<{
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
+	}["call"]>, Boxy, [RustStringType, number[]]>>(packed, impl1({
 		next: (iterator: ArrayIter<{
-			"call"(caller0?: Location, traitCaller?: Location): number;
+			"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 		}["call"]>) => {
 			return Iter.next(iterator);
 		},
 		sizeHint: (iterator: ArrayIter<{
-			"call"(caller0?: Location, traitCaller?: Location): number;
+			"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 		}["call"]>) => {
 			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed) => {
 				return IntegerCrossing.wideHybrid(crossed);
@@ -245,7 +245,7 @@ export function heldProjections(): undefined {
 				});
 			});
 		}
-	}, impl0))] satisfies [Option<RustString>];
+	}, impl0))] satisfies [OptionType<RustStringType>];
 	const args2: Argument[] = [Fmt.arg(args[0], Option.Debug(RustString.Debug).fmt)] satisfies Argument[];
 	v = Fmt.compose(["", "\n"], args2, [{
 		arg: 0,
@@ -260,16 +260,16 @@ export function heldProjections(): undefined {
 	}]);
 	print(v);
 	let v2!: Arguments;
-	const args3: [Option<RustString>, Option<RustString>] = [advanced<Packed<ArrayIter<{
-		"call"(caller0?: Location, traitCaller?: Location): number;
-	}["call"]>, Boxy, [RustString, number[]]>>(packed, impl1({
+	const args3: [OptionType<RustStringType>, OptionType<RustStringType>] = [advanced<Packed<ArrayIter<{
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
+	}["call"]>, Boxy, [RustStringType, number[]]>>(packed, impl1({
 		next: (iterator: ArrayIter<{
-			"call"(caller0?: Location, traitCaller?: Location): number;
+			"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 		}["call"]>) => {
 			return Iter.next(iterator);
 		},
 		sizeHint: (iterator: ArrayIter<{
-			"call"(caller0?: Location, traitCaller?: Location): number;
+			"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 		}["call"]>) => {
 			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed4) => {
 				return IntegerCrossing.wideHybrid(crossed4);
@@ -280,17 +280,17 @@ export function heldProjections(): undefined {
 			});
 		}
 	}, impl0)), advance<ArrayIter<{
-		"call"(caller0?: Location, traitCaller?: Location): number;
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>, {
-		"call"(caller0?: Location, traitCaller?: Location): number;
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"], Boxy, impl0_Shape>(packed, {
 		next: (iterator: ArrayIter<{
-			"call"(caller0?: Location, traitCaller?: Location): number;
+			"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 		}["call"]>) => {
 			return Iter.next(iterator);
 		},
 		sizeHint: (iterator: ArrayIter<{
-			"call"(caller0?: Location, traitCaller?: Location): number;
+			"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 		}["call"]>) => {
 			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed7) => {
 				return IntegerCrossing.wideHybrid(crossed7);
@@ -300,7 +300,7 @@ export function heldProjections(): undefined {
 				});
 			});
 		}
-	}, impl0)] satisfies [Option<RustString>, Option<RustString>];
+	}, impl0)] satisfies [OptionType<RustStringType>, OptionType<RustStringType>];
 	const args4: Argument[] = [Fmt.arg(args3[0], Option.Debug(RustString.Debug).fmt), Fmt.arg(args3[1], Option.Debug(RustString.Debug).fmt)] satisfies Argument[];
 	v2 = Fmt.compose([
 		"",
@@ -329,12 +329,12 @@ export function heldProjections(): undefined {
 	}]);
 	print(v2);
 	const moved: Packed<ArrayIter<{
-		"call"(caller0?: Location, traitCaller?: Location): number;
-	}["call"]>, Boxy, [RustString, number[]]> = {
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
+	}["call"]>, Boxy, [RustStringType, number[]]> = {
 		0: Vec.intoIter<{
-			"call"(caller0?: Location, traitCaller?: Location): number;
+			"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 		}["call"]>(Vec.made([offset(20, 3)] satisfies {
-			"call"(caller0?: Location, traitCaller?: Location): number;
+			"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 		}["call"][], {
 			size: 8,
 			align: 4,
@@ -353,21 +353,21 @@ export function heldProjections(): undefined {
 			name: "u8",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-		})] satisfies [RustString, number[]]
+		})] satisfies [RustStringType, number[]]
 	} satisfies Packed<ArrayIter<{
-		"call"(caller0?: Location, traitCaller?: Location): number;
-	}["call"]>, Boxy, [RustString, number[]]>;
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
+	}["call"]>, Boxy, [RustStringType, number[]]>;
 	let v3!: Arguments;
-	const args5: [Option<RustString>] = [dropped<Packed<ArrayIter<{
-		"call"(caller0?: Location, traitCaller?: Location): number;
-	}["call"]>, Boxy, [RustString, number[]]>>(moved, impl1({
+	const args5: [OptionType<RustStringType>] = [dropped<Packed<ArrayIter<{
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
+	}["call"]>, Boxy, [RustStringType, number[]]>>(moved, impl1({
 		next: (iterator: ArrayIter<{
-			"call"(caller0?: Location, traitCaller?: Location): number;
+			"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 		}["call"]>) => {
 			return Iter.next(iterator);
 		},
 		sizeHint: (iterator: ArrayIter<{
-			"call"(caller0?: Location, traitCaller?: Location): number;
+			"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 		}["call"]>) => {
 			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed10) => {
 				return IntegerCrossing.wideHybrid(crossed10);
@@ -377,7 +377,7 @@ export function heldProjections(): undefined {
 				});
 			});
 		}
-	}, impl0))] satisfies [Option<RustString>];
+	}, impl0))] satisfies [OptionType<RustStringType>];
 	const args6: Argument[] = [Fmt.arg(args5[0], Option.Debug(RustString.Debug).fmt)] satisfies Argument[];
 	v3 = Fmt.compose(["", "\n"], args6, [{
 		arg: 0,
@@ -394,63 +394,67 @@ export function heldProjections(): undefined {
 	return;
 }
 export interface impl0_Shape extends TypeLambda {
-	readonly target: [RustString, this["arguments"][0][]];
+	readonly target: [RustStringType, this["arguments"][0][]];
 }
 export const impl0 = { shape_0: <U>(dictionary1: {
-	"fmt"(value: U, formatter: Formatter): unknown;
+	"fmt"(value: U, formatter: FormatterType): unknown;
 } & {
 	readonly trustedRandomAccess?: boolean | undefined;
-}) => {
-	return Tuple.Debug<[RustString, U[]]>([RustString.Debug, Vec.Debug(dictionary1)]);
+}): {
+	"fmt"(value: [RustStringType, U[]], formatter: FormatterType): unknown;
+} & {
+	readonly trustedRandomAccess?: boolean | undefined;
+} => {
+	return Tuple.Debug<[RustStringType, U[]]>([RustString.Debug, Vec.Debug(dictionary1)]);
 } };
 export function impl1<
 	I,
 	F extends {
-		"call"(caller0?: Location, traitCaller?: Location): number;
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"],
 	S,
 	Associated0 extends TypeLambda = TypeLambda
 >(dictionary1: {
-	readonly next: (iterator: I, caller0?: Location) => Option<F>;
-	readonly sizeHint?: ((iterator: I, caller0?: Location) => [number | bigint, Option<number | bigint>]) | undefined;
-	readonly count?: ((iterator: I, caller0?: Location) => number | bigint) | undefined;
-	readonly last?: ((iterator: I, caller0?: Location) => Option<F>) | undefined;
-	readonly nth?: ((iterator: I, index: number | bigint, caller0?: Location) => Option<F>) | undefined;
+	readonly next: (iterator: I, caller0?: LocationType) => OptionType<F>;
+	readonly sizeHint?: ((iterator: I, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
+	readonly count?: ((iterator: I, caller0?: LocationType) => number | bigint) | undefined;
+	readonly last?: ((iterator: I, caller0?: LocationType) => OptionType<F>) | undefined;
+	readonly nth?: ((iterator: I, index: number | bigint, caller0?: LocationType) => OptionType<F>) | undefined;
 	"fold"?<Folded>(iterator: I, initial: Folded, folder: (accumulated: Folded, value: F) => Folded): Folded;
-	"any"?(iterator: I, value: unknown, caller0?: Location): boolean;
-	"all"?(iterator: I, value: unknown, caller0?: Location): boolean;
-	"find"?(iterator: I, value: unknown, caller0?: Location): Option<F>;
-	"rfind"?(iterator: I, value: unknown, caller0?: Location): Option<F>;
-	"position"?(iterator: I, value: unknown, caller0?: Location): Option<number | bigint>;
-	"rposition"?(iterator: I, value: unknown, caller0?: Location): Option<number | bigint>;
-	"forEach"?(iterator: I, value: unknown, caller0?: Location): undefined;
-	"reduce"?(iterator: I, value: unknown, caller0?: Location): Option<F>;
-	"maxBy"?(iterator: I, value: unknown, caller0?: Location): Option<F>;
-	"minBy"?(iterator: I, value: unknown, caller0?: Location): Option<F>;
-	"nthBack"?(iterator: I, index: number | bigint, caller0?: Location): Option<F>;
-	"findMap"?<Mapped>(iterator: I, value: unknown, caller0?: Location): Option<Mapped>;
+	"any"?(iterator: I, value: unknown, caller0?: LocationType): boolean;
+	"all"?(iterator: I, value: unknown, caller0?: LocationType): boolean;
+	"find"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<F>;
+	"rfind"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<F>;
+	"position"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+	"rposition"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+	"forEach"?(iterator: I, value: unknown, caller0?: LocationType): undefined;
+	"reduce"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<F>;
+	"maxBy"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<F>;
+	"minBy"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<F>;
+	"nthBack"?(iterator: I, index: number | bigint, caller0?: LocationType): OptionType<F>;
+	"findMap"?<Mapped>(iterator: I, value: unknown, caller0?: LocationType): OptionType<Mapped>;
 } & {
 	readonly Item_drop?: ((value: F) => void) | undefined;
 }, dictionary5: {
 	readonly shape_0: <U>(dictionary1: {
-		"fmt"(value: U, formatter: Formatter): unknown;
+		"fmt"(value: U, formatter: FormatterType): unknown;
 	} & {
 		readonly trustedRandomAccess?: boolean | undefined;
 	}) => {
-		"fmt"(value: Applied<Associated0, [U]>, formatter: Formatter): unknown;
+		"fmt"(value: Applied<Associated0, [U]>, formatter: FormatterType): unknown;
 	} & {
 		readonly trustedRandomAccess?: boolean | undefined;
 	};
 }, drop0?: (value: I) => void, drop1?: (value: F) => void, drop2?: (value: S) => void): {
-	"advance"(arg0: Packed<I, S, Applied<Associated0, [number]>> | Ref<Packed<I, S, Applied<Associated0, [number]>>>): Option<RustString>;
+	"advance"(arg0: Packed<I, S, Applied<Associated0, [number]>> | Ref<Packed<I, S, Applied<Associated0, [number]>>>): OptionType<RustStringType>;
 } {
-	const record = { advance: (arg0: Packed<I, S, Applied<Associated0, [number]>> | Ref<Packed<I, S, Applied<Associated0, [number]>>>) => {
+	const record = { advance: (arg0: Packed<I, S, Applied<Associated0, [number]>> | Ref<Packed<I, S, Applied<Associated0, [number]>>>): OptionType<RustStringType> => {
 		return advance(deref(arg0), dictionary1, dictionary5, drop0, drop1, drop2);
 	} };
 	return record;
 }
 const closureOf$[crate]_18446 = (base2: number, by2: number): {
-	"call"(caller0?: Location, traitCaller?: Location): number;
+	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"] => {
 	const base3: number = base2;
 	const by3: number = by2;

@@ -1,5 +1,5 @@
 import type { Cow } from "../borrow/cow.ts";
-import type { Result } from "../result/index.ts";
+import type { Result } from "../result/result.ts";
 import { err, ok } from "../result/result.ts";
 import { FromUtf8Error, fromUtf8 as primitiveFromUtf8, fromUtf8Str } from "../str/utf8-error.ts";
 import { textLength, utf8Bytes } from "../str/utf8.ts";

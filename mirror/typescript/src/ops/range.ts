@@ -1,6 +1,6 @@
 import type { Formatter } from "../fmt/fmt.ts";
 import type { Hasher } from "../hash/hash.ts";
-import type { Option } from "../option/index.ts";
+import type { Option } from "../option/option.ts";
 import { some } from "../option/option.ts";
 import { LITERAL, panic } from "../lang/panic.ts";
 import { stdAt } from "../lang/std-site.ts";
@@ -28,14 +28,6 @@ import {
   proceed,
   USIZE_MAX,
 } from "../iter/iter.ts";
-import type {
-  Range,
-  RangeFrom,
-  RangeFull,
-  RangeInclusive,
-  RangeTo,
-  RangeToInclusive,
-} from "./index.ts";
 import { writeStrFormatter } from "../fmt/fmt.ts";
 import { writeU8 as writeU8Hasher } from "../hash/hash.ts";
 import { lessOrEqual, lessThan } from "../cmp/cmp.ts";
@@ -50,6 +42,8 @@ import {
   numberStep,
   type Step,
 } from "../iter/step.ts";
+
+import type { Range, RangeFrom, RangeFull, RangeInclusive, RangeTo, RangeToInclusive } from "./range-types.ts";
 
 export type RangeValue = number | bigint;
 

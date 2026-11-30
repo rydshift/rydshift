@@ -18,9 +18,9 @@ import {
 	REF_EQ_VALUE,
 } from "../lang/std-locations.ts";
 import type { Clone, Debug, Default, PartialEq } from "../lang/traits.ts";
-import type { Option } from "../option/index.ts";
+import type { Option } from "../option/option.ts";
 import { some } from "../option/option.ts";
-import type { Result } from "../result/index.ts";
+import type { Result } from "../result/result.ts";
 import { err, ok } from "../result/result.ts";
 
 /** What a once cell holds: nothing yet, or its value. */

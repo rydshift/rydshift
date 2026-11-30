@@ -3,7 +3,7 @@
 // `&mut`'s of what it reaches, and no hint of any other. `Bytes::size_hint` is the reader's.
 import { checkedAdd, USIZE_MAX } from "../../iter/iter.ts";
 import type { Ref } from "../../lang/ref.ts";
-import type { Option } from "../../option/index.ts";
+import type { Option } from "../../option/option.ts";
 import { some } from "../../option/option.ts";
 import { length, type Slice } from "../../vec/indexing.ts";
 import type { BufReader } from "../buffered/reader.ts";

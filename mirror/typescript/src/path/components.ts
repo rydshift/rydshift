@@ -3,10 +3,10 @@
 // path, then the components between separators, empty ones and `.` normalized away. Its window
 // of the bytes narrows as each end yields, as Rust's slice does.
 
-import type { Ordering } from "../cmp/index.ts";
+import type { Ordering } from "../cmp/cmp.ts";
 import { type DoubleEndedIter, Iter } from "../iter/iter.ts";
 import { panic } from "../lang/panic.ts";
-import type { Option } from "../option/index.ts";
+import type { Option } from "../option/option.ts";
 import { compareBytes, equalBytes, type OsBytes } from "./os-str.ts";
 
 /** `path::Prefix`, a Windows path's start, which no Unix path has, but a program may make. */

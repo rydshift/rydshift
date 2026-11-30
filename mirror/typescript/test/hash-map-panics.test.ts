@@ -1,11 +1,11 @@
 import { describe, expect, it, vi } from "vitest";
 import type { Default, Hash, PartialEq } from "../src/lang/traits.ts";
-import type { Option } from "../src/option/index.ts";
+import type { OptionType } from "../src/option/index.ts";
 import { some } from "../src/option/option.ts";
 import { panic, RustPanic } from "../src/lang/panic.ts";
 import { Iter, isDoubleEnded } from "../src/iter/iter.ts";
 import { fromRecord } from "../src/iter/sources.ts";
-import { HashMap } from "../src/index.ts";
+import { HashMap, type HashMapType } from "../src/index.ts";
 import { capacity, drain, insert, iter, len, newHashMap, withHasher } from "../src/collections/hash-map/hash-map.ts";
 import { extend } from "../src/collections/hash-map/extend.ts";
 import {
@@ -61,12 +61,12 @@ function aborting(run: () => void): undefined {
 }
 
 /** A map whose hasher a program sees, which keeps its entries where Rust's table does. */
-function probedMap(): HashMap<number, string, BuildHasherDefault> {
+function probedMap(): HashMapType<number, string, BuildHasherDefault> {
   return withHasher<number, string, BuildHasherDefault>(newBuildHasherDefault(),NumberHash, NumberEq, BuildHasherBuildHasherDefault(newDefaultHasher), undefined, WIDE);
 }
 
 /** Drains `map` of four entries, the drop of the second panicking: the map is left no buckets. */
-function forsakenBy<S>(map: HashMap<number, string, S>): undefined {
+function forsakenBy<S>(map: HashMapType<number, string, S>): undefined {
   for (const key of [1, 2, 3, 4]) insert(map, key, String(key));
   const order = Array.from(iter(map), ([key]) => key);
   const dropped: number[] = [];
@@ -89,12 +89,12 @@ class Folding extends Iter<[number, string]> {
   constructor(readonly log: string[], readonly left: [number, string][]) {
     super();
   }
-  next(): Option<[number, string]> {
+  next(): OptionType<[number, string]> {
     this.log.push("next");
     const entry = this.left.shift();
     return entry === undefined ? null : some(entry);
   }
-  override sizeHint(): [number, Option<number>] {
+  override sizeHint(): [number, OptionType<number>] {
     return [this.left.length, some(this.left.length)];
   }
   override fold<A>(initial: A, folder: (accumulated: A, value: [number, string]) => A): A {
@@ -110,11 +110,11 @@ class Keys extends Iter<number> {
   constructor(readonly source: Folding) {
     super();
   }
-  next(): Option<number> {
+  next(): OptionType<number> {
     const entry = this.source.next();
     return entry === null ? null : some(entry[0]);
   }
-  override sizeHint(): [number, Option<number>] {
+  override sizeHint(): [number, OptionType<number>] {
     return this.source.sizeHint();
   }
   override fold<A>(initial: A, folder: (accumulated: A, value: number) => A): A {

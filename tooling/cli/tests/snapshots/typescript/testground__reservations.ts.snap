@@ -1,16 +1,16 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
 import { U8, U64, Usize, IntegerCrossing, Bool, Str, RustString, Fmt, print, TryReserveError, Vec, panicLiteral, Result, Unit, ref, Discriminant, HashMap, HashSet, VecDeque, BinaryHeap, Location } from "@rydshift/mirror";
-import type { Arguments, Argument, Ref, RandomState } from "@rydshift/mirror";
+import type { TryReserveErrorType, ResultType, Arguments, Argument, Ref, HashMapType, HashSetType, VecDequeType, BinaryHeapType, RustStringType, RandomStateType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/testground/src/reservations.rs", 21, 53);
 const panicSite1 = Location.at("tooling/testground/src/reservations.rs", 25, 56);
 const panicSite2 = Location.at("tooling/testground/src/reservations.rs", 40, 59);
 const panicSite3 = Location.at("tooling/testground/src/reservations.rs", 48, 17);
 const panicSite4 = Location.at("tooling/testground/src/reservations.rs", 54, 24);
 const panicSite5 = Location.at("tooling/testground/src/reservations.rs", 59, 57);
-function report(label: string, result: Result<undefined, TryReserveError>): undefined {
+function report(label: string, result: ResultType<undefined, TryReserveErrorType>): undefined {
 	let matched: boolean = false;
 	if (!matched && true && result.ok) {
 		matched = true;
@@ -31,11 +31,11 @@ function report(label: string, result: Result<undefined, TryReserveError>): unde
 		print(v);
 		return;
 	}
-	let error!: TryReserveError;
+	let error!: TryReserveErrorType;
 	if (!matched && true && !result.ok && (error = result.error, true)) {
 		matched = true;
 		let v2!: Arguments;
-		const args3: [string, TryReserveError] = [label, error] satisfies [string, TryReserveError];
+		const args3: [string, TryReserveErrorType] = [label, error] satisfies [string, TryReserveErrorType];
 		const args4: Argument[] = [
 			Fmt.arg(args3[0], Str.Display.fmt),
 			Fmt.arg(args3[1], TryReserveError.Display.fmt),
@@ -151,23 +151,23 @@ export function main(): undefined {
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}));
-	let text: RustString = RustString.from("ab");
+	let text: RustStringType = RustString.from("ab");
 	report("string", RustString.tryReserve(ref(() => {
 		return text;
-	}, (value: RustString) => {
+	}, (value: RustStringType) => {
 		text = value;
 	}), 5));
 	report("string huge", RustString.tryReserve(ref(() => {
 		return text;
-	}, (value2: RustString) => {
+	}, (value2: RustStringType) => {
 		text = value2;
 	}), 18446744073709551615n));
 	report("string exact huge", RustString.tryReserveExact(ref(() => {
 		return text;
-	}, (value3: RustString) => {
+	}, (value3: RustStringType) => {
 		text = value3;
 	}), Usize.sub(18446744073709551615n, 1, panicSite1)));
-	let deque: VecDeque<number> = VecDeque.new({
+	let deque: VecDequeType<number> = VecDeque.new({
 		size: 1,
 		align: 1,
 		copy: true,
@@ -175,7 +175,7 @@ export function main(): undefined {
 		name: "u8",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	}) satisfies VecDeque<number>;
+	}) satisfies VecDequeType<number>;
 	report("deque", VecDeque.tryReserve(deque, 4, {
 		size: 1,
 		align: 1,
@@ -194,7 +194,7 @@ export function main(): undefined {
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}));
-	let map: HashMap<number, number, RandomState> = HashMap.new(U8.Hash, {
+	let map: HashMapType<number, number, RandomStateType> = HashMap.new(U8.Hash, {
 		...U8.PartialEq,
 		isEq: true
 	}, {
@@ -205,10 +205,10 @@ export function main(): undefined {
 		name: "(u8, u8)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	}, HashMap.WIDE) satisfies HashMap<number, number, RandomState>;
+	}, HashMap.WIDE) satisfies HashMapType<number, number, RandomStateType>;
 	report("map", HashMap.tryReserve(map, 4));
 	report("map huge", HashMap.tryReserve(map, 18446744073709551615n));
-	let set: HashSet<number, RandomState> = HashSet.new(U8.Hash, {
+	let set: HashSetType<number, RandomStateType> = HashSet.new(U8.Hash, {
 		...U8.PartialEq,
 		isEq: true
 	}, {
@@ -219,9 +219,9 @@ export function main(): undefined {
 		name: "u8",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	}, HashMap.WIDE) satisfies HashSet<number, RandomState>;
+	}, HashMap.WIDE) satisfies HashSetType<number, RandomStateType>;
 	report("set huge", HashSet.tryReserve(set, 18446744073709551615n));
-	let heap: BinaryHeap<number> = BinaryHeap.new(U8.PartialOrd, {
+	let heap: BinaryHeapType<number> = BinaryHeap.new(U8.PartialOrd, {
 		size: 1,
 		align: 1,
 		copy: true,
@@ -229,7 +229,7 @@ export function main(): undefined {
 		name: "u8",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	}) satisfies BinaryHeap<number>;
+	}) satisfies BinaryHeapType<number>;
 	report("heap", BinaryHeap.tryReserve(heap, 3, {
 		size: 1,
 		align: 1,
@@ -267,7 +267,7 @@ export function main(): undefined {
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}));
-	const error: TryReserveError = Result.unwrapErr(Vec.tryReserve(Vec.made(Vec.new(), {
+	const error: TryReserveErrorType = Result.unwrapErr(Vec.tryReserve(Vec.made(Vec.new(), {
 		size: 8,
 		align: 8,
 		copy: true,
@@ -284,7 +284,7 @@ export function main(): undefined {
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}), Unit.Debug, panicSite2);
-	const cloned: TryReserveError = TryReserveError.Clone.clone(error);
+	const cloned: TryReserveErrorType = TryReserveError.Clone.clone(error);
 	let v2!: Arguments;
 	const args3: [boolean] = [{
 		...TryReserveError.PartialEq,
@@ -306,7 +306,7 @@ export function main(): undefined {
 	return;
 }
 export function panicCaseMapReserveOverflow(): undefined {
-	let map: HashMap<bigint, bigint, RandomState> = HashMap.new(U64.Hash, {
+	let map: HashMapType<bigint, bigint, RandomStateType> = HashMap.new(U64.Hash, {
 		...U64.PartialEq,
 		isEq: true
 	}, {
@@ -317,22 +317,22 @@ export function panicCaseMapReserveOverflow(): undefined {
 		name: "(u64, u64)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	}, HashMap.WIDE) satisfies HashMap<bigint, bigint, RandomState>;
+	}, HashMap.WIDE) satisfies HashMapType<bigint, bigint, RandomStateType>;
 	HashMap.reserve(map, Usize.div(18446744073709551615n, 4, panicSite3));
 	return;
 }
 export function panicCaseStringReserveOverflow(): undefined {
-	let text: RustString = RustString.new();
-	const string_: Ref<RustString> = ref(() => {
+	let text: RustStringType = RustString.new();
+	const string_: Ref<RustStringType> = ref(() => {
 		return text;
-	}, (value: RustString) => {
+	}, (value: RustStringType) => {
 		text = value;
 	});
 	string_.v = RustString.reserveExact(string_.v, Usize.sub(18446744073709551615n, 1, panicSite4));
 	return;
 }
 export function panicCaseMapWithCapacityOverflow(): undefined {
-	const map: HashMap<bigint, bigint, RandomState> = HashMap.withCapacity(Usize.div(18446744073709551615n, 9, panicSite5), U64.Hash, {
+	const map: HashMapType<bigint, bigint, RandomStateType> = HashMap.withCapacity(Usize.div(18446744073709551615n, 9, panicSite5), U64.Hash, {
 		...U64.PartialEq,
 		isEq: true
 	}, {

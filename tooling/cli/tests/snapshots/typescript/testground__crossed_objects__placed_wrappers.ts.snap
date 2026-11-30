@@ -3,7 +3,7 @@ source: tooling/cli/tests/generated.rs
 ---
 import "../testground.std-locations.ts";
 import { Isize, U8, IntegerCrossing, Fmt, Closure, print, Island, Vec, some, unwrapSome, unwinding, Option, Tuple, ref, RangeFull, Discriminant, LinkedList, BinaryHeap, Reverse, Iter, Layouts, Location, Cow } from "@rydshift/mirror";
-import type { Arguments, Argument, Ref, OrderingType, SliceMut, SortLayout, ArrayIter, MapIter } from "@rydshift/mirror";
+import type { OptionType, Arguments, Argument, Ref, OrderingType, SliceMut, LinkedListType, BinaryHeapType, ReverseType, CowType, SortLayout, ArrayIter, MapIter, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/testground/src/crossed_objects/placed_wrappers.rs", 84, 38);
 const panicSite1 = Location.at("tooling/testground/src/crossed_objects/placed_wrappers.rs", 105, 30);
 const stdSite0 = Location.librarySite("library/core/src/ops/function.rs", 79, 5);
@@ -18,7 +18,7 @@ function dropGlue0<F>(value: Ranked<F>, drop0?: (value: F) => void): void {
 		}
 	}
 }
-function dropGlue1<F>(value: Option<Ranked<F>>, drop0?: (value: F) => void): void {
+function dropGlue1<F>(value: OptionType<Ranked<F>>, drop0?: (value: F) => void): void {
 	if (value !== null) {
 		dropGlue0(value, drop0);
 	}
@@ -31,7 +31,7 @@ function dropGlue2<F>(value: F[], drop0?: (value: F) => void): void {
 	});
 }
 function step(by: number): {
-	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"] {
 	return closureOf$[crate]_82004(by);
 }
@@ -42,15 +42,15 @@ type Ranked<F> = {
 export function eq<F>(self: Ranked<F>, other: Ranked<F>, drop0?: (value: F) => void): boolean {
 	return self.rank === other.rank;
 }
-export function partialCmp<F>(self: Ranked<F>, other: Ranked<F>, drop0?: (value: F) => void): Option<OrderingType> {
+export function partialCmp<F>(self: Ranked<F>, other: Ranked<F>, drop0?: (value: F) => void): OptionType<OrderingType> {
 	return some(cmp<F>(self, other, drop0));
 }
 export function cmp<F>(self: Ranked<F>, other: Ranked<F>, drop0?: (value: F) => void): OrderingType {
 	return U8.Ord.cmp(self.rank, other.rank);
 }
 function listed<F extends {
-	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
-}["call"]>(lists: LinkedList<F>[], function_: F, more: F, drop0?: (value: F) => void): undefined {
+	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+}["call"]>(lists: LinkedListType<F>[], function_: F, more: F, drop0?: (value: F) => void): undefined {
 	let live = true;
 	let live2 = true;
 	{
@@ -59,18 +59,18 @@ function listed<F extends {
 			{
 				let unwound = false;
 				try {
-					let first!: LinkedList<F>;
-					let patternValue: Option<LinkedList<F>> = Vec.first(lists);
+					let first!: LinkedListType<F>;
+					let patternValue: OptionType<LinkedListType<F>> = Vec.first(lists);
 					if (true && patternValue !== null && (first = patternValue, true)) {
-						const s: LinkedList<F> = first;
+						const s: LinkedListType<F> = first;
 						live = false;
 						LinkedList.pushFront(s, function_);
 					}
-					Vec.push(lists, LinkedList.new() satisfies LinkedList<F>);
-					let last!: LinkedList<F>;
-					let patternValue2: Option<LinkedList<F>> = Vec.last(lists);
+					Vec.push(lists, LinkedList.new() satisfies LinkedListType<F>);
+					let last!: LinkedListType<F>;
+					let patternValue2: OptionType<LinkedListType<F>> = Vec.last(lists);
 					if (true && patternValue2 !== null && (last = patternValue2, true)) {
-						const s2: LinkedList<F> = last;
+						const s2: LinkedListType<F> = last;
 						live2 = false;
 						LinkedList.pushBack(s2, more);
 						return;
@@ -117,8 +117,8 @@ function listed<F extends {
 	}
 }
 function heaped<F extends {
-	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
-}["call"]>(heaps: BinaryHeap<Ranked<F>>[], function_: F, more: F, layout0: SortLayout | undefined, drop0?: (value: F) => void): undefined {
+	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+}["call"]>(heaps: BinaryHeapType<Ranked<F>>[], function_: F, more: F, layout0: SortLayout | undefined, drop0?: (value: F) => void): undefined {
 	let live = true;
 	let live2 = true;
 	{
@@ -127,20 +127,20 @@ function heaped<F extends {
 			{
 				let unwound2 = false;
 				try {
-					let first!: BinaryHeap<Ranked<F>>;
-					let patternValue: Option<BinaryHeap<Ranked<F>>> = Vec.first(heaps);
+					let first!: BinaryHeapType<Ranked<F>>;
+					let patternValue: OptionType<BinaryHeapType<Ranked<F>>> = Vec.first(heaps);
 					if (true && patternValue !== null && (first = patternValue, true)) {
-						const s: BinaryHeap<Ranked<F>> = first;
+						const s: BinaryHeapType<Ranked<F>> = first;
 						live = false;
 						BinaryHeap.push(s, {
 							rank: 9,
 							run: function_
 						} satisfies Ranked<F>);
-						let tmp!: Option<Ranked<F>> | undefined;
+						let tmp!: OptionType<Ranked<F>> | undefined;
 						{
 							let unwound = false;
 							try {
-								const t: Option<Ranked<F>> = BinaryHeap.pop(first, (value: Ranked<F>): void => {
+								const t: OptionType<Ranked<F>> = BinaryHeap.pop(first, (value: Ranked<F>): void => {
 									dropGlue0(value, drop0);
 								});
 								tmp = t;
@@ -179,11 +179,11 @@ function heaped<F extends {
 							layout0,
 							">"
 						]
-					})) satisfies BinaryHeap<Ranked<F>>);
-					let last!: BinaryHeap<Ranked<F>>;
-					let patternValue2: Option<BinaryHeap<Ranked<F>>> = Vec.last(heaps);
+					})) satisfies BinaryHeapType<Ranked<F>>);
+					let last!: BinaryHeapType<Ranked<F>>;
+					let patternValue2: OptionType<BinaryHeapType<Ranked<F>>> = Vec.last(heaps);
 					if (true && patternValue2 !== null && (last = patternValue2, true)) {
-						const s2: BinaryHeap<Ranked<F>> = last;
+						const s2: BinaryHeapType<Ranked<F>> = last;
 						live2 = false;
 						BinaryHeap.push(s2, {
 							rank: 1,
@@ -233,8 +233,8 @@ function heaped<F extends {
 	}
 }
 function wrapped<F extends {
-	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
-}["call"]>(pairs: [Reverse<F[]>, F[]][], function_: F, more: F, drop0?: (value: F) => void): undefined {
+	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+}["call"]>(pairs: [ReverseType<F[]>, F[]][], function_: F, more: F, drop0?: (value: F) => void): undefined {
 	let live = true;
 	let live2 = true;
 	{
@@ -243,13 +243,13 @@ function wrapped<F extends {
 			{
 				let unwound = false;
 				try {
-					let reversed!: Ref<Reverse<F[]>>;
+					let reversed!: Ref<ReverseType<F[]>>;
 					let pinned!: F[];
-					let patternValue: Option<Ref<[Reverse<F[]>, F[]]>> = Vec.firstMut(pairs);
+					let patternValue: OptionType<Ref<[ReverseType<F[]>, F[]]>> = Vec.firstMut(pairs);
 					if (true && patternValue !== null && true && (reversed = ref(() => {
-						return unwrapSome<Ref<[Reverse<F[]>, F[]]>>(patternValue).v[0];
-					}, (value: Reverse<F[]>) => {
-						return unwrapSome<Ref<[Reverse<F[]>, F[]]>>(patternValue).v[0] = value;
+						return unwrapSome<Ref<[ReverseType<F[]>, F[]]>>(patternValue).v[0];
+					}, (value: ReverseType<F[]>) => {
+						return unwrapSome<Ref<[ReverseType<F[]>, F[]]>>(patternValue).v[0] = value;
 					}), true) && (pinned = patternValue.v[1], true)) {
 						const s: F[] = reversed.v[0];
 						live = false;
@@ -301,18 +301,18 @@ function wrapped<F extends {
 	}
 }
 function owned<F extends {
-	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
-}["call"]>(cows: Cow<F[] | SliceMut<F>, F[]>[], function_: F, dictionary2: {
-	readonly clone: (value: F, at?: Location) => F;
+	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+}["call"]>(cows: CowType<F[] | SliceMut<F>, F[]>[], function_: F, dictionary2: {
+	readonly clone: (value: F, at?: LocationType) => F;
 } & {
-	"cloneFrom"?(target: F | Ref<F>, source: F, at?: Location): undefined;
+	"cloneFrom"?(target: F | Ref<F>, source: F, at?: LocationType): undefined;
 }, layout0: SortLayout | undefined, drop0?: (value: F) => void): undefined {
 	let live = true;
 	{
 		let unwound = false;
 		try {
-			let first!: Cow<F[] | SliceMut<F>, F[]>;
-			let patternValue: Option<Cow<F[] | SliceMut<F>, F[]>> = Vec.first(cows);
+			let first!: CowType<F[] | SliceMut<F>, F[]>;
+			let patternValue: OptionType<CowType<F[] | SliceMut<F>, F[]>> = Vec.first(cows);
 			if (true && patternValue !== null && (first = patternValue, true)) {
 				Vec.push(Cow.toMut(first, {
 					toOwned: (value: F[] | SliceMut<F>) => {
@@ -326,14 +326,14 @@ function owned<F extends {
 					} }
 				}), dictionary2.clone(function_, panicSite0));
 			}
-			const s: Cow<F[] | SliceMut<F>, F[]>[] = cows;
-			const variant: Cow<F[] | SliceMut<F>, F[]> = {
+			const s: CowType<F[] | SliceMut<F>, F[]>[] = cows;
+			const variant: CowType<F[] | SliceMut<F>, F[]> = {
 				tag: "Owned",
 				0: Vec.made(Vec.new(), layout0) satisfies F[]
 			};
 			Vec.push(s, variant);
-			let last!: Cow<F[] | SliceMut<F>, F[]>;
-			let patternValue2: Option<Cow<F[] | SliceMut<F>, F[]>> = Vec.last(cows);
+			let last!: CowType<F[] | SliceMut<F>, F[]>;
+			let patternValue2: OptionType<CowType<F[] | SliceMut<F>, F[]>> = Vec.last(cows);
 			if (true && patternValue2 !== null && (last = patternValue2, true)) {
 				const s2: F[] = Cow.toMut(last, {
 					toOwned: (value: F[] | SliceMut<F>) => {
@@ -372,15 +372,15 @@ function owned<F extends {
 	}
 }
 function optional<F extends {
-	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
-}["call"]>(options: Option<F[]>[], function_: F, drop0?: (value: F) => void): undefined {
+	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+}["call"]>(options: OptionType<F[]>[], function_: F, drop0?: (value: F) => void): undefined {
 	let live = true;
 	{
 		let unwound = false;
 		try {
 			let first!: F[];
-			let patternValue: Option<Ref<Option<F[]>>> = Vec.firstMut(options);
-			if (true && patternValue !== null && true && unwrapSome<Ref<Option<F[]>>>(patternValue).v !== null && (first = unwrapSome<F[]>(unwrapSome<Ref<Option<F[]>>>(patternValue).v), true)) {
+			let patternValue: OptionType<Ref<OptionType<F[]>>> = Vec.firstMut(options);
+			if (true && patternValue !== null && true && unwrapSome<Ref<OptionType<F[]>>>(patternValue).v !== null && (first = unwrapSome<F[]>(unwrapSome<Ref<OptionType<F[]>>>(patternValue).v), true)) {
 				const s: F[] = first;
 				live = false;
 				Vec.push(s, function_);
@@ -409,28 +409,28 @@ function optional<F extends {
 }
 function applied<
 	F extends {
-		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"],
 	Parameter2
 >(functions: Parameter2, dictionary3: {
-	readonly next: (iterator: Parameter2, caller0?: Location) => Option<F>;
-	readonly sizeHint?: ((iterator: Parameter2, caller0?: Location) => [number | bigint, Option<number | bigint>]) | undefined;
-	readonly count?: ((iterator: Parameter2, caller0?: Location) => number | bigint) | undefined;
-	readonly last?: ((iterator: Parameter2, caller0?: Location) => Option<F>) | undefined;
-	readonly nth?: ((iterator: Parameter2, index: number | bigint, caller0?: Location) => Option<F>) | undefined;
+	readonly next: (iterator: Parameter2, caller0?: LocationType) => OptionType<F>;
+	readonly sizeHint?: ((iterator: Parameter2, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
+	readonly count?: ((iterator: Parameter2, caller0?: LocationType) => number | bigint) | undefined;
+	readonly last?: ((iterator: Parameter2, caller0?: LocationType) => OptionType<F>) | undefined;
+	readonly nth?: ((iterator: Parameter2, index: number | bigint, caller0?: LocationType) => OptionType<F>) | undefined;
 	"fold"?<Folded>(iterator: Parameter2, initial: Folded, folder: (accumulated: Folded, value: F) => Folded): Folded;
-	"any"?(iterator: Parameter2, value: unknown, caller0?: Location): boolean;
-	"all"?(iterator: Parameter2, value: unknown, caller0?: Location): boolean;
-	"find"?(iterator: Parameter2, value: unknown, caller0?: Location): Option<F>;
-	"rfind"?(iterator: Parameter2, value: unknown, caller0?: Location): Option<F>;
-	"position"?(iterator: Parameter2, value: unknown, caller0?: Location): Option<number | bigint>;
-	"rposition"?(iterator: Parameter2, value: unknown, caller0?: Location): Option<number | bigint>;
-	"forEach"?(iterator: Parameter2, value: unknown, caller0?: Location): undefined;
-	"reduce"?(iterator: Parameter2, value: unknown, caller0?: Location): Option<F>;
-	"maxBy"?(iterator: Parameter2, value: unknown, caller0?: Location): Option<F>;
-	"minBy"?(iterator: Parameter2, value: unknown, caller0?: Location): Option<F>;
-	"nthBack"?(iterator: Parameter2, index: number | bigint, caller0?: Location): Option<F>;
-	"findMap"?<Mapped>(iterator: Parameter2, value: unknown, caller0?: Location): Option<Mapped>;
+	"any"?(iterator: Parameter2, value: unknown, caller0?: LocationType): boolean;
+	"all"?(iterator: Parameter2, value: unknown, caller0?: LocationType): boolean;
+	"find"?(iterator: Parameter2, value: unknown, caller0?: LocationType): OptionType<F>;
+	"rfind"?(iterator: Parameter2, value: unknown, caller0?: LocationType): OptionType<F>;
+	"position"?(iterator: Parameter2, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+	"rposition"?(iterator: Parameter2, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+	"forEach"?(iterator: Parameter2, value: unknown, caller0?: LocationType): undefined;
+	"reduce"?(iterator: Parameter2, value: unknown, caller0?: LocationType): OptionType<F>;
+	"maxBy"?(iterator: Parameter2, value: unknown, caller0?: LocationType): OptionType<F>;
+	"minBy"?(iterator: Parameter2, value: unknown, caller0?: LocationType): OptionType<F>;
+	"nthBack"?(iterator: Parameter2, index: number | bigint, caller0?: LocationType): OptionType<F>;
+	"findMap"?<Mapped>(iterator: Parameter2, value: unknown, caller0?: LocationType): OptionType<Mapped>;
 } & {
 	readonly Item_drop?: ((value: F) => void) | undefined;
 }, drop0?: (value: F) => void, drop1?: (value: Parameter2) => void): number[] {
@@ -445,7 +445,7 @@ function applied<
 				live = false;
 				const held2: Parameter2 = functions;
 				let s2!: {
-					"call"(arg0: F, caller0?: Location, traitCaller?: Location): number;
+					"call"(arg0: F, caller0?: LocationType, traitCaller?: LocationType): number;
 				}["call"];
 				let live3 = true;
 				{
@@ -480,7 +480,7 @@ function applied<
 				live = false;
 				const held: Parameter2 = functions;
 				let s!: {
-					"call"(arg0: F, caller0?: Location, traitCaller?: Location): number;
+					"call"(arg0: F, caller0?: LocationType, traitCaller?: LocationType): number;
 				}["call"];
 				let live2 = true;
 				{
@@ -543,12 +543,12 @@ function applied<
 	}
 }
 export function placedWrappers(): undefined {
-	let lists: LinkedList<{
-		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	let lists: LinkedListType<{
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>[] = Vec.made([LinkedList.from([step(1)] satisfies {
-		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
-	}["call"][])] satisfies LinkedList<{
-		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+	}["call"][])] satisfies LinkedListType<{
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>[], {
 		size: 24,
 		align: 8,
@@ -559,23 +559,23 @@ export function placedWrappers(): undefined {
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	listed<{
-		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>(lists, step(2), step(3));
-	const lists2: number[][] = Iter.collectVec(Iter.map(Vec.iter(lists), (list: LinkedList<{
-		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	const lists2: number[][] = Iter.collectVec(Iter.map(Vec.iter(lists), (list: LinkedListType<{
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>): number[] => {
 		return applied<{
-			"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+			"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 		}["call"], ArrayIter<{
-			"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+			"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 		}["call"]>>(LinkedList.iter(list), {
 			next: (iterator: ArrayIter<{
-				"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+				"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 			}["call"]>) => {
 				return Iter.next(iterator);
 			},
 			sizeHint: (iterator: ArrayIter<{
-				"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+				"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 			}["call"]>) => {
 				return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed) => {
 					return IntegerCrossing.wideHybrid(crossed);
@@ -616,17 +616,17 @@ export function placedWrappers(): undefined {
 		debugHex: null
 	}]);
 	print(v);
-	let heaps: BinaryHeap<Ranked<{
-		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	let heaps: BinaryHeapType<Ranked<{
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>>[] = Vec.made([BinaryHeap.from([{
 		rank: 5,
 		run: step(10)
 	} satisfies Ranked<{
-		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>] satisfies Ranked<{
-		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>[], impl2<{
-		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>(), {
 		size: 2,
 		align: 1,
@@ -635,8 +635,8 @@ export function placedWrappers(): undefined {
 		name: "testground::crossed_objects::placed_wrappers::Ranked<testground::crossed_objects::placed_wrappers::step::{{closure}}>",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	})] satisfies BinaryHeap<Ranked<{
-		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	})] satisfies BinaryHeapType<Ranked<{
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>>[], {
 		size: 24,
 		align: 8,
@@ -653,7 +653,7 @@ export function placedWrappers(): undefined {
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	heaped<{
-		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>(heaps, step(11), step(12), {
 		size: 1,
 		align: 1,
@@ -663,11 +663,11 @@ export function placedWrappers(): undefined {
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
-	const heaps2: [number, number][][] = Iter.collectVec(Iter.map(Vec.iter(heaps), (heap: BinaryHeap<Ranked<{
-		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	const heaps2: [number, number][][] = Iter.collectVec(Iter.map(Vec.iter(heaps), (heap: BinaryHeapType<Ranked<{
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>>): [number, number][] => {
 		return Iter.collectVec(Iter.map(BinaryHeap.iter(heap), (ranked: Ranked<{
-			"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+			"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 		}["call"]>): [number, number] => {
 			return [ranked.rank, ranked.run(1, panicSite3, Location.stdAt(stdSite0))] satisfies [number, number];
 		}), void 0, {
@@ -709,12 +709,12 @@ export function placedWrappers(): undefined {
 		debugHex: null
 	}]);
 	print(v2);
-	let pairs: [Reverse<{
-		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	let pairs: [ReverseType<{
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"][]>, {
-		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"][]][] = Vec.made([[Reverse.new(Vec.made([step(20)] satisfies {
-		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"][], {
 		size: 1,
 		align: 1,
@@ -724,7 +724,7 @@ export function placedWrappers(): undefined {
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	})), Vec.made([step(21)] satisfies {
-		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"][], {
 		size: 1,
 		align: 1,
@@ -733,14 +733,14 @@ export function placedWrappers(): undefined {
 		name: "testground::crossed_objects::placed_wrappers::step::{{closure}}",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	})] satisfies [Reverse<{
-		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	})] satisfies [ReverseType<{
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"][]>, {
-		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
-	}["call"][]]] satisfies [Reverse<{
-		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+	}["call"][]]] satisfies [ReverseType<{
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"][]>, {
-		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"][]][], {
 		size: 32,
 		align: 8,
@@ -757,33 +757,33 @@ export function placedWrappers(): undefined {
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	wrapped<{
-		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>(pairs, step(22), step(23));
-	const pairs2: [number[], number[]][] = Iter.collectVec(Iter.map(Vec.iter(pairs), (parameter: [Reverse<{
-		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	const pairs2: [number[], number[]][] = Iter.collectVec(Iter.map(Vec.iter(pairs), (parameter: [ReverseType<{
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"][]>, {
-		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"][]]): [number[], number[]] => {
-		let reversed!: Reverse<{
-			"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		let reversed!: ReverseType<{
+			"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 		}["call"][]>;
 		let pinned!: {
-			"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+			"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 		}["call"][];
 		const patternValue = parameter;
 		true && (reversed = patternValue[0], true) && (pinned = patternValue[1], true);
 		return [applied<{
-			"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+			"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 		}["call"], ArrayIter<{
-			"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+			"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 		}["call"]>>(Vec.iter(reversed[0]), {
 			next: (iterator: ArrayIter<{
-				"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+				"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 			}["call"]>) => {
 				return Iter.next(iterator);
 			},
 			sizeHint: (iterator: ArrayIter<{
-				"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+				"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 			}["call"]>) => {
 				return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed4) => {
 					return IntegerCrossing.wideHybrid(crossed4);
@@ -794,17 +794,17 @@ export function placedWrappers(): undefined {
 				});
 			}
 		}), applied<{
-			"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+			"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 		}["call"], ArrayIter<{
-			"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+			"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 		}["call"]>>(Vec.iter(pinned), {
 			next: (iterator: ArrayIter<{
-				"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+				"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 			}["call"]>) => {
 				return Iter.next(iterator);
 			},
 			sizeHint: (iterator: ArrayIter<{
-				"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+				"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 			}["call"]>) => {
 				return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed7) => {
 					return IntegerCrossing.wideHybrid(crossed7);
@@ -846,33 +846,33 @@ export function placedWrappers(): undefined {
 	}]);
 	print(v3);
 	const first: {
-		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"][] = [step(30)] satisfies {
-		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"][];
 	const s: unknown = Vec.new() satisfies unknown;
-	const variant: Cow<{
-		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	const variant: CowType<{
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"][] | SliceMut<{
-		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>, {
-		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"][]> = {
 		tag: "Borrowed",
 		0: Vec.indexRange(first, RangeFull.new(), panicSite4)
 	};
-	let cows: Cow<{
-		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	let cows: CowType<{
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"][] | SliceMut<{
-		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>, {
-		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
-	}["call"][]>[] = Vec.made([variant] satisfies Cow<{
-		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+	}["call"][]>[] = Vec.made([variant] satisfies CowType<{
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"][] | SliceMut<{
-		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>, {
-		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"][]>[], {
 		size: 24,
 		align: 8,
@@ -895,9 +895,9 @@ export function placedWrappers(): undefined {
 		}], Isize.Debug, Isize.Hash)
 	});
 	owned<{
-		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>(cows, step(31), Closure.cloneShared<{
-		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>(), {
 		size: 1,
 		align: 1,
@@ -907,40 +907,40 @@ export function placedWrappers(): undefined {
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
-	const cows2: number[][] = Iter.collectVec(Iter.map(Vec.iter(cows), (cow: Cow<{
-		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	const cows2: number[][] = Iter.collectVec(Iter.map(Vec.iter(cows), (cow: CowType<{
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"][] | SliceMut<{
-		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>, {
-		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"][]>): number[] => {
 		return applied<{
-			"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+			"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 		}["call"], ArrayIter<{
-			"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+			"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 		}["call"]>>(Vec.iter(Cow.deref(cow, {
 			toOwned: (value: {
-				"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+				"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 			}["call"][] | SliceMut<{
-				"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+				"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 			}["call"]>) => {
 				return Vec.toVec(value, Closure.cloneShared<{
-					"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+					"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 				}["call"]>());
 			},
 			owned_0: { borrow: (value: {
-				"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+				"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 			}["call"][]) => {
 				return value;
 			} }
 		})), {
 			next: (iterator: ArrayIter<{
-				"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+				"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 			}["call"]>) => {
 				return Iter.next(iterator);
 			},
 			sizeHint: (iterator: ArrayIter<{
-				"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+				"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 			}["call"]>) => {
 				return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed10) => {
 					return IntegerCrossing.wideHybrid(crossed10);
@@ -981,10 +981,10 @@ export function placedWrappers(): undefined {
 		debugHex: null
 	}]);
 	print(v4);
-	let options: Option<{
-		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	let options: OptionType<{
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"][]>[] = Vec.made([some(Vec.made([step(40)] satisfies {
-		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"][], {
 		size: 1,
 		align: 1,
@@ -993,8 +993,8 @@ export function placedWrappers(): undefined {
 		name: "testground::crossed_objects::placed_wrappers::step::{{closure}}",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	})), null] satisfies Option<{
-		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	})), null] satisfies OptionType<{
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"][]>[], {
 		size: 24,
 		align: 8,
@@ -1017,26 +1017,26 @@ export function placedWrappers(): undefined {
 		}], Isize.Debug, Isize.Hash)
 	});
 	optional<{
-		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>(options, step(41));
-	const options2: Option<number[]>[] = Iter.collectVec(Iter.map(Vec.iter(options), (option: Option<{
-		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
-	}["call"][]>): Option<number[]> => {
+	const options2: OptionType<number[]>[] = Iter.collectVec(Iter.map(Vec.iter(options), (option: OptionType<{
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+	}["call"][]>): OptionType<number[]> => {
 		return Option.map(Option.asRef(option), (functions: {
-			"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+			"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 		}["call"][]): number[] => {
 			return applied<{
-				"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+				"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 			}["call"], ArrayIter<{
-				"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+				"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 			}["call"]>>(Vec.iter(functions), {
 				next: (iterator: ArrayIter<{
-					"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+					"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 				}["call"]>) => {
 					return Iter.next(iterator);
 				},
 				sizeHint: (iterator: ArrayIter<{
-					"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+					"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 				}["call"]>) => {
 					return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed13) => {
 						return IntegerCrossing.wideHybrid(crossed13);
@@ -1070,7 +1070,7 @@ export function placedWrappers(): undefined {
 		}], Isize.Debug, Isize.Hash)
 	});
 	let v5!: Arguments;
-	const args9: [Option<number[]>[]] = [options2] satisfies [Option<number[]>[]];
+	const args9: [OptionType<number[]>[]] = [options2] satisfies [OptionType<number[]>[]];
 	const args10: Argument[] = [Fmt.arg(args9[0], Vec.Debug(Option.Debug(Vec.Debug(U8.Debug))).fmt)] satisfies Argument[];
 	v5 = Fmt.compose(["", "\n"], args10, [{
 		arg: 0,
@@ -1087,19 +1087,19 @@ export function placedWrappers(): undefined {
 	return;
 }
 export function impl0<F>(drop0?: (value: F) => void): {
-	readonly eq: (left: Ranked<F>, right: Ranked<F>, at?: Location) => boolean;
+	readonly eq: (left: Ranked<F>, right: Ranked<F>, at?: LocationType) => boolean;
 } & {
 	readonly isEq?: boolean | undefined;
 } {
-	const record = { eq: (arg0: Ranked<F>, arg1: Ranked<F>, _at?: Location) => {
+	const record = { eq: (arg0: Ranked<F>, arg1: Ranked<F>, _at?: LocationType): boolean => {
 		return eq<F>(arg0, arg1, drop0);
 	} };
 	return record;
 }
 export function impl2<F>(drop0?: (value: F) => void): {
-	readonly partialCmp: (left: Ranked<F>, right: Ranked<F>, at?: Location) => Option<OrderingType>;
+	readonly partialCmp: (left: Ranked<F>, right: Ranked<F>, at?: LocationType) => OptionType<OrderingType>;
 } {
-	const record2 = { partialCmp: (arg0: Ranked<F>, arg1: Ranked<F>, _at?: Location) => {
+	const record2 = { partialCmp: (arg0: Ranked<F>, arg1: Ranked<F>, _at?: LocationType): OptionType<OrderingType> => {
 		return partialCmp<F>(arg0, arg1, drop0);
 	} };
 	return record2;
@@ -1107,13 +1107,13 @@ export function impl2<F>(drop0?: (value: F) => void): {
 export function impl3<F>(drop0?: (value: F) => void): {
 	readonly cmp: (left: Ranked<F>, right: Ranked<F>) => OrderingType;
 } {
-	const record3 = { cmp: (arg0: Ranked<F>, arg1: Ranked<F>) => {
+	const record3 = { cmp: (arg0: Ranked<F>, arg1: Ranked<F>): OrderingType => {
 		return cmp<F>(arg0, arg1, drop0);
 	} };
 	return record3;
 }
 const closureOf$[crate]_82004 = (by2: number): {
-	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"] => {
 	const by3: number = by2;
 	return Island.closureMade("[crate]:82004", [by2], (value: number): number => {

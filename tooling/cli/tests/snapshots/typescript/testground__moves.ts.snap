@@ -1,9 +1,9 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
 import { I32, U32, Bool, Str, RustString, Fmt, print, Mem, ok, err, panicArguments, panicLiteral, unwinding, continued, continueUnwinding, Result, Range, ref, deref, Never, Location, Future } from "@rydshift/mirror";
-import type { Arguments, Argument, Ref, Context, Poll } from "@rydshift/mirror";
+import type { ResultType, Arguments, Argument, Ref, RustStringType, FutureType, ContextType, PollType, LocationType } from "@rydshift/mirror";
 import { drop, made } from "./kit.ts";
 import type { Loud } from "./kit.ts";
 const panicSite0 = Location.at("tooling/testground/src/moves.rs", 44, 5);
@@ -301,7 +301,7 @@ function failing(): Loud {
 	panicArguments(Fmt.compose(["no value"], [], []), panicSite1);
 	return Never.unreachable();
 }
-function fallible(fail: boolean): Result<number, RustString> {
+function fallible(fail: boolean): ResultType<number, RustStringType> {
 	if (fail) {
 		return err(RustString.from("failed"));
 	} else {
@@ -933,7 +933,7 @@ function loops(): undefined {
 		}
 	}
 }
-function operands(fail: boolean): Result<number, RustString> {
+function operands(fail: boolean): ResultType<number, RustStringType> {
 	const value: Loud = { 0: "held" } satisfies Loud;
 	let live = true;
 	{
@@ -946,7 +946,7 @@ function operands(fail: boolean): Result<number, RustString> {
 			{
 				let unwound = false;
 				try {
-					const try_: Result<number, RustString> = fallible(fail);
+					const try_: ResultType<number, RustStringType> = fallible(fail);
 					if (!try_.ok) {
 						return err(try_.error);
 					}
@@ -975,7 +975,7 @@ function operands(fail: boolean): Result<number, RustString> {
 			{
 				let unwound2 = false;
 				try {
-					const try_2: Result<number, RustString> = fallible(fail);
+					const try_2: ResultType<number, RustStringType> = fallible(fail);
 					if (!try_2.ok) {
 						return err(try_2.error);
 					}
@@ -1012,7 +1012,7 @@ function operands(fail: boolean): Result<number, RustString> {
 							const t: Loud = made("interleaved temporary");
 							tmp = t;
 							const s3: Loud = t;
-							const try_3: Result<number, RustString> = fallible(fail);
+							const try_3: ResultType<number, RustStringType> = fallible(fail);
 							if (!try_3.ok) {
 								return err(try_3.error);
 							}
@@ -1058,7 +1058,7 @@ function operands(fail: boolean): Result<number, RustString> {
 			{
 				let unwound5 = false;
 				try {
-					const try_4: Result<number, RustString> = fallible(fail);
+					const try_4: ResultType<number, RustStringType> = fallible(fail);
 					if (!try_4.ok) {
 						return err(try_4.error);
 					}
@@ -1422,8 +1422,8 @@ function assignments(): undefined {
 		}
 	}
 }
-export function mainFuture(): Future<undefined> {
-	return Future.fromCoroutine(function* (_taskContext: Context): Generator<undefined, undefined, Context> {
+export function mainFuture(): FutureType<undefined> {
+	return Future.fromCoroutine(function* (_taskContext: ContextType): Generator<undefined, undefined, ContextType> {
 		loop: for (const item of [
 			[0, true] satisfies [number, boolean],
 			[1, false] satisfies [number, boolean],
@@ -1639,7 +1639,7 @@ export function mainFuture(): Future<undefined> {
 		print(v3);
 		loops();
 		let v4!: Arguments;
-		const args7: [Result<number, RustString>, Result<number, RustString>] = [operands(false), operands(true)] satisfies [Result<number, RustString>, Result<number, RustString>];
+		const args7: [ResultType<number, RustStringType>, ResultType<number, RustStringType>] = [operands(false), operands(true)] satisfies [ResultType<number, RustStringType>, ResultType<number, RustStringType>];
 		const args8: Argument[] = [Fmt.arg(args7[0], Result.Debug(U32.Debug, RustString.Debug).fmt), Fmt.arg(args7[1], Result.Debug(U32.Debug, RustString.Debug).fmt)] satisfies Argument[];
 		v4 = Fmt.compose([
 			"",
@@ -1683,18 +1683,18 @@ export function mainFuture(): Future<undefined> {
 						tmp5 = t5;
 						const s3: Loud = t5;
 						let v5!: number;
-						let patternValue2: Future<number> = Future.ready(9);
+						let patternValue2: FutureType<number> = Future.ready(9);
 						let matched: boolean = false;
-						let __awaitee!: Future<number>;
+						let __awaitee!: FutureType<number>;
 						if (!matched && (__awaitee = patternValue2, true)) {
 							matched = true;
-							let polled!: Poll<number>;
+							let polled!: PollType<number>;
 							while (true) {
-								polled = { poll: (value: Future<number> | Ref<Future<number>>, right: Context, at?: Location) => {
+								polled = { poll: (value: FutureType<number> | Ref<FutureType<number>>, right: ContextType, at?: LocationType) => {
 									return Future.Future.poll(value, deref(right), at);
 								} }.poll(ref(() => {
 									return __awaitee;
-								}, (value: Future<number>) => {
+								}, (value: FutureType<number>) => {
 									__awaitee = value;
 								}), _taskContext, panicSite3);
 								if (polled.tag !== "Pending") {

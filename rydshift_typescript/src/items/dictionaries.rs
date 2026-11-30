@@ -224,6 +224,14 @@ impl<'a> TsCodegen<'_, 'a> {
         ])
     }
 
+    /// The type of a record of `bound`, whichever trait it is of.
+    pub(super) fn record_type(&self, bound: &TraitRef) -> TSType<'a> {
+        match bound.trait_id {
+            TraitId::User(symbol) => self.user_dictionary_type(symbol, bound),
+            TraitId::Std(_) => self.std_dictionary_type(bound),
+        }
+    }
+
     /// The type of a record of `bound`. A record of a trait met again inside its own record
     /// type, as the bound of one of the trait's generic methods, is an `object` there: the
     /// record type is otherwise endless, and a method's parameters are checked both ways, so
@@ -342,11 +350,7 @@ impl<'a> TsCodegen<'_, 'a> {
             }
             let span = self.krate.symbols.get(trait_item.symbol)?.span;
             let name = self.trait_record_member(selected.trait_id, span)?;
-            let ty = match selected.trait_id {
-                TraitId::User(symbol) => self.user_dictionary_type(symbol, &selected),
-                TraitId::Std(_) => self.std_dictionary_type(&selected),
-            };
-            Some((name, ty, true))
+            Some((name, self.record_type(&selected), true))
         });
         let associated_bounds = trait_item.associated_types.iter().flat_map(|associated| {
             associated
@@ -359,10 +363,7 @@ impl<'a> TsCodegen<'_, 'a> {
                     }
                     let selected = substitute_trait_ref(associated_bound, trait_item, bound);
                     let name = self.associated_bound_member_name(&associated.id, bound_index)?;
-                    let ty = match selected.trait_id {
-                        TraitId::User(symbol) => self.user_dictionary_type(symbol, &selected),
-                        TraitId::Std(_) => self.std_dictionary_type(&selected),
-                    };
+                    let ty = self.record_type(&selected);
                     // A type generic over parameters of its own is a record of their records,
                     // and of the layouts and codecs its impl's proofs need of them.
                     let mut params: Vec<_> = self

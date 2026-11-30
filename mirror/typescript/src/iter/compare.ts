@@ -1,7 +1,7 @@
 import type { Ord, PartialEq, PartialOrd } from "../lang/traits.ts";
-import type { Option } from "../option/index.ts";
+import type { Option } from "../option/option.ts";
 import { unwrapSome } from "../option/option.ts";
-import type { Ordering } from "../cmp/index.ts";
+import type { Ordering } from "../cmp/cmp.ts";
 import { Iter, isPresent, proceed, stop } from "./iter.ts";
 import { all } from "./consumers.ts";
 import { from, of } from "./sources.ts";

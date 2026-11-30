@@ -5,9 +5,9 @@ import { debugTuple, fieldDebugTuple, finishDebugTuple } from "../fmt/builders.t
 import { type Hasher, writeIsize } from "../hash/hash.ts";
 import { panic } from "../lang/panic.ts";
 import type { Clone, Debug, Hash, Ord, PartialEq, PartialOrd } from "../lang/traits.ts";
-import type { Option } from "../option/index.ts";
+import type { Option } from "../option/option.ts";
 import { some, unwrapSome } from "../option/option.ts";
-import type { Result } from "../result/index.ts";
+import type { Result } from "../result/result.ts";
 import { err, ok } from "../result/result.ts";
 import type { Poll } from "./future.ts";
 import { stdAt } from "../lang/std-site.ts";

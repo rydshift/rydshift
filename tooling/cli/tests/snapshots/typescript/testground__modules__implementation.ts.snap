@@ -1,19 +1,19 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "../testground.std-locations.ts";
 import { I32, RustString, Fmt } from "@rydshift/mirror";
-import type { Arguments, Argument } from "@rydshift/mirror";
+import type { Arguments, Argument, RustStringType } from "@rydshift/mirror";
 import { impl3 } from "./model.ts";
 import type { Level, Reading } from "./model.ts";
-export function summary(self: Reading): RustString {
-	let v!: RustString;
+export function summary(self: Reading): RustStringType {
+	let v!: RustStringType;
 	let v2!: Arguments;
-	const args: [RustString, number, Level] = [
+	const args: [RustStringType, number, Level] = [
 		self.name,
 		self.value,
 		self.level
-	] satisfies [RustString, number, Level];
+	] satisfies [RustStringType, number, Level];
 	const args2: Argument[] = [
 		Fmt.arg(args[0], RustString.Display.fmt),
 		Fmt.arg(args[1], I32.Display.fmt),
@@ -72,7 +72,7 @@ export function KIND(): string {
 	return KINDCell.v;
 }
 export const impl0 = {
-	summary: (arg0: Reading) => {
+	summary: (arg0: Reading): RustStringType => {
 		return summary(arg0);
 	},
 	KIND

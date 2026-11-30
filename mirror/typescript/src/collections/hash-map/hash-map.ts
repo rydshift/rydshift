@@ -4,7 +4,7 @@
 // insertion for a hasher no program sees, and in Rust's table for any other.
 
 import type { Default, Hash, PartialEq } from "../../lang/traits.ts";
-import type { Option } from "../../option/index.ts";
+import type { Option } from "../../option/option.ts";
 import { some, unwrapSome } from "../../option/option.ts";
 import type { Ref } from "../../lang/ref.ts";
 import { ref } from "../../lang/ref.ts";
@@ -26,19 +26,12 @@ import { bucketMaskToCapacity, withCapacity as tableWithCapacity } from "./raw/t
 import { bucketsFor, hashCapacityOverflow } from "./raw/capacity.ts";
 import { type Count, exactCount } from "../../vec/capacity.ts";
 import { reservation as reservationResult, type TryReserveError } from "../try-reserve-error/try-reserve-error.ts";
-import type { Result } from "../../result/index.ts";
+import type { Result } from "../../result/result.ts";
 import { InsertedStore } from "./store/inserted.ts";
 import { ProbedStore } from "./store/probed.ts";
 import type { Located, Pair, Store } from "./store/store.ts";
 
 export type { Pair } from "./store/store.ts";
-
-export interface PrimitiveKeyRecord {
-  readonly primitiveKey?: boolean;
-}
-declare module "../../lang/traits.ts" {
-  interface Hash<T> extends PrimitiveKeyRecord {}
-}
 
 export class HashMap<K, V, S> implements Iterable<[K, V]> {
   constructor(

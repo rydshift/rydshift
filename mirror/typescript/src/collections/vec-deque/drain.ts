@@ -5,7 +5,7 @@
 // are set aside while it lives.
 import { type DoubleEndedIter, Iter } from "../../iter/iter.ts";
 import { unwinding } from "../../lang/panic.ts";
-import type { Option } from "../../option/index.ts";
+import type { Option } from "../../option/option.ts";
 import { some } from "../../option/option.ts";
 import type { RangeBounds } from "../../ops/range.ts";
 import { sliceRange } from "../../slice/range.ts";

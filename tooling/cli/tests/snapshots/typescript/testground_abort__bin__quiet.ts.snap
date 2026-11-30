@@ -1,9 +1,9 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./quiet.std-locations.ts";
 import { U8, Usize, IntegerCrossing, Str, Fmt, print, Process, Island, Vec, unwinding, abortOnPanic, Discriminant, Iter } from "@rydshift/mirror";
-import type { Arguments, Argument, Location } from "@rydshift/mirror";
+import type { Arguments, Argument, LocationType } from "@rydshift/mirror";
 abortOnPanic();
 function dropGlue0(value: Guard): void {
 	drop(value);
@@ -123,7 +123,7 @@ function main(): undefined {
 	}
 }
 const pointed$[crate]_40: {
-	"call"(arg0: string, caller0?: Location, traitCaller?: Location): Guard;
+	"call"(arg0: string, caller0?: LocationType, traitCaller?: LocationType): Guard;
 }["call"] = (argument0: string) => {
 	return { 0: argument0 };
 };

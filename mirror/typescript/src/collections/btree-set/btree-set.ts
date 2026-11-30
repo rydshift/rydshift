@@ -7,7 +7,7 @@ import { lessThan, notEqual } from "../../cmp/cmp.ts";
 import { built, sortedDistinct } from "../btree-map/building.ts";
 import type { SortLayout } from "../../slice/sort/layout.ts";
 import type { Hasher } from "../../hash/hash.ts";
-import type { Option } from "../../option/index.ts";
+import type { Option } from "../../option/option.ts";
 import { some, unwrapSome } from "../../option/option.ts";
 import type { ArrayIter, DoubleEndedIter, Iter, UncountedIter } from "../../iter/iter.ts";
 import type { RangeBounds } from "../../ops/range.ts";

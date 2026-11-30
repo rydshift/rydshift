@@ -11,7 +11,7 @@ import { DebugBool } from "../bool/bool.ts";
 import { isRustWhitespace } from "../char/char.ts";
 import { Debug as DebugU8 } from "../num/integer/namespaces/u8.ts";
 import { Debug as DebugUsize } from "../num/integer/namespaces/usize.ts";
-import type { Option } from "../option/index.ts";
+import type { Option } from "../option/option.ts";
 import { some } from "../option/option.ts";
 import { debugSlicePieces, Pieces, split as splitSlice } from "../vec/pieces.ts";
 import { cloneShared } from "../lang/closure.ts";

@@ -3,12 +3,12 @@ import type { CharTryFromError as CharTryFromErrorObject, ParseCharError as Pars
 
 export * as Char from "./namespaces/char.ts";
 export * as ParseCharError from "./namespaces/parse-char-error.ts";
-export type ParseCharError = ParseCharErrorObject;
+export type ParseCharErrorType = ParseCharErrorObject;
 export * as CharTryFromError from "./namespaces/char-try-from-error.ts";
-export type CharTryFromError = CharTryFromErrorObject;
+export type CharTryFromErrorType = CharTryFromErrorObject;
 export * as TryFromCharError from "./namespaces/try-from-char-error.ts";
-export type TryFromCharError = TryFromCharErrorObject;
+export type TryFromCharErrorType = TryFromCharErrorObject;
 export * as ToLowercase from "./namespaces/to-lowercase.ts";
-export type ToLowercase = CaseMapping;
+export type ToLowercaseType = CaseMapping;
 export * as ToUppercase from "./namespaces/to-uppercase.ts";
-export type ToUppercase = CaseMapping;
+export type ToUppercaseType = CaseMapping;

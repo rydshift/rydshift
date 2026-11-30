@@ -38,7 +38,7 @@ import { FromUtf8Error, Utf8Error } from "../str/utf8-error.ts";
 import { DecodeUtf16Error } from "../str/utf16.ts";
 import { Utf8Chunk } from "../str/lossy.ts";
 import type { AtomicCell } from "../sync/atomic/atomic.ts";
-import type { TryLockError } from "../sync/index.ts";
+import type { TryLockError } from "../sync/sync.ts";
 import { Mutex, PoisonError, RwLock } from "../sync/sync.ts";
 import { AccessError } from "../thread/local.ts";
 import { TryReserveError } from "../collections/try-reserve-error/try-reserve-error.ts";

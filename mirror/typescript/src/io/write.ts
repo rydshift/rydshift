@@ -11,7 +11,7 @@ import { stdAt } from "../lang/std-site.ts";
 import { IO_WRITE_ALL_SLICE, IO_WRITE_FMT_FORMATTER_ERROR } from "../lang/std-locations.ts";
 import type { Location } from "../lang/location.ts";
 import type { ByteCount } from "./count.ts";
-import type { Result } from "../result/index.ts";
+import type { Result } from "../result/result.ts";
 import { err, ok } from "../result/result.ts";
 import { extendFromSlice } from "../vec/basics.ts";
 import { arrayOf, length, type MutSlice, set, type Slice } from "../vec/indexing.ts";

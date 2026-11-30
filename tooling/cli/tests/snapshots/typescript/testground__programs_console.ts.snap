@@ -1,9 +1,9 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
 import { I32, U8, F64, Bool, Str, RustString, Fmt, print, eprint, Vec, some, ok, Option, Result, Tuple, Discriminant } from "@rydshift/mirror";
-import type { Arguments, Argument } from "@rydshift/mirror";
+import type { OptionType, ResultType, Arguments, Argument, RustStringType } from "@rydshift/mirror";
 export function main(): undefined {
 	print(Fmt.compose(["\n"], [], []));
 	print(Fmt.compose(["partial "], [], []));
@@ -173,10 +173,10 @@ export function main(): undefined {
 		}
 	]);
 	print(v2);
-	const some2: Option<number> = some(42);
-	const ok2: Result<RustString, RustString> = ok(RustString.from("success"));
+	const some2: OptionType<number> = some(42);
+	const ok2: ResultType<RustStringType, RustStringType> = ok(RustString.from("success"));
 	let v3!: Arguments;
-	const args5: [Option<number>, Result<RustString, RustString>] = [some2, ok2] satisfies [Option<number>, Result<RustString, RustString>];
+	const args5: [OptionType<number>, ResultType<RustStringType, RustStringType>] = [some2, ok2] satisfies [OptionType<number>, ResultType<RustStringType, RustStringType>];
 	const args6: Argument[] = [Fmt.arg(args5[0], Option.Debug(I32.Debug).fmt), Fmt.arg(args5[1], Result.Debug(RustString.Debug, RustString.Debug).fmt)] satisfies Argument[];
 	v3 = Fmt.compose([
 		"enums: ",
@@ -219,11 +219,11 @@ export function main(): undefined {
 	] satisfies [string, string, number];
 	true && (firstName = patternValue2[0], true) && (lastName = patternValue2[1], true) && (userId = patternValue2[2], true);
 	let v4!: Arguments;
-	const args7: [RustString, number, boolean] = [
+	const args7: [RustStringType, number, boolean] = [
 		record.fieldName,
 		record.numberValue,
 		record.isEnabled
-	] satisfies [RustString, number, boolean];
+	] satisfies [RustStringType, number, boolean];
 	const args8: Argument[] = [
 		Fmt.arg(args7[0], RustString.Display.fmt),
 		Fmt.arg(args7[1], I32.Display.fmt),
@@ -271,12 +271,12 @@ export function main(): undefined {
 	]);
 	print(v4);
 	let v5!: Arguments;
-	const args9: [RustString, string, string, number] = [
+	const args9: [RustStringType, string, string, number] = [
 		Record.fieldName(record),
 		firstName,
 		lastName,
 		userId
-	] satisfies [RustString, string, string, number];
+	] satisfies [RustStringType, string, string, number];
 	const args10: Argument[] = [
 		Fmt.arg(args9[0], RustString.Display.fmt),
 		Fmt.arg(args9[1], Str.Display.fmt),
@@ -339,10 +339,10 @@ export function main(): undefined {
 	return;
 }
 type Record = {
-	fieldName: RustString;
+	fieldName: RustStringType;
 	numberValue: number;
 	isEnabled: boolean;
 };
-const Record = { fieldName: function(self: Record): RustString {
+const Record = { fieldName: function(self: Record): RustStringType {
 	return RustString.Clone.clone(self.fieldName);
 } };

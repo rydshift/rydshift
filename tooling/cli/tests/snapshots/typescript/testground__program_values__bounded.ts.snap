@@ -1,9 +1,9 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "../testground.std-locations.ts";
 import { U8, U16, U32, Str, RustString, Fmt, Closure, print, unwinding, ref, deref, assignThrough, Location } from "@rydshift/mirror";
-import type { Result, Arguments, Argument, Ref, Formatter, FmtError } from "@rydshift/mirror";
+import type { ResultType, Arguments, Argument, Ref, FormatterType, FmtErrorType, RustStringType, LocationType } from "@rydshift/mirror";
 import { impl1 as impl1_2, callMut as callMut2, call as call2 } from "../program_values.ts";
 import type { Adder } from "../program_values.ts";
 const panicSite0 = Location.at("tooling/testground/src/program_values/bounded.rs", 11, 10);
@@ -19,17 +19,17 @@ export type Scaled<T> = {
 	factor: T;
 };
 export function clone<T>(self: Scaled<T>, dictionary1: {
-	readonly clone: (value: T, at?: Location) => T;
+	readonly clone: (value: T, at?: LocationType) => T;
 } & {
-	"cloneFrom"?(target: T | Ref<T>, source: T, at?: Location): undefined;
+	"cloneFrom"?(target: T | Ref<T>, source: T, at?: LocationType): undefined;
 }, drop0?: (value: T) => void): Scaled<T> {
 	return { factor: dictionary1.clone(self.factor, panicSite0) } satisfies Scaled<T>;
 }
-export function fmt<T>(self: Scaled<T>, f: Formatter, dictionary1: {
-	"fmt"(value: T, formatter: Formatter): unknown;
+export function fmt<T>(self: Scaled<T>, f: FormatterType, dictionary1: {
+	"fmt"(value: T, formatter: FormatterType): unknown;
 } & {
 	readonly trustedRandomAccess?: boolean | undefined;
-}, drop0?: (value: T) => void): Result<undefined, FmtError> {
+}, drop0?: (value: T) => void): ResultType<undefined, FmtErrorType> {
 	return Fmt.debugStructFieldsFinish(f, "Scaled", ["factor"], [self.factor], [dictionary1]);
 }
 export function default_<T>(dictionary1: {
@@ -40,33 +40,33 @@ export function default_<T>(dictionary1: {
 export function callOnce<T>(self: Scaled<T>, arguments_: [number], dictionary1: {
 	readonly clone: (value: T) => T;
 }, dictionary2: {
-	readonly clone: (value: T, at?: Location) => T;
+	readonly clone: (value: T, at?: LocationType) => T;
 } & {
-	"cloneFrom"?(target: T | Ref<T>, source: T, at?: Location): undefined;
+	"cloneFrom"?(target: T | Ref<T>, source: T, at?: LocationType): undefined;
 }, dictionary3: {
-	readonly into: (value: T, at?: Location) => number;
+	readonly into: (value: T, at?: LocationType) => number;
 }): number {
 	return call<T>(self, arguments_, dictionary1, dictionary2, dictionary3);
 }
 export function callMut<T>(self: Scaled<T>, arguments_: [number], dictionary1: {
 	readonly clone: (value: T) => T;
 }, dictionary2: {
-	readonly clone: (value: T, at?: Location) => T;
+	readonly clone: (value: T, at?: LocationType) => T;
 } & {
-	"cloneFrom"?(target: T | Ref<T>, source: T, at?: Location): undefined;
+	"cloneFrom"?(target: T | Ref<T>, source: T, at?: LocationType): undefined;
 }, dictionary3: {
-	readonly into: (value: T, at?: Location) => number;
+	readonly into: (value: T, at?: LocationType) => number;
 }): number {
 	return call<T>(self, arguments_, dictionary1, dictionary2, dictionary3);
 }
 export function call<T>(self: Scaled<T>, arguments_: [number], dictionary1: {
 	readonly clone: (value: T) => T;
 }, dictionary2: {
-	readonly clone: (value: T, at?: Location) => T;
+	readonly clone: (value: T, at?: LocationType) => T;
 } & {
-	"cloneFrom"?(target: T | Ref<T>, source: T, at?: Location): undefined;
+	"cloneFrom"?(target: T | Ref<T>, source: T, at?: LocationType): undefined;
 }, dictionary3: {
-	readonly into: (value: T, at?: Location) => number;
+	readonly into: (value: T, at?: LocationType) => number;
 }): number {
 	return U32.saturatingMul(arguments_[0], dictionary3.into(dictionary1.clone(self.factor), panicSite1));
 }
@@ -75,7 +75,7 @@ type Bounded<F> = {
 	step: F;
 };
 const Bounded = { applied: function<F extends {
-	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(self: Bounded<F>, value: number, drop0?: (value: F) => void): number {
 	const place: Bounded<F> = self;
 	return deref(ref(() => {
@@ -354,7 +354,7 @@ export function heldByBounded(): undefined {
 	const lent4: Bounded<Scaled<number>> = scaled;
 	const held4: Scaled<number> = lent4.step;
 	const callable4 = Closure.callable((argument0: number) => {
-		return callMut(held4, [argument0], U8.Clone, U8.Clone, { into: (value: number, at?: Location) => {
+		return callMut(held4, [argument0], U8.Clone, U8.Clone, { into: (value: number, at?: LocationType) => {
 			return U32.cast(value, "u8");
 		} });
 	}, held4);
@@ -409,7 +409,7 @@ export function heldByBounded(): undefined {
 	const lent5: Bounded<Scaled<number>> = scaled;
 	const held5: Scaled<number> = lent5.step;
 	const callable5 = Closure.callable((argument0: number) => {
-		return callMut(held5, [argument0], U8.Clone, U8.Clone, { into: (value: number, at?: Location) => {
+		return callMut(held5, [argument0], U8.Clone, U8.Clone, { into: (value: number, at?: LocationType) => {
 			return U32.cast(value, "u8");
 		} });
 	}, held5);
@@ -462,24 +462,24 @@ export function heldByBounded(): undefined {
 	return;
 }
 function copiedBack<F extends {
-	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(function_: F, dictionary2: {
 	readonly clone: (value: F) => F;
 }, dictionary3: {
-	readonly clone: (value: F, at?: Location) => F;
+	readonly clone: (value: F, at?: LocationType) => F;
 } & {
-	"cloneFrom"?(target: F | Ref<F>, source: F, at?: Location): undefined;
+	"cloneFrom"?(target: F | Ref<F>, source: F, at?: LocationType): undefined;
 }): [number, F] {
 	return [function_(2, panicSite3, Location.stdAt(stdSite1)), dictionary2.clone(function_)] satisfies [number, F];
 }
 function replaced<F extends {
-	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(place: F | Ref<F>, other: F, dictionary2: {
 	readonly clone: (value: F) => F;
 }, dictionary3: {
-	readonly clone: (value: F, at?: Location) => F;
+	readonly clone: (value: F, at?: LocationType) => F;
 } & {
-	"cloneFrom"?(target: F | Ref<F>, source: F, at?: Location): undefined;
+	"cloneFrom"?(target: F | Ref<F>, source: F, at?: LocationType): undefined;
 }): number {
 	const before: number = deref(place)(1, panicSite4, Location.stdAt(stdSite1));
 	const value: F = dictionary2.clone(other);
@@ -487,19 +487,19 @@ function replaced<F extends {
 	return U32.saturatingAdd(before, deref(place)(1, panicSite5, Location.stdAt(stdSite1)));
 }
 function writtenByDebug<F extends {
-	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(function_: F, dictionary2: {
 	readonly clone: (value: F) => F;
 }, dictionary3: {
-	readonly clone: (value: F, at?: Location) => F;
+	readonly clone: (value: F, at?: LocationType) => F;
 } & {
-	"cloneFrom"?(target: F | Ref<F>, source: F, at?: Location): undefined;
+	"cloneFrom"?(target: F | Ref<F>, source: F, at?: LocationType): undefined;
 }, dictionary4: {
-	"fmt"(value: F, formatter: Formatter): unknown;
+	"fmt"(value: F, formatter: FormatterType): unknown;
 } & {
 	readonly trustedRandomAccess?: boolean | undefined;
-}): RustString {
-	let v!: RustString;
+}): RustStringType {
+	let v!: RustStringType;
 	let v2!: Arguments;
 	const args: [number, F] = [function_(3, panicSite6, Location.stdAt(stdSite1)), function_] satisfies [number, F];
 	const args2: Argument[] = [Fmt.arg(args[1], dictionary4.fmt), Fmt.arg(args[0], U32.Display.fmt)] satisfies Argument[];
@@ -536,14 +536,14 @@ export function copiedThroughGenericCode(): undefined {
 	let back!: Scaled<number>;
 	const held: Scaled<number> = { factor: 4 } satisfies Scaled<number>;
 	const callable = Closure.callable((argument0: number) => {
-		return call(held, [argument0], U8.Clone, U8.Clone, { into: (value: number, at?: Location) => {
+		return call(held, [argument0], U8.Clone, U8.Clone, { into: (value: number, at?: LocationType) => {
 			return U32.cast(value, "u8");
 		} });
 	}, held);
 	const given: [number, Scaled<number>] = (((copiedBack as unknown) as (handed0: unknown, handed1: unknown, handed2: unknown) => unknown)(callable, Closure.heldRecord(impl1<number>(U8.Clone, U8.Clone), (value: unknown) => {
 		const held2: Scaled<number> = value as Scaled<number>;
 		const callable2 = Closure.callable((argument0: number) => {
-			return call(held2, [argument0], U8.Clone, U8.Clone, { into: (value: number, at?: Location) => {
+			return call(held2, [argument0], U8.Clone, U8.Clone, { into: (value: number, at?: LocationType) => {
 				return U32.cast(value, "u8");
 			} });
 		}, held2);
@@ -551,7 +551,7 @@ export function copiedThroughGenericCode(): undefined {
 	}, {}, {}, {}) as never, Closure.heldRecord(impl0<number>(U8.Clone), (value2: unknown) => {
 		const held3: Scaled<number> = value2 as Scaled<number>;
 		const callable3 = Closure.callable((argument0: number) => {
-			return call(held3, [argument0], U8.Clone, U8.Clone, { into: (value: number, at?: Location) => {
+			return call(held3, [argument0], U8.Clone, U8.Clone, { into: (value: number, at?: LocationType) => {
 				return U32.cast(value, "u8");
 			} });
 		}, held3);
@@ -596,7 +596,7 @@ export function copiedThroughGenericCode(): undefined {
 	const lent: Scaled<number> = place;
 	const held5: Scaled<number> = { factor: 5 } satisfies Scaled<number>;
 	const callable5 = Closure.callable((argument0: number) => {
-		return call(held5, [argument0], U16.Clone, U16.Clone, { into: (value: number, at?: Location) => {
+		return call(held5, [argument0], U16.Clone, U16.Clone, { into: (value: number, at?: LocationType) => {
 			return U32.cast(value, "u16");
 		} });
 	}, held5);
@@ -604,7 +604,7 @@ export function copiedThroughGenericCode(): undefined {
 		return ((current: Scaled<number>) => {
 			const held4: Scaled<number> = current;
 			const callable4 = Closure.callable((argument0: number) => {
-				return call(held4, [argument0], U16.Clone, U16.Clone, { into: (value: number, at?: Location) => {
+				return call(held4, [argument0], U16.Clone, U16.Clone, { into: (value: number, at?: LocationType) => {
 					return U32.cast(value, "u16");
 				} });
 			}, held4);
@@ -615,7 +615,7 @@ export function copiedThroughGenericCode(): undefined {
 	}), callable5, Closure.heldRecord(impl1<number>(U16.Clone, U16.Clone), (value3: unknown) => {
 		const held6: Scaled<number> = value3 as Scaled<number>;
 		const callable6 = Closure.callable((argument0: number) => {
-			return call(held6, [argument0], U16.Clone, U16.Clone, { into: (value: number, at?: Location) => {
+			return call(held6, [argument0], U16.Clone, U16.Clone, { into: (value: number, at?: LocationType) => {
 				return U32.cast(value, "u16");
 			} });
 		}, held6);
@@ -623,7 +623,7 @@ export function copiedThroughGenericCode(): undefined {
 	}, {}, {}, {}) as never, Closure.heldRecord(impl0<number>(U16.Clone), (value4: unknown) => {
 		const held7: Scaled<number> = value4 as Scaled<number>;
 		const callable7 = Closure.callable((argument0: number) => {
-			return call(held7, [argument0], U16.Clone, U16.Clone, { into: (value: number, at?: Location) => {
+			return call(held7, [argument0], U16.Clone, U16.Clone, { into: (value: number, at?: LocationType) => {
 				return U32.cast(value, "u16");
 			} });
 		}, held7);
@@ -659,14 +659,14 @@ export function copiedThroughGenericCode(): undefined {
 	let v3!: Arguments;
 	const held8: Scaled<number> = { factor: 6 } satisfies Scaled<number>;
 	const callable8 = Closure.callable((argument0: number) => {
-		return call(held8, [argument0], U8.Clone, U8.Clone, { into: (value: number, at?: Location) => {
+		return call(held8, [argument0], U8.Clone, U8.Clone, { into: (value: number, at?: LocationType) => {
 			return U32.cast(value, "u8");
 		} });
 	}, held8);
-	const args5: [RustString] = [(((writtenByDebug as unknown) as (handed0: unknown, handed1: unknown, handed2: unknown, handed3: unknown) => unknown)(callable8, Closure.heldRecord(impl1<number>(U8.Clone, U8.Clone), (value5: unknown) => {
+	const args5: [RustStringType] = [(((writtenByDebug as unknown) as (handed0: unknown, handed1: unknown, handed2: unknown, handed3: unknown) => unknown)(callable8, Closure.heldRecord(impl1<number>(U8.Clone, U8.Clone), (value5: unknown) => {
 		const held9: Scaled<number> = value5 as Scaled<number>;
 		const callable9 = Closure.callable((argument0: number) => {
-			return call(held9, [argument0], U8.Clone, U8.Clone, { into: (value: number, at?: Location) => {
+			return call(held9, [argument0], U8.Clone, U8.Clone, { into: (value: number, at?: LocationType) => {
 				return U32.cast(value, "u8");
 			} });
 		}, held9);
@@ -674,7 +674,7 @@ export function copiedThroughGenericCode(): undefined {
 	}, {}, {}, {}) as never, Closure.heldRecord(impl0<number>(U8.Clone), (value6: unknown) => {
 		const held10: Scaled<number> = value6 as Scaled<number>;
 		const callable10 = Closure.callable((argument0: number) => {
-			return call(held10, [argument0], U8.Clone, U8.Clone, { into: (value: number, at?: Location) => {
+			return call(held10, [argument0], U8.Clone, U8.Clone, { into: (value: number, at?: LocationType) => {
 				return U32.cast(value, "u8");
 			} });
 		}, held10);
@@ -682,12 +682,12 @@ export function copiedThroughGenericCode(): undefined {
 	}, { clone: "held" }, {}, {}) as never, Closure.heldRecord(impl2<number>(U8.Debug), (value7: unknown) => {
 		const held11: Scaled<number> = value7 as Scaled<number>;
 		const callable11 = Closure.callable((argument0: number) => {
-			return call(held11, [argument0], U8.Clone, U8.Clone, { into: (value: number, at?: Location) => {
+			return call(held11, [argument0], U8.Clone, U8.Clone, { into: (value: number, at?: LocationType) => {
 				return U32.cast(value, "u8");
 			} });
 		}, held11);
 		return callable11;
-	}, {}, {}, {}) as never) as unknown) as RustString] satisfies [RustString];
+	}, {}, {}, {}) as never) as unknown) as RustStringType] satisfies [RustStringType];
 	const args6: Argument[] = [Fmt.arg(args5[0], RustString.Display.fmt)] satisfies Argument[];
 	v3 = Fmt.compose(["", "\n"], args6, [{
 		arg: 0,
@@ -704,31 +704,31 @@ export function copiedThroughGenericCode(): undefined {
 	return;
 }
 export function impl0<T>(dictionary1: {
-	readonly clone: (value: T, at?: Location) => T;
+	readonly clone: (value: T, at?: LocationType) => T;
 } & {
-	"cloneFrom"?(target: T | Ref<T>, source: T, at?: Location): undefined;
+	"cloneFrom"?(target: T | Ref<T>, source: T, at?: LocationType): undefined;
 }, drop0?: (value: T) => void): {
-	readonly clone: (value: Scaled<T>, at?: Location) => Scaled<T>;
+	readonly clone: (value: Scaled<T>, at?: LocationType) => Scaled<T>;
 } & {
-	"cloneFrom"?(target: Scaled<T>, source: Scaled<T>, at?: Location): undefined;
+	"cloneFrom"?(target: Scaled<T>, source: Scaled<T>, at?: LocationType): undefined;
 } {
-	const record = { clone: (arg0: Scaled<T>, _at?: Location) => {
+	const record = { clone: (arg0: Scaled<T>, _at?: LocationType): Scaled<T> => {
 		return clone<T>(arg0, dictionary1, drop0);
 	} };
 	return record;
 }
 export function impl1<T>(dictionary1: {
-	readonly clone: (value: T, at?: Location) => T;
+	readonly clone: (value: T, at?: LocationType) => T;
 } & {
-	"cloneFrom"?(target: T | Ref<T>, source: T, at?: Location): undefined;
+	"cloneFrom"?(target: T | Ref<T>, source: T, at?: LocationType): undefined;
 }, dictionary2: {
-	readonly clone: (value: T, at?: Location) => T;
+	readonly clone: (value: T, at?: LocationType) => T;
 } & {
-	"cloneFrom"?(target: T | Ref<T>, source: T, at?: Location): undefined;
+	"cloneFrom"?(target: T | Ref<T>, source: T, at?: LocationType): undefined;
 }): {
-	readonly clone: (value: Scaled<T>, at?: Location) => Scaled<T>;
+	readonly clone: (value: Scaled<T>, at?: LocationType) => Scaled<T>;
 } & {
-	"cloneFrom"?(target: Scaled<T>, source: Scaled<T>, at?: Location): undefined;
+	"cloneFrom"?(target: Scaled<T>, source: Scaled<T>, at?: LocationType): undefined;
 } {
 	const record2 = { clone: (value: Scaled<T>): Scaled<T> => {
 		const copy3: Scaled<T> = value;
@@ -737,15 +737,15 @@ export function impl1<T>(dictionary1: {
 	return record2;
 }
 export function impl2<T>(dictionary1: {
-	"fmt"(value: T, formatter: Formatter): unknown;
+	"fmt"(value: T, formatter: FormatterType): unknown;
 } & {
 	readonly trustedRandomAccess?: boolean | undefined;
 }, drop0?: (value: T) => void): {
-	"fmt"(value: Scaled<T>, formatter: Formatter): unknown;
+	"fmt"(value: Scaled<T>, formatter: FormatterType): unknown;
 } & {
 	readonly trustedRandomAccess?: boolean | undefined;
 } {
-	const record3 = { fmt: (arg0: Scaled<T>, arg1: Formatter) => {
+	const record3 = { fmt: (arg0: Scaled<T>, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 		return fmt<T>(arg0, arg1, dictionary1, drop0);
 	} };
 	return record3;
@@ -755,7 +755,7 @@ export function impl3<T>(dictionary1: {
 }, drop0?: (value: T) => void): {
 	readonly default: () => Scaled<T>;
 } {
-	const record4 = { default: () => {
+	const record4 = { default: (): Scaled<T> => {
 		return default_<T>(dictionary1, drop0);
 	} };
 	return record4;

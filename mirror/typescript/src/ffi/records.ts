@@ -3,11 +3,11 @@
 // derives and writes it.
 
 import type { Cow } from "../borrow/cow.ts";
-import type { Ordering } from "../cmp/index.ts";
+import type { Ordering } from "../cmp/cmp.ts";
 import { debugStruct, debugTuple, fieldDebugStruct, fieldDebugTuple, finishDebugStruct, finishDebugTuple } from "../fmt/builders.ts";
 import { type FmtResult, type Formatter, pad, writeStrFormatter } from "../fmt/fmt.ts";
 import type { Hasher } from "../hash/hash.ts";
-import type { Dyn } from "../lang/index.ts";
+import type { Dyn } from "../lang/dyn.ts";
 import type { Location } from "../lang/location.ts";
 import type { ErrorVtable } from "../lang/dyn.ts";
 import type { Clone, Debug, Default, Display, FromStr, Hash, Ord, PartialEq, PartialOrd } from "../lang/traits.ts";

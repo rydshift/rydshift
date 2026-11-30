@@ -4,7 +4,7 @@
 
 import { fromRawOsError, IoError, recordOsError } from "../io/error.ts";
 import { ok } from "../result/result.ts";
-import type { Result } from "../result/index.ts";
+import type { Result } from "../result/result.ts";
 
 interface HostOs {
 	userInfo(): { homedir: string };

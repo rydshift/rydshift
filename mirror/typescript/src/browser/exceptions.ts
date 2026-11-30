@@ -1,6 +1,6 @@
 import { panic } from "../lang/panic.ts";
 import { err, ok } from "../result/result.ts";
-import type { Result } from "../result/index.ts";
+import type { Result } from "../result/result.ts";
 import { isRust, raised } from "./boundary.ts";
 import { host } from "./host.js";
 import type { Constructors, DOMException } from "./globals.ts";

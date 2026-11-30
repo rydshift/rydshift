@@ -3,7 +3,7 @@ source: tooling/cli/tests/generated.rs
 ---
 import "../testground.std-locations.ts";
 import { I32, Isize, U8, U32, U64, U128, Usize, IntegerCrossing, F64, Bool, Str, RustString, Fmt, Formatter, Dyn, print, Island, Vec, Cmp, some, panicLiteral, unwinding, Tuple, RangeFrom, deref, Duration, Ordering, Discriminant, Location } from "@rydshift/mirror";
-import type { DynBound, Option, Result, Arguments, Argument, Ref, OrderingType, SliceMut, FmtError } from "@rydshift/mirror";
+import type { DynType, DynBound, OptionType, ResultType, Arguments, Argument, Ref, DurationType, FormatterType, OrderingType, SliceMut, FmtErrorType, RustStringType, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/testground/src/generic_values/basics.rs", 21, 14);
 const panicSite1 = Location.at("tooling/testground/src/generic_values/basics.rs", 27, 9);
 const panicSite2 = Location.at("tooling/testground/src/generic_values/basics.rs", 35, 14);
@@ -25,13 +25,13 @@ const panicSite16 = Location.at("tooling/testground/src/generic_values/basics.rs
 const panicSite17 = Location.at("tooling/testground/src/generic_values/basics.rs", 257, 42);
 const panicSite18 = Location.at("tooling/testground/src/generic_values/basics.rs", 290, 27);
 const panicSite19 = Location.at("tooling/testground/src/generic_values/basics.rs", 162, 5);
-function dropGlue0(value: Dyn<{
+function dropGlue0(value: DynType<{
 	"name"(arg0: unknown): string;
-	"description"(arg0: unknown): RustString;
+	"description"(arg0: unknown): RustStringType;
 } & {
 	readonly Describe: {
 		"name"(arg0: unknown): string;
-		"description"(arg0: unknown): RustString;
+		"description"(arg0: unknown): RustStringType;
 	};
 } & {
 	[Dyn.DROP_GLUE]?(value: unknown): void;
@@ -52,11 +52,11 @@ export function clone(self: Scalar): Scalar {
 export function eq(self: Scalar, other: Scalar): boolean {
 	return self[0] === other[0];
 }
-export function partialCmp(self: Scalar, other: Scalar): Option<OrderingType> {
+export function partialCmp(self: Scalar, other: Scalar): OptionType<OrderingType> {
 	return I32.PartialOrd.partialCmp(self[0], other[0]);
 }
-export function fmt(self: Scalar, formatter: Formatter): Result<undefined, FmtError> {
-	const s: Formatter = formatter;
+export function fmt(self: Scalar, formatter: FormatterType): ResultType<undefined, FmtErrorType> {
+	const s: FormatterType = formatter;
 	let v!: Arguments;
 	const args: [number] = [self[0]] satisfies [number];
 	const args2: Argument[] = [Fmt.arg(args[0], I32.Display.fmt)] satisfies Argument[];
@@ -87,8 +87,8 @@ export function add(self: Scalar, other: Scalar): Scalar {
 export function mul(self: Scalar, other: Scalar): Scalar {
 	return { 0: I32.mul(self[0], other[0], panicSite3) } satisfies Scalar;
 }
-export function fmt2(self: Scalar, formatter: Formatter): Result<undefined, FmtError> {
-	const s: Formatter = formatter;
+export function fmt2(self: Scalar, formatter: FormatterType): ResultType<undefined, FmtErrorType> {
+	const s: FormatterType = formatter;
 	let v!: Arguments;
 	const args: [number] = [self[0]] satisfies [number];
 	const args2: Argument[] = [Fmt.arg(args[0], I32.Display.fmt)] satisfies Argument[];
@@ -114,7 +114,7 @@ type SourceB = {
 type Destination = {
 	0: number;
 };
-export function fmt3(self: Destination, f: Formatter): Result<undefined, FmtError> {
+export function fmt3(self: Destination, f: FormatterType): ResultType<undefined, FmtErrorType> {
 	return Fmt.debugTupleFieldsFinish(f, "Destination", [self[0]], [I32.Debug]);
 }
 export function from(source: SourceA): Destination {
@@ -124,7 +124,7 @@ export function from2(source: SourceB): Destination {
 	return { 0: I32.add(source[0], 20, panicSite5) } satisfies Destination;
 }
 function genericAdd<T>(left: T, right: T, dictionary1: {
-	readonly add: (left: T, right: T, at?: Location) => T;
+	readonly add: (left: T, right: T, at?: LocationType) => T;
 } & {
 	readonly Output_drop?: ((value: T) => void) | undefined;
 }, drop0?: (value: T) => void): T {
@@ -182,7 +182,7 @@ function genericAdd<T>(left: T, right: T, dictionary1: {
 	}
 }
 function genericMultiply<T>(left: T, right: T, dictionary1: {
-	readonly mul: (left: T, right: T, at?: Location) => T;
+	readonly mul: (left: T, right: T, at?: LocationType) => T;
 } & {
 	readonly Output_drop?: ((value: T) => void) | undefined;
 }, drop0?: (value: T) => void): T {
@@ -240,9 +240,9 @@ function genericMultiply<T>(left: T, right: T, dictionary1: {
 	}
 }
 function genericLarger<T>(left: T, right: T, dictionary1: {
-	readonly partialCmp: (left: T, right: T, at?: Location) => Option<OrderingType>;
+	readonly partialCmp: (left: T, right: T, at?: LocationType) => OptionType<OrderingType>;
 }, dictionary2: {
-	readonly eq: (left: T, right: T, at?: Location) => boolean;
+	readonly eq: (left: T, right: T, at?: LocationType) => boolean;
 } & {
 	readonly isEq?: boolean | undefined;
 }, drop0?: (value: T) => void): T {
@@ -303,12 +303,12 @@ function genericLarger<T>(left: T, right: T, dictionary1: {
 	}
 }
 function displayArgument<Parameter0>(value2: Parameter0, dictionary1: {
-	"fmt"(value: Parameter0, formatter: Formatter): unknown;
-}, drop0?: (value: Parameter0) => void): RustString {
+	"fmt"(value: Parameter0, formatter: FormatterType): unknown;
+}, drop0?: (value: Parameter0) => void): RustStringType {
 	{
 		let unwound = false;
 		try {
-			let v!: RustString;
+			let v!: RustStringType;
 			let v2!: Arguments;
 			const args: [Parameter0] = [value2] satisfies [Parameter0];
 			const args2: Argument[] = [Fmt.arg(args[0], dictionary1.fmt)] satisfies Argument[];
@@ -347,12 +347,12 @@ function displayReturn(value2: number): Scalar {
 }
 export function description<Self>(self: Self, dictionary1: DynBound<Self, {
 	"name"(arg0: Self): string;
-	"description"(arg0: Self): RustString;
+	"description"(arg0: Self): RustStringType;
 }, {
 	"name"(arg0: Self): string;
-	"description"(arg0: Self): RustString;
-}>, drop0?: (value: Self) => void): RustString {
-	let v!: RustString;
+	"description"(arg0: Self): RustStringType;
+}>, drop0?: (value: Self) => void): RustStringType {
+	let v!: RustStringType;
 	let v2!: Arguments;
 	const args: [string] = [dictionary1.name(self)] satisfies [string];
 	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
@@ -422,22 +422,22 @@ function factoryData<T>(value2: T, dictionary1: {
 	}
 }
 function callFunction(function_: {
-	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"], value2: number): number {
 	return function_(value2, Location.stdAt(stdSite0), Location.stdAt(stdSite0));
 }
 function largest<T>(items: T[] | SliceMut<T>, dictionary1: {
-	readonly partialCmp: (left: T, right: T, at?: Location) => Option<OrderingType>;
+	readonly partialCmp: (left: T, right: T, at?: LocationType) => OptionType<OrderingType>;
 }, dictionary2: {
-	readonly eq: (left: T, right: T, at?: Location) => boolean;
+	readonly eq: (left: T, right: T, at?: LocationType) => boolean;
 } & {
 	readonly isEq?: boolean | undefined;
 }, dictionary3: {
 	readonly clone: (value: T) => T;
 }, dictionary4: {
-	readonly clone: (value: T, at?: Location) => T;
+	readonly clone: (value: T, at?: LocationType) => T;
 } & {
-	"cloneFrom"?(target: T | Ref<T>, source: T, at?: Location): undefined;
+	"cloneFrom"?(target: T | Ref<T>, source: T, at?: LocationType): undefined;
 }): T {
 	let largest2: T = dictionary3.clone(Vec.index(items, IntegerCrossing.narrowHybrid(0), panicSite9));
 	loop: for (const item of Vec.indexRange(items, IntegerCrossing.narrowRangeHybrid(RangeFrom.new<number | bigint>(1, Usize.MAX)), panicSite10)) {
@@ -452,9 +452,9 @@ type Holder<T> = {
 	value: T;
 };
 const Holder = { describe: function<T>(self: Holder<T>, dictionary1: {
-	"fmt"(value: T, formatter: Formatter): unknown;
-}, drop0?: (value: T) => void): RustString {
-	let v!: RustString;
+	"fmt"(value: T, formatter: FormatterType): unknown;
+}, drop0?: (value: T) => void): RustStringType {
+	let v!: RustStringType;
 	let v2!: Arguments;
 	const args: [T] = [self.value] satisfies [T];
 	const args2: Argument[] = [Fmt.arg(args[0], dictionary1.fmt)] satisfies Argument[];
@@ -472,11 +472,11 @@ const Holder = { describe: function<T>(self: Holder<T>, dictionary1: {
 	v = RustString.format(v2);
 	return v;
 } };
-export function fmt4<T>(self: Holder<T>, f: Formatter, dictionary1: {
-	"fmt"(value: T, formatter: Formatter): unknown;
+export function fmt4<T>(self: Holder<T>, f: FormatterType, dictionary1: {
+	"fmt"(value: T, formatter: FormatterType): unknown;
 } & {
 	readonly trustedRandomAccess?: boolean | undefined;
-}, drop0?: (value: T) => void): Result<undefined, FmtError> {
+}, drop0?: (value: T) => void): ResultType<undefined, FmtErrorType> {
 	return Fmt.debugStructFieldsFinish(f, "Holder", ["value"], [self.value], [dictionary1]);
 }
 export function default_<T>(dictionary1: {
@@ -487,11 +487,11 @@ export function default_<T>(dictionary1: {
 type Bag = {
 	0: number[];
 };
-export function index(self: Bag, index2: number | bigint, caller0: Location): number {
+export function index(self: Bag, index2: number | bigint, caller0: LocationType): number {
 	return Vec.index(self[0], index2, caller0);
 }
-export function valued(self: number): RustString {
-	let v!: RustString;
+export function valued(self: number): RustStringType {
+	let v!: RustStringType;
 	let v2!: Arguments;
 	const args: [number] = [self] satisfies [number];
 	const args2: Argument[] = [Fmt.arg(args[0], RustString.unspecialized(I32.Display).fmt)] satisfies Argument[];
@@ -509,8 +509,8 @@ export function valued(self: number): RustString {
 	v = RustString.format(v2);
 	return v;
 }
-export function valued2(self: number): RustString {
-	let v!: RustString;
+export function valued2(self: number): RustStringType {
+	let v!: RustStringType;
 	let v2!: Arguments;
 	const args: [number] = [self] satisfies [number];
 	const args2: Argument[] = [Fmt.arg(args[0], RustString.unspecialized(U8.Display).fmt)] satisfies Argument[];
@@ -529,8 +529,8 @@ export function valued2(self: number): RustString {
 	return v;
 }
 function valued3<T>(value2: T, dictionary1: {
-	"valued"(arg0: T): RustString;
-}, drop0?: (value: T) => void): RustString {
+	"valued"(arg0: T): RustStringType;
+}, drop0?: (value: T) => void): RustStringType {
 	{
 		let unwound = false;
 		try {
@@ -554,7 +554,7 @@ function valued3<T>(value2: T, dictionary1: {
 }
 type Ranked = {
 	rank: number;
-	name: RustString;
+	name: RustStringType;
 };
 export function clone2(self: Ranked): Ranked {
 	return {
@@ -562,7 +562,7 @@ export function clone2(self: Ranked): Ranked {
 		name: RustString.Clone.clone(self.name)
 	} satisfies Ranked;
 }
-export function fmt5(self: Ranked, f: Formatter): Result<undefined, FmtError> {
+export function fmt5(self: Ranked, f: FormatterType): ResultType<undefined, FmtErrorType> {
 	return Fmt.debugStructFieldsFinish(f, "Ranked", ["rank", "name"], [self.rank, self.name], [I32.Debug, RustString.Debug]);
 }
 export function assertFieldsAreEq(self: Ranked): undefined {
@@ -588,12 +588,12 @@ export function eq2(self: Ranked, other: Ranked): boolean {
 		isEq: true
 	}.eq(self.name, other.name);
 }
-export function partialCmp2(self: Ranked, other: Ranked): Option<OrderingType> {
+export function partialCmp2(self: Ranked, other: Ranked): OptionType<OrderingType> {
 	return some(cmp(self, other));
 }
 type Priority = "Low" | "Medium" | "High";
-export function fmt6(self: Priority, f: Formatter): Result<undefined, FmtError> {
-	const s: Formatter = f;
+export function fmt6(self: Priority, f: FormatterType): ResultType<undefined, FmtErrorType> {
+	const s: FormatterType = f;
 	let v!: string;
 	let matched: boolean = false;
 	if (!matched && self === "Low") {
@@ -625,11 +625,11 @@ export function eq3(self: Priority, other: Priority): boolean {
 	const enum_2: Priority = other;
 	return s === (enum_2 === "Low" ? 0 : enum_2 === "Medium" ? 1 : 2);
 }
-export function partialCmp3(self: Priority, other: Priority): Option<OrderingType> {
+export function partialCmp3(self: Priority, other: Priority): OptionType<OrderingType> {
 	return some(cmp2(self, other));
 }
 function makeAdder(amount: number): {
-	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"] {
 	return closureOf$[crate]_118341(amount);
 }
@@ -719,7 +719,7 @@ export function moreBasics(): undefined {
 	addAssign(scalar, { 0: 6 } satisfies Scalar);
 	const holder: Holder<number> = { value: 12 } satisfies Holder<number>;
 	let v2!: Arguments;
-	const args3: [RustString, Holder<number>, number, Scalar] = [
+	const args3: [RustStringType, Holder<number>, number, Scalar] = [
 		Holder.describe<number>(holder, I32.Display),
 		impl18<number>(I32.Default).default(),
 		index({ 0: Vec.made([
@@ -736,7 +736,7 @@ export function moreBasics(): undefined {
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		}) } satisfies Bag, 1, panicSite13),
 		scalar
-	] satisfies [RustString, Holder<number>, number, Scalar];
+	] satisfies [RustStringType, Holder<number>, number, Scalar];
 	const args4: Argument[] = [
 		Fmt.arg(args3[3], impl6.fmt),
 		Fmt.arg(args3[0], RustString.Display.fmt),
@@ -797,12 +797,12 @@ export function moreBasics(): undefined {
 	]);
 	print(v2);
 	let v3!: Arguments;
-	const args5: [RustString, RustString, boolean, boolean] = [
+	const args5: [RustStringType, RustStringType, boolean, boolean] = [
 		valued3<number>(-2, impl21),
 		valued3<number>(255, impl22),
 		Cmp.lt(impl35, ("Low" satisfies Priority) as Priority, ("Medium" satisfies Priority) as Priority),
 		Cmp.gt(impl35, ("High" satisfies Priority) as Priority, ("Medium" satisfies Priority) as Priority)
-	] satisfies [RustString, RustString, boolean, boolean];
+	] satisfies [RustStringType, RustStringType, boolean, boolean];
 	const args6: Argument[] = [
 		Fmt.arg(args5[0], RustString.Display.fmt),
 		Fmt.arg(args5[1], RustString.Display.fmt),
@@ -922,13 +922,13 @@ export function moreBasics(): undefined {
 	print(v4);
 	const s2: unknown = Vec.new() satisfies unknown;
 	const vt = impl15;
-	const held: Dyn<{
+	const held: DynType<{
 		"name"(arg0: unknown): string;
-		"description"(arg0: unknown): RustString;
+		"description"(arg0: unknown): RustStringType;
 	} & {
 		readonly Describe: {
 			"name"(arg0: unknown): string;
-			"description"(arg0: unknown): RustString;
+			"description"(arg0: unknown): RustStringType;
 		};
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
@@ -950,13 +950,13 @@ export function moreBasics(): undefined {
 			Describe: vt
 		}
 	};
-	let s!: Dyn<{
+	let s!: DynType<{
 		"name"(arg0: unknown): string;
-		"description"(arg0: unknown): RustString;
+		"description"(arg0: unknown): RustStringType;
 	} & {
 		readonly Describe: {
 			"name"(arg0: unknown): string;
-			"description"(arg0: unknown): RustString;
+			"description"(arg0: unknown): RustStringType;
 		};
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
@@ -1001,25 +1001,25 @@ export function moreBasics(): undefined {
 			}
 		}
 	}
-	const shapes: Dyn<{
+	const shapes: DynType<{
 		"name"(arg0: unknown): string;
-		"description"(arg0: unknown): RustString;
+		"description"(arg0: unknown): RustStringType;
 	} & {
 		readonly Describe: {
 			"name"(arg0: unknown): string;
-			"description"(arg0: unknown): RustString;
+			"description"(arg0: unknown): RustStringType;
 		};
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
 		readonly [Dyn.COPY_KEY]?: string;
 		readonly [Dyn.PLACED]?: boolean;
-	}>[] = Vec.made([held, s] satisfies Dyn<{
+	}>[] = Vec.made([held, s] satisfies DynType<{
 		"name"(arg0: unknown): string;
-		"description"(arg0: unknown): RustString;
+		"description"(arg0: unknown): RustStringType;
 	} & {
 		readonly Describe: {
 			"name"(arg0: unknown): string;
-			"description"(arg0: unknown): RustString;
+			"description"(arg0: unknown): RustStringType;
 		};
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
@@ -1045,13 +1045,13 @@ export function moreBasics(): undefined {
 		let unwound4 = false;
 		try {
 			live2 = false;
-			const items: Dyn<{
+			const items: DynType<{
 				"name"(arg0: unknown): string;
-				"description"(arg0: unknown): RustString;
+				"description"(arg0: unknown): RustStringType;
 			} & {
 				readonly Describe: {
 					"name"(arg0: unknown): string;
-					"description"(arg0: unknown): RustString;
+					"description"(arg0: unknown): RustStringType;
 				};
 			} & {
 				[Dyn.DROP_GLUE]?(value: unknown): void;
@@ -1064,13 +1064,13 @@ export function moreBasics(): undefined {
 				try {
 					loop: for (const item of items) {
 						taken = taken + 1;
-						const shape: Dyn<{
+						const shape: DynType<{
 							"name"(arg0: unknown): string;
-							"description"(arg0: unknown): RustString;
+							"description"(arg0: unknown): RustStringType;
 						} & {
 							readonly Describe: {
 								"name"(arg0: unknown): string;
-								"description"(arg0: unknown): RustString;
+								"description"(arg0: unknown): RustStringType;
 							};
 						} & {
 							[Dyn.DROP_GLUE]?(value: unknown): void;
@@ -1081,20 +1081,20 @@ export function moreBasics(): undefined {
 							let unwound2 = false;
 							try {
 								let v5!: Arguments;
-								const dyn: Dyn<{
+								const dyn: DynType<{
 									"name"(arg0: unknown): string;
-									"description"(arg0: unknown): RustString;
+									"description"(arg0: unknown): RustStringType;
 								} & {
 									readonly Describe: {
 										"name"(arg0: unknown): string;
-										"description"(arg0: unknown): RustString;
+										"description"(arg0: unknown): RustStringType;
 									};
 								} & {
 									[Dyn.DROP_GLUE]?(value: unknown): void;
 									readonly [Dyn.COPY_KEY]?: string;
 									readonly [Dyn.PLACED]?: boolean;
 								}> = deref(shape);
-								const args9: [RustString] = [dyn.vtable.description(dyn.data)] satisfies [RustString];
+								const args9: [RustStringType] = [dyn.vtable.description(dyn.data)] satisfies [RustStringType];
 								const args10: Argument[] = [Fmt.arg(args9[0], RustString.Display.fmt)] satisfies Argument[];
 								v5 = Fmt.compose(["owned ", "\n"], args10, [{
 									arg: 0,
@@ -1433,13 +1433,13 @@ export function basics(): undefined {
 	]);
 	print(v4);
 	const vt = impl15;
-	const described: Dyn<{
+	const described: DynType<{
 		"name"(arg0: unknown): string;
-		"description"(arg0: unknown): RustString;
+		"description"(arg0: unknown): RustStringType;
 	} & {
 		readonly Describe: {
 			"name"(arg0: unknown): string;
-			"description"(arg0: unknown): RustString;
+			"description"(arg0: unknown): RustStringType;
 		};
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
@@ -1462,13 +1462,13 @@ export function basics(): undefined {
 		}
 	};
 	const vt2 = impl15;
-	const boxed: Dyn<{
+	const boxed: DynType<{
 		"name"(arg0: unknown): string;
-		"description"(arg0: unknown): RustString;
+		"description"(arg0: unknown): RustStringType;
 	} & {
 		readonly Describe: {
 			"name"(arg0: unknown): string;
-			"description"(arg0: unknown): RustString;
+			"description"(arg0: unknown): RustStringType;
 		};
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
@@ -1494,43 +1494,43 @@ export function basics(): undefined {
 		let unwound = false;
 		try {
 			let v5!: Arguments;
-			const s: RustString = displayArgument<Scalar>({ 0: 8 } satisfies Scalar, impl11);
+			const s: RustStringType = displayArgument<Scalar>({ 0: 8 } satisfies Scalar, impl11);
 			const s2: Scalar = displayReturn(9);
-			const dyn: Dyn<{
+			const dyn: DynType<{
 				"name"(arg0: unknown): string;
-				"description"(arg0: unknown): RustString;
+				"description"(arg0: unknown): RustStringType;
 			} & {
 				readonly Describe: {
 					"name"(arg0: unknown): string;
-					"description"(arg0: unknown): RustString;
+					"description"(arg0: unknown): RustStringType;
 				};
 			} & {
 				[Dyn.DROP_GLUE]?(value: unknown): void;
 				readonly [Dyn.COPY_KEY]?: string;
 				readonly [Dyn.PLACED]?: boolean;
 			}> = deref(described);
-			const s3: RustString = s;
+			const s3: RustStringType = s;
 			const s4: Scalar = s2;
-			const s5: RustString = dyn.vtable.description(dyn.data);
-			const dyn2: Dyn<{
+			const s5: RustStringType = dyn.vtable.description(dyn.data);
+			const dyn2: DynType<{
 				"name"(arg0: unknown): string;
-				"description"(arg0: unknown): RustString;
+				"description"(arg0: unknown): RustStringType;
 			} & {
 				readonly Describe: {
 					"name"(arg0: unknown): string;
-					"description"(arg0: unknown): RustString;
+					"description"(arg0: unknown): RustStringType;
 				};
 			} & {
 				[Dyn.DROP_GLUE]?(value: unknown): void;
 				readonly [Dyn.COPY_KEY]?: string;
 				readonly [Dyn.PLACED]?: boolean;
 			}> = deref(boxed);
-			const args9: [RustString, Scalar, RustString, RustString] = [
+			const args9: [RustStringType, Scalar, RustStringType, RustStringType] = [
 				s3,
 				s4,
 				s5,
 				dyn2.vtable.description(dyn2.data)
-			] satisfies [RustString, Scalar, RustString, RustString];
+			] satisfies [RustStringType, Scalar, RustStringType, RustStringType];
 			const args10: Argument[] = [
 				Fmt.arg(args9[0], RustString.Display.fmt),
 				Fmt.arg(args9[1], impl11.fmt),
@@ -1592,7 +1592,7 @@ export function basics(): undefined {
 			print(v5);
 			const offset: number = 4;
 			const closure: {
-				"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+				"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 			}["call"] = (value2: number): number => {
 				return I32.add(I32.mul(value2, 2, panicSite18), offset, panicSite18);
 			};
@@ -1628,7 +1628,7 @@ export function basics(): undefined {
 				debugHex: null
 			}]);
 			print(v6);
-			const duration: Duration = Duration.Add.add(Duration.fromSecs(2n), Duration.fromMillis(500n));
+			const duration: DurationType = Duration.Add.add(Duration.fromSecs(2n), Duration.fromMillis(500n));
 			let v7!: Arguments;
 			const args13: [[bigint, number, bigint]] = [[
 				Duration.asSecs(duration),
@@ -1666,73 +1666,73 @@ export function basics(): undefined {
 		}
 	}
 }
-export const impl1 = { clone: (arg0: Scalar, _at?: Location) => {
+export const impl1 = { clone: (arg0: Scalar, _at?: LocationType): Scalar => {
 	return clone(arg0);
 } };
 export const impl2 = { clone: (value: Scalar): Scalar => {
 	const copy2: Scalar = value;
 	return { 0: copy2[0] } satisfies Scalar;
 } };
-export const impl4 = { eq: (arg0: Scalar, arg1: Scalar, _at?: Location) => {
+export const impl4 = { eq: (arg0: Scalar, arg1: Scalar, _at?: LocationType): boolean => {
 	return eq(arg0, arg1);
 } };
-export const impl5 = { partialCmp: (arg0: Scalar, arg1: Scalar, _at?: Location) => {
+export const impl5 = { partialCmp: (arg0: Scalar, arg1: Scalar, _at?: LocationType): OptionType<OrderingType> => {
 	return partialCmp(arg0, arg1);
 } };
-export const impl6 = { fmt: (arg0: Scalar, arg1: Formatter) => {
+export const impl6 = { fmt: (arg0: Scalar, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt(arg0, arg1);
 } };
-export const impl7 = { neg: (arg0: Scalar) => {
+export const impl7 = { neg: (arg0: Scalar): Scalar => {
 	return neg(arg0);
 } };
-export const impl8 = { addAssign: (arg0: Scalar | Ref<Scalar>, arg1: Scalar) => {
+export const impl8 = { addAssign: (arg0: Scalar | Ref<Scalar>, arg1: Scalar): undefined => {
 	return addAssign(deref(arg0), arg1);
 } };
-export const impl9 = { add: (arg0: Scalar, arg1: Scalar) => {
+export const impl9 = { add: (arg0: Scalar, arg1: Scalar): Scalar => {
 	return add(arg0, arg1);
 } };
-export const impl10 = { mul: (arg0: Scalar, arg1: Scalar) => {
+export const impl10 = { mul: (arg0: Scalar, arg1: Scalar): Scalar => {
 	return mul(arg0, arg1);
 } };
-export const impl11 = { fmt: (arg0: Scalar, arg1: Formatter) => {
+export const impl11 = { fmt: (arg0: Scalar, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt2(arg0, arg1);
 } };
-export const impl12 = { fmt: (arg0: Destination, arg1: Formatter) => {
+export const impl12 = { fmt: (arg0: Destination, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt3(arg0, arg1);
 } };
-export const impl13 = { from: (arg0: SourceA, _at?: Location) => {
+export const impl13 = { from: (arg0: SourceA, _at?: LocationType): Destination => {
 	return from(arg0);
 } };
-export const impl14 = { from: (arg0: SourceB, _at?: Location) => {
+export const impl14 = { from: (arg0: SourceB, _at?: LocationType): Destination => {
 	return from2(arg0);
 } };
 export const impl15 = {
-	name: (arg0: Scalar) => {
+	name: (arg0: Scalar): string => {
 		return name(arg0);
 	},
-	description: (arg0: Scalar) => {
+	description: (arg0: Scalar): RustStringType => {
 		return description<Scalar>(arg0, impl15);
 	}
 };
 export const impl16 = {
-	new: (arg0: number) => {
+	new: (arg0: number): Scalar => {
 		return new_(arg0);
 	},
-	value: (arg0: Scalar) => {
+	value: (arg0: Scalar): number => {
 		return value(arg0);
 	},
 	LABEL
 };
 export function impl17<T>(dictionary1: {
-	"fmt"(value: T, formatter: Formatter): unknown;
+	"fmt"(value: T, formatter: FormatterType): unknown;
 } & {
 	readonly trustedRandomAccess?: boolean | undefined;
 }, drop0?: (value: T) => void): {
-	"fmt"(value: Holder<T>, formatter: Formatter): unknown;
+	"fmt"(value: Holder<T>, formatter: FormatterType): unknown;
 } & {
 	readonly trustedRandomAccess?: boolean | undefined;
 } {
-	const record = { fmt: (arg0: Holder<T>, arg1: Formatter) => {
+	const record = { fmt: (arg0: Holder<T>, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 		return fmt4<T>(arg0, arg1, dictionary1, drop0);
 	} };
 	return record;
@@ -1742,49 +1742,49 @@ export function impl18<T>(dictionary1: {
 }, drop0?: (value: T) => void): {
 	readonly default: () => Holder<T>;
 } {
-	const record2 = { default: () => {
+	const record2 = { default: (): Holder<T> => {
 		return default_<T>(dictionary1, drop0);
 	} };
 	return record2;
 }
-export const impl20 = { index: (arg0: Bag, arg1: number | bigint, caller0?: Location) => {
+export const impl20 = { index: (arg0: Bag, arg1: number | bigint, caller0?: LocationType): number => {
 	return index(arg0, arg1, caller0 ?? panicSite19);
 } };
-export const impl21 = { valued: (arg0: number) => {
+export const impl21 = { valued: (arg0: number): RustStringType => {
 	return valued(arg0);
 } };
-export const impl22 = { valued: (arg0: number) => {
+export const impl22 = { valued: (arg0: number): RustStringType => {
 	return valued2(arg0);
 } };
-export const impl23 = { clone: (arg0: Ranked, _at?: Location) => {
+export const impl23 = { clone: (arg0: Ranked, _at?: LocationType): Ranked => {
 	return clone2(arg0);
 } };
-export const impl24 = { fmt: (arg0: Ranked, arg1: Formatter) => {
+export const impl24 = { fmt: (arg0: Ranked, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt5(arg0, arg1);
 } };
-export const impl28 = { eq: (arg0: Ranked, arg1: Ranked, _at?: Location) => {
+export const impl28 = { eq: (arg0: Ranked, arg1: Ranked, _at?: LocationType): boolean => {
 	return eq2(arg0, arg1);
 } };
-export const impl29 = { partialCmp: (arg0: Ranked, arg1: Ranked, _at?: Location) => {
+export const impl29 = { partialCmp: (arg0: Ranked, arg1: Ranked, _at?: LocationType): OptionType<OrderingType> => {
 	return partialCmp2(arg0, arg1);
 } };
-export const impl26 = { cmp: (arg0: Ranked, arg1: Ranked) => {
+export const impl26 = { cmp: (arg0: Ranked, arg1: Ranked): OrderingType => {
 	return cmp(arg0, arg1);
 } };
-export const impl30 = { fmt: (arg0: Priority, arg1: Formatter) => {
+export const impl30 = { fmt: (arg0: Priority, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt6(arg0, arg1);
 } };
-export const impl34 = { eq: (arg0: Priority, arg1: Priority, _at?: Location) => {
+export const impl34 = { eq: (arg0: Priority, arg1: Priority, _at?: LocationType): boolean => {
 	return eq3(arg0, arg1);
 } };
-export const impl35 = { partialCmp: (arg0: Priority, arg1: Priority, _at?: Location) => {
+export const impl35 = { partialCmp: (arg0: Priority, arg1: Priority, _at?: LocationType): OptionType<OrderingType> => {
 	return partialCmp3(arg0, arg1);
 } };
-export const impl32 = { cmp: (arg0: Priority, arg1: Priority) => {
+export const impl32 = { cmp: (arg0: Priority, arg1: Priority): OrderingType => {
 	return cmp2(arg0, arg1);
 } };
 const closureOf$[crate]_118341 = (amount2: number): {
-	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"] => {
 	const amount3: number = amount2;
 	return Island.closureMade("[crate]:118341", [amount2], (value2: number): number => {

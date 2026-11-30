@@ -3,13 +3,13 @@
 // was handed, told apart by the identities rustc gives those types.
 import type { Formatter } from "../fmt/fmt.ts";
 import { debugTuple, fieldDebugTuple, finishDebugTuple } from "../fmt/builders.ts";
-import type { Result } from "../result/index.ts";
+import type { Result } from "../result/result.ts";
 import { COPY_KEY, DROP_GLUE } from "./dyn.ts";
 import type { PLACED } from "./dyn-places.ts";
 import { calledOnce } from "./called-once.ts";
 import type { Location } from "./location.ts";
 import { panic, type PanicHookInfo, type PanicPayload, RustPanic } from "./panic.ts";
-import type { Option } from "../option/index.ts";
+import type { Option } from "../option/option.ts";
 import type { SortLayout } from "../slice/sort/layout.ts";
 import { some } from "../option/option.ts";
 import type { Debug, Default } from "./traits.ts";

@@ -3,7 +3,7 @@ source: tooling/cli/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
 import { I32, U8, U32, U64, U128, Usize, IntegerCrossing, Bool, Char, Str, RustString, Fmt, Closure, print, Island, Vec, Mem, Cmp, some, unwrapSome, panicArguments, panicLiteral, unwinding, continued, continueUnwinding, Option, Result, Tuple, RangeInclusive, Range, RangeFrom, ref, RefRecord, Ordering, Discriminant, BTreeMap, RangeTo, Iter, Location } from "@rydshift/mirror";
-import type { Arguments, Argument, Ref, OrderingType, SliceMut, ToLowercase, SortLayout, RepeatNIter, Remade } from "@rydshift/mirror";
+import type { OptionType, Arguments, Argument, Ref, OrderingType, SliceMut, BTreeMapType, RustStringType, ToLowercaseType, SortLayout, RepeatNIter, Remade, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/testground/src/programs_algorithms.rs", 17, 13);
 const panicSite1 = Location.at("tooling/testground/src/programs_algorithms.rs", 39, 22);
 const panicSite2 = Location.at("tooling/testground/src/programs_algorithms.rs", 39, 47);
@@ -128,7 +128,7 @@ function dropGlue0<T>(value: T[], drop0?: (value: T) => void): void {
 		}
 	});
 }
-function runLength(text: string): [[string, number | bigint][], RustString] {
+function runLength(text: string): [[string, number | bigint][], RustStringType] {
 	let encoded: [string, number | bigint][] = Vec.made(Vec.new(), {
 		size: 16,
 		align: 8,
@@ -148,7 +148,7 @@ function runLength(text: string): [[string, number | bigint][], RustString] {
 		const character: string = item;
 		let last!: Ref<string>;
 		let count!: Ref<number | bigint>;
-		let patternValue: Option<Ref<[string, number | bigint]>> = Vec.lastMut(encoded);
+		let patternValue: OptionType<Ref<[string, number | bigint]>> = Vec.lastMut(encoded);
 		if (true && patternValue !== null && true && (last = ref(() => {
 			return unwrapSome<Ref<[string, number | bigint]>>(patternValue).v[0];
 		}, (value2: string) => {
@@ -166,16 +166,16 @@ function runLength(text: string): [[string, number | bigint][], RustString] {
 		}
 		Vec.push(encoded, [character, 1] satisfies [string, number | bigint]);
 	}
-	const decoded: RustString = RustString.collectChars(Iter.flatMap<[string, number | bigint], RepeatNIter<string>, string>(Vec.iter(encoded), (parameter: [string, number | bigint]): RepeatNIter<string> => {
+	const decoded: RustStringType = RustString.collectChars(Iter.flatMap<[string, number | bigint], RepeatNIter<string>, string>(Vec.iter(encoded), (parameter: [string, number | bigint]): RepeatNIter<string> => {
 		let character2!: string;
 		let count2!: number | bigint;
 		const patternValue2 = parameter;
 		true && (character2 = patternValue2[0], true) && (count2 = patternValue2[1], true);
 		return Iter.repeatN(character2, IntegerCrossing.narrowHybrid(count2), Char.Clone);
 	}, "keeps"));
-	return [encoded, decoded] satisfies [[string, number | bigint][], RustString];
+	return [encoded, decoded] satisfies [[string, number | bigint][], RustStringType];
 }
-function caesar(text: string, amount: number): RustString {
+function caesar(text: string, amount: number): RustStringType {
 	return RustString.collectChars(Iter.map(Str.chars(text), (character: string): string => {
 		const c2: boolean = Char.isAsciiLowercase(character);
 		let v4!: number;
@@ -191,7 +191,7 @@ function caesar(text: string, amount: number): RustString {
 	}));
 }
 function normalized(text: string): string[] {
-	return Iter.collectVec(Iter.filter(Iter.flatMap<string, ToLowercase, string>(Str.chars(text), pointed$[crate]_219635, "keeps"), (character: string): boolean => {
+	return Iter.collectVec(Iter.filter(Iter.flatMap<string, ToLowercaseType, string>(Str.chars(text), pointed$[crate]_219635, "keeps"), (character: string): boolean => {
 		return Char.isAlphanumeric(character);
 	}), void 0, {
 		size: 4,
@@ -257,8 +257,8 @@ function anagram(left: string, right: string): [boolean, boolean] {
 		isEq: true
 	}.eq(left2, right2)] satisfies [boolean, boolean];
 }
-function wordWrap(text: string, width: number | bigint): RustString[] {
-	let lines: RustString[] = Vec.made(Vec.new(), {
+function wordWrap(text: string, width: number | bigint): RustStringType[] {
+	let lines: RustStringType[] = Vec.made(Vec.new(), {
 		size: 24,
 		align: 8,
 		niche: {
@@ -272,28 +272,28 @@ function wordWrap(text: string, width: number | bigint): RustString[] {
 		name: "alloc::string::String",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	}) satisfies RustString[];
-	let current: RustString = RustString.new();
+	}) satisfies RustStringType[];
+	let current: RustStringType = RustString.new();
 	loop: for (const item of Str.splitWhitespace(text)) {
 		const word: string = item;
 		if (!RustString.isEmpty(current) && Usize.add(Usize.add(IntegerCrossing.wideHybrid(RustString.len(current)), IntegerCrossing.wideHybrid(Str.len(word)), panicSite5), 1, panicSite5) > width) {
 			Vec.push(lines, Mem.replace(ref(() => {
 				return current;
-			}, (value2: RustString) => {
+			}, (value2: RustStringType) => {
 				current = value2;
 			}), RustString.new()));
 		}
 		if (!RustString.isEmpty(current)) {
-			const string_: Ref<RustString> = ref(() => {
+			const string_: Ref<RustStringType> = ref(() => {
 				return current;
-			}, (value3: RustString) => {
+			}, (value3: RustStringType) => {
 				current = value3;
 			});
 			string_.v = RustString.push(string_.v, " ");
 		}
-		const string_2: Ref<RustString> = ref(() => {
+		const string_2: Ref<RustStringType> = ref(() => {
 			return current;
-		}, (value4: RustString) => {
+		}, (value4: RustStringType) => {
 			current = value4;
 		});
 		string_2.v = RustString.pushStr(string_2.v, word);
@@ -326,8 +326,8 @@ function SYMBOLS(): [number, string][] {
 	}
 	return SYMBOLSCell.v;
 }
-function toRoman(value2: number): RustString {
-	let result: RustString = RustString.new();
+function toRoman(value2: number): RustStringType {
+	let result: RustStringType = RustString.new();
 	loop: for (const item of SYMBOLS().slice()) {
 		const item2: [number, string] = item;
 		let number_!: number;
@@ -336,9 +336,9 @@ function toRoman(value2: number): RustString {
 		true && (number_ = patternValue[0], true) && (symbol_ = patternValue[1], true);
 		loop2: while (true) {
 			if (value2 >= number_) {
-				const string_: Ref<RustString> = ref(() => {
+				const string_: Ref<RustStringType> = ref(() => {
 					return result;
-				}, (value3: RustString) => {
+				}, (value3: RustStringType) => {
 					result = value3;
 				});
 				string_.v = RustString.pushStr(string_.v, symbol_);
@@ -350,8 +350,8 @@ function toRoman(value2: number): RustString {
 	}
 	return result;
 }
-function fromRoman(text: string): Option<number> {
-	const try_: Option<number[]> = Iter.collectOptionVec(Iter.map(Str.chars(text), value), void 0, {
+function fromRoman(text: string): OptionType<number> {
+	const try_: OptionType<number[]> = Iter.collectOptionVec(Iter.map(Str.chars(text), value), void 0, {
 		size: 4,
 		align: 4,
 		copy: true,
@@ -375,7 +375,7 @@ function fromRoman(text: string): Option<number> {
 			total = I32.add(total, Vec.index(values, index, panicSite11), panicSite12);
 		}
 	}
-	const try_2: Option<number> = Result.ok(U32.tryCast(total, "i32"));
+	const try_2: OptionType<number> = Result.ok(U32.tryCast(total, "i32"));
 	if (try_2 === null) {
 		return null;
 	}
@@ -385,20 +385,20 @@ function fromRoman(text: string): Option<number> {
 		isEq: true
 	}.eq(toRoman(total2), text) ? some(total2) : null;
 }
-function value(character: string): Option<number> {
+function value(character: string): OptionType<number> {
 	return Option.andThen(Iter.find(Vec.iter(SYMBOLS().slice()), (parameter: [number, string]): boolean => {
 		let symbol_!: string;
 		const patternValue = parameter;
 		true && true && (symbol_ = patternValue[1], true);
 		return IntegerCrossing.wideHybrid(Str.len(symbol_)) === 1 && Str.startsWith(symbol_, character);
-	}), (parameter2: [number, string]): Option<number> => {
+	}), (parameter2: [number, string]): OptionType<number> => {
 		let number_!: number;
 		const patternValue2 = parameter2;
 		true && (number_ = patternValue2[0], true) && true;
 		return Result.ok(I32.tryCast(number_, "u32"));
 	});
 }
-function convertBase(value2: bigint, base: number): RustString {
+function convertBase(value2: bigint, base: number): RustStringType {
 	if (!RangeInclusive.containsWith(RangeInclusive.new<number>(2, 36, U32), base, U32.PartialOrd)) {
 		panicArguments(Fmt.compose(["base must be between 2 and 36"], [], []), panicSite13);
 	}
@@ -512,7 +512,7 @@ function sieve(limit: number | bigint): (number | bigint)[] {
 		return IntegerCrossing.pair(crossed, (crossed2) => {
 			return IntegerCrossing.wideHybrid(crossed2);
 		}, IntegerCrossing.same);
-	}), (parameter: [number | bigint, boolean]): Option<number | bigint> => {
+	}), (parameter: [number | bigint, boolean]): OptionType<number | bigint> => {
 		let number_!: number | bigint;
 		let isPrime!: boolean;
 		const patternValue = parameter;
@@ -543,21 +543,21 @@ function gcd(left: bigint, right: bigint): bigint {
 	}
 	return left;
 }
-function powers(base: bigint, exponent: number): [bigint, Option<bigint>] {
+function powers(base: bigint, exponent: number): [bigint, OptionType<bigint>] {
 	let wrapped: bigint = 1n;
-	let checked: Option<bigint> = some(1n);
+	let checked: OptionType<bigint> = some(1n);
 	loop: while (true) {
 		if (exponent > 0) {
 			if (U32.rem(exponent, 2, panicSite26) === 1) {
 				wrapped = U64.wrappingMul(wrapped, base);
-				const s: Option<bigint> = checked;
+				const s: OptionType<bigint> = checked;
 				const make = (): Remade<{
-					"call"(arg0: bigint, caller0?: Location, traitCaller?: Location): Option<bigint>;
+					"call"(arg0: bigint, caller0?: LocationType, traitCaller?: LocationType): OptionType<bigint>;
 				}["call"]> => {
-					return Closure.remade((value2: bigint): Option<bigint> => {
+					return Closure.remade((value2: bigint): OptionType<bigint> => {
 						return U64.checkedMul(value2, base);
 					}, (): Remade<{
-						"call"(arg0: bigint, caller0?: Location, traitCaller?: Location): Option<bigint>;
+						"call"(arg0: bigint, caller0?: LocationType, traitCaller?: LocationType): OptionType<bigint>;
 					}["call"]> => {
 						const made: [] = Tuple.Clone<[]>([], [], Location.stdAt(stdSite1)).clone([]);
 						return make();
@@ -567,14 +567,14 @@ function powers(base: bigint, exponent: number): [bigint, Option<bigint>] {
 			}
 			exponent = U32.div(exponent, 2, panicSite27);
 			if (exponent > 0) {
-				const s2: Option<bigint> = checked;
+				const s2: OptionType<bigint> = checked;
 				const make2 = (): Remade<{
-					"call"(arg0: bigint, caller0?: Location, traitCaller?: Location): boolean;
+					"call"(arg0: bigint, caller0?: LocationType, traitCaller?: LocationType): boolean;
 				}["call"]> => {
 					return Closure.remade((_: bigint): boolean => {
 						return Option.isSome(U64.checkedMul(base, base));
 					}, (): Remade<{
-						"call"(arg0: bigint, caller0?: Location, traitCaller?: Location): boolean;
+						"call"(arg0: bigint, caller0?: LocationType, traitCaller?: LocationType): boolean;
 					}["call"]> => {
 						const made2: [] = Tuple.Clone<[]>([], [], Location.stdAt(stdSite1)).clone([]);
 						return make2();
@@ -587,7 +587,7 @@ function powers(base: bigint, exponent: number): [bigint, Option<bigint>] {
 			break loop;
 		}
 	}
-	return [wrapped, checked] satisfies [bigint, Option<bigint>];
+	return [wrapped, checked] satisfies [bigint, OptionType<bigint>];
 }
 function modularPower(base: bigint, exponent: bigint, modulus: bigint): bigint {
 	let result: bigint = U64.rem(1n, modulus, panicSite28);
@@ -605,17 +605,17 @@ function modularPower(base: bigint, exponent: bigint, modulus: bigint): bigint {
 	}
 	return result;
 }
-function factorial(number_: number): Option<bigint> {
-	return Iter.tryFoldOption(RangeInclusive.new<number>(1, number_, U32), 1n, (total: bigint, value2: number): Option<bigint> => {
+function factorial(number_: number): OptionType<bigint> {
+	return Iter.tryFoldOption(RangeInclusive.new<number>(1, number_, U32), 1n, (total: bigint, value2: number): OptionType<bigint> => {
 		return U128.checkedMul(total, U128.cast(value2, "u32"));
 	});
 }
 function bubbleSort<T>(values: T[] | SliceMut<T>, dictionary1: {
 	readonly cmp: (left: T, right: T) => OrderingType;
 }, dictionary2: {
-	readonly partialCmp: (left: T, right: T, at?: Location) => Option<OrderingType>;
+	readonly partialCmp: (left: T, right: T, at?: LocationType) => OptionType<OrderingType>;
 }, dictionary3: {
-	readonly eq: (left: T, right: T, at?: Location) => boolean;
+	readonly eq: (left: T, right: T, at?: LocationType) => boolean;
 } & {
 	readonly isEq?: boolean | undefined;
 }, drop0?: (value: T) => void): undefined {
@@ -638,15 +638,15 @@ function bubbleSort<T>(values: T[] | SliceMut<T>, dictionary1: {
 function mergeSort<T>(values: T[] | SliceMut<T>, dictionary1: {
 	readonly cmp: (left: T, right: T) => OrderingType;
 }, dictionary2: {
-	readonly partialCmp: (left: T, right: T, at?: Location) => Option<OrderingType>;
+	readonly partialCmp: (left: T, right: T, at?: LocationType) => OptionType<OrderingType>;
 }, dictionary3: {
-	readonly eq: (left: T, right: T, at?: Location) => boolean;
+	readonly eq: (left: T, right: T, at?: LocationType) => boolean;
 } & {
 	readonly isEq?: boolean | undefined;
 }, dictionary4: {
-	readonly clone: (value: T, at?: Location) => T;
+	readonly clone: (value: T, at?: LocationType) => T;
 } & {
-	"cloneFrom"?(target: T | Ref<T>, source: T, at?: Location): undefined;
+	"cloneFrom"?(target: T | Ref<T>, source: T, at?: LocationType): undefined;
 }, layout0: SortLayout | undefined, drop0?: (value: T) => void): T[] {
 	if (IntegerCrossing.wideHybrid(Vec.len(values)) < 2) {
 		return Vec.made(Vec.toVec(values, dictionary4, drop0), layout0);
@@ -772,9 +772,9 @@ function mergeSort<T>(values: T[] | SliceMut<T>, dictionary1: {
 function quickSort<T>(values: T[] | SliceMut<T>, dictionary1: {
 	readonly cmp: (left: T, right: T) => OrderingType;
 }, dictionary2: {
-	readonly partialCmp: (left: T, right: T, at?: Location) => Option<OrderingType>;
+	readonly partialCmp: (left: T, right: T, at?: LocationType) => OptionType<OrderingType>;
 }, dictionary3: {
-	readonly eq: (left: T, right: T, at?: Location) => boolean;
+	readonly eq: (left: T, right: T, at?: LocationType) => boolean;
 } & {
 	readonly isEq?: boolean | undefined;
 }, drop0?: (value: T) => void): undefined {
@@ -808,12 +808,12 @@ function quickSort<T>(values: T[] | SliceMut<T>, dictionary1: {
 function binarySearch<T>(values: T[] | SliceMut<T>, target: T, dictionary1: {
 	readonly cmp: (left: T, right: T) => OrderingType;
 }, dictionary2: {
-	readonly partialCmp: (left: T, right: T, at?: Location) => Option<OrderingType>;
+	readonly partialCmp: (left: T, right: T, at?: LocationType) => OptionType<OrderingType>;
 }, dictionary3: {
-	readonly eq: (left: T, right: T, at?: Location) => boolean;
+	readonly eq: (left: T, right: T, at?: LocationType) => boolean;
 } & {
 	readonly isEq?: boolean | undefined;
-}, drop0?: (value: T) => void): Option<number | bigint> {
+}, drop0?: (value: T) => void): OptionType<number | bigint> {
 	let low!: number | bigint;
 	let high!: number | bigint;
 	let patternValue: [number | bigint, number | bigint] = [0, IntegerCrossing.wideHybrid(Vec.len(values))] satisfies [number | bigint, number | bigint];
@@ -844,7 +844,7 @@ function binarySearch<T>(values: T[] | SliceMut<T>, target: T, dictionary1: {
 	}
 	return null;
 }
-function longestCommonSubsequence(left: string, right: string): RustString {
+function longestCommonSubsequence(left: string, right: string): RustStringType {
 	const left2: string[] = Iter.collectVec(Str.chars(left), void 0, {
 		size: 4,
 		align: 4,
@@ -998,14 +998,14 @@ function queens(row: number | bigint, size: number | bigint, columns: boolean[] 
 }
 function algorithms(): undefined {
 	let v!: Arguments;
-	const args: [[[string, number | bigint][], RustString], RustString, [boolean, boolean], [boolean, boolean]] = [
+	const args: [[[string, number | bigint][], RustStringType], RustStringType, [boolean, boolean], [boolean, boolean]] = [
 		runLength("aaabbccccddéé"),
 		caesar("Attack, Zed!", 29),
 		anagram("été", "tée"),
 		anagram("déjà vu", "vu déjà")
-	] satisfies [[[string, number | bigint][], RustString], RustString, [boolean, boolean], [boolean, boolean]];
+	] satisfies [[[string, number | bigint][], RustStringType], RustStringType, [boolean, boolean], [boolean, boolean]];
 	const args2: Argument[] = [
-		Fmt.arg(args[0], Tuple.Debug<[[string, number | bigint][], RustString]>([Vec.Debug(Tuple.Debug<[string, number | bigint]>([Char.Debug, Usize.Debug])), RustString.Debug]).fmt),
+		Fmt.arg(args[0], Tuple.Debug<[[string, number | bigint][], RustStringType]>([Vec.Debug(Tuple.Debug<[string, number | bigint]>([Char.Debug, Usize.Debug])), RustString.Debug]).fmt),
 		Fmt.arg(args[1], RustString.Display.fmt),
 		Fmt.arg(args[2], Tuple.Debug<[boolean, boolean]>([Bool.Debug, Bool.Debug]).fmt),
 		Fmt.arg(args[3], Tuple.Debug<[boolean, boolean]>([Bool.Debug, Bool.Debug]).fmt)
@@ -1064,7 +1064,7 @@ function algorithms(): undefined {
 	]);
 	print(v);
 	let v2!: Arguments;
-	const args3: [RustString[]] = [wordWrap("Rust programs should state their behavior clearly", 14)] satisfies [RustString[]];
+	const args3: [RustStringType[]] = [wordWrap("Rust programs should state their behavior clearly", 14)] satisfies [RustStringType[]];
 	const args4: Argument[] = [Fmt.arg(args3[0], Vec.Debug(RustString.Debug).fmt)] satisfies Argument[];
 	v2 = Fmt.compose(["", "\n"], args4, [{
 		arg: 0,
@@ -1079,16 +1079,16 @@ function algorithms(): undefined {
 	}]);
 	print(v2);
 	let v3!: Arguments;
-	const args5: [[RustString, Option<number>][], Option<number>] = [Vec.map([
+	const args5: [[RustStringType, OptionType<number>][], OptionType<number>] = [Vec.map([
 		4,
 		9,
 		42,
 		944,
 		2024
-	] satisfies number[], (number_: number): [RustString, Option<number>] => {
-		return [toRoman(number_), fromRoman(toRoman(number_).text)] satisfies [RustString, Option<number>];
-	}), fromRoman("IIV")] satisfies [[RustString, Option<number>][], Option<number>];
-	const args6: Argument[] = [Fmt.arg(args5[0], Vec.Debug(Tuple.Debug<[RustString, Option<number>]>([RustString.Debug, Option.Debug(U32.Debug)])).fmt), Fmt.arg(args5[1], Option.Debug(U32.Debug).fmt)] satisfies Argument[];
+	] satisfies number[], (number_: number): [RustStringType, OptionType<number>] => {
+		return [toRoman(number_), fromRoman(toRoman(number_).text)] satisfies [RustStringType, OptionType<number>];
+	}), fromRoman("IIV")] satisfies [[RustStringType, OptionType<number>][], OptionType<number>];
+	const args6: Argument[] = [Fmt.arg(args5[0], Vec.Debug(Tuple.Debug<[RustStringType, OptionType<number>]>([RustString.Debug, Option.Debug(U32.Debug)])).fmt), Fmt.arg(args5[1], Option.Debug(U32.Debug).fmt)] satisfies Argument[];
 	v3 = Fmt.compose([
 		"",
 		" ",
@@ -1116,11 +1116,11 @@ function algorithms(): undefined {
 	}]);
 	print(v3);
 	let v4!: Arguments;
-	const args7: [RustString, RustString, (number | bigint)[]] = [
+	const args7: [RustStringType, RustStringType, (number | bigint)[]] = [
 		convertBase(65535n, 16),
 		convertBase(340282366920938463463374607431768211455n, 36),
 		sieve(50)
-	] satisfies [RustString, RustString, (number | bigint)[]];
+	] satisfies [RustStringType, RustStringType, (number | bigint)[]];
 	const args8: Argument[] = [
 		Fmt.arg(args7[0], RustString.Display.fmt),
 		Fmt.arg(args7[1], RustString.Display.fmt),
@@ -1168,18 +1168,18 @@ function algorithms(): undefined {
 	]);
 	print(v4);
 	let v5!: Arguments;
-	const args9: [bigint, bigint, [bigint, Option<bigint>], [bigint, Option<bigint>], bigint] = [
+	const args9: [bigint, bigint, [bigint, OptionType<bigint>], [bigint, OptionType<bigint>], bigint] = [
 		gcd(1071n, 462n),
 		U64.mul(U64.div(21n, gcd(21n, 6n), panicSite112), 6n, panicSite112),
 		powers(10n, 19),
 		powers(10n, 20),
 		modularPower(7n, 560n, 561n)
-	] satisfies [bigint, bigint, [bigint, Option<bigint>], [bigint, Option<bigint>], bigint];
+	] satisfies [bigint, bigint, [bigint, OptionType<bigint>], [bigint, OptionType<bigint>], bigint];
 	const args10: Argument[] = [
 		Fmt.arg(args9[0], U64.Display.fmt),
 		Fmt.arg(args9[1], U64.Display.fmt),
-		Fmt.arg(args9[2], Tuple.Debug<[bigint, Option<bigint>]>([U64.Debug, Option.Debug(U64.Debug)]).fmt),
-		Fmt.arg(args9[3], Tuple.Debug<[bigint, Option<bigint>]>([U64.Debug, Option.Debug(U64.Debug)]).fmt),
+		Fmt.arg(args9[2], Tuple.Debug<[bigint, OptionType<bigint>]>([U64.Debug, Option.Debug(U64.Debug)]).fmt),
+		Fmt.arg(args9[3], Tuple.Debug<[bigint, OptionType<bigint>]>([U64.Debug, Option.Debug(U64.Debug)]).fmt),
 		Fmt.arg(args9[4], U64.Display.fmt)
 	] satisfies Argument[];
 	v5 = Fmt.compose([
@@ -1248,13 +1248,13 @@ function algorithms(): undefined {
 	]);
 	print(v5);
 	let v6!: Arguments;
-	const args11: [[bigint, Option<bigint>], Option<bigint>, Option<bigint>] = [
+	const args11: [[bigint, OptionType<bigint>], OptionType<bigint>, OptionType<bigint>] = [
 		powers(18446744073709551615n, 3),
 		factorial(34),
 		factorial(35)
-	] satisfies [[bigint, Option<bigint>], Option<bigint>, Option<bigint>];
+	] satisfies [[bigint, OptionType<bigint>], OptionType<bigint>, OptionType<bigint>];
 	const args12: Argument[] = [
-		Fmt.arg(args11[0], Tuple.Debug<[bigint, Option<bigint>]>([U64.Debug, Option.Debug(U64.Debug)]).fmt),
+		Fmt.arg(args11[0], Tuple.Debug<[bigint, OptionType<bigint>]>([U64.Debug, Option.Debug(U64.Debug)]).fmt),
 		Fmt.arg(args11[1], Option.Debug(U128.Debug).fmt),
 		Fmt.arg(args11[2], Option.Debug(U128.Debug).fmt)
 	] satisfies Argument[];
@@ -1339,7 +1339,7 @@ function algorithms(): undefined {
 		isEq: true
 	});
 	let v7!: Arguments;
-	const args13: [number[], Option<number | bigint>, Option<number | bigint>, number[], number[], string[]] = [
+	const args13: [number[], OptionType<number | bigint>, OptionType<number | bigint>, number[], number[], string[]] = [
 		mergeSort<number>(input, I32.Ord, I32.PartialOrd, {
 			...I32.PartialEq,
 			isEq: true
@@ -1363,7 +1363,7 @@ function algorithms(): undefined {
 		bubble,
 		quick,
 		words
-	] satisfies [number[], Option<number | bigint>, Option<number | bigint>, number[], number[], string[]];
+	] satisfies [number[], OptionType<number | bigint>, OptionType<number | bigint>, number[], number[], string[]];
 	const args14: Argument[] = [
 		Fmt.arg(args13[3], Vec.Debug(I32.Debug).fmt),
 		Fmt.arg(args13[0], Vec.Debug(I32.Debug).fmt),
@@ -1449,7 +1449,7 @@ function algorithms(): undefined {
 		}
 	]);
 	print(v7);
-	const counts: BTreeMap<number | bigint, number | bigint> = Iter.collectBTreeMap(Iter.map(Vec.intoIter<number | bigint>([
+	const counts: BTreeMapType<number | bigint, number | bigint> = Iter.collectBTreeMap(Iter.map(Vec.intoIter<number | bigint>([
 		1,
 		4,
 		6,
@@ -1497,7 +1497,7 @@ function algorithms(): undefined {
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v8!: Arguments;
-	const args15: [RustString, BTreeMap<number | bigint, number | bigint>] = [longestCommonSubsequence("XMJYAUZ", "MZJAWXU"), counts] satisfies [RustString, BTreeMap<number | bigint, number | bigint>];
+	const args15: [RustStringType, BTreeMapType<number | bigint, number | bigint>] = [longestCommonSubsequence("XMJYAUZ", "MZJAWXU"), counts] satisfies [RustStringType, BTreeMapType<number | bigint, number | bigint>];
 	const args16: Argument[] = [Fmt.arg(args15[0], RustString.Display.fmt), Fmt.arg(args15[1], BTreeMap.Debug(Usize.Debug, Usize.Debug).fmt)] satisfies Argument[];
 	v8 = Fmt.compose([
 		"",
@@ -1533,7 +1533,7 @@ export function main(): undefined {
 }
 export function panicCaseInvalidBase(): undefined {
 	let v!: Arguments;
-	const args: [RustString] = [convertBase(7n, 1)] satisfies [RustString];
+	const args: [RustStringType] = [convertBase(7n, 1)] satisfies [RustStringType];
 	const args2: Argument[] = [Fmt.arg(args[0], RustString.Display.fmt)] satisfies Argument[];
 	v = Fmt.compose(["", "\n"], args2, [{
 		arg: 0,
@@ -1550,8 +1550,8 @@ export function panicCaseInvalidBase(): undefined {
 	return;
 }
 const pointed$[crate]_219635: {
-	"call"(arg0: string, caller0?: Location, traitCaller?: Location): ToLowercase;
-}["call"] = (argument0_: string): ToLowercase => {
+	"call"(arg0: string, caller0?: LocationType, traitCaller?: LocationType): ToLowercaseType;
+}["call"] = (argument0_: string): ToLowercaseType => {
 	return Char.toLowercase(argument0_);
 };
 Island.registerValue("[crate]:219635", pointed$[crate]_219635);

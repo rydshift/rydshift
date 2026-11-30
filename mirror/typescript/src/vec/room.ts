@@ -11,7 +11,7 @@ import type { SortLayout } from "../slice/sort/layout.ts";
 import { exactSize, type LayoutSize } from "../slice/sort/rust-layout.ts";
 import { type Count, exactCount, layoutOf, made, reserved, reservedExactly, shrunk, triedReserved } from "./capacity.ts";
 import { reservation, type TryReserveError } from "../collections/try-reserve-error/try-reserve-error.ts";
-import type { Result } from "../result/index.ts";
+import type { Result } from "../result/result.ts";
 
 const ISIZE_MAX = (1n << 63n) - 1n;
 const USIZE_MAX = (1n << 64n) - 1n;

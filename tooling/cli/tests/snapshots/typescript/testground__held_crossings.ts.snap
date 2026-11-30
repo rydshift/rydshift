@@ -3,7 +3,7 @@ source: tooling/cli/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
 import { I32, Isize, U8, Usize, IntegerCrossing, Str, Fmt, Destructor, Closure, print, Island, Vec, Mem, some, ok, err, unwrapSome, panicLiteral, unwinding, continued, continueUnwinding, Option, Tuple, LazyCell, Discriminant, HashMap, BTreeMap, VecDeque, Iter, Layouts, Location, Browser } from "@rydshift/mirror";
-import type { Result, Arguments, Argument, Ref, Formatter, Peekable, Poll, Bound, SortLayout, ArrayIter, MapIter, FilterIter, ZipIter, ChainIter, TakeIter, SkipIter, RevIter } from "@rydshift/mirror";
+import type { OptionType, ResultType, Arguments, Argument, IterType, Ref, LazyCellType, FormatterType, Peekable, PollType, BoundType, SortLayout, ArrayIter, MapIter, FilterIter, ZipIter, ChainIter, TakeIter, SkipIter, RevIter, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/testground/src/held_crossings.rs", 21, 13);
 const panicSite1 = Location.at("tooling/testground/src/held_crossings.rs", 30, 30);
 const stdSite0 = Location.librarySite("library/core/src/ops/function.rs", 79, 5);
@@ -47,7 +47,7 @@ const panicSite38 = Location.at("tooling/testground/src/held_crossings.rs", 338,
 function dropGlue0(value: Noisy): void {
 	drop(value);
 }
-function dropGlue1<F>(value: Option<F>, drop0?: (value: F) => void): void {
+function dropGlue1<F>(value: OptionType<F>, drop0?: (value: F) => void): void {
 	if (value !== null) {
 		{
 			const dropped = unwrapSome(value) as F;
@@ -64,7 +64,7 @@ function dropGlue2<F>(value: F[], drop0?: (value: F) => void): void {
 		}
 	});
 }
-function dropGlue3<F>(value: Option<F>, drop0?: (value: F) => void): void {
+function dropGlue3<F>(value: OptionType<F>, drop0?: (value: F) => void): void {
 	if (value !== null) {
 		{
 			const dropped = unwrapSome(value) as F;
@@ -130,7 +130,7 @@ function dropGlue9<F>(value: Op<F>, drop0?: (value: F) => void): void {
 		}
 	}
 }
-function dropGlue10<F>(value: Option<Op<F>>, drop0?: (value: F) => void): void {
+function dropGlue10<F>(value: OptionType<Op<F>>, drop0?: (value: F) => void): void {
 	if (value !== null) {
 		dropGlue9(value, drop0);
 	}
@@ -141,7 +141,7 @@ function dropGlue11<F>(value: Op<F>[], drop0?: (value: F) => void): void {
 	});
 }
 function dropGlue12<F extends {
-	"call"(caller0?: Location, traitCaller?: Location): number;
+	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(value: Guarded<F>, drop0?: (value: F) => void): void {
 	let failure!: unknown;
 	try {
@@ -164,7 +164,7 @@ function dropGlue12<F extends {
 	}
 }
 function dropGlue13<F extends {
-	"call"(caller0?: Location, traitCaller?: Location): number;
+	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(value: Guarded<F>, drop0?: (value: F) => void): void {
 	let failure!: unknown;
 	try {
@@ -255,16 +255,16 @@ function dropGlue15<
 	}
 }
 function dropGlue16(value: Guarded<{
-	"call"(caller0?: Location, traitCaller?: Location): number;
+	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>): void {
 	drop_2(value);
 }
 function dropGlue17(value: Labeled<{
-	"call"(caller0?: Location, traitCaller?: Location): number;
+	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"], number>): void {
 	drop_3(value, value[Destructor.RECORDS][0]);
 }
-function dropGlue18<F>(value: Result<number, F>, drop0?: (value: F) => void): void {
+function dropGlue18<F>(value: ResultType<number, F>, drop0?: (value: F) => void): void {
 	if (value.ok) {} else {
 		{
 			const dropped = value.error;
@@ -274,7 +274,7 @@ function dropGlue18<F>(value: Result<number, F>, drop0?: (value: F) => void): vo
 		}
 	}
 }
-function dropGlue19<F>(value: Poll<F>, drop0?: (value: F) => void): void {
+function dropGlue19<F>(value: PollType<F>, drop0?: (value: F) => void): void {
 	if (value.tag === "Ready") {
 		{
 			const dropped = value[0];
@@ -284,7 +284,7 @@ function dropGlue19<F>(value: Poll<F>, drop0?: (value: F) => void): void {
 		}
 	}
 }
-function dropGlue20<F>(value: Bound<F>, drop0?: (value: F) => void): void {
+function dropGlue20<F>(value: BoundType<F>, drop0?: (value: F) => void): void {
 	if (value.tag === "Included" || value.tag === "Excluded") {
 		{
 			const dropped = value[0];
@@ -316,12 +316,12 @@ export function drop(self: Noisy): undefined {
 	return;
 }
 function offset(base: number, by: number): {
-	"call"(caller0?: Location, traitCaller?: Location): number;
+	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"] {
 	return closureOf$[crate]_124872(base, by);
 }
 function noisy(label: number): {
-	"call"(caller0?: Location, traitCaller?: Location): number;
+	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"] {
 	const held: Noisy = { 0: label } satisfies Noisy;
 	{
@@ -342,7 +342,7 @@ function noisy(label: number): {
 	}
 }
 function runAll<F extends {
-	"call"(caller0?: Location, traitCaller?: Location): number;
+	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(functions: ArrayIter<F>, drop0?: (value: F) => void): number {
 	let live = true;
 	{
@@ -351,7 +351,7 @@ function runAll<F extends {
 			live = false;
 			const held: ArrayIter<F> = functions;
 			let s!: {
-				"call"(arg0: F, caller0?: Location, traitCaller?: Location): number;
+				"call"(arg0: F, caller0?: LocationType, traitCaller?: LocationType): number;
 			}["call"];
 			let live2 = true;
 			{
@@ -415,14 +415,14 @@ function runAll<F extends {
 	}
 }
 function firstOnly<F extends {
-	"call"(caller0?: Location, traitCaller?: Location): number;
+	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(functions: ArrayIter<F>, drop0?: (value: F) => void): number {
 	{
 		let unwound3 = false;
 		try {
-			const held: Option<F> = Iter.next(functions);
+			const held: OptionType<F> = Iter.next(functions);
 			let s!: {
-				"call"(arg0: F, caller0?: Location, traitCaller?: Location): number;
+				"call"(arg0: F, caller0?: LocationType, traitCaller?: LocationType): number;
 			}["call"];
 			let live = true;
 			{
@@ -482,7 +482,7 @@ function firstOnly<F extends {
 	}
 }
 function collected<F extends {
-	"call"(caller0?: Location, traitCaller?: Location): number;
+	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(functions: ArrayIter<F>, layout0: SortLayout | undefined, drop0?: (value: F) => void): [number | bigint, number | bigint, number] {
 	let live = true;
 	{
@@ -531,11 +531,11 @@ function collected<F extends {
 	}
 }
 function made<F extends {
-	"call"(caller0?: Location, traitCaller?: Location): number;
+	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(function_: F, dictionary2: {
-	readonly clone: (value: F, at?: Location) => F;
+	readonly clone: (value: F, at?: LocationType) => F;
 } & {
-	"cloneFrom"?(target: F | Ref<F>, source: F, at?: Location): undefined;
+	"cloneFrom"?(target: F | Ref<F>, source: F, at?: LocationType): undefined;
 }, layout0: SortLayout | undefined, drop0?: (value: F) => void): ArrayIter<F> {
 	let live = true;
 	{
@@ -567,23 +567,23 @@ function made<F extends {
 	}
 }
 function counted<F extends {
-	"call"(caller0?: Location, traitCaller?: Location): number;
-}["call"]>(functions: ArrayIter<F>, drop0?: (value: F) => void): [number | bigint, [number | bigint, Option<number | bigint>]] {
+	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
+}["call"]>(functions: ArrayIter<F>, drop0?: (value: F) => void): [number | bigint, [number | bigint, OptionType<number | bigint>]] {
 	return [IntegerCrossing.wideHybrid(Iter.len(functions)), IntegerCrossing.pair(Iter.sizeHint(functions), (crossed) => {
 		return IntegerCrossing.wideHybrid(crossed);
 	}, (crossed2) => {
 		return Option.map(crossed2, (crossed3) => {
 			return IntegerCrossing.wideHybrid(crossed3);
 		});
-	})] satisfies [number | bigint, [number | bigint, Option<number | bigint>]];
+	})] satisfies [number | bigint, [number | bigint, OptionType<number | bigint>]];
 }
 function stepped<F extends {
-	"call"(caller0?: Location, traitCaller?: Location): number;
+	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(functions: ArrayIter<F>, drop0?: (value: F) => void): number {
-	const held: Option<F> = Iter.next(functions);
+	const held: OptionType<F> = Iter.next(functions);
 	let s!: number;
 	let s2!: {
-		"call"(arg0: F, caller0?: Location, traitCaller?: Location): number;
+		"call"(arg0: F, caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"];
 	let live = true;
 	{
@@ -632,7 +632,7 @@ function stepped<F extends {
 	return Option.mapOr(held, s, s2);
 }
 function peeked<F extends {
-	"call"(caller0?: Location, traitCaller?: Location): number;
+	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(functions: Peekable<F>, drop0?: (value: F) => void): [number, number | bigint] {
 	let live = true;
 	{
@@ -662,14 +662,14 @@ function peeked<F extends {
 	}
 }
 function peekLent<F extends {
-	"call"(caller0?: Location, traitCaller?: Location): number;
+	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(functions: Peekable<F>, drop0?: (value: F) => void): number {
 	return Option.mapOr(Iter.peek(functions), 0, (function_: F): number => {
 		return function_(panicSite8, Location.stdAt(stdSite0));
 	});
 }
 function adapted<F extends {
-	"call"(caller0?: Location, traitCaller?: Location): number;
+	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(reversed: RevIter<F>, taken: TakeIter<F>, skipped: SkipIter<F>, chained: ChainIter<F>, drop0?: (value: F) => void): number[] {
 	let live = true;
 	let live2 = true;
@@ -696,7 +696,7 @@ function adapted<F extends {
 									live4 = false;
 									const held: ChainIter<F> = Iter.chain(s3, chained, drop0);
 									let s4!: {
-										"call"(arg0: F, caller0?: Location, traitCaller?: Location): number;
+										"call"(arg0: F, caller0?: LocationType, traitCaller?: LocationType): number;
 									}["call"];
 									let live5 = true;
 									{
@@ -816,7 +816,7 @@ function adapted<F extends {
 	}
 }
 function numbered<F extends {
-	"call"(caller0?: Location, traitCaller?: Location): number;
+	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(functions: MapIter<[number, F], [number | bigint, F]>, drop0?: (value: F) => void): [number | bigint, number][] {
 	let live = true;
 	{
@@ -825,7 +825,7 @@ function numbered<F extends {
 			live = false;
 			const held: MapIter<[number, F], [number | bigint, F]> = functions;
 			let s!: {
-				"call"(arg0: [number | bigint, F], caller0?: Location, traitCaller?: Location): [number | bigint, number];
+				"call"(arg0: [number | bigint, F], caller0?: LocationType, traitCaller?: LocationType): [number | bigint, number];
 			}["call"];
 			let live2 = true;
 			{
@@ -932,7 +932,7 @@ function numbered<F extends {
 	}
 }
 function zipped<F extends {
-	"call"(caller0?: Location, traitCaller?: Location): number;
+	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(pairs: ZipIter<F, number>, drop0?: (value: F) => void): number[] {
 	let live = true;
 	{
@@ -941,7 +941,7 @@ function zipped<F extends {
 			live = false;
 			const held: ZipIter<F, number> = pairs;
 			let s!: {
-				"call"(arg0: [F, number], caller0?: Location, traitCaller?: Location): number;
+				"call"(arg0: [F, number], caller0?: LocationType, traitCaller?: LocationType): number;
 			}["call"];
 			let live2 = true;
 			{
@@ -1049,10 +1049,10 @@ function zipped<F extends {
 }
 function mapped<
 	F extends {
-		"call"(caller0?: Location, traitCaller?: Location): number;
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"],
 	G extends {
-		"call"(arg0: F, caller0?: Location, traitCaller?: Location): number;
+		"call"(arg0: F, caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]
 >(results: MapIter<F, number>, drop0?: (value: F) => void, drop1?: (value: G) => void): number {
 	let live = true;
@@ -1080,10 +1080,10 @@ function mapped<
 }
 function kept<
 	F extends {
-		"call"(caller0?: Location, traitCaller?: Location): number;
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"],
 	P extends {
-		"call"(arg0: F, caller0?: Location, traitCaller?: Location): boolean;
+		"call"(arg0: F, caller0?: LocationType, traitCaller?: LocationType): boolean;
 	}["call"]
 >(kept2: FilterIter<F>, drop0?: (value: F) => void, drop1?: (value: P) => void): number[] {
 	let live = true;
@@ -1093,7 +1093,7 @@ function kept<
 			live = false;
 			const held: FilterIter<F> = kept2;
 			let s!: {
-				"call"(arg0: F, caller0?: Location, traitCaller?: Location): number;
+				"call"(arg0: F, caller0?: LocationType, traitCaller?: LocationType): number;
 			}["call"];
 			let live2 = true;
 			{
@@ -1165,8 +1165,8 @@ function kept<
 	}
 }
 function heldElsewhere<F extends {
-	"call"(caller0?: Location, traitCaller?: Location): number;
-}["call"]>(queued: ArrayIter<F>, valued: Iter<F>, ordered: Iter<F>, drop0?: (value: F) => void): number {
+	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
+}["call"]>(queued: ArrayIter<F>, valued: IterType<F>, ordered: IterType<F>, drop0?: (value: F) => void): number {
 	let live = true;
 	let live2 = true;
 	let live3 = true;
@@ -1186,7 +1186,7 @@ function heldElsewhere<F extends {
 							live3 = false;
 							const held: ChainIter<F> = Iter.chain(s2, ordered);
 							let s3!: {
-								"call"(arg0: F, caller0?: Location, traitCaller?: Location): number;
+								"call"(arg0: F, caller0?: LocationType, traitCaller?: LocationType): number;
 							}["call"];
 							let live4 = true;
 							{
@@ -1285,11 +1285,11 @@ function iterators(): undefined {
 	const base: number = 3;
 	let v!: Arguments;
 	const args: [number] = [runAll<{
-		"call"(caller0?: Location, traitCaller?: Location): number;
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>(Vec.intoIter<{
-		"call"(caller0?: Location, traitCaller?: Location): number;
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>(Vec.made([offset(base, 0), offset(base, 1)] satisfies {
-		"call"(caller0?: Location, traitCaller?: Location): number;
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"][], {
 		size: 8,
 		align: 4,
@@ -1314,15 +1314,15 @@ function iterators(): undefined {
 	print(v);
 	let v2!: Arguments;
 	const args3: [number] = [firstOnly<{
-		"call"(caller0?: Location, traitCaller?: Location): number;
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>(Vec.intoIter<{
-		"call"(caller0?: Location, traitCaller?: Location): number;
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>(Vec.made([
 		noisy(1),
 		noisy(2),
 		noisy(3)
 	] satisfies {
-		"call"(caller0?: Location, traitCaller?: Location): number;
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"][], {
 		size: 1,
 		align: 1,
@@ -1346,7 +1346,7 @@ function iterators(): undefined {
 	}]);
 	print(v2);
 	let partly: {
-		"call"(caller0?: Location, traitCaller?: Location): number;
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"][] = Vec.withCapacity(5, {
 		size: 8,
 		align: 4,
@@ -1361,17 +1361,17 @@ function iterators(): undefined {
 		offset(base, 1),
 		offset(base, 2)
 	] satisfies {
-		"call"(caller0?: Location, traitCaller?: Location): number;
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"][]);
 	let partly2: ArrayIter<{
-		"call"(caller0?: Location, traitCaller?: Location): number;
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]> = Vec.intoIter<{
-		"call"(caller0?: Location, traitCaller?: Location): number;
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>(partly);
 	Iter.next(partly2);
 	let v3!: Arguments;
 	const args5: [[number | bigint, number | bigint, number]] = [collected<{
-		"call"(caller0?: Location, traitCaller?: Location): number;
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>(partly2, {
 		size: 8,
 		align: 4,
@@ -1399,11 +1399,11 @@ function iterators(): undefined {
 	}]);
 	print(v3);
 	const given: ArrayIter<{
-		"call"(caller0?: Location, traitCaller?: Location): number;
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]> = made<{
-		"call"(caller0?: Location, traitCaller?: Location): number;
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>(offset(base, 4), Closure.cloneShared<{
-		"call"(caller0?: Location, traitCaller?: Location): number;
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>(), {
 		size: 8,
 		align: 4,
@@ -1415,7 +1415,7 @@ function iterators(): undefined {
 	});
 	let v4!: Arguments;
 	const args7: [number[]] = [Iter.collectVec(Iter.map(given, (function_: {
-		"call"(caller0?: Location, traitCaller?: Location): number;
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]): number => {
 		return function_(panicSite14, Location.stdAt(stdSite0));
 	}), void 0, {
@@ -1441,15 +1441,15 @@ function iterators(): undefined {
 	}]);
 	print(v4);
 	let lent: ArrayIter<{
-		"call"(caller0?: Location, traitCaller?: Location): number;
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]> = Vec.intoIter<{
-		"call"(caller0?: Location, traitCaller?: Location): number;
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>(Vec.made([
 		offset(base, 0),
 		offset(base, 1),
 		offset(base, 2)
 	] satisfies {
-		"call"(caller0?: Location, traitCaller?: Location): number;
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"][], {
 		size: 8,
 		align: 4,
@@ -1460,10 +1460,10 @@ function iterators(): undefined {
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}));
 	let v5!: Arguments;
-	const args9: [[number | bigint, [number | bigint, Option<number | bigint>]]] = [counted<{
-		"call"(caller0?: Location, traitCaller?: Location): number;
-	}["call"]>(lent)] satisfies [[number | bigint, [number | bigint, Option<number | bigint>]]];
-	const args10: Argument[] = [Fmt.arg(args9[0], Tuple.Debug<[number | bigint, [number | bigint, Option<number | bigint>]]>([Usize.Debug, Tuple.Debug<[number | bigint, Option<number | bigint>]>([Usize.Debug, Option.Debug(Usize.Debug)])]).fmt)] satisfies Argument[];
+	const args9: [[number | bigint, [number | bigint, OptionType<number | bigint>]]] = [counted<{
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
+	}["call"]>(lent)] satisfies [[number | bigint, [number | bigint, OptionType<number | bigint>]]];
+	const args10: Argument[] = [Fmt.arg(args9[0], Tuple.Debug<[number | bigint, [number | bigint, OptionType<number | bigint>]]>([Usize.Debug, Tuple.Debug<[number | bigint, OptionType<number | bigint>]>([Usize.Debug, Option.Debug(Usize.Debug)])]).fmt)] satisfies Argument[];
 	v5 = Fmt.compose(["", "\n"], args10, [{
 		arg: 0,
 		fill: " ",
@@ -1478,9 +1478,9 @@ function iterators(): undefined {
 	print(v5);
 	let v6!: Arguments;
 	const args11: [number, number] = [stepped<{
-		"call"(caller0?: Location, traitCaller?: Location): number;
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>(lent), stepped<{
-		"call"(caller0?: Location, traitCaller?: Location): number;
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>(lent)] satisfies [number, number];
 	const args12: Argument[] = [Fmt.arg(args11[0], I32.Display.fmt), Fmt.arg(args11[1], I32.Display.fmt)] satisfies Argument[];
 	v6 = Fmt.compose([
@@ -1511,7 +1511,7 @@ function iterators(): undefined {
 	print(v6);
 	let v7!: Arguments;
 	const args13: [number[]] = [Iter.collectVec(Iter.map(lent, (function_2: {
-		"call"(caller0?: Location, traitCaller?: Location): number;
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]): number => {
 		return function_2(panicSite15, Location.stdAt(stdSite0));
 	}), void 0, {
@@ -1537,11 +1537,11 @@ function iterators(): undefined {
 	}]);
 	print(v7);
 	let peeking: Peekable<{
-		"call"(caller0?: Location, traitCaller?: Location): number;
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]> = Iter.peekable(Vec.intoIter<{
-		"call"(caller0?: Location, traitCaller?: Location): number;
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>(Vec.made([offset(base, 5), offset(base, 6)] satisfies {
-		"call"(caller0?: Location, traitCaller?: Location): number;
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"][], {
 		size: 8,
 		align: 4,
@@ -1553,7 +1553,7 @@ function iterators(): undefined {
 	})));
 	let v8!: Arguments;
 	const args15: [number] = [peekLent<{
-		"call"(caller0?: Location, traitCaller?: Location): number;
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>(peeking)] satisfies [number];
 	const args16: Argument[] = [Fmt.arg(args15[0], I32.Display.fmt)] satisfies Argument[];
 	v8 = Fmt.compose(["", "\n"], args16, [{
@@ -1570,7 +1570,7 @@ function iterators(): undefined {
 	print(v8);
 	let v9!: Arguments;
 	const args17: [[number, number | bigint]] = [peeked<{
-		"call"(caller0?: Location, traitCaller?: Location): number;
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>(peeking)] satisfies [[number, number | bigint]];
 	const args18: Argument[] = [Fmt.arg(args17[0], Tuple.Debug<[number, number | bigint]>([I32.Debug, Usize.Debug]).fmt)] satisfies Argument[];
 	v9 = Fmt.compose(["", "\n"], args18, [{
@@ -1586,20 +1586,20 @@ function iterators(): undefined {
 	}]);
 	print(v9);
 	const make: {
-		"call"(caller0?: Location, traitCaller?: Location): ArrayIter<{
-			"call"(caller0?: Location, traitCaller?: Location): number;
+		"call"(caller0?: LocationType, traitCaller?: LocationType): ArrayIter<{
+			"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 		}["call"]>;
 	}["call"] = (): ArrayIter<{
-		"call"(caller0?: Location, traitCaller?: Location): number;
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]> => {
 		return Vec.intoIter<{
-			"call"(caller0?: Location, traitCaller?: Location): number;
+			"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 		}["call"]>(Vec.made([
 			offset(base, 0),
 			offset(base, 1),
 			offset(base, 2)
 		] satisfies {
-			"call"(caller0?: Location, traitCaller?: Location): number;
+			"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 		}["call"][], {
 			size: 8,
 			align: 4,
@@ -1612,7 +1612,7 @@ function iterators(): undefined {
 	};
 	let v10!: Arguments;
 	const args19: [number[]] = [adapted<{
-		"call"(caller0?: Location, traitCaller?: Location): number;
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>(Iter.rev(make()), Iter.take(make(), IntegerCrossing.narrowHybrid(2)), Iter.skip(make(), IntegerCrossing.narrowHybrid(1)), Iter.chain(make(), Option.intoIter(some(offset(base, 9)))))] satisfies [number[]];
 	const args20: Argument[] = [Fmt.arg(args19[0], Vec.Debug(I32.Debug).fmt)] satisfies Argument[];
 	v10 = Fmt.compose(["", "\n"], args20, [{
@@ -1628,9 +1628,9 @@ function iterators(): undefined {
 	}]);
 	print(v10);
 	let numbering: MapIter<[number, {
-		"call"(caller0?: Location, traitCaller?: Location): number;
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]], [number | bigint, {
-		"call"(caller0?: Location, traitCaller?: Location): number;
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]]> = IntegerCrossing.iterator(Iter.enumerate(make()), (crossed) => {
 		return IntegerCrossing.pair(crossed, (crossed2) => {
 			return IntegerCrossing.wideHybrid(crossed2);
@@ -1639,7 +1639,7 @@ function iterators(): undefined {
 	Iter.next(numbering);
 	let v11!: Arguments;
 	const args21: [[number | bigint, number][]] = [numbered<{
-		"call"(caller0?: Location, traitCaller?: Location): number;
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>(numbering)] satisfies [[number | bigint, number][]];
 	const args22: Argument[] = [Fmt.arg(args21[0], Vec.Debug(Tuple.Debug<[number | bigint, number]>([Usize.Debug, I32.Debug])).fmt)] satisfies Argument[];
 	v11 = Fmt.compose(["", "\n"], args22, [{
@@ -1656,7 +1656,7 @@ function iterators(): undefined {
 	print(v11);
 	let v12!: Arguments;
 	const args23: [number[]] = [zipped<{
-		"call"(caller0?: Location, traitCaller?: Location): number;
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>(Iter.zip(make(), Vec.made([10, 20] satisfies number[], {
 		size: 4,
 		align: 4,
@@ -1681,13 +1681,13 @@ function iterators(): undefined {
 	print(v12);
 	let v13!: Arguments;
 	const args25: [number] = [mapped<{
-		"call"(caller0?: Location, traitCaller?: Location): number;
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"], {
 		"call"(arg0: {
-			"call"(caller0?: Location, traitCaller?: Location): number;
-		}["call"], caller0?: Location, traitCaller?: Location): number;
+			"call"(caller0?: LocationType, traitCaller?: LocationType): number;
+		}["call"], caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>(Iter.map(make(), (function_3: {
-		"call"(caller0?: Location, traitCaller?: Location): number;
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]): number => {
 		return I32.mul(function_3(panicSite16, Location.stdAt(stdSite0)), 2, panicSite16);
 	}))] satisfies [number];
@@ -1706,13 +1706,13 @@ function iterators(): undefined {
 	print(v13);
 	let v14!: Arguments;
 	const args27: [number[]] = [kept<{
-		"call"(caller0?: Location, traitCaller?: Location): number;
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"], {
 		"call"(arg0: {
-			"call"(caller0?: Location, traitCaller?: Location): number;
-		}["call"], caller0?: Location, traitCaller?: Location): boolean;
+			"call"(caller0?: LocationType, traitCaller?: LocationType): number;
+		}["call"], caller0?: LocationType, traitCaller?: LocationType): boolean;
 	}["call"]>(Iter.filter(make(), (function_4: {
-		"call"(caller0?: Location, traitCaller?: Location): number;
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]): boolean => {
 		return function_4(panicSite17, Location.stdAt(stdSite0)) !== 4;
 	}))] satisfies [number[]];
@@ -1731,9 +1731,9 @@ function iterators(): undefined {
 	print(v14);
 	let v15!: Arguments;
 	const args29: [number] = [heldElsewhere<{
-		"call"(caller0?: Location, traitCaller?: Location): number;
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>(VecDeque.intoIter(VecDeque.from([offset(base, 0)] satisfies {
-		"call"(caller0?: Location, traitCaller?: Location): number;
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"][], {
 		size: 8,
 		align: 4,
@@ -1743,9 +1743,9 @@ function iterators(): undefined {
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	})), HashMap.intoValues(HashMap.from([[1, offset(base, 1)] satisfies [number, {
-		"call"(caller0?: Location, traitCaller?: Location): number;
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]]] satisfies [number, {
-		"call"(caller0?: Location, traitCaller?: Location): number;
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]][], U8.Hash, {
 		...U8.PartialEq,
 		isEq: true
@@ -1758,11 +1758,11 @@ function iterators(): undefined {
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, HashMap.WIDE)), BTreeMap.intoValues(BTreeMap.from([[1, offset(base, 2)] satisfies [number, {
-		"call"(caller0?: Location, traitCaller?: Location): number;
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]], [2, offset(base, 3)] satisfies [number, {
-		"call"(caller0?: Location, traitCaller?: Location): number;
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]]] satisfies [number, {
-		"call"(caller0?: Location, traitCaller?: Location): number;
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]][], U8.Ord, {
 		...U8.PartialEq,
 		isEq: true
@@ -1797,7 +1797,7 @@ type Op<F> = {
 	readonly tag: "Skip";
 };
 function apply<F extends {
-	"call"(caller0?: Location, traitCaller?: Location): number;
+	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(op: Op<F>, drop0?: (value: F) => void): number {
 	let moved = false;
 	{
@@ -1870,7 +1870,7 @@ function apply<F extends {
 	}
 }
 function applyLent<F extends {
-	"call"(caller0?: Location, traitCaller?: Location): number;
+	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(op: Op<F>, drop0?: (value: F) => void): number {
 	let matched: boolean = false;
 	let function_!: F;
@@ -1885,7 +1885,7 @@ function applyLent<F extends {
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
 function replaced<F extends {
-	"call"(caller0?: Location, traitCaller?: Location): number;
+	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(op: Op<F>, with_: F, drop0?: (value: F) => void): undefined {
 	let live = true;
 	{
@@ -1935,7 +1935,7 @@ function replaced<F extends {
 	}
 }
 function identity<F extends {
-	"call"(caller0?: Location, traitCaller?: Location): number;
+	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(op: Op<F>, drop0?: (value: F) => void): Op<F> {
 	let live = true;
 	{
@@ -1961,8 +1961,8 @@ function identity<F extends {
 	}
 }
 function applyAll<F extends {
-	"call"(caller0?: Location, traitCaller?: Location): number;
-}["call"]>(ops: Op<F>[], maybe: Option<Op<F>>, layout0: SortLayout, drop0?: (value: F) => void): number {
+	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
+}["call"]>(ops: Op<F>[], maybe: OptionType<Op<F>>, layout0: SortLayout, drop0?: (value: F) => void): number {
 	let live = true;
 	let live2 = true;
 	{
@@ -1976,7 +1976,7 @@ function applyAll<F extends {
 						dropGlue9(value, drop0);
 					});
 					let s!: {
-						"call"(arg0: Op<F>, caller0?: Location, traitCaller?: Location): number;
+						"call"(arg0: Op<F>, caller0?: LocationType, traitCaller?: LocationType): number;
 					}["call"];
 					let live3 = true;
 					{
@@ -1987,7 +1987,7 @@ function applyAll<F extends {
 									return apply<F>(argument0, drop0);
 								};
 							}) as unknown) as {
-								"call"(arg0: Op<F>, caller0?: Location, traitCaller?: Location): number;
+								"call"(arg0: Op<F>, caller0?: LocationType, traitCaller?: LocationType): number;
 							}["call"];
 							live3 = false;
 						} catch (thrown) {
@@ -2008,10 +2008,10 @@ function applyAll<F extends {
 					}
 					const s4: number = Iter.sum(Iter.map(held, s), I32);
 					live2 = false;
-					const held2: Option<Op<F>> = maybe;
+					const held2: OptionType<Op<F>> = maybe;
 					let s2!: number;
 					let s3!: {
-						"call"(arg0: Op<F>, caller0?: Location, traitCaller?: Location): number;
+						"call"(arg0: Op<F>, caller0?: LocationType, traitCaller?: LocationType): number;
 					}["call"];
 					let live4 = true;
 					{
@@ -2023,7 +2023,7 @@ function applyAll<F extends {
 									return apply<F>(argument0, drop0);
 								};
 							}) as unknown) as {
-								"call"(arg0: Op<F>, caller0?: Location, traitCaller?: Location): number;
+								"call"(arg0: Op<F>, caller0?: LocationType, traitCaller?: LocationType): number;
 							}["call"];
 							live4 = false;
 						} catch (thrown2) {
@@ -2081,22 +2081,22 @@ function enums(): undefined {
 	let v!: Arguments;
 	const base2: number = base;
 	const args: [number, number] = [apply<{
-		"call"(caller0?: Location, traitCaller?: Location): number;
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>(({
 		tag: "Run",
 		0: (): number => {
 			return base2;
 		}
 	} satisfies Op<{
-		"call"(caller0?: Location, traitCaller?: Location): number;
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>) as Op<{
-		"call"(caller0?: Location, traitCaller?: Location): number;
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>), apply<{
-		"call"(caller0?: Location, traitCaller?: Location): number;
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>(({ tag: "Skip" } satisfies Op<{
-		"call"(caller0?: Location, traitCaller?: Location): number;
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>) as Op<{
-		"call"(caller0?: Location, traitCaller?: Location): number;
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>)] satisfies [number, number];
 	const args2: Argument[] = [Fmt.arg(args[0], I32.Display.fmt), Fmt.arg(args[1], I32.Display.fmt)] satisfies Argument[];
 	v = Fmt.compose([
@@ -2128,16 +2128,16 @@ function enums(): undefined {
 	let v2!: Arguments;
 	const base3: number = base;
 	const args3: [number] = [applyLent<{
-		"call"(caller0?: Location, traitCaller?: Location): number;
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>(({
 		tag: "Run",
 		0: (): number => {
 			return I32.add(base3, 1, panicSite21);
 		}
 	} satisfies Op<{
-		"call"(caller0?: Location, traitCaller?: Location): number;
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>) as Op<{
-		"call"(caller0?: Location, traitCaller?: Location): number;
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>)] satisfies [number];
 	const args4: Argument[] = [Fmt.arg(args3[0], I32.Display.fmt)] satisfies Argument[];
 	v2 = Fmt.compose(["", "\n"], args4, [{
@@ -2153,18 +2153,18 @@ function enums(): undefined {
 	}]);
 	print(v2);
 	let op: Op<{
-		"call"(caller0?: Location, traitCaller?: Location): number;
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]> = ({ tag: "Skip" } satisfies Op<{
-		"call"(caller0?: Location, traitCaller?: Location): number;
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>) as Op<{
-		"call"(caller0?: Location, traitCaller?: Location): number;
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>;
 	replaced<{
-		"call"(caller0?: Location, traitCaller?: Location): number;
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>(op, offset(base, 2));
 	let v3!: Arguments;
 	const args5: [number] = [apply<{
-		"call"(caller0?: Location, traitCaller?: Location): number;
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>(op)] satisfies [number];
 	const args6: Argument[] = [Fmt.arg(args5[0], I32.Display.fmt)] satisfies Argument[];
 	v3 = Fmt.compose(["", "\n"], args6, [{
@@ -2181,22 +2181,22 @@ function enums(): undefined {
 	print(v3);
 	const base4: number = base;
 	const back: Op<{
-		"call"(caller0?: Location, traitCaller?: Location): number;
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]> = identity<{
-		"call"(caller0?: Location, traitCaller?: Location): number;
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>(({
 		tag: "Run",
 		0: (): number => {
 			return I32.add(base4, 7, panicSite22);
 		}
 	} satisfies Op<{
-		"call"(caller0?: Location, traitCaller?: Location): number;
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>) as Op<{
-		"call"(caller0?: Location, traitCaller?: Location): number;
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>);
 	let v4!: Arguments;
 	const args7: [number] = [apply<{
-		"call"(caller0?: Location, traitCaller?: Location): number;
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>(back)] satisfies [number];
 	const args8: Argument[] = [Fmt.arg(args7[0], I32.Display.fmt)] satisfies Argument[];
 	v4 = Fmt.compose(["", "\n"], args8, [{
@@ -2213,20 +2213,20 @@ function enums(): undefined {
 	print(v4);
 	let v5!: Arguments;
 	const args9: [number] = [applyAll<{
-		"call"(caller0?: Location, traitCaller?: Location): number;
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>(Vec.made([({
 		tag: "Run",
 		0: offset(base, 0)
 	} satisfies Op<{
-		"call"(caller0?: Location, traitCaller?: Location): number;
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>) as Op<{
-		"call"(caller0?: Location, traitCaller?: Location): number;
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>, ({ tag: "Skip" } satisfies Op<{
-		"call"(caller0?: Location, traitCaller?: Location): number;
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>) as Op<{
-		"call"(caller0?: Location, traitCaller?: Location): number;
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>] satisfies Op<{
-		"call"(caller0?: Location, traitCaller?: Location): number;
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>[], {
 		size: 12,
 		align: 4,
@@ -2251,9 +2251,9 @@ function enums(): undefined {
 		tag: "Run",
 		0: offset(base, 1)
 	} satisfies Op<{
-		"call"(caller0?: Location, traitCaller?: Location): number;
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>) as Op<{
-		"call"(caller0?: Location, traitCaller?: Location): number;
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>), {
 		size: 8,
 		align: 4,
@@ -2282,7 +2282,7 @@ type Guarded<F> = {
 	function_: F;
 };
 export function drop_2<F extends {
-	"call"(caller0?: Location, traitCaller?: Location): number;
+	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(self: Guarded<F>, drop0?: (value: F) => void): undefined {
 	let v!: Arguments;
 	const args: [number] = [self.function_(panicSite23, Location.stdAt(stdSite0))] satisfies [number];
@@ -2302,7 +2302,7 @@ export function drop_2<F extends {
 	return;
 }
 function guarded<F extends {
-	"call"(caller0?: Location, traitCaller?: Location): number;
+	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(guard: Guarded<F>, drop0?: (value: F) => void): number {
 	{
 		let unwound = false;
@@ -2322,7 +2322,7 @@ function guarded<F extends {
 	}
 }
 function guardedBack<F extends {
-	"call"(caller0?: Location, traitCaller?: Location): number;
+	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(guard: Guarded<F>, drop0?: (value: F) => void): Guarded<F> {
 	let live = true;
 	{
@@ -2363,7 +2363,7 @@ function guardedBack<F extends {
 	}
 }
 function guardedLent<F extends {
-	"call"(caller0?: Location, traitCaller?: Location): number;
+	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(guard: Guarded<F>, drop0?: (value: F) => void): number {
 	return guard.function_(panicSite26, Location.stdAt(stdSite0));
 }
@@ -2374,14 +2374,14 @@ type Labeled<
 	function_: F;
 	label: T;
 	readonly [Destructor.RECORDS]: [{
-		"fmt"(value: T, formatter: Formatter): unknown;
+		"fmt"(value: T, formatter: FormatterType): unknown;
 	}];
 };
 export function drop_3<
 	F,
 	T
 >(self: Labeled<F, T>, dictionary2: {
-	"fmt"(value: T, formatter: Formatter): unknown;
+	"fmt"(value: T, formatter: FormatterType): unknown;
 }, drop0?: (value: F) => void, drop1?: (value: T) => void): undefined {
 	let v!: Arguments;
 	const args: [T] = [self.label] satisfies [T];
@@ -2402,11 +2402,11 @@ export function drop_3<
 }
 function labeled<
 	F extends {
-		"call"(caller0?: Location, traitCaller?: Location): number;
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"],
 	T
 >(held: Labeled<F, T>, dictionary3: {
-	"fmt"(value: T, formatter: Formatter): unknown;
+	"fmt"(value: T, formatter: FormatterType): unknown;
 }, drop0?: (value: F) => void, drop1?: (value: T) => void): number {
 	{
 		let unwound = false;
@@ -2427,11 +2427,11 @@ function labeled<
 }
 function relabeled<
 	F extends {
-		"call"(caller0?: Location, traitCaller?: Location): number;
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"],
 	T
 >(held: Labeled<F, T>, dictionary3: {
-	"fmt"(value: T, formatter: Formatter): unknown;
+	"fmt"(value: T, formatter: FormatterType): unknown;
 }, drop0?: (value: F) => void, drop1?: (value: T) => void): Labeled<F, T> {
 	let live = true;
 	{
@@ -2476,11 +2476,11 @@ function destructors(): undefined {
 	let v!: Arguments;
 	const base2: number = base;
 	const args: [number] = [guarded<{
-		"call"(caller0?: Location, traitCaller?: Location): number;
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>({ function_: (): number => {
 		return base2;
 	} } satisfies Guarded<{
-		"call"(caller0?: Location, traitCaller?: Location): number;
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>)] satisfies [number];
 	const args2: Argument[] = [Fmt.arg(args[0], I32.Display.fmt)] satisfies Argument[];
 	v = Fmt.compose(["", "\n"], args2, [{
@@ -2497,13 +2497,13 @@ function destructors(): undefined {
 	print(v);
 	const base3: number = base;
 	const kept2: Guarded<{
-		"call"(caller0?: Location, traitCaller?: Location): number;
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]> = guardedBack<{
-		"call"(caller0?: Location, traitCaller?: Location): number;
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>({ function_: (): number => {
 		return I32.add(base3, 1, panicSite29);
 	} } satisfies Guarded<{
-		"call"(caller0?: Location, traitCaller?: Location): number;
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>);
 	let live = true;
 	{
@@ -2511,7 +2511,7 @@ function destructors(): undefined {
 		try {
 			let v2!: Arguments;
 			const args3: [number] = [guardedLent<{
-				"call"(caller0?: Location, traitCaller?: Location): number;
+				"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 			}["call"]>(kept2)] satisfies [number];
 			const args4: Argument[] = [Fmt.arg(args3[0], I32.Display.fmt)] satisfies Argument[];
 			v2 = Fmt.compose(["kept ", "\n"], args4, [{
@@ -2531,7 +2531,7 @@ function destructors(): undefined {
 			let v3!: Arguments;
 			const base4: number = base;
 			const args5: [number] = [labeled<{
-				"call"(caller0?: Location, traitCaller?: Location): number;
+				"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 			}["call"], string>({
 				function_: (): number => {
 					return I32.add(base4, 2, panicSite30);
@@ -2539,7 +2539,7 @@ function destructors(): undefined {
 				label: "one",
 				[Destructor.RECORDS]: [Str.Display]
 			} satisfies Labeled<{
-				"call"(caller0?: Location, traitCaller?: Location): number;
+				"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 			}["call"], string>, Str.Display)] satisfies [number];
 			const args6: Argument[] = [Fmt.arg(args5[0], I32.Display.fmt)] satisfies Argument[];
 			v3 = Fmt.compose(["", "\n"], args6, [{
@@ -2556,9 +2556,9 @@ function destructors(): undefined {
 			print(v3);
 			const base5: number = base;
 			const back: Labeled<{
-				"call"(caller0?: Location, traitCaller?: Location): number;
+				"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 			}["call"], number> = relabeled<{
-				"call"(caller0?: Location, traitCaller?: Location): number;
+				"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 			}["call"], number>({
 				function_: (): number => {
 					return I32.add(base5, 3, panicSite31);
@@ -2566,7 +2566,7 @@ function destructors(): undefined {
 				label: 2,
 				[Destructor.RECORDS]: [I32.Display]
 			} satisfies Labeled<{
-				"call"(caller0?: Location, traitCaller?: Location): number;
+				"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 			}["call"], number>, I32.Display);
 			let live2 = true;
 			{
@@ -2625,8 +2625,8 @@ function destructors(): undefined {
 	}
 }
 function flowed<F extends {
-	"call"(caller0?: Location, traitCaller?: Location): number;
-}["call"]>(flow: Result<number, F>, drop0?: (value: F) => void): number {
+	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
+}["call"]>(flow: ResultType<number, F>, drop0?: (value: F) => void): number {
 	let moved = false;
 	{
 		let unwound2 = false;
@@ -2699,8 +2699,8 @@ function flowed<F extends {
 	}
 }
 function polled<F extends {
-	"call"(caller0?: Location, traitCaller?: Location): number;
-}["call"]>(poll: Poll<F>, drop0?: (value: F) => void): number {
+	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
+}["call"]>(poll: PollType<F>, drop0?: (value: F) => void): number {
 	let moved = false;
 	{
 		let unwound2 = false;
@@ -2772,8 +2772,8 @@ function polled<F extends {
 	}
 }
 function bounded<F extends {
-	"call"(caller0?: Location, traitCaller?: Location): number;
-}["call"]>(bound: Bound<F>, drop0?: (value: F) => void): number {
+	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
+}["call"]>(bound: BoundType<F>, drop0?: (value: F) => void): number {
 	let moved = false;
 	{
 		let unwound3 = false;
@@ -2871,21 +2871,21 @@ function bounded<F extends {
 }
 function forced<
 	F extends {
-		"call"(caller0?: Location, traitCaller?: Location): number;
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"],
 	I extends {
-		"call"(caller0?: Location, traitCaller?: Location): F;
+		"call"(caller0?: LocationType, traitCaller?: LocationType): F;
 	}["call"]
->(cell2: LazyCell<F>, drop0?: (value: F) => void, drop1?: (value: I) => void): number {
+>(cell2: LazyCellType<F>, drop0?: (value: F) => void, drop1?: (value: I) => void): number {
 	return LazyCell.force(cell2)(panicSite37, Location.stdAt(stdSite0));
 }
 function standard(): undefined {
 	const base: number = 3;
 	let v!: Arguments;
 	const args: [number, number] = [flowed<{
-		"call"(caller0?: Location, traitCaller?: Location): number;
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>(err(offset(base, 1))), flowed<{
-		"call"(caller0?: Location, traitCaller?: Location): number;
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>(ok(9))] satisfies [number, number];
 	const args2: Argument[] = [Fmt.arg(args[0], I32.Display.fmt), Fmt.arg(args[1], I32.Display.fmt)] satisfies Argument[];
 	v = Fmt.compose([
@@ -2915,16 +2915,16 @@ function standard(): undefined {
 	}]);
 	print(v);
 	let v2!: Arguments;
-	const variant: Poll<{
-		"call"(caller0?: Location, traitCaller?: Location): number;
+	const variant: PollType<{
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]> = {
 		tag: "Ready",
 		0: offset(base, 2)
 	};
 	const args3: [number, number] = [polled<{
-		"call"(caller0?: Location, traitCaller?: Location): number;
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>(variant), polled<{
-		"call"(caller0?: Location, traitCaller?: Location): number;
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>({ tag: "Pending" })] satisfies [number, number];
 	const args4: Argument[] = [Fmt.arg(args3[0], I32.Display.fmt), Fmt.arg(args3[1], I32.Display.fmt)] satisfies Argument[];
 	v2 = Fmt.compose([
@@ -2954,23 +2954,23 @@ function standard(): undefined {
 	}]);
 	print(v2);
 	let v3!: Arguments;
-	const variant2: Bound<{
-		"call"(caller0?: Location, traitCaller?: Location): number;
+	const variant2: BoundType<{
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]> = {
 		tag: "Included",
 		0: offset(base, 0)
 	};
 	const s: number = bounded<{
-		"call"(caller0?: Location, traitCaller?: Location): number;
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>(variant2);
-	const variant3: Bound<{
-		"call"(caller0?: Location, traitCaller?: Location): number;
+	const variant3: BoundType<{
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]> = {
 		tag: "Excluded",
 		0: offset(base, 1)
 	};
 	const args5: [number, number] = [s, bounded<{
-		"call"(caller0?: Location, traitCaller?: Location): number;
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>(variant3)] satisfies [number, number];
 	const args6: Argument[] = [Fmt.arg(args5[0], I32.Display.fmt), Fmt.arg(args5[1], I32.Display.fmt)] satisfies Argument[];
 	v3 = Fmt.compose([
@@ -3000,20 +3000,20 @@ function standard(): undefined {
 	}]);
 	print(v3);
 	const base2: number = base;
-	const cell2: LazyCell<{
-		"call"(caller0?: Location, traitCaller?: Location): number;
+	const cell2: LazyCellType<{
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]> = LazyCell.new((): {
-		"call"(caller0?: Location, traitCaller?: Location): number;
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"] => {
 		print(Fmt.compose(["made\n"], [], []));
 		return offset(base2, 4);
 	});
 	let v4!: Arguments;
 	const args7: [number] = [forced<{
-		"call"(caller0?: Location, traitCaller?: Location): number;
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"], {
-		"call"(caller0?: Location, traitCaller?: Location): {
-			"call"(caller0?: Location, traitCaller?: Location): number;
+		"call"(caller0?: LocationType, traitCaller?: LocationType): {
+			"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 		}["call"];
 	}["call"]>(cell2)] satisfies [number];
 	const args8: Argument[] = [Fmt.arg(args7[0], I32.Display.fmt)] satisfies Argument[];
@@ -3031,10 +3031,10 @@ function standard(): undefined {
 	print(v4);
 	let v5!: Arguments;
 	const args9: [number] = [forced<{
-		"call"(caller0?: Location, traitCaller?: Location): number;
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"], {
-		"call"(caller0?: Location, traitCaller?: Location): {
-			"call"(caller0?: Location, traitCaller?: Location): number;
+		"call"(caller0?: LocationType, traitCaller?: LocationType): {
+			"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 		}["call"];
 	}["call"]>(cell2)] satisfies [number];
 	const args10: Argument[] = [Fmt.arg(args9[0], I32.Display.fmt)] satisfies Argument[];
@@ -3075,20 +3075,20 @@ export function main(): undefined {
 	return;
 }
 (function<F extends {
-	"call"(caller0?: Location, traitCaller?: Location): number;
-}["call"]>(ops: Op<F>[], maybe: Option<Op<F>>, layout0: SortLayout, drop0?: (value: F) => void): unknown {
+	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
+}["call"]>(ops: Op<F>[], maybe: OptionType<Op<F>>, layout0: SortLayout, drop0?: (value: F) => void): unknown {
 	return [(Island.instanceValue("[crate]:125727:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
 		return (argument0: Op<F>): number => {
 			return apply<F>(argument0, drop0);
 		};
 	}) as unknown) as {
-		"call"(arg0: Op<F>, caller0?: Location, traitCaller?: Location): number;
+		"call"(arg0: Op<F>, caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"], (Island.instanceValue("[crate]:125732:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
 		return (argument0: Op<F>): number => {
 			return apply<F>(argument0, drop0);
 		};
 	}) as unknown) as {
-		"call"(arg0: Op<F>, caller0?: Location, traitCaller?: Location): number;
+		"call"(arg0: Op<F>, caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]];
 })(void 0 as never, void 0 as never, {
 	size: 8,
@@ -3100,24 +3100,24 @@ export function main(): undefined {
 	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 });
 Island.registerMaker("values:[crate]:3775", function<F extends {
-	"call"(caller0?: Location, traitCaller?: Location): number;
-}["call"]>(ops: Op<F>[], maybe: Option<Op<F>>, layout0: SortLayout, drop0?: (value: F) => void): unknown {
+	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
+}["call"]>(ops: Op<F>[], maybe: OptionType<Op<F>>, layout0: SortLayout, drop0?: (value: F) => void): unknown {
 	return [(Island.instanceValue("[crate]:125727:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
 		return (argument0: Op<F>): number => {
 			return apply<F>(argument0, drop0);
 		};
 	}) as unknown) as {
-		"call"(arg0: Op<F>, caller0?: Location, traitCaller?: Location): number;
+		"call"(arg0: Op<F>, caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"], (Island.instanceValue("[crate]:125732:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
 		return (argument0: Op<F>): number => {
 			return apply<F>(argument0, drop0);
 		};
 	}) as unknown) as {
-		"call"(arg0: Op<F>, caller0?: Location, traitCaller?: Location): number;
+		"call"(arg0: Op<F>, caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]];
 } as never);
 const closureOf$[crate]_124872 = (base2: number, by2: number): {
-	"call"(caller0?: Location, traitCaller?: Location): number;
+	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"] => {
 	const base3: number = base2;
 	const by3: number = by2;
@@ -3135,7 +3135,7 @@ Island.registerClosure("[crate]:124872", Island.of<[number, number]>({
 	}
 }), closureOf$[crate]_124872);
 const closureOf$[crate]_124882 = (held2: number): {
-	"call"(caller0?: Location, traitCaller?: Location): number;
+	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"] => {
 	const held3: number = held2;
 	return Island.closureMade("[crate]:124882", [held2], (): number => {

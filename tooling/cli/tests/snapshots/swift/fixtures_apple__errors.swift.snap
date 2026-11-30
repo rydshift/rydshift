@@ -4,7 +4,7 @@ source: tooling/cli/tests/generated.rs
 import RydshiftMirror
 import Foundation
 import RydshiftApple
-import rydshift_0_1_0_[crate]
+import rydshift_[version]_[crate]
 
 extension crate {
     public enum errors {
@@ -38,7 +38,7 @@ extension crate {
                             let value_7 = expression
                             let value_8 = RydshiftMirror.Str("caab aaa")
                             let value_9 = crate.bound.NsRegularExpressionMatchingOptions((0 as Swift.UInt))
-                            let value_10 = rydshift_0_1_0_[crate].crate.apple.foundation.NsRange(location: (0 as Swift.Int), length: (8 as Swift.Int))
+                            let value_10 = rydshift_[version]_[crate].crate.apple.foundation.NsRange(location: (0 as Swift.Int), length: (8 as Swift.Int))
                             let value_11 = RydshiftApple.Bridge.platformText(value_8)
                             let value_12 = Foundation.NSRegularExpression.MatchingOptions(rawValue: value_9._0)
                             let value_13 = Foundation.NSRange(location: value_10.location, length: value_10.length)

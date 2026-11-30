@@ -19,7 +19,7 @@ import {
   writeU8 as writeU8Hasher,
   writeUsize as writeUsizeHasher,
 } from "../../hash/hash.ts";
-import type { Ordering } from "../../cmp/index.ts";
+import type { Ordering } from "../../cmp/cmp.ts";
 import { LITERAL, panic } from "../../lang/panic.ts";
 import type {
   Binary,

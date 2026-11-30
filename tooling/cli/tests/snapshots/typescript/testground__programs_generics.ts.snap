@@ -3,7 +3,7 @@ source: tooling/cli/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
 import { I32, I64, I128, U8, U64, U128, Usize, IntegerCrossing, F64, Bool, Char, Str, RustString, Fmt, print, Island, Vec, some, panicArguments, panicLiteral, unwinding, continued, continueUnwinding, Option, Result, Tuple, ref, RefRecord, deref as mirrorDeref, asRef, Rc, RefCell, BorrowRef, BorrowRefMut, Mutex, MutexGuard, PoisonError, Never, Discriminant, HashMap, HashSet, VecDeque, Iter, Location, Future, Waker, Context, RandomState } from "@rydshift/mirror";
-import type { DynBound, Arguments, Argument, Ref, Formatter, SliceMut, FmtError, Poll, FilterIter } from "@rydshift/mirror";
+import type { DynBound, OptionType, ResultType, Arguments, Argument, Ref, RcType, RefCellType, BorrowRefType, BorrowRefMutType, MutexType, MutexGuardType, PoisonErrorType, FormatterType, SliceMut, FmtErrorType, HashSetType, VecDequeType, RustStringType, RandomStateType, FutureType, ContextType, PollType, FilterIter, LocationType } from "@rydshift/mirror";
 import { add, isEven } from "./programs_generics/math_utils.ts";
 const stdSite0 = Location.librarySite("library/core/src/array/mod.rs", 486, 21);
 const stdSite1 = Location.librarySite("library/core/src/slice/cmp.rs", 123, 25);
@@ -180,13 +180,13 @@ function dropGlue3<T>(value: Expr<T>, drop0?: (value: T) => void): void {
 		throw continueUnwinding(failure2);
 	}
 }
-function dropGlue4(value: PoisonError<MutexGuard<number>>): void {
+function dropGlue4(value: PoisonErrorType<MutexGuardType<number>>): void {
 	MutexGuard.drop(PoisonError.intoInner(value));
 }
-function dropGlue5(value: Rc<number>): void {
+function dropGlue5(value: RcType<number>): void {
 	Rc.drop(value);
 }
-function dropGlue7(value: Rc<RefCell<RustString[]>>): void {
+function dropGlue7(value: RcType<RefCellType<RustStringType[]>>): void {
 	Rc.drop(value);
 }
 function dropGlue6(value: Tracker): void {
@@ -242,9 +242,9 @@ function GREETING(): string {
 	return GREETINGCell.v;
 }
 var LOCKCell: {
-	v: Mutex<number>;
+	v: MutexType<number>;
 } | undefined;
-function LOCK(): Mutex<number> {
+function LOCK(): MutexType<number> {
 	if (LOCKCell === void 0) {
 		LOCKCell = { v: Mutex.new(0) };
 	}
@@ -260,9 +260,9 @@ const Matrix = {
 	}, dictionary2: {
 		readonly clone: (value: T) => T;
 	}, dictionary3: {
-		readonly clone: (value: T, at?: Location) => T;
+		readonly clone: (value: T, at?: LocationType) => T;
 	} & {
-		"cloneFrom"?(target: T | Ref<T>, source: T, at?: Location): undefined;
+		"cloneFrom"?(target: T | Ref<T>, source: T, at?: LocationType): undefined;
 	}): Matrix<T> {
 		const repeat: T = dictionary1.default();
 		const repeat2: T[] = Array.from({ length: IntegerCrossing.narrowHybrid(COLUMNS) }, () => {
@@ -279,46 +279,46 @@ const Matrix = {
 	}, dictionary2: {
 		readonly clone: (value: T) => T;
 	}, dictionary3: {
-		readonly clone: (value: T, at?: Location) => T;
+		readonly clone: (value: T, at?: LocationType) => T;
 	} & {
-		"cloneFrom"?(target: T | Ref<T>, source: T, at?: Location): undefined;
-	}): Option<T> {
-		return Option.andThen(Vec.get(self[0], IntegerCrossing.narrowHybrid(row)), (cells: T[]): Option<T> => {
+		"cloneFrom"?(target: T | Ref<T>, source: T, at?: LocationType): undefined;
+	}): OptionType<T> {
+		return Option.andThen(Vec.get(self[0], IntegerCrossing.narrowHybrid(row)), (cells: T[]): OptionType<T> => {
 			return Vec.get(cells, IntegerCrossing.narrowHybrid(column));
 		});
 	}
 };
 export function clone<T>(self: Matrix<T>, ROWS: number | bigint, COLUMNS: number | bigint, dictionary1: {
-	readonly clone: (value: T, at?: Location) => T;
+	readonly clone: (value: T, at?: LocationType) => T;
 } & {
-	"cloneFrom"?(target: T | Ref<T>, source: T, at?: Location): undefined;
+	"cloneFrom"?(target: T | Ref<T>, source: T, at?: LocationType): undefined;
 }, drop0?: (value: T) => void): Matrix<T> {
 	return { 0: Vec.Clone(Vec.Clone(dictionary1, drop0, Location.stdAt(stdSite0)), (value: T[]): void => {
 		dropGlue0(value, drop0);
 	}, Location.stdAt(stdSite0)).clone(self[0]) } satisfies Matrix<T>;
 }
-export function fmt<T>(self: Matrix<T>, f: Formatter, ROWS: number | bigint, COLUMNS: number | bigint, dictionary1: {
-	"fmt"(value: T, formatter: Formatter): unknown;
+export function fmt<T>(self: Matrix<T>, f: FormatterType, ROWS: number | bigint, COLUMNS: number | bigint, dictionary1: {
+	"fmt"(value: T, formatter: FormatterType): unknown;
 } & {
 	readonly trustedRandomAccess?: boolean | undefined;
-}, drop0?: (value: T) => void): Result<undefined, FmtError> {
+}, drop0?: (value: T) => void): ResultType<undefined, FmtErrorType> {
 	return Fmt.debugTupleFieldsFinish(f, "Matrix", [self[0]], [Vec.Debug(Vec.Debug(dictionary1))]);
 }
 export function eq<T>(self: Matrix<T>, other: Matrix<T>, ROWS: number | bigint, COLUMNS: number | bigint, dictionary1: {
-	readonly eq: (left: T, right: T, at?: Location) => boolean;
+	readonly eq: (left: T, right: T, at?: LocationType) => boolean;
 } & {
 	readonly isEq?: boolean | undefined;
 }, drop0?: (value: T) => void): boolean {
 	return Vec.PartialEq(Vec.PartialEq(dictionary1, Location.stdAt(stdSite1)), Location.stdAt(stdSite1)).eq(self[0], other[0]);
 }
-export function index<T>(self: Matrix<T>, parameter: [number | bigint, number | bigint], ROWS: number | bigint, COLUMNS: number | bigint, caller0: Location, drop0?: (value: T) => void): T {
+export function index<T>(self: Matrix<T>, parameter: [number | bigint, number | bigint], ROWS: number | bigint, COLUMNS: number | bigint, caller0: LocationType, drop0?: (value: T) => void): T {
 	let row!: number | bigint;
 	let column!: number | bigint;
 	const patternValue = parameter;
 	true && (row = patternValue[0], true) && (column = patternValue[1], true);
 	return Vec.index(Vec.index(self[0], IntegerCrossing.narrowHybrid(row), caller0), IntegerCrossing.narrowHybrid(column), caller0);
 }
-export function indexMut<T>(self: Matrix<T>, parameter: [number | bigint, number | bigint], ROWS: number | bigint, COLUMNS: number | bigint, caller0: Location, drop0?: (value: T) => void): T | Ref<T> {
+export function indexMut<T>(self: Matrix<T>, parameter: [number | bigint, number | bigint], ROWS: number | bigint, COLUMNS: number | bigint, caller0: LocationType, drop0?: (value: T) => void): T | Ref<T> {
 	let row!: number | bigint;
 	let column!: number | bigint;
 	const patternValue = parameter;
@@ -355,14 +355,14 @@ type Expr<T> = {
 	0: Expr<T>;
 } | {
 	readonly tag: "Var";
-	0: RustString;
+	0: RustStringType;
 };
 const Expr = {
 	map: function<
 		T,
 		U,
 		F extends {
-			"call"(arg0: T, caller0?: Location, traitCaller?: Location): U;
+			"call"(arg0: T, caller0?: LocationType, traitCaller?: LocationType): U;
 		}["call"]
 	>(self: Expr<T>, function_: F, drop0?: (value: T) => void, drop1?: (value: U) => void, drop2?: (value: F) => void): Expr<U> {
 		let live = true;
@@ -439,7 +439,7 @@ const Expr = {
 		T,
 		U,
 		F extends {
-			"call"(arg0: T, caller0?: Location, traitCaller?: Location): U;
+			"call"(arg0: T, caller0?: LocationType, traitCaller?: LocationType): U;
 		}["call"]
 	>(self: Expr<T>, function_: F | Ref<F>, drop0?: (value: T) => void, drop1?: (value: U) => void, drop2?: (value: F) => void): Expr<U> {
 		let moved = false;
@@ -603,7 +603,7 @@ const Expr = {
 						}
 					}
 				}
-				let name!: RustString;
+				let name!: RustStringType;
 				if (!matched && true && self.tag === "Var" && (name = self[0], true)) {
 					matched = true;
 					return ({
@@ -671,9 +671,9 @@ const Expr = {
 	}
 };
 export function clone2<T>(self: Expr<T>, dictionary1: {
-	readonly clone: (value: T, at?: Location) => T;
+	readonly clone: (value: T, at?: LocationType) => T;
 } & {
-	"cloneFrom"?(target: T | Ref<T>, source: T, at?: Location): undefined;
+	"cloneFrom"?(target: T | Ref<T>, source: T, at?: LocationType): undefined;
 }, drop0?: (value: T) => void): Expr<T> {
 	let matched: boolean = false;
 	let __self0!: T;
@@ -732,7 +732,7 @@ export function clone2<T>(self: Expr<T>, dictionary1: {
 			} }.clone(__self0_3)
 		} satisfies Expr<T>) as Expr<T>;
 	}
-	let __self0_4!: RustString;
+	let __self0_4!: RustStringType;
 	if (!matched && true && self.tag === "Var" && (__self0_4 = self[0], true)) {
 		matched = true;
 		return ({
@@ -742,11 +742,11 @@ export function clone2<T>(self: Expr<T>, dictionary1: {
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-export function fmt2<T>(self: Expr<T>, f: Formatter, dictionary1: {
-	"fmt"(value: T, formatter: Formatter): unknown;
+export function fmt2<T>(self: Expr<T>, f: FormatterType, dictionary1: {
+	"fmt"(value: T, formatter: FormatterType): unknown;
 } & {
 	readonly trustedRandomAccess?: boolean | undefined;
-}, drop0?: (value: T) => void): Result<undefined, FmtError> {
+}, drop0?: (value: T) => void): ResultType<undefined, FmtErrorType> {
 	let matched: boolean = false;
 	let __self0!: T;
 	if (!matched && true && self.tag === "Number" && (__self0 = self[0], true)) {
@@ -764,7 +764,7 @@ export function fmt2<T>(self: Expr<T>, f: Formatter, dictionary1: {
 		matched = true;
 		return Fmt.debugTupleFieldsFinish(f, "Neg", [__self0_3], [impl10<T>(dictionary1, drop0)]);
 	}
-	let __self0_4!: RustString;
+	let __self0_4!: RustStringType;
 	if (!matched && true && self.tag === "Var" && (__self0_4 = self[0], true)) {
 		matched = true;
 		return Fmt.debugTupleFieldsFinish(f, "Var", [__self0_4], [RustString.Debug]);
@@ -774,7 +774,7 @@ export function fmt2<T>(self: Expr<T>, f: Formatter, dictionary1: {
 export function size<T>(self: T[], drop0?: (value: T) => void): number | bigint {
 	return IntegerCrossing.wideHybrid(Vec.len(self));
 }
-export function item<T>(self: T[], index2: number | bigint, drop0?: (value: T) => void): Option<T> {
+export function item<T>(self: T[], index2: number | bigint, drop0?: (value: T) => void): OptionType<T> {
 	return Vec.get(self, IntegerCrossing.narrowHybrid(index2));
 }
 function describeContainer<
@@ -782,16 +782,16 @@ function describeContainer<
 	Associated0 = unknown
 >(container: C, dictionary1: {
 	"size"(arg0: C): number | bigint;
-	"item"(arg0: C, arg1: number | bigint): Option<Associated0>;
+	"item"(arg0: C, arg1: number | bigint): OptionType<Associated0>;
 	readonly Item_drop?: ((value: Associated0) => void) | undefined;
 }, dictionary2: {
-	"fmt"(value: Associated0, formatter: Formatter): unknown;
+	"fmt"(value: Associated0, formatter: FormatterType): unknown;
 } & {
 	readonly trustedRandomAccess?: boolean | undefined;
-}, drop0?: (value: C) => void): RustString {
-	let v!: RustString;
+}, drop0?: (value: C) => void): RustStringType {
+	let v!: RustStringType;
 	let v2!: Arguments;
-	const args: [number | bigint, Option<Associated0>] = [dictionary1.size(container), dictionary1.item(container, 0)] satisfies [number | bigint, Option<Associated0>];
+	const args: [number | bigint, OptionType<Associated0>] = [dictionary1.size(container), dictionary1.item(container, 0)] satisfies [number | bigint, OptionType<Associated0>];
 	const args2: Argument[] = [Fmt.arg(args[0], Usize.Display.fmt), Fmt.arg(args[1], Option.Debug(dictionary2).fmt)] satisfies Argument[];
 	v2 = Fmt.compose([
 		"size ",
@@ -821,8 +821,8 @@ function describeContainer<
 	v = RustString.format(v2);
 	return v;
 }
-export function toOutput(self: number): RustString {
-	let v!: RustString;
+export function toOutput(self: number): RustStringType {
+	let v!: RustStringType;
 	let v2!: Arguments;
 	const args: [number] = [self] satisfies [number];
 	const args2: Argument[] = [Fmt.arg(args[0], RustString.unspecialized(I32.Display).fmt)] satisfies Argument[];
@@ -841,18 +841,18 @@ export function toOutput(self: number): RustString {
 	return v;
 }
 export function toOutput2<T>(self: T[], dictionary1: {
-	"fmt"(value: T, formatter: Formatter): unknown;
-}, drop0?: (value: T) => void): RustString {
+	"fmt"(value: T, formatter: FormatterType): unknown;
+}, drop0?: (value: T) => void): RustStringType {
 	return RustString.joinBorrowed(Iter.collectVec(Iter.map(IntegerCrossing.iterator(Iter.enumerate(Vec.iter(self)), (crossed) => {
 		return IntegerCrossing.pair(crossed, (crossed2) => {
 			return IntegerCrossing.wideHybrid(crossed2);
 		}, IntegerCrossing.same);
-	}), (parameter: [number | bigint, T]): RustString => {
+	}), (parameter: [number | bigint, T]): RustStringType => {
 		let index2!: number | bigint;
 		let value!: T;
 		const patternValue = parameter;
 		true && (index2 = patternValue[0], true) && (value = patternValue[1], true);
-		let v!: RustString;
+		let v!: RustStringType;
 		let v2!: Arguments;
 		const args: [number | bigint, T] = [index2, value] satisfies [number | bigint, T];
 		const args2: Argument[] = [Fmt.arg(args[0], Usize.Display.fmt), Fmt.arg(args[1], RustString.unspecialized(dictionary1).fmt)] satisfies Argument[];
@@ -897,7 +897,7 @@ export function toOutput2<T>(self: T[], dictionary1: {
 		name: "alloc::string::String",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	}), ", ", { borrow: (value: RustString) => {
+	}), ", ", { borrow: (value: RustStringType) => {
 		return value.text;
 	} });
 }
@@ -905,17 +905,17 @@ export function addThree<
 	Self,
 	T
 >(first: T, second: T, third: T, dictionary2: {
-	readonly add: (left: T, right: T, at?: Location) => T;
+	readonly add: (left: T, right: T, at?: LocationType) => T;
 } & {
 	readonly Output_drop?: ((value: T) => void) | undefined;
 }, dictionary3: {
 	readonly clone: (value: T) => T;
 }, dictionary4: {
-	readonly clone: (value: T, at?: Location) => T;
+	readonly clone: (value: T, at?: LocationType) => T;
 } & {
-	"cloneFrom"?(target: T | Ref<T>, source: T, at?: Location): undefined;
+	"cloneFrom"?(target: T | Ref<T>, source: T, at?: LocationType): undefined;
 }, dictionary5: {
-	"fmt"(value: T, formatter: Formatter): unknown;
+	"fmt"(value: T, formatter: FormatterType): unknown;
 } & {
 	readonly trustedRandomAccess?: boolean | undefined;
 }, dictionary6: DynBound<Self, {
@@ -926,7 +926,7 @@ export function addThree<
 	return dictionary2.add(dictionary2.add(dictionary3.clone(first), dictionary3.clone(second), panicSite2), dictionary3.clone(third), panicSite2);
 }
 function accumulate<T>(values: T[] | SliceMut<T>, dictionary1: {
-	readonly into: (value: T, at?: Location) => T;
+	readonly into: (value: T, at?: LocationType) => T;
 }, drop0?: (value: T) => void): number | bigint {
 	return IntegerCrossing.wideHybrid(Vec.len(values));
 }
@@ -943,25 +943,25 @@ function longest(first: string, second: string): string {
 		return second;
 	}
 }
-function evenStrings(values: RustString[]): FilterIter<RustString> {
-	return Iter.filter(Vec.intoIter<RustString>(values), closureOf$[crate]_222233());
+function evenStrings(values: RustStringType[]): FilterIter<RustStringType> {
+	return Iter.filter(Vec.intoIter<RustStringType>(values), closureOf$[crate]_222233());
 }
 function evenNumbers(values: number[]): FilterIter<number> {
 	return Iter.filter(Vec.intoIter<number>(values, void 0, "positional"), closureOf$[crate]_222253());
 }
 type Tracker = {
 	label: string;
-	log: Rc<RefCell<RustString[]>>;
+	log: RcType<RefCellType<RustStringType[]>>;
 };
 export function drop(self: Tracker): undefined {
-	let tmp!: BorrowRefMut<RustString[]> | undefined;
+	let tmp!: BorrowRefMutType<RustStringType[]> | undefined;
 	{
 		let unwound = false;
 		try {
-			const t: BorrowRefMut<RustString[]> = RefCell.borrowMut(self.log.value, panicSite7);
+			const t: BorrowRefMutType<RustStringType[]> = RefCell.borrowMut(self.log.value, panicSite7);
 			tmp = t;
-			const s: RustString[] = t.v;
-			let v!: RustString;
+			const s: RustStringType[] = t.v;
+			let v!: RustStringType;
 			let v2!: Arguments;
 			const args: [string] = [self.label] satisfies [string];
 			const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
@@ -997,8 +997,8 @@ export function drop(self: Tracker): undefined {
 	return;
 }
 function critical(): undefined {
-	const operand: Result<MutexGuard<number>, PoisonError<MutexGuard<number>>> = Mutex.lock(LOCK());
-	let v!: MutexGuard<number>;
+	const operand: ResultType<MutexGuardType<number>, PoisonErrorType<MutexGuardType<number>>> = Mutex.lock(LOCK());
+	let v!: MutexGuardType<number>;
 	{
 		let unwound = false;
 		try {
@@ -1019,7 +1019,7 @@ function critical(): undefined {
 			}
 		}
 	}
-	const _guard: MutexGuard<number> = v;
+	const _guard: MutexGuardType<number> = v;
 	{
 		let unwound2 = false;
 		try {
@@ -1037,32 +1037,32 @@ function critical(): undefined {
 		}
 	}
 }
-function asyncAdd(left: number, right: number): Future<number> {
+function asyncAdd(left: number, right: number): FutureType<number> {
 	const left2: number = left;
 	const right2: number = right;
-	return Future.fromCoroutine(function* (_taskContext: Context): Generator<undefined, number, Context> {
+	return Future.fromCoroutine(function* (_taskContext: ContextType): Generator<undefined, number, ContextType> {
 		const left3: number = left2;
 		const right3: number = right2;
 		return I32.add(left3, right3, panicSite9);
 	});
 }
-function asyncChain(values: number[]): Future<number> {
+function asyncChain(values: number[]): FutureType<number> {
 	const values2: number[] = values;
-	return Future.fromCoroutine(function* (_taskContext: Context): Generator<undefined, number, Context> {
+	return Future.fromCoroutine(function* (_taskContext: ContextType): Generator<undefined, number, ContextType> {
 		const values3: number[] = values2;
 		let v!: number;
-		let patternValue: Future<number> = asyncAdd(Iter.sum(Vec.iter(values3), I32), 10);
+		let patternValue: FutureType<number> = asyncAdd(Iter.sum(Vec.iter(values3), I32), 10);
 		let matched: boolean = false;
-		let __awaitee!: Future<number>;
+		let __awaitee!: FutureType<number>;
 		if (!matched && (__awaitee = patternValue, true)) {
 			matched = true;
-			let polled!: Poll<number>;
+			let polled!: PollType<number>;
 			while (true) {
-				polled = { poll: (value: Future<number> | Ref<Future<number>>, right: Context, at?: Location) => {
+				polled = { poll: (value: FutureType<number> | Ref<FutureType<number>>, right: ContextType, at?: LocationType) => {
 					return Future.Future.poll(value, mirrorDeref(right), at);
 				} }.poll(ref(() => {
 					return __awaitee;
-				}, (value: Future<number>) => {
+				}, (value: FutureType<number>) => {
 					__awaitee = value;
 				}), _taskContext, panicSite10);
 				if (polled.tag !== "Pending") {
@@ -1076,18 +1076,18 @@ function asyncChain(values: number[]): Future<number> {
 			v = panicLiteral("internal error: entered unreachable code: no match arm matched");
 		}
 		const sum: number = v;
-		let patternValue2: Future<number> = asyncAdd(sum, Result.unwrapOr(I32.tryCast(IntegerCrossing.wideHybrid(Vec.len(values3)), "usize"), 0));
+		let patternValue2: FutureType<number> = asyncAdd(sum, Result.unwrapOr(I32.tryCast(IntegerCrossing.wideHybrid(Vec.len(values3)), "usize"), 0));
 		let matched2: boolean = false;
-		let __awaitee2!: Future<number>;
+		let __awaitee2!: FutureType<number>;
 		if (!matched2 && (__awaitee2 = patternValue2, true)) {
 			matched2 = true;
-			let polled2!: Poll<number>;
+			let polled2!: PollType<number>;
 			while (true) {
-				polled2 = { poll: (value: Future<number> | Ref<Future<number>>, right: Context, at?: Location) => {
+				polled2 = { poll: (value: FutureType<number> | Ref<FutureType<number>>, right: ContextType, at?: LocationType) => {
 					return Future.Future.poll(value, mirrorDeref(right), at);
 				} }.poll(ref(() => {
 					return __awaitee2;
-				}, (value2: Future<number>) => {
+				}, (value2: FutureType<number>) => {
 					__awaitee2 = value2;
 				}), _taskContext, panicSite11);
 				if (polled2.tag !== "Pending") {
@@ -1104,7 +1104,7 @@ function blockOn<
 	F,
 	Associated0 = unknown
 >(future: F, dictionary1: {
-	readonly poll: (value: F | (F | Ref<F>), right: Context, at?: Location) => Poll<Associated0>;
+	readonly poll: (value: F | (F | Ref<F>), right: ContextType, at?: LocationType) => PollType<Associated0>;
 } & {
 	readonly Output_drop?: ((value: Associated0) => void) | undefined;
 }, drop0?: (value: F) => void): Associated0 {
@@ -1112,7 +1112,7 @@ function blockOn<
 	{
 		let unwound3 = false;
 		try {
-			let context: Context = Context.fromWaker(Waker.noop());
+			let context: ContextType = Context.fromWaker(Waker.noop());
 			let pinned!: F;
 			let live2 = false;
 			{
@@ -1129,7 +1129,7 @@ function blockOn<
 					});
 					let pinned2: F | Ref<F> = v;
 					loop: while (true) {
-						let patternValue: Poll<Associated0> = dictionary1.poll(pinned2, context, panicSite12);
+						let patternValue: PollType<Associated0> = dictionary1.poll(pinned2, context, panicSite12);
 						let matched: boolean = false;
 						let output!: Associated0;
 						let live3 = false;
@@ -1328,13 +1328,13 @@ function generics(): undefined {
 	place.v = I32.add(place.v, 10, panicSite15);
 	const zeros: Matrix<number> = Matrix.zeros<number>(2, 2, I32.Default, I32.Clone, I32.Clone);
 	let v2!: Arguments;
-	const args3: [number, number, Option<number>, Option<number>, bigint] = [
+	const args3: [number, number, OptionType<number>, OptionType<number>, bigint] = [
 		Iter.sum(Iter.flatten<number[], number>(Vec.iter(matrix[0]), "keeps"), I32),
 		index<number>(matrix, [0, 1] satisfies [number | bigint, number | bigint], 2, 3, panicSite16),
 		Matrix.at<number>(zeros, 0, 0, 2, 2, I32.Default, I32.Clone, I32.Clone),
 		Matrix.at<number>(zeros, 3, 3, 2, 2, I32.Default, I32.Clone, I32.Clone),
-		Id.make<RustString>(99n).raw
-	] satisfies [number, number, Option<number>, Option<number>, bigint];
+		Id.make<RustStringType>(99n).raw
+	] satisfies [number, number, OptionType<number>, OptionType<number>, bigint];
 	const args4: Argument[] = [
 		Fmt.arg(args3[0], I32.Display.fmt),
 		Fmt.arg(args3[1], I32.Display.fmt),
@@ -1407,20 +1407,20 @@ function generics(): undefined {
 		}
 	]);
 	print(v2);
-	const boxed: SmartBox<RustString> = { value: RustString.from("Rust") } satisfies SmartBox<RustString>;
+	const boxed: SmartBox<RustStringType> = { value: RustString.from("Rust") } satisfies SmartBox<RustStringType>;
 	const point: [number, number] = [3, 4] satisfies [number, number];
-	let tmp!: Rc<number> | undefined;
-	let tmp2!: Rc<number> | undefined;
+	let tmp!: RcType<number> | undefined;
+	let tmp2!: RcType<number> | undefined;
 	{
 		let unwound = false;
 		try {
 			let v3!: Arguments;
-			const s2: number | bigint = IntegerCrossing.wideHybrid(RustString.len(deref<RustString>(boxed)));
+			const s2: number | bigint = IntegerCrossing.wideHybrid(RustString.len(deref<RustStringType>(boxed)));
 			const s3: number = F64.sqrt(point[0] * point[0] + point[1] * point[1]);
-			const t: Rc<number> = Rc.new(3);
+			const t: RcType<number> = Rc.new(3);
 			tmp = t;
 			const s: number = t.value;
-			const t2: Rc<number> = Rc.new(4);
+			const t2: RcType<number> = Rc.new(4);
 			tmp2 = t2;
 			const args5: [number | bigint, number, number] = [
 				s2,
@@ -1535,7 +1535,7 @@ function generics(): undefined {
 	} satisfies Expr<number>) as Expr<number>;
 	let v4!: Arguments;
 	const args7: [Expr<number>, Expr<number>] = [Expr.map<number, number, {
-		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>(impl9<number>(I32.Clone).clone(expression), (number_: number): number => {
 		return number_ * 1.5;
 	}), ({
@@ -1570,7 +1570,7 @@ function generics(): undefined {
 	}]);
 	print(v4);
 	let v5!: Arguments;
-	const args9: [RustString, RustString, RustString] = [
+	const args9: [RustStringType, RustStringType, RustStringType] = [
 		toOutput2<number>(Vec.made([
 			10,
 			20,
@@ -1600,7 +1600,7 @@ function generics(): undefined {
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		}), impl12<string>(), Str.Debug)
-	] satisfies [RustString, RustString, RustString];
+	] satisfies [RustStringType, RustStringType, RustStringType];
 	const args10: Argument[] = [
 		Fmt.arg(args9[0], RustString.Display.fmt),
 		Fmt.arg(args9[1], RustString.Display.fmt),
@@ -1654,7 +1654,7 @@ function generics(): undefined {
 			1,
 			2,
 			3
-		] satisfies number[], { into: (value: number, at?: Location) => {
+		] satisfies number[], { into: (value: number, at?: LocationType) => {
 			return value;
 		} }),
 		triangle(5),
@@ -1776,14 +1776,14 @@ function generics(): undefined {
 	]);
 	print(v7);
 	let v9!: Arguments;
-	let v10!: RustString;
-	let patternValue: Option<number> = some(5);
+	let v10!: RustStringType;
+	let patternValue: OptionType<number> = some(5);
 	let matched: boolean = false;
 	let number_2!: number;
 	if (!matched && true && patternValue !== null && (number_2 = patternValue, true)) {
 		if (number_2 > 10) {
 			matched = true;
-			let v11!: RustString;
+			let v11!: RustStringType;
 			let v12!: Arguments;
 			const args15: [number] = [number_2] satisfies [number];
 			const args16: Argument[] = [Fmt.arg(args15[0], I32.Display.fmt)] satisfies Argument[];
@@ -1805,7 +1805,7 @@ function generics(): undefined {
 	let number_3!: number;
 	if (!matched && true && patternValue !== null && true && (number_3 = patternValue, true) && true && 1 <= patternValue && patternValue <= 10) {
 		matched = true;
-		let v13!: RustString;
+		let v13!: RustStringType;
 		let v14!: Arguments;
 		const args17: [number] = [number_3] satisfies [number];
 		const args18: Argument[] = [Fmt.arg(args17[0], I32.Display.fmt)] satisfies Argument[];
@@ -1834,15 +1834,15 @@ function generics(): undefined {
 	if (!matched) {
 		v10 = panicLiteral("internal error: entered unreachable code: no match arm matched");
 	}
-	const s6: RustString = v10;
-	let v15!: RustString;
-	let patternValue2: Option<number> = some(20);
+	const s6: RustStringType = v10;
+	let v15!: RustStringType;
+	let patternValue2: OptionType<number> = some(20);
 	let matched2: boolean = false;
 	let number_4!: number;
 	if (!matched2 && true && patternValue2 !== null && (number_4 = patternValue2, true)) {
 		if (number_4 > 10) {
 			matched2 = true;
-			let v16!: RustString;
+			let v16!: RustStringType;
 			let v17!: Arguments;
 			const args19: [number] = [number_4] satisfies [number];
 			const args20: Argument[] = [Fmt.arg(args19[0], I32.Display.fmt)] satisfies Argument[];
@@ -1864,7 +1864,7 @@ function generics(): undefined {
 	let number_5!: number;
 	if (!matched2 && true && patternValue2 !== null && true && (number_5 = patternValue2, true) && true && 1 <= patternValue2 && patternValue2 <= 10) {
 		matched2 = true;
-		let v18!: RustString;
+		let v18!: RustStringType;
 		let v19!: Arguments;
 		const args21: [number] = [number_5] satisfies [number];
 		const args22: Argument[] = [Fmt.arg(args21[0], I32.Display.fmt)] satisfies Argument[];
@@ -1893,16 +1893,16 @@ function generics(): undefined {
 	if (!matched2) {
 		v15 = panicLiteral("internal error: entered unreachable code: no match arm matched");
 	}
-	const s7: RustString = s6;
-	const s8: RustString = v15;
-	let v20!: RustString;
-	let patternValue3: Option<number> = null;
+	const s7: RustStringType = s6;
+	const s8: RustStringType = v15;
+	let v20!: RustStringType;
+	let patternValue3: OptionType<number> = null;
 	let matched3: boolean = false;
 	let number_6!: number;
 	if (!matched3 && true && patternValue3 !== null && (number_6 = patternValue3, true)) {
 		if (number_6 > 10) {
 			matched3 = true;
-			let v21!: RustString;
+			let v21!: RustStringType;
 			let v22!: Arguments;
 			const args23: [number] = [number_6] satisfies [number];
 			const args24: Argument[] = [Fmt.arg(args23[0], I32.Display.fmt)] satisfies Argument[];
@@ -1924,7 +1924,7 @@ function generics(): undefined {
 	let number_7!: number;
 	if (!matched3 && true && patternValue3 !== null && true && (number_7 = patternValue3, true) && true && 1 <= patternValue3 && patternValue3 <= 10) {
 		matched3 = true;
-		let v23!: RustString;
+		let v23!: RustStringType;
 		let v24!: Arguments;
 		const args25: [number] = [number_7] satisfies [number];
 		const args26: Argument[] = [Fmt.arg(args25[0], I32.Display.fmt)] satisfies Argument[];
@@ -1953,11 +1953,11 @@ function generics(): undefined {
 	if (!matched3) {
 		v20 = panicLiteral("internal error: entered unreachable code: no match arm matched");
 	}
-	const args27: [RustString, RustString, RustString] = [
+	const args27: [RustStringType, RustStringType, RustStringType] = [
 		s7,
 		s8,
 		v20
-	] satisfies [RustString, RustString, RustString];
+	] satisfies [RustStringType, RustStringType, RustStringType];
 	const args28: Argument[] = [
 		Fmt.arg(args27[0], RustString.Display.fmt),
 		Fmt.arg(args27[1], RustString.Display.fmt),
@@ -2005,7 +2005,7 @@ function generics(): undefined {
 	]);
 	print(v9);
 	let v25!: Arguments;
-	const args29: [RustString[], number[]] = [Iter.collectVec(evenStrings(Vec.made([RustString.from("hi"), RustString.from("hello")] satisfies RustString[], {
+	const args29: [RustStringType[], number[]] = [Iter.collectVec(evenStrings(Vec.made([RustString.from("hi"), RustString.from("hello")] satisfies RustStringType[], {
 		size: 24,
 		align: 8,
 		niche: {
@@ -2054,7 +2054,7 @@ function generics(): undefined {
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	})] satisfies [RustString[], number[]];
+	})] satisfies [RustStringType[], number[]];
 	const args30: Argument[] = [Fmt.arg(args29[0], Vec.Debug(RustString.Debug).fmt), Fmt.arg(args29[1], Vec.Debug(I32.Debug).fmt)] satisfies Argument[];
 	v25 = Fmt.compose([
 		"",
@@ -2082,7 +2082,7 @@ function generics(): undefined {
 		debugHex: null
 	}]);
 	print(v25);
-	let queue: VecDeque<number> = VecDeque.from([
+	let queue: VecDequeType<number> = VecDeque.from([
 		1,
 		2,
 		3
@@ -2097,7 +2097,7 @@ function generics(): undefined {
 	});
 	VecDeque.pushFront(queue, 0);
 	VecDeque.pushBack(queue, 4);
-	const set: HashSet<string, RandomState> = Iter.collectHashSet(Vec.intoIter<string>([
+	const set: HashSetType<string, RandomStateType> = Iter.collectHashSet(Vec.intoIter<string>([
 		"a",
 		"b",
 		"a"
@@ -2123,7 +2123,7 @@ function generics(): undefined {
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, HashMap.WIDE);
 	let v26!: Arguments;
-	const args31: [number | bigint, VecDeque<number>] = [IntegerCrossing.wideHybrid(HashSet.len(set)), queue] satisfies [number | bigint, VecDeque<number>];
+	const args31: [number | bigint, VecDequeType<number>] = [IntegerCrossing.wideHybrid(HashSet.len(set)), queue] satisfies [number | bigint, VecDequeType<number>];
 	const args32: Argument[] = [Fmt.arg(args31[1], VecDeque.Debug(I32.Debug).fmt), Fmt.arg(args31[0], Usize.Display.fmt)] satisfies Argument[];
 	v26 = Fmt.compose([
 		"",
@@ -2151,7 +2151,7 @@ function generics(): undefined {
 		debugHex: null
 	}]);
 	print(v26);
-	const log: Rc<RefCell<RustString[]>> = Rc.new(RefCell.new(Vec.made(Vec.new(), {
+	const log: RcType<RefCellType<RustStringType[]>> = Rc.new(RefCell.new(Vec.made(Vec.new(), {
 		size: 24,
 		align: 8,
 		niche: {
@@ -2165,20 +2165,20 @@ function generics(): undefined {
 		name: "alloc::string::String",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	}) satisfies RustString[]));
+	}) satisfies RustStringType[]));
 	{
 		let unwound8 = false;
 		try {
 			const _first: Tracker = {
 				label: "inner-1",
-				log: Rc.Clone<RefCell<RustString[]>>().clone(log)
+				log: Rc.Clone<RefCellType<RustStringType[]>>().clone(log)
 			} satisfies Tracker;
 			{
 				let unwound3 = false;
 				try {
 					const _second: Tracker = {
 						label: "inner-2",
-						log: Rc.Clone<RefCell<RustString[]>>().clone(log)
+						log: Rc.Clone<RefCellType<RustStringType[]>>().clone(log)
 					} satisfies Tracker;
 					{
 						let unwound2 = false;
@@ -2208,15 +2208,15 @@ function generics(): undefined {
 			}
 			dropGlue6({
 				label: "outer",
-				log: Rc.Clone<RefCell<RustString[]>>().clone(log)
+				log: Rc.Clone<RefCellType<RustStringType[]>>().clone(log)
 			} satisfies Tracker);
 			critical();
-			let tmp3!: MutexGuard<number> | undefined;
+			let tmp3!: MutexGuardType<number> | undefined;
 			{
 				let unwound5 = false;
 				try {
-					const operand: Result<MutexGuard<number>, PoisonError<MutexGuard<number>>> = Mutex.lock(LOCK());
-					let v27!: MutexGuard<number>;
+					const operand: ResultType<MutexGuardType<number>, PoisonErrorType<MutexGuardType<number>>> = Mutex.lock(LOCK());
+					let v27!: MutexGuardType<number>;
 					{
 						let unwound4 = false;
 						try {
@@ -2237,7 +2237,7 @@ function generics(): undefined {
 							}
 						}
 					}
-					const t3: MutexGuard<number> = v27;
+					const t3: MutexGuardType<number> = v27;
 					tmp3 = t3;
 					t3.v = I32.add(t3.v, 1, panicSite19);
 				} catch (thrown5) {
@@ -2256,17 +2256,17 @@ function generics(): undefined {
 					}
 				}
 			}
-			let tmp4!: BorrowRef<RustString[]> | undefined;
-			let tmp5!: MutexGuard<number> | undefined;
+			let tmp4!: BorrowRefType<RustStringType[]> | undefined;
+			let tmp5!: MutexGuardType<number> | undefined;
 			{
 				let unwound7 = false;
 				try {
 					let v28!: Arguments;
-					const t4: BorrowRef<RustString[]> = RefCell.borrow(log.value, panicSite20);
+					const t4: BorrowRefType<RustStringType[]> = RefCell.borrow(log.value, panicSite20);
 					tmp4 = t4;
-					const s9: BorrowRef<RustString[]> = t4;
-					const operand2: Result<MutexGuard<number>, PoisonError<MutexGuard<number>>> = Mutex.lock(LOCK());
-					let v29!: MutexGuard<number>;
+					const s9: BorrowRefType<RustStringType[]> = t4;
+					const operand2: ResultType<MutexGuardType<number>, PoisonErrorType<MutexGuardType<number>>> = Mutex.lock(LOCK());
+					let v29!: MutexGuardType<number>;
 					{
 						let unwound6 = false;
 						try {
@@ -2287,15 +2287,15 @@ function generics(): undefined {
 							}
 						}
 					}
-					const t5: MutexGuard<number> = v29;
+					const t5: MutexGuardType<number> = v29;
 					tmp5 = t5;
-					const args33: [BorrowRef<RustString[]>, MutexGuard<number>, number, number] = [
+					const args33: [BorrowRefType<RustStringType[]>, MutexGuardType<number>, number, number] = [
 						s9,
 						t5,
-						blockOn<Future<number>, number>(asyncAdd(2, 3), { poll: (value: Future<number> | Ref<Future<number>>, right: Context, at?: Location) => {
+						blockOn<FutureType<number>, number>(asyncAdd(2, 3), { poll: (value: FutureType<number> | Ref<FutureType<number>>, right: ContextType, at?: LocationType) => {
 							return Future.Future.poll(value, mirrorDeref(right), at);
 						} }),
-						blockOn<Future<number>, number>(asyncChain(Vec.made([
+						blockOn<FutureType<number>, number>(asyncChain(Vec.made([
 							1,
 							2,
 							3,
@@ -2308,10 +2308,10 @@ function generics(): undefined {
 							name: "i32",
 							identity: "[identity]",
 							discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-						})), { poll: (value: Future<number> | Ref<Future<number>>, right: Context, at?: Location) => {
+						})), { poll: (value: FutureType<number> | Ref<FutureType<number>>, right: ContextType, at?: LocationType) => {
 							return Future.Future.poll(value, mirrorDeref(right), at);
 						} })
-					] satisfies [BorrowRef<RustString[]>, MutexGuard<number>, number, number];
+					] satisfies [BorrowRefType<RustStringType[]>, MutexGuardType<number>, number, number];
 					const args34: Argument[] = [
 						Fmt.arg(args33[0], BorrowRef.Debug(Vec.Debug(RustString.Debug)).fmt),
 						Fmt.arg(args33[1], MutexGuard.Display(I32.Display).fmt),
@@ -2436,12 +2436,12 @@ export function main(): undefined {
 	return;
 }
 export function panicCaseRefcellDoubleBorrow(): undefined {
-	const data: RefCell<number> = RefCell.new(5);
-	let first: BorrowRefMut<number> = RefCell.borrowMut(data, panicSite22);
+	const data: RefCellType<number> = RefCell.new(5);
+	let first: BorrowRefMutType<number> = RefCell.borrowMut(data, panicSite22);
 	{
 		let unwound2 = false;
 		try {
-			let second: BorrowRefMut<number> = RefCell.borrowMut(data, panicSite23);
+			let second: BorrowRefMutType<number> = RefCell.borrowMut(data, panicSite23);
 			{
 				let unwound = false;
 				try {
@@ -2478,54 +2478,54 @@ export function panicCaseUnreachableSanity(): undefined {
 	return Never.unreachable();
 }
 export function impl0<T>(ROWS: number | bigint, COLUMNS: number | bigint, dictionary1: {
-	readonly clone: (value: T, at?: Location) => T;
+	readonly clone: (value: T, at?: LocationType) => T;
 } & {
-	"cloneFrom"?(target: T | Ref<T>, source: T, at?: Location): undefined;
+	"cloneFrom"?(target: T | Ref<T>, source: T, at?: LocationType): undefined;
 }, drop0?: (value: T) => void): {
-	readonly clone: (value: Matrix<T>, at?: Location) => Matrix<T>;
+	readonly clone: (value: Matrix<T>, at?: LocationType) => Matrix<T>;
 } & {
-	"cloneFrom"?(target: Matrix<T>, source: Matrix<T>, at?: Location): undefined;
+	"cloneFrom"?(target: Matrix<T>, source: Matrix<T>, at?: LocationType): undefined;
 } {
-	const record = { clone: (arg0: Matrix<T>, _at?: Location) => {
+	const record = { clone: (arg0: Matrix<T>, _at?: LocationType): Matrix<T> => {
 		return clone<T>(arg0, ROWS, COLUMNS, dictionary1, drop0);
 	} };
 	return record;
 }
 export function impl1<T>(ROWS: number | bigint, COLUMNS: number | bigint, dictionary1: {
-	"fmt"(value: T, formatter: Formatter): unknown;
+	"fmt"(value: T, formatter: FormatterType): unknown;
 } & {
 	readonly trustedRandomAccess?: boolean | undefined;
 }, drop0?: (value: T) => void): {
-	"fmt"(value: Matrix<T>, formatter: Formatter): unknown;
+	"fmt"(value: Matrix<T>, formatter: FormatterType): unknown;
 } & {
 	readonly trustedRandomAccess?: boolean | undefined;
 } {
-	const record2 = { fmt: (arg0: Matrix<T>, arg1: Formatter) => {
+	const record2 = { fmt: (arg0: Matrix<T>, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 		return fmt<T>(arg0, arg1, ROWS, COLUMNS, dictionary1, drop0);
 	} };
 	return record2;
 }
 export function impl3<T>(ROWS: number | bigint, COLUMNS: number | bigint, dictionary1: {
-	readonly eq: (left: T, right: T, at?: Location) => boolean;
+	readonly eq: (left: T, right: T, at?: LocationType) => boolean;
 } & {
 	readonly isEq?: boolean | undefined;
 }, drop0?: (value: T) => void): {
-	readonly eq: (left: Matrix<T>, right: Matrix<T>, at?: Location) => boolean;
+	readonly eq: (left: Matrix<T>, right: Matrix<T>, at?: LocationType) => boolean;
 } & {
 	readonly isEq?: boolean | undefined;
 } {
-	const record3 = { eq: (arg0: Matrix<T>, arg1: Matrix<T>, _at?: Location) => {
+	const record3 = { eq: (arg0: Matrix<T>, arg1: Matrix<T>, _at?: LocationType): boolean => {
 		return eq<T>(arg0, arg1, ROWS, COLUMNS, dictionary1, drop0);
 	} };
 	return record3;
 }
 export function impl5<T>(ROWS: number | bigint, COLUMNS: number | bigint, drop0?: (value: T) => void): {
-	readonly index: (left: Matrix<T>, right: [number | bigint, number | bigint], at?: Location) => T;
+	readonly index: (left: Matrix<T>, right: [number | bigint, number | bigint], at?: LocationType) => T;
 } & {
 	readonly Output_drop?: ((value: T) => void) | undefined;
 } {
 	const record4 = {
-		index: (arg0: Matrix<T>, arg1: [number | bigint, number | bigint], caller0?: Location) => {
+		index: (arg0: Matrix<T>, arg1: [number | bigint, number | bigint], caller0?: LocationType): T => {
 			return index<T>(arg0, arg1, ROWS, COLUMNS, caller0 ?? panicSite27, drop0);
 		},
 		Output_drop: drop0
@@ -2533,9 +2533,9 @@ export function impl5<T>(ROWS: number | bigint, COLUMNS: number | bigint, drop0?
 	return record4;
 }
 export function impl6<T>(ROWS: number | bigint, COLUMNS: number | bigint, drop0?: (value: T) => void): {
-	"indexMut"(left: Matrix<T>, right: [number | bigint, number | bigint], at?: Location): T | Ref<T>;
+	"indexMut"(left: Matrix<T>, right: [number | bigint, number | bigint], at?: LocationType): T | Ref<T>;
 } {
-	const record5 = { indexMut: (arg0: Matrix<T> | Ref<Matrix<T>>, arg1: [number | bigint, number | bigint], caller0?: Location) => {
+	const record5 = { indexMut: (arg0: Matrix<T> | Ref<Matrix<T>>, arg1: [number | bigint, number | bigint], caller0?: LocationType): T | Ref<T> => {
 		return indexMut<T>(mirrorDeref(arg0), arg1, ROWS, COLUMNS, caller0 ?? panicSite28, drop0);
 	} };
 	return record5;
@@ -2546,7 +2546,7 @@ export function impl7<T>(drop0?: (value: T) => void): {
 	readonly Target_drop?: ((value: T) => void) | undefined;
 } {
 	const record6 = {
-		deref: (arg0: SmartBox<T>) => {
+		deref: (arg0: SmartBox<T>): T => {
 			return deref<T>(arg0, drop0);
 		},
 		Target_drop: drop0
@@ -2554,91 +2554,91 @@ export function impl7<T>(drop0?: (value: T) => void): {
 	return record6;
 }
 export function impl9<T>(dictionary1: {
-	readonly clone: (value: T, at?: Location) => T;
+	readonly clone: (value: T, at?: LocationType) => T;
 } & {
-	"cloneFrom"?(target: T | Ref<T>, source: T, at?: Location): undefined;
+	"cloneFrom"?(target: T | Ref<T>, source: T, at?: LocationType): undefined;
 }, drop0?: (value: T) => void): {
-	readonly clone: (value: Expr<T>, at?: Location) => Expr<T>;
+	readonly clone: (value: Expr<T>, at?: LocationType) => Expr<T>;
 } & {
-	"cloneFrom"?(target: Expr<T>, source: Expr<T>, at?: Location): undefined;
+	"cloneFrom"?(target: Expr<T>, source: Expr<T>, at?: LocationType): undefined;
 } {
-	const record7 = { clone: (arg0: Expr<T>, _at?: Location) => {
+	const record7 = { clone: (arg0: Expr<T>, _at?: LocationType): Expr<T> => {
 		return clone2<T>(arg0, dictionary1, drop0);
 	} };
 	return record7;
 }
 export function impl10<T>(dictionary1: {
-	"fmt"(value: T, formatter: Formatter): unknown;
+	"fmt"(value: T, formatter: FormatterType): unknown;
 } & {
 	readonly trustedRandomAccess?: boolean | undefined;
 }, drop0?: (value: T) => void): {
-	"fmt"(value: Expr<T>, formatter: Formatter): unknown;
+	"fmt"(value: Expr<T>, formatter: FormatterType): unknown;
 } & {
 	readonly trustedRandomAccess?: boolean | undefined;
 } {
-	const record8 = { fmt: (arg0: Expr<T>, arg1: Formatter) => {
+	const record8 = { fmt: (arg0: Expr<T>, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 		return fmt2<T>(arg0, arg1, dictionary1, drop0);
 	} };
 	return record8;
 }
 export function impl12<T>(drop0?: (value: T) => void): {
 	"size"(arg0: T[]): number | bigint;
-	"item"(arg0: T[], arg1: number | bigint): Option<T>;
+	"item"(arg0: T[], arg1: number | bigint): OptionType<T>;
 	readonly Item_drop?: ((value: T) => void) | undefined;
 } {
 	const record9 = {
-		size: (arg0: T[]) => {
+		size: (arg0: T[]): number | bigint => {
 			return size<T>(arg0, drop0);
 		},
-		item: (arg0: T[], arg1: number | bigint) => {
+		item: (arg0: T[], arg1: number | bigint): OptionType<T> => {
 			return item<T>(arg0, arg1, drop0);
 		},
 		Item_drop: drop0
 	};
 	return record9;
 }
-export const impl13 = { toOutput: (arg0: number) => {
+export const impl13 = { toOutput: (arg0: number): RustStringType => {
 	return toOutput(arg0);
 } };
 export function impl14<T>(dictionary1: {
-	"fmt"(value: T, formatter: Formatter): unknown;
+	"fmt"(value: T, formatter: FormatterType): unknown;
 }, drop0?: (value: T) => void): {
-	"toOutput"(arg0: T[]): RustString;
-	readonly Output_drop?: ((value: RustString) => void) | undefined;
+	"toOutput"(arg0: T[]): RustStringType;
+	readonly Output_drop?: ((value: RustStringType) => void) | undefined;
 } {
-	const record10 = { toOutput: (arg0: T[]) => {
+	const record10 = { toOutput: (arg0: T[]): RustStringType => {
 		return toOutput2<T>(arg0, dictionary1, drop0);
 	} };
 	return record10;
 }
 export function impl15<T>(dictionary0: {
-	readonly add: (left: T, right: T, at?: Location) => T;
+	readonly add: (left: T, right: T, at?: LocationType) => T;
 } & {
 	readonly Output_drop?: ((value: T) => void) | undefined;
 }, dictionary2: {
-	readonly clone: (value: T, at?: Location) => T;
+	readonly clone: (value: T, at?: LocationType) => T;
 } & {
-	"cloneFrom"?(target: T | Ref<T>, source: T, at?: Location): undefined;
+	"cloneFrom"?(target: T | Ref<T>, source: T, at?: LocationType): undefined;
 }, dictionary3: {
-	readonly clone: (value: T, at?: Location) => T;
+	readonly clone: (value: T, at?: LocationType) => T;
 } & {
-	"cloneFrom"?(target: T | Ref<T>, source: T, at?: Location): undefined;
+	"cloneFrom"?(target: T | Ref<T>, source: T, at?: LocationType): undefined;
 }, dictionary4: {
-	"fmt"(value: T, formatter: Formatter): unknown;
+	"fmt"(value: T, formatter: FormatterType): unknown;
 } & {
 	readonly trustedRandomAccess?: boolean | undefined;
 }): {
 	"addThree"(arg0: T, arg1: T, arg2: T): T;
 } {
-	const record11 = { addThree: (arg0: T, arg1: T, arg2: T) => {
+	const record11 = { addThree: (arg0: T, arg1: T, arg2: T): T => {
 		return addThree<undefined, T>(arg0, arg1, arg2, dictionary0, dictionary2, dictionary3, dictionary4, record11);
 	} };
 	return record11;
 }
 const closureOf$[crate]_222233 = (): {
-	"call"(arg0: RustString, caller0?: Location, traitCaller?: Location): boolean;
+	"call"(arg0: RustStringType, caller0?: LocationType, traitCaller?: LocationType): boolean;
 }["call"] => {
-	return Island.closureMade("[crate]:222233", [], (value: RustString): boolean => {
+	return Island.closureMade("[crate]:222233", [], (value: RustStringType): boolean => {
 		return Usize.rem(IntegerCrossing.wideHybrid(RustString.len(RustString.toString(value, RustString.Display))), 2, panicSite5) === 0;
 	});
 };
@@ -2649,7 +2649,7 @@ Island.registerClosure("[crate]:222233", Island.of<[]>({
 	}
 }), closureOf$[crate]_222233);
 const closureOf$[crate]_222253 = (): {
-	"call"(arg0: number, caller0?: Location, traitCaller?: Location): boolean;
+	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): boolean;
 }["call"] => {
 	return Island.closureMade("[crate]:222253", [], (value: number): boolean => {
 		return Usize.rem(IntegerCrossing.wideHybrid(RustString.len(RustString.toString(value, I32.Display))), 2, panicSite6) === 0;

@@ -1,9 +1,9 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
 import { I32, U8, Usize, IntegerCrossing, Fmt, print, Vec, Mem, some, panicArguments, unwinding, continued, continueUnwinding, Option, RangeFrom, ref, deref, RefCell, BorrowRefMut, Discriminant, HashMap, Reverse, Location, RandomState } from "@rydshift/mirror";
-import type { Arguments, Argument, Ref, SliceMut } from "@rydshift/mirror";
+import type { OptionType, Arguments, Argument, Ref, RefCellType, BorrowRefMutType, SliceMut, HashMapType, ReverseType, RandomStateType, LocationType } from "@rydshift/mirror";
 import { drop_4 } from "./kit.ts";
 import type { Tick } from "./kit.ts";
 const panicSite0 = Location.at("tooling/testground/src/assignments.rs", 63, 13);
@@ -67,15 +67,15 @@ function dropGlue7(value: Holder[]): void {
 		dropGlue6(element);
 	});
 }
-function dropGlue8(value: Option<Tick>): void {
+function dropGlue8(value: OptionType<Tick>): void {
 	if (value !== null) {
 		dropGlue0(value);
 	}
 }
-function dropGlue9(value: RefCell<Tick>): void {
+function dropGlue9(value: RefCellType<Tick>): void {
 	dropGlue0(RefCell.intoInner(value));
 }
-function dropGlue10(value: HashMap<number, Tick, RandomState>): void {
+function dropGlue10(value: HashMapType<number, Tick, RandomStateType>): void {
 	for (const entry of value) {
 		dropGlue0(entry[1]);
 	}
@@ -148,10 +148,10 @@ function at(index2: number | bigint): number | bigint {
 type Shelf = {
 	slots: Tick[];
 };
-export function index(self: Shelf, index2: number | bigint, caller0: Location): Tick {
+export function index(self: Shelf, index2: number | bigint, caller0: LocationType): Tick {
 	return Vec.index(self.slots, index2, caller0);
 }
-export function indexMut(self: Shelf, index2: number | bigint, caller0: Location): Tick {
+export function indexMut(self: Shelf, index2: number | bigint, caller0: LocationType): Tick {
 	let v!: Tick;
 	let v2!: Arguments;
 	const args: [number | bigint] = [index2] satisfies [number | bigint];
@@ -444,10 +444,10 @@ function late(assigned: boolean): undefined {
 	}
 }
 var SLOTCell: {
-	v: Option<Tick>;
+	v: OptionType<Tick>;
 } | undefined;
 function SLOT(): {
-	v: Option<Tick>;
+	v: OptionType<Tick>;
 } {
 	if (SLOTCell === void 0) {
 		SLOTCell = { v: null };
@@ -1026,7 +1026,7 @@ export function main(): undefined {
 									}
 									live14 = false;
 									dropGlue7(holders);
-									let wrapped: Reverse<Tick> = Reverse.new({ 0: 100 } satisfies Tick);
+									let wrapped: ReverseType<Tick> = Reverse.new({ 0: 100 } satisfies Tick);
 									let live16 = true;
 									{
 										let unwound36 = false;
@@ -1037,15 +1037,15 @@ export function main(): undefined {
 											dropGlue0(old2);
 											live16 = false;
 											dropGlue0(wrapped[0]);
-											const value6: Option<Tick> = some(make(110));
-											const old3: Option<Tick> = SLOT().v;
+											const value6: OptionType<Tick> = some(make(110));
+											const old3: OptionType<Tick> = SLOT().v;
 											SLOT().v = value6;
 											dropGlue8(old3);
-											const value7: Option<Tick> = some(make(111));
-											const old4: Option<Tick> = SLOT().v;
+											const value7: OptionType<Tick> = some(make(111));
+											const old4: OptionType<Tick> = SLOT().v;
 											SLOT().v = value7;
 											dropGlue8(old4);
-											const old5: Option<Tick> = SLOT().v;
+											const old5: OptionType<Tick> = SLOT().v;
 											SLOT().v = null;
 											dropGlue8(old5);
 											let slot: Tick = { 0: 120 } satisfies Tick;
@@ -1068,12 +1068,12 @@ export function main(): undefined {
 															dropGlue0(old6);
 															live18 = false;
 															dropGlue0(boxed);
-															const cell2: RefCell<Tick> = RefCell.new({ 0: 140 } satisfies Tick);
+															const cell2: RefCellType<Tick> = RefCell.new({ 0: 140 } satisfies Tick);
 															let live19 = true;
 															{
 																let unwound33 = false;
 																try {
-																	let tmp!: BorrowRefMut<Tick> | undefined;
+																	let tmp!: BorrowRefMutType<Tick> | undefined;
 																	{
 																		let unwound17 = false;
 																		try {
@@ -1082,7 +1082,7 @@ export function main(): undefined {
 																			{
 																				let unwound16 = false;
 																				try {
-																					const t: BorrowRefMut<Tick> = RefCell.borrowMut(cell2, panicSite16);
+																					const t: BorrowRefMutType<Tick> = RefCell.borrowMut(cell2, panicSite16);
 																					tmp = t;
 																					const place5: Tick = t.v;
 																					live20 = false;
@@ -1175,7 +1175,7 @@ export function main(): undefined {
 																		let unwound32 = false;
 																		try {
 																			let second!: Tick;
-																			let patternValue: Option<Tick> = Vec.get(values2, IntegerCrossing.narrowHybrid(at(1)));
+																			let patternValue: OptionType<Tick> = Vec.get(values2, IntegerCrossing.narrowHybrid(at(1)));
 																			if (true && patternValue !== null && (second = patternValue, true)) {
 																				const value10: Tick = make(152);
 																				{
@@ -1196,7 +1196,7 @@ export function main(): undefined {
 																				}
 																			}
 																			let first!: Tick;
-																			let patternValue2: Option<Tick> = Vec.first(values2);
+																			let patternValue2: OptionType<Tick> = Vec.first(values2);
 																			if (true && patternValue2 !== null && (first = patternValue2, true)) {
 																				const value11: Tick = make(153);
 																				{
@@ -1218,7 +1218,7 @@ export function main(): undefined {
 																			}
 																			live22 = false;
 																			dropGlue3(values2);
-																			let map: HashMap<number, Tick, RandomState> = HashMap.from([[1, { 0: 160 } satisfies Tick] satisfies [number, Tick]] satisfies [number, Tick][], I32.Hash, {
+																			let map: HashMapType<number, Tick, RandomStateType> = HashMap.from([[1, { 0: 160 } satisfies Tick] satisfies [number, Tick]] satisfies [number, Tick][], I32.Hash, {
 																				...I32.PartialEq,
 																				isEq: true
 																			}, {
@@ -1235,7 +1235,7 @@ export function main(): undefined {
 																				let unwound31 = false;
 																				try {
 																					let value12!: Tick;
-																					let patternValue3: Option<Tick> = HashMap.getBorrowed(map, 1, { borrow: (value: number) => {
+																					let patternValue3: OptionType<Tick> = HashMap.getBorrowed(map, 1, { borrow: (value: number) => {
 																						return value;
 																					} }, I32.Hash, {
 																						...I32.PartialEq,
@@ -1262,15 +1262,15 @@ export function main(): undefined {
 																					}
 																					live23 = false;
 																					dropGlue10(map);
-																					let optional: Option<Tick> = some({ 0: 165 } satisfies Tick);
+																					let optional: OptionType<Tick> = some({ 0: 165 } satisfies Tick);
 																					let live24 = true;
 																					{
 																						let unwound30 = false;
 																						try {
 																							let inner!: Tick;
-																							let patternValue4: Option<Tick> = Option.asMut(ref(() => {
+																							let patternValue4: OptionType<Tick> = Option.asMut(ref(() => {
 																								return optional;
-																							}, (value14: Option<Tick>) => {
+																							}, (value14: OptionType<Tick>) => {
 																								optional = value14;
 																							}), false);
 																							if (true && patternValue4 !== null && (inner = patternValue4, true)) {
@@ -1300,7 +1300,7 @@ export function main(): undefined {
 																								let unwound29 = false;
 																								try {
 																									let set: {
-																										"call"(arg0: Tick, caller0?: Location, traitCaller?: Location): undefined;
+																										"call"(arg0: Tick, caller0?: LocationType, traitCaller?: LocationType): undefined;
 																									}["call"] = (value16: Tick): undefined => {
 																										let live26 = true;
 																										{
@@ -1335,14 +1335,14 @@ export function main(): undefined {
 																									ref(() => {
 																										return set;
 																									}, (value17: {
-																										"call"(arg0: Tick, caller0?: Location, traitCaller?: Location): undefined;
+																										"call"(arg0: Tick, caller0?: LocationType, traitCaller?: LocationType): undefined;
 																									}["call"]) => {
 																										set = value17;
 																									}).v(make(171));
 																									ref(() => {
 																										return set;
 																									}, (value18: {
-																										"call"(arg0: Tick, caller0?: Location, traitCaller?: Location): undefined;
+																										"call"(arg0: Tick, caller0?: LocationType, traitCaller?: LocationType): undefined;
 																									}["call"]) => {
 																										set = value18;
 																									}).v(make(172));
@@ -2360,11 +2360,11 @@ export function panicCaseDestructorInBox(): undefined {
 	}
 }
 export const impl0 = {
-	index: (arg0: Shelf, arg1: number | bigint, caller0?: Location) => {
+	index: (arg0: Shelf, arg1: number | bigint, caller0?: LocationType): Tick => {
 		return index(arg0, arg1, caller0 ?? panicSite27);
 	},
 	Output_drop: dropGlue0
 };
-export const impl1 = { indexMut: (arg0: Shelf | Ref<Shelf>, arg1: number | bigint, caller0?: Location) => {
+export const impl1 = { indexMut: (arg0: Shelf | Ref<Shelf>, arg1: number | bigint, caller0?: LocationType): Tick => {
 	return indexMut(deref(arg0), arg1, caller0 ?? panicSite28);
 } };

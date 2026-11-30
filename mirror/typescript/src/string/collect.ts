@@ -20,9 +20,9 @@ import {
 	STRING_FROM_COWS_NEXT,
 	STRING_FROM_STRINGS_NEXT,
 } from "../lang/std-locations.ts";
-import type { Option } from "../option/index.ts";
+import type { Option } from "../option/option.ts";
 import { some, unwrapSome } from "../option/option.ts";
-import type { Result } from "../result/index.ts";
+import type { Result } from "../result/result.ts";
 import { newString, push, pushStr, reserve } from "./basics.ts";
 import { RustString } from "./rust-string.ts";
 import { textLength } from "../str/utf8.ts";

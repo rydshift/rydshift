@@ -1,9 +1,9 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
 import { U8, Usize, IntegerCrossing, Bool, Str, Fmt, Closure, print, Vec, some as mirrorSome, ok as mirrorOk, err as mirrorErr, panicArguments, unwinding, continued, continueUnwinding, Option, Result, Tuple, Ordering, Discriminant, HashMap, HashSet, BTreeMap, BTreeSet, Iter, Location, RandomState } from "@rydshift/mirror";
-import type { Arguments, Argument, Formatter, OrderingType, FmtError, Entry, BTreeEntry, Hasher, Remade } from "@rydshift/mirror";
+import type { OptionType, ResultType, Arguments, Argument, FormatterType, OrderingType, FmtErrorType, HashMapType, HashSetType, BTreeMapType, BTreeSetType, EntryType, BTreeEntryType, HasherType, RandomStateType, Remade, LocationType } from "@rydshift/mirror";
 import { impl0 as impl0_2, drop, Brittle, impl10, drop_2 } from "./kit.ts";
 import type { Loud } from "./kit.ts";
 const stdSite0 = Location.librarySite("library/core/src/clone.rs", 236, 5);
@@ -18,7 +18,7 @@ const panicSite7 = Location.at("tooling/testground/src/std_fallbacks.rs", 229, 9
 function dropGlue1(value: Brittle): void {
 	drop_2(value);
 }
-function dropGlue0(value: Option<Brittle>): void {
+function dropGlue0(value: OptionType<Brittle>): void {
 	if (value !== null) {
 		dropGlue1(value);
 	}
@@ -26,7 +26,7 @@ function dropGlue0(value: Option<Brittle>): void {
 function dropGlue2(value: Loud): void {
 	drop(value);
 }
-function dropGlue3(value: Result<Brittle, Brittle>): void {
+function dropGlue3(value: ResultType<Brittle, Brittle>): void {
 	if (value.ok) {
 		dropGlue1(value.value);
 	} else {
@@ -36,17 +36,17 @@ function dropGlue3(value: Result<Brittle, Brittle>): void {
 function dropGlue4(value: Keyed): void {
 	dropGlue1(value.held);
 }
-function dropGlue5(value: Option<Keyed>): void {
+function dropGlue5(value: OptionType<Keyed>): void {
 	if (value !== null) {
 		dropGlue4(value);
 	}
 }
-function dropGlue6(value: BTreeEntry<Keyed, Keyed>): void {
+function dropGlue6(value: BTreeEntryType<Keyed, Keyed>): void {
 	BTreeMap.dropVacant(value, (key: Keyed): void => {
 		dropGlue4(key);
 	});
 }
-function dropGlue7(value: BTreeSet<Keyed>): void {
+function dropGlue7(value: BTreeSetType<Keyed>): void {
 	Vec.dropEach(BTreeSet.dropOrder(value), (element) => {
 		dropGlue4(element);
 	});
@@ -72,7 +72,7 @@ function dropGlue9(value: Keyed[]): void {
 		dropGlue4(element);
 	});
 }
-function dropGlue10(value: BTreeMap<Keyed, Keyed>): void {
+function dropGlue10(value: BTreeMapType<Keyed, Keyed>): void {
 	Vec.dropEach(BTreeMap.dropOrder(value), (entry) => {
 		let failure2!: unknown;
 		try {
@@ -90,22 +90,22 @@ function dropGlue10(value: BTreeMap<Keyed, Keyed>): void {
 		}
 	});
 }
-function dropGlue11(value: Entry<Keyed, Keyed>): void {
+function dropGlue11(value: EntryType<Keyed, Keyed>): void {
 	HashMap.dropVacant(value, (key: Keyed): void => {
 		dropGlue4(key);
 	});
 }
-function dropGlue12(value: HashSet<Keyed, RandomState>): void {
+function dropGlue12(value: HashSetType<Keyed, RandomStateType>): void {
 	for (const entry of value) {
 		dropGlue4(entry);
 	}
 }
-function dropGlue13(value: Entry<Keyed, Keyed>): void {
+function dropGlue13(value: EntryType<Keyed, Keyed>): void {
 	HashMap.dropVacant(value, (key: Keyed): void => {
 		dropGlue4(key);
 	});
 }
-function dropGlue14(value: HashMap<Keyed, Keyed, RandomState>): void {
+function dropGlue14(value: HashMapType<Keyed, Keyed, RandomStateType>): void {
 	for (const entry of value) {
 		let failure!: unknown;
 		try {
@@ -123,16 +123,16 @@ function dropGlue14(value: HashMap<Keyed, Keyed, RandomState>): void {
 		}
 	}
 }
-function some(name: string): Option<Brittle> {
+function some(name: string): OptionType<Brittle> {
 	return mirrorSome(Brittle.quiet(name));
 }
-function ok(name: string): Result<Brittle, Brittle> {
+function ok(name: string): ResultType<Brittle, Brittle> {
 	return mirrorOk(Brittle.quiet(name));
 }
-function err(name: string): Result<Brittle, Brittle> {
+function err(name: string): ResultType<Brittle, Brittle> {
 	return mirrorErr(Brittle.quiet(name));
 }
-function named(value: Option<Brittle>): string {
+function named(value: OptionType<Brittle>): string {
 	{
 		let unwound = false;
 		try {
@@ -153,19 +153,19 @@ function named(value: Option<Brittle>): string {
 	}
 }
 function closures(): undefined {
-	const held2: Result<Brittle, Brittle> = ok("map_or_else value");
+	const held2: ResultType<Brittle, Brittle> = ok("map_or_else value");
 	let s2!: Remade<{
-		"call"(arg0: Brittle, caller0?: Location, traitCaller?: Location): Brittle;
+		"call"(arg0: Brittle, caller0?: LocationType, traitCaller?: LocationType): Brittle;
 	}["call"]>;
 	let s3!: Remade<{
-		"call"(arg0: Brittle, caller0?: Location, traitCaller?: Location): Brittle;
+		"call"(arg0: Brittle, caller0?: LocationType, traitCaller?: LocationType): Brittle;
 	}["call"]>;
 	let live6 = true;
 	{
 		let unwound6 = false;
 		try {
 			let v!: Remade<{
-				"call"(arg0: Brittle, caller0?: Location, traitCaller?: Location): Brittle;
+				"call"(arg0: Brittle, caller0?: LocationType, traitCaller?: LocationType): Brittle;
 			}["call"]>;
 			const capture: Loud = { 0: "map_or_else fallback" } satisfies Loud;
 			let live = true;
@@ -174,7 +174,7 @@ function closures(): undefined {
 				try {
 					live = false;
 					const make = (capture2: Loud): Remade<{
-						"call"(arg0: Brittle, caller0?: Location, traitCaller?: Location): Brittle;
+						"call"(arg0: Brittle, caller0?: LocationType, traitCaller?: LocationType): Brittle;
 					}["call"]> => {
 						let owned = true;
 						return Closure.remade(Closure.owning((error: Brittle): Brittle => {
@@ -205,7 +205,7 @@ function closures(): undefined {
 								dropGlue2(capture2);
 							}
 						}), (): Remade<{
-							"call"(arg0: Brittle, caller0?: Location, traitCaller?: Location): Brittle;
+							"call"(arg0: Brittle, caller0?: LocationType, traitCaller?: LocationType): Brittle;
 						}["call"]> => {
 							const made: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue2], Location.stdAt(stdSite0)).clone([capture2]);
 							return make(made[0]);
@@ -229,17 +229,17 @@ function closures(): undefined {
 				}
 			}
 			const held: Remade<{
-				"call"(arg0: Brittle, caller0?: Location, traitCaller?: Location): Brittle;
+				"call"(arg0: Brittle, caller0?: LocationType, traitCaller?: LocationType): Brittle;
 			}["call"]> = v;
 			let s!: Remade<{
-				"call"(arg0: Brittle, caller0?: Location, traitCaller?: Location): Brittle;
+				"call"(arg0: Brittle, caller0?: LocationType, traitCaller?: LocationType): Brittle;
 			}["call"]>;
 			let live5 = true;
 			{
 				let unwound5 = false;
 				try {
 					let v2!: Remade<{
-						"call"(arg0: Brittle, caller0?: Location, traitCaller?: Location): Brittle;
+						"call"(arg0: Brittle, caller0?: LocationType, traitCaller?: LocationType): Brittle;
 					}["call"]>;
 					const capture3: Loud = { 0: "map_or_else map" } satisfies Loud;
 					let live3 = true;
@@ -248,7 +248,7 @@ function closures(): undefined {
 						try {
 							live3 = false;
 							const make2 = (capture4: Loud): Remade<{
-								"call"(arg0: Brittle, caller0?: Location, traitCaller?: Location): Brittle;
+								"call"(arg0: Brittle, caller0?: LocationType, traitCaller?: LocationType): Brittle;
 							}["call"]> => {
 								let owned2 = true;
 								return Closure.remade(Closure.owning((value: Brittle): Brittle => {
@@ -279,7 +279,7 @@ function closures(): undefined {
 										dropGlue2(capture4);
 									}
 								}), (): Remade<{
-									"call"(arg0: Brittle, caller0?: Location, traitCaller?: Location): Brittle;
+									"call"(arg0: Brittle, caller0?: LocationType, traitCaller?: LocationType): Brittle;
 								}["call"]> => {
 									const made2: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue2], Location.stdAt(stdSite0)).clone([capture4]);
 									return make2(made2[0]);
@@ -358,16 +358,16 @@ function closures(): undefined {
 				debugHex: null
 			}]);
 			print(v3);
-			const held3: Result<Brittle, Brittle> = ok("unwrap_or_else value");
+			const held3: ResultType<Brittle, Brittle> = ok("unwrap_or_else value");
 			let s4!: Remade<{
-				"call"(arg0: Brittle, caller0?: Location, traitCaller?: Location): Brittle;
+				"call"(arg0: Brittle, caller0?: LocationType, traitCaller?: LocationType): Brittle;
 			}["call"]>;
 			let live9 = true;
 			{
 				let unwound9 = false;
 				try {
 					let v4!: Remade<{
-						"call"(arg0: Brittle, caller0?: Location, traitCaller?: Location): Brittle;
+						"call"(arg0: Brittle, caller0?: LocationType, traitCaller?: LocationType): Brittle;
 					}["call"]>;
 					const capture5: Loud = { 0: "unwrap_or_else uncalled" } satisfies Loud;
 					let live7 = true;
@@ -376,7 +376,7 @@ function closures(): undefined {
 						try {
 							live7 = false;
 							const make3 = (capture6: Loud): Remade<{
-								"call"(arg0: Brittle, caller0?: Location, traitCaller?: Location): Brittle;
+								"call"(arg0: Brittle, caller0?: LocationType, traitCaller?: LocationType): Brittle;
 							}["call"]> => {
 								let owned3 = true;
 								return Closure.remade(Closure.owning((error2: Brittle): Brittle => {
@@ -407,7 +407,7 @@ function closures(): undefined {
 										dropGlue2(capture6);
 									}
 								}), (): Remade<{
-									"call"(arg0: Brittle, caller0?: Location, traitCaller?: Location): Brittle;
+									"call"(arg0: Brittle, caller0?: LocationType, traitCaller?: LocationType): Brittle;
 								}["call"]> => {
 									const made3: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue2], Location.stdAt(stdSite0)).clone([capture6]);
 									return make3(made3[0]);
@@ -449,7 +449,7 @@ function closures(): undefined {
 				}
 			}
 			const closure: Remade<{
-				"call"(arg0: Brittle, caller0?: Location, traitCaller?: Location): Brittle;
+				"call"(arg0: Brittle, caller0?: LocationType, traitCaller?: LocationType): Brittle;
 			}["call"]> = s4;
 			let v5!: Brittle;
 			{
@@ -472,16 +472,16 @@ function closures(): undefined {
 			{
 				let unwound48 = false;
 				try {
-					const held4: Result<Brittle, Brittle> = err("unwrap_or_else error");
+					const held4: ResultType<Brittle, Brittle> = err("unwrap_or_else error");
 					let s5!: Remade<{
-						"call"(arg0: Brittle, caller0?: Location, traitCaller?: Location): Brittle;
+						"call"(arg0: Brittle, caller0?: LocationType, traitCaller?: LocationType): Brittle;
 					}["call"]>;
 					let live11 = true;
 					{
 						let unwound13 = false;
 						try {
 							let v6!: Remade<{
-								"call"(arg0: Brittle, caller0?: Location, traitCaller?: Location): Brittle;
+								"call"(arg0: Brittle, caller0?: LocationType, traitCaller?: LocationType): Brittle;
 							}["call"]>;
 							const capture7: Loud = { 0: "unwrap_or_else called" } satisfies Loud;
 							let live10 = true;
@@ -490,7 +490,7 @@ function closures(): undefined {
 								try {
 									live10 = false;
 									const make4 = (capture8: Loud): Remade<{
-										"call"(arg0: Brittle, caller0?: Location, traitCaller?: Location): Brittle;
+										"call"(arg0: Brittle, caller0?: LocationType, traitCaller?: LocationType): Brittle;
 									}["call"]> => {
 										let owned4 = true;
 										return Closure.remade(Closure.owning((error3: Brittle): Brittle => {
@@ -530,7 +530,7 @@ function closures(): undefined {
 												dropGlue2(capture8);
 											}
 										}), (): Remade<{
-											"call"(arg0: Brittle, caller0?: Location, traitCaller?: Location): Brittle;
+											"call"(arg0: Brittle, caller0?: LocationType, traitCaller?: LocationType): Brittle;
 										}["call"]> => {
 											const made4: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue2], Location.stdAt(stdSite0)).clone([capture8]);
 											return make4(made4[0]);
@@ -572,7 +572,7 @@ function closures(): undefined {
 						}
 					}
 					const closure2: Remade<{
-						"call"(arg0: Brittle, caller0?: Location, traitCaller?: Location): Brittle;
+						"call"(arg0: Brittle, caller0?: LocationType, traitCaller?: LocationType): Brittle;
 					}["call"]> = s5;
 					let v8!: Brittle;
 					{
@@ -624,16 +624,16 @@ function closures(): undefined {
 								debugHex: null
 							}]);
 							print(v9);
-							const held5: Option<Brittle> = some("inspected");
+							const held5: OptionType<Brittle> = some("inspected");
 							let s6!: Remade<{
-								"call"(arg0: Brittle, caller0?: Location, traitCaller?: Location): undefined;
+								"call"(arg0: Brittle, caller0?: LocationType, traitCaller?: LocationType): undefined;
 							}["call"]>;
 							let live13 = true;
 							{
 								let unwound16 = false;
 								try {
 									let v10!: Remade<{
-										"call"(arg0: Brittle, caller0?: Location, traitCaller?: Location): undefined;
+										"call"(arg0: Brittle, caller0?: LocationType, traitCaller?: LocationType): undefined;
 									}["call"]>;
 									const capture9: Loud = { 0: "inspect" } satisfies Loud;
 									let live12 = true;
@@ -642,7 +642,7 @@ function closures(): undefined {
 										try {
 											live12 = false;
 											const make5 = (capture10: Loud): Remade<{
-												"call"(arg0: Brittle, caller0?: Location, traitCaller?: Location): undefined;
+												"call"(arg0: Brittle, caller0?: LocationType, traitCaller?: LocationType): undefined;
 											}["call"]> => {
 												let owned5 = true;
 												return Closure.remade(Closure.owning((value4: Brittle): undefined => {
@@ -667,7 +667,7 @@ function closures(): undefined {
 														dropGlue2(capture10);
 													}
 												}), (): Remade<{
-													"call"(arg0: Brittle, caller0?: Location, traitCaller?: Location): undefined;
+													"call"(arg0: Brittle, caller0?: LocationType, traitCaller?: LocationType): undefined;
 												}["call"]> => {
 													const made5: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue2], Location.stdAt(stdSite0)).clone([capture10]);
 													return make5(made5[0]);
@@ -709,9 +709,9 @@ function closures(): undefined {
 								}
 							}
 							const closure3: Remade<{
-								"call"(arg0: Brittle, caller0?: Location, traitCaller?: Location): undefined;
+								"call"(arg0: Brittle, caller0?: LocationType, traitCaller?: LocationType): undefined;
 							}["call"]> = s6;
-							let v12!: Option<Brittle>;
+							let v12!: OptionType<Brittle>;
 							{
 								let unwound17 = false;
 								try {
@@ -728,21 +728,21 @@ function closures(): undefined {
 									}
 								}
 							}
-							const inspected: Option<Brittle> = v12;
+							const inspected: OptionType<Brittle> = v12;
 							let live14 = true;
 							{
 								let unwound46 = false;
 								try {
-									const held6: Option<Brittle> = null;
+									const held6: OptionType<Brittle> = null;
 									let s7!: Remade<{
-										"call"(arg0: Brittle, caller0?: Location, traitCaller?: Location): undefined;
+										"call"(arg0: Brittle, caller0?: LocationType, traitCaller?: LocationType): undefined;
 									}["call"]>;
 									let live16 = true;
 									{
 										let unwound19 = false;
 										try {
 											let v13!: Remade<{
-												"call"(arg0: Brittle, caller0?: Location, traitCaller?: Location): undefined;
+												"call"(arg0: Brittle, caller0?: LocationType, traitCaller?: LocationType): undefined;
 											}["call"]>;
 											const capture11: Loud = { 0: "inspect uncalled" } satisfies Loud;
 											let live15 = true;
@@ -751,7 +751,7 @@ function closures(): undefined {
 												try {
 													live15 = false;
 													const make6 = (capture12: Loud): Remade<{
-														"call"(arg0: Brittle, caller0?: Location, traitCaller?: Location): undefined;
+														"call"(arg0: Brittle, caller0?: LocationType, traitCaller?: LocationType): undefined;
 													}["call"]> => {
 														let owned6 = true;
 														return Closure.remade(Closure.owning((value5: Brittle): undefined => {
@@ -776,7 +776,7 @@ function closures(): undefined {
 																dropGlue2(capture12);
 															}
 														}), (): Remade<{
-															"call"(arg0: Brittle, caller0?: Location, traitCaller?: Location): undefined;
+															"call"(arg0: Brittle, caller0?: LocationType, traitCaller?: LocationType): undefined;
 														}["call"]> => {
 															const made6: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue2], Location.stdAt(stdSite0)).clone([capture12]);
 															return make6(made6[0]);
@@ -818,9 +818,9 @@ function closures(): undefined {
 										}
 									}
 									const closure4: Remade<{
-										"call"(arg0: Brittle, caller0?: Location, traitCaller?: Location): undefined;
+										"call"(arg0: Brittle, caller0?: LocationType, traitCaller?: LocationType): undefined;
 									}["call"]> = s7;
-									let v15!: Option<Brittle>;
+									let v15!: OptionType<Brittle>;
 									{
 										let unwound20 = false;
 										try {
@@ -837,7 +837,7 @@ function closures(): undefined {
 											}
 										}
 									}
-									const uninspected: Option<Brittle> = v15;
+									const uninspected: OptionType<Brittle> = v15;
 									let live17 = true;
 									{
 										let unwound45 = false;
@@ -874,16 +874,16 @@ function closures(): undefined {
 												debugHex: null
 											}]);
 											print(v16);
-											const held7: Result<Brittle, Brittle> = ok("result inspected");
+											const held7: ResultType<Brittle, Brittle> = ok("result inspected");
 											let s9!: Remade<{
-												"call"(arg0: Brittle, caller0?: Location, traitCaller?: Location): undefined;
+												"call"(arg0: Brittle, caller0?: LocationType, traitCaller?: LocationType): undefined;
 											}["call"]>;
 											let live19 = true;
 											{
 												let unwound22 = false;
 												try {
 													let v17!: Remade<{
-														"call"(arg0: Brittle, caller0?: Location, traitCaller?: Location): undefined;
+														"call"(arg0: Brittle, caller0?: LocationType, traitCaller?: LocationType): undefined;
 													}["call"]>;
 													const capture13: Loud = { 0: "result inspect" } satisfies Loud;
 													let live18 = true;
@@ -892,7 +892,7 @@ function closures(): undefined {
 														try {
 															live18 = false;
 															const make7 = (capture14: Loud): Remade<{
-																"call"(arg0: Brittle, caller0?: Location, traitCaller?: Location): undefined;
+																"call"(arg0: Brittle, caller0?: LocationType, traitCaller?: LocationType): undefined;
 															}["call"]> => {
 																let owned7 = true;
 																return Closure.remade(Closure.owning((value6: Brittle): undefined => {
@@ -917,7 +917,7 @@ function closures(): undefined {
 																		dropGlue2(capture14);
 																	}
 																}), (): Remade<{
-																	"call"(arg0: Brittle, caller0?: Location, traitCaller?: Location): undefined;
+																	"call"(arg0: Brittle, caller0?: LocationType, traitCaller?: LocationType): undefined;
 																}["call"]> => {
 																	const made7: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue2], Location.stdAt(stdSite0)).clone([capture14]);
 																	return make7(made7[0]);
@@ -959,9 +959,9 @@ function closures(): undefined {
 												}
 											}
 											const closure5: Remade<{
-												"call"(arg0: Brittle, caller0?: Location, traitCaller?: Location): undefined;
+												"call"(arg0: Brittle, caller0?: LocationType, traitCaller?: LocationType): undefined;
 											}["call"]> = s9;
-											let v19!: Result<Brittle, Brittle>;
+											let v19!: ResultType<Brittle, Brittle>;
 											{
 												let unwound23 = false;
 												try {
@@ -978,20 +978,20 @@ function closures(): undefined {
 													}
 												}
 											}
-											const result: Result<Brittle, Brittle> = v19;
+											const result: ResultType<Brittle, Brittle> = v19;
 											{
 												let unwound44 = false;
 												try {
-													const held8: Result<Brittle, Brittle> = ok("inspect_err value");
+													const held8: ResultType<Brittle, Brittle> = ok("inspect_err value");
 													let s10!: Remade<{
-														"call"(arg0: Brittle, caller0?: Location, traitCaller?: Location): undefined;
+														"call"(arg0: Brittle, caller0?: LocationType, traitCaller?: LocationType): undefined;
 													}["call"]>;
 													let live21 = true;
 													{
 														let unwound25 = false;
 														try {
 															let v20!: Remade<{
-																"call"(arg0: Brittle, caller0?: Location, traitCaller?: Location): undefined;
+																"call"(arg0: Brittle, caller0?: LocationType, traitCaller?: LocationType): undefined;
 															}["call"]>;
 															const capture15: Loud = { 0: "inspect_err uncalled" } satisfies Loud;
 															let live20 = true;
@@ -1000,7 +1000,7 @@ function closures(): undefined {
 																try {
 																	live20 = false;
 																	const make8 = (capture16: Loud): Remade<{
-																		"call"(arg0: Brittle, caller0?: Location, traitCaller?: Location): undefined;
+																		"call"(arg0: Brittle, caller0?: LocationType, traitCaller?: LocationType): undefined;
 																	}["call"]> => {
 																		let owned8 = true;
 																		return Closure.remade(Closure.owning((error4: Brittle): undefined => {
@@ -1025,7 +1025,7 @@ function closures(): undefined {
 																				dropGlue2(capture16);
 																			}
 																		}), (): Remade<{
-																			"call"(arg0: Brittle, caller0?: Location, traitCaller?: Location): undefined;
+																			"call"(arg0: Brittle, caller0?: LocationType, traitCaller?: LocationType): undefined;
 																		}["call"]> => {
 																			const made8: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue2], Location.stdAt(stdSite0)).clone([capture16]);
 																			return make8(made8[0]);
@@ -1067,9 +1067,9 @@ function closures(): undefined {
 														}
 													}
 													const closure6: Remade<{
-														"call"(arg0: Brittle, caller0?: Location, traitCaller?: Location): undefined;
+														"call"(arg0: Brittle, caller0?: LocationType, traitCaller?: LocationType): undefined;
 													}["call"]> = s10;
-													let v22!: Result<Brittle, Brittle>;
+													let v22!: ResultType<Brittle, Brittle>;
 													{
 														let unwound26 = false;
 														try {
@@ -1086,7 +1086,7 @@ function closures(): undefined {
 															}
 														}
 													}
-													const error5: Result<Brittle, Brittle> = v22;
+													const error5: ResultType<Brittle, Brittle> = v22;
 													{
 														let unwound43 = false;
 														try {
@@ -1119,16 +1119,16 @@ function closures(): undefined {
 																debugHex: null
 															}]);
 															print(v23);
-															const held9: Result<Brittle, Brittle> = ok("is_ok_and value");
+															const held9: ResultType<Brittle, Brittle> = ok("is_ok_and value");
 															let s11!: Remade<{
-																"call"(arg0: Brittle, caller0?: Location, traitCaller?: Location): boolean;
+																"call"(arg0: Brittle, caller0?: LocationType, traitCaller?: LocationType): boolean;
 															}["call"]>;
 															let live23 = true;
 															{
 																let unwound29 = false;
 																try {
 																	let v24!: Remade<{
-																		"call"(arg0: Brittle, caller0?: Location, traitCaller?: Location): boolean;
+																		"call"(arg0: Brittle, caller0?: LocationType, traitCaller?: LocationType): boolean;
 																	}["call"]>;
 																	const capture17: Loud = { 0: "is_ok_and" } satisfies Loud;
 																	let live22 = true;
@@ -1137,7 +1137,7 @@ function closures(): undefined {
 																		try {
 																			live22 = false;
 																			const make9 = (capture18: Loud): Remade<{
-																				"call"(arg0: Brittle, caller0?: Location, traitCaller?: Location): boolean;
+																				"call"(arg0: Brittle, caller0?: LocationType, traitCaller?: LocationType): boolean;
 																			}["call"]> => {
 																				let owned9 = true;
 																				return Closure.remade(Closure.owning((value7: Brittle): boolean => {
@@ -1162,7 +1162,7 @@ function closures(): undefined {
 																						dropGlue2(capture18);
 																					}
 																				}), (): Remade<{
-																					"call"(arg0: Brittle, caller0?: Location, traitCaller?: Location): boolean;
+																					"call"(arg0: Brittle, caller0?: LocationType, traitCaller?: LocationType): boolean;
 																				}["call"]> => {
 																					const made9: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue2], Location.stdAt(stdSite0)).clone([capture18]);
 																					return make9(made9[0]);
@@ -1203,9 +1203,9 @@ function closures(): undefined {
 																	}
 																}
 															}
-															const operand: Result<Brittle, Brittle> = held9;
+															const operand: ResultType<Brittle, Brittle> = held9;
 															const operand2: Remade<{
-																"call"(arg0: Brittle, caller0?: Location, traitCaller?: Location): boolean;
+																"call"(arg0: Brittle, caller0?: LocationType, traitCaller?: LocationType): boolean;
 															}["call"]> = s11;
 															let v25!: boolean;
 															{
@@ -1229,16 +1229,16 @@ function closures(): undefined {
 																}
 															}
 															const passed: boolean = v25;
-															const held10: Result<Brittle, Brittle> = err("is_ok_and error");
+															const held10: ResultType<Brittle, Brittle> = err("is_ok_and error");
 															let s12!: Remade<{
-																"call"(arg0: Brittle, caller0?: Location, traitCaller?: Location): boolean;
+																"call"(arg0: Brittle, caller0?: LocationType, traitCaller?: LocationType): boolean;
 															}["call"]>;
 															let live25 = true;
 															{
 																let unwound33 = false;
 																try {
 																	let v26!: Remade<{
-																		"call"(arg0: Brittle, caller0?: Location, traitCaller?: Location): boolean;
+																		"call"(arg0: Brittle, caller0?: LocationType, traitCaller?: LocationType): boolean;
 																	}["call"]>;
 																	const capture19: Loud = { 0: "is_ok_and uncalled" } satisfies Loud;
 																	let live24 = true;
@@ -1247,7 +1247,7 @@ function closures(): undefined {
 																		try {
 																			live24 = false;
 																			const make10 = (capture20: Loud): Remade<{
-																				"call"(arg0: Brittle, caller0?: Location, traitCaller?: Location): boolean;
+																				"call"(arg0: Brittle, caller0?: LocationType, traitCaller?: LocationType): boolean;
 																			}["call"]> => {
 																				let owned10 = true;
 																				return Closure.remade(Closure.owning((value8: Brittle): boolean => {
@@ -1272,7 +1272,7 @@ function closures(): undefined {
 																						dropGlue2(capture20);
 																					}
 																				}), (): Remade<{
-																					"call"(arg0: Brittle, caller0?: Location, traitCaller?: Location): boolean;
+																					"call"(arg0: Brittle, caller0?: LocationType, traitCaller?: LocationType): boolean;
 																				}["call"]> => {
 																					const made10: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue2], Location.stdAt(stdSite0)).clone([capture20]);
 																					return make10(made10[0]);
@@ -1313,9 +1313,9 @@ function closures(): undefined {
 																	}
 																}
 															}
-															const operand3: Result<Brittle, Brittle> = held10;
+															const operand3: ResultType<Brittle, Brittle> = held10;
 															const operand4: Remade<{
-																"call"(arg0: Brittle, caller0?: Location, traitCaller?: Location): boolean;
+																"call"(arg0: Brittle, caller0?: LocationType, traitCaller?: LocationType): boolean;
 															}["call"]> = s12;
 															let v27!: boolean;
 															{
@@ -1339,16 +1339,16 @@ function closures(): undefined {
 																}
 															}
 															const failed: boolean = v27;
-															const held11: Option<Brittle> = some("filter by owning closure");
+															const held11: OptionType<Brittle> = some("filter by owning closure");
 															let s13!: Remade<{
-																"call"(arg0: Brittle, caller0?: Location, traitCaller?: Location): boolean;
+																"call"(arg0: Brittle, caller0?: LocationType, traitCaller?: LocationType): boolean;
 															}["call"]>;
 															let live27 = true;
 															{
 																let unwound36 = false;
 																try {
 																	let v28!: Remade<{
-																		"call"(arg0: Brittle, caller0?: Location, traitCaller?: Location): boolean;
+																		"call"(arg0: Brittle, caller0?: LocationType, traitCaller?: LocationType): boolean;
 																	}["call"]>;
 																	const capture21: Loud = { 0: "filter predicate" } satisfies Loud;
 																	let live26 = true;
@@ -1357,7 +1357,7 @@ function closures(): undefined {
 																		try {
 																			live26 = false;
 																			const make11 = (capture22: Loud): Remade<{
-																				"call"(arg0: Brittle, caller0?: Location, traitCaller?: Location): boolean;
+																				"call"(arg0: Brittle, caller0?: LocationType, traitCaller?: LocationType): boolean;
 																			}["call"]> => {
 																				let owned11 = true;
 																				return Closure.remade(Closure.owning((value9: Brittle): boolean => {
@@ -1367,7 +1367,7 @@ function closures(): undefined {
 																						dropGlue2(capture22);
 																					}
 																				}), (): Remade<{
-																					"call"(arg0: Brittle, caller0?: Location, traitCaller?: Location): boolean;
+																					"call"(arg0: Brittle, caller0?: LocationType, traitCaller?: LocationType): boolean;
 																				}["call"]> => {
 																					const made11: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue2], Location.stdAt(stdSite0)).clone([capture22]);
 																					return make11(made11[0]);
@@ -1408,11 +1408,11 @@ function closures(): undefined {
 																	}
 																}
 															}
-															const operand5: Option<Brittle> = held11;
+															const operand5: OptionType<Brittle> = held11;
 															const operand6: Remade<{
-																"call"(arg0: Brittle, caller0?: Location, traitCaller?: Location): boolean;
+																"call"(arg0: Brittle, caller0?: LocationType, traitCaller?: LocationType): boolean;
 															}["call"]> = s13;
-															let v29!: Option<Brittle>;
+															let v29!: OptionType<Brittle>;
 															let kept = false;
 															{
 																let unwound37 = false;
@@ -1435,7 +1435,7 @@ function closures(): undefined {
 																	}
 																}
 															}
-															const kept2: Option<Brittle> = v29;
+															const kept2: OptionType<Brittle> = v29;
 															let live28 = true;
 															{
 																let unwound42 = false;
@@ -1495,7 +1495,7 @@ function closures(): undefined {
 																	print(v30);
 																	const s14: OrderingType = Ordering.Equal;
 																	let v31!: Remade<{
-																		"call"(caller0?: Location, traitCaller?: Location): OrderingType;
+																		"call"(caller0?: LocationType, traitCaller?: LocationType): OrderingType;
 																	}["call"]>;
 																	const capture23: Loud = { 0: "then_with" } satisfies Loud;
 																	let live29 = true;
@@ -1504,7 +1504,7 @@ function closures(): undefined {
 																		try {
 																			live29 = false;
 																			const make12 = (capture24: Loud): Remade<{
-																				"call"(caller0?: Location, traitCaller?: Location): OrderingType;
+																				"call"(caller0?: LocationType, traitCaller?: LocationType): OrderingType;
 																			}["call"]> => {
 																				let owned12 = true;
 																				return Closure.remade(Closure.owning((): OrderingType => {
@@ -1514,7 +1514,7 @@ function closures(): undefined {
 																						dropGlue2(capture24);
 																					}
 																				}), (): Remade<{
-																					"call"(caller0?: Location, traitCaller?: Location): OrderingType;
+																					"call"(caller0?: LocationType, traitCaller?: LocationType): OrderingType;
 																				}["call"]> => {
 																					const made12: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue2], Location.stdAt(stdSite0)).clone([capture24]);
 																					return make12(made12[0]);
@@ -1538,7 +1538,7 @@ function closures(): undefined {
 																		}
 																	}
 																	const closure7: Remade<{
-																		"call"(caller0?: Location, traitCaller?: Location): OrderingType;
+																		"call"(caller0?: LocationType, traitCaller?: LocationType): OrderingType;
 																	}["call"]> = v31;
 																	let v32!: OrderingType;
 																	{
@@ -1560,7 +1560,7 @@ function closures(): undefined {
 																	const first: OrderingType = v32;
 																	const s15: OrderingType = Ordering.Greater;
 																	let v33!: Remade<{
-																		"call"(caller0?: Location, traitCaller?: Location): OrderingType;
+																		"call"(caller0?: LocationType, traitCaller?: LocationType): OrderingType;
 																	}["call"]>;
 																	const capture25: Loud = { 0: "then_with uncalled" } satisfies Loud;
 																	let live30 = true;
@@ -1569,7 +1569,7 @@ function closures(): undefined {
 																		try {
 																			live30 = false;
 																			const make13 = (capture26: Loud): Remade<{
-																				"call"(caller0?: Location, traitCaller?: Location): OrderingType;
+																				"call"(caller0?: LocationType, traitCaller?: LocationType): OrderingType;
 																			}["call"]> => {
 																				let owned13 = true;
 																				return Closure.remade(Closure.owning((): OrderingType => {
@@ -1579,7 +1579,7 @@ function closures(): undefined {
 																						dropGlue2(capture26);
 																					}
 																				}), (): Remade<{
-																					"call"(caller0?: Location, traitCaller?: Location): OrderingType;
+																					"call"(caller0?: LocationType, traitCaller?: LocationType): OrderingType;
 																				}["call"]> => {
 																					const made13: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue2], Location.stdAt(stdSite0)).clone([capture26]);
 																					return make13(made13[0]);
@@ -1603,7 +1603,7 @@ function closures(): undefined {
 																		}
 																	}
 																	const closure8: Remade<{
-																		"call"(caller0?: Location, traitCaller?: Location): OrderingType;
+																		"call"(caller0?: LocationType, traitCaller?: LocationType): OrderingType;
 																	}["call"]> = v33;
 																	let v34!: OrderingType;
 																	{
@@ -1766,7 +1766,7 @@ type Keyed = {
 	held: Brittle;
 	key: number;
 };
-export function fmt(self: Keyed, f: Formatter): Result<undefined, FmtError> {
+export function fmt(self: Keyed, f: FormatterType): ResultType<undefined, FmtErrorType> {
 	return Fmt.debugStructFieldsFinish(f, "Keyed", ["held", "key"], [self.held, self.key], [impl10, U8.Debug]);
 }
 function keyed(name: string, key: number): Keyed {
@@ -1778,31 +1778,31 @@ function keyed(name: string, key: number): Keyed {
 export function eq(self: Keyed, other: Keyed): boolean {
 	return self.key === other.key;
 }
-export function partialCmp(self: Keyed, other: Keyed): Option<OrderingType> {
+export function partialCmp(self: Keyed, other: Keyed): OptionType<OrderingType> {
 	return mirrorSome(cmp(self, other));
 }
 export function cmp(self: Keyed, other: Keyed): OrderingType {
 	return U8.Ord.cmp(self.key, other.key);
 }
-export function hash<H>(self: Keyed, state: Hasher, drop0?: (value: Hasher) => void): undefined {
+export function hash<H>(self: Keyed, state: HasherType, drop0?: (value: HasherType) => void): undefined {
 	U8.Hash.hash(self.key, state);
 	return;
 }
-function namedKeyed(value: Option<Keyed>): string {
+function namedKeyed(value: OptionType<Keyed>): string {
 	return Option.mapOr(value, "none", (value2: Keyed): string => {
 		return value2.held.name;
 	});
 }
 function trees(): undefined {
-	let tree: BTreeMap<Keyed, Keyed> = BTreeMap.new(impl4) satisfies BTreeMap<Keyed, Keyed>;
+	let tree: BTreeMapType<Keyed, Keyed> = BTreeMap.new(impl4) satisfies BTreeMapType<Keyed, Keyed>;
 	{
 		let unwound19 = false;
 		try {
-			let tmp!: Option<Keyed> | undefined;
+			let tmp!: OptionType<Keyed> | undefined;
 			{
 				let unwound2 = false;
 				try {
-					const s: BTreeMap<Keyed, Keyed> = tree;
+					const s: BTreeMapType<Keyed, Keyed> = tree;
 					const held: Keyed = keyed("tree key", 1);
 					let s2!: Keyed;
 					let live = true;
@@ -1827,7 +1827,7 @@ function trees(): undefined {
 							}
 						}
 					}
-					const t: Option<Keyed> = BTreeMap.insert(s, held, s2, {
+					const t: OptionType<Keyed> = BTreeMap.insert(s, held, s2, {
 						key: dropGlue4,
 						value: dropGlue4
 					});
@@ -1848,7 +1848,7 @@ function trees(): undefined {
 					}
 				}
 			}
-			const s3: BTreeMap<Keyed, Keyed> = tree;
+			const s3: BTreeMapType<Keyed, Keyed> = tree;
 			const held2: Keyed = keyed("tree second key", 1);
 			let s4!: Keyed;
 			let live2 = true;
@@ -1873,7 +1873,7 @@ function trees(): undefined {
 					}
 				}
 			}
-			const replaced: Option<Keyed> = BTreeMap.insert(s3, held2, s4, {
+			const replaced: OptionType<Keyed> = BTreeMap.insert(s3, held2, s4, {
 				key: dropGlue4,
 				value: dropGlue4
 			});
@@ -1899,12 +1899,12 @@ function trees(): undefined {
 					live3 = false;
 					dropGlue5(replaced);
 					dropGlue6(BTreeMap.entry(tree, keyed("tree entry key", 1), dropGlue4));
-					let v2!: Option<Keyed>;
+					let v2!: OptionType<Keyed>;
 					let tmp2!: Keyed | undefined;
 					{
 						let unwound4 = false;
 						try {
-							const s5: BTreeMap<Keyed, Keyed> = tree;
+							const s5: BTreeMapType<Keyed, Keyed> = tree;
 							const t2: Keyed = keyed("tree probe", 1);
 							tmp2 = t2;
 							v2 = BTreeMap.removeBorrowed(s5, t2, { borrow: (value: Keyed) => {
@@ -1929,7 +1929,7 @@ function trees(): undefined {
 							}
 						}
 					}
-					const removed: Option<Keyed> = v2;
+					const removed: OptionType<Keyed> = v2;
 					let live4 = true;
 					{
 						let unwound17 = false;
@@ -1951,14 +1951,14 @@ function trees(): undefined {
 							print(v3);
 							live4 = false;
 							dropGlue5(removed);
-							let set: BTreeSet<Keyed> = BTreeSet.new(impl4) satisfies BTreeSet<Keyed>;
+							let set: BTreeSetType<Keyed> = BTreeSet.new(impl4) satisfies BTreeSetType<Keyed>;
 							let live5 = true;
 							{
 								let unwound16 = false;
 								try {
 									BTreeSet.insert(set, keyed("tree set first", 2), dropGlue4);
 									const added: boolean = BTreeSet.insert(set, keyed("tree set second", 2), dropGlue4);
-									const s7: BTreeSet<Keyed> = set;
+									const s7: BTreeSetType<Keyed> = set;
 									const held3: Keyed = keyed("tree set extended", 2);
 									let s6!: Keyed;
 									let live6 = true;
@@ -2008,7 +2008,7 @@ function trees(): undefined {
 											}
 										}
 									}
-									let other: BTreeSet<Keyed> = BTreeSet.from([held4, s8] satisfies Keyed[], impl4, impl3, {
+									let other: BTreeSetType<Keyed> = BTreeSet.from([held4, s8] satisfies Keyed[], impl4, impl3, {
 										...impl1,
 										isEq: true
 									}, {
@@ -2133,7 +2133,7 @@ function trees(): undefined {
 													}
 												}
 											}
-											const tree2: BTreeMap<Keyed, Keyed> = BTreeMap.from([held7, s11] satisfies [Keyed, Keyed][], impl4, {
+											const tree2: BTreeMapType<Keyed, Keyed> = BTreeMap.from([held7, s11] satisfies [Keyed, Keyed][], impl4, {
 												...impl1,
 												isEq: true
 											}, {
@@ -2222,7 +2222,7 @@ function trees(): undefined {
 																	}
 																}
 															}
-															const tree3: BTreeMap<Keyed, Keyed> = BTreeMap.from([[held8, s12] satisfies [Keyed, Keyed]] satisfies [Keyed, Keyed][], impl4, {
+															const tree3: BTreeMapType<Keyed, Keyed> = BTreeMap.from([[held8, s12] satisfies [Keyed, Keyed]] satisfies [Keyed, Keyed][], impl4, {
 																...impl1,
 																isEq: true
 															}, {
@@ -2419,7 +2419,7 @@ function trees(): undefined {
 	}
 }
 function hashed(): undefined {
-	let map: HashMap<Keyed, Keyed, RandomState> = HashMap.new(impl5, {
+	let map: HashMapType<Keyed, Keyed, RandomStateType> = HashMap.new(impl5, {
 		...impl1,
 		isEq: true
 	}, {
@@ -2436,15 +2436,15 @@ function hashed(): undefined {
 		name: "(testground::std_fallbacks::Keyed, testground::std_fallbacks::Keyed)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	}, HashMap.WIDE) satisfies HashMap<Keyed, Keyed, RandomState>;
+	}, HashMap.WIDE) satisfies HashMapType<Keyed, Keyed, RandomStateType>;
 	{
 		let unwound10 = false;
 		try {
-			let tmp!: Option<Keyed> | undefined;
+			let tmp!: OptionType<Keyed> | undefined;
 			{
 				let unwound2 = false;
 				try {
-					const s: HashMap<Keyed, Keyed, RandomState> = map;
+					const s: HashMapType<Keyed, Keyed, RandomStateType> = map;
 					const held: Keyed = keyed("map key", 1);
 					let s2!: Keyed;
 					let live = true;
@@ -2469,7 +2469,7 @@ function hashed(): undefined {
 							}
 						}
 					}
-					const t: Option<Keyed> = HashMap.insert(s, held, s2, {
+					const t: OptionType<Keyed> = HashMap.insert(s, held, s2, {
 						key: dropGlue4,
 						value: dropGlue4
 					});
@@ -2490,7 +2490,7 @@ function hashed(): undefined {
 					}
 				}
 			}
-			const s3: HashMap<Keyed, Keyed, RandomState> = map;
+			const s3: HashMapType<Keyed, Keyed, RandomStateType> = map;
 			const held2: Keyed = keyed("map second key", 1);
 			let s4!: Keyed;
 			let live2 = true;
@@ -2515,7 +2515,7 @@ function hashed(): undefined {
 					}
 				}
 			}
-			const replaced: Option<Keyed> = HashMap.insert(s3, held2, s4, {
+			const replaced: OptionType<Keyed> = HashMap.insert(s3, held2, s4, {
 				key: dropGlue4,
 				value: dropGlue4
 			});
@@ -2544,7 +2544,7 @@ function hashed(): undefined {
 						key: dropGlue4,
 						value: dropGlue4
 					}));
-					const held3: Entry<Keyed, Keyed> = HashMap.entry(map, keyed("insert_entry key", 1), {
+					const held3: EntryType<Keyed, Keyed> = HashMap.entry(map, keyed("insert_entry key", 1), {
 						key: dropGlue4,
 						value: dropGlue4
 					});
@@ -2571,7 +2571,7 @@ function hashed(): undefined {
 							}
 						}
 					}
-					const entry: Entry<Keyed, Keyed> = HashMap.insertEntry(held3, s5, dropGlue4);
+					const entry: EntryType<Keyed, Keyed> = HashMap.insertEntry(held3, s5, dropGlue4);
 					{
 						let unwound8 = false;
 						try {
@@ -2590,12 +2590,12 @@ function hashed(): undefined {
 								debugHex: null
 							}]);
 							print(v2);
-							let v3!: Option<Keyed>;
+							let v3!: OptionType<Keyed>;
 							let tmp2!: Keyed | undefined;
 							{
 								let unwound5 = false;
 								try {
-									const s6: HashMap<Keyed, Keyed, RandomState> = map;
+									const s6: HashMapType<Keyed, Keyed, RandomStateType> = map;
 									const t2: Keyed = keyed("map probe", 1);
 									tmp2 = t2;
 									v3 = HashMap.removeBorrowed(s6, t2, { borrow: (value: Keyed) => {
@@ -2623,7 +2623,7 @@ function hashed(): undefined {
 									}
 								}
 							}
-							const removed: Option<Keyed> = v3;
+							const removed: OptionType<Keyed> = v3;
 							let live5 = true;
 							{
 								let unwound7 = false;
@@ -2645,7 +2645,7 @@ function hashed(): undefined {
 									print(v4);
 									live5 = false;
 									dropGlue5(removed);
-									let set: HashSet<Keyed, RandomState> = HashSet.new(impl5, {
+									let set: HashSetType<Keyed, RandomStateType> = HashSet.new(impl5, {
 										...impl1,
 										isEq: true
 									}, {
@@ -2662,7 +2662,7 @@ function hashed(): undefined {
 										name: "testground::std_fallbacks::Keyed",
 										identity: "[identity]",
 										discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-									}, HashMap.WIDE) satisfies HashSet<Keyed, RandomState>;
+									}, HashMap.WIDE) satisfies HashSetType<Keyed, RandomStateType>;
 									{
 										let unwound6 = false;
 										try {
@@ -2775,8 +2775,8 @@ export function main(): undefined {
 	return;
 }
 export function panicCaseOrUnused(): undefined {
-	const held: Option<Brittle> = some("or first kept");
-	let s!: Option<Brittle>;
+	const held: OptionType<Brittle> = some("or first kept");
+	let s!: OptionType<Brittle>;
 	let live = true;
 	{
 		let unwound = false;
@@ -2799,10 +2799,10 @@ export function panicCaseOrUnused(): undefined {
 			}
 		}
 	}
-	const operand: Option<Brittle> = held;
-	const operand2: Option<Brittle> = s;
+	const operand: OptionType<Brittle> = held;
+	const operand2: OptionType<Brittle> = s;
 	const unused: boolean = operand !== null;
-	let v!: Option<Brittle>;
+	let v!: OptionType<Brittle>;
 	{
 		let unwound2 = false;
 		try {
@@ -2823,7 +2823,7 @@ export function panicCaseOrUnused(): undefined {
 			}
 		}
 	}
-	const _either: Option<Brittle> = v;
+	const _either: OptionType<Brittle> = v;
 	{
 		let unwound3 = false;
 		try {
@@ -2842,7 +2842,7 @@ export function panicCaseOrUnused(): undefined {
 	}
 }
 export function panicCaseOkOrUnused(): undefined {
-	const held: Option<Brittle> = some("ok_or value kept");
+	const held: OptionType<Brittle> = some("ok_or value kept");
 	let s!: Brittle;
 	let live = true;
 	{
@@ -2866,10 +2866,10 @@ export function panicCaseOkOrUnused(): undefined {
 			}
 		}
 	}
-	const operand: Option<Brittle> = held;
+	const operand: OptionType<Brittle> = held;
 	const operand2: Brittle = s;
 	const unused: boolean = operand !== null;
-	let v!: Result<Brittle, Brittle>;
+	let v!: ResultType<Brittle, Brittle>;
 	{
 		let unwound2 = false;
 		try {
@@ -2890,7 +2890,7 @@ export function panicCaseOkOrUnused(): undefined {
 			}
 		}
 	}
-	const _result: Result<Brittle, Brittle> = v;
+	const _result: ResultType<Brittle, Brittle> = v;
 	{
 		let unwound3 = false;
 		try {
@@ -2909,10 +2909,10 @@ export function panicCaseOkOrUnused(): undefined {
 	}
 }
 export function panicCaseMapOrClosure(): undefined {
-	const held2: Option<Brittle> = some("map_or value handed");
+	const held2: OptionType<Brittle> = some("map_or value handed");
 	let s2!: Brittle;
 	let s3!: {
-		"call"(arg0: Brittle, caller0?: Location, traitCaller?: Location): Brittle;
+		"call"(arg0: Brittle, caller0?: LocationType, traitCaller?: LocationType): Brittle;
 	}["call"];
 	let live2 = true;
 	{
@@ -2920,7 +2920,7 @@ export function panicCaseMapOrClosure(): undefined {
 		try {
 			const held: Brittle = Brittle.quiet("map_or fallback held");
 			let s!: {
-				"call"(arg0: Brittle, caller0?: Location, traitCaller?: Location): Brittle;
+				"call"(arg0: Brittle, caller0?: LocationType, traitCaller?: LocationType): Brittle;
 			}["call"];
 			let live = true;
 			{
@@ -2980,10 +2980,10 @@ export function panicCaseMapOrClosure(): undefined {
 			}
 		}
 	}
-	const operand: Option<Brittle> = held2;
+	const operand: OptionType<Brittle> = held2;
 	const operand2: Brittle = s2;
 	const operand3: {
-		"call"(arg0: Brittle, caller0?: Location, traitCaller?: Location): Brittle;
+		"call"(arg0: Brittle, caller0?: LocationType, traitCaller?: LocationType): Brittle;
 	}["call"] = s3;
 	const unused: boolean = operand !== null;
 	let v!: Brittle;
@@ -3026,10 +3026,10 @@ export function panicCaseMapOrClosure(): undefined {
 	}
 }
 export function panicCaseMapOrUnused(): undefined {
-	const held2: Option<Brittle> = some("map_or value mapped");
+	const held2: OptionType<Brittle> = some("map_or value mapped");
 	let s2!: Brittle;
 	let s3!: {
-		"call"(arg0: Brittle, caller0?: Location, traitCaller?: Location): Brittle;
+		"call"(arg0: Brittle, caller0?: LocationType, traitCaller?: LocationType): Brittle;
 	}["call"];
 	let live3 = true;
 	{
@@ -3037,7 +3037,7 @@ export function panicCaseMapOrUnused(): undefined {
 		try {
 			const held: Brittle = Brittle.panicking("map_or unused panics");
 			let s!: {
-				"call"(arg0: Brittle, caller0?: Location, traitCaller?: Location): Brittle;
+				"call"(arg0: Brittle, caller0?: LocationType, traitCaller?: LocationType): Brittle;
 			}["call"];
 			let live2 = true;
 			{
@@ -3103,10 +3103,10 @@ export function panicCaseMapOrUnused(): undefined {
 			}
 		}
 	}
-	const operand: Option<Brittle> = held2;
+	const operand: OptionType<Brittle> = held2;
 	const operand2: Brittle = s2;
 	const operand3: {
-		"call"(arg0: Brittle, caller0?: Location, traitCaller?: Location): Brittle;
+		"call"(arg0: Brittle, caller0?: LocationType, traitCaller?: LocationType): Brittle;
 	}["call"] = s3;
 	const unused: boolean = operand !== null;
 	let v!: Brittle;
@@ -3149,16 +3149,16 @@ export function panicCaseMapOrUnused(): undefined {
 	}
 }
 export function panicCaseFilterPredicate(): undefined {
-	const held: Option<Brittle> = some("filter value held");
+	const held: OptionType<Brittle> = some("filter value held");
 	let s!: Remade<{
-		"call"(arg0: Brittle, caller0?: Location, traitCaller?: Location): boolean;
+		"call"(arg0: Brittle, caller0?: LocationType, traitCaller?: LocationType): boolean;
 	}["call"]>;
 	let live2 = true;
 	{
 		let unwound2 = false;
 		try {
 			let v!: Remade<{
-				"call"(arg0: Brittle, caller0?: Location, traitCaller?: Location): boolean;
+				"call"(arg0: Brittle, caller0?: LocationType, traitCaller?: LocationType): boolean;
 			}["call"]>;
 			const capture: Loud = { 0: "filter predicate panicking" } satisfies Loud;
 			let live = true;
@@ -3167,7 +3167,7 @@ export function panicCaseFilterPredicate(): undefined {
 				try {
 					live = false;
 					const make = (capture2: Loud): Remade<{
-						"call"(arg0: Brittle, caller0?: Location, traitCaller?: Location): boolean;
+						"call"(arg0: Brittle, caller0?: LocationType, traitCaller?: LocationType): boolean;
 					}["call"]> => {
 						let owned = true;
 						return Closure.remade(Closure.owning((_value: Brittle): boolean => {
@@ -3177,7 +3177,7 @@ export function panicCaseFilterPredicate(): undefined {
 								dropGlue2(capture2);
 							}
 						}), (): Remade<{
-							"call"(arg0: Brittle, caller0?: Location, traitCaller?: Location): boolean;
+							"call"(arg0: Brittle, caller0?: LocationType, traitCaller?: LocationType): boolean;
 						}["call"]> => {
 							const made: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue2], Location.stdAt(stdSite0)).clone([capture2]);
 							return make(made[0]);
@@ -3218,11 +3218,11 @@ export function panicCaseFilterPredicate(): undefined {
 			}
 		}
 	}
-	const operand: Option<Brittle> = held;
+	const operand: OptionType<Brittle> = held;
 	const operand2: Remade<{
-		"call"(arg0: Brittle, caller0?: Location, traitCaller?: Location): boolean;
+		"call"(arg0: Brittle, caller0?: LocationType, traitCaller?: LocationType): boolean;
 	}["call"]> = s;
-	let v2!: Option<Brittle>;
+	let v2!: OptionType<Brittle>;
 	let kept = false;
 	{
 		let unwound3 = false;
@@ -3245,7 +3245,7 @@ export function panicCaseFilterPredicate(): undefined {
 			}
 		}
 	}
-	const _kept: Option<Brittle> = v2;
+	const _kept: OptionType<Brittle> = v2;
 	{
 		let unwound4 = false;
 		try {
@@ -3264,8 +3264,8 @@ export function panicCaseFilterPredicate(): undefined {
 	}
 }
 export function panicCaseXorBoth(): undefined {
-	const held: Option<Brittle> = mirrorSome(Brittle.panicking("xor first panics"));
-	let s!: Option<Brittle>;
+	const held: OptionType<Brittle> = mirrorSome(Brittle.panicking("xor first panics"));
+	let s!: OptionType<Brittle>;
 	let live = true;
 	{
 		let unwound = false;
@@ -3288,9 +3288,9 @@ export function panicCaseXorBoth(): undefined {
 			}
 		}
 	}
-	const operand: Option<Brittle> = held;
-	const operand2: Option<Brittle> = s;
-	let v!: Option<Brittle>;
+	const operand: OptionType<Brittle> = held;
+	const operand2: OptionType<Brittle> = s;
+	let v!: OptionType<Brittle>;
 	v = Option.xor(operand, operand2);
 	if (v === null) {
 		{
@@ -3310,7 +3310,7 @@ export function panicCaseXorBoth(): undefined {
 			}
 		}
 	}
-	const _none: Option<Brittle> = v;
+	const _none: OptionType<Brittle> = v;
 	{
 		let unwound3 = false;
 		try {
@@ -3329,16 +3329,16 @@ export function panicCaseXorBoth(): undefined {
 	}
 }
 export function panicCaseUnwrapOrElseClosure(): undefined {
-	const held: Result<Brittle, Brittle> = err("unwrap_or_else error handed");
+	const held: ResultType<Brittle, Brittle> = err("unwrap_or_else error handed");
 	let s!: Remade<{
-		"call"(arg0: Brittle, caller0?: Location, traitCaller?: Location): Brittle;
+		"call"(arg0: Brittle, caller0?: LocationType, traitCaller?: LocationType): Brittle;
 	}["call"]>;
 	let live2 = true;
 	{
 		let unwound3 = false;
 		try {
 			let v!: Remade<{
-				"call"(arg0: Brittle, caller0?: Location, traitCaller?: Location): Brittle;
+				"call"(arg0: Brittle, caller0?: LocationType, traitCaller?: LocationType): Brittle;
 			}["call"]>;
 			const capture: Loud = { 0: "unwrap_or_else panicking" } satisfies Loud;
 			let live = true;
@@ -3347,7 +3347,7 @@ export function panicCaseUnwrapOrElseClosure(): undefined {
 				try {
 					live = false;
 					const make = (capture2: Loud): Remade<{
-						"call"(arg0: Brittle, caller0?: Location, traitCaller?: Location): Brittle;
+						"call"(arg0: Brittle, caller0?: LocationType, traitCaller?: LocationType): Brittle;
 					}["call"]> => {
 						let owned = true;
 						return Closure.remade(Closure.owning((_error: Brittle): Brittle => {
@@ -3372,7 +3372,7 @@ export function panicCaseUnwrapOrElseClosure(): undefined {
 								dropGlue2(capture2);
 							}
 						}), (): Remade<{
-							"call"(arg0: Brittle, caller0?: Location, traitCaller?: Location): Brittle;
+							"call"(arg0: Brittle, caller0?: LocationType, traitCaller?: LocationType): Brittle;
 						}["call"]> => {
 							const made: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue2], Location.stdAt(stdSite0)).clone([capture2]);
 							return make(made[0]);
@@ -3414,7 +3414,7 @@ export function panicCaseUnwrapOrElseClosure(): undefined {
 		}
 	}
 	const closure: Remade<{
-		"call"(arg0: Brittle, caller0?: Location, traitCaller?: Location): Brittle;
+		"call"(arg0: Brittle, caller0?: LocationType, traitCaller?: LocationType): Brittle;
 	}["call"]> = s;
 	let v2!: Brittle;
 	{
@@ -3452,19 +3452,19 @@ export function panicCaseUnwrapOrElseClosure(): undefined {
 	}
 }
 export function panicCaseMapOrElseMap(): undefined {
-	const held2: Result<Brittle, Brittle> = ok("map_or_else value handed");
+	const held2: ResultType<Brittle, Brittle> = ok("map_or_else value handed");
 	let s2!: Remade<{
-		"call"(arg0: Brittle, caller0?: Location, traitCaller?: Location): Brittle;
+		"call"(arg0: Brittle, caller0?: LocationType, traitCaller?: LocationType): Brittle;
 	}["call"]>;
 	let s3!: Remade<{
-		"call"(arg0: Brittle, caller0?: Location, traitCaller?: Location): Brittle;
+		"call"(arg0: Brittle, caller0?: LocationType, traitCaller?: LocationType): Brittle;
 	}["call"]>;
 	let live5 = true;
 	{
 		let unwound6 = false;
 		try {
 			let v!: Remade<{
-				"call"(arg0: Brittle, caller0?: Location, traitCaller?: Location): Brittle;
+				"call"(arg0: Brittle, caller0?: LocationType, traitCaller?: LocationType): Brittle;
 			}["call"]>;
 			const capture: Loud = { 0: "map_or_else fallback held" } satisfies Loud;
 			let live = true;
@@ -3473,7 +3473,7 @@ export function panicCaseMapOrElseMap(): undefined {
 				try {
 					live = false;
 					const make = (capture2: Loud): Remade<{
-						"call"(arg0: Brittle, caller0?: Location, traitCaller?: Location): Brittle;
+						"call"(arg0: Brittle, caller0?: LocationType, traitCaller?: LocationType): Brittle;
 					}["call"]> => {
 						let owned = true;
 						return Closure.remade(Closure.owning((error: Brittle): Brittle => {
@@ -3504,7 +3504,7 @@ export function panicCaseMapOrElseMap(): undefined {
 								dropGlue2(capture2);
 							}
 						}), (): Remade<{
-							"call"(arg0: Brittle, caller0?: Location, traitCaller?: Location): Brittle;
+							"call"(arg0: Brittle, caller0?: LocationType, traitCaller?: LocationType): Brittle;
 						}["call"]> => {
 							const made: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue2], Location.stdAt(stdSite0)).clone([capture2]);
 							return make(made[0]);
@@ -3528,17 +3528,17 @@ export function panicCaseMapOrElseMap(): undefined {
 				}
 			}
 			const held: Remade<{
-				"call"(arg0: Brittle, caller0?: Location, traitCaller?: Location): Brittle;
+				"call"(arg0: Brittle, caller0?: LocationType, traitCaller?: LocationType): Brittle;
 			}["call"]> = v;
 			let s!: Remade<{
-				"call"(arg0: Brittle, caller0?: Location, traitCaller?: Location): Brittle;
+				"call"(arg0: Brittle, caller0?: LocationType, traitCaller?: LocationType): Brittle;
 			}["call"]>;
 			let live4 = true;
 			{
 				let unwound5 = false;
 				try {
 					let v2!: Remade<{
-						"call"(arg0: Brittle, caller0?: Location, traitCaller?: Location): Brittle;
+						"call"(arg0: Brittle, caller0?: LocationType, traitCaller?: LocationType): Brittle;
 					}["call"]>;
 					const capture3: Loud = { 0: "map_or_else map panicking" } satisfies Loud;
 					let live3 = true;
@@ -3547,7 +3547,7 @@ export function panicCaseMapOrElseMap(): undefined {
 						try {
 							live3 = false;
 							const make2 = (capture4: Loud): Remade<{
-								"call"(arg0: Brittle, caller0?: Location, traitCaller?: Location): Brittle;
+								"call"(arg0: Brittle, caller0?: LocationType, traitCaller?: LocationType): Brittle;
 							}["call"]> => {
 								let owned2 = true;
 								return Closure.remade(Closure.owning((_value: Brittle): Brittle => {
@@ -3572,7 +3572,7 @@ export function panicCaseMapOrElseMap(): undefined {
 										dropGlue2(capture4);
 									}
 								}), (): Remade<{
-									"call"(arg0: Brittle, caller0?: Location, traitCaller?: Location): Brittle;
+									"call"(arg0: Brittle, caller0?: LocationType, traitCaller?: LocationType): Brittle;
 								}["call"]> => {
 									const made2: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue2], Location.stdAt(stdSite0)).clone([capture4]);
 									return make2(made2[0]);
@@ -3653,7 +3653,7 @@ export function panicCaseMapOrElseMap(): undefined {
 export function panicCaseThenWith(): undefined {
 	const s: OrderingType = Ordering.Equal;
 	let v!: Remade<{
-		"call"(caller0?: Location, traitCaller?: Location): OrderingType;
+		"call"(caller0?: LocationType, traitCaller?: LocationType): OrderingType;
 	}["call"]>;
 	const capture: Loud = { 0: "then_with panicking" } satisfies Loud;
 	let live = true;
@@ -3662,7 +3662,7 @@ export function panicCaseThenWith(): undefined {
 		try {
 			live = false;
 			const make = (capture2: Loud): Remade<{
-				"call"(caller0?: Location, traitCaller?: Location): OrderingType;
+				"call"(caller0?: LocationType, traitCaller?: LocationType): OrderingType;
 			}["call"]> => {
 				let owned = true;
 				return Closure.remade(Closure.owning((): OrderingType => {
@@ -3672,7 +3672,7 @@ export function panicCaseThenWith(): undefined {
 						dropGlue2(capture2);
 					}
 				}), (): Remade<{
-					"call"(caller0?: Location, traitCaller?: Location): OrderingType;
+					"call"(caller0?: LocationType, traitCaller?: LocationType): OrderingType;
 				}["call"]> => {
 					const made: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue2], Location.stdAt(stdSite0)).clone([capture2]);
 					return make(made[0]);
@@ -3696,7 +3696,7 @@ export function panicCaseThenWith(): undefined {
 		}
 	}
 	const closure: Remade<{
-		"call"(caller0?: Location, traitCaller?: Location): OrderingType;
+		"call"(caller0?: LocationType, traitCaller?: LocationType): OrderingType;
 	}["call"]> = v;
 	let v2!: OrderingType;
 	{
@@ -3719,15 +3719,15 @@ export function panicCaseThenWith(): undefined {
 	return;
 }
 export function panicCaseTreeInsertKey(): undefined {
-	let tree: BTreeMap<Keyed, Keyed> = BTreeMap.new(impl4) satisfies BTreeMap<Keyed, Keyed>;
+	let tree: BTreeMapType<Keyed, Keyed> = BTreeMap.new(impl4) satisfies BTreeMapType<Keyed, Keyed>;
 	{
 		let unwound6 = false;
 		try {
-			let tmp!: Option<Keyed> | undefined;
+			let tmp!: OptionType<Keyed> | undefined;
 			{
 				let unwound2 = false;
 				try {
-					const s: BTreeMap<Keyed, Keyed> = tree;
+					const s: BTreeMapType<Keyed, Keyed> = tree;
 					const held: Keyed = keyed("tree held key", 1);
 					let s2!: Keyed;
 					let live = true;
@@ -3752,7 +3752,7 @@ export function panicCaseTreeInsertKey(): undefined {
 							}
 						}
 					}
-					const t: Option<Keyed> = BTreeMap.insert(s, held, s2, {
+					const t: OptionType<Keyed> = BTreeMap.insert(s, held, s2, {
 						key: dropGlue4,
 						value: dropGlue4
 					});
@@ -3781,9 +3781,9 @@ export function panicCaseTreeInsertKey(): undefined {
 			{
 				let unwound5 = false;
 				try {
-					const s3: BTreeMap<Keyed, Keyed> = tree;
+					const s3: BTreeMapType<Keyed, Keyed> = tree;
 					live2 = false;
-					const s4: BTreeMap<Keyed, Keyed> = s3;
+					const s4: BTreeMapType<Keyed, Keyed> = s3;
 					const held2: Keyed = second;
 					let s5!: Keyed;
 					let live3 = true;
@@ -3808,7 +3808,7 @@ export function panicCaseTreeInsertKey(): undefined {
 							}
 						}
 					}
-					const _replaced: Option<Keyed> = BTreeMap.insert(s4, held2, s5, {
+					const _replaced: OptionType<Keyed> = BTreeMap.insert(s4, held2, s5, {
 						key: dropGlue4,
 						value: dropGlue4
 					});
@@ -3858,7 +3858,7 @@ export function panicCaseTreeInsertKey(): undefined {
 	}
 }
 export function panicCaseSetInsertDuplicate(): undefined {
-	let set: BTreeSet<Keyed> = BTreeSet.new(impl4) satisfies BTreeSet<Keyed>;
+	let set: BTreeSetType<Keyed> = BTreeSet.new(impl4) satisfies BTreeSetType<Keyed>;
 	{
 		let unwound = false;
 		try {
@@ -3882,7 +3882,7 @@ export function panicCaseSetInsertDuplicate(): undefined {
 	}
 }
 export function panicCaseMapInsertKey(): undefined {
-	let map: HashMap<Keyed, Keyed, RandomState> = HashMap.new(impl5, {
+	let map: HashMapType<Keyed, Keyed, RandomStateType> = HashMap.new(impl5, {
 		...impl1,
 		isEq: true
 	}, {
@@ -3899,15 +3899,15 @@ export function panicCaseMapInsertKey(): undefined {
 		name: "(testground::std_fallbacks::Keyed, testground::std_fallbacks::Keyed)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	}, HashMap.WIDE) satisfies HashMap<Keyed, Keyed, RandomState>;
+	}, HashMap.WIDE) satisfies HashMapType<Keyed, Keyed, RandomStateType>;
 	{
 		let unwound6 = false;
 		try {
-			let tmp!: Option<Keyed> | undefined;
+			let tmp!: OptionType<Keyed> | undefined;
 			{
 				let unwound2 = false;
 				try {
-					const s: HashMap<Keyed, Keyed, RandomState> = map;
+					const s: HashMapType<Keyed, Keyed, RandomStateType> = map;
 					const held: Keyed = keyed("map held key", 1);
 					let s2!: Keyed;
 					let live = true;
@@ -3932,7 +3932,7 @@ export function panicCaseMapInsertKey(): undefined {
 							}
 						}
 					}
-					const t: Option<Keyed> = HashMap.insert(s, held, s2, {
+					const t: OptionType<Keyed> = HashMap.insert(s, held, s2, {
 						key: dropGlue4,
 						value: dropGlue4
 					});
@@ -3961,9 +3961,9 @@ export function panicCaseMapInsertKey(): undefined {
 			{
 				let unwound5 = false;
 				try {
-					const s3: HashMap<Keyed, Keyed, RandomState> = map;
+					const s3: HashMapType<Keyed, Keyed, RandomStateType> = map;
 					live2 = false;
-					const s4: HashMap<Keyed, Keyed, RandomState> = s3;
+					const s4: HashMapType<Keyed, Keyed, RandomStateType> = s3;
 					const held2: Keyed = second;
 					let s5!: Keyed;
 					let live3 = true;
@@ -3988,7 +3988,7 @@ export function panicCaseMapInsertKey(): undefined {
 							}
 						}
 					}
-					const _replaced: Option<Keyed> = HashMap.insert(s4, held2, s5, {
+					const _replaced: OptionType<Keyed> = HashMap.insert(s4, held2, s5, {
 						key: dropGlue4,
 						value: dropGlue4
 					});
@@ -4037,18 +4037,18 @@ export function panicCaseMapInsertKey(): undefined {
 		}
 	}
 }
-export const impl0 = { fmt: (arg0: Keyed, arg1: Formatter) => {
+export const impl0 = { fmt: (arg0: Keyed, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt(arg0, arg1);
 } };
-export const impl1 = { eq: (arg0: Keyed, arg1: Keyed, _at?: Location) => {
+export const impl1 = { eq: (arg0: Keyed, arg1: Keyed, _at?: LocationType): boolean => {
 	return eq(arg0, arg1);
 } };
-export const impl3 = { partialCmp: (arg0: Keyed, arg1: Keyed, _at?: Location) => {
+export const impl3 = { partialCmp: (arg0: Keyed, arg1: Keyed, _at?: LocationType): OptionType<OrderingType> => {
 	return partialCmp(arg0, arg1);
 } };
-export const impl4 = { cmp: (arg0: Keyed, arg1: Keyed) => {
+export const impl4 = { cmp: (arg0: Keyed, arg1: Keyed): OrderingType => {
 	return cmp(arg0, arg1);
 } };
-export const impl5 = { hash: <H>(arg0: Keyed, arg1: Hasher, drop0?: (value: Hasher) => void): undefined => {
+export const impl5 = { hash: <H>(arg0: Keyed, arg1: HasherType, drop0?: (value: HasherType) => void): undefined => {
 	return hash(arg0, arg1, drop0);
 } };

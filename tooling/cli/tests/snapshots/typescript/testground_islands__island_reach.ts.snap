@@ -3,7 +3,7 @@ source: tooling/cli/tests/generated.rs
 ---
 import "./testground_islands.std-locations.ts";
 import { I32, U8, U32, Str, Fmt, print, Island, unwinding, Discriminant, Location } from "@rydshift/mirror";
-import type { Arguments, Argument } from "@rydshift/mirror";
+import type { Arguments, Argument, LocationType } from "@rydshift/mirror";
 import { width } from "./island_reach/inner.ts";
 import { width as width2, shown } from "./island_reach/inner/deeper.ts";
 import { width as width3 } from "./island_reach/of_one_line.ts";
@@ -120,7 +120,7 @@ const Within = { measured: function(self: Within): number {
 } };
 function aroundAClosure(scale: number): number {
 	const measure: {
-		"call"(caller0?: Location, traitCaller?: Location): number;
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"] = (): number => {
 		return U32.cast({
 			size: 2,

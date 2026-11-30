@@ -5,8 +5,11 @@ Rust's standard library as a translated program uses it. Generated code calls it
 meant to be written against by hand.
 
 ```bash
-npm install @rydshift/mirror
+deno add jsr:@rydshift/mirror
 ```
+
+A published package of generated code imports it from JSR, so a program takes it from there too:
+two copies of the runtime do not know each other's values. It is also on npm.
 
 - `@rydshift/mirror` is the runtime.
 - `@rydshift/mirror/kernels` is Rust's own float functions compiled to WebAssembly, which a program

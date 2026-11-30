@@ -1,9 +1,9 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
 import { I32, U8, U32, RustString, Fmt, print, Vec, some, ok, err, panicLiteral, Discriminant, Iter } from "@rydshift/mirror";
-import type { Option, Result, Arguments, Argument } from "@rydshift/mirror";
+import type { OptionType, ResultType, Arguments, Argument, RustStringType } from "@rydshift/mirror";
 type Empty = never;
 type Shape = {
 	readonly tag: "Circle";
@@ -12,13 +12,13 @@ type Shape = {
 	readonly tag: "Impossible";
 	0: Empty;
 };
-function settled(value: number): Result<number, never> {
+function settled(value: number): ResultType<number, never> {
 	return ok(value);
 }
-function failed(message: string): Result<never, RustString> {
+function failed(message: string): ResultType<never, RustStringType> {
 	return err(RustString.from(message));
 }
-function nested(value: Option<Result<number, never>>): number {
+function nested(value: OptionType<ResultType<number, never>>): number {
 	let inner!: number;
 	if (!(true && value !== null && true && value.ok && (inner = value.value, true))) {
 		return 0;
@@ -27,7 +27,7 @@ function nested(value: Option<Result<number, never>>): number {
 }
 function lets(): undefined {
 	let value!: number;
-	let patternValue: Result<number, never> = settled(7);
+	let patternValue: ResultType<number, never> = settled(7);
 	true && patternValue.ok && (value = patternValue.value, true);
 	let v!: Arguments;
 	const args: [number] = [value] satisfies [number];
@@ -44,11 +44,11 @@ function lets(): undefined {
 		debugHex: null
 	}]);
 	print(v);
-	let message!: RustString;
+	let message!: RustStringType;
 	const patternValue2 = failed("broken");
 	true && !patternValue2.ok && (message = patternValue2.error, true);
 	let v2!: Arguments;
-	const args3: [RustString] = [message] satisfies [RustString];
+	const args3: [RustStringType] = [message] satisfies [RustStringType];
 	const args4: Argument[] = [Fmt.arg(args3[0], RustString.Display.fmt)] satisfies Argument[];
 	v2 = Fmt.compose(["err ", "\n"], args4, [{
 		arg: 0,
@@ -83,7 +83,7 @@ function lets(): undefined {
 		debugHex: null
 	}]);
 	print(v3);
-	let patternValue4: Result<number, never> = settled(1);
+	let patternValue4: ResultType<number, never> = settled(1);
 	true && patternValue4.ok && true;
 	let v4!: Arguments;
 	const args7: [number, number] = [nested(some(settled(8))), nested(null)] satisfies [number, number];
@@ -114,7 +114,7 @@ function lets(): undefined {
 		debugHex: null
 	}]);
 	print(v4);
-	const mixed: Result<number, number> = err(4);
+	const mixed: ResultType<number, number> = err(4);
 	let either!: number;
 	false || true && mixed.ok && (either = mixed.value, true) || true && !mixed.ok && (either = mixed.error, true);
 	let v5!: Arguments;
@@ -136,7 +136,7 @@ function lets(): undefined {
 }
 function matches(): undefined {
 	let v!: number;
-	let patternValue: Result<number, never> = settled(9);
+	let patternValue: ResultType<number, never> = settled(9);
 	let matched: boolean = false;
 	let value!: number;
 	if (!matched && true && patternValue.ok && (value = patternValue.value, true)) {
@@ -189,8 +189,8 @@ function matches(): undefined {
 	if (!matched2) {
 		panicLiteral("internal error: entered unreachable code: no match arm matched");
 	}
-	loop: for (const item of [some(settled(2)), null] satisfies Option<Result<number, never>>[]) {
-		const nested2: Option<Result<number, never>> = item;
+	loop: for (const item of [some(settled(2)), null] satisfies OptionType<ResultType<number, never>>[]) {
+		const nested2: OptionType<ResultType<number, never>> = item;
 		let matched3: boolean = false;
 		let value3!: number;
 		if (!matched3 && true && nested2 !== null && true && nested2.ok && (value3 = nested2.value, true)) {
@@ -221,7 +221,7 @@ function matches(): undefined {
 	}
 	return;
 }
-function unwrapped(parameter: Result<number, never>): number {
+function unwrapped(parameter: ResultType<number, never>): number {
 	let value!: number;
 	const patternValue = parameter;
 	true && patternValue.ok && (value = patternValue.value, true);
@@ -243,7 +243,7 @@ function parameters(): undefined {
 		debugHex: null
 	}]);
 	print(v);
-	const values: number[] = Iter.collectVec(Iter.map(Vec.intoIter<Result<number, never>>([settled(1), settled(2)] satisfies Result<number, never>[]), (parameter: Result<number, never>): number => {
+	const values: number[] = Iter.collectVec(Iter.map(Vec.intoIter<ResultType<number, never>>([settled(1), settled(2)] satisfies ResultType<number, never>[]), (parameter: ResultType<number, never>): number => {
 		let value!: number;
 		const patternValue = parameter;
 		true && patternValue.ok && (value = patternValue.value, true);
@@ -272,8 +272,8 @@ function parameters(): undefined {
 		debugHex: null
 	}]);
 	print(v2);
-	loop: for (const item of [settled(3), settled(4)] satisfies Result<number, never>[]) {
-		const item2: Result<number, never> = item;
+	loop: for (const item of [settled(3), settled(4)] satisfies ResultType<number, never>[]) {
+		const item2: ResultType<number, never> = item;
 		let value2!: number;
 		const patternValue2 = item2;
 		true && patternValue2.ok && (value2 = patternValue2.value, true);
@@ -297,7 +297,7 @@ function parameters(): undefined {
 }
 function deferred(flag: boolean): undefined {
 	let count!: number;
-	let name!: RustString;
+	let name!: RustStringType;
 	if (flag) {
 		count = 1;
 		name = RustString.from("one");
@@ -306,7 +306,7 @@ function deferred(flag: boolean): undefined {
 		name = RustString.from("two");
 	}
 	let v!: Arguments;
-	const args: [number, RustString] = [count, name] satisfies [number, RustString];
+	const args: [number, RustStringType] = [count, name] satisfies [number, RustStringType];
 	const args2: Argument[] = [Fmt.arg(args[0], I32.Display.fmt), Fmt.arg(args[1], RustString.Display.fmt)] satisfies Argument[];
 	v = Fmt.compose([
 		"deferred ",

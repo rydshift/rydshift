@@ -1,4 +1,4 @@
-import type { Ordering } from "../cmp/index.ts";
+import type { Ordering } from "../cmp/cmp.ts";
 import type { Hasher } from "../hash/hash.ts";
 import type { Location } from "../lang/location.ts";
 import type {

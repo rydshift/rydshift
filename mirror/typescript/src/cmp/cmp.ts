@@ -8,7 +8,6 @@ import type {
 } from "../lang/traits.ts";
 import type { Formatter } from "../fmt/fmt.ts";
 import type { Hasher } from "../hash/hash.ts";
-import type { Ordering } from "./index.ts";
 import { drop as dropClosure } from "../lang/closure.ts";
 import { LITERAL, panic, unwinding, withCleanup } from "../lang/panic.ts";
 import type { Location } from "../lang/location.ts";
@@ -67,6 +66,8 @@ import {
 } from "../lang/std-locations.ts";
 import { dropEach } from "../vec/element.ts";
 import { debugTuple as debugTupleFormatter, fieldDebugTuple, finishDebugTuple } from "../fmt/builders.ts";
+
+export type Ordering = "Less" | "Equal" | "Greater";
 
 export class Reverse<T> {
   0: T;

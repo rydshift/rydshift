@@ -11,17 +11,17 @@ import type {
 
 export * as Fmt from "./namespaces/fmt.ts";
 export * as Formatter from "./namespaces/formatter.ts";
-export type Formatter = FormatterObject;
+export type FormatterType = FormatterObject;
 export * as DebugStruct from "./namespaces/debug-struct.ts";
-export type DebugStruct = DebugStructObject;
+export type DebugStructType = DebugStructObject;
 export * as DebugTuple from "./namespaces/debug-tuple.ts";
-export type DebugTuple = DebugTupleObject;
+export type DebugTupleType = DebugTupleObject;
 export * as DebugList from "./namespaces/debug-list.ts";
-export type DebugList = DebugListObject;
+export type DebugListType = DebugListObject;
 export * as DebugMap from "./namespaces/debug-map.ts";
-export type DebugMap = DebugMapObject;
+export type DebugMapType = DebugMapObject;
 export * as FmtError from "./namespaces/fmt-error.ts";
-export type FmtError = FmtErrorObject;
+export type FmtErrorType = FmtErrorObject;
 
 export { writeStr } from "./fmt.ts";
 export { arg } from "./arguments.ts";

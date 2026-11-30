@@ -3,7 +3,7 @@ source: tooling/cli/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
 import { I32, Isize, U8, U32, U64, Usize, IntegerCrossing, Bool, Char, Str, RustString, Fmt, print, Island, Vec, Cmp, some, ok, err, panicLiteral, unwinding, Option, Result, Tuple, RangeInclusive, Range, RangeFrom, RefRecord, deref, Ordering, Discriminant, HashMap, Iter, Location, RandomState } from "@rydshift/mirror";
-import type { Arguments, Argument, Ref, Formatter, OrderingType, FmtError, Peekable, ArrayIter, MapIter, FilterIter, ZipIter, ChainIter } from "@rydshift/mirror";
+import type { OptionType, ResultType, Arguments, Argument, RangeInclusiveType, Ref, FormatterType, OrderingType, FmtErrorType, HashMapType, RustStringType, RandomStateType, Peekable, ArrayIter, MapIter, FilterIter, ZipIter, ChainIter, LocationType } from "@rydshift/mirror";
 import { impl33, impl35, impl36, drop_4, ticks } from "./kit.ts";
 import type { Tick } from "./kit.ts";
 const panicSite0 = Location.at("tooling/testground/src/adapters.rs", 23, 13);
@@ -35,12 +35,12 @@ function dropGlue1(value: Tick[]): void {
 		dropGlue0(element);
 	});
 }
-function dropGlue2(value: Option<Tick[]>): void {
+function dropGlue2(value: OptionType<Tick[]>): void {
 	if (value !== null) {
 		dropGlue1(value);
 	}
 }
-function dropGlue3(value: Result<Tick[], RustString>): void {
+function dropGlue3(value: ResultType<Tick[], RustStringType>): void {
 	if (value.ok) {
 		dropGlue1(value.value);
 	} else {}
@@ -55,10 +55,10 @@ export function clone(self: Counter): Counter {
 		end: I32.Clone.clone(self.end)
 	} satisfies Counter;
 }
-export function fmt(self: Counter, f: Formatter): Result<undefined, FmtError> {
+export function fmt(self: Counter, f: FormatterType): ResultType<undefined, FmtErrorType> {
 	return Fmt.debugStructFieldsFinish(f, "Counter", ["current", "end"], [self.current, self.end], [I32.Debug, I32.Debug]);
 }
-export function next(self: Counter): Option<number> {
+export function next(self: Counter): OptionType<number> {
 	return Option.boolThen(self.current < self.end, (): number => {
 		self.current = I32.add(self.current, 1, panicSite0);
 		return I32.sub(self.current, 1, panicSite1);
@@ -71,7 +71,7 @@ export function clone2(self: Key): Key {
 	const copy: Key = self;
 	return { 0: copy[0] } satisfies Key;
 }
-export function fmt2(self: Key, f: Formatter): Result<undefined, FmtError> {
+export function fmt2(self: Key, f: FormatterType): ResultType<undefined, FmtErrorType> {
 	return Fmt.debugTupleFieldsFinish(f, "Key", [self[0]], [I32.Debug]);
 }
 export function assertFieldsAreEq(self: Key): undefined {
@@ -80,7 +80,7 @@ export function assertFieldsAreEq(self: Key): undefined {
 export function eq(self: Key, other: Key): boolean {
 	return self[0] === other[0];
 }
-export function partialCmp(self: Key, other: Key): Option<OrderingType> {
+export function partialCmp(self: Key, other: Key): OptionType<OrderingType> {
 	return some(cmp(self, other));
 }
 export function lt(self: Key, other: Key): boolean {
@@ -251,7 +251,7 @@ function everyAdapter(): undefined {
 		2,
 		3,
 		4
-	] satisfies number[], void 0, "positional"), (value4: number): Option<number> => {
+	] satisfies number[], void 0, "positional"), (value4: number): OptionType<number> => {
 		return I32.rem(value4, 2, panicSite4) === 0 ? some(I32.mul(value4, 10, panicSite5)) : null;
 	}), void 0, {
 		size: 4,
@@ -489,7 +489,7 @@ function everyAdapter(): undefined {
 	print(v4);
 	let peekable: Peekable<number> = Iter.peekable(Vec.intoIter<number>([2, 4] satisfies number[], void 0, "positional"));
 	let v5!: Arguments;
-	const args9: [Option<number>] = [Iter.peek(peekable)] satisfies [Option<number>];
+	const args9: [OptionType<number>] = [Iter.peek(peekable)] satisfies [OptionType<number>];
 	const args10: Argument[] = [Fmt.arg(args9[0], Option.Debug(I32.Debug).fmt)] satisfies Argument[];
 	v5 = Fmt.compose(["", "\n"], args10, [{
 		arg: 0,
@@ -504,7 +504,7 @@ function everyAdapter(): undefined {
 	}]);
 	print(v5);
 	let v6!: Arguments;
-	const args11: [Option<number>, number[]] = [Iter.next(peekable), Iter.collectVec(Iter.flatMap<number, number[], number>(Range.new<number>(1, 4), (value7: number): number[] => {
+	const args11: [OptionType<number>, number[]] = [Iter.next(peekable), Iter.collectVec(Iter.flatMap<number, number[], number>(Range.new<number>(1, 4), (value7: number): number[] => {
 		return [value7, I32.mul(value7, 10, panicSite6)] satisfies number[];
 	}, "keeps", void 0, {
 		kind: "fixed",
@@ -517,7 +517,7 @@ function everyAdapter(): undefined {
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	})] satisfies [Option<number>, number[]];
+	})] satisfies [OptionType<number>, number[]];
 	const args12: Argument[] = [Fmt.arg(args11[0], Option.Debug(I32.Debug).fmt), Fmt.arg(args11[1], Vec.Debug(I32.Debug).fmt)] satisfies Argument[];
 	v6 = Fmt.compose([
 		"",
@@ -570,7 +570,7 @@ function everyAdapter(): undefined {
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	}), Iter.collectVec(Iter.scanRef<number, number, number>(Range.new<number>(1, 5), 0, (state: Ref<number>, value8: number): Option<number> => {
+	}), Iter.collectVec(Iter.scanRef<number, number, number>(Range.new<number>(1, 5), 0, (state: Ref<number>, value8: number): OptionType<number> => {
 		state.v = I32.add(state.v, value8, panicSite7);
 		return some(state.v);
 	}), void 0, {
@@ -678,7 +678,7 @@ function everyAdapter(): undefined {
 	]);
 	print(v8);
 	let v9!: Arguments;
-	const args17: [Option<number>, Option<number>, Option<string>] = [
+	const args17: [OptionType<number>, OptionType<number>, OptionType<string>] = [
 		Iter.min(Vec.intoIter<number>([
 			3,
 			1,
@@ -698,7 +698,7 @@ function everyAdapter(): undefined {
 		] satisfies string[], void 0, "positional"), (text: string): number | bigint => {
 			return IntegerCrossing.wideHybrid(Str.len(text));
 		}, Usize.Ord, Usize.PartialOrd)
-	] satisfies [Option<number>, Option<number>, Option<string>];
+	] satisfies [OptionType<number>, OptionType<number>, OptionType<string>];
 	const args18: Argument[] = [
 		Fmt.arg(args17[0], Option.Debug(I32.Debug).fmt),
 		Fmt.arg(args17[1], Option.Debug(I32.Debug).fmt),
@@ -746,7 +746,7 @@ function everyAdapter(): undefined {
 	]);
 	print(v9);
 	let v10!: Arguments;
-	const args19: [Option<number>, Option<number | bigint>, boolean, boolean] = [
+	const args19: [OptionType<number>, OptionType<number | bigint>, boolean, boolean] = [
 		Iter.maxBy(Vec.intoIter<number>([
 			1,
 			4,
@@ -765,7 +765,7 @@ function everyAdapter(): undefined {
 		Iter.all(Range.new<number>(1, 5), (value12: number): boolean => {
 			return value12 > 0;
 		})
-	] satisfies [Option<number>, Option<number | bigint>, boolean, boolean];
+	] satisfies [OptionType<number>, OptionType<number | bigint>, boolean, boolean];
 	const args20: Argument[] = [
 		Fmt.arg(args19[0], Option.Debug(I32.Debug).fmt),
 		Fmt.arg(args19[1], Option.Debug(Usize.Debug).fmt),
@@ -826,13 +826,13 @@ function everyAdapter(): undefined {
 	]);
 	print(v10);
 	let v11!: Arguments;
-	const args21: [Option<number>, Option<number>, Option<number>] = [
+	const args21: [OptionType<number>, OptionType<number>, OptionType<number>] = [
 		Iter.find(Range.new<number>(0, 10), (value13: number): boolean => {
 			return I32.mul(value13, value13, panicSite10) > 20;
 		}),
 		Iter.last(Range.new<number>(0, 4), void 0, panicSite11),
 		Iter.nth(Range.new<number>(10, 20), IntegerCrossing.narrowHybrid(3))
-	] satisfies [Option<number>, Option<number>, Option<number>];
+	] satisfies [OptionType<number>, OptionType<number>, OptionType<number>];
 	const args22: Argument[] = [
 		Fmt.arg(args21[0], Option.Debug(I32.Debug).fmt),
 		Fmt.arg(args21[1], Option.Debug(I32.Debug).fmt),
@@ -879,7 +879,7 @@ function everyAdapter(): undefined {
 		}
 	]);
 	print(v11);
-	const map: HashMap<number, string, RandomState> = Iter.collectHashMap(Vec.intoIter<[number, string]>([[2, "b"] satisfies [number, string], [1, "a"] satisfies [number, string]] satisfies [number, string][], void 0, "positional"), I32.Hash, {
+	const map: HashMapType<number, string, RandomStateType> = Iter.collectHashMap(Vec.intoIter<[number, string]>([[2, "b"] satisfies [number, string], [1, "a"] satisfies [number, string]] satisfies [number, string][], void 0, "positional"), I32.Hash, {
 		...I32.PartialEq,
 		isEq: true
 	}, RandomState.Default, RandomState.BuildHasher, {
@@ -928,12 +928,12 @@ function everyAdapter(): undefined {
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v12!: Arguments;
-	const args23: [RustString, [number, string][]] = [RustString.collectChars(Vec.intoIter<string>([
+	const args23: [RustStringType, [number, string][]] = [RustString.collectChars(Vec.intoIter<string>([
 		"R",
 		"u",
 		"s",
 		"t"
-	] satisfies string[], void 0, "positional")), pairs] satisfies [RustString, [number, string][]];
+	] satisfies string[], void 0, "positional")), pairs] satisfies [RustStringType, [number, string][]];
 	const args24: Argument[] = [Fmt.arg(args23[0], RustString.Debug.fmt), Fmt.arg(args23[1], Vec.Debug(Tuple.Debug<[number, string]>([I32.Debug, Str.Debug])).fmt)] satisfies Argument[];
 	v12 = Fmt.compose([
 		"",
@@ -962,7 +962,7 @@ function everyAdapter(): undefined {
 	}]);
 	print(v12);
 	let v13!: Arguments;
-	const args25: [Option<number[]>, Result<number[], string>] = [Iter.collectOptionVec(Vec.intoIter<Option<number>>([some(1), some(2)] satisfies Option<number>[], void 0, "positional"), void 0, {
+	const args25: [OptionType<number[]>, ResultType<number[], string>] = [Iter.collectOptionVec(Vec.intoIter<OptionType<number>>([some(1), some(2)] satisfies OptionType<number>[], void 0, "positional"), void 0, {
 		size: 4,
 		align: 4,
 		copy: true,
@@ -970,7 +970,7 @@ function everyAdapter(): undefined {
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	}), Iter.collectResultVec(Vec.intoIter<Result<number, string>>([ok(1), err("bad")] satisfies Result<number, string>[]), void 0, {
+	}), Iter.collectResultVec(Vec.intoIter<ResultType<number, string>>([ok(1), err("bad")] satisfies ResultType<number, string>[]), void 0, {
 		size: 4,
 		align: 4,
 		copy: true,
@@ -978,7 +978,7 @@ function everyAdapter(): undefined {
 		name: "i32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	})] satisfies [Option<number[]>, Result<number[], string>];
+	})] satisfies [OptionType<number[]>, ResultType<number[], string>];
 	const args26: Argument[] = [Fmt.arg(args25[0], Option.Debug(Vec.Debug(I32.Debug)).fmt), Fmt.arg(args25[1], Result.Debug(Vec.Debug(I32.Debug), Str.Debug).fmt)] satisfies Argument[];
 	v13 = Fmt.compose([
 		"",
@@ -1007,7 +1007,7 @@ function everyAdapter(): undefined {
 	}]);
 	print(v13);
 	let v14!: Arguments;
-	const args27: [number[], number[], RustString] = [
+	const args27: [number[], number[], RustStringType] = [
 		Iter.collectVec(Iter.take(RangeFrom.new<number>(0, I32.MAX), IntegerCrossing.narrowHybrid(3)), void 0, {
 			size: 4,
 			align: 4,
@@ -1027,7 +1027,7 @@ function everyAdapter(): undefined {
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		}),
 		RustString.collectChars(Iter.rev(Str.chars("a🦀b")))
-	] satisfies [number[], number[], RustString];
+	] satisfies [number[], number[], RustStringType];
 	const args28: Argument[] = [
 		Fmt.arg(args27[0], Vec.Debug(I32.Debug).fmt),
 		Fmt.arg(args27[1], Vec.Debug(I32.Debug).fmt),
@@ -1243,12 +1243,12 @@ function reads(): undefined {
 	});
 	let pairs: ZipIter<number, number> = Iter.zip(Iter.map(Vec.iter(left), shown), Vec.iter(right));
 	let v!: Arguments;
-	const args: [Option<[number, number]>, Option<[number, number]>, Option<[number, number]>, [number, number][]] = [
+	const args: [OptionType<[number, number]>, OptionType<[number, number]>, OptionType<[number, number]>, [number, number][]] = [
 		Iter.nextBack(pairs),
 		Iter.next(pairs),
 		Iter.next(pairs),
 		zipped
-	] satisfies [Option<[number, number]>, Option<[number, number]>, Option<[number, number]>, [number, number][]];
+	] satisfies [OptionType<[number, number]>, OptionType<[number, number]>, OptionType<[number, number]>, [number, number][]];
 	const args2: Argument[] = [
 		Fmt.arg(args[3], Vec.Debug(Tuple.Debug<[number, number]>([I32.Debug, I32.Debug])).fmt),
 		Fmt.arg(args[0], Option.Debug(Tuple.Debug<[number, number]>([I32.Debug, I32.Debug])).fmt),
@@ -1370,7 +1370,7 @@ function reads(): undefined {
 	}]);
 	print(v2);
 	let v3!: Arguments;
-	const args5: [Option<Key>, Option<Key>] = [Iter.max(Vec.intoIter<Key>([
+	const args5: [OptionType<Key>, OptionType<Key>] = [Iter.max(Vec.intoIter<Key>([
 		{ 0: 3 } satisfies Key,
 		{ 0: 1 } satisfies Key,
 		{ 0: 3 } satisfies Key
@@ -1378,7 +1378,7 @@ function reads(): undefined {
 		{ 0: 3 } satisfies Key,
 		{ 0: 1 } satisfies Key,
 		{ 0: 1 } satisfies Key
-	] satisfies Key[], void 0, "positional"), impl11, impl10)] satisfies [Option<Key>, Option<Key>];
+	] satisfies Key[], void 0, "positional"), impl11, impl10)] satisfies [OptionType<Key>, OptionType<Key>];
 	const args6: Argument[] = [Fmt.arg(args5[0], Option.Debug(impl6).fmt), Fmt.arg(args5[1], Option.Debug(impl6).fmt)] satisfies Argument[];
 	v3 = Fmt.compose([
 		"",
@@ -1407,9 +1407,9 @@ function reads(): undefined {
 	}]);
 	print(v3);
 	let v4!: Arguments;
-	const args7: [Option<number>] = [Iter.maxByKey(Vec.iter(left), (value2: number): Key => {
+	const args7: [OptionType<number>] = [Iter.maxByKey(Vec.iter(left), (value2: number): Key => {
 		return { 0: I32.rem(value2, 3, panicSite14) } satisfies Key;
-	}, impl11, impl10)] satisfies [Option<number>];
+	}, impl11, impl10)] satisfies [OptionType<number>];
 	const args8: Argument[] = [Fmt.arg(args7[0], Option.Debug(I32.Debug).fmt)] satisfies Argument[];
 	v4 = Fmt.compose(["", "\n"], args8, [{
 		arg: 0,
@@ -1423,11 +1423,11 @@ function reads(): undefined {
 		debugHex: null
 	}]);
 	print(v4);
-	let range: RangeInclusive<number> = RangeInclusive.new<number>(0, 5, I32);
+	let range: RangeInclusiveType<number> = RangeInclusive.new<number>(0, 5, I32);
 	let v5!: Arguments;
-	const args9: [Option<number>, RangeInclusive<number>] = [Iter.find(Iter.byRef(range), (value3: number): boolean => {
+	const args9: [OptionType<number>, RangeInclusiveType<number>] = [Iter.find(Iter.byRef(range), (value3: number): boolean => {
 		return value3 === 5;
-	}), range] satisfies [Option<number>, RangeInclusive<number>];
+	}), range] satisfies [OptionType<number>, RangeInclusiveType<number>];
 	const args10: Argument[] = [Fmt.arg(args9[0], Option.Debug(I32.Debug).fmt), Fmt.arg(args9[1], RangeInclusive.Debug(I32.Debug).fmt)] satisfies Argument[];
 	v5 = Fmt.compose([
 		"",
@@ -1466,7 +1466,7 @@ function reads(): undefined {
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v6!: Arguments;
-	const args11: [Option<number>, number[], number[]] = [
+	const args11: [OptionType<number>, number[], number[]] = [
 		Iter.next(source),
 		Iter.collectVec(Iter.stepBy(Iter.skip(Range.new<number>(0, 20), IntegerCrossing.narrowHybrid(3)), IntegerCrossing.narrowHybrid(4)), void 0, {
 			size: 4,
@@ -1478,7 +1478,7 @@ function reads(): undefined {
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		}),
 		taken
-	] satisfies [Option<number>, number[], number[]];
+	] satisfies [OptionType<number>, number[], number[]];
 	const args12: Argument[] = [
 		Fmt.arg(args11[2], Vec.Debug(I32.Debug).fmt),
 		Fmt.arg(args11[0], Option.Debug(I32.Debug).fmt),
@@ -1527,11 +1527,11 @@ function reads(): undefined {
 	print(v6);
 	let chain: ChainIter<number> = Iter.chain(Range.new<number>(0, 3), Range.new<number>(10, 13));
 	let v7!: Arguments;
-	const args13: [Option<number>, Option<number>, number | bigint] = [
+	const args13: [OptionType<number>, OptionType<number>, number | bigint] = [
 		Iter.nth(chain, IntegerCrossing.narrowHybrid(3)),
 		Iter.last(chain, void 0, panicSite15),
 		IntegerCrossing.wideHybrid(Iter.count(Iter.chain(Range.new<number>(0, 3), Range.new<number>(5, 9)), void 0, panicSite16))
-	] satisfies [Option<number>, Option<number>, number | bigint];
+	] satisfies [OptionType<number>, OptionType<number>, number | bigint];
 	const args14: Argument[] = [
 		Fmt.arg(args13[0], Option.Debug(I32.Debug).fmt),
 		Fmt.arg(args13[1], Option.Debug(I32.Debug).fmt),
@@ -1607,13 +1607,13 @@ function reads(): undefined {
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		})
 	] satisfies number[][];
-	const options: Option<number>[] = [
+	const options: OptionType<number>[] = [
 		some(1),
 		null,
 		some(3)
-	] satisfies Option<number>[];
+	] satisfies OptionType<number>[];
 	let v8!: Arguments;
-	const args15: [number[], [number | bigint, Option<number | bigint>]] = [Iter.collectVec(Iter.copied(Iter.flatten<number[], number>(Vec.iter(nested), "keeps")), void 0, {
+	const args15: [number[], [number | bigint, OptionType<number | bigint>]] = [Iter.collectVec(Iter.copied(Iter.flatten<number[], number>(Vec.iter(nested), "keeps")), void 0, {
 		size: 4,
 		align: 4,
 		copy: true,
@@ -1627,8 +1627,8 @@ function reads(): undefined {
 		return Option.map(crossed2, (crossed3) => {
 			return IntegerCrossing.wideHybrid(crossed3);
 		});
-	})] satisfies [number[], [number | bigint, Option<number | bigint>]];
-	const args16: Argument[] = [Fmt.arg(args15[0], Vec.Debug(I32.Debug).fmt), Fmt.arg(args15[1], Tuple.Debug<[number | bigint, Option<number | bigint>]>([Usize.Debug, Option.Debug(Usize.Debug)]).fmt)] satisfies Argument[];
+	})] satisfies [number[], [number | bigint, OptionType<number | bigint>]];
+	const args16: Argument[] = [Fmt.arg(args15[0], Vec.Debug(I32.Debug).fmt), Fmt.arg(args15[1], Tuple.Debug<[number | bigint, OptionType<number | bigint>]>([Usize.Debug, Option.Debug(Usize.Debug)]).fmt)] satisfies Argument[];
 	v8 = Fmt.compose([
 		"",
 		" ",
@@ -1656,14 +1656,14 @@ function reads(): undefined {
 	}]);
 	print(v8);
 	let v9!: Arguments;
-	const args17: [[number | bigint, Option<number | bigint>], number | bigint] = [IntegerCrossing.pair(Iter.sizeHint(Iter.flattenInto<Option<number>, number>(Vec.iter(options), "keeps", Option.iter, { kind: "atMostOne" })), (crossed4) => {
+	const args17: [[number | bigint, OptionType<number | bigint>], number | bigint] = [IntegerCrossing.pair(Iter.sizeHint(Iter.flattenInto<OptionType<number>, number>(Vec.iter(options), "keeps", Option.iter, { kind: "atMostOne" })), (crossed4) => {
 		return IntegerCrossing.wideHybrid(crossed4);
 	}, (crossed5) => {
 		return Option.map(crossed5, (crossed6) => {
 			return IntegerCrossing.wideHybrid(crossed6);
 		});
-	}), IntegerCrossing.wideHybrid(Iter.count(Iter.flattenInto<Option<number>, number>(Vec.iter(options), "keeps", Option.iter, { kind: "atMostOne" }), void 0, panicSite17))] satisfies [[number | bigint, Option<number | bigint>], number | bigint];
-	const args18: Argument[] = [Fmt.arg(args17[0], Tuple.Debug<[number | bigint, Option<number | bigint>]>([Usize.Debug, Option.Debug(Usize.Debug)]).fmt), Fmt.arg(args17[1], Usize.Debug.fmt)] satisfies Argument[];
+	}), IntegerCrossing.wideHybrid(Iter.count(Iter.flattenInto<OptionType<number>, number>(Vec.iter(options), "keeps", Option.iter, { kind: "atMostOne" }), void 0, panicSite17))] satisfies [[number | bigint, OptionType<number | bigint>], number | bigint];
+	const args18: Argument[] = [Fmt.arg(args17[0], Tuple.Debug<[number | bigint, OptionType<number | bigint>]>([Usize.Debug, Option.Debug(Usize.Debug)]).fmt), Fmt.arg(args17[1], Usize.Debug.fmt)] satisfies Argument[];
 	v9 = Fmt.compose([
 		"",
 		" ",
@@ -1696,7 +1696,7 @@ function reads(): undefined {
 		3
 	] satisfies number[]));
 	let v10!: Arguments;
-	const args19: [Option<number>] = [Iter.peek(peek)] satisfies [Option<number>];
+	const args19: [OptionType<number>] = [Iter.peek(peek)] satisfies [OptionType<number>];
 	const args20: Argument[] = [Fmt.arg(args19[0], Option.Debug(I32.Debug).fmt)] satisfies Argument[];
 	v10 = Fmt.compose(["", "\n"], args20, [{
 		arg: 0,
@@ -1711,9 +1711,9 @@ function reads(): undefined {
 	}]);
 	print(v10);
 	let v11!: Arguments;
-	const args21: [Option<number>] = [Iter.nextIf(peek, (value5: number): boolean => {
+	const args21: [OptionType<number>] = [Iter.nextIf(peek, (value5: number): boolean => {
 		return value5 === 1;
-	})] satisfies [Option<number>];
+	})] satisfies [OptionType<number>];
 	const args22: Argument[] = [Fmt.arg(args21[0], Option.Debug(I32.Debug).fmt)] satisfies Argument[];
 	v11 = Fmt.compose(["", "\n"], args22, [{
 		arg: 0,
@@ -1728,7 +1728,7 @@ function reads(): undefined {
 	}]);
 	print(v11);
 	let v12!: Arguments;
-	const args23: [Option<number>] = [Iter.nextBack(peek)] satisfies [Option<number>];
+	const args23: [OptionType<number>] = [Iter.nextBack(peek)] satisfies [OptionType<number>];
 	const args24: Argument[] = [Fmt.arg(args23[0], Option.Debug(I32.Debug).fmt)] satisfies Argument[];
 	v12 = Fmt.compose(["", "\n"], args24, [{
 		arg: 0,
@@ -1788,11 +1788,11 @@ function reads(): undefined {
 		return U64.mul(value8, value8, panicSite20);
 	});
 	let v15!: Arguments;
-	const args29: [Option<number | bigint>, Option<bigint>] = [Option.map(Iter.position(squares, (value9: bigint): boolean => {
+	const args29: [OptionType<number | bigint>, OptionType<bigint>] = [Option.map(Iter.position(squares, (value9: bigint): boolean => {
 		return value9 > 50n;
 	}), (crossed9) => {
 		return IntegerCrossing.wideHybrid(crossed9);
-	}), Iter.next(squares)] satisfies [Option<number | bigint>, Option<bigint>];
+	}), Iter.next(squares)] satisfies [OptionType<number | bigint>, OptionType<bigint>];
 	const args30: Argument[] = [Fmt.arg(args29[0], Option.Debug(Usize.Debug).fmt), Fmt.arg(args29[1], Option.Debug(U64.Debug).fmt)] satisfies Argument[];
 	v15 = Fmt.compose([
 		"",
@@ -1821,7 +1821,7 @@ function reads(): undefined {
 	}]);
 	print(v15);
 	let v16!: Arguments;
-	const args31: [number[], RustString] = [Iter.collectVec(Iter.rev(Iter.repeatN(4, IntegerCrossing.narrowHybrid(3), I32.Clone)), void 0, {
+	const args31: [number[], RustStringType] = [Iter.collectVec(Iter.rev(Iter.repeatN(4, IntegerCrossing.narrowHybrid(3), I32.Clone)), void 0, {
 		size: 4,
 		align: 4,
 		copy: true,
@@ -1834,7 +1834,7 @@ function reads(): undefined {
 			...Char.PartialEq,
 			isEq: true
 		}, character, ",");
-	})))] satisfies [number[], RustString];
+	})))] satisfies [number[], RustStringType];
 	const args32: Argument[] = [Fmt.arg(args31[0], Vec.Debug(I32.Debug).fmt), Fmt.arg(args31[1], RustString.Debug.fmt)] satisfies Argument[];
 	v16 = Fmt.compose([
 		"",
@@ -2055,7 +2055,7 @@ function consumers(): undefined {
 			}
 		}
 	}
-	const s9: Option<OrderingType> = Iter.partialCmp(held6, s7, impl36, dropGlue0, dropGlue0);
+	const s9: OptionType<OrderingType> = Iter.partialCmp(held6, s7, impl36, dropGlue0, dropGlue0);
 	const held7: ArrayIter<Tick> = Vec.intoIter<Tick>(ticks(Range.new<number>(60, 61)), dropGlue0);
 	let s8!: Tick[];
 	let live6 = true;
@@ -2080,7 +2080,7 @@ function consumers(): undefined {
 			}
 		}
 	}
-	const args5: [Option<OrderingType>, boolean] = [s9, Iter.partialLt(held7, s8, impl36, dropGlue0, dropGlue0)] satisfies [Option<OrderingType>, boolean];
+	const args5: [OptionType<OrderingType>, boolean] = [s9, Iter.partialLt(held7, s8, impl36, dropGlue0, dropGlue0)] satisfies [OptionType<OrderingType>, boolean];
 	const args6: Argument[] = [Fmt.arg(args5[0], Option.Debug(Ordering.Debug).fmt), Fmt.arg(args5[1], Bool.Display.fmt)] satisfies Argument[];
 	v3 = Fmt.compose([
 		"partial ",
@@ -2241,7 +2241,7 @@ function consumers(): undefined {
 	print(v5);
 	const held11: ArrayIter<Tick> = Vec.intoIter<Tick>(ticks(Range.new<number>(100, 103)), dropGlue0);
 	let s15!: {
-		"call"(arg0: Tick, caller0?: Location, traitCaller?: Location): number;
+		"call"(arg0: Tick, caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"];
 	let live10 = true;
 	{
@@ -2285,7 +2285,7 @@ function consumers(): undefined {
 	const total: number = Iter.sum(Iter.map(held11, s15), U32);
 	const held12: ArrayIter<Tick> = Vec.intoIter<Tick>(ticks(Range.new<number>(2, 4)), dropGlue0);
 	let s16!: {
-		"call"(arg0: Tick, caller0?: Location, traitCaller?: Location): number;
+		"call"(arg0: Tick, caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"];
 	let live11 = true;
 	{
@@ -2358,13 +2358,13 @@ function consumers(): undefined {
 	print(v6);
 	const held13: ArrayIter<Tick> = Vec.intoIter<Tick>(ticks(Range.new<number>(110, 113)), dropGlue0);
 	let s17!: {
-		"call"(arg0: Tick, caller0?: Location, traitCaller?: Location): Option<Tick>;
+		"call"(arg0: Tick, caller0?: LocationType, traitCaller?: LocationType): OptionType<Tick>;
 	}["call"];
 	let live13 = true;
 	{
 		let unwound15 = false;
 		try {
-			s17 = (value: Tick): Option<Tick> => {
+			s17 = (value: Tick): OptionType<Tick> => {
 				let live12 = true;
 				{
 					let unwound14 = false;
@@ -2405,7 +2405,7 @@ function consumers(): undefined {
 			}
 		}
 	}
-	const all: Option<Tick[]> = Iter.collectOptionVec(Iter.map(held13, s17), dropGlue0, {
+	const all: OptionType<Tick[]> = Iter.collectOptionVec(Iter.map(held13, s17), dropGlue0, {
 		size: 1,
 		align: 1,
 		copy: false,
@@ -2420,9 +2420,9 @@ function consumers(): undefined {
 		try {
 			let v7!: Arguments;
 			live14 = false;
-			const held14: Option<Tick[]> = all;
+			const held14: OptionType<Tick[]> = all;
 			let s18!: {
-				"call"(arg0: Tick[], caller0?: Location, traitCaller?: Location): number | bigint;
+				"call"(arg0: Tick[], caller0?: LocationType, traitCaller?: LocationType): number | bigint;
 			}["call"];
 			let live15 = true;
 			{
@@ -2479,13 +2479,13 @@ function consumers(): undefined {
 			print(v7);
 			const held15: ArrayIter<Tick> = Vec.intoIter<Tick>(ticks(Range.new<number>(120, 124)), dropGlue0);
 			let s19!: {
-				"call"(arg0: Tick, caller0?: Location, traitCaller?: Location): Option<Tick>;
+				"call"(arg0: Tick, caller0?: LocationType, traitCaller?: LocationType): OptionType<Tick>;
 			}["call"];
 			let live17 = true;
 			{
 				let unwound19 = false;
 				try {
-					s19 = (item3: Tick): Option<Tick> => {
+					s19 = (item3: Tick): OptionType<Tick> => {
 						let live16 = true;
 						{
 							let unwound18 = false;
@@ -2530,7 +2530,7 @@ function consumers(): undefined {
 					}
 				}
 			}
-			const stopped: Option<Tick[]> = Iter.collectOptionVec(Iter.map(held15, s19), dropGlue0, {
+			const stopped: OptionType<Tick[]> = Iter.collectOptionVec(Iter.map(held15, s19), dropGlue0, {
 				size: 1,
 				align: 1,
 				copy: false,
@@ -2559,19 +2559,19 @@ function consumers(): undefined {
 					print(v8);
 					const held16: ArrayIter<Tick> = Vec.intoIter<Tick>(ticks(Range.new<number>(130, 134)), dropGlue0);
 					let s20!: {
-						"call"(arg0: Tick, caller0?: Location, traitCaller?: Location): Result<Tick, RustString>;
+						"call"(arg0: Tick, caller0?: LocationType, traitCaller?: LocationType): ResultType<Tick, RustStringType>;
 					}["call"];
 					let live19 = true;
 					{
 						let unwound21 = false;
 						try {
-							s20 = (item4: Tick): Result<Tick, RustString> => {
+							s20 = (item4: Tick): ResultType<Tick, RustStringType> => {
 								let live18 = true;
 								{
 									let unwound20 = false;
 									try {
 										if (item4[0] === 131) {
-											let v9!: RustString;
+											let v9!: RustStringType;
 											let v10!: Arguments;
 											const args17: [number] = [item4[0]] satisfies [number];
 											const args18: Argument[] = [Fmt.arg(args17[0], U8.Display.fmt)] satisfies Argument[];
@@ -2626,7 +2626,7 @@ function consumers(): undefined {
 							}
 						}
 					}
-					const failed: Result<Tick[], RustString> = Iter.collectResultVec(Iter.map(held16, s20), dropGlue0, {
+					const failed: ResultType<Tick[], RustStringType> = Iter.collectResultVec(Iter.map(held16, s20), dropGlue0, {
 						size: 1,
 						align: 1,
 						copy: false,
@@ -2675,11 +2675,11 @@ function consumers(): undefined {
 									}
 								}
 							}
-							let message!: RustString;
+							let message!: RustStringType;
 							if (!matched && true && !failed.ok && (message = failed.error, true)) {
 								matched = true;
 								let v12!: Arguments;
-								const args21: [RustString] = [message] satisfies [RustString];
+								const args21: [RustStringType] = [message] satisfies [RustStringType];
 								const args22: Argument[] = [Fmt.arg(args21[0], RustString.Display.fmt)] satisfies Argument[];
 								v12 = Fmt.compose(["failed ", "\n"], args22, [{
 									arg: 0,
@@ -2697,7 +2697,7 @@ function consumers(): undefined {
 							if (!matched) {
 								panicLiteral("internal error: entered unreachable code: no match arm matched");
 							}
-							const wrapped: Result<number, RustString>[] = Iter.collectVec(Iter.map(Vec.intoIter<number>([1, 2] satisfies number[], void 0, "positional"), (value2: number): Result<number, RustString> => {
+							const wrapped: ResultType<number, RustStringType>[] = Iter.collectVec(Iter.map(Vec.intoIter<number>([1, 2] satisfies number[], void 0, "positional"), (value2: number): ResultType<number, RustStringType> => {
 								return ok(value2);
 							}), void 0, {
 								size: 24,
@@ -2720,7 +2720,7 @@ function consumers(): undefined {
 									value: 1
 								}], Isize.Debug, Isize.Hash)
 							});
-							const errors: Result<number, number>[] = Iter.collectVec(Iter.map(Vec.intoIter<number>([3] satisfies number[], void 0, "positional"), (value3: number): Result<number, number> => {
+							const errors: ResultType<number, number>[] = Iter.collectVec(Iter.map(Vec.intoIter<number>([3] satisfies number[], void 0, "positional"), (value3: number): ResultType<number, number> => {
 								return err(value3);
 							}), void 0, {
 								size: 8,
@@ -2744,7 +2744,7 @@ function consumers(): undefined {
 								}], Isize.Debug, Isize.Hash)
 							});
 							let v13!: Arguments;
-							const args23: [Result<number, RustString>[], Result<number, number>[]] = [wrapped, errors] satisfies [Result<number, RustString>[], Result<number, number>[]];
+							const args23: [ResultType<number, RustStringType>[], ResultType<number, number>[]] = [wrapped, errors] satisfies [ResultType<number, RustStringType>[], ResultType<number, number>[]];
 							const args24: Argument[] = [Fmt.arg(args23[0], Vec.Debug(Result.Debug(U32.Debug, RustString.Debug)).fmt), Fmt.arg(args23[1], Vec.Debug(Result.Debug(U32.Debug, U32.Debug)).fmt)] satisfies Argument[];
 							v13 = Fmt.compose([
 								"",
@@ -2830,7 +2830,7 @@ type Held<F> = {
 	filtered: FilterIter<number>;
 };
 function held(threshold: number): Held<{
-	"call"(arg0: number, caller0?: Location, traitCaller?: Location): boolean;
+	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): boolean;
 }["call"]> {
 	return { filtered: Iter.filter(Vec.intoIter<number>(Vec.made([
 		5,
@@ -2846,12 +2846,12 @@ function held(threshold: number): Held<{
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}), void 0, "positional"), closureOf$[crate]_11178(threshold)) } satisfies Held<{
-		"call"(arg0: number, caller0?: Location, traitCaller?: Location): boolean;
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): boolean;
 	}["call"]>;
 }
 function heldAdapters(): undefined {
 	let held2: Held<{
-		"call"(arg0: number, caller0?: Location, traitCaller?: Location): boolean;
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): boolean;
 	}["call"]> = held(9);
 	Iter.next(held2.filtered);
 	let v!: Arguments;
@@ -2887,41 +2887,41 @@ export function main(): undefined {
 	print(Fmt.compose(["end\n"], [], []));
 	return;
 }
-export const impl0 = { clone: (arg0: Counter, _at?: Location) => {
+export const impl0 = { clone: (arg0: Counter, _at?: LocationType): Counter => {
 	return clone(arg0);
 } };
-export const impl1 = { fmt: (arg0: Counter, arg1: Formatter) => {
+export const impl1 = { fmt: (arg0: Counter, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt(arg0, arg1);
 } };
-export const impl2 = { next: (arg0: Counter | Ref<Counter>) => {
+export const impl2 = { next: (arg0: Counter | Ref<Counter>): OptionType<number> => {
 	return next(deref(arg0));
 } };
-export const impl4 = { clone: (arg0: Key, _at?: Location) => {
+export const impl4 = { clone: (arg0: Key, _at?: LocationType): Key => {
 	return clone2(arg0);
 } };
 export const impl5 = { clone: (value: Key): Key => {
 	const copy: Key = value;
 	return { 0: copy[0] } satisfies Key;
 } };
-export const impl6 = { fmt: (arg0: Key, arg1: Formatter) => {
+export const impl6 = { fmt: (arg0: Key, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt2(arg0, arg1);
 } };
-export const impl9 = { eq: (arg0: Key, arg1: Key, _at?: Location) => {
+export const impl9 = { eq: (arg0: Key, arg1: Key, _at?: LocationType): boolean => {
 	return eq(arg0, arg1);
 } };
 export const impl10 = {
-	partialCmp: (arg0: Key, arg1: Key, _at?: Location) => {
+	partialCmp: (arg0: Key, arg1: Key, _at?: LocationType): OptionType<OrderingType> => {
 		return partialCmp(arg0, arg1);
 	},
-	lt: (arg0: Key, arg1: Key, _at?: Location) => {
+	lt: (arg0: Key, arg1: Key, _at?: LocationType): boolean => {
 		return lt(arg0, arg1);
 	}
 };
-export const impl11 = { cmp: (arg0: Key, arg1: Key) => {
+export const impl11 = { cmp: (arg0: Key, arg1: Key): OrderingType => {
 	return cmp(arg0, arg1);
 } };
 const closureOf$[crate]_11178 = (threshold2: number): {
-	"call"(arg0: number, caller0?: Location, traitCaller?: Location): boolean;
+	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): boolean;
 }["call"] => {
 	const threshold3: number = threshold2;
 	return Island.closureMade("[crate]:11178", [threshold2], (value: number): boolean => {

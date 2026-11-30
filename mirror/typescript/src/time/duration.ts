@@ -28,7 +28,7 @@ import {
 } from "../lang/std-locations.ts";
 import { fromBigIntF32 } from "../num/float/general.ts";
 import { err, ok } from "../result/result.ts";
-import type { Result } from "../result/index.ts";
+import type { Result } from "../result/result.ts";
 import type {
   Clone,
   Debug,
@@ -39,7 +39,7 @@ import type {
   PartialEq,
   PartialOrd,
 } from "../lang/traits.ts";
-import type { Ordering } from "../cmp/index.ts";
+import type { Ordering } from "../cmp/cmp.ts";
 import { writeI64 as writeI64Hasher, writeU32 as writeU32Hasher, writeU64 as writeU64Hasher } from "../hash/hash.ts";
 
 export const NANOS_PER_SECOND = 1_000_000_000n;
@@ -444,16 +444,16 @@ export function fromTotalNanos(nanos: bigint): Duration {
   return new Duration(nanos / NANOS_PER_SECOND, Number(nanos % NANOS_PER_SECOND));
 }
 
-export function timeRecords<T>(
-  nanos: (value: T) => bigint,
-): {
+export interface TimeRecords<T> {
   Clone: Clone<T>;
   PartialEq: PartialEq<T>;
   Eq: Readonly<Record<string, never>>;
   Ord: Ord<T>;
   PartialOrd: PartialOrd<T>;
   Hash: Hash<T>;
-} {
+}
+
+export function timeRecords<T>(nanos: (value: T) => bigint): TimeRecords<T> {
   const ord: Ord<T> = { cmp: (left, right) => compareBigint(nanos(left), nanos(right)) };
   return {
     Clone: { clone: (value) => value },

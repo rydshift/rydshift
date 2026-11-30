@@ -1,9 +1,9 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
 import { I32, I64, U8, U32, Usize, IntegerCrossing, F64, Bool, Str, RustString, Fmt, print, eprint, Vec, some, ok, err, panicArguments, panicLiteral, Option, Result, Tuple, Unit, Never, Discriminant, Iter, Location } from "@rydshift/mirror";
-import type { Arguments, Argument, SliceMut } from "@rydshift/mirror";
+import type { OptionType, ResultType, Arguments, Argument, SliceMut, RustStringType, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/testground/src/basics.rs", 81, 9);
 const panicSite1 = Location.at("tooling/testground/src/basics.rs", 91, 26);
 const panicSite2 = Location.at("tooling/testground/src/basics.rs", 95, 9);
@@ -53,11 +53,11 @@ const panicSite45 = Location.at("tooling/testground/src/basics.rs", 391, 5);
 const panicSite46 = Location.at("tooling/testground/src/basics.rs", 395, 5);
 const panicSite47 = Location.at("tooling/testground/src/basics.rs", 399, 5);
 type Account = {
-	name: RustString;
+	name: RustStringType;
 	balance: number;
 	precision: number;
 	active: boolean;
-	email: Option<RustString>;
+	email: OptionType<RustStringType>;
 	operations: number;
 };
 const Account = {
@@ -86,22 +86,22 @@ const Account = {
 		v = self;
 		return v;
 	},
-	validate: function(self: Account): Result<undefined, RustString> {
+	validate: function(self: Account): ResultType<undefined, RustStringType> {
 		if (self.balance >= 0) {
 			return ok(void 0);
 		} else {
 			return err(RustString.from("balance cannot be negative"));
 		}
 	},
-	resetIfValid: function(self: Account): Result<undefined, RustString> {
-		let patternValue: Result<undefined, RustString> = Account.validate(self);
+	resetIfValid: function(self: Account): ResultType<undefined, RustStringType> {
+		let patternValue: ResultType<undefined, RustStringType> = Account.validate(self);
 		let matched: boolean = false;
 		if (!matched && true && patternValue.ok) {
 			matched = true;
 			self.balance = 0;
 			return ok(void 0);
 		}
-		let error!: RustString;
+		let error!: RustStringType;
 		if (!matched && true && !patternValue.ok && (error = patternValue.error, true)) {
 			matched = true;
 			return err(error);
@@ -111,23 +111,23 @@ const Account = {
 	isValidEmail: function(email: string): boolean {
 		return Str.contains(email, "@") && Str.contains(email, ".");
 	},
-	updateEmail: function(self: Account, email: RustString): Result<undefined, RustString> {
+	updateEmail: function(self: Account, email: RustStringType): ResultType<undefined, RustStringType> {
 		if (Account.isValidEmail(email.text)) {
-			const value: Option<RustString> = some(email);
+			const value: OptionType<RustStringType> = some(email);
 			self.email = value;
 			return ok(void 0);
 		} else {
 			return err(RustString.from("invalid email"));
 		}
 	},
-	display: function(self: Account): RustString {
-		let v!: RustString;
+	display: function(self: Account): RustStringType {
+		let v!: RustStringType;
 		let v2!: Arguments;
-		const args: [RustString, number, number | bigint] = [
+		const args: [RustStringType, number, number | bigint] = [
 			self.name,
 			self.balance,
 			Usize.cast(self.precision, "u8")
-		] satisfies [RustString, number, number | bigint];
+		] satisfies [RustStringType, number, number | bigint];
 		const args2: Argument[] = [
 			Fmt.arg(args[0], RustString.Display.fmt),
 			Fmt.arg(args[1], F64.Display.fmt),
@@ -222,11 +222,11 @@ function accounts(): undefined {
 	let account: Account = Account.make("main");
 	Account.deposit(Account.scale(Account.deposit(account, 5), 3), 1);
 	let v!: Arguments;
-	const args: [RustString, Result<undefined, RustString>, RustString] = [
+	const args: [RustStringType, ResultType<undefined, RustStringType>, RustStringType] = [
 		Account.display(account),
 		Account.validate(account),
 		Account.display(Account.createDefault())
-	] satisfies [RustString, Result<undefined, RustString>, RustString];
+	] satisfies [RustStringType, ResultType<undefined, RustStringType>, RustStringType];
 	const args2: Argument[] = [
 		Fmt.arg(args[0], RustString.Display.fmt),
 		Fmt.arg(args[1], Result.Debug(Unit.Debug, RustString.Debug).fmt),
@@ -276,11 +276,11 @@ function accounts(): undefined {
 	let negative: Account = Account.make("negative");
 	Account.deposit(negative, -5);
 	let v2!: Arguments;
-	const args3: [Result<undefined, RustString>, Result<undefined, RustString>, number] = [
+	const args3: [ResultType<undefined, RustStringType>, ResultType<undefined, RustStringType>, number] = [
 		Account.resetIfValid(negative),
 		Account.resetIfValid(account),
 		account.balance
-	] satisfies [Result<undefined, RustString>, Result<undefined, RustString>, number];
+	] satisfies [ResultType<undefined, RustStringType>, ResultType<undefined, RustStringType>, number];
 	const args4: Argument[] = [
 		Fmt.arg(args3[0], Result.Debug(Unit.Debug, RustString.Debug).fmt),
 		Fmt.arg(args3[1], Result.Debug(Unit.Debug, RustString.Debug).fmt),
@@ -328,11 +328,11 @@ function accounts(): undefined {
 	]);
 	print(v2);
 	let v3!: Arguments;
-	const args5: [Result<undefined, RustString>, Result<undefined, RustString>, Option<RustString>] = [
+	const args5: [ResultType<undefined, RustStringType>, ResultType<undefined, RustStringType>, OptionType<RustStringType>] = [
 		Account.updateEmail(account, RustString.from("a@b.c")),
 		Account.updateEmail(account, RustString.from("invalid")),
 		account.email
-	] satisfies [Result<undefined, RustString>, Result<undefined, RustString>, Option<RustString>];
+	] satisfies [ResultType<undefined, RustStringType>, ResultType<undefined, RustStringType>, OptionType<RustStringType>];
 	const args6: Argument[] = [
 		Fmt.arg(args5[0], Result.Debug(Unit.Debug, RustString.Debug).fmt),
 		Fmt.arg(args5[1], Result.Debug(Unit.Debug, RustString.Debug).fmt),
@@ -382,11 +382,11 @@ function accounts(): undefined {
 	account.precision = 4;
 	account.active = false;
 	let v4!: Arguments;
-	const args7: [RustString, number, number] = [
+	const args7: [RustStringType, number, number] = [
 		Account.display(Account.deposit(account, 1.23456)),
 		Account.points(account, 105),
 		Account.points(negative, 105)
-	] satisfies [RustString, number, number];
+	] satisfies [RustStringType, number, number];
 	const args8: Argument[] = [
 		Fmt.arg(args7[0], RustString.Display.fmt),
 		Fmt.arg(args7[1], U32.Display.fmt),
@@ -561,10 +561,10 @@ function sumOfRange(start: number, end: number): number {
 	}
 	return total;
 }
-function casts(integer: number, float: number): RustString {
+function casts(integer: number, float: number): RustStringType {
 	const calculation: number = (integer + float) * 2;
 	const mixed2: number = I32.add(integer, I32.cast(float, "f64"), panicSite18) / 3;
-	let v!: RustString;
+	let v!: RustStringType;
 	let v2!: Arguments;
 	const args: [number, number, number] = [
 		mixed2 / calculation * 100,
@@ -810,7 +810,7 @@ function arithmetic(): undefined {
 	]);
 	print(v3);
 	let v4!: Arguments;
-	const args7: [number[], number, RustString] = [
+	const args7: [number[], number, RustStringType] = [
 		Vec.map([
 			-3,
 			0,
@@ -824,7 +824,7 @@ function arithmetic(): undefined {
 		}),
 		(100 - 32) * 5 / 9,
 		RustString.pushStr(casts(-4, 2.5), casts(42, 3.4).text)
-	] satisfies [number[], number, RustString];
+	] satisfies [number[], number, RustStringType];
 	const args8: Argument[] = [
 		Fmt.arg(args7[0], Vec.Debug(F64.Debug).fmt),
 		Fmt.arg(args7[1], F64.Display.fmt),
@@ -914,13 +914,13 @@ function arithmetic(): undefined {
 	print(v5);
 	return;
 }
-function shadowing(parameter: number, option: Option<number>): [number, number, number, number, number] {
+function shadowing(parameter: number, option: OptionType<number>): [number, number, number, number, number] {
 	const parameter2: number = I32.add(I32.mul(parameter, 2, panicSite22), 1, panicSite22);
 	const text: string = "5";
 	const text2: number = I32.add(Result.unwrapOr(I32.fromStr(text), 0), 5, panicSite23);
 	const captured: number = 5;
 	const read: {
-		"call"(caller0?: Location, traitCaller?: Location): number;
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"] = (): number => {
 		return captured;
 	};
@@ -990,7 +990,7 @@ function area(parameter: Rectangle): number {
 	true && true && (left = patternValue.topLeft.x, true) && (top = patternValue.topLeft.y, true) && true && (right = patternValue.bottomRight.x, true) && (bottom = patternValue.bottomRight.y, true);
 	return I32.mul(I32.sub(right, left, panicSite33), I32.sub(bottom, top, panicSite34), panicSite33);
 }
-function mixed(name: RustString, parameter: [string, Point, number[]], parameter2: number[]): RustString {
+function mixed(name: RustStringType, parameter: [string, Point, number[]], parameter2: number[]): RustStringType {
 	let label!: string;
 	let x!: number;
 	let values!: number[];
@@ -1001,15 +1001,15 @@ function mixed(name: RustString, parameter: [string, Point, number[]], parameter
 	let third!: number;
 	const patternValue2 = parameter2;
 	true && patternValue2.length === 3 && (first = Vec.index(patternValue2, 0), true) && (second = Vec.index(patternValue2, 1), true) && (third = Vec.index(patternValue2, 2), true);
-	let v!: RustString;
+	let v!: RustStringType;
 	let v2!: Arguments;
-	const args: [number | bigint, number, RustString, string, number] = [
+	const args: [number | bigint, number, RustStringType, string, number] = [
 		IntegerCrossing.wideHybrid(Vec.len(values)),
 		I32.add(I32.add(first, second, panicSite35), third, panicSite35),
 		name,
 		label,
 		x
-	] satisfies [number | bigint, number, RustString, string, number];
+	] satisfies [number | bigint, number, RustStringType, string, number];
 	const args2: Argument[] = [
 		Fmt.arg(args[2], RustString.Display.fmt),
 		Fmt.arg(args[3], Str.Display.fmt),
@@ -1096,7 +1096,7 @@ function referenced(parameter: Point, parameter2: Point): number {
 	return I32.add(I32.add(x, y, panicSite36), I32.mul(width, height, panicSite37), panicSite36);
 }
 function converted<T>(parameter: Point, dictionary1: {
-	readonly from: (value: number, at?: Location) => T;
+	readonly from: (value: number, at?: LocationType) => T;
 }, drop0?: (value: T) => void): T {
 	let x!: number;
 	let y!: number;
@@ -1116,7 +1116,7 @@ function destructured(): undefined {
 		} satisfies Point
 	} satisfies Rectangle;
 	let v!: Arguments;
-	const args: [number, number, RustString] = [
+	const args: [number, number, RustStringType] = [
 		nestedTuple([[1, 2] satisfies [number, number], [3, 4] satisfies [number, number]] satisfies [[number, number], [number, number]]),
 		area(rectangle),
 		mixed(RustString.from("Ada"), [
@@ -1139,7 +1139,7 @@ function destructured(): undefined {
 			20,
 			30
 		] satisfies number[])
-	] satisfies [number, number, RustString];
+	] satisfies [number, number, RustStringType];
 	const args2: Argument[] = [
 		Fmt.arg(args[0], I32.Display.fmt),
 		Fmt.arg(args[1], I32.Display.fmt),

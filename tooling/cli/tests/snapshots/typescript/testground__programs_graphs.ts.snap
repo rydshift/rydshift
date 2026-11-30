@@ -3,7 +3,7 @@ source: tooling/cli/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
 import { I32, I64, Isize, U8, U64, Usize, IntegerCrossing, F64, Bool, Fmt, Formatter, print, Island, Vec, Mem, some, ok, err, panicArguments, panicLiteral, unwinding, Option, Tuple, Range, ref, deref, assignThrough, asRef, Discriminant, VecDeque, BinaryHeap, Reverse, Iter, Location } from "@rydshift/mirror";
-import type { Result, Arguments, Argument, Ref, SliceMut, FmtError, SortLayout, MapIter, FlatMapIter } from "@rydshift/mirror";
+import type { OptionType, ResultType, Arguments, Argument, RangeType, Ref, FormatterType, SliceMut, FmtErrorType, VecDequeType, BinaryHeapType, ReverseType, SortLayout, MapIter, FlatMapIter, LocationType } from "@rydshift/mirror";
 const stdSite0 = Location.librarySite("library/alloc/src/slice.rs", 432, 38);
 const panicSite0 = Location.at("tooling/testground/src/programs_graphs.rs", 19, 22);
 const panicSite1 = Location.at("tooling/testground/src/programs_graphs.rs", 21, 26);
@@ -143,7 +143,7 @@ const Graph = {
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		});
-		let queue: VecDeque<number | bigint> = VecDeque.from([start] satisfies (number | bigint)[], {
+		let queue: VecDequeType<number | bigint> = VecDeque.from([start] satisfies (number | bigint)[], {
 			size: 8,
 			align: 8,
 			copy: true,
@@ -164,7 +164,7 @@ const Graph = {
 		Vec.indexMut(visited, start, panicSite2).v = true;
 		loop: while (true) {
 			let node!: number | bigint;
-			let patternValue: Option<number | bigint> = VecDeque.popFront(queue);
+			let patternValue: OptionType<number | bigint> = VecDeque.popFront(queue);
 			if (true && patternValue !== null && (node = patternValue, true)) {
 				Vec.push(order, node);
 				loop2: for (const item of Vec.index(self.adjacency, node, panicSite3)) {
@@ -198,7 +198,7 @@ const Graph = {
 		}
 		return;
 	},
-	topological: function(self: Graph): Option<(number | bigint)[]> {
+	topological: function(self: Graph): OptionType<(number | bigint)[]> {
 		let incoming: number[] = Vec.made(Vec.fromElem(0, IntegerCrossing.narrowHybrid(IntegerCrossing.wideHybrid(Vec.len(self.adjacency))), I32.Clone), {
 			size: 4,
 			align: 4,
@@ -216,7 +216,7 @@ const Graph = {
 			const place: Ref<number> = Vec.indexMut(incoming, neighbor, panicSite9);
 			place.v = I32.add(place.v, 1, panicSite10);
 		}
-		let ready: BinaryHeap<Reverse<number | bigint>> = Iter.collectBinaryHeap(Iter.map(Iter.filter(IntegerCrossing.iterator(Iter.enumerate(Vec.iter(incoming)), (crossed) => {
+		let ready: BinaryHeapType<ReverseType<number | bigint>> = Iter.collectBinaryHeap(Iter.map(Iter.filter(IntegerCrossing.iterator(Iter.enumerate(Vec.iter(incoming)), (crossed) => {
 			return IntegerCrossing.pair(crossed, (crossed2) => {
 				return IntegerCrossing.wideHybrid(crossed2);
 			}, IntegerCrossing.same);
@@ -225,7 +225,7 @@ const Graph = {
 			const patternValue2 = parameter;
 			true && true && (degree = patternValue2[1], true);
 			return degree === 0;
-		}), (parameter2: [number | bigint, number]): Reverse<number | bigint> => {
+		}), (parameter2: [number | bigint, number]): ReverseType<number | bigint> => {
 			let node!: number | bigint;
 			const patternValue3 = parameter2;
 			true && (node = patternValue3[0], true) && true;
@@ -250,7 +250,7 @@ const Graph = {
 		}) satisfies (number | bigint)[];
 		loop2: while (true) {
 			let node2!: number | bigint;
-			let patternValue4: Option<Reverse<number | bigint>> = BinaryHeap.pop(ready);
+			let patternValue4: OptionType<ReverseType<number | bigint>> = BinaryHeap.pop(ready);
 			if (true && patternValue4 !== null && true && true && (node2 = patternValue4[0], true)) {
 				Vec.push(order, node2);
 				loop3: for (const item3 of Vec.index(self.adjacency, node2, panicSite11)) {
@@ -270,8 +270,8 @@ const Graph = {
 		}
 		return IntegerCrossing.wideHybrid(Vec.len(order)) === IntegerCrossing.wideHybrid(Vec.len(self.adjacency)) ? some(order) : null;
 	},
-	shortest: function(self: Graph, start: number | bigint): Option<bigint>[] {
-		let distances: Option<bigint>[] = Vec.made(Vec.fromElem(null, IntegerCrossing.narrowHybrid(IntegerCrossing.wideHybrid(Vec.len(self.adjacency))), Option.Clone(U64.Clone)), {
+	shortest: function(self: Graph, start: number | bigint): OptionType<bigint>[] {
+		let distances: OptionType<bigint>[] = Vec.made(Vec.fromElem(null, IntegerCrossing.narrowHybrid(IntegerCrossing.wideHybrid(Vec.len(self.adjacency))), Option.Clone(U64.Clone)), {
 			size: 16,
 			align: 8,
 			niche: {
@@ -292,7 +292,7 @@ const Graph = {
 				value: 1
 			}], Isize.Debug, Isize.Hash)
 		});
-		let queue: BinaryHeap<Reverse<[bigint, number | bigint]>> = BinaryHeap.from([Reverse.new([0n, start] satisfies [bigint, number | bigint])] satisfies Reverse<[bigint, number | bigint]>[], Reverse.PartialOrd(Tuple.PartialOrd<[bigint, number | bigint]>([U64.PartialOrd, Usize.PartialOrd])), {
+		let queue: BinaryHeapType<ReverseType<[bigint, number | bigint]>> = BinaryHeap.from([Reverse.new([0n, start] satisfies [bigint, number | bigint])] satisfies ReverseType<[bigint, number | bigint]>[], Reverse.PartialOrd(Tuple.PartialOrd<[bigint, number | bigint]>([U64.PartialOrd, Usize.PartialOrd])), {
 			size: 16,
 			align: 8,
 			copy: true,
@@ -301,12 +301,12 @@ const Graph = {
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		});
-		const value: Option<bigint> = some(0n);
+		const value: OptionType<bigint> = some(0n);
 		Vec.indexMut(distances, start, panicSite15).v = value;
 		loop: while (true) {
 			let distance!: bigint;
 			let node!: number | bigint;
-			let patternValue: Option<Reverse<[bigint, number | bigint]>> = BinaryHeap.pop(queue);
+			let patternValue: OptionType<ReverseType<[bigint, number | bigint]>> = BinaryHeap.pop(queue);
 			if (true && patternValue !== null && true && true && true && (distance = patternValue[0][0], true) && (node = patternValue[0][1], true)) {
 				if (Option.isSomeAnd(Vec.index(distances, node, panicSite16), (known: bigint): boolean => {
 					return distance > known;
@@ -323,7 +323,7 @@ const Graph = {
 					if (Option.isNoneOr(Vec.index(distances, neighbor, panicSite19), (known2: bigint): boolean => {
 						return candidate < known2;
 					})) {
-						const value2: Option<bigint> = some(candidate);
+						const value2: OptionType<bigint> = some(candidate);
 						Vec.indexMut(distances, neighbor, panicSite20).v = value2;
 						BinaryHeap.push(queue, Reverse.new([candidate, neighbor] satisfies [bigint, number | bigint]));
 					}
@@ -459,12 +459,12 @@ function graphs(): undefined {
 	const slice2: boolean[] | SliceMut<boolean> = Vec.sliceMut(slice, 0, Vec.len(slice));
 	Graph.depthFirst(s, 0, Vec.sliceMut(slice2, 0, Vec.len(slice2)), order);
 	let v!: Arguments;
-	const args: [(number | bigint)[], Option<bigint>[], Option<(number | bigint)[]>, (number | bigint)[]] = [
+	const args: [(number | bigint)[], OptionType<bigint>[], OptionType<(number | bigint)[]>, (number | bigint)[]] = [
 		Graph.breadthFirst(graph, 0),
 		Graph.shortest(graph, 0),
 		Graph.topological(graph),
 		order
-	] satisfies [(number | bigint)[], Option<bigint>[], Option<(number | bigint)[]>, (number | bigint)[]];
+	] satisfies [(number | bigint)[], OptionType<bigint>[], OptionType<(number | bigint)[]>, (number | bigint)[]];
 	const args2: Argument[] = [
 		Fmt.arg(args[0], Vec.Debug(Usize.Debug).fmt),
 		Fmt.arg(args[3], Vec.Debug(Usize.Debug).fmt),
@@ -525,7 +525,7 @@ function graphs(): undefined {
 	]);
 	print(v);
 	let v2!: Arguments;
-	const args3: [Option<(number | bigint)[]>] = [Graph.topological(Graph.fromEdges(3, [
+	const args3: [OptionType<(number | bigint)[]>] = [Graph.topological(Graph.fromEdges(3, [
 		[
 			0,
 			1,
@@ -541,7 +541,7 @@ function graphs(): undefined {
 			0,
 			1n
 		] satisfies [number | bigint, number | bigint, bigint]
-	] satisfies [number | bigint, number | bigint, bigint][], false))] satisfies [Option<(number | bigint)[]>];
+	] satisfies [number | bigint, number | bigint, bigint][], false))] satisfies [OptionType<(number | bigint)[]>];
 	const args4: Argument[] = [Fmt.arg(args3[0], Option.Debug(Vec.Debug(Usize.Debug)).fmt)] satisfies Argument[];
 	v2 = Fmt.compose(["", "\n"], args4, [{
 		arg: 0,
@@ -792,14 +792,14 @@ const Matrix = {
 	transpose: function<T>(self: Matrix<T>, dictionary1: {
 		readonly clone: (value: T) => T;
 	}, dictionary2: {
-		readonly clone: (value: T, at?: Location) => T;
+		readonly clone: (value: T, at?: LocationType) => T;
 	} & {
-		"cloneFrom"?(target: T | Ref<T>, source: T, at?: Location): undefined;
+		"cloneFrom"?(target: T | Ref<T>, source: T, at?: LocationType): undefined;
 	}, layout0: SortLayout | undefined): Matrix<T> {
-		const s2: Range<number | bigint> = Range.new<number | bigint>(0, self.columns);
+		const s2: RangeType<number | bigint> = Range.new<number | bigint>(0, self.columns);
 		const self2: Matrix<T> = self;
 		const s3: FlatMapIter<number | bigint, MapIter<number | bigint, [number | bigint, number | bigint]>, [number | bigint, number | bigint]> = Iter.flatMap<number | bigint, MapIter<number | bigint, [number | bigint, number | bigint]>, [number | bigint, number | bigint]>(s2, (column: number | bigint): MapIter<number | bigint, [number | bigint, number | bigint]> => {
-			const s: Range<number | bigint> = Range.new<number | bigint>(0, self2.rows);
+			const s: RangeType<number | bigint> = Range.new<number | bigint>(0, self2.rows);
 			const column2: number | bigint = column;
 			return Iter.map(s, (row: number | bigint): [number | bigint, number | bigint] => {
 				return [row, column2] satisfies [number | bigint, number | bigint];
@@ -815,14 +815,14 @@ const Matrix = {
 		T,
 		U,
 		F extends {
-			"call"(arg0: T, caller0?: Location, traitCaller?: Location): U;
+			"call"(arg0: T, caller0?: LocationType, traitCaller?: LocationType): U;
 		}["call"]
 	>(self: Matrix<T>, transform: F, dictionary1: {
 		readonly clone: (value: T) => T;
 	}, dictionary2: {
-		readonly clone: (value: T, at?: Location) => T;
+		readonly clone: (value: T, at?: LocationType) => T;
 	} & {
-		"cloneFrom"?(target: T | Ref<T>, source: T, at?: Location): undefined;
+		"cloneFrom"?(target: T | Ref<T>, source: T, at?: LocationType): undefined;
 	}, layout0: SortLayout | undefined, drop0?: (value: U) => void, drop1?: (value: F) => void): Matrix<U> {
 		{
 			let unwound = false;
@@ -854,13 +854,13 @@ const Matrix = {
 	identity: function<T>(size: number | bigint, dictionary1: {
 		readonly clone: (value: T) => T;
 	}, dictionary2: {
-		readonly clone: (value: T, at?: Location) => T;
+		readonly clone: (value: T, at?: LocationType) => T;
 	} & {
-		"cloneFrom"?(target: T | Ref<T>, source: T, at?: Location): undefined;
+		"cloneFrom"?(target: T | Ref<T>, source: T, at?: LocationType): undefined;
 	}, dictionary3: {
 		readonly default: () => T;
 	}, dictionary4: {
-		readonly from: (value: number, at?: Location) => T;
+		readonly from: (value: number, at?: LocationType) => T;
 	}, layout0: SortLayout | undefined): Matrix<T> {
 		let matrix: Matrix<T> = Matrix.make<T>(size, size, Vec.made(Vec.fromElem(dictionary3.default(), IntegerCrossing.narrowHybrid(Usize.mul(size, size, panicSite35)), dictionary2), layout0));
 		loop: for (const item of Range.new<number | bigint>(0, size)) {
@@ -872,9 +872,9 @@ const Matrix = {
 	}
 };
 export function clone<T>(self: Matrix<T>, dictionary1: {
-	readonly clone: (value: T, at?: Location) => T;
+	readonly clone: (value: T, at?: LocationType) => T;
 } & {
-	"cloneFrom"?(target: T | Ref<T>, source: T, at?: Location): undefined;
+	"cloneFrom"?(target: T | Ref<T>, source: T, at?: LocationType): undefined;
 }, drop0?: (value: T) => void): Matrix<T> {
 	return {
 		rows: Usize.Clone.clone(self.rows),
@@ -882,11 +882,11 @@ export function clone<T>(self: Matrix<T>, dictionary1: {
 		values: Vec.Clone(dictionary1, drop0, Location.stdAt(stdSite0)).clone(self.values)
 	} satisfies Matrix<T>;
 }
-export function fmt<T>(self: Matrix<T>, f: Formatter, dictionary1: {
-	"fmt"(value: T, formatter: Formatter): unknown;
+export function fmt<T>(self: Matrix<T>, f: FormatterType, dictionary1: {
+	"fmt"(value: T, formatter: FormatterType): unknown;
 } & {
 	readonly trustedRandomAccess?: boolean | undefined;
-}, drop0?: (value: T) => void): Result<undefined, FmtError> {
+}, drop0?: (value: T) => void): ResultType<undefined, FmtErrorType> {
 	return Fmt.debugStructFieldsFinish(f, "Matrix", [
 		"rows",
 		"columns",
@@ -902,13 +902,13 @@ export function fmt<T>(self: Matrix<T>, f: Formatter, dictionary1: {
 	]);
 }
 export function eq<T>(self: Matrix<T>, other: Matrix<T>, dictionary1: {
-	readonly eq: (left: T, right: T, at?: Location) => boolean;
+	readonly eq: (left: T, right: T, at?: LocationType) => boolean;
 } & {
 	readonly isEq?: boolean | undefined;
 }, drop0?: (value: T) => void): boolean {
 	return self.rows === other.rows && self.columns === other.columns && Vec.PartialEq(dictionary1, Location.stdAt(stdSite1)).eq(self.values, other.values);
 }
-export function index<T>(self: Matrix<T>, parameter: [number | bigint, number | bigint], caller0: Location, drop0?: (value: T) => void): T {
+export function index<T>(self: Matrix<T>, parameter: [number | bigint, number | bigint], caller0: LocationType, drop0?: (value: T) => void): T {
 	let row!: number | bigint;
 	let column!: number | bigint;
 	const patternValue = parameter;
@@ -918,7 +918,7 @@ export function index<T>(self: Matrix<T>, parameter: [number | bigint, number | 
 	}
 	return Vec.index(self.values, Usize.add(Usize.mul(row, self.columns, caller0), column, caller0), caller0);
 }
-export function indexMut<T>(self: Matrix<T>, parameter: [number | bigint, number | bigint], caller0: Location, drop0?: (value: T) => void): T | Ref<T> {
+export function indexMut<T>(self: Matrix<T>, parameter: [number | bigint, number | bigint], caller0: LocationType, drop0?: (value: T) => void): T | Ref<T> {
 	let row!: number | bigint;
 	let column!: number | bigint;
 	const patternValue = parameter;
@@ -933,11 +933,11 @@ export function indexMut<T>(self: Matrix<T>, parameter: [number | bigint, number
 export function add<T>(self: Matrix<T>, right: Matrix<T>, dictionary0: {
 	readonly clone: (value: T) => T;
 }, dictionary1: {
-	readonly clone: (value: T, at?: Location) => T;
+	readonly clone: (value: T, at?: LocationType) => T;
 } & {
-	"cloneFrom"?(target: T | Ref<T>, source: T, at?: Location): undefined;
+	"cloneFrom"?(target: T | Ref<T>, source: T, at?: LocationType): undefined;
 }, dictionary2: {
-	readonly add: (left: T, right: T, at?: Location) => T;
+	readonly add: (left: T, right: T, at?: LocationType) => T;
 } & {
 	readonly Output_drop?: ((value: T) => void) | undefined;
 }, layout0: SortLayout | undefined): Matrix<T> {
@@ -974,19 +974,19 @@ export function add<T>(self: Matrix<T>, right: Matrix<T>, dictionary0: {
 	return Matrix.make<T>(self.rows, self.columns, values);
 }
 export function mul<T>(self: Matrix<T>, right: Matrix<T>, dictionary0: {
-	readonly add: (left: T, right: T, at?: Location) => T;
+	readonly add: (left: T, right: T, at?: LocationType) => T;
 } & {
 	readonly Output_drop?: ((value: T) => void) | undefined;
 }, dictionary2: {
-	readonly mul: (left: T, right: T, at?: Location) => T;
+	readonly mul: (left: T, right: T, at?: LocationType) => T;
 } & {
 	readonly Output_drop?: ((value: T) => void) | undefined;
 }, dictionary3: {
 	readonly clone: (value: T) => T;
 }, dictionary4: {
-	readonly clone: (value: T, at?: Location) => T;
+	readonly clone: (value: T, at?: LocationType) => T;
 } & {
-	"cloneFrom"?(target: T | Ref<T>, source: T, at?: Location): undefined;
+	"cloneFrom"?(target: T | Ref<T>, source: T, at?: LocationType): undefined;
 }, dictionary5: {
 	readonly default: () => T;
 }, layout0: SortLayout | undefined): Matrix<T> {
@@ -1016,12 +1016,12 @@ export function mul<T>(self: Matrix<T>, right: Matrix<T>, dictionary0: {
 	}
 	return Matrix.make<T>(self.rows, right.columns, values);
 }
-export function fmt2<T>(self: Matrix<T>, formatter: Formatter, dictionary1: {
-	"fmt"(value: T, formatter: Formatter): unknown;
-}, drop0?: (value: T) => void): Result<undefined, FmtError> {
+export function fmt2<T>(self: Matrix<T>, formatter: FormatterType, dictionary1: {
+	"fmt"(value: T, formatter: FormatterType): unknown;
+}, drop0?: (value: T) => void): ResultType<undefined, FmtErrorType> {
 	loop: for (const item of Range.new<number | bigint>(0, self.rows)) {
 		const row: number | bigint = item;
-		const try_: Result<undefined, FmtError> = Formatter.writeFmt(formatter, Fmt.compose(["["], [], []));
+		const try_: ResultType<undefined, FmtErrorType> = Formatter.writeFmt(formatter, Fmt.compose(["["], [], []));
 		if (!try_.ok) {
 			return err(try_.error);
 		}
@@ -1029,13 +1029,13 @@ export function fmt2<T>(self: Matrix<T>, formatter: Formatter, dictionary1: {
 		loop2: for (const item2 of Range.new<number | bigint>(0, self.columns)) {
 			const column: number | bigint = item2;
 			if (column > 0) {
-				const try_2: Result<undefined, FmtError> = Formatter.writeFmt(formatter, Fmt.compose([", "], [], []));
+				const try_2: ResultType<undefined, FmtErrorType> = Formatter.writeFmt(formatter, Fmt.compose([", "], [], []));
 				if (!try_2.ok) {
 					return err(try_2.error);
 				}
 				try_2.value;
 			}
-			const s: Formatter = formatter;
+			const s: FormatterType = formatter;
 			let v!: Arguments;
 			const args: [T] = [index<T>(self, [row, column] satisfies [number | bigint, number | bigint], panicSite46, drop0)] satisfies [T];
 			const args2: Argument[] = [Fmt.arg(args[0], dictionary1.fmt)] satisfies Argument[];
@@ -1050,19 +1050,19 @@ export function fmt2<T>(self: Matrix<T>, formatter: Formatter, dictionary1: {
 				precision: null,
 				debugHex: null
 			}]);
-			const try_3: Result<undefined, FmtError> = Formatter.writeFmt(s, v);
+			const try_3: ResultType<undefined, FmtErrorType> = Formatter.writeFmt(s, v);
 			if (!try_3.ok) {
 				return err(try_3.error);
 			}
 			try_3.value;
 		}
-		const try_4: Result<undefined, FmtError> = Formatter.writeFmt(formatter, Fmt.compose(["]"], [], []));
+		const try_4: ResultType<undefined, FmtErrorType> = Formatter.writeFmt(formatter, Fmt.compose(["]"], [], []));
 		if (!try_4.ok) {
 			return err(try_4.error);
 		}
 		try_4.value;
 		if (Usize.add(row, 1, panicSite47) < self.rows) {
-			const try_5: Result<undefined, FmtError> = Formatter.writeFmt(formatter, Fmt.compose(["\n"], [], []));
+			const try_5: ResultType<undefined, FmtErrorType> = Formatter.writeFmt(formatter, Fmt.compose(["\n"], [], []));
 			if (!try_5.ok) {
 				return err(try_5.error);
 			}
@@ -1074,17 +1074,17 @@ export function fmt2<T>(self: Matrix<T>, formatter: Formatter, dictionary1: {
 function trace<T>(matrix: Matrix<T>, dictionary1: {
 	readonly clone: (value: T) => T;
 }, dictionary2: {
-	readonly clone: (value: T, at?: Location) => T;
+	readonly clone: (value: T, at?: LocationType) => T;
 } & {
-	"cloneFrom"?(target: T | Ref<T>, source: T, at?: Location): undefined;
+	"cloneFrom"?(target: T | Ref<T>, source: T, at?: LocationType): undefined;
 }, dictionary3: {
-	readonly add: (left: T, right: T, at?: Location) => T;
+	readonly add: (left: T, right: T, at?: LocationType) => T;
 } & {
 	readonly Output_drop?: ((value: T) => void) | undefined;
 }, dictionary4: {
 	readonly default: () => T;
 }): T {
-	const s: Range<number | bigint> = Range.new<number | bigint>(0, matrix.rows);
+	const s: RangeType<number | bigint> = Range.new<number | bigint>(0, matrix.rows);
 	const s2: T = dictionary4.default();
 	const matrix2: Matrix<T> = matrix;
 	return Iter.fold(s, s2, (total: T, index2: number | bigint): T => {
@@ -1317,7 +1317,7 @@ function matrices(): undefined {
 	const args5: [number, Matrix<number>, Matrix<number>, Matrix<number>] = [
 		trace<number>(floats, F64.Clone, F64.Clone, F64.Add, F64.Default),
 		Matrix.map<number, number, {
-			"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+			"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 		}["call"]>(floats, pointed$[crate]_225159, F64.Clone, F64.Clone, {
 			size: 8,
 			align: 8,
@@ -1425,54 +1425,54 @@ export function panicCaseShapeMismatch(): undefined {
 	return;
 }
 export function impl2<T>(dictionary1: {
-	readonly clone: (value: T, at?: Location) => T;
+	readonly clone: (value: T, at?: LocationType) => T;
 } & {
-	"cloneFrom"?(target: T | Ref<T>, source: T, at?: Location): undefined;
+	"cloneFrom"?(target: T | Ref<T>, source: T, at?: LocationType): undefined;
 }, drop0?: (value: T) => void): {
-	readonly clone: (value: Matrix<T>, at?: Location) => Matrix<T>;
+	readonly clone: (value: Matrix<T>, at?: LocationType) => Matrix<T>;
 } & {
-	"cloneFrom"?(target: Matrix<T>, source: Matrix<T>, at?: Location): undefined;
+	"cloneFrom"?(target: Matrix<T>, source: Matrix<T>, at?: LocationType): undefined;
 } {
-	const record = { clone: (arg0: Matrix<T>, _at?: Location) => {
+	const record = { clone: (arg0: Matrix<T>, _at?: LocationType): Matrix<T> => {
 		return clone<T>(arg0, dictionary1, drop0);
 	} };
 	return record;
 }
 export function impl3<T>(dictionary1: {
-	"fmt"(value: T, formatter: Formatter): unknown;
+	"fmt"(value: T, formatter: FormatterType): unknown;
 } & {
 	readonly trustedRandomAccess?: boolean | undefined;
 }, drop0?: (value: T) => void): {
-	"fmt"(value: Matrix<T>, formatter: Formatter): unknown;
+	"fmt"(value: Matrix<T>, formatter: FormatterType): unknown;
 } & {
 	readonly trustedRandomAccess?: boolean | undefined;
 } {
-	const record2 = { fmt: (arg0: Matrix<T>, arg1: Formatter) => {
+	const record2 = { fmt: (arg0: Matrix<T>, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 		return fmt<T>(arg0, arg1, dictionary1, drop0);
 	} };
 	return record2;
 }
 export function impl5<T>(dictionary1: {
-	readonly eq: (left: T, right: T, at?: Location) => boolean;
+	readonly eq: (left: T, right: T, at?: LocationType) => boolean;
 } & {
 	readonly isEq?: boolean | undefined;
 }, drop0?: (value: T) => void): {
-	readonly eq: (left: Matrix<T>, right: Matrix<T>, at?: Location) => boolean;
+	readonly eq: (left: Matrix<T>, right: Matrix<T>, at?: LocationType) => boolean;
 } & {
 	readonly isEq?: boolean | undefined;
 } {
-	const record3 = { eq: (arg0: Matrix<T>, arg1: Matrix<T>, _at?: Location) => {
+	const record3 = { eq: (arg0: Matrix<T>, arg1: Matrix<T>, _at?: LocationType): boolean => {
 		return eq<T>(arg0, arg1, dictionary1, drop0);
 	} };
 	return record3;
 }
 export function impl9<T>(drop0?: (value: T) => void): {
-	readonly index: (left: Matrix<T>, right: [number | bigint, number | bigint], at?: Location) => T;
+	readonly index: (left: Matrix<T>, right: [number | bigint, number | bigint], at?: LocationType) => T;
 } & {
 	readonly Output_drop?: ((value: T) => void) | undefined;
 } {
 	const record4 = {
-		index: (arg0: Matrix<T>, arg1: [number | bigint, number | bigint], caller0?: Location) => {
+		index: (arg0: Matrix<T>, arg1: [number | bigint, number | bigint], caller0?: LocationType): T => {
 			return index<T>(arg0, arg1, caller0 ?? panicSite52, drop0);
 		},
 		Output_drop: drop0
@@ -1480,75 +1480,75 @@ export function impl9<T>(drop0?: (value: T) => void): {
 	return record4;
 }
 export function impl10<T>(drop0?: (value: T) => void): {
-	"indexMut"(left: Matrix<T>, right: [number | bigint, number | bigint], at?: Location): T | Ref<T>;
+	"indexMut"(left: Matrix<T>, right: [number | bigint, number | bigint], at?: LocationType): T | Ref<T>;
 } {
-	const record5 = { indexMut: (arg0: Matrix<T> | Ref<Matrix<T>>, arg1: [number | bigint, number | bigint], caller0?: Location) => {
+	const record5 = { indexMut: (arg0: Matrix<T> | Ref<Matrix<T>>, arg1: [number | bigint, number | bigint], caller0?: LocationType): T | Ref<T> => {
 		return indexMut<T>(deref(arg0), arg1, caller0 ?? panicSite53, drop0);
 	} };
 	return record5;
 }
 export function impl11<T>(dictionary0: {
-	readonly clone: (value: T, at?: Location) => T;
+	readonly clone: (value: T, at?: LocationType) => T;
 } & {
-	"cloneFrom"?(target: T | Ref<T>, source: T, at?: Location): undefined;
+	"cloneFrom"?(target: T | Ref<T>, source: T, at?: LocationType): undefined;
 }, dictionary1: {
-	readonly clone: (value: T, at?: Location) => T;
+	readonly clone: (value: T, at?: LocationType) => T;
 } & {
-	"cloneFrom"?(target: T | Ref<T>, source: T, at?: Location): undefined;
+	"cloneFrom"?(target: T | Ref<T>, source: T, at?: LocationType): undefined;
 }, dictionary2: {
-	readonly add: (left: T, right: T, at?: Location) => T;
+	readonly add: (left: T, right: T, at?: LocationType) => T;
 } & {
 	readonly Output_drop?: ((value: T) => void) | undefined;
 }, layout0: SortLayout | undefined): {
-	readonly add: (left: Matrix<T>, right: Matrix<T>, at?: Location) => Matrix<T>;
+	readonly add: (left: Matrix<T>, right: Matrix<T>, at?: LocationType) => Matrix<T>;
 } & {
 	readonly Output_drop?: ((value: Matrix<T>) => void) | undefined;
 } {
-	const record6 = { add: (arg0: Matrix<T>, arg1: Matrix<T>) => {
+	const record6 = { add: (arg0: Matrix<T>, arg1: Matrix<T>): Matrix<T> => {
 		return add(arg0, arg1, dictionary0, dictionary1, dictionary2, layout0);
 	} };
 	return record6;
 }
 export function impl12<T>(dictionary0: {
-	readonly add: (left: T, right: T, at?: Location) => T;
+	readonly add: (left: T, right: T, at?: LocationType) => T;
 } & {
 	readonly Output_drop?: ((value: T) => void) | undefined;
 }, dictionary2: {
-	readonly mul: (left: T, right: T, at?: Location) => T;
+	readonly mul: (left: T, right: T, at?: LocationType) => T;
 } & {
 	readonly Output_drop?: ((value: T) => void) | undefined;
 }, dictionary3: {
-	readonly clone: (value: T, at?: Location) => T;
+	readonly clone: (value: T, at?: LocationType) => T;
 } & {
-	"cloneFrom"?(target: T | Ref<T>, source: T, at?: Location): undefined;
+	"cloneFrom"?(target: T | Ref<T>, source: T, at?: LocationType): undefined;
 }, dictionary4: {
-	readonly clone: (value: T, at?: Location) => T;
+	readonly clone: (value: T, at?: LocationType) => T;
 } & {
-	"cloneFrom"?(target: T | Ref<T>, source: T, at?: Location): undefined;
+	"cloneFrom"?(target: T | Ref<T>, source: T, at?: LocationType): undefined;
 }, dictionary5: {
 	readonly default: () => T;
 }, layout0: SortLayout | undefined): {
-	readonly mul: (left: Matrix<T>, right: Matrix<T>, at?: Location) => Matrix<T>;
+	readonly mul: (left: Matrix<T>, right: Matrix<T>, at?: LocationType) => Matrix<T>;
 } & {
 	readonly Output_drop?: ((value: Matrix<T>) => void) | undefined;
 } {
-	const record7 = { mul: (arg0: Matrix<T>, arg1: Matrix<T>) => {
+	const record7 = { mul: (arg0: Matrix<T>, arg1: Matrix<T>): Matrix<T> => {
 		return mul(arg0, arg1, dictionary0, dictionary2, dictionary3, dictionary4, dictionary5, layout0);
 	} };
 	return record7;
 }
 export function impl13<T>(dictionary1: {
-	"fmt"(value: T, formatter: Formatter): unknown;
+	"fmt"(value: T, formatter: FormatterType): unknown;
 }, drop0?: (value: T) => void): {
-	"fmt"(value: Matrix<T>, formatter: Formatter): unknown;
+	"fmt"(value: Matrix<T>, formatter: FormatterType): unknown;
 } {
-	const record8 = { fmt: (arg0: Matrix<T>, arg1: Formatter) => {
+	const record8 = { fmt: (arg0: Matrix<T>, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 		return fmt2<T>(arg0, arg1, dictionary1, drop0);
 	} };
 	return record8;
 }
 const pointed$[crate]_225159: {
-	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"] = (argument0_: number): number => {
 	return F64.round(argument0_);
 };

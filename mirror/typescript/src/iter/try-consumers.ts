@@ -2,9 +2,9 @@
 // `ControlFlow` is held as. Each runs through the iterator's own of the method where its impl
 // writes one, and stops at the first residual, which it gives back as its own.
 
-import type { Option } from "../option/index.ts";
+import type { Option } from "../option/option.ts";
 import { some, unwrapSome } from "../option/option.ts";
-import type { Result } from "../result/index.ts";
+import type { Result } from "../result/result.ts";
 import { type Iter, isPresent, proceed, stop } from "./iter.ts";
 
 /** `try_find` whose predicate gives an `Option`: the first item it holds of, nothing at a `None`. */

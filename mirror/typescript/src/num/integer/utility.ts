@@ -9,7 +9,7 @@ import { bigintValue, bounded, bytesOf, checked, fromBytes, inRange, panicking, 
 import { exponential, ord } from "./representation-traits.ts";
 import { parse } from "./parse.ts";
 import type { IntegerState } from "./state.ts";
-import type { Result } from "../../result/index.ts";
+import type { Result } from "../../result/result.ts";
 import type { ParseIntError } from "./errors.ts";
 import type { CastSourceKind, IntKindName } from "./types.ts";
 import type { Clone, Default, FromStr, LowerExp, PartialOrd, UpperExp } from "../../lang/traits.ts";

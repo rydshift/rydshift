@@ -1,9 +1,9 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
 import { I8, I16, I32, I64, I128, Isize, U8, U16, U32, U64, U128, Usize, IntegerCrossing, RustString, Fmt, print, Vec, unwinding, Option, Result, ref, ParseIntError, Discriminant, Location } from "@rydshift/mirror";
-import type { Arguments, Argument, Ref, Formatter } from "@rydshift/mirror";
+import type { OptionType, ResultType, Arguments, Argument, Ref, ParseIntErrorType, FormatterType, RustStringType, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/testground/src/nonzero_operators.rs", 14, 5);
 const panicSite1 = Location.at("tooling/testground/src/nonzero_operators.rs", 21, 5);
 const panicSite2 = Location.at("tooling/testground/src/nonzero_operators.rs", 25, 19);
@@ -22,7 +22,7 @@ type Holder = {
 	value: number;
 };
 function negated<T>(value: T, dictionary1: {
-	readonly neg: (value: T, at?: Location) => T;
+	readonly neg: (value: T, at?: LocationType) => T;
 } & {
 	readonly Output_drop?: ((value: T) => void) | undefined;
 }, drop0?: (value: T) => void): T {
@@ -54,7 +54,7 @@ function negated<T>(value: T, dictionary1: {
 	}
 }
 function negatedThrough<T>(value: T, dictionary1: {
-	readonly neg: (value: T, at?: Location) => T;
+	readonly neg: (value: T, at?: LocationType) => T;
 } & {
 	readonly Output_drop?: ((value: T) => void) | undefined;
 }, drop0?: (value: T) => void): T {
@@ -65,12 +65,12 @@ function operatorsOred<
 	U,
 	O
 >(lhs: T, rhs: U, dictionary3: {
-	readonly bitor: (left: T, right: U, at?: Location) => O;
+	readonly bitor: (left: T, right: U, at?: LocationType) => O;
 } & {
 	readonly Output_drop?: ((value: O) => void) | undefined;
 }, dictionary4: {
-	"fmt"(value: O, formatter: Formatter): unknown;
-}, drop0?: (value: T) => void, drop1?: (value: U) => void, drop2?: (value: O) => void): RustString {
+	"fmt"(value: O, formatter: FormatterType): unknown;
+}, drop0?: (value: T) => void, drop1?: (value: U) => void, drop2?: (value: O) => void): RustStringType {
 	let live = true;
 	let live2 = true;
 	{
@@ -79,7 +79,7 @@ function operatorsOred<
 			{
 				let unwound2 = false;
 				try {
-					let v!: RustString;
+					let v!: RustStringType;
 					let tmp!: O | undefined;
 					{
 						let unwound = false;
@@ -170,10 +170,10 @@ function orAssigned<
 	T,
 	U
 >(place: T, rhs: U, dictionary2: {
-	"bitorAssign"(left: T | Ref<T>, right: U, at?: Location): undefined;
+	"bitorAssign"(left: T | Ref<T>, right: U, at?: LocationType): undefined;
 }, dictionary3: {
-	"fmt"(value: T, formatter: Formatter): unknown;
-}, drop0?: (value: T) => void, drop1?: (value: U) => void): RustString {
+	"fmt"(value: T, formatter: FormatterType): unknown;
+}, drop0?: (value: T) => void, drop1?: (value: U) => void): RustStringType {
 	let live = true;
 	{
 		let unwound2 = false;
@@ -188,7 +188,7 @@ function orAssigned<
 					});
 					live = false;
 					dictionary2.bitorAssign(s, rhs);
-					let v!: RustString;
+					let v!: RustStringType;
 					let v2!: Arguments;
 					const args: [T] = [place] satisfies [T];
 					const args2: Argument[] = [Fmt.arg(args[0], dictionary3.fmt)] satisfies Argument[];
@@ -304,15 +304,15 @@ function computed(): undefined {
 	const one: number = 1;
 	let values: number[] = [
 		one,
-		Option.unwrapOr(((value: number): Option<number> => {
+		Option.unwrapOr(((value: number): OptionType<number> => {
 			return value === 0 ? null : value;
 		})(2), one),
-		Option.unwrapOr(((value: number): Option<number> => {
+		Option.unwrapOr(((value: number): OptionType<number> => {
 			return value === 0 ? null : value;
 		})(4), one)
 	] satisfies number[];
 	const assigned: Ref<number> = Vec.indexMut(values, IntegerCrossing.narrowHybrid(position(1)), panicSite3);
-	const value: number = operand<number>(Option.unwrapOr(((value: number): Option<number> => {
+	const value: number = operand<number>(Option.unwrapOr(((value: number): OptionType<number> => {
 		return value === 0 ? null : value;
 	})(8), one));
 	assigned.v = U32.bitOr(assigned.v, value);
@@ -362,7 +362,7 @@ function computed(): undefined {
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
-	const divisor: bigint = Option.unwrapOr(((value: bigint): Option<bigint> => {
+	const divisor: bigint = Option.unwrapOr(((value: bigint): OptionType<bigint> => {
 		return value === 0n ? null : value;
 	})(3n), 1n);
 	const assigned4: Ref<bigint> = Vec.indexMut(counts, position(0), panicSite5);
@@ -393,7 +393,7 @@ function computed(): undefined {
 	let grid: number[][] = Array.from({ length: 2 }, () => {
 		return repeat2.slice();
 	});
-	const by: number = Option.unwrapOr(((value: number): Option<number> => {
+	const by: number = Option.unwrapOr(((value: number): OptionType<number> => {
 		return value === 0 ? null : value;
 	})(2), 1);
 	const assigned6: Ref<number> = Vec.indexMut(Vec.indexMut(grid, IntegerCrossing.narrowHybrid(position(1)), panicSite7).v, IntegerCrossing.narrowHybrid(position(0)), panicSite7);
@@ -417,7 +417,7 @@ function computed(): undefined {
 	return;
 }
 function referred(): undefined {
-	const signed: number = Option.unwrapOr(((value: number): Option<number> => {
+	const signed: number = Option.unwrapOr(((value: number): OptionType<number> => {
 		return value === 0 ? null : value;
 	})(-5), -2147483648);
 	let v!: Arguments;
@@ -435,7 +435,7 @@ function referred(): undefined {
 		debugHex: null
 	}]);
 	print(v);
-	const wide: bigint = Option.unwrapOr(((value: bigint): Option<bigint> => {
+	const wide: bigint = Option.unwrapOr(((value: bigint): OptionType<bigint> => {
 		return value === 0n ? null : value;
 	})(170141183460469231731687303715884105727n), -170141183460469231731687303715884105728n);
 	let v2!: Arguments;
@@ -453,10 +453,10 @@ function referred(): undefined {
 		debugHex: null
 	}]);
 	print(v2);
-	let holder: Holder = { value: Option.unwrapOr(((value: number): Option<number> => {
+	let holder: Holder = { value: Option.unwrapOr(((value: number): OptionType<number> => {
 		return value === 0 ? null : value;
 	})(6), 1) } satisfies Holder;
-	const value: number = Option.unwrapOr(((value: number): Option<number> => {
+	const value: number = Option.unwrapOr(((value: number): OptionType<number> => {
 		return value === 0 ? null : value;
 	})(1), 1);
 	holder.value = U32.bitOr(holder.value, value);
@@ -479,7 +479,7 @@ function referred(): undefined {
 	return;
 }
 function generic(): undefined {
-	const small: number = Option.unwrapOr(((value: number): Option<number> => {
+	const small: number = Option.unwrapOr(((value: number): OptionType<number> => {
 		return value === 0 ? null : value;
 	})(-7), -128);
 	let v!: Arguments;
@@ -535,7 +535,7 @@ function generic(): undefined {
 		debugHex: null
 	}]);
 	print(v3);
-	const size: number | bigint = Option.unwrapOr(((value: number | bigint): Option<number | bigint> => {
+	const size: number | bigint = Option.unwrapOr(((value: number | bigint): OptionType<number | bigint> => {
 		return value === 0 ? null : value;
 	})(3), -9223372036854775808n);
 	let v4!: Arguments;
@@ -555,13 +555,13 @@ function generic(): undefined {
 		debugHex: null
 	}]);
 	print(v4);
-	const byte: number = Option.unwrapOr(((value: number): Option<number> => {
+	const byte: number = Option.unwrapOr(((value: number): OptionType<number> => {
 		return value === 0 ? null : value;
 	})(4), 1);
 	let v5!: Arguments;
-	const args9: [RustString] = [operatorsOred<number, number, number>(byte, Option.unwrapOr(((value: number): Option<number> => {
+	const args9: [RustStringType] = [operatorsOred<number, number, number>(byte, Option.unwrapOr(((value: number): OptionType<number> => {
 		return value === 0 ? null : value;
-	})(1), byte), U8.BitOr, RustString.unspecialized(U8.Display))] satisfies [RustString];
+	})(1), byte), U8.BitOr, RustString.unspecialized(U8.Display))] satisfies [RustStringType];
 	const args10: Argument[] = [Fmt.arg(args9[0], RustString.Display.fmt)] satisfies Argument[];
 	v5 = Fmt.compose(["operators_ored generically ", "\n"], args10, [{
 		arg: 0,
@@ -576,7 +576,7 @@ function generic(): undefined {
 	}]);
 	print(v5);
 	let v6!: Arguments;
-	const args11: [RustString] = [operatorsOred<number, number, number>(byte, 2, U8.BitOr, RustString.unspecialized(U8.Display))] satisfies [RustString];
+	const args11: [RustStringType] = [operatorsOred<number, number, number>(byte, 2, U8.BitOr, RustString.unspecialized(U8.Display))] satisfies [RustStringType];
 	const args12: Argument[] = [Fmt.arg(args11[0], RustString.Display.fmt)] satisfies Argument[];
 	v6 = Fmt.compose(["operators_ored with an integer generically ", "\n"], args12, [{
 		arg: 0,
@@ -591,7 +591,7 @@ function generic(): undefined {
 	}]);
 	print(v6);
 	let v7!: Arguments;
-	const args13: [RustString] = [operatorsOred<number, number, number>(8, byte, U8.BitOr, RustString.unspecialized(U8.Display))] satisfies [RustString];
+	const args13: [RustStringType] = [operatorsOred<number, number, number>(8, byte, U8.BitOr, RustString.unspecialized(U8.Display))] satisfies [RustStringType];
 	const args14: Argument[] = [Fmt.arg(args13[0], RustString.Display.fmt)] satisfies Argument[];
 	v7 = Fmt.compose(["an integer operators_ored generically ", "\n"], args14, [{
 		arg: 0,
@@ -606,9 +606,9 @@ function generic(): undefined {
 	}]);
 	print(v7);
 	let v8!: Arguments;
-	const args15: [RustString] = [orAssigned<number, number>(byte, 3, { bitorAssign: (left: Ref<number>, right: number): undefined => {
+	const args15: [RustStringType] = [orAssigned<number, number>(byte, 3, { bitorAssign: (left: Ref<number>, right: number): undefined => {
 		left.v = U8.BitOr.bitor(left.v, right);
-	} }, RustString.unspecialized(U8.Display))] satisfies [RustString];
+	} }, RustString.unspecialized(U8.Display))] satisfies [RustStringType];
 	const args16: Argument[] = [Fmt.arg(args15[0], RustString.Display.fmt)] satisfies Argument[];
 	v8 = Fmt.compose(["or-assigned generically ", "\n"], args16, [{
 		arg: 0,
@@ -623,9 +623,9 @@ function generic(): undefined {
 	}]);
 	print(v8);
 	let v9!: Arguments;
-	const args17: [RustString] = [orAssigned<number, number>(byte, byte, { bitorAssign: (left: Ref<number>, right: number): undefined => {
+	const args17: [RustStringType] = [orAssigned<number, number>(byte, byte, { bitorAssign: (left: Ref<number>, right: number): undefined => {
 		left.v = U8.BitOr.bitor(left.v, right);
-	} }, RustString.unspecialized(U8.Display))] satisfies [RustString];
+	} }, RustString.unspecialized(U8.Display))] satisfies [RustStringType];
 	const args18: Argument[] = [Fmt.arg(args17[0], RustString.Display.fmt)] satisfies Argument[];
 	v9 = Fmt.compose(["or-assigned of two generically ", "\n"], args18, [{
 		arg: 0,
@@ -643,7 +643,7 @@ function generic(): undefined {
 }
 function radix(): undefined {
 	let v!: Arguments;
-	const args: [Result<number, ParseIntError>] = [ParseIntError.zeroRefused(U8.fromStrRadix("A", 16))] satisfies [Result<number, ParseIntError>];
+	const args: [ResultType<number, ParseIntErrorType>] = [ParseIntError.zeroRefused(U8.fromStrRadix("A", 16))] satisfies [ResultType<number, ParseIntErrorType>];
 	const args2: Argument[] = [Fmt.arg(args[0], Result.Debug(U8.Debug, ParseIntError.Debug).fmt)] satisfies Argument[];
 	v = Fmt.compose(["", "\n"], args2, [{
 		arg: 0,
@@ -658,7 +658,7 @@ function radix(): undefined {
 	}]);
 	print(v);
 	let v2!: Arguments;
-	const args3: [Result<number, ParseIntError>] = [ParseIntError.zeroRefused(I16.fromStrRadix("-z", 36))] satisfies [Result<number, ParseIntError>];
+	const args3: [ResultType<number, ParseIntErrorType>] = [ParseIntError.zeroRefused(I16.fromStrRadix("-z", 36))] satisfies [ResultType<number, ParseIntErrorType>];
 	const args4: Argument[] = [Fmt.arg(args3[0], Result.Debug(I16.Debug, ParseIntError.Debug).fmt)] satisfies Argument[];
 	v2 = Fmt.compose(["", "\n"], args4, [{
 		arg: 0,
@@ -673,7 +673,7 @@ function radix(): undefined {
 	}]);
 	print(v2);
 	let v3!: Arguments;
-	const args5: [Result<number, ParseIntError>] = [ParseIntError.zeroRefused(U32.fromStrRadix("00", 2))] satisfies [Result<number, ParseIntError>];
+	const args5: [ResultType<number, ParseIntErrorType>] = [ParseIntError.zeroRefused(U32.fromStrRadix("00", 2))] satisfies [ResultType<number, ParseIntErrorType>];
 	const args6: Argument[] = [Fmt.arg(args5[0], Result.Debug(U32.Debug, ParseIntError.Debug).fmt)] satisfies Argument[];
 	v3 = Fmt.compose(["", "\n"], args6, [{
 		arg: 0,
@@ -688,7 +688,7 @@ function radix(): undefined {
 	}]);
 	print(v3);
 	let v4!: Arguments;
-	const args7: [Result<number, ParseIntError>] = [ParseIntError.zeroRefused(I8.fromStrRadix("-0", 8))] satisfies [Result<number, ParseIntError>];
+	const args7: [ResultType<number, ParseIntErrorType>] = [ParseIntError.zeroRefused(I8.fromStrRadix("-0", 8))] satisfies [ResultType<number, ParseIntErrorType>];
 	const args8: Argument[] = [Fmt.arg(args7[0], Result.Debug(I8.Debug, ParseIntError.Debug).fmt)] satisfies Argument[];
 	v4 = Fmt.compose(["", "\n"], args8, [{
 		arg: 0,
@@ -703,7 +703,7 @@ function radix(): undefined {
 	}]);
 	print(v4);
 	let v5!: Arguments;
-	const args9: [Result<number, ParseIntError>] = [ParseIntError.zeroRefused(U8.fromStrRadix("1 ", 10))] satisfies [Result<number, ParseIntError>];
+	const args9: [ResultType<number, ParseIntErrorType>] = [ParseIntError.zeroRefused(U8.fromStrRadix("1 ", 10))] satisfies [ResultType<number, ParseIntErrorType>];
 	const args10: Argument[] = [Fmt.arg(args9[0], Result.Debug(U8.Debug, ParseIntError.Debug).fmt)] satisfies Argument[];
 	v5 = Fmt.compose(["", "\n"], args10, [{
 		arg: 0,
@@ -718,7 +718,7 @@ function radix(): undefined {
 	}]);
 	print(v5);
 	let v6!: Arguments;
-	const args11: [Result<number, ParseIntError>] = [ParseIntError.zeroRefused(U8.fromStrRadix("100", 16))] satisfies [Result<number, ParseIntError>];
+	const args11: [ResultType<number, ParseIntErrorType>] = [ParseIntError.zeroRefused(U8.fromStrRadix("100", 16))] satisfies [ResultType<number, ParseIntErrorType>];
 	const args12: Argument[] = [Fmt.arg(args11[0], Result.Debug(U8.Debug, ParseIntError.Debug).fmt)] satisfies Argument[];
 	v6 = Fmt.compose(["", "\n"], args12, [{
 		arg: 0,
@@ -733,7 +733,7 @@ function radix(): undefined {
 	}]);
 	print(v6);
 	let v7!: Arguments;
-	const args13: [Result<bigint, ParseIntError>] = [ParseIntError.zeroRefused(I64.fromStrRadix("", 10))] satisfies [Result<bigint, ParseIntError>];
+	const args13: [ResultType<bigint, ParseIntErrorType>] = [ParseIntError.zeroRefused(I64.fromStrRadix("", 10))] satisfies [ResultType<bigint, ParseIntErrorType>];
 	const args14: Argument[] = [Fmt.arg(args13[0], Result.Debug(I64.Debug, ParseIntError.Debug).fmt)] satisfies Argument[];
 	v7 = Fmt.compose(["", "\n"], args14, [{
 		arg: 0,
@@ -748,7 +748,7 @@ function radix(): undefined {
 	}]);
 	print(v7);
 	let v8!: Arguments;
-	const args15: [Result<bigint, ParseIntError>] = [ParseIntError.zeroRefused(U128.fromStrRadix("+ff", 16))] satisfies [Result<bigint, ParseIntError>];
+	const args15: [ResultType<bigint, ParseIntErrorType>] = [ParseIntError.zeroRefused(U128.fromStrRadix("+ff", 16))] satisfies [ResultType<bigint, ParseIntErrorType>];
 	const args16: Argument[] = [Fmt.arg(args15[0], Result.Debug(U128.Debug, ParseIntError.Debug).fmt)] satisfies Argument[];
 	v8 = Fmt.compose(["", "\n"], args16, [{
 		arg: 0,
@@ -763,7 +763,7 @@ function radix(): undefined {
 	}]);
 	print(v8);
 	let v9!: Arguments;
-	const args17: [Result<number | bigint, ParseIntError>] = [ParseIntError.zeroRefused(Usize.fromStrRadix("-1", 10))] satisfies [Result<number | bigint, ParseIntError>];
+	const args17: [ResultType<number | bigint, ParseIntErrorType>] = [ParseIntError.zeroRefused(Usize.fromStrRadix("-1", 10))] satisfies [ResultType<number | bigint, ParseIntErrorType>];
 	const args18: Argument[] = [Fmt.arg(args17[0], Result.Debug(Usize.Debug, ParseIntError.Debug).fmt)] satisfies Argument[];
 	v9 = Fmt.compose(["", "\n"], args18, [{
 		arg: 0,
@@ -848,7 +848,7 @@ export function panicCaseNegOfMinGenericallyThroughReference(): undefined {
 }
 export function panicCaseFromStrRadixOutOfRange(): undefined {
 	let v!: Arguments;
-	const args: [Result<number, ParseIntError>] = [ParseIntError.zeroRefused(U16.fromStrRadix("1", 37))] satisfies [Result<number, ParseIntError>];
+	const args: [ResultType<number, ParseIntErrorType>] = [ParseIntError.zeroRefused(U16.fromStrRadix("1", 37))] satisfies [ResultType<number, ParseIntErrorType>];
 	const args2: Argument[] = [Fmt.arg(args[0], Result.Debug(U16.Debug, ParseIntError.Debug).fmt)] satisfies Argument[];
 	v = Fmt.compose(["", "\n"], args2, [{
 		arg: 0,

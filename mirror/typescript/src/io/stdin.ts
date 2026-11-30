@@ -4,7 +4,7 @@
 // nothing, as Rust's `handle_ebadf` reads a closed descriptor.
 
 import { ok } from "../result/result.ts";
-import type { Result } from "../result/index.ts";
+import type { Result } from "../result/result.ts";
 import { length, type MutSlice, set } from "../vec/indexing.ts";
 import { debugStruct, finishNonExhaustiveDebugStruct } from "../fmt/builders.ts";
 import type { Debug } from "../lang/traits.ts";

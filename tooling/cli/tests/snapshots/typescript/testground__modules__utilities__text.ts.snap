@@ -1,23 +1,23 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "../../testground.std-locations.ts";
 import { I32, Str, RustString, Fmt } from "@rydshift/mirror";
-import type { Arguments, Argument } from "@rydshift/mirror";
+import type { Arguments, Argument, RustStringType } from "@rydshift/mirror";
 import { scale, label } from "./math.ts";
 import { impl0 } from "./math/detail.ts";
 import type { Label } from "./math/detail.ts";
 export function headline<T>(value: T, dictionary1: {
-	"summary"(arg0: T): RustString;
+	"summary"(arg0: T): RustStringType;
 	readonly KIND: () => string;
-}, drop0?: (value: T) => void): RustString {
-	let v!: RustString;
+}, drop0?: (value: T) => void): RustStringType {
+	let v!: RustStringType;
 	let v2!: Arguments;
-	const args: [string, RustString, Label] = [
+	const args: [string, RustStringType, Label] = [
 		dictionary1.KIND(),
 		dictionary1.summary(value),
 		label(RustString.toString(scale(7), I32.Display).text)
-	] satisfies [string, RustString, Label];
+	] satisfies [string, RustStringType, Label];
 	const args2: Argument[] = [
 		Fmt.arg(args[0], Str.Display.fmt),
 		Fmt.arg(args[1], RustString.Display.fmt),

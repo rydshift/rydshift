@@ -75,6 +75,25 @@ enum Given {
     Position,
 }
 
+impl Given {
+    /// The `io::Result` the default's signature gives.
+    fn output(self) -> Type {
+        io_result(match self {
+            Self::Nothing => Type::Unit,
+            Self::Count | Self::Held => Type::Int(IntType::Usize),
+            Self::Position => Type::Int(IntType::U64),
+        })
+    }
+}
+
+/// `io::Result<value>`.
+pub(super) fn io_result(value: Type) -> Type {
+    Type::Std(
+        StdType::Result,
+        vec![value, Type::Std(StdType::IoError, Vec::new())],
+    )
+}
+
 /// A default of a trait of reading: the member, the runtime's function, its operands, and what it
 /// gives.
 type ReadDefault = (TraitMethod, &'static str, &'static [Operand], Given);
@@ -229,7 +248,15 @@ impl<'a> TsCodegen<'_, 'a> {
                     .call(self.runtime_member(RuntimeValue::Io, held), [call]),
                 None => call,
             };
-            properties.push((method.to_string(), self.js.arrow_expr(params, call)));
+            properties.push((
+                method.to_string(),
+                self.js.typed_arrow_expr(
+                    &[],
+                    params,
+                    Some(self.compile_type(&given.output())),
+                    call,
+                ),
+            ));
         }
         // Rust's default says a reader reads into no run of buffers at once.
         let vectored = TraitMethod::IsReadVectored.as_str();
@@ -241,7 +268,12 @@ impl<'a> TsCodegen<'_, 'a> {
             }];
             properties.push((
                 vectored.to_string(),
-                self.js.arrow_expr(params, self.js.bool(false)),
+                self.js.typed_arrow_expr(
+                    &[],
+                    params,
+                    Some(self.js.ty_boolean()),
+                    self.js.bool(false),
+                ),
             ));
         }
     }
@@ -281,7 +313,12 @@ impl<'a> TsCodegen<'_, 'a> {
         );
         (
             TraitMethod::ReadBuf.as_str().to_string(),
-            self.js.arrow_expr(params, call),
+            self.js.typed_arrow_expr(
+                &[],
+                params,
+                Some(self.compile_type(&Given::Held.output())),
+                call,
+            ),
         )
     }
 }

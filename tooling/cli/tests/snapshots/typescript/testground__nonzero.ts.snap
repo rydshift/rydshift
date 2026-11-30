@@ -1,9 +1,9 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
 import { I8, I16, I32, I64, I128, Isize, U8, U16, U32, U64, U128, Usize, IntegerCrossing, Bool, RustString, Fmt, print, Vec, Cmp, some, ok, err, unwrapSome, panicLiteral, unwinding, Option, Result, Tuple, RefRecord, ParseIntError, TryFromIntError, Ordering, Discriminant, HashMap, HashSet, Iter, Location, Hasher, DefaultHasher, RandomState } from "@rydshift/mirror";
-import type { Arguments, Argument, Ref, Formatter, OrderingType, SliceMut, FmtError } from "@rydshift/mirror";
+import type { OptionType, ResultType, Arguments, Argument, Ref, ParseIntErrorType, TryFromIntErrorType, FormatterType, OrderingType, SliceMut, FmtErrorType, HashSetType, RustStringType, HasherType, DefaultHasherType, RandomStateType, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/testground/src/nonzero.rs", 27, 11);
 const panicSite1 = Location.at("tooling/testground/src/nonzero.rs", 31, 19);
 const panicSite2 = Location.at("tooling/testground/src/nonzero.rs", 35, 11);
@@ -82,7 +82,7 @@ const panicSite72 = Location.at("tooling/testground/src/nonzero.rs", 472, 48);
 function dropGlue0<
 	T,
 	Associated0
->(value: Result<T, Associated0>, drop0?: (value: T) => void, drop1?: (value: Associated0) => void): void {
+>(value: ResultType<T, Associated0>, drop0?: (value: T) => void, drop1?: (value: Associated0) => void): void {
 	if (value.ok) {
 		{
 			const dropped = value.value;
@@ -102,7 +102,7 @@ function dropGlue0<
 function dropGlue1<
 	T,
 	Associated0
->(value: Result<T, Associated0>, drop0?: (value: T) => void, drop1?: (value: Associated0) => void): void {
+>(value: ResultType<T, Associated0>, drop0?: (value: T) => void, drop1?: (value: Associated0) => void): void {
 	if (value.ok) {
 		{
 			const dropped = value.value;
@@ -123,7 +123,7 @@ type Ticket = {
 	id: number;
 	seat: number;
 };
-export function fmt(self: Ticket, f: Formatter): Result<undefined, FmtError> {
+export function fmt(self: Ticket, f: FormatterType): ResultType<undefined, FmtErrorType> {
 	return Fmt.debugStructFieldsFinish(f, "Ticket", ["id", "seat"], [self.id, self.seat], [U32.Debug, U8.Debug]);
 }
 export function clone(self: Ticket): Ticket {
@@ -142,7 +142,7 @@ export function eq(self: Ticket, other: Ticket): boolean {
 export function assertFieldsAreEq(self: Ticket): undefined {
 	return;
 }
-export function partialCmp(self: Ticket, other: Ticket): Option<OrderingType> {
+export function partialCmp(self: Ticket, other: Ticket): OptionType<OrderingType> {
 	return some(cmp(self, other));
 }
 export function cmp(self: Ticket, other: Ticket): OrderingType {
@@ -159,36 +159,36 @@ export function cmp(self: Ticket, other: Ticket): OrderingType {
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-export function hash<__H>(self: Ticket, state: Hasher, drop0?: (value: Hasher) => void): undefined {
+export function hash<__H>(self: Ticket, state: HasherType, drop0?: (value: HasherType) => void): undefined {
 	U32.Hash.hash(self.id, state);
 	return U8.Hash.hash(self.seat, state);
 }
 function largest<T>(values2: T[] | SliceMut<T>, dictionary1: {
 	readonly cmp: (left: T, right: T) => OrderingType;
 }, dictionary2: {
-	readonly partialCmp: (left: T, right: T, at?: Location) => Option<OrderingType>;
+	readonly partialCmp: (left: T, right: T, at?: LocationType) => OptionType<OrderingType>;
 }, dictionary3: {
-	readonly eq: (left: T, right: T, at?: Location) => boolean;
+	readonly eq: (left: T, right: T, at?: LocationType) => boolean;
 } & {
 	readonly isEq?: boolean | undefined;
 }, dictionary4: {
 	readonly clone: (value: T) => T;
 }, dictionary5: {
-	readonly clone: (value: T, at?: Location) => T;
+	readonly clone: (value: T, at?: LocationType) => T;
 } & {
-	"cloneFrom"?(target: T | Ref<T>, source: T, at?: Location): undefined;
-}): Option<T> {
+	"cloneFrom"?(target: T | Ref<T>, source: T, at?: LocationType): undefined;
+}): OptionType<T> {
 	return Iter.max(Iter.copied(Vec.iter(values2), (value: T): T => {
 		return dictionary4.clone(value);
 	}), dictionary1, dictionary2);
 }
 function shown<T>(value: T, dictionary1: {
-	"fmt"(value: T, formatter: Formatter): unknown;
-}, drop0?: (value: T) => void): RustString {
+	"fmt"(value: T, formatter: FormatterType): unknown;
+}, drop0?: (value: T) => void): RustStringType {
 	{
 		let unwound = false;
 		try {
-			let v!: RustString;
+			let v!: RustStringType;
 			let v2!: Arguments;
 			const args: [T] = [value] satisfies [T];
 			const args2: Argument[] = [Fmt.arg(args[0], dictionary1.fmt)] satisfies Argument[];
@@ -223,18 +223,18 @@ function shown<T>(value: T, dictionary1: {
 	}
 }
 function cloned<T>(value: T, dictionary1: {
-	readonly clone: (value: T, at?: Location) => T;
+	readonly clone: (value: T, at?: LocationType) => T;
 } & {
-	"cloneFrom"?(target: T | Ref<T>, source: T, at?: Location): undefined;
+	"cloneFrom"?(target: T | Ref<T>, source: T, at?: LocationType): undefined;
 }, drop0?: (value: T) => void): T {
 	return dictionary1.clone(value, panicSite0);
 }
 function convertedBy<T>(value: number, dictionary1: {
-	readonly from: (value: number, at?: Location) => T;
+	readonly from: (value: number, at?: LocationType) => T;
 }, dictionary2: {
-	"fmt"(value: T, formatter: Formatter): unknown;
-}, drop0?: (value: T) => void): RustString {
-	let v!: RustString;
+	"fmt"(value: T, formatter: FormatterType): unknown;
+}, drop0?: (value: T) => void): RustStringType {
+	let v!: RustStringType;
 	let tmp!: T | undefined;
 	{
 		let unwound = false;
@@ -279,7 +279,7 @@ function convertedBy<T>(value: number, dictionary1: {
 	return v;
 }
 function intoWide<T>(value: T, dictionary1: {
-	readonly into: (value: T, at?: Location) => number;
+	readonly into: (value: T, at?: LocationType) => number;
 }, drop0?: (value: T) => void): number {
 	let live = true;
 	{
@@ -312,25 +312,25 @@ function checkedBy<
 	T,
 	Associated0 = unknown
 >(value: number, dictionary1: {
-	readonly tryFrom: (value: number, at?: Location) => Result<T, Associated0>;
+	readonly tryFrom: (value: number, at?: LocationType) => ResultType<T, Associated0>;
 }, dictionary2: {
-	"fmt"(value: T, formatter: Formatter): unknown;
+	"fmt"(value: T, formatter: FormatterType): unknown;
 } & {
 	readonly trustedRandomAccess?: boolean | undefined;
 }, dictionary3: {
-	"fmt"(value: Associated0, formatter: Formatter): unknown;
+	"fmt"(value: Associated0, formatter: FormatterType): unknown;
 } & {
 	readonly trustedRandomAccess?: boolean | undefined;
-}, drop0?: (value: T) => void): RustString {
-	let v!: RustString;
-	let tmp!: Result<T, Associated0> | undefined;
+}, drop0?: (value: T) => void): RustStringType {
+	let v!: RustStringType;
+	let tmp!: ResultType<T, Associated0> | undefined;
 	{
 		let unwound = false;
 		try {
 			let v2!: Arguments;
-			const t: Result<T, Associated0> = dictionary1.tryFrom(value, panicSite3);
+			const t: ResultType<T, Associated0> = dictionary1.tryFrom(value, panicSite3);
 			tmp = t;
-			const args: [Result<T, Associated0>] = [t] satisfies [Result<T, Associated0>];
+			const args: [ResultType<T, Associated0>] = [t] satisfies [ResultType<T, Associated0>];
 			const args2: Argument[] = [Fmt.arg(args[0], Result.Debug(dictionary2, dictionary3).fmt)] satisfies Argument[];
 			v2 = Fmt.compose(["", ""], args2, [{
 				arg: 0,
@@ -366,25 +366,25 @@ function narrowedBy<
 	T,
 	Associated0 = unknown
 >(value: number, dictionary1: {
-	readonly tryFrom: (value: number, at?: Location) => Result<T, Associated0>;
+	readonly tryFrom: (value: number, at?: LocationType) => ResultType<T, Associated0>;
 }, dictionary2: {
-	"fmt"(value: T, formatter: Formatter): unknown;
+	"fmt"(value: T, formatter: FormatterType): unknown;
 } & {
 	readonly trustedRandomAccess?: boolean | undefined;
 }, dictionary3: {
-	"fmt"(value: Associated0, formatter: Formatter): unknown;
+	"fmt"(value: Associated0, formatter: FormatterType): unknown;
 } & {
 	readonly trustedRandomAccess?: boolean | undefined;
-}, drop0?: (value: T) => void): RustString {
-	let v!: RustString;
-	let tmp!: Result<T, Associated0> | undefined;
+}, drop0?: (value: T) => void): RustStringType {
+	let v!: RustStringType;
+	let tmp!: ResultType<T, Associated0> | undefined;
 	{
 		let unwound = false;
 		try {
 			let v2!: Arguments;
-			const t: Result<T, Associated0> = dictionary1.tryFrom(value, panicSite4);
+			const t: ResultType<T, Associated0> = dictionary1.tryFrom(value, panicSite4);
 			tmp = t;
-			const args: [Result<T, Associated0>] = [t] satisfies [Result<T, Associated0>];
+			const args: [ResultType<T, Associated0>] = [t] satisfies [ResultType<T, Associated0>];
 			const args2: Argument[] = [Fmt.arg(args[0], Result.Debug(dictionary2, dictionary3).fmt)] satisfies Argument[];
 			v2 = Fmt.compose(["", ""], args2, [{
 				arg: 0,
@@ -420,12 +420,12 @@ function parsedBy<
 	T,
 	Associated0 = unknown
 >(text: string, dictionary1: {
-	readonly fromStr: (value: string) => Result<T, Associated0>;
+	readonly fromStr: (value: string) => ResultType<T, Associated0>;
 } & {
 	readonly Err_drop?: ((value: Associated0) => void) | undefined;
-}, drop0?: (value: T) => void): Option<T> {
-	const operand: Result<T, Associated0> = dictionary1.fromStr(text);
-	let v!: Option<T>;
+}, drop0?: (value: T) => void): OptionType<T> {
+	const operand: ResultType<T, Associated0> = dictionary1.fromStr(text);
+	let v!: OptionType<T>;
 	{
 		let unwound = false;
 		try {
@@ -459,19 +459,19 @@ function parsedBy<
 	return v;
 }
 function hashed<T>(value: T, dictionary1: {
-	"hash"(value: T, right: Hasher): undefined;
+	"hash"(value: T, right: HasherType): undefined;
 }, drop0?: (value: T) => void): bigint {
-	let hasher: DefaultHasher = DefaultHasher.new();
+	let hasher: DefaultHasherType = DefaultHasher.new();
 	dictionary1.hash(value, hasher);
 	return Hasher.finish(hasher);
 }
 function made(): undefined {
 	let v!: Arguments;
-	const args: [Option<number>, Option<number>] = [((value: number): Option<number> => {
+	const args: [OptionType<number>, OptionType<number>] = [((value: number): OptionType<number> => {
 		return value === 0 ? null : value;
-	})(5), ((value: number): Option<number> => {
+	})(5), ((value: number): OptionType<number> => {
 		return value === 0 ? null : value;
-	})(0)] satisfies [Option<number>, Option<number>];
+	})(0)] satisfies [OptionType<number>, OptionType<number>];
 	const args2: Argument[] = [Fmt.arg(args[0], Option.Debug(U8.Debug).fmt), Fmt.arg(args[1], Option.Debug(U8.Debug).fmt)] satisfies Argument[];
 	v = Fmt.compose([
 		"",
@@ -499,7 +499,7 @@ function made(): undefined {
 		debugHex: null
 	}]);
 	print(v);
-	const five: number = Option.unwrap(((value: number): Option<number> => {
+	const five: number = Option.unwrap(((value: number): OptionType<number> => {
 		return value === 0 ? null : value;
 	})(5), panicSite5);
 	const back: number = five;
@@ -570,11 +570,11 @@ function made(): undefined {
 	]);
 	print(v2);
 	let v3!: Arguments;
-	const args5: [Result<number, TryFromIntError>, Result<number, TryFromIntError>] = [((value: number): Result<number, TryFromIntError> => {
+	const args5: [ResultType<number, TryFromIntErrorType>, ResultType<number, TryFromIntErrorType>] = [((value: number): ResultType<number, TryFromIntErrorType> => {
 		return value === 0 ? err(TryFromIntError.zero()) : ok(value);
-	})(7), ((value: number): Result<number, TryFromIntError> => {
+	})(7), ((value: number): ResultType<number, TryFromIntErrorType> => {
 		return value === 0 ? err(TryFromIntError.zero()) : ok(value);
-	})(0)] satisfies [Result<number, TryFromIntError>, Result<number, TryFromIntError>];
+	})(0)] satisfies [ResultType<number, TryFromIntErrorType>, ResultType<number, TryFromIntErrorType>];
 	const args6: Argument[] = [Fmt.arg(args5[0], Result.Debug(U16.Debug, TryFromIntError.Debug).fmt), Fmt.arg(args5[1], Result.Debug(U16.Debug, TryFromIntError.Debug).fmt)] satisfies Argument[];
 	v3 = Fmt.compose([
 		"",
@@ -602,14 +602,14 @@ function made(): undefined {
 		debugHex: null
 	}]);
 	print(v3);
-	const tried: Result<bigint, TryFromIntError> = ((value: bigint): Result<bigint, TryFromIntError> => {
+	const tried: ResultType<bigint, TryFromIntErrorType> = ((value: bigint): ResultType<bigint, TryFromIntErrorType> => {
 		return value === 0n ? err(TryFromIntError.zero()) : ok(value);
 	})(-3n);
-	const refused: Result<bigint, TryFromIntError> = ((value: bigint): Result<bigint, TryFromIntError> => {
+	const refused: ResultType<bigint, TryFromIntErrorType> = ((value: bigint): ResultType<bigint, TryFromIntErrorType> => {
 		return value === 0n ? err(TryFromIntError.zero()) : ok(value);
 	})(0n);
 	let v4!: Arguments;
-	const args7: [Result<bigint, TryFromIntError>, Result<bigint, TryFromIntError>] = [tried, refused] satisfies [Result<bigint, TryFromIntError>, Result<bigint, TryFromIntError>];
+	const args7: [ResultType<bigint, TryFromIntErrorType>, ResultType<bigint, TryFromIntErrorType>] = [tried, refused] satisfies [ResultType<bigint, TryFromIntErrorType>, ResultType<bigint, TryFromIntErrorType>];
 	const args8: Argument[] = [Fmt.arg(args7[0], Result.Debug(I64.Debug, TryFromIntError.Debug).fmt), Fmt.arg(args7[1], Result.Debug(I64.Debug, TryFromIntError.Debug).fmt)] satisfies Argument[];
 	v4 = Fmt.compose([
 		"",
@@ -637,7 +637,7 @@ function made(): undefined {
 		debugHex: null
 	}]);
 	print(v4);
-	let patternValue: Result<number, TryFromIntError> = ((value: number): Result<number, TryFromIntError> => {
+	let patternValue: ResultType<number, TryFromIntErrorType> = ((value: number): ResultType<number, TryFromIntErrorType> => {
 		return value === 0 ? err(TryFromIntError.zero()) : ok(value);
 	})(0);
 	let matched: boolean = false;
@@ -661,11 +661,11 @@ function made(): undefined {
 		print(v5);
 		return;
 	}
-	let error!: TryFromIntError;
+	let error!: TryFromIntErrorType;
 	if (!matched && true && !patternValue.ok && (error = patternValue.error, true)) {
 		matched = true;
 		let v6!: Arguments;
-		const args11: [TryFromIntError] = [error] satisfies [TryFromIntError];
+		const args11: [TryFromIntErrorType] = [error] satisfies [TryFromIntErrorType];
 		const args12: Argument[] = [Fmt.arg(args11[0], TryFromIntError.Display.fmt)] satisfies Argument[];
 		v6 = Fmt.compose([
 			"refused: ",
@@ -698,7 +698,7 @@ function made(): undefined {
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
 function formatted(): undefined {
-	const five: number = Option.unwrap(((value: number): Option<number> => {
+	const five: number = Option.unwrap(((value: number): OptionType<number> => {
 		return value === 0 ? null : value;
 	})(5), panicSite6);
 	let v!: Arguments;
@@ -809,7 +809,7 @@ function formatted(): undefined {
 		}
 	]);
 	print(v);
-	const big: number = Option.unwrap(((value: number): Option<number> => {
+	const big: number = Option.unwrap(((value: number): OptionType<number> => {
 		return value === 0 ? null : value;
 	})(255), panicSite7);
 	let v2!: Arguments;
@@ -911,7 +911,7 @@ function formatted(): undefined {
 		}
 	]);
 	print(v2);
-	const negative: number = Option.unwrap(((value: number): Option<number> => {
+	const negative: number = Option.unwrap(((value: number): OptionType<number> => {
 		return value === 0 ? null : value;
 	})(-42), panicSite8);
 	let v3!: Arguments;
@@ -986,7 +986,7 @@ function formatted(): undefined {
 		}
 	]);
 	print(v3);
-	const wide: bigint = Option.unwrap(((value: bigint): Option<bigint> => {
+	const wide: bigint = Option.unwrap(((value: bigint): OptionType<bigint> => {
 		return value === 0n ? null : value;
 	})(18446744073709551615n), panicSite9);
 	let v4!: Arguments;
@@ -1038,7 +1038,7 @@ function formatted(): undefined {
 	]);
 	print(v4);
 	let v5!: Arguments;
-	const args9: [RustString, RustString] = [shown<number>(five, RustString.unspecialized(U8.Display)), shown<number>(negative, RustString.unspecialized(I32.Display))] satisfies [RustString, RustString];
+	const args9: [RustStringType, RustStringType] = [shown<number>(five, RustString.unspecialized(U8.Display)), shown<number>(negative, RustString.unspecialized(I32.Display))] satisfies [RustStringType, RustStringType];
 	const args10: Argument[] = [Fmt.arg(args9[0], RustString.Display.fmt), Fmt.arg(args9[1], RustString.Display.fmt)] satisfies Argument[];
 	v5 = Fmt.compose([
 		"",
@@ -1069,11 +1069,11 @@ function formatted(): undefined {
 	return;
 }
 function methods(): undefined {
-	const five: number = Option.unwrap(((value: number): Option<number> => {
+	const five: number = Option.unwrap(((value: number): OptionType<number> => {
 		return value === 0 ? null : value;
 	})(5), panicSite10);
 	let v!: Arguments;
-	const args: [Option<number>, Option<number>] = [U8.checkedAdd(five, 250), U8.checkedAdd(five, 251)] satisfies [Option<number>, Option<number>];
+	const args: [OptionType<number>, OptionType<number>] = [U8.checkedAdd(five, 250), U8.checkedAdd(five, 251)] satisfies [OptionType<number>, OptionType<number>];
 	const args2: Argument[] = [Fmt.arg(args[0], Option.Debug(U8.Debug).fmt), Fmt.arg(args[1], Option.Debug(U8.Debug).fmt)] satisfies Argument[];
 	v = Fmt.compose([
 		"",
@@ -1130,19 +1130,19 @@ function methods(): undefined {
 		debugHex: null
 	}]);
 	print(v2);
-	const fiftyOne: number = Option.unwrap(((value: number): Option<number> => {
+	const fiftyOne: number = Option.unwrap(((value: number): OptionType<number> => {
 		return value === 0 ? null : value;
 	})(51), panicSite11);
-	const fiftyTwo: number = Option.unwrap(((value: number): Option<number> => {
+	const fiftyTwo: number = Option.unwrap(((value: number): OptionType<number> => {
 		return value === 0 ? null : value;
 	})(52), panicSite12);
 	let v3!: Arguments;
-	const args5: [Option<number>, Option<number>, number, number] = [
+	const args5: [OptionType<number>, OptionType<number>, number, number] = [
 		U8.checkedMul(five, fiftyOne),
 		U8.checkedMul(five, fiftyTwo),
 		U8.saturatingMul(five, fiftyOne),
 		U8.saturatingMul(five, fiftyTwo)
-	] satisfies [Option<number>, Option<number>, number, number];
+	] satisfies [OptionType<number>, OptionType<number>, number, number];
 	const args6: Argument[] = [
 		Fmt.arg(args5[0], Option.Debug(U8.Debug).fmt),
 		Fmt.arg(args5[1], Option.Debug(U8.Debug).fmt),
@@ -1203,20 +1203,20 @@ function methods(): undefined {
 	]);
 	print(v3);
 	let v4!: Arguments;
-	const args7: [Option<number>, Option<number>, number, number] = [
-		U8.checkedPow(Option.unwrap(((value: number): Option<number> => {
+	const args7: [OptionType<number>, OptionType<number>, number, number] = [
+		U8.checkedPow(Option.unwrap(((value: number): OptionType<number> => {
 			return value === 0 ? null : value;
 		})(15), panicSite13), 2),
-		U8.checkedPow(Option.unwrap(((value: number): Option<number> => {
+		U8.checkedPow(Option.unwrap(((value: number): OptionType<number> => {
 			return value === 0 ? null : value;
 		})(16), panicSite14), 2),
-		U8.saturatingPow(Option.unwrap(((value: number): Option<number> => {
+		U8.saturatingPow(Option.unwrap(((value: number): OptionType<number> => {
 			return value === 0 ? null : value;
 		})(7), panicSite15), 3),
-		U16.saturatingPow(Option.unwrap(((value: number): Option<number> => {
+		U16.saturatingPow(Option.unwrap(((value: number): OptionType<number> => {
 			return value === 0 ? null : value;
 		})(2), panicSite16), 4)
-	] satisfies [Option<number>, Option<number>, number, number];
+	] satisfies [OptionType<number>, OptionType<number>, number, number];
 	const args8: Argument[] = [
 		Fmt.arg(args7[0], Option.Debug(U8.Debug).fmt),
 		Fmt.arg(args7[1], Option.Debug(U8.Debug).fmt),
@@ -1276,7 +1276,7 @@ function methods(): undefined {
 		}
 	]);
 	print(v4);
-	const eight: number = Option.unwrap(((value: number): Option<number> => {
+	const eight: number = Option.unwrap(((value: number): OptionType<number> => {
 		return value === 0 ? null : value;
 	})(8), panicSite17);
 	let v5!: Arguments;
@@ -1285,7 +1285,7 @@ function methods(): undefined {
 		U8.trailingZeros(five),
 		U32.trailingZeros(eight),
 		U32.isPowerOfTwo(eight),
-		U32.isPowerOfTwo(Option.unwrap(((value: number): Option<number> => {
+		U32.isPowerOfTwo(Option.unwrap(((value: number): OptionType<number> => {
 			return value === 0 ? null : value;
 		})(6), panicSite18))
 	] satisfies [number, number, number, boolean, boolean];
@@ -1362,7 +1362,7 @@ function methods(): undefined {
 	]);
 	print(v5);
 	let v6!: Arguments;
-	const args11: [number, number] = [U8.countOnes(five), U16.countOnes(Option.unwrap(((value: number): Option<number> => {
+	const args11: [number, number] = [U8.countOnes(five), U16.countOnes(Option.unwrap(((value: number): OptionType<number> => {
 		return value === 0 ? null : value;
 	})(65535), panicSite19))] satisfies [number, number];
 	const args12: Argument[] = [Fmt.arg(args11[0], RustString.unspecialized(U32.Display).fmt), Fmt.arg(args11[1], RustString.unspecialized(U32.Display).fmt)] satisfies Argument[];
@@ -1392,21 +1392,21 @@ function methods(): undefined {
 		debugHex: null
 	}]);
 	print(v6);
-	const thousand: number = Option.unwrap(((value: number): Option<number> => {
+	const thousand: number = Option.unwrap(((value: number): OptionType<number> => {
 		return value === 0 ? null : value;
 	})(1e3), panicSite20);
 	let v7!: Arguments;
-	const args13: [number, number, number, Option<number>, Option<number>] = [
+	const args13: [number, number, number, OptionType<number>, OptionType<number>] = [
 		U32.ilog2(thousand),
 		U32.ilog10(thousand),
-		U32.isqrt(Option.unwrap(((value: number): Option<number> => {
+		U32.isqrt(Option.unwrap(((value: number): OptionType<number> => {
 			return value === 0 ? null : value;
 		})(99), panicSite21)),
 		U8.checkedNextPowerOfTwo(five),
-		U8.checkedNextPowerOfTwo(Option.unwrap(((value: number): Option<number> => {
+		U8.checkedNextPowerOfTwo(Option.unwrap(((value: number): OptionType<number> => {
 			return value === 0 ? null : value;
 		})(200), panicSite22))
-	] satisfies [number, number, number, Option<number>, Option<number>];
+	] satisfies [number, number, number, OptionType<number>, OptionType<number>];
 	const args14: Argument[] = [
 		Fmt.arg(args13[0], U32.Display.fmt),
 		Fmt.arg(args13[1], U32.Display.fmt),
@@ -1479,10 +1479,10 @@ function methods(): undefined {
 		}
 	]);
 	print(v7);
-	const negative: number = Option.unwrap(((value: number): Option<number> => {
+	const negative: number = Option.unwrap(((value: number): OptionType<number> => {
 		return value === 0 ? null : value;
 	})(-42), panicSite23);
-	const lowest: number = Option.unwrap(((value: number): Option<number> => {
+	const lowest: number = Option.unwrap(((value: number): OptionType<number> => {
 		return value === 0 ? null : value;
 	})(-128), panicSite24);
 	let v8!: Arguments;
@@ -1566,13 +1566,13 @@ function methods(): undefined {
 	]);
 	print(v8);
 	let v9!: Arguments;
-	const args17: [Option<number>, Option<number>, number, number, [number, boolean]] = [
+	const args17: [OptionType<number>, OptionType<number>, number, number, [number, boolean]] = [
 		I32.checkedAbs(negative),
 		I8.checkedAbs(lowest),
 		I8.wrappingAbs(lowest),
 		I8.saturatingAbs(lowest),
 		I8.overflowingAbs(lowest)
-	] satisfies [Option<number>, Option<number>, number, number, [number, boolean]];
+	] satisfies [OptionType<number>, OptionType<number>, number, number, [number, boolean]];
 	const args18: Argument[] = [
 		Fmt.arg(args17[0], Option.Debug(I32.Debug).fmt),
 		Fmt.arg(args17[1], Option.Debug(I8.Debug).fmt),
@@ -1646,13 +1646,13 @@ function methods(): undefined {
 	]);
 	print(v9);
 	let v10!: Arguments;
-	const args19: [Option<number>, Option<number>, number, number, [number, boolean]] = [
+	const args19: [OptionType<number>, OptionType<number>, number, number, [number, boolean]] = [
 		I32.checkedNeg(negative),
 		I8.checkedNeg(lowest),
 		I8.wrappingNeg(lowest),
 		I8.saturatingNeg(lowest),
 		I8.overflowingNeg(lowest)
-	] satisfies [Option<number>, Option<number>, number, number, [number, boolean]];
+	] satisfies [OptionType<number>, OptionType<number>, number, number, [number, boolean]];
 	const args20: Argument[] = [
 		Fmt.arg(args19[0], Option.Debug(I32.Debug).fmt),
 		Fmt.arg(args19[1], Option.Debug(I8.Debug).fmt),
@@ -1728,15 +1728,15 @@ function methods(): undefined {
 	return;
 }
 function compared(): undefined {
-	const five: number = Option.unwrap(((value: number): Option<number> => {
+	const five: number = Option.unwrap(((value: number): OptionType<number> => {
 		return value === 0 ? null : value;
 	})(5), panicSite25);
-	const big: number = Option.unwrap(((value: number): Option<number> => {
+	const big: number = Option.unwrap(((value: number): OptionType<number> => {
 		return value === 0 ? null : value;
 	})(255), panicSite26);
 	const again: number = cloned<number>(five, U8.Clone);
 	let v!: Arguments;
-	const args: [boolean, boolean, boolean, boolean, OrderingType, Option<OrderingType>] = [
+	const args: [boolean, boolean, boolean, boolean, OrderingType, OptionType<OrderingType>] = [
 		Cmp.lt(U8.PartialOrd, five, big),
 		{
 			...U8.PartialEq,
@@ -1749,7 +1749,7 @@ function compared(): undefined {
 		Cmp.ge(U8.PartialOrd, big, five),
 		U8.Ord.cmp(five, big),
 		U8.PartialOrd.partialCmp(big, five)
-	] satisfies [boolean, boolean, boolean, boolean, OrderingType, Option<OrderingType>];
+	] satisfies [boolean, boolean, boolean, boolean, OrderingType, OptionType<OrderingType>];
 	const args2: Argument[] = [
 		Fmt.arg(args[0], Bool.Display.fmt),
 		Fmt.arg(args[1], Bool.Display.fmt),
@@ -1839,9 +1839,9 @@ function compared(): undefined {
 	const args3: [number, number, number] = [
 		Cmp.max(five, big, U8.Ord, U8.PartialOrd),
 		Cmp.min(five, big, U8.Ord, U8.PartialOrd),
-		Cmp.clamp(Option.unwrap(((value: number): Option<number> => {
+		Cmp.clamp(Option.unwrap(((value: number): OptionType<number> => {
 			return value === 0 ? null : value;
-		})(9), panicSite27), five, Option.unwrap(((value: number): Option<number> => {
+		})(9), panicSite27), five, Option.unwrap(((value: number): OptionType<number> => {
 			return value === 0 ? null : value;
 		})(7), panicSite28), U8.Ord, U8.PartialOrd)
 	] satisfies [number, number, number];
@@ -1897,7 +1897,7 @@ function compared(): undefined {
 		7,
 		1
 	] satisfies number[], void 0, "positional"), (value: number): number => {
-		return Option.unwrap(((value: number): Option<number> => {
+		return Option.unwrap(((value: number): OptionType<number> => {
 			return value === 0 ? null : value;
 		})(value), panicSite29);
 	}), void 0, {
@@ -1931,14 +1931,14 @@ function compared(): undefined {
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v3!: Arguments;
-	const args5: [Option<number>, Option<number>, number[]] = [
+	const args5: [OptionType<number>, OptionType<number>, number[]] = [
 		Iter.max(Vec.iter(values2), U32.Ord, RefRecord.sharedPartialOrd(U32.PartialOrd)),
 		largest<number>(values2, U32.Ord, U32.PartialOrd, {
 			...U32.PartialEq,
 			isEq: true
 		}, U32.Clone, U32.Clone),
 		values2
-	] satisfies [Option<number>, Option<number>, number[]];
+	] satisfies [OptionType<number>, OptionType<number>, number[]];
 	const args6: Argument[] = [
 		Fmt.arg(args5[2], Vec.Debug(U32.Debug).fmt),
 		Fmt.arg(args5[0], Option.Debug(U32.Debug).fmt),
@@ -2003,19 +2003,19 @@ function compared(): undefined {
 	print(v4);
 	let tickets: Ticket[] = Vec.made([
 		{
-			id: Option.unwrap(((value: number): Option<number> => {
+			id: Option.unwrap(((value: number): OptionType<number> => {
 				return value === 0 ? null : value;
 			})(12), panicSite30),
 			seat: 4
 		} satisfies Ticket,
 		{
-			id: Option.unwrap(((value: number): Option<number> => {
+			id: Option.unwrap(((value: number): OptionType<number> => {
 				return value === 0 ? null : value;
 			})(3), panicSite31),
 			seat: 9
 		} satisfies Ticket,
 		{
-			id: Option.unwrap(((value: number): Option<number> => {
+			id: Option.unwrap(((value: number): OptionType<number> => {
 				return value === 0 ? null : value;
 			})(12), panicSite32),
 			seat: 1
@@ -2096,16 +2096,16 @@ function compared(): undefined {
 	}]);
 	print(v6);
 	Vec.push(tickets, {
-		id: Option.unwrap(((value: number): Option<number> => {
+		id: Option.unwrap(((value: number): OptionType<number> => {
 			return value === 0 ? null : value;
 		})(40), panicSite36),
 		seat: 0
 	} satisfies Ticket);
 	let v7!: Arguments;
-	const args13: [Option<Ticket>] = [largest<Ticket>(tickets, impl8, impl7, {
+	const args13: [OptionType<Ticket>] = [largest<Ticket>(tickets, impl8, impl7, {
 		...impl5,
 		isEq: true
-	}, impl3, impl2)] satisfies [Option<Ticket>];
+	}, impl3, impl2)] satisfies [OptionType<Ticket>];
 	const args14: Argument[] = [Fmt.arg(args13[0], Option.Debug(impl0).fmt)] satisfies Argument[];
 	v7 = Fmt.compose(["", "\n"], args14, [{
 		arg: 0,
@@ -2122,7 +2122,7 @@ function compared(): undefined {
 	return;
 }
 function hashes(): undefined {
-	const five: number = Option.unwrap(((value: number): Option<number> => {
+	const five: number = Option.unwrap(((value: number): OptionType<number> => {
 		return value === 0 ? null : value;
 	})(5), panicSite37);
 	let v!: Arguments;
@@ -2140,7 +2140,7 @@ function hashes(): undefined {
 		debugHex: null
 	}]);
 	print(v);
-	let seen: HashSet<number, RandomState> = HashSet.new(U16.Hash, {
+	let seen: HashSetType<number, RandomStateType> = HashSet.new(U16.Hash, {
 		...U16.PartialEq,
 		isEq: true
 	}, {
@@ -2157,7 +2157,7 @@ function hashes(): undefined {
 		name: "core::num::nonzero::NonZero<u16>",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	}, HashMap.WIDE) satisfies HashSet<number, RandomState>;
+	}, HashMap.WIDE) satisfies HashSetType<number, RandomStateType>;
 	loop: for (const item of [
 		3,
 		5,
@@ -2166,7 +2166,7 @@ function hashes(): undefined {
 		5
 	] satisfies number[]) {
 		const value: number = item;
-		HashSet.insert(seen, Option.unwrap(((value: number): Option<number> => {
+		HashSet.insert(seen, Option.unwrap(((value: number): OptionType<number> => {
 			return value === 0 ? null : value;
 		})(value), panicSite38));
 	}
@@ -2193,7 +2193,7 @@ function hashes(): undefined {
 	let v2!: Arguments;
 	const args3: [number | bigint, boolean, boolean, number[]] = [
 		IntegerCrossing.wideHybrid(HashSet.len(seen)),
-		HashSet.containsBorrowed(seen, Option.unwrap(((value: number): Option<number> => {
+		HashSet.containsBorrowed(seen, Option.unwrap(((value: number): OptionType<number> => {
 			return value === 0 ? null : value;
 		})(9), panicSite39), { borrow: (value: number) => {
 			return value;
@@ -2201,7 +2201,7 @@ function hashes(): undefined {
 			...U16.PartialEq,
 			isEq: true
 		}, RandomState.BuildHasher),
-		HashSet.containsBorrowed(seen, Option.unwrap(((value: number): Option<number> => {
+		HashSet.containsBorrowed(seen, Option.unwrap(((value: number): OptionType<number> => {
 			return value === 0 ? null : value;
 		})(4), panicSite40), { borrow: (value: number) => {
 			return value;
@@ -2273,26 +2273,26 @@ function hashes(): undefined {
 	return;
 }
 function options(): undefined {
-	const maybe: Option<number> = ((value: number): Option<number> => {
+	const maybe: OptionType<number> = ((value: number): OptionType<number> => {
 		return value === 0 ? null : value;
 	})(3);
-	const none: Option<number> = ((value: number): Option<number> => {
+	const none: OptionType<number> = ((value: number): OptionType<number> => {
 		return value === 0 ? null : value;
 	})(0);
 	let v!: Arguments;
-	const copy: Option<number> = maybe;
+	const copy: OptionType<number> = maybe;
 	const s: number = Option.mapOr(copy === null ? null : some(unwrapSome(copy) as number), 0, (value: number): number => {
 		return value;
 	});
-	const copy2: Option<number> = none;
-	const args: [number, number, Option<number>, Option<number>] = [
+	const copy2: OptionType<number> = none;
+	const args: [number, number, OptionType<number>, OptionType<number>] = [
 		s,
 		Option.mapOr(copy2 === null ? null : some(unwrapSome(copy2) as number), 0, (value2: number): number => {
 			return value2;
 		}),
 		maybe,
 		none
-	] satisfies [number, number, Option<number>, Option<number>];
+	] satisfies [number, number, OptionType<number>, OptionType<number>];
 	const args2: Argument[] = [
 		Fmt.arg(args[2], Option.Debug(U8.Debug).fmt),
 		Fmt.arg(args[3], Option.Debug(U8.Debug).fmt),
@@ -2359,7 +2359,7 @@ function options(): undefined {
 			isEq: true
 		}),
 		isEq: true
-	}.eq(maybe, ((value: number): Option<number> => {
+	}.eq(maybe, ((value: number): OptionType<number> => {
 		return value === 0 ? null : value;
 	})(3)), {
 		...Option.PartialEq({
@@ -2413,12 +2413,12 @@ function options(): undefined {
 		}]);
 		print(v3);
 	}
-	const doubled: Option<number>[] = Iter.collectVec(Iter.map(Vec.intoIter<number>([
+	const doubled: OptionType<number>[] = Iter.collectVec(Iter.map(Vec.intoIter<number>([
 		0,
 		1,
 		2
-	] satisfies number[], void 0, "positional"), (value4: number): Option<number> => {
-		return ((value: number): Option<number> => {
+	] satisfies number[], void 0, "positional"), (value4: number): OptionType<number> => {
+		return ((value: number): OptionType<number> => {
 			return value === 0 ? null : value;
 		})(U8.mul(value4, 2, panicSite41));
 	}), void 0, {
@@ -2437,7 +2437,7 @@ function options(): undefined {
 		}], Isize.Debug, Isize.Hash)
 	});
 	let v4!: Arguments;
-	const args7: [Option<number>[]] = [doubled] satisfies [Option<number>[]];
+	const args7: [OptionType<number>[]] = [doubled] satisfies [OptionType<number>[]];
 	const args8: Argument[] = [Fmt.arg(args7[0], Vec.Debug(Option.Debug(U8.Debug)).fmt)] satisfies Argument[];
 	v4 = Fmt.compose(["", "\n"], args8, [{
 		arg: 0,
@@ -2588,12 +2588,12 @@ function bounds(): undefined {
 	print(v2);
 	const lowest: bigint = -9223372036854775808n;
 	let v3!: Arguments;
-	const args5: [Option<bigint>, bigint, Option<number>, Option<number>] = [
+	const args5: [OptionType<bigint>, bigint, OptionType<number>, OptionType<number>] = [
 		I64.checkedNeg(lowest),
 		I64.unsignedAbs(lowest),
 		U16.checkedAdd(65535, 1),
 		U8.checkedMul(1, 255)
-	] satisfies [Option<bigint>, bigint, Option<number>, Option<number>];
+	] satisfies [OptionType<bigint>, bigint, OptionType<number>, OptionType<number>];
 	const args6: Argument[] = [
 		Fmt.arg(args5[0], Option.Debug(I64.Debug).fmt),
 		Fmt.arg(args5[1], RustString.unspecialized(U64.Display).fmt),
@@ -2656,17 +2656,17 @@ function bounds(): undefined {
 	return;
 }
 function absolute(): undefined {
-	const negative: number = Option.unwrap(((value: number): Option<number> => {
+	const negative: number = Option.unwrap(((value: number): OptionType<number> => {
 		return value === 0 ? null : value;
 	})(-42), panicSite42);
-	const positive: number = Option.unwrap(((value: number): Option<number> => {
+	const positive: number = Option.unwrap(((value: number): OptionType<number> => {
 		return value === 0 ? null : value;
 	})(7), panicSite43);
 	let v!: Arguments;
 	const args: [number, number, bigint, number] = [
 		I32.abs(negative),
 		I8.abs(positive),
-		I64.abs(Option.unwrap(((value: bigint): Option<bigint> => {
+		I64.abs(Option.unwrap(((value: bigint): OptionType<bigint> => {
 			return value === 0n ? null : value;
 		})(-1n), panicSite44)),
 		I16.abs(32767)
@@ -2837,7 +2837,7 @@ function absolute(): undefined {
 	return;
 }
 function quotients(): undefined {
-	const three: number = Option.unwrap(((value: number): Option<number> => {
+	const three: number = Option.unwrap(((value: number): OptionType<number> => {
 		return value === 0 ? null : value;
 	})(3), panicSite45);
 	let v!: Arguments;
@@ -2907,7 +2907,7 @@ function quotients(): undefined {
 	]);
 	print(v);
 	let total: number = 100;
-	total = U8.div(total, Option.unwrap(((value: number): Option<number> => {
+	total = U8.div(total, Option.unwrap(((value: number): OptionType<number> => {
 		return value === 0 ? null : value;
 	})(7), panicSite46));
 	let v2!: Arguments;
@@ -2925,7 +2925,7 @@ function quotients(): undefined {
 		debugHex: null
 	}]);
 	print(v2);
-	total = U8.rem(total, Option.unwrap(((value: number): Option<number> => {
+	total = U8.rem(total, Option.unwrap(((value: number): OptionType<number> => {
 		return value === 0 ? null : value;
 	})(5), panicSite47));
 	let v3!: Arguments;
@@ -2945,17 +2945,17 @@ function quotients(): undefined {
 	print(v3);
 	const one: bigint = 1n;
 	const max: bigint = 18446744073709551615n;
-	const two: number = Option.unwrap(((value: number): Option<number> => {
+	const two: number = Option.unwrap(((value: number): OptionType<number> => {
 		return value === 0 ? null : value;
 	})(2), panicSite48);
 	let v4!: Arguments;
 	const args7: [bigint, bigint, number, number] = [
 		U64.wrappingAdd(U64.div(U64.wrappingSub(one, 1n), max), 1n),
 		U64.wrappingAdd(U64.div(U64.wrappingSub(max, 1n), one), 1n),
-		U16.wrappingAdd(U16.div(U16.wrappingSub(Option.unwrap(((value: number): Option<number> => {
+		U16.wrappingAdd(U16.div(U16.wrappingSub(Option.unwrap(((value: number): OptionType<number> => {
 			return value === 0 ? null : value;
 		})(7), panicSite49), 1), two), 1),
-		U16.wrappingAdd(U16.div(U16.wrappingSub(Option.unwrap(((value: number): Option<number> => {
+		U16.wrappingAdd(U16.div(U16.wrappingSub(Option.unwrap(((value: number): OptionType<number> => {
 			return value === 0 ? null : value;
 		})(8), panicSite50), 1), two), 1)
 	] satisfies [bigint, bigint, number, number];
@@ -3022,7 +3022,7 @@ function quotients(): undefined {
 	const args9: [bigint, bigint, bigint, number, number | bigint] = [
 		((left: bigint, right: bigint): bigint => {
 			return U64.wrappingAdd(U64.shr(U64.bitXor(left, right), 1), U64.bitAnd(left, right));
-		})(one, Option.unwrap(((value: bigint): Option<bigint> => {
+		})(one, Option.unwrap(((value: bigint): OptionType<bigint> => {
 			return value === 0n ? null : value;
 		})(4n), panicSite51)),
 		((left: bigint, right: bigint): bigint => {
@@ -3033,12 +3033,12 @@ function quotients(): undefined {
 		})(max, one),
 		((left: number, right: number): number => {
 			return U8.wrappingAdd(U8.shr(U8.bitXor(left, right), 1), U8.bitAnd(left, right));
-		})(Option.unwrap(((value: number): Option<number> => {
+		})(Option.unwrap(((value: number): OptionType<number> => {
 			return value === 0 ? null : value;
 		})(254), panicSite52), 255),
-		Usize.wrappingAdd(Usize.div(Usize.wrappingSub(Option.unwrap(((value: number | bigint): Option<number | bigint> => {
+		Usize.wrappingAdd(Usize.div(Usize.wrappingSub(Option.unwrap(((value: number | bigint): OptionType<number | bigint> => {
 			return value === 0 ? null : value;
-		})(9), panicSite53), 1), Option.unwrap(((value: number | bigint): Option<number | bigint> => {
+		})(9), panicSite53), 1), Option.unwrap(((value: number | bigint): OptionType<number | bigint> => {
 			return value === 0 ? null : value;
 		})(4), panicSite54)), 1)
 	] satisfies [bigint, bigint, bigint, number, number | bigint];
@@ -3117,10 +3117,10 @@ function quotients(): undefined {
 	return;
 }
 function valuesOred(): undefined {
-	const four: number = Option.unwrap(((value: number): Option<number> => {
+	const four: number = Option.unwrap(((value: number): OptionType<number> => {
 		return value === 0 ? null : value;
 	})(4), panicSite55);
-	const one: number = Option.unwrap(((value: number): Option<number> => {
+	const one: number = Option.unwrap(((value: number): OptionType<number> => {
 		return value === 0 ? null : value;
 	})(1), panicSite56);
 	let v!: Arguments;
@@ -3175,15 +3175,15 @@ function valuesOred(): undefined {
 		}
 	]);
 	print(v);
-	let flags: number = Option.unwrap(((value: number): Option<number> => {
+	let flags: number = Option.unwrap(((value: number): OptionType<number> => {
 		return value === 0 ? null : value;
 	})(16), panicSite57);
-	flags = U32.bitOr(flags, Option.unwrap(((value: number): Option<number> => {
+	flags = U32.bitOr(flags, Option.unwrap(((value: number): OptionType<number> => {
 		return value === 0 ? null : value;
 	})(1), panicSite58));
 	flags = U32.bitOr(flags, 6);
 	let v2!: Arguments;
-	const args3: [number, number] = [I8.bitOr(Option.unwrap(((value: number): Option<number> => {
+	const args3: [number, number] = [I8.bitOr(Option.unwrap(((value: number): OptionType<number> => {
 		return value === 0 ? null : value;
 	})(-128), panicSite59), 1), flags] satisfies [number, number];
 	const args4: Argument[] = [Fmt.arg(args3[1], RustString.unspecialized(U32.Display).fmt), Fmt.arg(args3[0], I8.Debug.fmt)] satisfies Argument[];
@@ -3216,7 +3216,7 @@ function valuesOred(): undefined {
 	return;
 }
 function widths(): undefined {
-	const small: number = Option.unwrap(((value: number): Option<number> => {
+	const small: number = Option.unwrap(((value: number): OptionType<number> => {
 		return value === 0 ? null : value;
 	})(200), panicSite60);
 	const wide: number = U32.cast(small, "u8");
@@ -3273,14 +3273,14 @@ function widths(): undefined {
 		}
 	]);
 	print(v);
-	const big: number = Option.unwrap(((value: number): Option<number> => {
+	const big: number = Option.unwrap(((value: number): OptionType<number> => {
 		return value === 0 ? null : value;
 	})(300), panicSite61);
-	const fits: number = Option.unwrap(((value: number): Option<number> => {
+	const fits: number = Option.unwrap(((value: number): OptionType<number> => {
 		return value === 0 ? null : value;
 	})(255), panicSite62);
 	let v2!: Arguments;
-	const args3: [Result<number, TryFromIntError>, Result<number, TryFromIntError>] = [U8.tryCast(big, "u16"), U8.tryCast(fits, "u16")] satisfies [Result<number, TryFromIntError>, Result<number, TryFromIntError>];
+	const args3: [ResultType<number, TryFromIntErrorType>, ResultType<number, TryFromIntErrorType>] = [U8.tryCast(big, "u16"), U8.tryCast(fits, "u16")] satisfies [ResultType<number, TryFromIntErrorType>, ResultType<number, TryFromIntErrorType>];
 	const args4: Argument[] = [Fmt.arg(args3[0], Result.Debug(U8.Debug, TryFromIntError.Debug).fmt), Fmt.arg(args3[1], Result.Debug(U8.Debug, TryFromIntError.Debug).fmt)] satisfies Argument[];
 	v2 = Fmt.compose([
 		"",
@@ -3308,14 +3308,14 @@ function widths(): undefined {
 		debugHex: null
 	}]);
 	print(v2);
-	const negative: number = Option.unwrap(((value: number): Option<number> => {
+	const negative: number = Option.unwrap(((value: number): OptionType<number> => {
 		return value === 0 ? null : value;
 	})(-5), panicSite63);
-	const unsigned: Result<number, TryFromIntError> = U32.tryCast(negative, "i32");
+	const unsigned: ResultType<number, TryFromIntErrorType> = U32.tryCast(negative, "i32");
 	let v3!: Arguments;
-	const args5: [Result<number, TryFromIntError>, Result<number, TryFromIntError>] = [I8.tryCast(Option.unwrap(((value: bigint): Option<bigint> => {
+	const args5: [ResultType<number, TryFromIntErrorType>, ResultType<number, TryFromIntErrorType>] = [I8.tryCast(Option.unwrap(((value: bigint): OptionType<bigint> => {
 		return value === 0n ? null : value;
-	})(-128n), panicSite64), "i64"), unsigned] satisfies [Result<number, TryFromIntError>, Result<number, TryFromIntError>];
+	})(-128n), panicSite64), "i64"), unsigned] satisfies [ResultType<number, TryFromIntErrorType>, ResultType<number, TryFromIntErrorType>];
 	const args6: Argument[] = [Fmt.arg(args5[1], Result.Debug(U32.Debug, TryFromIntError.Debug).fmt), Fmt.arg(args5[0], Result.Debug(I8.Debug, TryFromIntError.Debug).fmt)] satisfies Argument[];
 	v3 = Fmt.compose([
 		"",
@@ -3343,11 +3343,11 @@ function widths(): undefined {
 		debugHex: null
 	}]);
 	print(v3);
-	let error!: TryFromIntError;
-	let patternValue: Result<number, TryFromIntError> = U8.tryCast(big, "u16");
+	let error!: TryFromIntErrorType;
+	let patternValue: ResultType<number, TryFromIntErrorType> = U8.tryCast(big, "u16");
 	if (true && !patternValue.ok && (error = patternValue.error, true)) {
 		let v4!: Arguments;
-		const args7: [TryFromIntError] = [error] satisfies [TryFromIntError];
+		const args7: [TryFromIntErrorType] = [error] satisfies [TryFromIntErrorType];
 		const args8: Argument[] = [Fmt.arg(args7[0], TryFromIntError.Display.fmt)] satisfies Argument[];
 		v4 = Fmt.compose([
 			"",
@@ -3380,7 +3380,7 @@ function widths(): undefined {
 }
 function parsed(): undefined {
 	let v!: Arguments;
-	const args: [Result<number, ParseIntError>, Result<number, ParseIntError>] = [ParseIntError.refusingZero(U8.FromStr).fromStr("42"), ParseIntError.refusingZero(U8.FromStr).fromStr("0")] satisfies [Result<number, ParseIntError>, Result<number, ParseIntError>];
+	const args: [ResultType<number, ParseIntErrorType>, ResultType<number, ParseIntErrorType>] = [ParseIntError.refusingZero(U8.FromStr).fromStr("42"), ParseIntError.refusingZero(U8.FromStr).fromStr("0")] satisfies [ResultType<number, ParseIntErrorType>, ResultType<number, ParseIntErrorType>];
 	const args2: Argument[] = [Fmt.arg(args[0], Result.Debug(U8.Debug, ParseIntError.Debug).fmt), Fmt.arg(args[1], Result.Debug(U8.Debug, ParseIntError.Debug).fmt)] satisfies Argument[];
 	v = Fmt.compose([
 		"",
@@ -3409,11 +3409,11 @@ function parsed(): undefined {
 	}]);
 	print(v);
 	let v2!: Arguments;
-	const args3: [Result<number, ParseIntError>, Result<bigint, ParseIntError>, Result<number, ParseIntError>] = [
+	const args3: [ResultType<number, ParseIntErrorType>, ResultType<bigint, ParseIntErrorType>, ResultType<number, ParseIntErrorType>] = [
 		ParseIntError.refusingZero(I32.FromStr).fromStr("+000"),
 		ParseIntError.refusingZero(I64.FromStr).fromStr("-7"),
 		ParseIntError.refusingZero(U8.FromStr).fromStr("256")
-	] satisfies [Result<number, ParseIntError>, Result<bigint, ParseIntError>, Result<number, ParseIntError>];
+	] satisfies [ResultType<number, ParseIntErrorType>, ResultType<bigint, ParseIntErrorType>, ResultType<number, ParseIntErrorType>];
 	const args4: Argument[] = [
 		Fmt.arg(args3[0], Result.Debug(I32.Debug, ParseIntError.Debug).fmt),
 		Fmt.arg(args3[1], Result.Debug(I64.Debug, ParseIntError.Debug).fmt),
@@ -3461,11 +3461,11 @@ function parsed(): undefined {
 	]);
 	print(v2);
 	let v3!: Arguments;
-	const args5: [Result<number, ParseIntError>, Result<number, ParseIntError>, Result<number, ParseIntError>] = [
+	const args5: [ResultType<number, ParseIntErrorType>, ResultType<number, ParseIntErrorType>, ResultType<number, ParseIntErrorType>] = [
 		ParseIntError.refusingZero(U16.FromStr).fromStr(""),
 		ParseIntError.refusingZero(U32.FromStr).fromStr("-0"),
 		ParseIntError.refusingZero(I8.FromStr).fromStr("-0")
-	] satisfies [Result<number, ParseIntError>, Result<number, ParseIntError>, Result<number, ParseIntError>];
+	] satisfies [ResultType<number, ParseIntErrorType>, ResultType<number, ParseIntErrorType>, ResultType<number, ParseIntErrorType>];
 	const args6: Argument[] = [
 		Fmt.arg(args5[0], Result.Debug(U16.Debug, ParseIntError.Debug).fmt),
 		Fmt.arg(args5[1], Result.Debug(U32.Debug, ParseIntError.Debug).fmt),
@@ -3512,11 +3512,11 @@ function parsed(): undefined {
 		}
 	]);
 	print(v3);
-	let error!: ParseIntError;
-	let patternValue: Result<bigint, ParseIntError> = ParseIntError.refusingZero(U64.FromStr).fromStr("0");
+	let error!: ParseIntErrorType;
+	let patternValue: ResultType<bigint, ParseIntErrorType> = ParseIntError.refusingZero(U64.FromStr).fromStr("0");
 	if (true && !patternValue.ok && (error = patternValue.error, true)) {
 		let v4!: Arguments;
-		const args7: [ParseIntError] = [error] satisfies [ParseIntError];
+		const args7: [ParseIntErrorType] = [error] satisfies [ParseIntErrorType];
 		const args8: Argument[] = [Fmt.arg(args7[0], ParseIntError.Display.fmt)] satisfies Argument[];
 		v4 = Fmt.compose([
 			"",
@@ -3546,7 +3546,7 @@ function parsed(): undefined {
 		print(v4);
 	}
 	let v5!: Arguments;
-	const args9: [Result<number, ParseIntError>] = [ParseIntError.refusingZero(U32.FromStr).fromStr("17")] satisfies [Result<number, ParseIntError>];
+	const args9: [ResultType<number, ParseIntErrorType>] = [ParseIntError.refusingZero(U32.FromStr).fromStr("17")] satisfies [ResultType<number, ParseIntErrorType>];
 	const args10: Argument[] = [Fmt.arg(args9[0], Result.Debug(U32.Debug, ParseIntError.Debug).fmt)] satisfies Argument[];
 	v5 = Fmt.compose(["", "\n"], args10, [{
 		arg: 0,
@@ -3560,11 +3560,11 @@ function parsed(): undefined {
 		debugHex: null
 	}]);
 	print(v5);
-	const read: Result<number[], ParseIntError> = Iter.collectResultVec(Iter.map(Vec.iter([
+	const read: ResultType<number[], ParseIntErrorType> = Iter.collectResultVec(Iter.map(Vec.iter([
 		"3",
 		"1",
 		"0"
-	] satisfies string[]), (text: string): Result<number, ParseIntError> => {
+	] satisfies string[]), (text: string): ResultType<number, ParseIntErrorType> => {
 		return ParseIntError.refusingZero(U16.FromStr).fromStr(text);
 	}), void 0, {
 		size: 2,
@@ -3582,7 +3582,7 @@ function parsed(): undefined {
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v6!: Arguments;
-	const args11: [Result<number[], ParseIntError>] = [read] satisfies [Result<number[], ParseIntError>];
+	const args11: [ResultType<number[], ParseIntErrorType>] = [read] satisfies [ResultType<number[], ParseIntErrorType>];
 	const args12: Argument[] = [Fmt.arg(args11[0], Result.Debug(Vec.Debug(U16.Debug), ParseIntError.Debug).fmt)] satisfies Argument[];
 	v6 = Fmt.compose(["", "\n"], args12, [{
 		arg: 0,
@@ -3599,11 +3599,11 @@ function parsed(): undefined {
 	return;
 }
 function handed(): undefined {
-	const small: number = Option.unwrap(((value: number): Option<number> => {
+	const small: number = Option.unwrap(((value: number): OptionType<number> => {
 		return value === 0 ? null : value;
 	})(200), panicSite65);
 	let v!: Arguments;
-	const args: [RustString, RustString, RustString] = [
+	const args: [RustStringType, RustStringType, RustStringType] = [
 		convertedBy<number>(small, { from: (value: number) => {
 			return value;
 		} }, U8.Display),
@@ -3613,7 +3613,7 @@ function handed(): undefined {
 		convertedBy<number>(small, { from: (value: number) => {
 			return I16.cast(value, "u8");
 		} }, RustString.unspecialized(I16.Display))
-	] satisfies [RustString, RustString, RustString];
+	] satisfies [RustStringType, RustStringType, RustStringType];
 	const args2: Argument[] = [
 		Fmt.arg(args[0], RustString.Display.fmt),
 		Fmt.arg(args[1], RustString.Display.fmt),
@@ -3661,11 +3661,11 @@ function handed(): undefined {
 	]);
 	print(v);
 	let v2!: Arguments;
-	const args3: [number, number] = [intoWide<number>(Option.unwrap(((value: number): Option<number> => {
+	const args3: [number, number] = [intoWide<number>(Option.unwrap(((value: number): OptionType<number> => {
 		return value === 0 ? null : value;
-	})(7e4), panicSite66), { into: (value: number, at?: Location) => {
+	})(7e4), panicSite66), { into: (value: number, at?: LocationType) => {
 		return value;
-	} }), intoWide<number>(9, { into: (value: number, at?: Location) => {
+	} }), intoWide<number>(9, { into: (value: number, at?: LocationType) => {
 		return value;
 	} })] satisfies [number, number];
 	const args4: Argument[] = [Fmt.arg(args3[0], U32.Display.fmt), Fmt.arg(args3[1], U32.Display.fmt)] satisfies Argument[];
@@ -3696,21 +3696,21 @@ function handed(): undefined {
 	}]);
 	print(v2);
 	let v3!: Arguments;
-	const args5: [RustString, RustString, RustString] = [
+	const args5: [RustStringType, RustStringType, RustStringType] = [
 		checkedBy(0, { tryFrom: (value: number) => {
-			return ((value: number): Result<number, TryFromIntError> => {
+			return ((value: number): ResultType<number, TryFromIntErrorType> => {
 				return value === 0 ? err(TryFromIntError.zero()) : ok(value);
 			})(value);
 		} }, U16.Debug, TryFromIntError.Debug),
 		checkedBy(9, { tryFrom: (value: number) => {
-			return ((value: number): Result<number, TryFromIntError> => {
+			return ((value: number): ResultType<number, TryFromIntErrorType> => {
 				return value === 0 ? err(TryFromIntError.zero()) : ok(value);
 			})(value);
 		} }, U16.Debug, TryFromIntError.Debug),
 		checkedBy(300, { tryFrom: (value: number) => {
 			return U8.tryCast(value, "u16");
 		} }, U8.Debug, TryFromIntError.Debug)
-	] satisfies [RustString, RustString, RustString];
+	] satisfies [RustStringType, RustStringType, RustStringType];
 	const args6: Argument[] = [
 		Fmt.arg(args5[0], RustString.Display.fmt),
 		Fmt.arg(args5[1], RustString.Display.fmt),
@@ -3758,15 +3758,15 @@ function handed(): undefined {
 	]);
 	print(v3);
 	let v4!: Arguments;
-	const args7: [RustString, RustString] = [narrowedBy(Option.unwrap(((value: number): Option<number> => {
+	const args7: [RustStringType, RustStringType] = [narrowedBy(Option.unwrap(((value: number): OptionType<number> => {
 		return value === 0 ? null : value;
 	})(256), panicSite67), { tryFrom: (value: number) => {
 		return U8.tryCast(value, "u32");
-	} }, U8.Debug, TryFromIntError.Debug), narrowedBy(Option.unwrap(((value: number): Option<number> => {
+	} }, U8.Debug, TryFromIntError.Debug), narrowedBy(Option.unwrap(((value: number): OptionType<number> => {
 		return value === 0 ? null : value;
 	})(65535), panicSite68), { tryFrom: (value: number) => {
 		return U16.tryCast(value, "u32");
-	} }, U16.Debug, TryFromIntError.Debug)] satisfies [RustString, RustString];
+	} }, U16.Debug, TryFromIntError.Debug)] satisfies [RustStringType, RustStringType];
 	const args8: Argument[] = [Fmt.arg(args7[0], RustString.Display.fmt), Fmt.arg(args7[1], RustString.Display.fmt)] satisfies Argument[];
 	v4 = Fmt.compose([
 		"",
@@ -3795,11 +3795,11 @@ function handed(): undefined {
 	}]);
 	print(v4);
 	let v5!: Arguments;
-	const args9: [Option<number>, Option<number>, Option<bigint>] = [
+	const args9: [OptionType<number>, OptionType<number>, OptionType<bigint>] = [
 		parsedBy("12", ParseIntError.refusingZero(U8.FromStr)),
 		parsedBy("0", ParseIntError.refusingZero(U8.FromStr)),
 		parsedBy("-9", ParseIntError.refusingZero(I64.FromStr))
-	] satisfies [Option<number>, Option<number>, Option<bigint>];
+	] satisfies [OptionType<number>, OptionType<number>, OptionType<bigint>];
 	const args10: Argument[] = [
 		Fmt.arg(args9[0], Option.Debug(U8.Debug).fmt),
 		Fmt.arg(args9[1], Option.Debug(U8.Debug).fmt),
@@ -3865,7 +3865,7 @@ function values(): undefined {
 	return;
 }
 export function panicCaseUnwrapZero(): undefined {
-	const made2: number = Option.unwrap(((value: number): Option<number> => {
+	const made2: number = Option.unwrap(((value: number): OptionType<number> => {
 		return value === 0 ? null : value;
 	})(0), panicSite69);
 	let v!: Arguments;
@@ -3943,7 +3943,7 @@ export function panicCaseParseZero(): undefined {
 	return;
 }
 export function panicCaseNarrowedPastMax(): undefined {
-	const wide: number = Option.unwrap(((value: number): Option<number> => {
+	const wide: number = Option.unwrap(((value: number): OptionType<number> => {
 		return value === 0 ? null : value;
 	})(256), panicSite71);
 	const narrow: number = Result.unwrap(U8.tryCast(wide, "u16"), TryFromIntError.Debug, panicSite72);
@@ -3968,10 +3968,10 @@ export function main(): undefined {
 	values();
 	return;
 }
-export const impl0 = { fmt: (arg0: Ticket, arg1: Formatter) => {
+export const impl0 = { fmt: (arg0: Ticket, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt(arg0, arg1);
 } };
-export const impl2 = { clone: (arg0: Ticket, _at?: Location) => {
+export const impl2 = { clone: (arg0: Ticket, _at?: LocationType): Ticket => {
 	return clone(arg0);
 } };
 export const impl3 = { clone: (value: Ticket): Ticket => {
@@ -3981,15 +3981,15 @@ export const impl3 = { clone: (value: Ticket): Ticket => {
 		seat: copy.seat
 	} satisfies Ticket;
 } };
-export const impl5 = { eq: (arg0: Ticket, arg1: Ticket, _at?: Location) => {
+export const impl5 = { eq: (arg0: Ticket, arg1: Ticket, _at?: LocationType): boolean => {
 	return eq(arg0, arg1);
 } };
-export const impl7 = { partialCmp: (arg0: Ticket, arg1: Ticket, _at?: Location) => {
+export const impl7 = { partialCmp: (arg0: Ticket, arg1: Ticket, _at?: LocationType): OptionType<OrderingType> => {
 	return partialCmp(arg0, arg1);
 } };
-export const impl8 = { cmp: (arg0: Ticket, arg1: Ticket) => {
+export const impl8 = { cmp: (arg0: Ticket, arg1: Ticket): OrderingType => {
 	return cmp(arg0, arg1);
 } };
-export const impl9 = { hash: <__H>(arg0: Ticket, arg1: Hasher, drop0?: (value: Hasher) => void): undefined => {
+export const impl9 = { hash: <__H>(arg0: Ticket, arg1: HasherType, drop0?: (value: HasherType) => void): undefined => {
 	return hash(arg0, arg1, drop0);
 } };

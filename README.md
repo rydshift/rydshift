@@ -47,7 +47,7 @@ compiles to TypeScript (excerpt):
 
 ```typescript
 import { U32, F64, Str, Fmt, format, ok, err, panicLiteral, Result, RefRecord, Location } from "@rydshift/mirror";
-import type { Arguments, Argument, ParseIntError, Formatter, FmtError } from "@rydshift/mirror";
+import type { ResultType, Arguments, Argument, ParseIntErrorType, FormatterType, FmtErrorType } from "@rydshift/mirror";
 const panicSite0 = Location.at("src/shapes.rs", 18, 8);
 export type Shape = {
 	readonly tag: "Circle";
@@ -66,8 +66,8 @@ export const Shape = { area: function(self: Shape): number {
 	}
 	// ...
 } };
-export function parseSide(input: string): Result<number, string> {
-	const try_: Result<number, string> = Result.mapErr(U32.fromStr(Str.trim(input)), (_: ParseIntError): string => {
+export function parseSide(input: string): ResultType<number, string> {
+	const try_: ResultType<number, string> = Result.mapErr(U32.fromStr(Str.trim(input)), (_: ParseIntErrorType): string => {
 		// ... format!("bad side: {input:?}")
 	});
 	if (!try_.ok) {
@@ -176,8 +176,8 @@ cargo rydshift install rydshift_typescript   # a back end: rydshift_typescript o
 ```
 
 The launcher installs the nightly the driver is built against, with rustup, and the driver itself
-the first time a build needs them. Generated TypeScript imports the runtime from npm
-(`npm install @rydshift/mirror`). Rust that calls the browser or Apple's frameworks depends on the
+the first time a build needs them. Generated TypeScript imports the runtime from JSR
+(`deno add jsr:@rydshift/mirror`). Rust that calls the browser or Apple's frameworks depends on the
 `rydshift` crate, with a feature per platform.
 
 ```bash

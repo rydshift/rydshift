@@ -1,4 +1,4 @@
-import type { Formatter } from "../fmt/fmt.ts";
+import type { FmtResult, Formatter } from "../fmt/fmt.ts";
 import type {
   Clone,
   Debug,
@@ -11,10 +11,11 @@ import type {
   PartialOrd,
 } from "../lang/traits.ts";
 import type { Hasher } from "../hash/hash.ts";
-import type { Result } from "../result/index.ts";
+import type { Result } from "../result/result.ts";
 import { pad as padFormatter, writeStrFormatter } from "../fmt/fmt.ts";
 import { writeU8 as writeU8Hasher } from "../hash/hash.ts";
 import { from as rustStringFrom } from "../string/basics.ts";
+import type { RustString } from "../string/rust-string.ts";
 
 export class ParseBoolError extends Error {
   constructor() {
@@ -33,9 +34,9 @@ export const DebugParseBoolError: Debug<ParseBoolError> = {
 };
 
 const display = {
-  fmt: (value: boolean, formatter: Formatter) =>
+  fmt: (value: boolean, formatter: Formatter): FmtResult =>
     padFormatter(formatter, value ? "true" : "false"),
-  specToString: (value: boolean) => rustStringFrom(value ? "true" : "false"),
+  specToString: (value: boolean): RustString => rustStringFrom(value ? "true" : "false"),
 };
 
 export function fromStr(value: string): Result<boolean, ParseBoolError> {
@@ -69,7 +70,7 @@ export const OrdBool = {
   } satisfies Ord<boolean>;
 
 export const HashBool = {
-    hash: (value: boolean, state: Hasher) => writeU8Hasher(state, value ? 1 : 0),
+    hash: (value: boolean, state: Hasher): undefined => writeU8Hasher(state, value ? 1 : 0),
     primitiveKey: true,
   } satisfies Hash<boolean> & { primitiveKey: true };
 

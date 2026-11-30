@@ -1,7 +1,7 @@
 import type { Formatter } from "../fmt/fmt.ts";
 import type { Hasher } from "../hash/hash.ts";
-import type { Ordering } from "../cmp/index.ts";
-import type { Result } from "../result/index.ts";
+import type { Ordering } from "../cmp/cmp.ts";
+import type { Result } from "../result/result.ts";
 import type { Location } from "./location.ts";
 import type { RustString } from "../string/rust-string.ts";
 import type { Ref } from "./ref.ts";
@@ -33,6 +33,8 @@ export interface Ord<T> {
 export interface Hash<T> {
   hash(value: T, state: Hasher): undefined;
   hashSlice?(values: readonly T[], state: Hasher): undefined;
+  /** Whether a JavaScript `Map` tells the type's values apart as Rust's equality does. */
+  readonly primitiveKey?: boolean;
 }
 export interface Clone<T> {
   clone(value: T, at?: Location): T;

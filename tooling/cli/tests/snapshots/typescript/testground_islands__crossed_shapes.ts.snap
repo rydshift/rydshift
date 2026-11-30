@@ -3,7 +3,7 @@ source: tooling/cli/tests/generated.rs
 ---
 import "./testground_islands.std-locations.ts";
 import { I16, I32, I64, I128, Isize, U8, U16, U32, U128, Bool, Char, Str, Fmt, print, Island, Vec, some, ok, err, Option, Result, Tuple, Unit, Discriminant, Location } from "@rydshift/mirror";
-import type { Arguments, Argument, SliceMut } from "@rydshift/mirror";
+import type { OptionType, ResultType, Arguments, Argument, SliceMut } from "@rydshift/mirror";
 import { island } from "./testground_islands.island.ts";
 const panicSite0 = Location.at("tooling/testground/islands/src/crossed_shapes.rs", 187, 8);
 const panicSite1 = Location.at("tooling/testground/islands/src/crossed_shapes.rs", 204, 29);
@@ -386,7 +386,7 @@ function widened(value: bigint): [bigint, bigint] {
 	Island.finish(answer);
 	return value2;
 }
-function half(value: number): Option<number> {
+function half(value: number): OptionType<number> {
 	const call = Island.begin();
 	Island.u32.encode(call, value);
 	const answer = Island.send(island, "rydshift:lib:testground_islands:island:115", call);
@@ -394,7 +394,7 @@ function half(value: number): Option<number> {
 	Island.finish(answer);
 	return value2;
 }
-function orZero(value: Option<number>): number {
+function orZero(value: OptionType<number>): number {
 	const call = Island.begin();
 	Island.option(Island.u32).encode(call, value);
 	const answer = Island.send(island, "rydshift:lib:testground_islands:island:116", call);
@@ -402,7 +402,7 @@ function orZero(value: Option<number>): number {
 	Island.finish(answer);
 	return value2;
 }
-function named(value: Option<string>): string {
+function named(value: OptionType<string>): string {
 	const call = Island.begin();
 	Island.option(Island.text).encode(call, value);
 	const answer = Island.send(island, "rydshift:lib:testground_islands:island:117", call);
@@ -410,7 +410,7 @@ function named(value: Option<string>): string {
 	Island.finish(answer);
 	return value2;
 }
-function firstLetter(text: string): Option<string> {
+function firstLetter(text: string): OptionType<string> {
 	const call = Island.begin();
 	Island.text.encode(call, text);
 	const answer = Island.send(island, "rydshift:lib:testground_islands:island:118", call);
@@ -418,7 +418,7 @@ function firstLetter(text: string): Option<string> {
 	Island.finish(answer);
 	return value;
 }
-function deeper(value: Option<Option<boolean>>): Option<Option<boolean>> {
+function deeper(value: OptionType<OptionType<boolean>>): OptionType<OptionType<boolean>> {
 	const call = Island.begin();
 	Island.option(Island.option(Island.bool)).encode(call, value);
 	const answer = Island.send(island, "rydshift:lib:testground_islands:island:119", call);
@@ -426,7 +426,7 @@ function deeper(value: Option<Option<boolean>>): Option<Option<boolean>> {
 	Island.finish(answer);
 	return value2;
 }
-function ofNothing(present: boolean): Option<undefined> {
+function ofNothing(present: boolean): OptionType<undefined> {
 	const call = Island.begin();
 	Island.bool.encode(call, present);
 	const answer = Island.send(island, "rydshift:lib:testground_islands:island:120", call);
@@ -434,7 +434,7 @@ function ofNothing(present: boolean): Option<undefined> {
 	Island.finish(answer);
 	return value;
 }
-function longest(words: Option<string>[]): Option<string> {
+function longest(words: OptionType<string>[]): OptionType<string> {
 	const call = Island.begin();
 	Island.ownedVec(Island.option(Island.string)).encode(call, words);
 	const answer = Island.send(island, "rydshift:lib:testground_islands:island:121", call);
@@ -442,7 +442,7 @@ function longest(words: Option<string>[]): Option<string> {
 	Island.finish(answer);
 	return value;
 }
-function found(numbers: number[] | SliceMut<number>, wanted: number): Option<[number, number]> {
+function found(numbers: number[] | SliceMut<number>, wanted: number): OptionType<[number, number]> {
 	const call = Island.begin();
 	Island.vec(Island.u8).encode(call, numbers);
 	Island.u8.encode(call, wanted);
@@ -459,7 +459,7 @@ function found(numbers: number[] | SliceMut<number>, wanted: number): Option<[nu
 	Island.finish(answer);
 	return value;
 }
-function parsed(text: string): Result<number, string> {
+function parsed(text: string): ResultType<number, string> {
 	const call = Island.begin();
 	Island.text.encode(call, text);
 	const answer = Island.send(island, "rydshift:lib:testground_islands:island:123", call);
@@ -467,7 +467,7 @@ function parsed(text: string): Result<number, string> {
 	Island.finish(answer);
 	return value;
 }
-function checked(value: number): Result<undefined, number> {
+function checked(value: number): ResultType<undefined, number> {
 	const call = Island.begin();
 	Island.u8.encode(call, value);
 	const answer = Island.send(island, "rydshift:lib:testground_islands:island:124", call);
@@ -475,7 +475,7 @@ function checked(value: number): Result<undefined, number> {
 	Island.finish(answer);
 	return value2;
 }
-function both(value: Result<Option<number>, Option<string>>): Result<Option<string>, Option<number>> {
+function both(value: ResultType<OptionType<number>, OptionType<string>>): ResultType<OptionType<string>, OptionType<number>> {
 	const call = Island.begin();
 	Island.result(Island.option(Island.u8), Island.option(Island.string)).encode(call, value);
 	const answer = Island.send(island, "rydshift:lib:testground_islands:island:125", call);
@@ -483,7 +483,7 @@ function both(value: Result<Option<number>, Option<string>>): Result<Option<stri
 	Island.finish(answer);
 	return value2;
 }
-function each(texts: string[] | SliceMut<string>): Result<number, string>[] {
+function each(texts: string[] | SliceMut<string>): ResultType<number, string>[] {
 	const call = Island.begin();
 	Island.vec(Island.string).encode(call, texts);
 	const answer = Island.send(island, "rydshift:lib:testground_islands:island:126", call);
@@ -491,7 +491,7 @@ function each(texts: string[] | SliceMut<string>): Result<number, string>[] {
 	Island.finish(answer);
 	return value;
 }
-function summed(texts: string[]): Result<number, [number, string]> {
+function summed(texts: string[]): ResultType<number, [number, string]> {
 	const call = Island.begin();
 	Island.ownedVec(Island.string).encode(call, texts);
 	const answer = Island.send(island, "rydshift:lib:testground_islands:island:127", call);
@@ -507,8 +507,8 @@ function summed(texts: string[]): Result<number, [number, string]> {
 	Island.finish(answer);
 	return value;
 }
-function doubled(text: string): Result<number, string> {
-	const try_: Result<number, string> = parsed(text);
+function doubled(text: string): ResultType<number, string> {
+	const try_: ResultType<number, string> = parsed(text);
 	if (!try_.ok) {
 		return err(try_.error);
 	}
@@ -872,7 +872,7 @@ function tuples(): undefined {
 }
 function options(): undefined {
 	let v!: Arguments;
-	const args: [Option<number>, Option<number>, number, number, string, string, Option<string>, Option<string>] = [
+	const args: [OptionType<number>, OptionType<number>, number, number, string, string, OptionType<string>, OptionType<string>] = [
 		half(10),
 		half(7),
 		orZero(some(5)),
@@ -881,7 +881,7 @@ function options(): undefined {
 		named(null),
 		firstLetter("été"),
 		firstLetter("")
-	] satisfies [Option<number>, Option<number>, number, number, string, string, Option<string>, Option<string>];
+	] satisfies [OptionType<number>, OptionType<number>, number, number, string, string, OptionType<string>, OptionType<string>];
 	const args2: Argument[] = [
 		Fmt.arg(args[0], Option.Debug(U32.Debug).fmt),
 		Fmt.arg(args[1], Option.Debug(U32.Debug).fmt),
@@ -994,16 +994,16 @@ function options(): undefined {
 	]);
 	print(v);
 	let v2!: Arguments;
-	const args3: [Option<Option<boolean>>[], Option<undefined>, Option<undefined>] = [
+	const args3: [OptionType<OptionType<boolean>>[], OptionType<undefined>, OptionType<undefined>] = [
 		Vec.map([
 			null,
 			some(null),
 			some(some(true)),
 			some(some(false))
-		] satisfies Option<Option<boolean>>[], deeper),
+		] satisfies OptionType<OptionType<boolean>>[], deeper),
 		ofNothing(true),
 		ofNothing(false)
-	] satisfies [Option<Option<boolean>>[], Option<undefined>, Option<undefined>];
+	] satisfies [OptionType<OptionType<boolean>>[], OptionType<undefined>, OptionType<undefined>];
 	const args4: Argument[] = [
 		Fmt.arg(args3[0], Vec.Debug(Option.Debug(Option.Debug(Bool.Debug))).fmt),
 		Fmt.arg(args3[1], Option.Debug(Unit.Debug).fmt),
@@ -1051,12 +1051,12 @@ function options(): undefined {
 	]);
 	print(v2);
 	let v3!: Arguments;
-	const args5: [Option<string>, Option<string>, Option<[number, number]>, Option<[number, number]>] = [
+	const args5: [OptionType<string>, OptionType<string>, OptionType<[number, number]>, OptionType<[number, number]>] = [
 		longest(Vec.made([
 			some("ab"),
 			null,
 			some("abcd")
-		] satisfies Option<string>[], {
+		] satisfies OptionType<string>[], {
 			size: 24,
 			align: 8,
 			niche: {
@@ -1077,7 +1077,7 @@ function options(): undefined {
 				value: 1
 			}], Isize.Debug, Isize.Hash)
 		})),
-		longest(Vec.made([null, null] satisfies Option<string>[], {
+		longest(Vec.made([null, null] satisfies OptionType<string>[], {
 			size: 24,
 			align: 8,
 			niche: {
@@ -1106,7 +1106,7 @@ function options(): undefined {
 			5
 		] satisfies number[], 4),
 		found([3, 1] satisfies number[], 9)
-	] satisfies [Option<string>, Option<string>, Option<[number, number]>, Option<[number, number]>];
+	] satisfies [OptionType<string>, OptionType<string>, OptionType<[number, number]>, OptionType<[number, number]>];
 	const args6: Argument[] = [
 		Fmt.arg(args5[0], Option.Debug(Str.Debug).fmt),
 		Fmt.arg(args5[1], Option.Debug(Str.Debug).fmt),
@@ -1167,13 +1167,13 @@ function options(): undefined {
 	]);
 	print(v3);
 	let v4!: Arguments;
-	const args7: [Result<number, string>, Result<number, string>, Result<number, string>, Result<undefined, number>, Result<undefined, number>] = [
+	const args7: [ResultType<number, string>, ResultType<number, string>, ResultType<number, string>, ResultType<undefined, number>, ResultType<undefined, number>] = [
 		parsed("42"),
 		parsed("-7"),
 		parsed("4x"),
 		checked(99),
 		checked(130)
-	] satisfies [Result<number, string>, Result<number, string>, Result<number, string>, Result<undefined, number>, Result<undefined, number>];
+	] satisfies [ResultType<number, string>, ResultType<number, string>, ResultType<number, string>, ResultType<undefined, number>, ResultType<undefined, number>];
 	const args8: Argument[] = [
 		Fmt.arg(args7[0], Result.Debug(I32.Debug, Str.Debug).fmt),
 		Fmt.arg(args7[1], Result.Debug(I32.Debug, Str.Debug).fmt),
@@ -1247,12 +1247,12 @@ function options(): undefined {
 	]);
 	print(v4);
 	let v5!: Arguments;
-	const args9: [Result<Option<string>, Option<number>>, Result<Option<string>, Option<number>>, Result<Option<string>, Option<number>>, Result<Option<string>, Option<number>>] = [
+	const args9: [ResultType<OptionType<string>, OptionType<number>>, ResultType<OptionType<string>, OptionType<number>>, ResultType<OptionType<string>, OptionType<number>>, ResultType<OptionType<string>, OptionType<number>>] = [
 		both(ok(some(1))),
 		both(ok(null)),
 		both(err(some("why"))),
 		both(err(null))
-	] satisfies [Result<Option<string>, Option<number>>, Result<Option<string>, Option<number>>, Result<Option<string>, Option<number>>, Result<Option<string>, Option<number>>];
+	] satisfies [ResultType<OptionType<string>, OptionType<number>>, ResultType<OptionType<string>, OptionType<number>>, ResultType<OptionType<string>, OptionType<number>>, ResultType<OptionType<string>, OptionType<number>>];
 	const args10: Argument[] = [
 		Fmt.arg(args9[0], Result.Debug(Option.Debug(Str.Debug), Option.Debug(U8.Debug)).fmt),
 		Fmt.arg(args9[1], Result.Debug(Option.Debug(Str.Debug), Option.Debug(U8.Debug)).fmt),
@@ -1313,7 +1313,7 @@ function options(): undefined {
 	]);
 	print(v5);
 	let v6!: Arguments;
-	const args11: [Result<number, string>[], Result<number, [number, string]>] = [each([
+	const args11: [ResultType<number, string>[], ResultType<number, [number, string]>] = [each([
 		"7",
 		"seven",
 		"70000"
@@ -1335,7 +1335,7 @@ function options(): undefined {
 		name: "alloc::string::String",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	}))] satisfies [Result<number, string>[], Result<number, [number, string]>];
+	}))] satisfies [ResultType<number, string>[], ResultType<number, [number, string]>];
 	const args12: Argument[] = [Fmt.arg(args11[0], Vec.Debug(Result.Debug(U16.Debug, Str.Debug)).fmt), Fmt.arg(args11[1], Result.Debug(U32.Debug, Tuple.Debug<[number, string]>([U32.Debug, Str.Debug])).fmt)] satisfies Argument[];
 	v6 = Fmt.compose([
 		"",
@@ -1364,7 +1364,7 @@ function options(): undefined {
 	}]);
 	print(v6);
 	let v7!: Arguments;
-	const args13: [Result<number, [number, string]>, Result<number, string>, Result<number, string>] = [
+	const args13: [ResultType<number, [number, string]>, ResultType<number, string>, ResultType<number, string>] = [
 		summed(Vec.made(["1", "2"] satisfies string[], {
 			size: 24,
 			align: 8,
@@ -1382,7 +1382,7 @@ function options(): undefined {
 		})),
 		doubled("21"),
 		doubled("x")
-	] satisfies [Result<number, [number, string]>, Result<number, string>, Result<number, string>];
+	] satisfies [ResultType<number, [number, string]>, ResultType<number, string>, ResultType<number, string>];
 	const args14: Argument[] = [
 		Fmt.arg(args13[0], Result.Debug(U32.Debug, Tuple.Debug<[number, string]>([U32.Debug, Str.Debug])).fmt),
 		Fmt.arg(args13[1], Result.Debug(I32.Debug, Str.Debug).fmt),
@@ -1430,7 +1430,7 @@ function options(): undefined {
 	]);
 	print(v7);
 	let value!: number;
-	let patternValue: Option<number> = half(84);
+	let patternValue: OptionType<number> = half(84);
 	if (true && patternValue !== null && (value = patternValue, true)) {
 		let v8!: Arguments;
 		const args15: [number] = [value] satisfies [number];

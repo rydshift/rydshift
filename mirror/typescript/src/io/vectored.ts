@@ -11,7 +11,7 @@ import {
 	IO_SLICE_ADVANCE,
 	IO_SLICE_MUT_ADVANCE,
 } from "../lang/std-locations.ts";
-import type { Result } from "../result/index.ts";
+import type { Result } from "../result/result.ts";
 import { err } from "../result/result.ts";
 import { arrayOf, length, type MutSlice, set, type Slice, slice, sliceMut } from "../vec/indexing.ts";
 import { type IoError, kind, writeAllEof } from "./error.ts";

@@ -1,7 +1,7 @@
 // Queries through `Borrow`: the query's own hash and equality find a stored key borrowed as it.
 
 import type { Hash, PartialEq } from "../../lang/traits.ts";
-import type { Option } from "../../option/index.ts";
+import type { Option } from "../../option/option.ts";
 import { some, unwrapSome } from "../../option/option.ts";
 import type { Ref } from "../../lang/ref.ts";
 import { type BuildHasher, hashOne } from "../../hash/build.ts";

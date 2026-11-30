@@ -1,6 +1,6 @@
-import type { Option } from "../option/index.ts";
+import type { Option } from "../option/option.ts";
 import { some, unwrapSome } from "../option/option.ts";
-import type { Result } from "../result/index.ts";
+import type { Result } from "../result/result.ts";
 import { err, ok } from "../result/result.ts";
 import type { Hash, PartialEq } from "../lang/traits.ts";
 import type { RustLayout } from "../slice/sort/rust-layout.ts";

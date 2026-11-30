@@ -1,9 +1,9 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
 import { I32, U8, U32, Usize, IntegerCrossing, Bool, Char, Str, RustString, Fmt, Formatter, print, Vec, some, ok, err, unwrapSome, panicArguments, panicLiteral, Option, Result, Tuple, ref, RefRecord, RangeFull, Discriminant, Iter, Location } from "@rydshift/mirror";
-import type { Arguments, Argument, Ref, SliceMut, FmtError } from "@rydshift/mirror";
+import type { OptionType, ResultType, Arguments, Argument, Ref, FormatterType, SliceMut, FmtErrorType, RustStringType, LocationType } from "@rydshift/mirror";
 const stdSite0 = Location.librarySite("library/core/src/clone/uninit.rs", 20, 33);
 const panicSite0 = Location.at("tooling/testground/src/matching.rs", 51, 25);
 const panicSite1 = Location.at("tooling/testground/src/matching.rs", 83, 34);
@@ -40,7 +40,7 @@ type Shape = {
 	height: number;
 } | {
 	readonly tag: "Named";
-	0: RustString;
+	0: RustStringType;
 };
 export function clone(self: Shape): Shape {
 	let matched: boolean = false;
@@ -66,7 +66,7 @@ export function clone(self: Shape): Shape {
 			height: I32.Clone.clone(__self1)
 		} satisfies Shape) as Shape;
 	}
-	let __self0_3!: RustString;
+	let __self0_3!: RustStringType;
 	if (!matched && true && self.tag === "Named" && (__self0_3 = self[0], true)) {
 		matched = true;
 		return ({
@@ -76,7 +76,7 @@ export function clone(self: Shape): Shape {
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-export function fmt(self: Shape, f: Formatter): Result<undefined, FmtError> {
+export function fmt(self: Shape, f: FormatterType): ResultType<undefined, FmtErrorType> {
 	let matched: boolean = false;
 	if (!matched && true && self.tag === "Empty") {
 		matched = true;
@@ -93,7 +93,7 @@ export function fmt(self: Shape, f: Formatter): Result<undefined, FmtError> {
 		matched = true;
 		return Fmt.debugStructFieldsFinish(f, "Rect", ["width", "height"], [__self0_2, __self1], [I32.Debug, I32.Debug]);
 	}
-	let __self0_3!: RustString;
+	let __self0_3!: RustStringType;
 	if (!matched && true && self.tag === "Named" && (__self0_3 = self[0], true)) {
 		matched = true;
 		return Fmt.debugTupleFieldsFinish(f, "Named", [__self0_3], [RustString.Debug]);
@@ -112,8 +112,8 @@ export function eq(self: Shape, other: Shape): boolean {
 	let __self1!: number;
 	let __arg10_2!: number;
 	let __arg11!: number;
-	let __self0_3!: RustString;
-	let __arg10_3!: RustString;
+	let __self0_3!: RustStringType;
+	let __arg10_3!: RustStringType;
 	if (b) {
 		let patternValue: [Shape, Shape] = [self, other] satisfies [Shape, Shape];
 		let matched: boolean = false;
@@ -169,13 +169,13 @@ type Point = {
 	y: number;
 };
 type User = {
-	name: RustString;
+	name: RustStringType;
 	age: number;
-	email: Option<RustString>;
+	email: OptionType<RustStringType>;
 };
 type Envelope = {
 	id: number;
-	payload: Option<Result<Shape, RustString>>;
+	payload: OptionType<ResultType<Shape, RustStringType>>;
 };
 type Expr = {
 	readonly tag: "Number";
@@ -242,7 +242,7 @@ export function clone2(self: Expr): Expr {
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-export function fmt2(self: Expr, f: Formatter): Result<undefined, FmtError> {
+export function fmt2(self: Expr, f: FormatterType): ResultType<undefined, FmtErrorType> {
 	let matched: boolean = false;
 	let __self0!: number;
 	if (!matched && true && self.tag === "Number" && (__self0 = self[0], true)) {
@@ -492,7 +492,7 @@ function area(shape: Shape): number {
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-function place(point: Point): RustString {
+function place(point: Point): RustStringType {
 	let matched: boolean = false;
 	if (!matched && true && point.x === 0 && point.y === 0) {
 		matched = true;
@@ -501,7 +501,7 @@ function place(point: Point): RustString {
 	let y!: number;
 	if (!matched && true && point.x === 0 && (y = point.y, true)) {
 		matched = true;
-		let v!: RustString;
+		let v!: RustStringType;
 		let v2!: Arguments;
 		const args: [number] = [y] satisfies [number];
 		const args2: Argument[] = [Fmt.arg(args[0], I32.Display.fmt)] satisfies Argument[];
@@ -522,7 +522,7 @@ function place(point: Point): RustString {
 	let x!: number;
 	if (!matched && true && (x = point.x, true) && point.y === 0) {
 		matched = true;
-		let v3!: RustString;
+		let v3!: RustStringType;
 		let v4!: Arguments;
 		const args3: [number] = [x] satisfies [number];
 		const args4: Argument[] = [Fmt.arg(args3[0], I32.Display.fmt)] satisfies Argument[];
@@ -544,7 +544,7 @@ function place(point: Point): RustString {
 	let y2!: number;
 	if (!matched && true && (x2 = point.x, true) && (y2 = point.y, true)) {
 		matched = true;
-		let v5!: RustString;
+		let v5!: RustStringType;
 		let v6!: Arguments;
 		const args5: [number, number] = [x2, y2] satisfies [number, number];
 		const args6: Argument[] = [Fmt.arg(args5[0], I32.Display.fmt), Fmt.arg(args5[1], I32.Display.fmt)] satisfies Argument[];
@@ -578,7 +578,7 @@ function place(point: Point): RustString {
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-function paired(value: [Option<number>, Shape]): number {
+function paired(value: [OptionType<number>, Shape]): number {
 	let matched: boolean = false;
 	let number_2!: number;
 	let radius!: number;
@@ -606,7 +606,7 @@ function paired(value: [Option<number>, Shape]): number {
 		matched = true;
 		return radius2;
 	}
-	let name!: RustString;
+	let name!: RustStringType;
 	if (!matched && true && true && value[0] === null && true && value[1].tag === "Named" && (name = value[1][0], true)) {
 		matched = true;
 		return Result.unwrapOr(I32.tryCast(IntegerCrossing.wideHybrid(RustString.len(name)), "usize"), -1);
@@ -638,7 +638,7 @@ function firstLarge(values: [number, number, number]): number {
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-function describe(envelope: Envelope): RustString {
+function describe(envelope: Envelope): RustStringType {
 	let matched: boolean = false;
 	let id!: number;
 	let width!: number;
@@ -652,7 +652,7 @@ function describe(envelope: Envelope): RustString {
 			isEq: true
 		}.eq(width, height)) {
 			matched = true;
-			let v!: RustString;
+			let v!: RustStringType;
 			let v2!: Arguments;
 			const args: [number, number] = [id, width] satisfies [number, number];
 			const args2: Argument[] = [Fmt.arg(args[0], RustString.unspecialized(U32.Display).fmt), Fmt.arg(args[1], RustString.unspecialized(I32.Display).fmt)] satisfies Argument[];
@@ -689,7 +689,7 @@ function describe(envelope: Envelope): RustString {
 	let shape!: Shape;
 	if (!matched && true && (id2 = envelope.id, true) && true && envelope.payload !== null && true && envelope.payload.ok && true && (shape = envelope.payload.value, true) && (false || true && envelope.payload.value.tag === "Rect" || true && envelope.payload.value.tag === "Circle" && true)) {
 		matched = true;
-		let v3!: RustString;
+		let v3!: RustStringType;
 		let v4!: Arguments;
 		const args3: [number, number] = [area(shape), id2] satisfies [number, number];
 		const args4: Argument[] = [Fmt.arg(args3[1], RustString.unspecialized(U32.Display).fmt), Fmt.arg(args3[0], I32.Display.fmt)] satisfies Argument[];
@@ -722,12 +722,12 @@ function describe(envelope: Envelope): RustString {
 		return v3;
 	}
 	let id3!: number;
-	let name!: RustString;
+	let name!: RustStringType;
 	if (!matched && true && (id3 = envelope.id, true) && true && envelope.payload !== null && true && envelope.payload.ok && true && envelope.payload.value.tag === "Named" && (name = envelope.payload.value[0], true)) {
 		matched = true;
-		let v5!: RustString;
+		let v5!: RustStringType;
 		let v6!: Arguments;
-		const args5: [number, RustString] = [id3, name] satisfies [number, RustString];
+		const args5: [number, RustStringType] = [id3, name] satisfies [number, RustStringType];
 		const args6: Argument[] = [Fmt.arg(args5[0], RustString.unspecialized(U32.Display).fmt), Fmt.arg(args5[1], RustString.unspecialized(RustString.Display).fmt)] satisfies Argument[];
 		v6 = Fmt.compose([
 			"named ",
@@ -760,7 +760,7 @@ function describe(envelope: Envelope): RustString {
 	let id4!: number;
 	if (!matched && true && (id4 = envelope.id, true) && true && envelope.payload !== null && true && envelope.payload.ok && true && envelope.payload.value.tag === "Empty") {
 		matched = true;
-		let v7!: RustString;
+		let v7!: RustStringType;
 		let v8!: Arguments;
 		const args7: [number] = [id4] satisfies [number];
 		const args8: Argument[] = [Fmt.arg(args7[0], RustString.unspecialized(U32.Display).fmt)] satisfies Argument[];
@@ -779,12 +779,12 @@ function describe(envelope: Envelope): RustString {
 		return v7;
 	}
 	let id5!: number;
-	let error!: RustString;
+	let error!: RustStringType;
 	if (!matched && true && (id5 = envelope.id, true) && true && envelope.payload !== null && true && !envelope.payload.ok && (error = envelope.payload.error, true)) {
 		matched = true;
-		let v9!: RustString;
+		let v9!: RustStringType;
 		let v10!: Arguments;
-		const args9: [number, RustString] = [id5, error] satisfies [number, RustString];
+		const args9: [number, RustStringType] = [id5, error] satisfies [number, RustStringType];
 		const args10: Argument[] = [Fmt.arg(args9[0], RustString.unspecialized(U32.Display).fmt), Fmt.arg(args9[1], RustString.unspecialized(RustString.Display).fmt)] satisfies Argument[];
 		v10 = Fmt.compose([
 			"error ",
@@ -817,7 +817,7 @@ function describe(envelope: Envelope): RustString {
 	let id6!: number;
 	if (!matched && true && (id6 = envelope.id, true) && true && envelope.payload === null) {
 		matched = true;
-		let v11!: RustString;
+		let v11!: RustStringType;
 		let v12!: Arguments;
 		const args11: [number] = [id6] satisfies [number];
 		const args12: Argument[] = [Fmt.arg(args11[0], RustString.unspecialized(U32.Display).fmt)] satisfies Argument[];
@@ -837,11 +837,11 @@ function describe(envelope: Envelope): RustString {
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-function kind(shape: Shape): RustString {
+function kind(shape: Shape): RustStringType {
 	let width!: number;
 	let height!: number;
 	if (true && shape.tag === "Rect" && (width = shape.width, true) && (height = shape.height, true)) {
-		let v!: RustString;
+		let v!: RustStringType;
 		let v2!: Arguments;
 		const args: [number, number] = [width, height] satisfies [number, number];
 		const args2: Argument[] = [Fmt.arg(args[0], I32.Display.fmt), Fmt.arg(args[1], I32.Display.fmt)] satisfies Argument[];
@@ -873,11 +873,11 @@ function kind(shape: Shape): RustString {
 		v = RustString.format(v2);
 		return v;
 	} else {
-		let name!: RustString;
+		let name!: RustStringType;
 		if (true && shape.tag === "Named" && (name = shape[0], true)) {
-			let v3!: RustString;
+			let v3!: RustStringType;
 			let v4!: Arguments;
-			const args3: [RustString] = [name] satisfies [RustString];
+			const args3: [RustStringType] = [name] satisfies [RustStringType];
 			const args4: Argument[] = [Fmt.arg(args3[0], RustString.Display.fmt)] satisfies Argument[];
 			v4 = Fmt.compose(["named ", ""], args4, [{
 				arg: 0,
@@ -897,12 +897,12 @@ function kind(shape: Shape): RustString {
 		}
 	}
 }
-function mail(user: User): RustString {
-	let email!: RustString;
+function mail(user: User): RustStringType {
+	let email!: RustStringType;
 	if (true && user.email !== null && (email = user.email, true)) {
-		let v!: RustString;
+		let v!: RustStringType;
 		let v2!: Arguments;
-		const args: [RustString, RustString] = [user.name, email] satisfies [RustString, RustString];
+		const args: [RustStringType, RustStringType] = [user.name, email] satisfies [RustStringType, RustStringType];
 		const args2: Argument[] = [Fmt.arg(args[0], RustString.Display.fmt), Fmt.arg(args[1], RustString.Display.fmt)] satisfies Argument[];
 		v2 = Fmt.compose([
 			"",
@@ -932,9 +932,9 @@ function mail(user: User): RustString {
 		v = RustString.format(v2);
 		return v;
 	} else if (user.age >= 18) {
-		let v3!: RustString;
+		let v3!: RustStringType;
 		let v4!: Arguments;
-		const args3: [RustString] = [user.name] satisfies [RustString];
+		const args3: [RustStringType] = [user.name] satisfies [RustStringType];
 		const args4: Argument[] = [Fmt.arg(args3[0], RustString.Display.fmt)] satisfies Argument[];
 		v4 = Fmt.compose(["", " adult"], args4, [{
 			arg: 0,
@@ -950,9 +950,9 @@ function mail(user: User): RustString {
 		v3 = RustString.format(v4);
 		return v3;
 	} else {
-		let v5!: RustString;
+		let v5!: RustStringType;
 		let v6!: Arguments;
-		const args5: [RustString] = [user.name] satisfies [RustString];
+		const args5: [RustStringType] = [user.name] satisfies [RustStringType];
 		const args6: Argument[] = [Fmt.arg(args5[0], RustString.Display.fmt)] satisfies Argument[];
 		v6 = Fmt.compose(["", " minor"], args6, [{
 			arg: 0,
@@ -969,20 +969,20 @@ function mail(user: User): RustString {
 		return v5;
 	}
 }
-function complex(data: Option<[RustString, Point, Result<number, RustString>]>): RustString {
-	let name!: RustString;
+function complex(data: OptionType<[RustStringType, Point, ResultType<number, RustStringType>]>): RustStringType {
+	let name!: RustStringType;
 	let x!: number;
 	let y!: number;
 	let value!: number;
 	if (true && data !== null && true && (name = data[0], true) && true && (x = data[1].x, true) && (y = data[1].y, true) && true && data[2].ok && (value = data[2].value, true)) {
-		let v!: RustString;
+		let v!: RustStringType;
 		let v2!: Arguments;
-		const args: [RustString, number, number, number] = [
+		const args: [RustStringType, number, number, number] = [
 			name,
 			x,
 			y,
 			value
-		] satisfies [RustString, number, number, number];
+		] satisfies [RustStringType, number, number, number];
 		const args2: Argument[] = [
 			Fmt.arg(args[0], RustString.Display.fmt),
 			Fmt.arg(args[1], I32.Display.fmt),
@@ -1047,7 +1047,7 @@ function complex(data: Option<[RustString, Point, Result<number, RustString>]>):
 		return RustString.from("incomplete");
 	}
 }
-function chained(value: Option<Result<number, string>>): string {
+function chained(value: OptionType<ResultType<number, string>>): string {
 	let number_2!: number;
 	if (true && value !== null && true && value.ok && (number_2 = value.value, true) && number_2 > 0) {
 		return "positive";
@@ -1061,14 +1061,14 @@ function chained(value: Option<Result<number, string>>): string {
 		return "absent";
 	}
 }
-function ordered(left: Option<number>, right: Option<number>): RustString {
+function ordered(left: OptionType<number>, right: OptionType<number>): RustStringType {
 	let matched: boolean = false;
 	let first!: number;
 	if (!matched && true && left !== null && (first = left, true)) {
 		let second!: number;
 		if (true && right !== null && (second = right, true) && first < second) {
 			matched = true;
-			let v!: RustString;
+			let v!: RustStringType;
 			let v2!: Arguments;
 			const args: [number, number] = [first, second] satisfies [number, number];
 			const args2: Argument[] = [Fmt.arg(args[0], I32.Display.fmt), Fmt.arg(args[1], I32.Display.fmt)] satisfies Argument[];
@@ -1104,7 +1104,7 @@ function ordered(left: Option<number>, right: Option<number>): RustString {
 	let first2!: number;
 	if (!matched && true && left !== null && (first2 = left, true)) {
 		matched = true;
-		let v3!: RustString;
+		let v3!: RustStringType;
 		let v4!: Arguments;
 		const args3: [number] = [first2] satisfies [number];
 		const args4: Argument[] = [Fmt.arg(args3[0], I32.Display.fmt)] satisfies Argument[];
@@ -1128,7 +1128,7 @@ function ordered(left: Option<number>, right: Option<number>): RustString {
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-function unit(value: Option<undefined>): string {
+function unit(value: OptionType<undefined>): string {
 	let matched: boolean = false;
 	if (!matched && true && value !== null) {
 		matched = true;
@@ -1140,7 +1140,7 @@ function unit(value: Option<undefined>): string {
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-function slice(values: number[] | SliceMut<number>): RustString {
+function slice(values: number[] | SliceMut<number>): RustStringType {
 	let matched: boolean = false;
 	if (!matched && true && values.length === 0) {
 		matched = true;
@@ -1149,7 +1149,7 @@ function slice(values: number[] | SliceMut<number>): RustString {
 	let only!: number;
 	if (!matched && true && values.length === 1 && (only = Vec.index(values, 0), true)) {
 		matched = true;
-		let v!: RustString;
+		let v!: RustStringType;
 		let v2!: Arguments;
 		const args: [number] = [only] satisfies [number];
 		const args2: Argument[] = [Fmt.arg(args[0], RustString.unspecialized(I32.Display).fmt)] satisfies Argument[];
@@ -1178,7 +1178,7 @@ function slice(values: number[] | SliceMut<number>): RustString {
 			isEq: true
 		}.eq(first, last)) {
 			matched = true;
-			let v3!: RustString;
+			let v3!: RustStringType;
 			let v4!: Arguments;
 			const args3: [number] = [first] satisfies [number];
 			const args4: Argument[] = [Fmt.arg(args3[0], RustString.unspecialized(I32.Display).fmt)] satisfies Argument[];
@@ -1202,7 +1202,7 @@ function slice(values: number[] | SliceMut<number>): RustString {
 	let rest2!: number[];
 	if (!matched && true && values.length >= 1 && (first2 = Vec.index(values, 0), true) && (rest2 = Vec.slice(values, 1, values.length - 0), true) && true && (rest = rest2, true) && true) {
 		matched = true;
-		let v5!: RustString;
+		let v5!: RustStringType;
 		let v6!: Arguments;
 		const args5: [number, number[] | SliceMut<number>] = [first2, rest] satisfies [number, number[] | SliceMut<number>];
 		const args6: Argument[] = [Fmt.arg(args5[0], RustString.unspecialized(I32.Display).fmt), Fmt.arg(args5[1], Vec.Debug(I32.Debug).fmt)] satisfies Argument[];
@@ -1236,9 +1236,9 @@ function slice(values: number[] | SliceMut<number>): RustString {
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-function firstPositive(values: number[] | SliceMut<number>): Result<number, RustString> {
+function firstPositive(values: number[] | SliceMut<number>): ResultType<number, RustStringType> {
 	let value!: number;
-	let patternValue: Option<number> = Iter.find(Iter.copied(Vec.iter(values)), (value3: number): boolean => {
+	let patternValue: OptionType<number> = Iter.find(Iter.copied(Vec.iter(values)), (value3: number): boolean => {
 		return value3 > 0;
 	});
 	if (!(true && patternValue !== null && (value = patternValue, true))) {
@@ -1253,10 +1253,10 @@ function summed(parameter: [number, number]): number {
 	true && (left = patternValue[0], true) && (right = patternValue[1], true);
 	return I32.add(left, right, panicSite6);
 }
-function refs(value: Option<RustString>): [number | bigint, RustString] {
+function refs(value: OptionType<RustStringType>): [number | bigint, RustStringType] {
 	let v!: number | bigint;
 	let matched: boolean = false;
-	let text!: RustString;
+	let text!: RustStringType;
 	if (!matched && true && value !== null && (text = value, true)) {
 		matched = true;
 		v = IntegerCrossing.wideHybrid(RustString.len(text));
@@ -1269,16 +1269,16 @@ function refs(value: Option<RustString>): [number | bigint, RustString] {
 		v = panicLiteral("internal error: entered unreachable code: no match arm matched");
 	}
 	const length: number | bigint = v;
-	let text2!: Ref<RustString>;
+	let text2!: Ref<RustStringType>;
 	if (true && value !== null && (text2 = ref(() => {
-		return unwrapSome<RustString>(value);
-	}, (value2: RustString) => {
+		return unwrapSome<RustStringType>(value);
+	}, (value2: RustStringType) => {
 		return value = some(value2);
 	}), true)) {
-		const string_: Ref<RustString> = text2;
+		const string_: Ref<RustStringType> = text2;
 		string_.v = RustString.push(string_.v, "!");
 	}
-	return [length, Option.unwrapOr(value, RustString.new())] satisfies [number | bigint, RustString];
+	return [length, Option.unwrapOr(value, RustString.new())] satisfies [number | bigint, RustStringType];
 }
 function simplify(expression: Expr): Expr {
 	let matched: boolean = false;
@@ -1404,7 +1404,7 @@ function negated(value: Expr): number {
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-function isOne(value: Option<number>): boolean {
+function isOne(value: OptionType<number>): boolean {
 	let matched: boolean = false;
 	if (!matched && true && value !== null && true) {
 		matched = true;
@@ -1416,7 +1416,7 @@ function isOne(value: Option<number>): boolean {
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-function never_(result: Result<number, never>): number {
+function never_(result: ResultType<number, never>): number {
 	let matched: boolean = false;
 	let value!: number;
 	if (!matched && true && result.ok && (value = result.value, true)) {
@@ -1477,7 +1477,7 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v2);
-	const owned: RustString = RustString.from("yes");
+	const owned: RustStringType = RustString.from("yes");
 	let v3!: Arguments;
 	const args5: [string[], string] = [Vec.map([
 		"",
@@ -1595,7 +1595,7 @@ export function main(): undefined {
 	]);
 	print(v4);
 	let v5!: Arguments;
-	const args9: [RustString[]] = [Vec.map(Vec.Clone(impl0, void 0, Location.stdAt(stdSite1)).clone(shapes), kind)] satisfies [RustString[]];
+	const args9: [RustStringType[]] = [Vec.map(Vec.Clone(impl0, void 0, Location.stdAt(stdSite1)).clone(shapes), kind)] satisfies [RustStringType[]];
 	const args10: Argument[] = [Fmt.arg(args9[0], Vec.Debug(RustString.Debug).fmt)] satisfies Argument[];
 	v5 = Fmt.compose(["", "\n"], args10, [{
 		arg: 0,
@@ -1610,7 +1610,7 @@ export function main(): undefined {
 	}]);
 	print(v5);
 	let v6!: Arguments;
-	const args11: [RustString[]] = [Vec.map([
+	const args11: [RustStringType[]] = [Vec.map([
 		{
 			x: 0,
 			y: 0
@@ -1627,7 +1627,7 @@ export function main(): undefined {
 			x: 3,
 			y: 4
 		} satisfies Point
-	] satisfies Point[], place)] satisfies [RustString[]];
+	] satisfies Point[], place)] satisfies [RustStringType[]];
 	const args12: Argument[] = [Fmt.arg(args11[0], Vec.Debug(RustString.Debug).fmt)] satisfies Argument[];
 	v6 = Fmt.compose(["", "\n"], args12, [{
 		arg: 0,
@@ -1643,7 +1643,7 @@ export function main(): undefined {
 	print(v6);
 	let v7!: Arguments;
 	const args13: [number[]] = [Vec.map(Vec.Clone(impl0, void 0, Location.stdAt(stdSite1)).clone(shapes), (shape: Shape): number => {
-		return paired([some(2), shape] satisfies [Option<number>, Shape]);
+		return paired([some(2), shape] satisfies [OptionType<number>, Shape]);
 	})] satisfies [number[]];
 	const args14: Argument[] = [Fmt.arg(args13[0], Vec.Debug(I32.Debug).fmt)] satisfies Argument[];
 	v7 = Fmt.compose(["", "\n"], args14, [{
@@ -1660,7 +1660,7 @@ export function main(): undefined {
 	print(v7);
 	let v8!: Arguments;
 	const args15: [number[]] = [Vec.map(shapes, (shape2: Shape): number => {
-		return paired([null, shape2] satisfies [Option<number>, Shape]);
+		return paired([null, shape2] satisfies [OptionType<number>, Shape]);
 	})] satisfies [number[]];
 	const args16: Argument[] = [Fmt.arg(args15[0], Vec.Debug(I32.Debug).fmt)] satisfies Argument[];
 	v8 = Fmt.compose(["", "\n"], args16, [{
@@ -1744,7 +1744,7 @@ export function main(): undefined {
 		} satisfies Envelope
 	] satisfies Envelope[];
 	let v10!: Arguments;
-	const args19: [RustString[]] = [Iter.collectVec(Iter.map(Vec.iter(envelopes), describe), void 0, {
+	const args19: [RustStringType[]] = [Iter.collectVec(Iter.map(Vec.iter(envelopes), describe), void 0, {
 		size: 24,
 		align: 8,
 		niche: {
@@ -1758,7 +1758,7 @@ export function main(): undefined {
 		name: "alloc::string::String",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	})] satisfies [RustString[]];
+	})] satisfies [RustStringType[]];
 	const args20: Argument[] = [Fmt.arg(args19[0], Vec.Debug(RustString.Debug).fmt)] satisfies Argument[];
 	v10 = Fmt.compose(["", "\n"], args20, [{
 		arg: 0,
@@ -1860,7 +1860,7 @@ export function main(): undefined {
 		} satisfies User
 	] satisfies User[];
 	let v13!: Arguments;
-	const args25: [RustString[]] = [Vec.map(users, mail)] satisfies [RustString[]];
+	const args25: [RustStringType[]] = [Vec.map(users, mail)] satisfies [RustStringType[]];
 	const args26: Argument[] = [Fmt.arg(args25[0], Vec.Debug(RustString.Debug).fmt)] satisfies Argument[];
 	v13 = Fmt.compose(["", "\n"], args26, [{
 		arg: 0,
@@ -1875,21 +1875,21 @@ export function main(): undefined {
 	}]);
 	print(v13);
 	let v14!: Arguments;
-	const args27: [RustString, RustString] = [complex(some([
+	const args27: [RustStringType, RustStringType] = [complex(some([
 		RustString.from("point"),
 		{
 			x: 1,
 			y: 2
 		} satisfies Point,
 		ok(3)
-	] satisfies [RustString, Point, Result<number, RustString>])), complex(some([
+	] satisfies [RustStringType, Point, ResultType<number, RustStringType>])), complex(some([
 		RustString.from("bad"),
 		{
 			x: 0,
 			y: 0
 		} satisfies Point,
 		err(RustString.from("no"))
-	] satisfies [RustString, Point, Result<number, RustString>]))] satisfies [RustString, RustString];
+	] satisfies [RustStringType, Point, ResultType<number, RustStringType>]))] satisfies [RustStringType, RustStringType];
 	const args28: Argument[] = [Fmt.arg(args27[0], RustString.Display.fmt), Fmt.arg(args27[1], RustString.Display.fmt)] satisfies Argument[];
 	v14 = Fmt.compose([
 		"",
@@ -1924,7 +1924,7 @@ export function main(): undefined {
 		some(err("retry")),
 		some(err("stop")),
 		null
-	] satisfies Option<Result<number, string>>[], chained)] satisfies [string[]];
+	] satisfies OptionType<ResultType<number, string>>[], chained)] satisfies [string[]];
 	const args30: Argument[] = [Fmt.arg(args29[0], Vec.Debug(Str.Debug).fmt)] satisfies Argument[];
 	v15 = Fmt.compose(["", "\n"], args30, [{
 		arg: 0,
@@ -1939,12 +1939,12 @@ export function main(): undefined {
 	}]);
 	print(v15);
 	let v16!: Arguments;
-	const args31: [RustString, RustString, RustString, RustString] = [
+	const args31: [RustStringType, RustStringType, RustStringType, RustStringType] = [
 		ordered(some(3), some(4)),
 		ordered(some(5), some(4)),
 		ordered(some(3), null),
 		ordered(null, some(4))
-	] satisfies [RustString, RustString, RustString, RustString];
+	] satisfies [RustStringType, RustStringType, RustStringType, RustStringType];
 	const args32: Argument[] = [
 		Fmt.arg(args31[0], RustString.Display.fmt),
 		Fmt.arg(args31[1], RustString.Display.fmt),
@@ -2034,7 +2034,7 @@ export function main(): undefined {
 	}]);
 	print(v17);
 	let v18!: Arguments;
-	const args35: [RustString[]] = [Vec.map([
+	const args35: [RustStringType[]] = [Vec.map([
 		Vec.indexRange([] satisfies number[], RangeFull.new(), panicSite10),
 		[7] satisfies number[],
 		[
@@ -2048,7 +2048,7 @@ export function main(): undefined {
 			3,
 			4
 		] satisfies number[]
-	] satisfies (number[] | SliceMut<number>)[], slice)] satisfies [RustString[]];
+	] satisfies (number[] | SliceMut<number>)[], slice)] satisfies [RustStringType[]];
 	const args36: Argument[] = [Fmt.arg(args35[0], Vec.Debug(RustString.Debug).fmt)] satisfies Argument[];
 	v18 = Fmt.compose(["", "\n"], args36, [{
 		arg: 0,
@@ -2082,7 +2082,7 @@ export function main(): undefined {
 	] satisfies number[];
 	let rest!: number[];
 	true && patternValue3.length >= 2 && (first = Vec.index(patternValue3, 0), true) && (last = Vec.index(patternValue3, patternValue3.length - 1), true) && (rest = Vec.slice(patternValue3, 1, patternValue3.length - 1), true) && true && (middle = rest.slice(), true) && true;
-	let name!: RustString;
+	let name!: RustStringType;
 	let age!: number;
 	const patternValue4 = {
 		name: RustString.from("Bo"),
@@ -2091,7 +2091,7 @@ export function main(): undefined {
 	} satisfies User;
 	true && (name = patternValue4.name, true) && (age = patternValue4.age, true);
 	let v19!: Arguments;
-	const args37: [number, number, string, boolean, number, number[], number, RustString, number] = [
+	const args37: [number, number, string, boolean, number, number[], number, RustStringType, number] = [
 		summed([2, 5] satisfies [number, number]),
 		count,
 		label,
@@ -2101,7 +2101,7 @@ export function main(): undefined {
 		last,
 		name,
 		age
-	] satisfies [number, number, string, boolean, number, number[], number, RustString, number];
+	] satisfies [number, number, string, boolean, number, number[], number, RustStringType, number];
 	const args38: Argument[] = [
 		Fmt.arg(args37[1], I32.Display.fmt),
 		Fmt.arg(args37[2], Str.Display.fmt),
@@ -2227,11 +2227,11 @@ export function main(): undefined {
 	]);
 	print(v19);
 	let v20!: Arguments;
-	const args39: [Result<number, RustString>, Result<number, RustString>] = [firstPositive([
+	const args39: [ResultType<number, RustStringType>, ResultType<number, RustStringType>] = [firstPositive([
 		-2,
 		0,
 		8
-	] satisfies number[]), firstPositive([-2, 0] satisfies number[])] satisfies [Result<number, RustString>, Result<number, RustString>];
+	] satisfies number[]), firstPositive([-2, 0] satisfies number[])] satisfies [ResultType<number, RustStringType>, ResultType<number, RustStringType>];
 	const args40: Argument[] = [Fmt.arg(args39[0], Result.Debug(I32.Debug, RustString.Debug).fmt), Fmt.arg(args39[1], Result.Debug(I32.Debug, RustString.Debug).fmt)] satisfies Argument[];
 	v20 = Fmt.compose([
 		"",
@@ -2277,7 +2277,7 @@ export function main(): undefined {
 	let sum: number = 0;
 	loop: while (true) {
 		let value!: number;
-		let patternValue5: Option<number> = Vec.pop(stack);
+		let patternValue5: OptionType<number> = Vec.pop(stack);
 		if (true && patternValue5 !== null && true && (value = patternValue5, true) && true && 1 <= patternValue5 && patternValue5 <= 3) {
 			sum = I32.add(sum, value, panicSite11);
 		} else {
@@ -2313,14 +2313,14 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v21);
-	const candidates: Option<Result<number, string>>[] = [
+	const candidates: OptionType<ResultType<number, string>>[] = [
 		some(ok(4)),
 		some(ok(-1)),
 		some(err("x")),
 		null
-	] satisfies Option<Result<number, string>>[];
+	] satisfies OptionType<ResultType<number, string>>[];
 	let v22!: Arguments;
-	const s: boolean[] = Vec.map(candidates.slice(), (candidate: Option<Result<number, string>>): boolean => {
+	const s: boolean[] = Vec.map(candidates.slice(), (candidate: OptionType<ResultType<number, string>>): boolean => {
 		let matched2: boolean = false;
 		let value2!: number;
 		if (!matched2 && true && candidate !== null && true && candidate.ok && (value2 = candidate.value, true)) {
@@ -2336,7 +2336,7 @@ export function main(): undefined {
 		return panicLiteral("internal error: entered unreachable code: no match arm matched");
 	});
 	let v23!: boolean;
-	let patternValue6: Option<number> = some(3);
+	let patternValue6: OptionType<number> = some(3);
 	let matched3: boolean = false;
 	if (!matched3 && true && patternValue6 !== null && true && 1 <= patternValue6 && patternValue6 <= 5) {
 		matched3 = true;
@@ -2378,8 +2378,8 @@ export function main(): undefined {
 	}]);
 	print(v22);
 	let v24!: Arguments;
-	const args45: [[number | bigint, RustString], [number | bigint, RustString]] = [refs(some(RustString.from("hi"))), refs(null)] satisfies [[number | bigint, RustString], [number | bigint, RustString]];
-	const args46: Argument[] = [Fmt.arg(args45[0], Tuple.Debug<[number | bigint, RustString]>([Usize.Debug, RustString.Debug]).fmt), Fmt.arg(args45[1], Tuple.Debug<[number | bigint, RustString]>([Usize.Debug, RustString.Debug]).fmt)] satisfies Argument[];
+	const args45: [[number | bigint, RustStringType], [number | bigint, RustStringType]] = [refs(some(RustString.from("hi"))), refs(null)] satisfies [[number | bigint, RustStringType], [number | bigint, RustStringType]];
+	const args46: Argument[] = [Fmt.arg(args45[0], Tuple.Debug<[number | bigint, RustStringType]>([Usize.Debug, RustString.Debug]).fmt), Fmt.arg(args45[1], Tuple.Debug<[number | bigint, RustStringType]>([Usize.Debug, RustString.Debug]).fmt)] satisfies Argument[];
 	v24 = Fmt.compose([
 		"",
 		" ",
@@ -2410,7 +2410,7 @@ export function main(): undefined {
 	if (true && patternValue7[0] === "a" && patternValue7[1] === 1) {
 		print(Fmt.compose(["a one\n"], [], []));
 	}
-	let patternValue8: Option<string> = some("y");
+	let patternValue8: OptionType<string> = some("y");
 	if (true && patternValue8 !== null && patternValue8 === "y") {
 		print(Fmt.compose(["some y\n"], [], []));
 	}
@@ -2552,7 +2552,7 @@ export function main(): undefined {
 }
 export function panicCaseLetElse(): undefined {
 	let value!: number;
-	let patternValue: Result<number, RustString> = firstPositive([-3, 0] satisfies number[]);
+	let patternValue: ResultType<number, RustStringType> = firstPositive([-3, 0] satisfies number[]);
 	if (!(true && patternValue.ok && (value = patternValue.value, true))) {
 		panicArguments(Fmt.compose(["positive value required"], [], []), panicSite13);
 	}
@@ -2573,21 +2573,21 @@ export function panicCaseLetElse(): undefined {
 	print(v);
 	return;
 }
-export const impl0 = { clone: (arg0: Shape, _at?: Location) => {
+export const impl0 = { clone: (arg0: Shape, _at?: LocationType): Shape => {
 	return clone(arg0);
 } };
-export const impl1 = { fmt: (arg0: Shape, arg1: Formatter) => {
+export const impl1 = { fmt: (arg0: Shape, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt(arg0, arg1);
 } };
-export const impl3 = { eq: (arg0: Shape, arg1: Shape, _at?: Location) => {
+export const impl3 = { eq: (arg0: Shape, arg1: Shape, _at?: LocationType): boolean => {
 	return eq(arg0, arg1);
 } };
-export const impl4 = { clone: (arg0: Expr, _at?: Location) => {
+export const impl4 = { clone: (arg0: Expr, _at?: LocationType): Expr => {
 	return clone2(arg0);
 } };
-export const impl5 = { fmt: (arg0: Expr, arg1: Formatter) => {
+export const impl5 = { fmt: (arg0: Expr, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt2(arg0, arg1);
 } };
-export const impl7 = { eq: (arg0: Expr, arg1: Expr, _at?: Location) => {
+export const impl7 = { eq: (arg0: Expr, arg1: Expr, _at?: LocationType): boolean => {
 	return eq2(arg0, arg1);
 } };

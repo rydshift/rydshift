@@ -1,5 +1,5 @@
 import type { Debug, Display, FromStr } from "../lang/traits.ts";
-import type { Result } from "../result/index.ts";
+import type { Result } from "../result/result.ts";
 import { pad, writeStrFormatter } from "../fmt/fmt.ts";
 import { debugStruct, debugTuple, fieldDebugStruct, fieldDebugTuple, finishDebugStruct, finishDebugTuple } from "../fmt/builders.ts";
 import { DebugUnit } from "../lang/unit.ts";

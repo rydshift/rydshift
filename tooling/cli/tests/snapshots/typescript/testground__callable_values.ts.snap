@@ -3,7 +3,7 @@ source: tooling/cli/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
 import { I32, Isize, U8, U32, Usize, IntegerCrossing, Bool, Char, Str, RustString, Fmt, Closure, print, Island, Vec, Mem, some, unwinding, Option, Result, Tuple, Range, ref, deref, ParseIntError, Discriminant, Iter, Layouts, Location, Browser } from "@rydshift/mirror";
-import type { Arguments, Argument, Ref, Formatter, SliceMut, FmtError, SortLayout, ArrayIter, Remade, Glue } from "@rydshift/mirror";
+import type { OptionType, ResultType, Arguments, Argument, Ref, ParseIntErrorType, FormatterType, SliceMut, FmtErrorType, RustStringType, SortLayout, ArrayIter, Remade, Glue, LocationType } from "@rydshift/mirror";
 import { Loud, impl0 as impl0_2, drop } from "./kit.ts";
 const panicSite0 = Location.at("tooling/testground/src/callable_values.rs", 15, 5);
 const stdSite0 = Location.librarySite("library/core/src/ops/function.rs", 79, 5);
@@ -65,18 +65,18 @@ function dropGlue2(value: Loud[]): void {
 		dropGlue0(element);
 	});
 }
-function dropGlue3(value: Option<Loud>): void {
+function dropGlue3(value: OptionType<Loud>): void {
 	if (value !== null) {
 		dropGlue0(value);
 	}
 }
-function dropGlue4(value: Option<Loud>[]): void {
+function dropGlue4(value: OptionType<Loud>[]): void {
 	Vec.dropEach(value, (element) => {
 		dropGlue3(element);
 	});
 }
 function applied<F extends {
-	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(function_: F, value: number, drop0?: (value: F) => void): number {
 	{
 		let unwound = false;
@@ -115,19 +115,19 @@ function applied<F extends {
 	}
 }
 function twiceBorrowed<F extends {
-	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(function_: F, value: number, drop0?: (value: F) => void): number {
 	return function_(function_(value, panicSite1, Location.stdAt(stdSite0)), panicSite2, Location.stdAt(stdSite0));
 }
 function repeated<F extends {
-	"call"(caller0?: Location, traitCaller?: Location): number;
+	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(function_: F | Ref<F>, times: number, drop0?: (value: F) => void): number {
 	return Iter.sum(Iter.map(Range.new<number>(0, times), (_: number): number => {
 		return deref(function_)(panicSite3, Location.stdAt(stdSite1));
 	}), U32);
 }
 function once<F extends {
-	"call"(caller0?: Location, traitCaller?: Location): number;
+	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(function_: F, drop0?: (value: F) => void): number {
 	{
 		let unwound = false;
@@ -155,7 +155,7 @@ function once<F extends {
 	}
 }
 function replaced<F extends {
-	"call"(caller0?: Location, traitCaller?: Location): number;
+	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(function_: F | Ref<F>, other: F, drop0?: (value: F) => void): number {
 	let live = true;
 	{
@@ -193,7 +193,7 @@ type Calls<F> = {
 };
 const Calls = {
 	make: function<F extends {
-		"call"(caller0?: Location, traitCaller?: Location): number;
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>(function_: F, drop0?: (value: F) => void): Calls<F> {
 		let live = true;
 		{
@@ -223,7 +223,7 @@ const Calls = {
 		}
 	},
 	call: function<F extends {
-		"call"(caller0?: Location, traitCaller?: Location): number;
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>(self: Calls<F>, drop0?: (value: F) => void): number {
 		return self.function_(panicSite6, Location.stdAt(stdSite0));
 	}
@@ -231,14 +231,14 @@ const Calls = {
 export function summed<
 	Self,
 	F extends {
-		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]
 >(self: Self, function_: F, dictionary1: {
 	"values"(arg0: Self): number[];
 	"summed"(arg0: Self, arg1: {
-		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"], drop1?: Glue<{
-		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>): number;
 }, drop0?: (value: Self) => void, drop1?: (value: F) => void): number {
 	let live = true;
@@ -282,7 +282,7 @@ export function values2(self: Doubled): number[] {
 	return Vec.Clone(U32.Clone, void 0, Location.stdAt(stdSite2)).clone(self[0]);
 }
 export function summed2<F extends {
-	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(self: Doubled, function_: F, drop0?: (value: F) => void): number {
 	{
 		let unwound = false;
@@ -313,25 +313,25 @@ function plusOne(value: number): number {
 function throughBound<S>(summing: S, dictionary1: {
 	"values"(arg0: S): number[];
 	"summed"(arg0: S, arg1: {
-		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"], drop1?: Glue<{
-		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>): number;
 }, layout0: SortLayout, drop0?: (value: S) => void): number {
 	const taken: {
 		"call"(arg0: S, arg1: {
-			"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
-		}["call"], caller0?: Location, traitCaller?: Location): number;
+			"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+		}["call"], caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"] = (Island.instanceValue("[crate]:44105:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
 		return (argument0: S, argument1: {
-			"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+			"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 		}["call"]): number => {
 			return dictionary1.summed(argument0, argument1);
 		};
 	}) as unknown) as {
 		"call"(arg0: S, arg1: {
-			"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
-		}["call"], caller0?: Location, traitCaller?: Location): number;
+			"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+		}["call"], caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"];
 	return dictionary1.summed(summing, plusOne);
 }
@@ -339,8 +339,8 @@ function handedValue<
 	S,
 	Parameter1 extends {
 		"call"(arg0: S, arg1: {
-			"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
-		}["call"], caller0?: Location, traitCaller?: Location): number;
+			"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+		}["call"], caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]
 >(taken: Parameter1, summing: S, layout0: SortLayout, layout1: SortLayout, drop0?: (value: S) => void, drop1?: (value: Parameter1) => void): number {
 	{
@@ -354,7 +354,7 @@ function handedValue<
 					const s: S = summing;
 					live = false;
 					const make2 = (held2: Loud): Remade<{
-						"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+						"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 					}["call"]> => {
 						let owned = true;
 						return Closure.remade(Closure.owning((value: number): number => {
@@ -364,7 +364,7 @@ function handedValue<
 								dropGlue0(held2);
 							}
 						}), (): Remade<{
-							"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+							"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 						}["call"]> => {
 							const made: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue0], Location.stdAt(stdSite3)).clone([held2]);
 							return make2(made[0]);
@@ -407,8 +407,8 @@ function handedValue<
 function takingValues(): undefined {
 	const taken: {
 		"call"(arg0: {
-			"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
-		}["call"], arg1: number, caller0?: Location, traitCaller?: Location): number;
+			"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+		}["call"], arg1: number, caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"] = pointed$[crate]_44144;
 	const held: Loud = { 0: "owned" } satisfies Loud;
 	let live = true;
@@ -417,16 +417,16 @@ function takingValues(): undefined {
 		try {
 			const owning: {
 				"call"(arg0: Remade<{
-					"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
-				}["call"]>, arg1: number, caller0?: Location, traitCaller?: Location): number;
+					"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+				}["call"]>, arg1: number, caller0?: LocationType, traitCaller?: LocationType): number;
 			}["call"] = pointed$[crate]_44150;
 			let v!: Arguments;
 			const s: number = applied<{
-				"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+				"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 			}["call"]>(plusOne, 4);
 			live = false;
 			const make2 = (held2: Loud): Remade<{
-				"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+				"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 			}["call"]> => {
 				let owned = true;
 				return Closure.remade(Closure.owning((value: number): number => {
@@ -436,16 +436,16 @@ function takingValues(): undefined {
 						dropGlue0(held2);
 					}
 				}), (): Remade<{
-					"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+					"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 				}["call"]> => {
 					const made: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue0], Location.stdAt(stdSite3)).clone([held2]);
 					return make2(made[0]);
 				});
 			};
 			const args: [number, number] = [s, applied<Remade<{
-				"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+				"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 			}["call"]>>(make2(held), 2, (value: Remade<{
-				"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+				"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 			}["call"]>): void => {
 				Closure.drop(value);
 			})] satisfies [number, number];
@@ -478,43 +478,43 @@ function takingValues(): undefined {
 			print(v);
 			const pointer: {
 				"call"(arg0: {
-					"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
-				}["call"], arg1: number, caller0?: Location, traitCaller?: Location): number;
+					"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+				}["call"], arg1: number, caller0?: LocationType, traitCaller?: LocationType): number;
 			}["call"] = pointed$[crate]_44201;
 			const doubled: {
-				"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+				"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 			}["call"] = (value2: number): number => {
 				return U32.mul(value2, 2, panicSite13);
 			};
 			const takenTwice: {
 				"call"(arg0: {
-					"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
-				}["call"], arg1: number, caller0?: Location, traitCaller?: Location): number;
+					"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+				}["call"], arg1: number, caller0?: LocationType, traitCaller?: LocationType): number;
 			}["call"] = pointed$[crate]_44213;
-			const text: RustString = RustString.from("borrowed");
-			const make3 = (text2: RustString): Remade<{
-				"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+			const text: RustStringType = RustString.from("borrowed");
+			const make3 = (text2: RustStringType): Remade<{
+				"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 			}["call"]> => {
 				return Closure.remade((value3: number): number => {
 					return U32.add(value3, U32.cast(IntegerCrossing.wideHybrid(RustString.len(text2)) > 3, "bool"), panicSite14);
 				}, (): Remade<{
-					"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+					"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 				}["call"]> => {
-					const made2: [RustString] = Tuple.Clone<[RustString]>([RustString.Clone], [void 0], Location.stdAt(stdSite3)).clone([text2]);
+					const made2: [RustStringType] = Tuple.Clone<[RustStringType]>([RustString.Clone], [void 0], Location.stdAt(stdSite3)).clone([text2]);
 					return make3(made2[0]);
 				});
 			};
 			const borrowed: Remade<{
-				"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+				"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 			}["call"]> = make3(text);
 			let v2!: Arguments;
 			const args3: [number, number, number] = [
 				pointer(plusOne, 9),
 				twiceBorrowed<{
-					"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+					"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 				}["call"]>(doubled, 3),
 				applied<Remade<{
-					"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+					"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 				}["call"]>>(borrowed, 5)
 			] satisfies [number, number, number];
 			const args4: Argument[] = [
@@ -565,23 +565,23 @@ function takingValues(): undefined {
 			print(v2);
 			let count: number = 0;
 			let counter: {
-				"call"(caller0?: Location, traitCaller?: Location): number;
+				"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 			}["call"] = (): number => {
 				count = U32.add(count, 1, panicSite15);
 				return count;
 			};
 			const takenRepeated: {
 				"call"(arg0: Ref<{
-					"call"(caller0?: Location, traitCaller?: Location): number;
-				}["call"]>, arg1: number, caller0?: Location, traitCaller?: Location): number;
+					"call"(caller0?: LocationType, traitCaller?: LocationType): number;
+				}["call"]>, arg1: number, caller0?: LocationType, traitCaller?: LocationType): number;
 			}["call"] = pointed$[crate]_44289;
 			let v3!: Arguments;
 			const args5: [number, number] = [repeated<{
-				"call"(caller0?: Location, traitCaller?: Location): number;
+				"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 			}["call"]>(ref(() => {
 				return counter;
 			}, (value4: {
-				"call"(caller0?: Location, traitCaller?: Location): number;
+				"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 			}["call"]) => {
 				counter = value4;
 			}), 4), count] satisfies [number, number];
@@ -619,7 +619,7 @@ function takingValues(): undefined {
 				try {
 					live2 = false;
 					const make4 = (held4: Loud): Remade<{
-						"call"(caller0?: Location, traitCaller?: Location): number;
+						"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 					}["call"]> => {
 						let owned2 = true;
 						return Closure.remade(Closure.owning((): number => {
@@ -629,25 +629,25 @@ function takingValues(): undefined {
 								dropGlue0(held4);
 							}
 						}), (): Remade<{
-							"call"(caller0?: Location, traitCaller?: Location): number;
+							"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 						}["call"]> => {
 							const made3: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue0], Location.stdAt(stdSite3)).clone([held4]);
 							return make4(made3[0]);
 						});
 					};
 					let borrowedMut: Remade<{
-						"call"(caller0?: Location, traitCaller?: Location): number;
+						"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 					}["call"]> = make4(held3);
 					{
 						let unwound6 = false;
 						try {
 							let v4!: Arguments;
 							const args7: [number] = [once<Remade<{
-								"call"(caller0?: Location, traitCaller?: Location): number;
+								"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 							}["call"]>>(ref(() => {
 								return borrowedMut;
 							}, (value5: Remade<{
-								"call"(caller0?: Location, traitCaller?: Location): number;
+								"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 							}["call"]>) => {
 								borrowedMut = value5;
 							}).v)] satisfies [number];
@@ -666,7 +666,7 @@ function takingValues(): undefined {
 							print(v4);
 							let steps: number = 0;
 							let boxed: {
-								"call"(caller0?: Location, traitCaller?: Location): number;
+								"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 							}["call"] = (): number => {
 								steps = U32.add(steps, 10, panicSite16);
 								return steps;
@@ -677,21 +677,21 @@ function takingValues(): undefined {
 								try {
 									let v5!: Arguments;
 									const args9: [number, number] = [repeated<{
-										"call"(caller0?: Location, traitCaller?: Location): number;
+										"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 									}["call"]>(ref(() => {
 										return boxed;
 									}, (value6: {
-										"call"(caller0?: Location, traitCaller?: Location): number;
+										"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 									}["call"]) => {
 										boxed = value6;
 									}), 3, (value: {
-										"call"(caller0?: Location, traitCaller?: Location): number;
+										"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 									}["call"]): void => {
 										Closure.drop(value);
 									}), ref(() => {
 										return boxed;
 									}, (value7: {
-										"call"(caller0?: Location, traitCaller?: Location): number;
+										"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 									}["call"]) => {
 										boxed = value7;
 									}).v(Location.stdAt(stdSite1), Location.stdAt(stdSite1))] satisfies [number, number];
@@ -731,7 +731,7 @@ function takingValues(): undefined {
 										try {
 											live4 = false;
 											const make5 = (held6: Loud): Remade<{
-												"call"(caller0?: Location, traitCaller?: Location): number;
+												"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 											}["call"]> => {
 												let owned3 = true;
 												return Closure.remade(Closure.owning((): number => {
@@ -741,14 +741,14 @@ function takingValues(): undefined {
 														dropGlue0(held6);
 													}
 												}), (): Remade<{
-													"call"(caller0?: Location, traitCaller?: Location): number;
+													"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 												}["call"]> => {
 													const made4: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue0], Location.stdAt(stdSite3)).clone([held6]);
 													return make5(made4[0]);
 												});
 											};
 											let first: {
-												"call"(caller0?: Location, traitCaller?: Location): number;
+												"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 											}["call"] = make5(held5);
 											let live5 = true;
 											{
@@ -761,17 +761,17 @@ function takingValues(): undefined {
 														try {
 															let v6!: Arguments;
 															const s2: Ref<{
-																"call"(caller0?: Location, traitCaller?: Location): number;
+																"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 															}["call"]> = ref(() => {
 																return first;
 															}, (value8: {
-																"call"(caller0?: Location, traitCaller?: Location): number;
+																"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 															}["call"]) => {
 																first = value8;
 															});
 															live6 = false;
 															const make6 = (other2: Loud): Remade<{
-																"call"(caller0?: Location, traitCaller?: Location): number;
+																"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 															}["call"]> => {
 																let owned4 = true;
 																return Closure.remade(Closure.owning((): number => {
@@ -781,16 +781,16 @@ function takingValues(): undefined {
 																		dropGlue0(other2);
 																	}
 																}), (): Remade<{
-																	"call"(caller0?: Location, traitCaller?: Location): number;
+																	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 																}["call"]> => {
 																	const made5: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue0], Location.stdAt(stdSite3)).clone([other2]);
 																	return make6(made5[0]);
 																});
 															};
 															const args11: [number, number] = [replaced<{
-																"call"(caller0?: Location, traitCaller?: Location): number;
+																"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 															}["call"]>(s2, make6(other), (value: {
-																"call"(caller0?: Location, traitCaller?: Location): number;
+																"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 															}["call"]): void => {
 																Closure.drop(value);
 															}), steps] satisfies [number, number];
@@ -825,7 +825,7 @@ function takingValues(): undefined {
 															const args13: [number] = [ref(() => {
 																return first;
 															}, (value9: {
-																"call"(caller0?: Location, traitCaller?: Location): number;
+																"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 															}["call"]) => {
 																first = value9;
 															}).v(Location.stdAt(stdSite1), Location.stdAt(stdSite1))] satisfies [number];
@@ -844,34 +844,34 @@ function takingValues(): undefined {
 															print(v7);
 															live5 = false;
 															Closure.drop(first);
-															const label: RustString = RustString.from("cloned");
-															const make7 = (label2: RustString): Remade<{
-																"call"(caller0?: Location, traitCaller?: Location): number;
+															const label: RustStringType = RustString.from("cloned");
+															const make7 = (label2: RustStringType): Remade<{
+																"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 															}["call"]> => {
 																return Closure.remade((): number => {
 																	return Result.unwrapOr(U32.tryCast(IntegerCrossing.wideHybrid(RustString.len(label2)), "usize"), 4294967295);
 																}, (): Remade<{
-																	"call"(caller0?: Location, traitCaller?: Location): number;
+																	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 																}["call"]> => {
-																	const made6: [RustString] = Tuple.Clone<[RustString]>([RustString.Clone], [void 0], Location.stdAt(stdSite3)).clone([label2]);
+																	const made6: [RustStringType] = Tuple.Clone<[RustStringType]>([RustString.Clone], [void 0], Location.stdAt(stdSite3)).clone([label2]);
 																	return make7(made6[0]);
 																});
 															};
 															let named: Remade<{
-																"call"(caller0?: Location, traitCaller?: Location): number;
+																"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 															}["call"]> = make7(label);
 															const again: Remade<{
-																"call"(caller0?: Location, traitCaller?: Location): number;
+																"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 															}["call"]> = Closure.cloneRemade<{
-																"call"(caller0?: Location, traitCaller?: Location): number;
+																"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 															}["call"]>().clone(named);
 															let v8!: Arguments;
 															const args15: [number, number] = [replaced<Remade<{
-																"call"(caller0?: Location, traitCaller?: Location): number;
+																"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 															}["call"]>>(ref(() => {
 																return named;
 															}, (value10: Remade<{
-																"call"(caller0?: Location, traitCaller?: Location): number;
+																"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 															}["call"]>) => {
 																named = value10;
 															}), again), named()] satisfies [number, number];
@@ -904,9 +904,9 @@ function takingValues(): undefined {
 															print(v8);
 															const make8: {
 																"call"(arg0: {
-																	"call"(caller0?: Location, traitCaller?: Location): number;
-																}["call"], caller0?: Location, traitCaller?: Location): Calls<{
-																	"call"(caller0?: Location, traitCaller?: Location): number;
+																	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
+																}["call"], caller0?: LocationType, traitCaller?: LocationType): Calls<{
+																	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 																}["call"]>;
 															}["call"] = pointed$[crate]_44557;
 															const numbers: Numbers = { 0: Vec.made([
@@ -924,8 +924,8 @@ function takingValues(): undefined {
 															}) } satisfies Numbers;
 															const summed3: {
 																"call"(arg0: Numbers, arg1: {
-																	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
-																}["call"], caller0?: Location, traitCaller?: Location): number;
+																	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+																}["call"], caller0?: LocationType, traitCaller?: LocationType): number;
 															}["call"] = pointed$[crate]_44569;
 															const held7: Loud = { 0: "summed" } satisfies Loud;
 															let live7 = true;
@@ -934,24 +934,24 @@ function takingValues(): undefined {
 																try {
 																	const summedOwning: {
 																		"call"(arg0: Numbers, arg1: Remade<{
-																			"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
-																		}["call"]>, caller0?: Location, traitCaller?: Location): number;
+																			"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+																		}["call"]>, caller0?: LocationType, traitCaller?: LocationType): number;
 																	}["call"] = pointed$[crate]_44575;
 																	let v9!: Arguments;
 																	const s4: number = Calls.call<{
-																		"call"(caller0?: Location, traitCaller?: Location): number;
+																		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 																	}["call"]>(Calls.make<{
-																		"call"(caller0?: Location, traitCaller?: Location): number;
+																		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 																	}["call"]>((): number => {
 																		return 7;
 																	}));
 																	const s5: number = summed<Numbers, {
-																		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+																		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 																	}["call"]>(numbers, plusOne, impl1);
 																	const s3: Numbers = numbers;
 																	live7 = false;
 																	const make9 = (held8: Loud): Remade<{
-																		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+																		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 																	}["call"]> => {
 																		let owned5 = true;
 																		return Closure.remade(Closure.owning((value11: number): number => {
@@ -961,7 +961,7 @@ function takingValues(): undefined {
 																				dropGlue0(held8);
 																			}
 																		}), (): Remade<{
-																			"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+																			"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 																		}["call"]> => {
 																			const made7: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue0], Location.stdAt(stdSite3)).clone([held8]);
 																			return make9(made7[0]);
@@ -971,9 +971,9 @@ function takingValues(): undefined {
 																		s4,
 																		s5,
 																		summed<Numbers, Remade<{
-																			"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+																			"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 																		}["call"]>>(s3, make9(held7), impl1, void 0, (value: Remade<{
-																			"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+																			"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 																		}["call"]>): void => {
 																			Closure.drop(value);
 																		})
@@ -1096,8 +1096,8 @@ function takingValues(): undefined {
 																	let v11!: Arguments;
 																	const args21: [number, number] = [handedValue<Numbers, {
 																		"call"(arg0: Numbers, arg1: {
-																			"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
-																		}["call"], caller0?: Location, traitCaller?: Location): number;
+																			"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+																		}["call"], caller0?: LocationType, traitCaller?: LocationType): number;
 																	}["call"]>(pointed$[crate]_44686, numbers, {
 																		size: 24,
 																		align: 8,
@@ -1122,8 +1122,8 @@ function takingValues(): undefined {
 																		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 																	}), handedValue<Doubled, {
 																		"call"(arg0: Doubled, arg1: {
-																			"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
-																		}["call"], caller0?: Location, traitCaller?: Location): number;
+																			"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+																		}["call"], caller0?: LocationType, traitCaller?: LocationType): number;
 																	}["call"]>(pointed$[crate]_44693, { 0: Vec.made([4, 5] satisfies number[], {
 																		size: 4,
 																		align: 4,
@@ -1309,7 +1309,7 @@ function takingValues(): undefined {
 	}
 }
 function callMut<G extends {
-	"call"(caller0?: Location, traitCaller?: Location): number;
+	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(function_: G, drop0?: (value: G) => void): number {
 	{
 		let unwound = false;
@@ -1341,7 +1341,7 @@ function callMut<G extends {
 	}
 }
 function callOnce<H extends {
-	"call"(caller0?: Location, traitCaller?: Location): number;
+	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(function_: H, drop0?: (value: H) => void): number {
 	let live = true;
 	{
@@ -1393,7 +1393,7 @@ function callOnce<H extends {
 	}
 }
 function shared<F extends {
-	"call"(caller0?: Location, traitCaller?: Location): number;
+	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(function_: F, drop0?: (value: F) => void): number {
 	let live = true;
 	{
@@ -1424,7 +1424,7 @@ function shared<F extends {
 	}
 }
 function mutable<F extends {
-	"call"(caller0?: Location, traitCaller?: Location): number;
+	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(function_: F, drop0?: (value: F) => void): number {
 	let live = true;
 	{
@@ -1464,17 +1464,17 @@ function boundSteps(): undefined {
 	let v!: Arguments;
 	const args: [number, number, number] = [
 		shared<{
-			"call"(caller0?: Location, traitCaller?: Location): number;
+			"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 		}["call"]>((): number => {
 			return U32.add(base, 1, panicSite24);
 		}),
 		callOnce<{
-			"call"(caller0?: Location, traitCaller?: Location): number;
+			"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 		}["call"]>((): number => {
 			return U32.mul(base, 3, panicSite25);
 		}),
 		mutable<{
-			"call"(caller0?: Location, traitCaller?: Location): number;
+			"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 		}["call"]>((): number => {
 			count = U32.add(count, 1, panicSite26);
 			return count;
@@ -1529,7 +1529,7 @@ function boundSteps(): undefined {
 	const value: number = 9;
 	const pinned: number = value;
 	const again: number = pinned;
-	const boxed: RustString = RustString.from("boxed");
+	const boxed: RustStringType = RustString.from("boxed");
 	let held: number = 7;
 	const mutablePin: Ref<number> = ref(() => {
 		return held;
@@ -1629,7 +1629,7 @@ export function clone(self: Point): Point {
 		y: I32.Clone.clone(self.y)
 	} satisfies Point;
 }
-export function fmt(self: Point, f: Formatter): Result<undefined, FmtError> {
+export function fmt(self: Point, f: FormatterType): ResultType<undefined, FmtErrorType> {
 	return Fmt.debugStructFieldsFinish(f, "Point", ["x", "y"], [self.x, self.y], [I32.Debug, I32.Debug]);
 }
 export function default_(): Point {
@@ -1725,7 +1725,7 @@ function increment(value: number): number {
 	return I32.add(value, 1, panicSite27);
 }
 function applyReplacement(function_: {
-	"call"(arg0: number[], arg1: number[], caller0?: Location, traitCaller?: Location): undefined;
+	"call"(arg0: number[], arg1: number[], caller0?: LocationType, traitCaller?: LocationType): undefined;
 }["call"], values3: number[], replacement: number[]): number[] {
 	function_(values3, replacement);
 	return values3;
@@ -1734,7 +1734,7 @@ function apply<
 	T,
 	U,
 	Parameter2 extends {
-		"call"(arg0: T, caller0?: Location, traitCaller?: Location): U;
+		"call"(arg0: T, caller0?: LocationType, traitCaller?: LocationType): U;
 	}["call"]
 >(values3: T[], function_: Parameter2, layout0: SortLayout | undefined, drop0?: (value: T) => void, drop1?: (value: U) => void, drop2?: (value: Parameter2) => void): U[] {
 	let live = true;
@@ -1787,7 +1787,7 @@ function apply<
 	}
 }
 function make<T>(function_: {
-	"call"(caller0?: Location, traitCaller?: Location): T;
+	"call"(caller0?: LocationType, traitCaller?: LocationType): T;
 }["call"], drop0?: (value: T) => void): T {
 	return function_();
 }
@@ -1799,7 +1799,7 @@ function boxedTwo(): number {
 }
 function stdValues(): undefined {
 	const unsafeFunction: {
-		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"] = increment;
 	let v!: Arguments;
 	let v2!: number;
@@ -1823,7 +1823,7 @@ function stdValues(): undefined {
 		" beta ",
 		"gamma"
 	] satisfies string[];
-	const owned: RustString[] = Iter.collectVec(Iter.mapTracked(Iter.copied(Vec.iter(words)), pointed$[crate]_45126), void 0, {
+	const owned: RustStringType[] = Iter.collectVec(Iter.mapTracked(Iter.copied(Vec.iter(words)), pointed$[crate]_45126), void 0, {
 		size: 24,
 		align: 8,
 		niche: {
@@ -1838,7 +1838,7 @@ function stdValues(): undefined {
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
-	const from2: RustString[] = Iter.collectVec(Iter.map(Iter.copied(Vec.iter(words)), pointed$[crate]_45138), void 0, {
+	const from2: RustStringType[] = Iter.collectVec(Iter.map(Iter.copied(Vec.iter(words)), pointed$[crate]_45138), void 0, {
 		size: 24,
 		align: 8,
 		niche: {
@@ -1854,12 +1854,12 @@ function stdValues(): undefined {
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v3!: Arguments;
-	const args3: [string[], (number | bigint)[], RustString[], RustString[]] = [
+	const args3: [string[], (number | bigint)[], RustStringType[], RustStringType[]] = [
 		Vec.map(words.slice(), pointed$[crate]_45146),
 		Vec.map(words.slice(), pointed$[crate]_45153),
 		owned,
 		from2
-	] satisfies [string[], (number | bigint)[], RustString[], RustString[]];
+	] satisfies [string[], (number | bigint)[], RustStringType[], RustStringType[]];
 	const args4: Argument[] = [
 		Fmt.arg(args3[2], Vec.Debug(RustString.Debug).fmt),
 		Fmt.arg(args3[3], Vec.Debug(RustString.Debug).fmt),
@@ -2000,7 +2000,7 @@ function stdValues(): undefined {
 	}]);
 	print(v4);
 	let v5!: Arguments;
-	const args7: [RustString[], string[]] = [Iter.collectVec(Iter.map(Vec.iter(owned), pointed$[crate]_45267), void 0, {
+	const args7: [RustStringType[], string[]] = [Iter.collectVec(Iter.map(Vec.iter(owned), pointed$[crate]_45267), void 0, {
 		size: 24,
 		align: 8,
 		niche: {
@@ -2028,7 +2028,7 @@ function stdValues(): undefined {
 		name: "&str",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	})] satisfies [RustString[], string[]];
+	})] satisfies [RustStringType[], string[]];
 	const args8: Argument[] = [Fmt.arg(args7[0], Vec.Debug(RustString.Debug).fmt), Fmt.arg(args7[1], Vec.Debug(Str.Debug).fmt)] satisfies Argument[];
 	v5 = Fmt.compose([
 		"",
@@ -2063,7 +2063,7 @@ function stdValues(): undefined {
 		0
 	] satisfies number[];
 	let v6!: Arguments;
-	const args9: [number[], number[], RustString[]] = [
+	const args9: [number[], number[], RustStringType[]] = [
 		Vec.map(numbers.slice(), pointed$[crate]_45322),
 		Vec.map(numbers.slice(), pointed$[crate]_45329),
 		Iter.collectVec(Iter.map(Vec.iter(numbers), pointed$[crate]_45339), void 0, {
@@ -2081,7 +2081,7 @@ function stdValues(): undefined {
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		})
-	] satisfies [number[], number[], RustString[]];
+	] satisfies [number[], number[], RustStringType[]];
 	const args10: Argument[] = [
 		Fmt.arg(args9[0], Vec.Debug(I32.Debug).fmt),
 		Fmt.arg(args9[1], Vec.Debug(I32.Debug).fmt),
@@ -2129,7 +2129,7 @@ function stdValues(): undefined {
 	]);
 	print(v6);
 	let v7!: Arguments;
-	const args11: [number, Option<number>, number[]] = [
+	const args11: [number, OptionType<number>, number[]] = [
 		Iter.fold(Iter.copied(Vec.iter(numbers)), -2147483648, pointed$[crate]_45384),
 		Iter.reduce(Iter.copied(Vec.iter(numbers)), pointed$[crate]_45396),
 		Vec.map([
@@ -2137,7 +2137,7 @@ function stdValues(): undefined {
 			200,
 			255
 		] satisfies number[], pointed$[crate]_45406)
-	] satisfies [number, Option<number>, number[]];
+	] satisfies [number, OptionType<number>, number[]];
 	const args12: Argument[] = [
 		Fmt.arg(args11[0], I32.Display.fmt),
 		Fmt.arg(args11[1], Option.Debug(I32.Debug).fmt),
@@ -2185,11 +2185,11 @@ function stdValues(): undefined {
 	]);
 	print(v7);
 	let v8!: Arguments;
-	const args13: [Result<number, ParseIntError>[], boolean] = [Vec.map([
+	const args13: [ResultType<number, ParseIntErrorType>[], boolean] = [Vec.map([
 		"4",
 		"x",
 		"-9"
-	] satisfies string[], pointed$[crate]_45450), Iter.all(Str.chars("letters"), pointed$[crate]_45461)] satisfies [Result<number, ParseIntError>[], boolean];
+	] satisfies string[], pointed$[crate]_45450), Iter.all(Str.chars("letters"), pointed$[crate]_45461)] satisfies [ResultType<number, ParseIntErrorType>[], boolean];
 	const args14: Argument[] = [Fmt.arg(args13[0], Vec.Debug(Result.Debug(I32.Debug, ParseIntError.Debug)).fmt), Fmt.arg(args13[1], Bool.Display.fmt)] satisfies Argument[];
 	v8 = Fmt.compose([
 		"",
@@ -2217,11 +2217,11 @@ function stdValues(): undefined {
 		debugHex: null
 	}]);
 	print(v8);
-	const options: Option<number>[] = Vec.made([
+	const options: OptionType<number>[] = Vec.made([
 		some(1),
 		null,
 		some(3)
-	] satisfies Option<number>[], {
+	] satisfies OptionType<number>[], {
 		size: 2,
 		align: 1,
 		niche: {
@@ -2257,8 +2257,8 @@ function stdValues(): undefined {
 		name: "bool",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	}), apply<Option<number>, number, {
-		"call"(arg0: Option<number>, caller0?: Location, traitCaller?: Location): number;
+	}), apply<OptionType<number>, number, {
+		"call"(arg0: OptionType<number>, caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>(options, pointed$[crate]_45517, {
 		size: 1,
 		align: 1,
@@ -2296,7 +2296,7 @@ function stdValues(): undefined {
 	}]);
 	print(v9);
 	const points: Point[] = apply<[number, number], Point, {
-		"call"(arg0: [number, number], caller0?: Location, traitCaller?: Location): Point;
+		"call"(arg0: [number, number], caller0?: LocationType, traitCaller?: LocationType): Point;
 	}["call"]>(Vec.made([[1, 2] satisfies [number, number], [3, 4] satisfies [number, number]] satisfies [number, number][], {
 		size: 8,
 		align: 4,
@@ -2317,15 +2317,15 @@ function stdValues(): undefined {
 	const empty: number[] = make<number[]>(pointed$[crate]_45565);
 	const point: Point = make<Point>(pointed$[crate]_45571);
 	const default_2: {
-		"call"(caller0?: Location, traitCaller?: Location): RustString;
+		"call"(caller0?: LocationType, traitCaller?: LocationType): RustStringType;
 	}["call"] = pointed$[crate]_45577;
 	let v10!: Arguments;
-	const args17: [RustString, Point[], number[], Point] = [
+	const args17: [RustStringType, Point[], number[], Point] = [
 		default_2(),
 		points,
 		empty,
 		point
-	] satisfies [RustString, Point[], number[], Point];
+	] satisfies [RustStringType, Point[], number[], Point];
 	const args18: Argument[] = [
 		Fmt.arg(args17[1], Vec.Debug(impl4).fmt),
 		Fmt.arg(args17[2], Vec.Debug(U8.Debug).fmt),
@@ -2386,13 +2386,13 @@ function stdValues(): undefined {
 	]);
 	print(v10);
 	const boxed: {
-		"call"(caller0?: Location, traitCaller?: Location): number;
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"] = boxedOne;
 	const copied: {
-		"call"(caller0?: Location, traitCaller?: Location): number;
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"] = boxed;
 	let replaced2: {
-		"call"(caller0?: Location, traitCaller?: Location): number;
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"] = boxedOne;
 	replaced2 = boxedTwo;
 	let v11!: Arguments;
@@ -2431,7 +2431,7 @@ function stdValues(): undefined {
 		try {
 			live = false;
 			const make2 = (captured2: Loud): Remade<{
-				"call"(caller0?: Location, traitCaller?: Location): undefined;
+				"call"(caller0?: LocationType, traitCaller?: LocationType): undefined;
 			}["call"]> => {
 				let owned2 = true;
 				return Closure.remade(Closure.owning((): undefined => {
@@ -2443,14 +2443,14 @@ function stdValues(): undefined {
 						dropGlue0(captured2);
 					}
 				}), (): Remade<{
-					"call"(caller0?: Location, traitCaller?: Location): undefined;
+					"call"(caller0?: LocationType, traitCaller?: LocationType): undefined;
 				}["call"]> => {
 					const made: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue0], Location.stdAt(stdSite3)).clone([captured2]);
 					return make2(made[0]);
 				});
 			};
 			const boxedClosure: Remade<{
-				"call"(caller0?: Location, traitCaller?: Location): undefined;
+				"call"(caller0?: LocationType, traitCaller?: LocationType): undefined;
 			}["call"]> = make2(captured);
 			let live2 = true;
 			{
@@ -2458,7 +2458,7 @@ function stdValues(): undefined {
 				try {
 					live2 = false;
 					const movedClosure: Remade<{
-						"call"(caller0?: Location, traitCaller?: Location): undefined;
+						"call"(caller0?: LocationType, traitCaller?: LocationType): undefined;
 					}["call"]> = boxedClosure;
 					let live3 = true;
 					{
@@ -2466,7 +2466,7 @@ function stdValues(): undefined {
 						try {
 							live3 = false;
 							const once2: Remade<{
-								"call"(caller0?: Location, traitCaller?: Location): undefined;
+								"call"(caller0?: LocationType, traitCaller?: LocationType): undefined;
 							}["call"]> = movedClosure;
 							{
 								let unwound = false;
@@ -2540,13 +2540,13 @@ function stdValues(): undefined {
 								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 							});
 							let s3!: {
-								"call"(arg0: Loud, caller0?: Location, traitCaller?: Location): Option<Loud>;
+								"call"(arg0: Loud, caller0?: LocationType, traitCaller?: LocationType): OptionType<Loud>;
 							}["call"];
 							let live7 = true;
 							{
 								let unwound5 = false;
 								try {
-									s3 = (value5: Loud): Option<Loud> => {
+									s3 = (value5: Loud): OptionType<Loud> => {
 										let live6 = true;
 										{
 											let unwound4 = false;
@@ -2587,8 +2587,8 @@ function stdValues(): undefined {
 									}
 								}
 							}
-							const kept: Option<Loud>[] = apply<Loud, Option<Loud>, {
-								"call"(arg0: Loud, caller0?: Location, traitCaller?: Location): Option<Loud>;
+							const kept: OptionType<Loud>[] = apply<Loud, OptionType<Loud>, {
+								"call"(arg0: Loud, caller0?: LocationType, traitCaller?: LocationType): OptionType<Loud>;
 							}["call"]>(held2, s3, {
 								size: 16,
 								align: 8,
@@ -2752,7 +2752,7 @@ function pointerTripled(value: number): number {
 	return I32.add(I32.mul(value, 3, panicSite29), 1, panicSite29);
 }
 function pointersEqual<T>(left: T, right: T, dictionary1: {
-	readonly eq: (left: T, right: T, at?: Location) => boolean;
+	readonly eq: (left: T, right: T, at?: LocationType) => boolean;
 } & {
 	readonly isEq?: boolean | undefined;
 }, drop0?: (value: T) => void): boolean {
@@ -2799,14 +2799,14 @@ function pointersEqual<T>(left: T, right: T, dictionary1: {
 function firstPointer<T>(values3: T[] | SliceMut<T>, dictionary1: {
 	readonly clone: (value: T) => T;
 }, dictionary2: {
-	readonly clone: (value: T, at?: Location) => T;
+	readonly clone: (value: T, at?: LocationType) => T;
 } & {
-	"cloneFrom"?(target: T | Ref<T>, source: T, at?: Location): undefined;
-}): Option<T> {
+	"cloneFrom"?(target: T | Ref<T>, source: T, at?: LocationType): undefined;
+}): OptionType<T> {
 	return Option.copied(Vec.first(values3));
 }
 function returnedPointer<F extends {
-	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(function_: F, drop0?: (value: F) => void): F {
 	let live = true;
 	{
@@ -2836,25 +2836,25 @@ function returnedPointer<F extends {
 	}
 }
 function appliedPointer<F extends {
-	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(function_: F, value: number, drop0?: (value: F) => void): number {
 	return function_(value, panicSite31, Location.stdAt(stdSite0));
 }
 function pointerIdentity(): undefined {
 	const function_: {
-		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"] = pointerDoubled;
 	const other: {
-		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"] = pointerTripled;
 	const held: {
-		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"][] = Vec.made([
 		function_,
 		function_,
 		other
 	] satisfies {
-		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"][], {
 		size: 8,
 		align: 8,
@@ -2939,7 +2939,7 @@ function pointerIdentity(): undefined {
 	let v2!: Arguments;
 	const args3: [number | bigint, boolean, number | bigint] = [
 		IntegerCrossing.wideHybrid(Iter.count(Iter.filter(Vec.iter(held), (each: {
-			"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+			"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 		}["call"]): boolean => {
 			return Mem.functionAddress(each) === Mem.functionAddress(function_);
 		}), void 0, panicSite39)),
@@ -2948,7 +2948,7 @@ function pointerIdentity(): undefined {
 			isEq: true
 		}),
 		Option.unwrapOr(Option.map(Iter.position(Vec.iter(held), (each2: {
-			"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+			"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 		}["call"]): boolean => {
 			return Mem.functionAddress(each2) === Mem.functionAddress(other);
 		}), (crossed) => {
@@ -3001,8 +3001,8 @@ function pointerIdentity(): undefined {
 		}
 	]);
 	print(v2);
-	const optional: Option<{
-		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	const optional: OptionType<{
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]> = some(function_);
 	let v3!: Arguments;
 	const args5: [boolean, boolean, boolean] = [
@@ -3027,7 +3027,7 @@ function pointerIdentity(): undefined {
 			}),
 			isEq: true
 		}.eq(Option.map(optional, (each3: {
-			"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+			"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 		}["call"]): number | bigint => {
 			return Mem.functionAddressNumber(each3);
 		}), some(Mem.functionAddressNumber(function_)))
@@ -3081,19 +3081,19 @@ function pointerIdentity(): undefined {
 	let v4!: Arguments;
 	const args7: [boolean, boolean, boolean] = [
 		pointersEqual<{
-			"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+			"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 		}["call"]>(function_, function_, {
 			...Mem.FunctionPartialEq,
 			isEq: true
 		}),
 		pointersEqual<{
-			"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+			"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 		}["call"]>(function_, other, {
 			...Mem.FunctionPartialEq,
 			isEq: true
 		}),
-		pointersEqual<Option<{
-			"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		pointersEqual<OptionType<{
+			"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 		}["call"]>>(some(other), some(other), {
 			...Option.PartialEq({
 				...Mem.FunctionPartialEq,
@@ -3148,16 +3148,16 @@ function pointerIdentity(): undefined {
 		}
 	]);
 	print(v4);
-	const given: Option<{
-		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	const given: OptionType<{
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]> = firstPointer<{
-		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>([function_, other] satisfies {
-		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"][], Closure.cloneShared<{
-		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>(), Closure.cloneShared<{
-		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>());
 	let v5!: Arguments;
 	const args9: [boolean, boolean, number] = [
@@ -3169,12 +3169,12 @@ function pointerIdentity(): undefined {
 			isEq: true
 		}.eq(given, some(function_)),
 		Option.isSomeAnd(given, (each4: {
-			"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+			"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 		}["call"]): boolean => {
 			return Mem.functionAddress(each4) === Mem.functionAddress(function_);
 		}),
 		Option.mapOr(given, 0, (each5: {
-			"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+			"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 		}["call"]): number => {
 			return each5(5);
 		})
@@ -3226,16 +3226,16 @@ function pointerIdentity(): undefined {
 	]);
 	print(v5);
 	const back: {
-		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"] = returnedPointer<{
-		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>(function_);
 	let v6!: Arguments;
 	const args11: [boolean, boolean, number, number] = [
 		Mem.functionAddress(back) === Mem.functionAddress(function_),
 		Mem.functionAddress(back) === Mem.functionAddress(other),
 		appliedPointer<{
-			"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+			"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 		}["call"]>(back, 4),
 		Iter.sum(Vec.iter(Vec.map([3, 4] satisfies number[], back)), I32)
 	] satisfies [boolean, boolean, number, number];
@@ -3308,7 +3308,7 @@ export function main(): undefined {
 	return;
 }
 export function panicCaseUnwrapThroughValue(): undefined {
-	const options: Option<Loud>[] = Vec.made([some({ 0: "held" } satisfies Loud), null] satisfies Option<Loud>[], {
+	const options: OptionType<Loud>[] = Vec.made([some({ 0: "held" } satisfies Loud), null] satisfies OptionType<Loud>[], {
 		size: 16,
 		align: 8,
 		copy: false,
@@ -3328,7 +3328,7 @@ export function panicCaseUnwrapThroughValue(): undefined {
 		let unwound3 = false;
 		try {
 			live = false;
-			const values3: Loud[] = Iter.collectVec(Iter.mapTracked(Vec.intoIter<Option<Loud>>(options, dropGlue3), pointed$[crate]_46272), dropGlue0, {
+			const values3: Loud[] = Iter.collectVec(Iter.mapTracked(Vec.intoIter<OptionType<Loud>>(options, dropGlue3), pointed$[crate]_46272), dropGlue0, {
 				size: 16,
 				align: 8,
 				niche: {
@@ -3392,38 +3392,38 @@ export function panicCaseUnwrapThroughValue(): undefined {
 	}
 }
 export const impl1 = {
-	values: (arg0: Numbers) => {
+	values: (arg0: Numbers): number[] => {
 		return values(arg0);
 	},
 	summed: <F extends {
-		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>(arg0: Numbers, arg1: F, drop0?: (value: F) => void): number => {
 		return summed<Numbers, F>(arg0, arg1, impl1, void 0, drop0);
 	}
 };
 export const impl2 = {
-	values: (arg0: Doubled) => {
+	values: (arg0: Doubled): number[] => {
 		return values2(arg0);
 	},
 	summed: <F extends {
-		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>(arg0: Doubled, arg1: F, drop0?: (value: F) => void): number => {
 		return summed2(arg0, arg1, drop0);
 	}
 };
-export const impl3 = { clone: (arg0: Point, _at?: Location) => {
+export const impl3 = { clone: (arg0: Point, _at?: LocationType): Point => {
 	return clone(arg0);
 } };
-export const impl4 = { fmt: (arg0: Point, arg1: Formatter) => {
+export const impl4 = { fmt: (arg0: Point, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt(arg0, arg1);
 } };
-export const impl5 = { default: () => {
+export const impl5 = { default: (): Point => {
 	return default_();
 } };
-export const impl7 = { eq: (arg0: Point, arg1: Point, _at?: Location) => {
+export const impl7 = { eq: (arg0: Point, arg1: Point, _at?: LocationType): boolean => {
 	return eq(arg0, arg1);
 } };
-export const impl8 = { from: (arg0: [number, number], _at?: Location) => {
+export const impl8 = { from: (arg0: [number, number], _at?: LocationType): Point => {
 	return from(arg0);
 } };
 export const impl9 = { replace: <T>(arg0: T | Ref<T>, arg1: T, drop0?: (value: T) => void): undefined => {
@@ -3438,21 +3438,21 @@ Island.registerValue("[crate]:1416", pointerTripled);
 (function<S>(summing: S, dictionary1: {
 	"values"(arg0: S): number[];
 	"summed"(arg0: S, arg1: {
-		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"], drop1?: Glue<{
-		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>): number;
 }, layout0: SortLayout, drop0?: (value: S) => void): unknown {
 	return [(Island.instanceValue("[crate]:44105:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
 		return (argument0: S, argument1: {
-			"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+			"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 		}["call"]): number => {
 			return dictionary1.summed(argument0, argument1);
 		};
 	}) as unknown) as {
 		"call"(arg0: S, arg1: {
-			"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
-		}["call"], caller0?: Location, traitCaller?: Location): number;
+			"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+		}["call"], caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]];
 })(void 0 as never, impl2, {
 	size: 24,
@@ -3472,21 +3472,21 @@ Island.registerValue("[crate]:1416", pointerTripled);
 (function<S>(summing: S, dictionary1: {
 	"values"(arg0: S): number[];
 	"summed"(arg0: S, arg1: {
-		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"], drop1?: Glue<{
-		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>): number;
 }, layout0: SortLayout, drop0?: (value: S) => void): unknown {
 	return [(Island.instanceValue("[crate]:44105:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
 		return (argument0: S, argument1: {
-			"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+			"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 		}["call"]): number => {
 			return dictionary1.summed(argument0, argument1);
 		};
 	}) as unknown) as {
 		"call"(arg0: S, arg1: {
-			"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
-		}["call"], caller0?: Location, traitCaller?: Location): number;
+			"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+		}["call"], caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]];
 })(void 0 as never, impl1, {
 	size: 24,
@@ -3506,46 +3506,46 @@ Island.registerValue("[crate]:1416", pointerTripled);
 Island.registerMaker("values:[crate]:1383", function<S>(summing: S, dictionary1: {
 	"values"(arg0: S): number[];
 	"summed"(arg0: S, arg1: {
-		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"], drop1?: Glue<{
-		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>): number;
 }, layout0: SortLayout, drop0?: (value: S) => void): unknown {
 	return [(Island.instanceValue("[crate]:44105:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
 		return (argument0: S, argument1: {
-			"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+			"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 		}["call"]): number => {
 			return dictionary1.summed(argument0, argument1);
 		};
 	}) as unknown) as {
 		"call"(arg0: S, arg1: {
-			"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
-		}["call"], caller0?: Location, traitCaller?: Location): number;
+			"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+		}["call"], caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]];
 } as never);
 const pointed$[crate]_44144: {
 	"call"(arg0: {
-		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
-	}["call"], arg1: number, caller0?: Location, traitCaller?: Location): number;
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+	}["call"], arg1: number, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"] = (argument0: {
-	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"], argument1: number): number => {
 	return applied<{
-		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>(argument0, argument1);
 };
 Island.registerValue("[crate]:44144", pointed$[crate]_44144);
 const pointed$[crate]_44150: {
 	"call"(arg0: Remade<{
-		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
-	}["call"]>, arg1: number, caller0?: Location, traitCaller?: Location): number;
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+	}["call"]>, arg1: number, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"] = (argument0: Remade<{
-	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>, argument1: number): number => {
 	return applied<Remade<{
-		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>>(argument0, argument1, (value: Remade<{
-		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>): void => {
 		Closure.drop(value);
 	});
@@ -3553,75 +3553,75 @@ const pointed$[crate]_44150: {
 Island.registerValue("[crate]:44150", pointed$[crate]_44150);
 const pointed$[crate]_44201: {
 	"call"(arg0: {
-		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
-	}["call"], arg1: number, caller0?: Location, traitCaller?: Location): number;
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+	}["call"], arg1: number, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"] = (argument0: {
-	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"], argument1: number): number => {
 	return applied<{
-		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>(argument0, argument1);
 };
 Island.registerValue("[crate]:44201", pointed$[crate]_44201);
 const pointed$[crate]_44213: {
 	"call"(arg0: {
-		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
-	}["call"], arg1: number, caller0?: Location, traitCaller?: Location): number;
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+	}["call"], arg1: number, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"] = (argument0: {
-	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"], argument1: number): number => {
 	return twiceBorrowed<{
-		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>(argument0, argument1);
 };
 Island.registerValue("[crate]:44213", pointed$[crate]_44213);
 const pointed$[crate]_44289: {
 	"call"(arg0: Ref<{
-		"call"(caller0?: Location, traitCaller?: Location): number;
-	}["call"]>, arg1: number, caller0?: Location, traitCaller?: Location): number;
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
+	}["call"]>, arg1: number, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"] = (argument0: Ref<{
-	"call"(caller0?: Location, traitCaller?: Location): number;
+	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>, argument1: number): number => {
 	return repeated<{
-		"call"(caller0?: Location, traitCaller?: Location): number;
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>(argument0, argument1);
 };
 Island.registerValue("[crate]:44289", pointed$[crate]_44289);
 const pointed$[crate]_44557: {
 	"call"(arg0: {
-		"call"(caller0?: Location, traitCaller?: Location): number;
-	}["call"], caller0?: Location, traitCaller?: Location): Calls<{
-		"call"(caller0?: Location, traitCaller?: Location): number;
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
+	}["call"], caller0?: LocationType, traitCaller?: LocationType): Calls<{
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>;
 }["call"] = (argument0: {
-	"call"(caller0?: Location, traitCaller?: Location): number;
+	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]): Calls<{
-	"call"(caller0?: Location, traitCaller?: Location): number;
+	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]> => {
 	return Calls.make<{
-		"call"(caller0?: Location, traitCaller?: Location): number;
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>(argument0);
 };
 Island.registerValue("[crate]:44557", pointed$[crate]_44557);
 const pointed$[crate]_44569: {
 	"call"(arg0: Numbers, arg1: {
-		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
-	}["call"], caller0?: Location, traitCaller?: Location): number;
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+	}["call"], caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"] = (argument0: Numbers, argument1: {
-	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]): number => {
 	return impl1.summed(argument0, argument1);
 };
 Island.registerValue("[crate]:44569", pointed$[crate]_44569);
 const pointed$[crate]_44575: {
 	"call"(arg0: Numbers, arg1: Remade<{
-		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
-	}["call"]>, caller0?: Location, traitCaller?: Location): number;
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+	}["call"]>, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"] = (argument0: Numbers, argument1: Remade<{
-	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>): number => {
 	return impl1.summed(argument0, argument1, (value: Remade<{
-		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>): void => {
 		Closure.drop(value);
 	});
@@ -3629,13 +3629,13 @@ const pointed$[crate]_44575: {
 Island.registerValue("[crate]:44575", pointed$[crate]_44575);
 const pointed$[crate]_44686: {
 	"call"(arg0: Numbers, arg1: {
-		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
-	}["call"], caller0?: Location, traitCaller?: Location): number;
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+	}["call"], caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"] = (argument0: Numbers, argument1: {
-	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]): number => {
 	return impl1.summed(argument0, argument1, (value: {
-		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]): void => {
 		Closure.drop(value);
 	});
@@ -3643,134 +3643,134 @@ const pointed$[crate]_44686: {
 Island.registerValue("[crate]:44686", pointed$[crate]_44686);
 const pointed$[crate]_44693: {
 	"call"(arg0: Doubled, arg1: {
-		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
-	}["call"], caller0?: Location, traitCaller?: Location): number;
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+	}["call"], caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"] = (argument0: Doubled, argument1: {
-	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]): number => {
 	return impl2.summed(argument0, argument1, (value: {
-		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]): void => {
 		Closure.drop(value);
 	});
 };
 Island.registerValue("[crate]:44693", pointed$[crate]_44693);
 const pointed$[crate]_45126: {
-	"call"(arg0: string, caller0?: Location, traitCaller?: Location): RustString;
-}["call"] = (argument0_: string, caller0: Location, traitCaller: Location): RustString => {
+	"call"(arg0: string, caller0?: LocationType, traitCaller?: LocationType): RustStringType;
+}["call"] = (argument0_: string, caller0: LocationType, traitCaller: LocationType): RustStringType => {
 	return RustString.from(argument0_);
 };
 Island.registerValue("[crate]:45126", pointed$[crate]_45126);
 const pointed$[crate]_45138: {
-	"call"(arg0: string, caller0?: Location, traitCaller?: Location): RustString;
-}["call"] = (argument0_2: string): RustString => {
+	"call"(arg0: string, caller0?: LocationType, traitCaller?: LocationType): RustStringType;
+}["call"] = (argument0_2: string): RustStringType => {
 	return RustString.from(argument0_2);
 };
 Island.registerValue("[crate]:45138", pointed$[crate]_45138);
 const pointed$[crate]_45146: {
-	"call"(arg0: string, caller0?: Location, traitCaller?: Location): string;
+	"call"(arg0: string, caller0?: LocationType, traitCaller?: LocationType): string;
 }["call"] = (argument0_3: string): string => {
 	return Str.trim(argument0_3);
 };
 Island.registerValue("[crate]:45146", pointed$[crate]_45146);
 const pointed$[crate]_45153: {
-	"call"(arg0: string, caller0?: Location, traitCaller?: Location): number | bigint;
+	"call"(arg0: string, caller0?: LocationType, traitCaller?: LocationType): number | bigint;
 }["call"] = (argument0_4: string): number | bigint => {
 	return IntegerCrossing.wideHybrid(Str.len(argument0_4));
 };
 Island.registerValue("[crate]:45153", pointed$[crate]_45153);
 const pointed$[crate]_45216: {
-	"call"(arg0: number[], caller0?: Location, traitCaller?: Location): number | bigint;
+	"call"(arg0: number[], caller0?: LocationType, traitCaller?: LocationType): number | bigint;
 }["call"] = (argument0_5: number[]): number | bigint => {
 	return IntegerCrossing.wideHybrid(Vec.len(argument0_5));
 };
 Island.registerValue("[crate]:45216", pointed$[crate]_45216);
 const pointed$[crate]_45228: {
-	"call"(arg0: number[], caller0?: Location, traitCaller?: Location): boolean;
+	"call"(arg0: number[], caller0?: LocationType, traitCaller?: LocationType): boolean;
 }["call"] = (argument0_6: number[]): boolean => {
 	return Vec.isEmpty(argument0_6);
 };
 Island.registerValue("[crate]:45228", pointed$[crate]_45228);
 const pointed$[crate]_45267: {
-	"call"(arg0: RustString, caller0?: Location, traitCaller?: Location): RustString;
-}["call"] = (argument0_7: RustString): RustString => {
+	"call"(arg0: RustStringType, caller0?: LocationType, traitCaller?: LocationType): RustStringType;
+}["call"] = (argument0_7: RustStringType): RustStringType => {
 	return RustString.Clone.clone(argument0_7);
 };
 Island.registerValue("[crate]:45267", pointed$[crate]_45267);
 const pointed$[crate]_45281: {
-	"call"(arg0: RustString, caller0?: Location, traitCaller?: Location): string;
-}["call"] = (argument0_8: RustString): string => {
+	"call"(arg0: RustStringType, caller0?: LocationType, traitCaller?: LocationType): string;
+}["call"] = (argument0_8: RustStringType): string => {
 	return argument0_8.text;
 };
 Island.registerValue("[crate]:45281", pointed$[crate]_45281);
 const pointed$[crate]_45322: {
-	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"] = (argument0_9: number): number => {
 	return I32.abs(argument0_9);
 };
 Island.registerValue("[crate]:45322", pointed$[crate]_45322);
 const pointed$[crate]_45329: {
-	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"] = (argument0_10: number): number => {
 	return I32.wrappingNeg(argument0_10);
 };
 Island.registerValue("[crate]:45329", pointed$[crate]_45329);
 const pointed$[crate]_45339: {
-	"call"(arg0: number, caller0?: Location, traitCaller?: Location): RustString;
-}["call"] = (argument0_11: number): RustString => {
+	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): RustStringType;
+}["call"] = (argument0_11: number): RustStringType => {
 	return RustString.toString(argument0_11, I32.Display);
 };
 Island.registerValue("[crate]:45339", pointed$[crate]_45339);
 const pointed$[crate]_45384: {
-	"call"(arg0: number, arg1: number, caller0?: Location, traitCaller?: Location): number;
+	"call"(arg0: number, arg1: number, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"] = (argument0_12: number, argument1_: number): number => {
 	return I32.max(argument0_12, argument1_);
 };
 Island.registerValue("[crate]:45384", pointed$[crate]_45384);
 const pointed$[crate]_45396: {
-	"call"(arg0: number, arg1: number, caller0?: Location, traitCaller?: Location): number;
+	"call"(arg0: number, arg1: number, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"] = (argument0_13: number, argument1_2: number): number => {
 	return I32.min(argument0_13, argument1_2);
 };
 Island.registerValue("[crate]:45396", pointed$[crate]_45396);
 const pointed$[crate]_45406: {
-	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"] = (argument0_14: number): number => {
 	return U32.cast(argument0_14, "u8");
 };
 Island.registerValue("[crate]:45406", pointed$[crate]_45406);
 const pointed$[crate]_45450: {
-	"call"(arg0: string, caller0?: Location, traitCaller?: Location): Result<number, ParseIntError>;
-}["call"] = (argument0_15: string): Result<number, ParseIntError> => {
+	"call"(arg0: string, caller0?: LocationType, traitCaller?: LocationType): ResultType<number, ParseIntErrorType>;
+}["call"] = (argument0_15: string): ResultType<number, ParseIntErrorType> => {
 	return I32.fromStr(argument0_15);
 };
 Island.registerValue("[crate]:45450", pointed$[crate]_45450);
 const pointed$[crate]_45461: {
-	"call"(arg0: string, caller0?: Location, traitCaller?: Location): boolean;
+	"call"(arg0: string, caller0?: LocationType, traitCaller?: LocationType): boolean;
 }["call"] = (argument0_16: string): boolean => {
 	return Char.isAlphabetic(argument0_16);
 };
 Island.registerValue("[crate]:45461", pointed$[crate]_45461);
 const pointed$[crate]_45508: {
-	"call"(arg0: Option<number>, caller0?: Location, traitCaller?: Location): boolean;
-}["call"] = (argument0_17: Option<number>): boolean => {
+	"call"(arg0: OptionType<number>, caller0?: LocationType, traitCaller?: LocationType): boolean;
+}["call"] = (argument0_17: OptionType<number>): boolean => {
 	return Option.isSome(argument0_17);
 };
 Island.registerValue("[crate]:45508", pointed$[crate]_45508);
 const pointed$[crate]_45517: {
-	"call"(arg0: Option<number>, caller0?: Location, traitCaller?: Location): number;
-}["call"] = (argument0_18: Option<number>): number => {
+	"call"(arg0: OptionType<number>, caller0?: LocationType, traitCaller?: LocationType): number;
+}["call"] = (argument0_18: OptionType<number>): number => {
 	return Option.unwrapOr(argument0_18, 0);
 };
 Island.registerValue("[crate]:45517", pointed$[crate]_45517);
 const pointed$[crate]_45559: {
-	"call"(arg0: [number, number], caller0?: Location, traitCaller?: Location): Point;
+	"call"(arg0: [number, number], caller0?: LocationType, traitCaller?: LocationType): Point;
 }["call"] = (argument0_19: [number, number]): Point => {
 	return from(argument0_19);
 };
 Island.registerValue("[crate]:45559", pointed$[crate]_45559);
 const pointed$[crate]_45564: {
-	"call"(caller0?: Location, traitCaller?: Location): number[];
+	"call"(caller0?: LocationType, traitCaller?: LocationType): number[];
 }["call"] = (): number[] => {
 	return Vec.Default<number>({
 		size: 1,
@@ -3784,31 +3784,31 @@ const pointed$[crate]_45564: {
 };
 Island.registerValue("[crate]:45564", pointed$[crate]_45564);
 const pointed$[crate]_45565: {
-	"call"(caller0?: Location, traitCaller?: Location): number[];
+	"call"(caller0?: LocationType, traitCaller?: LocationType): number[];
 }["call"] = pointed$[crate]_45564;
 Island.registerValue("[crate]:45565", pointed$[crate]_45565);
 const pointed$[crate]_45570: {
-	"call"(caller0?: Location, traitCaller?: Location): Point;
+	"call"(caller0?: LocationType, traitCaller?: LocationType): Point;
 }["call"] = (): Point => {
 	return impl5.default();
 };
 Island.registerValue("[crate]:45570", pointed$[crate]_45570);
 const pointed$[crate]_45571: {
-	"call"(caller0?: Location, traitCaller?: Location): Point;
+	"call"(caller0?: LocationType, traitCaller?: LocationType): Point;
 }["call"] = pointed$[crate]_45570;
 Island.registerValue("[crate]:45571", pointed$[crate]_45571);
 const pointed$[crate]_45576: {
-	"call"(caller0?: Location, traitCaller?: Location): RustString;
-}["call"] = (): RustString => {
+	"call"(caller0?: LocationType, traitCaller?: LocationType): RustStringType;
+}["call"] = (): RustStringType => {
 	return RustString.Default.default();
 };
 Island.registerValue("[crate]:45576", pointed$[crate]_45576);
 const pointed$[crate]_45577: {
-	"call"(caller0?: Location, traitCaller?: Location): RustString;
+	"call"(caller0?: LocationType, traitCaller?: LocationType): RustStringType;
 }["call"] = pointed$[crate]_45576;
 Island.registerValue("[crate]:45577", pointed$[crate]_45577);
 const pointed$[crate]_45699: {
-	"call"(arg0: Loud, caller0?: Location, traitCaller?: Location): undefined;
+	"call"(arg0: Loud, caller0?: LocationType, traitCaller?: LocationType): undefined;
 }["call"] = (argument0_20: Loud): undefined => {
 	let live5 = true;
 	{
@@ -3836,20 +3836,20 @@ const pointed$[crate]_45699: {
 };
 Island.registerValue("[crate]:45699", pointed$[crate]_45699);
 const pointed$[crate]_45737: {
-	"call"(arg0: number[], arg1: number[], caller0?: Location, traitCaller?: Location): undefined;
+	"call"(arg0: number[], arg1: number[], caller0?: LocationType, traitCaller?: LocationType): undefined;
 }["call"] = (argument0: number[], argument1: number[]): undefined => {
 	return replace2<number[]>(argument0, argument1);
 };
 Island.registerValue("[crate]:45737", pointed$[crate]_45737);
 const pointed$[crate]_45754: {
-	"call"(arg0: number[], arg1: number[], caller0?: Location, traitCaller?: Location): undefined;
+	"call"(arg0: number[], arg1: number[], caller0?: LocationType, traitCaller?: LocationType): undefined;
 }["call"] = (argument0: number[], argument1: number[]): undefined => {
 	return impl9.replace(argument0, argument1);
 };
 Island.registerValue("[crate]:45754", pointed$[crate]_45754);
 const pointed$[crate]_46272: {
-	"call"(arg0: Option<Loud>, caller0?: Location, traitCaller?: Location): Loud;
-}["call"] = (argument0_: Option<Loud>, caller0: Location, traitCaller: Location): Loud => {
+	"call"(arg0: OptionType<Loud>, caller0?: LocationType, traitCaller?: LocationType): Loud;
+}["call"] = (argument0_: OptionType<Loud>, caller0: LocationType, traitCaller: LocationType): Loud => {
 	let live2 = true;
 	{
 		let unwound = false;

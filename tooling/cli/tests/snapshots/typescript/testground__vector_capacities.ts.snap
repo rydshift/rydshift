@@ -1,9 +1,9 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
 import { U8, U16, U32, U64, Usize, IntegerCrossing, RustString, Fmt, print, Vec, unwrapSome, unwinding, continued, continueUnwinding, Tuple, Unit, Range, Discriminant, VecDeque, BinaryHeap, Iter, Location } from "@rydshift/mirror";
-import type { Option, Arguments, Argument, Ref, OrderingType, SortLayout, ArrayIter } from "@rydshift/mirror";
+import type { OptionType, Arguments, Argument, Ref, OrderingType, VecDequeType, BinaryHeapType, RustStringType, SortLayout, ArrayIter, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/testground/src/vector_capacities.rs", 16, 27);
 const panicSite1 = Location.at("tooling/testground/src/vector_capacities.rs", 17, 12);
 const panicSite2 = Location.at("tooling/testground/src/vector_capacities.rs", 18, 35);
@@ -34,7 +34,7 @@ const panicSite25 = Location.at("tooling/testground/src/vector_capacities.rs", 1
 const panicSite26 = Location.at("tooling/testground/src/vector_capacities.rs", 212, 26);
 const stdSite1 = Location.librarySite("library/core/src/slice/cmp.rs", 123, 25);
 const stdSite2 = Location.librarySite("library/core/src/array/mod.rs", 486, 21);
-function dropGlue0<T>(value: VecDeque<T>, drop0?: (value: T) => void): void {
+function dropGlue0<T>(value: VecDequeType<T>, drop0?: (value: T) => void): void {
 	Vec.dropEach(value, (element) => {
 		if (drop0 !== void 0) {
 			drop0(element);
@@ -48,7 +48,7 @@ function dropGlue1<T>(value: T[], drop0?: (value: T) => void): void {
 		}
 	});
 }
-function dropGlue2<T>(value: BinaryHeap<T>, drop0?: (value: T) => void): void {
+function dropGlue2<T>(value: BinaryHeapType<T>, drop0?: (value: T) => void): void {
 	Vec.dropEach(value, (element) => {
 		if (drop0 !== void 0) {
 			drop0(element);
@@ -83,7 +83,7 @@ function dropGlue6<T>(value: T[], drop0?: (value: T) => void): void {
 		}
 	});
 }
-function dropGlue7<T>(value: Option<T>, drop0?: (value: T) => void): void {
+function dropGlue7<T>(value: OptionType<T>, drop0?: (value: T) => void): void {
 	if (value !== null) {
 		{
 			const dropped = unwrapSome(value) as T;
@@ -96,33 +96,33 @@ function dropGlue7<T>(value: Option<T>, drop0?: (value: T) => void): void {
 function pushed<T>(value: T, count: number | bigint, dictionary1: {
 	readonly cmp: (left: T, right: T) => OrderingType;
 }, dictionary2: {
-	readonly partialCmp: (left: T, right: T, at?: Location) => Option<OrderingType>;
+	readonly partialCmp: (left: T, right: T, at?: LocationType) => OptionType<OrderingType>;
 }, dictionary3: {
-	readonly eq: (left: T, right: T, at?: Location) => boolean;
+	readonly eq: (left: T, right: T, at?: LocationType) => boolean;
 } & {
 	readonly isEq?: boolean | undefined;
 }, dictionary4: {
-	readonly clone: (value: T, at?: Location) => T;
+	readonly clone: (value: T, at?: LocationType) => T;
 } & {
-	"cloneFrom"?(target: T | Ref<T>, source: T, at?: Location): undefined;
+	"cloneFrom"?(target: T | Ref<T>, source: T, at?: LocationType): undefined;
 }, layout0: SortLayout | undefined, drop0?: (value: T) => void): (number | bigint)[][] {
 	{
 		let unwound4 = false;
 		try {
 			const held2: T[] = Vec.made(Vec.new(), layout0) satisfies T[];
-			let s2!: VecDeque<T>;
-			let s3!: BinaryHeap<T>;
+			let s2!: VecDequeType<T>;
+			let s3!: BinaryHeapType<T>;
 			let live2 = true;
 			{
 				let unwound2 = false;
 				try {
-					const held: VecDeque<T> = VecDeque.new(layout0) satisfies VecDeque<T>;
-					let s!: BinaryHeap<T>;
+					const held: VecDequeType<T> = VecDeque.new(layout0) satisfies VecDequeType<T>;
+					let s!: BinaryHeapType<T>;
 					let live = true;
 					{
 						let unwound = false;
 						try {
-							s = BinaryHeap.new(dictionary2, layout0) satisfies BinaryHeap<T>;
+							s = BinaryHeap.new(dictionary2, layout0) satisfies BinaryHeapType<T>;
 							live = false;
 						} catch (thrown) {
 							unwound = true;
@@ -160,13 +160,13 @@ function pushed<T>(value: T, count: number | bigint, dictionary1: {
 				}
 			}
 			let vector!: T[];
-			let deque!: VecDeque<T>;
-			let heap!: BinaryHeap<T>;
+			let deque!: VecDequeType<T>;
+			let heap!: BinaryHeapType<T>;
 			const patternValue = [
 				held2,
 				s2,
 				s3
-			] satisfies [T[], VecDeque<T>, BinaryHeap<T>];
+			] satisfies [T[], VecDequeType<T>, BinaryHeapType<T>];
 			true && (vector = patternValue[0], true) && (deque = patternValue[1], true) && (heap = patternValue[2], true);
 			{
 				let unwound3 = false;
@@ -280,9 +280,9 @@ function pushed<T>(value: T, count: number | bigint, dictionary1: {
 	}
 }
 function reserved<T>(value: T, dictionary1: {
-	readonly clone: (value: T, at?: Location) => T;
+	readonly clone: (value: T, at?: LocationType) => T;
 } & {
-	"cloneFrom"?(target: T | Ref<T>, source: T, at?: Location): undefined;
+	"cloneFrom"?(target: T | Ref<T>, source: T, at?: LocationType): undefined;
 }, layout0: SortLayout | undefined, drop0?: (value: T) => void): (number | bigint)[] {
 	let live = true;
 	{
@@ -354,9 +354,9 @@ function reserved<T>(value: T, dictionary1: {
 	}
 }
 function changed<T>(value: T, dictionary1: {
-	readonly clone: (value: T, at?: Location) => T;
+	readonly clone: (value: T, at?: LocationType) => T;
 } & {
-	"cloneFrom"?(target: T | Ref<T>, source: T, at?: Location): undefined;
+	"cloneFrom"?(target: T | Ref<T>, source: T, at?: LocationType): undefined;
 }, layout0: SortLayout | undefined, drop0?: (value: T) => void): (number | bigint)[] {
 	let live = true;
 	{
@@ -537,9 +537,9 @@ function changed<T>(value: T, dictionary1: {
 	}
 }
 function collected<T>(value: T, dictionary1: {
-	readonly clone: (value: T, at?: Location) => T;
+	readonly clone: (value: T, at?: LocationType) => T;
 } & {
-	"cloneFrom"?(target: T | Ref<T>, source: T, at?: Location): undefined;
+	"cloneFrom"?(target: T | Ref<T>, source: T, at?: LocationType): undefined;
 }, dictionary2: {
 	readonly default: () => T;
 }, layout0: SortLayout | undefined, drop0?: (value: T) => void): (number | bigint)[] {
@@ -729,11 +729,11 @@ function collected<T>(value: T, dictionary1: {
 													try {
 														loop2: for (const item2 of Range.new<number>(0, advanced)) {
 															const _5: number = item2;
-															let tmp3!: Option<T> | undefined;
+															let tmp3!: OptionType<T> | undefined;
 															{
 																let unwound4 = false;
 																try {
-																	const t3: Option<T> = Iter.next(given);
+																	const t3: OptionType<T> = Iter.next(given);
 																	tmp3 = t3;
 																} catch (thrown4) {
 																	unwound4 = true;
@@ -958,7 +958,7 @@ function inPlace(): (number | bigint)[] {
 	});
 }
 function dequeRoom(): (number | bigint)[] {
-	let deque: VecDeque<number> = VecDeque.withCapacity(3, {
+	let deque: VecDequeType<number> = VecDeque.withCapacity(3, {
 		size: 4,
 		align: 4,
 		copy: true,
@@ -1031,7 +1031,7 @@ function dequeRoom(): (number | bigint)[] {
 		return U32.rem(value, 2, panicSite23) === 0;
 	}));
 	Vec.push(caps, IntegerCrossing.wideHybrid(VecDeque.capacity(deque)));
-	let other: VecDeque<number> = VecDeque.withCapacity(30, {
+	let other: VecDequeType<number> = VecDeque.withCapacity(30, {
 		size: 4,
 		align: 4,
 		copy: true,
@@ -1054,7 +1054,7 @@ function dequeRoom(): (number | bigint)[] {
 	return caps;
 }
 function heapRoom(): (number | bigint)[] {
-	let heap: BinaryHeap<number> = BinaryHeap.withCapacity(3, U32.PartialOrd, {
+	let heap: BinaryHeapType<number> = BinaryHeap.withCapacity(3, U32.PartialOrd, {
 		size: 4,
 		align: 4,
 		copy: true,
@@ -1125,7 +1125,7 @@ function heapRoom(): (number | bigint)[] {
 		return U32.rem(value, 2, panicSite24) === 0;
 	}));
 	Vec.push(caps, IntegerCrossing.wideHybrid(BinaryHeap.capacity(heap)));
-	let other: BinaryHeap<number> = BinaryHeap.withCapacity(30, U32.PartialOrd, {
+	let other: BinaryHeapType<number> = BinaryHeap.withCapacity(30, U32.PartialOrd, {
 		size: 4,
 		align: 4,
 		copy: true,
@@ -1158,7 +1158,7 @@ function converted(): (number | bigint)[] {
 		1,
 		5
 	] satisfies number[]);
-	const fromVector: VecDeque<number> = VecDeque.from(Vec.Clone(U16.Clone, void 0, Location.stdAt(stdSite0)).clone(vector), {
+	const fromVector: VecDequeType<number> = VecDeque.from(Vec.Clone(U16.Clone, void 0, Location.stdAt(stdSite0)).clone(vector), {
 		size: 2,
 		align: 2,
 		copy: true,
@@ -1169,7 +1169,7 @@ function converted(): (number | bigint)[] {
 	});
 	let advanced: ArrayIter<number> = Vec.intoIter<number>(Vec.Clone(U16.Clone, void 0, Location.stdAt(stdSite0)).clone(vector), void 0, "positional");
 	Iter.next(advanced);
-	const collectedVector: VecDeque<number> = Iter.collectVecDeque(advanced, {
+	const collectedVector: VecDequeType<number> = Iter.collectVecDeque(advanced, {
 		size: 2,
 		align: 2,
 		copy: true,
@@ -1178,7 +1178,7 @@ function converted(): (number | bigint)[] {
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
-	const collectedDeque: VecDeque<number> = Iter.collectVecDeque(VecDeque.intoIter(VecDeque.Clone(U16.Clone).clone(fromVector)), {
+	const collectedDeque: VecDequeType<number> = Iter.collectVecDeque(VecDeque.intoIter(VecDeque.Clone(U16.Clone).clone(fromVector)), {
 		size: 2,
 		align: 2,
 		copy: true,
@@ -1187,7 +1187,7 @@ function converted(): (number | bigint)[] {
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
-	const collectedRange: VecDeque<number> = Iter.collectVecDeque(Range.new<number>(0, 9), {
+	const collectedRange: VecDequeType<number> = Iter.collectVecDeque(Range.new<number>(0, 9), {
 		size: 2,
 		align: 2,
 		copy: true,
@@ -1196,7 +1196,7 @@ function converted(): (number | bigint)[] {
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
-	const collectedFilter: VecDeque<number> = Iter.collectVecDeque(Iter.filter(Range.new<number>(0, 9), (value: number): boolean => {
+	const collectedFilter: VecDequeType<number> = Iter.collectVecDeque(Iter.filter(Range.new<number>(0, 9), (value: number): boolean => {
 		return U16.rem(value, 3, panicSite25) === 0;
 	}), {
 		size: 2,
@@ -1207,7 +1207,7 @@ function converted(): (number | bigint)[] {
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
-	let roomy: VecDeque<number> = VecDeque.withCapacity(12, {
+	let roomy: VecDequeType<number> = VecDeque.withCapacity(12, {
 		size: 2,
 		align: 2,
 		copy: true,
@@ -1217,7 +1217,7 @@ function converted(): (number | bigint)[] {
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	VecDeque.extend(roomy, [5, 6] satisfies number[]);
-	const heap: BinaryHeap<number> = BinaryHeap.from(Vec.Clone(U16.Clone, void 0, Location.stdAt(stdSite0)).clone(vector), U16.PartialOrd, {
+	const heap: BinaryHeapType<number> = BinaryHeap.from(Vec.Clone(U16.Clone, void 0, Location.stdAt(stdSite0)).clone(vector), U16.PartialOrd, {
 		size: 2,
 		align: 2,
 		copy: true,
@@ -1226,7 +1226,7 @@ function converted(): (number | bigint)[] {
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
-	let heapRoomy: BinaryHeap<number> = BinaryHeap.withCapacity(9, U8.PartialOrd, {
+	let heapRoomy: BinaryHeapType<number> = BinaryHeap.withCapacity(9, U8.PartialOrd, {
 		size: 1,
 		align: 1,
 		copy: true,
@@ -1263,7 +1263,7 @@ function converted(): (number | bigint)[] {
 			name: "u64",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-		}).default() satisfies VecDeque<bigint>)),
+		}).default() satisfies VecDequeType<bigint>)),
 		IntegerCrossing.wideHybrid(VecDeque.capacity(VecDeque.new({
 			size: 0,
 			align: 1,
@@ -1272,7 +1272,7 @@ function converted(): (number | bigint)[] {
 			name: "()",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-		}) satisfies VecDeque<undefined>)),
+		}) satisfies VecDequeType<undefined>)),
 		IntegerCrossing.wideHybrid(Vec.capacity(VecDeque.intoVec(VecDeque.Clone(U16.Clone).clone(roomy)))),
 		IntegerCrossing.wideHybrid(Vec.capacity(Iter.collectVec(VecDeque.intoIter(roomy), void 0, {
 			size: 2,
@@ -1601,7 +1601,7 @@ export function main(): undefined {
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		}),
-		collected<RustString>(RustString.from("held"), RustString.Clone, RustString.Default, {
+		collected<RustStringType>(RustString.from("held"), RustString.Clone, RustString.Default, {
 			size: 24,
 			align: 8,
 			niche: {
@@ -1787,7 +1787,7 @@ export function panicCaseVectorCapacityOverflow(): undefined {
 	return;
 }
 export function panicCaseDequeReserveOverflow(): undefined {
-	let deque: VecDeque<number> = VecDeque.from([1] satisfies number[], {
+	let deque: VecDequeType<number> = VecDeque.from([1] satisfies number[], {
 		size: 1,
 		align: 1,
 		copy: true,
@@ -1808,7 +1808,7 @@ export function panicCaseDequeReserveOverflow(): undefined {
 	return;
 }
 export function panicCaseDequeWithCapacityOverflow(): undefined {
-	const deque: VecDeque<bigint> = VecDeque.withCapacity(18446744073709551615n, {
+	const deque: VecDequeType<bigint> = VecDeque.withCapacity(18446744073709551615n, {
 		size: 8,
 		align: 8,
 		copy: true,
@@ -1835,7 +1835,7 @@ export function panicCaseDequeWithCapacityOverflow(): undefined {
 	return;
 }
 export function panicCaseHeapReserveOverflow(): undefined {
-	let heap: BinaryHeap<number> = BinaryHeap.from([1] satisfies number[], U8.PartialOrd, {
+	let heap: BinaryHeapType<number> = BinaryHeap.from([1] satisfies number[], U8.PartialOrd, {
 		size: 1,
 		align: 1,
 		copy: true,

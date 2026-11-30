@@ -2,7 +2,7 @@
 // trait object of one of them: each method is the object's own, through the record its vtable
 // holds, so a method the value's type does not override is the trait's default for that type.
 import { greaterOrEqual, greaterThan, lessOrEqual, lessThan, notEqual } from "../cmp/cmp.ts";
-import type { Dyn } from "./index.ts";
+import type { Dyn } from "./dyn.ts";
 import { place } from "./dyn-places.ts";
 import type { Location } from "./location.ts";
 import type { PartialEq, PartialOrd } from "./traits.ts";

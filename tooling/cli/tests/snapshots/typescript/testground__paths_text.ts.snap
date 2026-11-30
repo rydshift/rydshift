@@ -1,13 +1,13 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
 import { Isize, U8, Usize, IntegerCrossing, Bool, Str, RustString, Fmt, print, Vec, panicLiteral, Option, Result, ref, RefRecord, deref, Ordering, Discriminant, Iter, Cow, Hasher, DefaultHasher, OsStr, Path, PathComponent, PathComponents, StripPrefixError } from "@rydshift/mirror";
-import type { Arguments, Argument, Ref, OrderingType, ArrayIter, Location } from "@rydshift/mirror";
+import type { PathComponentType, PathComponentsType, StripPrefixErrorType, OptionType, ResultType, Arguments, Argument, Ref, OrderingType, RustStringType, HasherType, DefaultHasherType, CowType, ArrayIter, LocationType } from "@rydshift/mirror";
 function hashed<T>(value: T, dictionary1: {
-	"hash"(value: T, right: Hasher): undefined;
+	"hash"(value: T, right: HasherType): undefined;
 }, drop0?: (value: T) => void): bigint {
-	let hasher: DefaultHasher = DefaultHasher.new();
+	let hasher: DefaultHasherType = DefaultHasher.new();
 	dictionary1.hash(value, hasher);
 	return Hasher.finish(hasher);
 }
@@ -69,18 +69,18 @@ function text(): undefined {
 	print(v);
 	const borrowed: number[] = owned;
 	let v2!: Arguments;
-	const args3: [Option<string>, Cow<string, RustString>, boolean] = [
+	const args3: [OptionType<string>, CowType<string, RustStringType>, boolean] = [
 		OsStr.toStr(borrowed),
 		OsStr.toStringLossyHeld(borrowed),
 		OsStr.isEmpty(borrowed)
-	] satisfies [Option<string>, Cow<string, RustString>, boolean];
+	] satisfies [OptionType<string>, CowType<string, RustStringType>, boolean];
 	const args4: Argument[] = [
 		Fmt.arg(args3[0], Option.Debug(Str.Debug).fmt),
 		Fmt.arg(args3[1], Cow.Debug(Str.Debug, {
 			toOwned: (value: string) => {
 				return RustString.from(value);
 			},
-			owned_0: { borrow: (value: RustString) => {
+			owned_0: { borrow: (value: RustStringType) => {
 				return value.text;
 			} }
 		}, RustString.Debug).fmt),
@@ -133,11 +133,11 @@ function text(): undefined {
 		121
 	]);
 	let v3!: Arguments;
-	const args5: [Option<string>, Cow<string, RustString>, number[]] = [
+	const args5: [OptionType<string>, CowType<string, RustStringType>, number[]] = [
 		OsStr.toStr(invalid),
 		OsStr.toStringLossyHeld(invalid),
 		invalid
-	] satisfies [Option<string>, Cow<string, RustString>, number[]];
+	] satisfies [OptionType<string>, CowType<string, RustStringType>, number[]];
 	const args6: Argument[] = [
 		Fmt.arg(args5[2], OsStr.Debug.fmt),
 		Fmt.arg(args5[0], Option.Debug(Str.Debug).fmt),
@@ -145,7 +145,7 @@ function text(): undefined {
 			toOwned: (value: string) => {
 				return RustString.from(value);
 			},
-			owned_0: { borrow: (value: RustString) => {
+			owned_0: { borrow: (value: RustStringType) => {
 				return value.text;
 			} }
 		}, RustString.Display).fmt)
@@ -313,8 +313,8 @@ function text(): undefined {
 function components(): undefined {
 	const path: number[] = OsStr.ofText("/usr/./local//bin/../lib.tar.gz");
 	loop: for (const item of Path.components(path)) {
-		const component: PathComponent = item;
-		let v!: RustString;
+		const component: PathComponentType = item;
+		let v!: RustStringType;
 		let matched: boolean = false;
 		if (!matched && true && component.tag === "RootDir") {
 			matched = true;
@@ -331,7 +331,7 @@ function components(): undefined {
 		let name!: number[];
 		if (!matched && true && component.tag === "Normal" && (name = component[0], true)) {
 			matched = true;
-			let v2!: RustString;
+			let v2!: RustStringType;
 			let v3!: Arguments;
 			const args: [number[]] = [name] satisfies [number[]];
 			const args2: Argument[] = [Fmt.arg(args[0], OsStr.Debug.fmt)] satisfies Argument[];
@@ -356,9 +356,9 @@ function components(): undefined {
 		if (!matched) {
 			v = panicLiteral("internal error: entered unreachable code: no match arm matched");
 		}
-		const shown: RustString = v;
+		const shown: RustStringType = v;
 		let v4!: Arguments;
-		const args3: [RustString] = [shown] satisfies [RustString];
+		const args3: [RustStringType] = [shown] satisfies [RustStringType];
 		const args4: Argument[] = [Fmt.arg(args3[0], RustString.Display.fmt)] satisfies Argument[];
 		v4 = Fmt.compose(["", "\n"], args4, [{
 			arg: 0,
@@ -374,7 +374,7 @@ function components(): undefined {
 		print(v4);
 	}
 	let v5!: Arguments;
-	const args5: [PathComponents] = [Path.components(path)] satisfies [PathComponents];
+	const args5: [PathComponentsType] = [Path.components(path)] satisfies [PathComponentsType];
 	const args6: Argument[] = [Fmt.arg(args5[0], PathComponents.Debug.fmt)] satisfies Argument[];
 	v5 = Fmt.compose(["", "\n"], args6, [{
 		arg: 0,
@@ -418,7 +418,7 @@ function components(): undefined {
 	}]);
 	print(v6);
 	let v7!: Arguments;
-	const args9: [PathComponent[]] = [Iter.collectVec(Iter.rev(Path.components(path)), void 0, {
+	const args9: [PathComponentType[]] = [Iter.collectVec(Iter.rev(Path.components(path)), void 0, {
 		size: 56,
 		align: 8,
 		niche: {
@@ -453,7 +453,7 @@ function components(): undefined {
 				value: 4
 			}
 		], Isize.Debug, Isize.Hash)
-	})] satisfies [PathComponent[]];
+	})] satisfies [PathComponentType[]];
 	const args10: Argument[] = [Fmt.arg(args9[0], Vec.Debug(PathComponent.Debug).fmt)] satisfies Argument[];
 	v7 = Fmt.compose(["", "\n"], args10, [{
 		arg: 0,
@@ -497,11 +497,11 @@ function components(): undefined {
 	}]);
 	print(v8);
 	let v9!: Arguments;
-	const args13: [Option<number[]>, Option<number[]>, Option<number[]>] = [
+	const args13: [OptionType<number[]>, OptionType<number[]>, OptionType<number[]>] = [
 		Path.fileName(path),
 		Path.fileStem(path),
 		Path.extension(path)
-	] satisfies [Option<number[]>, Option<number[]>, Option<number[]>];
+	] satisfies [OptionType<number[]>, OptionType<number[]>, OptionType<number[]>];
 	const args14: Argument[] = [
 		Fmt.arg(args13[0], Option.Debug(OsStr.Debug).fmt),
 		Fmt.arg(args13[1], Option.Debug(OsStr.Debug).fmt),
@@ -549,7 +549,7 @@ function components(): undefined {
 	]);
 	print(v9);
 	let v10!: Arguments;
-	const args15: [Option<number[]>, Option<number[]>] = [Path.filePrefix(path), Path.parent(path)] satisfies [Option<number[]>, Option<number[]>];
+	const args15: [OptionType<number[]>, OptionType<number[]>] = [Path.filePrefix(path), Path.parent(path)] satisfies [OptionType<number[]>, OptionType<number[]>];
 	const args16: Argument[] = [Fmt.arg(args15[0], Option.Debug(OsStr.Debug).fmt), Fmt.arg(args15[1], Option.Debug(Path.Debug).fmt)] satisfies Argument[];
 	v10 = Fmt.compose([
 		"",
@@ -650,10 +650,10 @@ function components(): undefined {
 		debugHex: null
 	}]);
 	print(v13);
-	let components2: PathComponents = Path.components(OsStr.ofText("a/b/c"));
+	let components2: PathComponentsType = Path.components(OsStr.ofText("a/b/c"));
 	Iter.nextBack(components2);
 	let v14!: Arguments;
-	const args23: [number[], PathComponents] = [PathComponents.asPath(components2), components2] satisfies [number[], PathComponents];
+	const args23: [number[], PathComponentsType] = [PathComponents.asPath(components2), components2] satisfies [number[], PathComponentsType];
 	const args24: Argument[] = [Fmt.arg(args23[0], Path.Debug.fmt), Fmt.arg(args23[1], PathComponents.Debug.fmt)] satisfies Argument[];
 	v14 = Fmt.compose([
 		"",
@@ -681,10 +681,10 @@ function components(): undefined {
 		debugHex: null
 	}]);
 	print(v14);
-	let first!: PathComponent;
-	let patternValue: Option<PathComponent> = Iter.next(Path.components(OsStr.ofText("x/y")));
+	let first!: PathComponentType;
+	let patternValue: OptionType<PathComponentType> = Iter.next(Path.components(OsStr.ofText("x/y")));
 	if (true && patternValue !== null && (first = { ...patternValue }, true)) {
-		let renamed: PathComponent = { ...first };
+		let renamed: PathComponentType = { ...first };
 		let name2!: Ref<number[]>;
 		if (true && renamed.tag === "Normal" && (name2 = ref(() => {
 			return renamed[0];
@@ -695,7 +695,7 @@ function components(): undefined {
 			name2.v = value2;
 		}
 		let v15!: Arguments;
-		const args25: [PathComponent, PathComponent] = [first, renamed] satisfies [PathComponent, PathComponent];
+		const args25: [PathComponentType, PathComponentType] = [first, renamed] satisfies [PathComponentType, PathComponentType];
 		const args26: Argument[] = [Fmt.arg(args25[0], PathComponent.Debug.fmt), Fmt.arg(args25[1], PathComponent.Debug.fmt)] satisfies Argument[];
 		v15 = Fmt.compose([
 			"",
@@ -867,7 +867,7 @@ function built(): undefined {
 	}]);
 	print(v7);
 	let v8!: Arguments;
-	const args15: [Result<number[], StripPrefixError>] = [Path.stripPrefix(OsStr.ofText("/a/b/c"), OsStr.ofText("/a"))] satisfies [Result<number[], StripPrefixError>];
+	const args15: [ResultType<number[], StripPrefixErrorType>] = [Path.stripPrefix(OsStr.ofText("/a/b/c"), OsStr.ofText("/a"))] satisfies [ResultType<number[], StripPrefixErrorType>];
 	const args16: Argument[] = [Fmt.arg(args15[0], Result.Debug(Path.Debug, StripPrefixError.Debug).fmt)] satisfies Argument[];
 	v8 = Fmt.compose(["", "\n"], args16, [{
 		arg: 0,
@@ -882,7 +882,7 @@ function built(): undefined {
 	}]);
 	print(v8);
 	let v9!: Arguments;
-	const args17: [Result<number[], StripPrefixError>] = [Path.stripPrefix(OsStr.ofText("/a/b/c"), OsStr.ofText("/x"))] satisfies [Result<number[], StripPrefixError>];
+	const args17: [ResultType<number[], StripPrefixErrorType>] = [Path.stripPrefix(OsStr.ofText("/a/b/c"), OsStr.ofText("/x"))] satisfies [ResultType<number[], StripPrefixErrorType>];
 	const args18: Argument[] = [Fmt.arg(args17[0], Result.Debug(Path.Debug, StripPrefixError.Debug).fmt)] satisfies Argument[];
 	v9 = Fmt.compose(["", "\n"], args18, [{
 		arg: 0,
@@ -896,11 +896,11 @@ function built(): undefined {
 		debugHex: null
 	}]);
 	print(v9);
-	let error!: StripPrefixError;
-	let patternValue: Result<number[], StripPrefixError> = Path.stripPrefix(OsStr.ofText("/a"), OsStr.ofText("/b"));
+	let error!: StripPrefixErrorType;
+	let patternValue: ResultType<number[], StripPrefixErrorType> = Path.stripPrefix(OsStr.ofText("/a"), OsStr.ofText("/b"));
 	if (true && !patternValue.ok && (error = patternValue.error, true)) {
 		let v10!: Arguments;
-		const args19: [StripPrefixError] = [error] satisfies [StripPrefixError];
+		const args19: [StripPrefixErrorType] = [error] satisfies [StripPrefixErrorType];
 		const args20: Argument[] = [Fmt.arg(args19[0], StripPrefixError.Display.fmt), Fmt.arg(args19[0], StripPrefixError.Debug.fmt)] satisfies Argument[];
 		v10 = Fmt.compose([
 			"",
@@ -965,24 +965,24 @@ function built(): undefined {
 	>(iterator: Taken, takenRecord: {
 		readonly intoIter: (value: Taken) => Made;
 		readonly intoIter_0: {
-			readonly next: (iterator: Made, caller0?: Location) => Option<string>;
-			readonly sizeHint?: ((iterator: Made, caller0?: Location) => [number | bigint, Option<number | bigint>]) | undefined;
-			readonly count?: ((iterator: Made, caller0?: Location) => number | bigint) | undefined;
-			readonly last?: ((iterator: Made, caller0?: Location) => Option<string>) | undefined;
-			readonly nth?: ((iterator: Made, index: number | bigint, caller0?: Location) => Option<string>) | undefined;
+			readonly next: (iterator: Made, caller0?: LocationType) => OptionType<string>;
+			readonly sizeHint?: ((iterator: Made, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
+			readonly count?: ((iterator: Made, caller0?: LocationType) => number | bigint) | undefined;
+			readonly last?: ((iterator: Made, caller0?: LocationType) => OptionType<string>) | undefined;
+			readonly nth?: ((iterator: Made, index: number | bigint, caller0?: LocationType) => OptionType<string>) | undefined;
 			"fold"?<Folded>(iterator: Made, initial: Folded, folder: (accumulated: Folded, value: string) => Folded): Folded;
-			"any"?(iterator: Made, value: unknown, caller0?: Location): boolean;
-			"all"?(iterator: Made, value: unknown, caller0?: Location): boolean;
-			"find"?(iterator: Made, value: unknown, caller0?: Location): Option<string>;
-			"rfind"?(iterator: Made, value: unknown, caller0?: Location): Option<string>;
-			"position"?(iterator: Made, value: unknown, caller0?: Location): Option<number | bigint>;
-			"rposition"?(iterator: Made, value: unknown, caller0?: Location): Option<number | bigint>;
-			"forEach"?(iterator: Made, value: unknown, caller0?: Location): undefined;
-			"reduce"?(iterator: Made, value: unknown, caller0?: Location): Option<string>;
-			"maxBy"?(iterator: Made, value: unknown, caller0?: Location): Option<string>;
-			"minBy"?(iterator: Made, value: unknown, caller0?: Location): Option<string>;
-			"nthBack"?(iterator: Made, index: number | bigint, caller0?: Location): Option<string>;
-			"findMap"?<Mapped>(iterator: Made, value: unknown, caller0?: Location): Option<Mapped>;
+			"any"?(iterator: Made, value: unknown, caller0?: LocationType): boolean;
+			"all"?(iterator: Made, value: unknown, caller0?: LocationType): boolean;
+			"find"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<string>;
+			"rfind"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<string>;
+			"position"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+			"rposition"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+			"forEach"?(iterator: Made, value: unknown, caller0?: LocationType): undefined;
+			"reduce"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<string>;
+			"maxBy"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<string>;
+			"minBy"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<string>;
+			"nthBack"?(iterator: Made, index: number | bigint, caller0?: LocationType): OptionType<string>;
+			"findMap"?<Mapped>(iterator: Made, value: unknown, caller0?: LocationType): OptionType<Mapped>;
 			readonly Item_drop?: ((value: string) => void) | undefined;
 		};
 		readonly IntoIter_drop?: ((value: Made) => void) | undefined;
@@ -1036,24 +1036,24 @@ function built(): undefined {
 	>(value: number[], iterator: Taken, takenRecord: {
 		readonly intoIter: (value: Taken) => Made;
 		readonly intoIter_0: {
-			readonly next: (iterator: Made, caller0?: Location) => Option<string>;
-			readonly sizeHint?: ((iterator: Made, caller0?: Location) => [number | bigint, Option<number | bigint>]) | undefined;
-			readonly count?: ((iterator: Made, caller0?: Location) => number | bigint) | undefined;
-			readonly last?: ((iterator: Made, caller0?: Location) => Option<string>) | undefined;
-			readonly nth?: ((iterator: Made, index: number | bigint, caller0?: Location) => Option<string>) | undefined;
+			readonly next: (iterator: Made, caller0?: LocationType) => OptionType<string>;
+			readonly sizeHint?: ((iterator: Made, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
+			readonly count?: ((iterator: Made, caller0?: LocationType) => number | bigint) | undefined;
+			readonly last?: ((iterator: Made, caller0?: LocationType) => OptionType<string>) | undefined;
+			readonly nth?: ((iterator: Made, index: number | bigint, caller0?: LocationType) => OptionType<string>) | undefined;
 			"fold"?<Folded>(iterator: Made, initial: Folded, folder: (accumulated: Folded, value: string) => Folded): Folded;
-			"any"?(iterator: Made, value: unknown, caller0?: Location): boolean;
-			"all"?(iterator: Made, value: unknown, caller0?: Location): boolean;
-			"find"?(iterator: Made, value: unknown, caller0?: Location): Option<string>;
-			"rfind"?(iterator: Made, value: unknown, caller0?: Location): Option<string>;
-			"position"?(iterator: Made, value: unknown, caller0?: Location): Option<number | bigint>;
-			"rposition"?(iterator: Made, value: unknown, caller0?: Location): Option<number | bigint>;
-			"forEach"?(iterator: Made, value: unknown, caller0?: Location): undefined;
-			"reduce"?(iterator: Made, value: unknown, caller0?: Location): Option<string>;
-			"maxBy"?(iterator: Made, value: unknown, caller0?: Location): Option<string>;
-			"minBy"?(iterator: Made, value: unknown, caller0?: Location): Option<string>;
-			"nthBack"?(iterator: Made, index: number | bigint, caller0?: Location): Option<string>;
-			"findMap"?<Mapped>(iterator: Made, value: unknown, caller0?: Location): Option<Mapped>;
+			"any"?(iterator: Made, value: unknown, caller0?: LocationType): boolean;
+			"all"?(iterator: Made, value: unknown, caller0?: LocationType): boolean;
+			"find"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<string>;
+			"rfind"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<string>;
+			"position"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+			"rposition"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+			"forEach"?(iterator: Made, value: unknown, caller0?: LocationType): undefined;
+			"reduce"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<string>;
+			"maxBy"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<string>;
+			"minBy"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<string>;
+			"nthBack"?(iterator: Made, index: number | bigint, caller0?: LocationType): OptionType<string>;
+			"findMap"?<Mapped>(iterator: Made, value: unknown, caller0?: LocationType): OptionType<Mapped>;
 			readonly Item_drop?: ((value: string) => void) | undefined;
 		};
 		readonly IntoIter_drop?: ((value: Made) => void) | undefined;
@@ -1238,7 +1238,7 @@ function compared(): undefined {
 	}]);
 	print(v3);
 	let v4!: Arguments;
-	const args7: [Option<OrderingType>] = [Path.PartialOrd.partialCmp(OsStr.ofText("/a"), OsStr.ofText("/a/"))] satisfies [Option<OrderingType>];
+	const args7: [OptionType<OrderingType>] = [Path.PartialOrd.partialCmp(OsStr.ofText("/a"), OsStr.ofText("/a/"))] satisfies [OptionType<OrderingType>];
 	const args8: Argument[] = [Fmt.arg(args7[0], Option.Debug(Ordering.Debug).fmt)] satisfies Argument[];
 	v4 = Fmt.compose(["", "\n"], args8, [{
 		arg: 0,

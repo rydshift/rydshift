@@ -1,9 +1,9 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "../testground.std-locations.ts";
 import { U8, U16, Usize, Bool, RustString, Fmt, Formatter, print, Vec, panicLiteral, unwinding, continued, continueUnwinding, Tuple, Range, Iter, Location } from "@rydshift/mirror";
-import type { DynBound, Result, Arguments, Argument, Ref, TypeLambda, Applied, FmtError } from "@rydshift/mirror";
+import type { DynBound, ResultType, Arguments, Argument, RangeType, Ref, FormatterType, TypeLambda, Applied, FmtErrorType, RustStringType, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/testground/src/associated_records/crated.rs", 79, 17);
 const panicSite1 = Location.at("tooling/testground/src/associated_records/crated.rs", 83, 9);
 const panicSite2 = Location.at("tooling/testground/src/associated_records/crated.rs", 91, 17);
@@ -43,11 +43,11 @@ function dropGlue2<V>(value: Chain<[V, number]>, drop0?: (value: V) => void): vo
 }
 type Brackets = {};
 export function label<P>(self: Brackets, part2: P, dictionary1: {
-	"fmt"(value: P, formatter: Formatter): unknown;
+	"fmt"(value: P, formatter: FormatterType): unknown;
 } & {
 	readonly trustedRandomAccess?: boolean | undefined;
-}, drop0?: (value: P) => void): RustString {
-	let v!: RustString;
+}, drop0?: (value: P) => void): RustStringType {
+	let v!: RustStringType;
 	let v2!: Arguments;
 	const args: [P] = [part2] satisfies [P];
 	const args2: Argument[] = [Fmt.arg(args[0], dictionary1.fmt)] satisfies Argument[];
@@ -69,11 +69,11 @@ type Wrapped<P> = {
 	part: P;
 	count: number;
 };
-export function fmt<P>(self: Wrapped<P>, f: Formatter, dictionary1: {
-	"fmt"(value: P, formatter: Formatter): unknown;
+export function fmt<P>(self: Wrapped<P>, f: FormatterType, dictionary1: {
+	"fmt"(value: P, formatter: FormatterType): unknown;
 } & {
 	readonly trustedRandomAccess?: boolean | undefined;
-}, drop0?: (value: P) => void): Result<undefined, FmtError> {
+}, drop0?: (value: P) => void): ResultType<undefined, FmtErrorType> {
 	return Fmt.debugStructFieldsFinish(f, "Wrapped", ["part", "count"], [self.part, self.count], [dictionary1, U8.Debug]);
 }
 type Either<P> = {
@@ -85,11 +85,11 @@ type Either<P> = {
 } | {
 	readonly tag: "Neither";
 };
-export function fmt2<P>(self: Either<P>, f: Formatter, dictionary1: {
-	"fmt"(value: P, formatter: Formatter): unknown;
+export function fmt2<P>(self: Either<P>, f: FormatterType, dictionary1: {
+	"fmt"(value: P, formatter: FormatterType): unknown;
 } & {
 	readonly trustedRandomAccess?: boolean | undefined;
-}, drop0?: (value: P) => void): Result<undefined, FmtError> {
+}, drop0?: (value: P) => void): ResultType<undefined, FmtErrorType> {
 	let matched: boolean = false;
 	let __self0!: P;
 	if (!matched && true && self.tag === "Left" && (__self0 = self[0], true)) {
@@ -114,11 +114,11 @@ type Chain<P> = {
 } | {
 	readonly tag: "End";
 };
-export function fmt3<P>(self: Chain<P>, f: Formatter, dictionary1: {
-	"fmt"(value: P, formatter: Formatter): unknown;
+export function fmt3<P>(self: Chain<P>, f: FormatterType, dictionary1: {
+	"fmt"(value: P, formatter: FormatterType): unknown;
 } & {
 	readonly trustedRandomAccess?: boolean | undefined;
-}, drop0?: (value: P) => void): Result<undefined, FmtError> {
+}, drop0?: (value: P) => void): ResultType<undefined, FmtErrorType> {
 	let matched: boolean = false;
 	let __self0!: P;
 	let __self1!: Chain<P>;
@@ -136,23 +136,23 @@ type Tile<V> = {
 	0: V;
 	1: number;
 };
-export function fmt4<V>(self: Tile<V>, f: Formatter, dictionary1: {
-	"fmt"(value: V, formatter: Formatter): unknown;
+export function fmt4<V>(self: Tile<V>, f: FormatterType, dictionary1: {
+	"fmt"(value: V, formatter: FormatterType): unknown;
 } & {
 	readonly trustedRandomAccess?: boolean | undefined;
-}, drop0?: (value: V) => void): Result<undefined, FmtError> {
+}, drop0?: (value: V) => void): ResultType<undefined, FmtErrorType> {
 	return Fmt.debugTupleFieldsFinish(f, "Tile", [self[0], self[1]], [dictionary1, U8.Debug]);
 }
 export function part<V>(self: Tile<V>, dictionary1: {
-	"fmt"(value: V, formatter: Formatter): unknown;
+	"fmt"(value: V, formatter: FormatterType): unknown;
 } & {
 	readonly trustedRandomAccess?: boolean | undefined;
 }, dictionary2: {
-	readonly clone: (value: V, at?: Location) => V;
+	readonly clone: (value: V, at?: LocationType) => V;
 } & {
-	"cloneFrom"?(target: V | Ref<V>, source: V, at?: Location): undefined;
+	"cloneFrom"?(target: V | Ref<V>, source: V, at?: LocationType): undefined;
 }, dictionary3: {
-	readonly eq: (left: V, right: V, at?: Location) => boolean;
+	readonly eq: (left: V, right: V, at?: LocationType) => boolean;
 } & {
 	readonly isEq?: boolean | undefined;
 }, drop0?: (value: V) => void): [V, number] {
@@ -190,19 +190,19 @@ export function matches<
 	V,
 	U
 >(self: Tile<V>, other: U, dictionary1: {
-	"fmt"(value: V, formatter: Formatter): unknown;
+	"fmt"(value: V, formatter: FormatterType): unknown;
 } & {
 	readonly trustedRandomAccess?: boolean | undefined;
 }, dictionary2: {
-	readonly clone: (value: V, at?: Location) => V;
+	readonly clone: (value: V, at?: LocationType) => V;
 } & {
-	"cloneFrom"?(target: V | Ref<V>, source: V, at?: Location): undefined;
+	"cloneFrom"?(target: V | Ref<V>, source: V, at?: LocationType): undefined;
 }, dictionary3: {
-	readonly eq: (left: V, right: V, at?: Location) => boolean;
+	readonly eq: (left: V, right: V, at?: LocationType) => boolean;
 } & {
 	readonly isEq?: boolean | undefined;
 }, dictionary5: {
-	readonly eq: (left: U, right: [V, number], at?: Location) => boolean;
+	readonly eq: (left: U, right: [V, number], at?: LocationType) => boolean;
 } & {
 	readonly isEq?: boolean | undefined;
 }, drop0?: (value: V) => void, drop1?: (value: U) => void): boolean {
@@ -251,21 +251,21 @@ export function matches<
 	}
 }
 export function copied<V>(self: Tile<V>, dictionary1: {
-	"fmt"(value: V, formatter: Formatter): unknown;
+	"fmt"(value: V, formatter: FormatterType): unknown;
 } & {
 	readonly trustedRandomAccess?: boolean | undefined;
 }, dictionary2: {
-	readonly clone: (value: V, at?: Location) => V;
+	readonly clone: (value: V, at?: LocationType) => V;
 } & {
-	"cloneFrom"?(target: V | Ref<V>, source: V, at?: Location): undefined;
+	"cloneFrom"?(target: V | Ref<V>, source: V, at?: LocationType): undefined;
 }, dictionary3: {
-	readonly eq: (left: V, right: V, at?: Location) => boolean;
+	readonly eq: (left: V, right: V, at?: LocationType) => boolean;
 } & {
 	readonly isEq?: boolean | undefined;
 }, dictionary4: {
-	readonly clone: (value: [V, number], at?: Location) => [V, number];
+	readonly clone: (value: [V, number], at?: LocationType) => [V, number];
 } & {
-	"cloneFrom"?(target: Ref<[V, number]>, source: [V, number], at?: Location): undefined;
+	"cloneFrom"?(target: Ref<[V, number]>, source: [V, number], at?: LocationType): undefined;
 }, drop0?: (value: V) => void): [V, number] {
 	const part2: [V, number] = part<V>(self, dictionary1, dictionary2, dictionary3, drop0);
 	{
@@ -317,20 +317,20 @@ export function labelled<
 	V,
 	L
 >(self: Tile<V>, labeller: L, dictionary1: {
-	"fmt"(value: V, formatter: Formatter): unknown;
+	"fmt"(value: V, formatter: FormatterType): unknown;
 } & {
 	readonly trustedRandomAccess?: boolean | undefined;
 }, dictionary2: {
-	readonly clone: (value: V, at?: Location) => V;
+	readonly clone: (value: V, at?: LocationType) => V;
 } & {
-	"cloneFrom"?(target: V | Ref<V>, source: V, at?: Location): undefined;
+	"cloneFrom"?(target: V | Ref<V>, source: V, at?: LocationType): undefined;
 }, dictionary3: {
-	readonly eq: (left: V, right: V, at?: Location) => boolean;
+	readonly eq: (left: V, right: V, at?: LocationType) => boolean;
 } & {
 	readonly isEq?: boolean | undefined;
 }, dictionary5: {
-	"label"(arg0: L, arg1: [V, number]): RustString;
-}, drop0?: (value: V) => void, drop1?: (value: L) => void): RustString {
+	"label"(arg0: L, arg1: [V, number]): RustStringType;
+}, drop0?: (value: V) => void, drop1?: (value: L) => void): RustStringType {
 	let tmp!: [V, number] | undefined;
 	{
 		let unwound = false;
@@ -357,15 +357,15 @@ export function labelled<
 	}
 }
 export function wrapped<V>(self: Tile<V>, count: number, dictionary1: {
-	"fmt"(value: V, formatter: Formatter): unknown;
+	"fmt"(value: V, formatter: FormatterType): unknown;
 } & {
 	readonly trustedRandomAccess?: boolean | undefined;
 }, dictionary2: {
-	readonly clone: (value: V, at?: Location) => V;
+	readonly clone: (value: V, at?: LocationType) => V;
 } & {
-	"cloneFrom"?(target: V | Ref<V>, source: V, at?: Location): undefined;
+	"cloneFrom"?(target: V | Ref<V>, source: V, at?: LocationType): undefined;
 }, dictionary3: {
-	readonly eq: (left: V, right: V, at?: Location) => boolean;
+	readonly eq: (left: V, right: V, at?: LocationType) => boolean;
 } & {
 	readonly isEq?: boolean | undefined;
 }, drop0?: (value: V) => void): Wrapped<[V, number]> {
@@ -375,18 +375,18 @@ export function wrapped<V>(self: Tile<V>, count: number, dictionary1: {
 	} satisfies Wrapped<[V, number]>;
 }
 export function chosen<V>(self: Tile<V>, either: Either<[V, number]>, dictionary1: {
-	"fmt"(value: V, formatter: Formatter): unknown;
+	"fmt"(value: V, formatter: FormatterType): unknown;
 } & {
 	readonly trustedRandomAccess?: boolean | undefined;
 }, dictionary2: {
-	readonly clone: (value: V, at?: Location) => V;
+	readonly clone: (value: V, at?: LocationType) => V;
 } & {
-	"cloneFrom"?(target: V | Ref<V>, source: V, at?: Location): undefined;
+	"cloneFrom"?(target: V | Ref<V>, source: V, at?: LocationType): undefined;
 }, dictionary3: {
-	readonly eq: (left: V, right: V, at?: Location) => boolean;
+	readonly eq: (left: V, right: V, at?: LocationType) => boolean;
 } & {
 	readonly isEq?: boolean | undefined;
-}, drop0?: (value: V) => void): RustString {
+}, drop0?: (value: V) => void): RustStringType {
 	let moved = false;
 	{
 		let unwound2 = false;
@@ -399,7 +399,7 @@ export function chosen<V>(self: Tile<V>, either: Either<[V, number]>, dictionary
 					try {
 						matched = true;
 						moved = true;
-						let v!: RustString;
+						let v!: RustStringType;
 						let v2!: Arguments;
 						const args: [V, [V, number]] = [self[0], part2] satisfies [V, [V, number]];
 						const args2: Argument[] = [Fmt.arg(args[1], Tuple.Debug<[V, number]>([dictionary1, U8.Debug]).fmt), Fmt.arg(args[0], dictionary1.fmt)] satisfies Argument[];
@@ -446,7 +446,7 @@ export function chosen<V>(self: Tile<V>, either: Either<[V, number]>, dictionary
 			let count!: number;
 			if (!matched && true && either.tag === "Right" && (count = either[0], true)) {
 				matched = true;
-				let v3!: RustString;
+				let v3!: RustStringType;
 				let v4!: Arguments;
 				const args3: [number] = [count] satisfies [number];
 				const args4: Argument[] = [Fmt.arg(args3[0], U8.Display.fmt)] satisfies Argument[];
@@ -495,22 +495,22 @@ export function chosen<V>(self: Tile<V>, either: Either<[V, number]>, dictionary
 	}
 }
 export function chained<V>(self: Tile<V>, links: number, dictionary1: {
-	"fmt"(value: V, formatter: Formatter): unknown;
+	"fmt"(value: V, formatter: FormatterType): unknown;
 } & {
 	readonly trustedRandomAccess?: boolean | undefined;
 }, dictionary2: {
-	readonly clone: (value: V, at?: Location) => V;
+	readonly clone: (value: V, at?: LocationType) => V;
 } & {
-	"cloneFrom"?(target: V | Ref<V>, source: V, at?: Location): undefined;
+	"cloneFrom"?(target: V | Ref<V>, source: V, at?: LocationType): undefined;
 }, dictionary3: {
-	readonly eq: (left: V, right: V, at?: Location) => boolean;
+	readonly eq: (left: V, right: V, at?: LocationType) => boolean;
 } & {
 	readonly isEq?: boolean | undefined;
 }, drop0?: (value: V) => void): Chain<[V, number]> {
-	const s2: Range<number> = Range.new<number>(0, links);
+	const s2: RangeType<number> = Range.new<number>(0, links);
 	const held: Chain<[V, number]> = ({ tag: "End" } satisfies Chain<[V, number]>) as Chain<[V, number]>;
 	let s3!: {
-		"call"(arg0: Chain<[V, number]>, arg1: number, caller0?: Location, traitCaller?: Location): Chain<[V, number]>;
+		"call"(arg0: Chain<[V, number]>, arg1: number, caller0?: LocationType, traitCaller?: LocationType): Chain<[V, number]>;
 	}["call"];
 	let live2 = true;
 	{
@@ -566,15 +566,15 @@ export function chained<V>(self: Tile<V>, links: number, dictionary1: {
 	return Iter.fold(s2, held, s3);
 }
 export function length<V>(self: Tile<V>, chain: Chain<[V, number]>, dictionary1: {
-	"fmt"(value: V, formatter: Formatter): unknown;
+	"fmt"(value: V, formatter: FormatterType): unknown;
 } & {
 	readonly trustedRandomAccess?: boolean | undefined;
 }, dictionary2: {
-	readonly clone: (value: V, at?: Location) => V;
+	readonly clone: (value: V, at?: LocationType) => V;
 } & {
-	"cloneFrom"?(target: V | Ref<V>, source: V, at?: Location): undefined;
+	"cloneFrom"?(target: V | Ref<V>, source: V, at?: LocationType): undefined;
 }, dictionary3: {
-	readonly eq: (left: V, right: V, at?: Location) => boolean;
+	readonly eq: (left: V, right: V, at?: LocationType) => boolean;
 } & {
 	readonly isEq?: boolean | undefined;
 }, drop0?: (value: V) => void): number | bigint {
@@ -647,15 +647,15 @@ type Workshop = {
 	0: number;
 };
 export function make<V>(self: Workshop, value: V, dictionary1: {
-	"fmt"(value: V, formatter: Formatter): unknown;
+	"fmt"(value: V, formatter: FormatterType): unknown;
 } & {
 	readonly trustedRandomAccess?: boolean | undefined;
 }, dictionary2: {
-	readonly clone: (value: V, at?: Location) => V;
+	readonly clone: (value: V, at?: LocationType) => V;
 } & {
-	"cloneFrom"?(target: V | Ref<V>, source: V, at?: Location): undefined;
+	"cloneFrom"?(target: V | Ref<V>, source: V, at?: LocationType): undefined;
 }, dictionary3: {
-	readonly eq: (left: V, right: V, at?: Location) => boolean;
+	readonly eq: (left: V, right: V, at?: LocationType) => boolean;
 } & {
 	readonly isEq?: boolean | undefined;
 }, drop0?: (value: V) => void): Tile<V> {
@@ -723,74 +723,74 @@ function pieces<
 	Associated1 extends TypeLambda = TypeLambda
 >(maker: M, dictionary1: {
 	"make"<V>(arg0: M, arg1: V, dictionary3: {
-		"fmt"(value: V, formatter: Formatter): unknown;
+		"fmt"(value: V, formatter: FormatterType): unknown;
 	} & {
 		readonly trustedRandomAccess?: boolean | undefined;
 	}, dictionary4: {
-		readonly clone: (value: V, at?: Location) => V;
+		readonly clone: (value: V, at?: LocationType) => V;
 	} & {
-		"cloneFrom"?(target: V | Ref<V>, source: V, at?: Location): undefined;
+		"cloneFrom"?(target: V | Ref<V>, source: V, at?: LocationType): undefined;
 	}, dictionary5: {
-		readonly eq: (left: V, right: V, at?: Location) => boolean;
+		readonly eq: (left: V, right: V, at?: LocationType) => boolean;
 	} & {
 		readonly isEq?: boolean | undefined;
 	}, drop1?: (value: V) => void): Applied<Associated1, [V]>;
 	readonly made_0: <V>(dictionary1: {
-		"fmt"(value: V, formatter: Formatter): unknown;
+		"fmt"(value: V, formatter: FormatterType): unknown;
 	} & {
 		readonly trustedRandomAccess?: boolean | undefined;
 	}, dictionary2: {
-		readonly clone: (value: V, at?: Location) => V;
+		readonly clone: (value: V, at?: LocationType) => V;
 	} & {
-		"cloneFrom"?(target: V | Ref<V>, source: V, at?: Location): undefined;
+		"cloneFrom"?(target: V | Ref<V>, source: V, at?: LocationType): undefined;
 	}, dictionary3: {
-		readonly eq: (left: V, right: V, at?: Location) => boolean;
+		readonly eq: (left: V, right: V, at?: LocationType) => boolean;
 	} & {
 		readonly isEq?: boolean | undefined;
 	}) => {
 		"part"(arg0: Applied<Associated1, [V]>): Applied<Associated0, [V]>;
 		"matches"<U>(arg0: Applied<Associated1, [V]>, arg1: U, dictionary4: {
-			readonly eq: (left: U, right: Applied<Associated0, [V]>, at?: Location) => boolean;
+			readonly eq: (left: U, right: Applied<Associated0, [V]>, at?: LocationType) => boolean;
 		} & {
 			readonly isEq?: boolean | undefined;
 		}, drop1?: (value: U) => void): boolean;
 		"copied"(arg0: Applied<Associated1, [V]>, dictionary3: {
-			readonly clone: (value: Applied<Associated0, [V]>, at?: Location) => Applied<Associated0, [V]>;
+			readonly clone: (value: Applied<Associated0, [V]>, at?: LocationType) => Applied<Associated0, [V]>;
 		} & {
-			"cloneFrom"?(target: Applied<Associated0, [V]> | Ref<Applied<Associated0, [V]>>, source: Applied<Associated0, [V]>, at?: Location): undefined;
+			"cloneFrom"?(target: Applied<Associated0, [V]> | Ref<Applied<Associated0, [V]>>, source: Applied<Associated0, [V]>, at?: LocationType): undefined;
 		}): Applied<Associated0, [V]>;
 		"labelled"<L>(arg0: Applied<Associated1, [V]>, arg1: L, dictionary4: DynBound<L, {
-			"label"(arg0: L, arg1: Applied<Associated0, [V]>): RustString;
+			"label"(arg0: L, arg1: Applied<Associated0, [V]>): RustStringType;
 		}, {
-			"label"(arg0: L, arg1: Applied<Associated0, [V]>): RustString;
-		}>, drop1?: (value: L) => void): RustString;
+			"label"(arg0: L, arg1: Applied<Associated0, [V]>): RustStringType;
+		}>, drop1?: (value: L) => void): RustStringType;
 		"wrapped"(arg0: Applied<Associated1, [V]>, arg1: number): Wrapped<Applied<Associated0, [V]>>;
-		"chosen"(arg0: Applied<Associated1, [V]>, arg1: Either<Applied<Associated0, [V]>>): RustString;
+		"chosen"(arg0: Applied<Associated1, [V]>, arg1: Either<Applied<Associated0, [V]>>): RustStringType;
 		"chained"(arg0: Applied<Associated1, [V]>, arg1: number): Chain<Applied<Associated0, [V]>>;
 		"length"(arg0: Applied<Associated1, [V]>, arg1: Chain<Applied<Associated0, [V]>>): number | bigint;
 		readonly Debug: {
-			"fmt"(value: Applied<Associated1, [V]>, formatter: Formatter): unknown;
+			"fmt"(value: Applied<Associated1, [V]>, formatter: FormatterType): unknown;
 		} & {
 			readonly trustedRandomAccess?: boolean | undefined;
 		};
 		readonly part_0: {
-			"fmt"(value: Applied<Associated0, [V]>, formatter: Formatter): unknown;
+			"fmt"(value: Applied<Associated0, [V]>, formatter: FormatterType): unknown;
 		} & {
 			readonly trustedRandomAccess?: boolean | undefined;
 		};
 		readonly part_1: {
-			readonly eq: (left: Applied<Associated0, [V]>, right: Applied<Associated0, [V]>, at?: Location) => boolean;
+			readonly eq: (left: Applied<Associated0, [V]>, right: Applied<Associated0, [V]>, at?: LocationType) => boolean;
 		} & {
 			readonly isEq?: boolean | undefined;
 		};
 		readonly part_2: {
-			readonly clone: (value: Applied<Associated0, [V]>, at?: Location) => Applied<Associated0, [V]>;
+			readonly clone: (value: Applied<Associated0, [V]>, at?: LocationType) => Applied<Associated0, [V]>;
 		} & {
-			"cloneFrom"?(target: Applied<Associated0, [V]> | Ref<Applied<Associated0, [V]>>, source: Applied<Associated0, [V]>, at?: Location): undefined;
+			"cloneFrom"?(target: Applied<Associated0, [V]> | Ref<Applied<Associated0, [V]>>, source: Applied<Associated0, [V]>, at?: LocationType): undefined;
 		};
 		readonly Part_drop?: ((value: Applied<Associated0, [V]>) => void) | undefined;
 	};
-}, drop0?: (value: M) => void): RustString {
+}, drop0?: (value: M) => void): RustStringType {
 	const piece: Applied<Associated1, [number]> = dictionary1.make(maker, 7, U16.Debug, U16.Clone, {
 		...U16.PartialEq,
 		isEq: true
@@ -799,7 +799,7 @@ function pieces<
 		...U16.PartialEq,
 		isEq: true
 	}).part(piece);
-	let v!: RustString;
+	let v!: RustStringType;
 	let v2!: Arguments;
 	const args: [Applied<Associated0, [number]>] = [part2] satisfies [Applied<Associated0, [number]>];
 	const args2: Argument[] = [Fmt.arg(args[0], dictionary1.made_0(U16.Debug, U16.Clone, {
@@ -818,7 +818,7 @@ function pieces<
 		debugHex: null
 	}]);
 	v = RustString.format(v2);
-	const shown: RustString = v;
+	const shown: RustStringType = v;
 	const same: boolean = dictionary1.made_0(U16.Debug, U16.Clone, {
 		...U16.PartialEq,
 		isEq: true
@@ -846,7 +846,7 @@ function pieces<
 		...U16.PartialEq,
 		isEq: true
 	}).part_2);
-	const labelled2: RustString = dictionary1.made_0(U16.Debug, U16.Clone, {
+	const labelled2: RustStringType = dictionary1.made_0(U16.Debug, U16.Clone, {
 		...U16.PartialEq,
 		isEq: true
 	}).labelled(piece, {} satisfies Brackets, impl0<Applied<Associated0, [number]>>(dictionary1.made_0(U16.Debug, U16.Clone, {
@@ -861,7 +861,7 @@ function pieces<
 		...U16.PartialEq,
 		isEq: true
 	}).part_1.eq(wrapped2.part, part2, panicSite5), wrapped2.count] satisfies [boolean, number];
-	const chosen2: RustString[] = [
+	const chosen2: RustStringType[] = [
 		dictionary1.made_0(U16.Debug, U16.Clone, {
 			...U16.PartialEq,
 			isEq: true
@@ -883,12 +883,12 @@ function pieces<
 			...U16.PartialEq,
 			isEq: true
 		}).chosen(piece, ({ tag: "Neither" } satisfies Either<Applied<Associated0, [number]>>) as Either<Applied<Associated0, [number]>>)
-	] satisfies RustString[];
+	] satisfies RustStringType[];
 	const chain: Chain<Applied<Associated0, [number]>> = dictionary1.made_0(U16.Debug, U16.Clone, {
 		...U16.PartialEq,
 		isEq: true
 	}).chained(piece, 3);
-	let v3!: RustString;
+	let v3!: RustStringType;
 	let v4!: Arguments;
 	const args3: [Chain<Applied<Associated0, [number]>>] = [chain] satisfies [Chain<Applied<Associated0, [number]>>];
 	const args4: Argument[] = [Fmt.arg(args3[0], impl3<Applied<Associated0, [number]>>(dictionary1.made_0(U16.Debug, U16.Clone, {
@@ -907,14 +907,14 @@ function pieces<
 		debugHex: null
 	}]);
 	v3 = RustString.format(v4);
-	const shownChain: RustString = v3;
+	const shownChain: RustStringType = v3;
 	const length2: number | bigint = dictionary1.made_0(U16.Debug, U16.Clone, {
 		...U16.PartialEq,
 		isEq: true
 	}).length(piece, chain);
-	let v5!: RustString;
+	let v5!: RustStringType;
 	let v6!: Arguments;
-	const args5: [RustString, boolean, boolean, Applied<Associated0, [number]>, RustString, Wrapped<Applied<Associated0, [number]>>, [boolean, number], RustString[], Applied<Associated1, [number]>, RustString, number | bigint] = [
+	const args5: [RustStringType, boolean, boolean, Applied<Associated0, [number]>, RustStringType, Wrapped<Applied<Associated0, [number]>>, [boolean, number], RustStringType[], Applied<Associated1, [number]>, RustStringType, number | bigint] = [
 		shown,
 		same,
 		equal,
@@ -926,7 +926,7 @@ function pieces<
 		piece,
 		shownChain,
 		length2
-	] satisfies [RustString, boolean, boolean, Applied<Associated0, [number]>, RustString, Wrapped<Applied<Associated0, [number]>>, [boolean, number], RustString[], Applied<Associated1, [number]>, RustString, number | bigint];
+	] satisfies [RustStringType, boolean, boolean, Applied<Associated0, [number]>, RustStringType, Wrapped<Applied<Associated0, [number]>>, [boolean, number], RustStringType[], Applied<Associated1, [number]>, RustStringType, number | bigint];
 	const args6: Argument[] = [
 		Fmt.arg(args5[0], RustString.Display.fmt),
 		Fmt.arg(args5[1], Bool.Display.fmt),
@@ -1090,7 +1090,7 @@ function pieces<
 }
 export function crateBounds(): undefined {
 	let v!: Arguments;
-	const args: [RustString] = [pieces<Workshop, impl6_Made_Part, impl6_Made>({ 0: 2 } satisfies Workshop, impl6)] satisfies [RustString];
+	const args: [RustStringType] = [pieces<Workshop, impl6_Made_Part, impl6_Made>({ 0: 2 } satisfies Workshop, impl6)] satisfies [RustStringType];
 	const args2: Argument[] = [Fmt.arg(args[0], RustString.Display.fmt)] satisfies Argument[];
 	v = Fmt.compose(["", "\n"], args2, [{
 		arg: 0,
@@ -1105,7 +1105,7 @@ export function crateBounds(): undefined {
 	}]);
 	print(v);
 	let v2!: Arguments;
-	const args3: [RustString] = [pieces<Workshop, impl6_Made_Part, impl6_Made>({ 0: 5 } satisfies Workshop, impl6)] satisfies [RustString];
+	const args3: [RustStringType] = [pieces<Workshop, impl6_Made_Part, impl6_Made>({ 0: 5 } satisfies Workshop, impl6)] satisfies [RustStringType];
 	const args4: Argument[] = [Fmt.arg(args3[0], RustString.Display.fmt)] satisfies Argument[];
 	v2 = Fmt.compose(["", "\n"], args4, [{
 		arg: 0,
@@ -1122,178 +1122,202 @@ export function crateBounds(): undefined {
 	return;
 }
 export function impl0<P>(dictionary1: {
-	"fmt"(value: P, formatter: Formatter): unknown;
+	"fmt"(value: P, formatter: FormatterType): unknown;
 } & {
 	readonly trustedRandomAccess?: boolean | undefined;
 }, drop0?: (value: P) => void): {
-	"label"(arg0: Brackets, arg1: P): RustString;
+	"label"(arg0: Brackets, arg1: P): RustStringType;
 } {
-	const record = { label: (arg0: Brackets, arg1: P) => {
+	const record = { label: (arg0: Brackets, arg1: P): RustStringType => {
 		return label<P>(arg0, arg1, dictionary1, drop0);
 	} };
 	return record;
 }
 export function impl1<P>(dictionary1: {
-	"fmt"(value: P, formatter: Formatter): unknown;
+	"fmt"(value: P, formatter: FormatterType): unknown;
 } & {
 	readonly trustedRandomAccess?: boolean | undefined;
 }, drop0?: (value: P) => void): {
-	"fmt"(value: Wrapped<P>, formatter: Formatter): unknown;
+	"fmt"(value: Wrapped<P>, formatter: FormatterType): unknown;
 } & {
 	readonly trustedRandomAccess?: boolean | undefined;
 } {
-	const record2 = { fmt: (arg0: Wrapped<P>, arg1: Formatter) => {
+	const record2 = { fmt: (arg0: Wrapped<P>, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 		return fmt<P>(arg0, arg1, dictionary1, drop0);
 	} };
 	return record2;
 }
 export function impl2<P>(dictionary1: {
-	"fmt"(value: P, formatter: Formatter): unknown;
+	"fmt"(value: P, formatter: FormatterType): unknown;
 } & {
 	readonly trustedRandomAccess?: boolean | undefined;
 }, drop0?: (value: P) => void): {
-	"fmt"(value: Either<P>, formatter: Formatter): unknown;
+	"fmt"(value: Either<P>, formatter: FormatterType): unknown;
 } & {
 	readonly trustedRandomAccess?: boolean | undefined;
 } {
-	const record3 = { fmt: (arg0: Either<P>, arg1: Formatter) => {
+	const record3 = { fmt: (arg0: Either<P>, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 		return fmt2<P>(arg0, arg1, dictionary1, drop0);
 	} };
 	return record3;
 }
 export function impl3<P>(dictionary1: {
-	"fmt"(value: P, formatter: Formatter): unknown;
+	"fmt"(value: P, formatter: FormatterType): unknown;
 } & {
 	readonly trustedRandomAccess?: boolean | undefined;
 }, drop0?: (value: P) => void): {
-	"fmt"(value: Chain<P>, formatter: Formatter): unknown;
+	"fmt"(value: Chain<P>, formatter: FormatterType): unknown;
 } & {
 	readonly trustedRandomAccess?: boolean | undefined;
 } {
-	const record4 = { fmt: (arg0: Chain<P>, arg1: Formatter) => {
+	const record4 = { fmt: (arg0: Chain<P>, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 		return fmt3<P>(arg0, arg1, dictionary1, drop0);
 	} };
 	return record4;
 }
 export function impl4<V>(dictionary1: {
-	"fmt"(value: V, formatter: Formatter): unknown;
+	"fmt"(value: V, formatter: FormatterType): unknown;
 } & {
 	readonly trustedRandomAccess?: boolean | undefined;
 }, drop0?: (value: V) => void): {
-	"fmt"(value: Tile<V>, formatter: Formatter): unknown;
+	"fmt"(value: Tile<V>, formatter: FormatterType): unknown;
 } & {
 	readonly trustedRandomAccess?: boolean | undefined;
 } {
-	const record5 = { fmt: (arg0: Tile<V>, arg1: Formatter) => {
+	const record5 = { fmt: (arg0: Tile<V>, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 		return fmt4<V>(arg0, arg1, dictionary1, drop0);
 	} };
 	return record5;
 }
 export function impl5<V>(dictionary1: {
-	"fmt"(value: V, formatter: Formatter): unknown;
+	"fmt"(value: V, formatter: FormatterType): unknown;
 } & {
 	readonly trustedRandomAccess?: boolean | undefined;
 }, dictionary2: {
-	readonly clone: (value: V, at?: Location) => V;
+	readonly clone: (value: V, at?: LocationType) => V;
 } & {
-	"cloneFrom"?(target: V | Ref<V>, source: V, at?: Location): undefined;
+	"cloneFrom"?(target: V | Ref<V>, source: V, at?: LocationType): undefined;
 }, dictionary3: {
-	readonly eq: (left: V, right: V, at?: Location) => boolean;
+	readonly eq: (left: V, right: V, at?: LocationType) => boolean;
 } & {
 	readonly isEq?: boolean | undefined;
 }, supertrait0: {
-	"fmt"(value: Tile<V>, formatter: Formatter): unknown;
+	"fmt"(value: Tile<V>, formatter: FormatterType): unknown;
 } & {
 	readonly trustedRandomAccess?: boolean | undefined;
 }, drop0?: (value: V) => void): {
 	"part"(arg0: Tile<V>): [V, number];
 	"matches"<U>(arg0: Tile<V>, arg1: U, dictionary4: {
-		readonly eq: (left: U, right: [V, number], at?: Location) => boolean;
+		readonly eq: (left: U, right: [V, number], at?: LocationType) => boolean;
 	} & {
 		readonly isEq?: boolean | undefined;
 	}, drop1?: (value: U) => void): boolean;
 	"copied"(arg0: Tile<V>, dictionary3: {
-		readonly clone: (value: [V, number], at?: Location) => [V, number];
+		readonly clone: (value: [V, number], at?: LocationType) => [V, number];
 	} & {
-		"cloneFrom"?(target: [V, number] | Ref<[V, number]>, source: [V, number], at?: Location): undefined;
+		"cloneFrom"?(target: [V, number] | Ref<[V, number]>, source: [V, number], at?: LocationType): undefined;
 	}): [V, number];
 	"labelled"<L>(arg0: Tile<V>, arg1: L, dictionary4: DynBound<L, {
-		"label"(arg0: L, arg1: [V, number]): RustString;
+		"label"(arg0: L, arg1: [V, number]): RustStringType;
 	}, {
-		"label"(arg0: L, arg1: [V, number]): RustString;
-	}>, drop1?: (value: L) => void): RustString;
+		"label"(arg0: L, arg1: [V, number]): RustStringType;
+	}>, drop1?: (value: L) => void): RustStringType;
 	"wrapped"(arg0: Tile<V>, arg1: number): Wrapped<[V, number]>;
-	"chosen"(arg0: Tile<V>, arg1: Either<[V, number]>): RustString;
+	"chosen"(arg0: Tile<V>, arg1: Either<[V, number]>): RustStringType;
 	"chained"(arg0: Tile<V>, arg1: number): Chain<[V, number]>;
 	"length"(arg0: Tile<V>, arg1: Chain<[V, number]>): number | bigint;
 	readonly Debug: {
-		"fmt"(value: Tile<V>, formatter: Formatter): unknown;
+		"fmt"(value: Tile<V>, formatter: FormatterType): unknown;
 	} & {
 		readonly trustedRandomAccess?: boolean | undefined;
 	};
 	readonly part_0: {
-		"fmt"(value: [V, number], formatter: Formatter): unknown;
+		"fmt"(value: [V, number], formatter: FormatterType): unknown;
 	} & {
 		readonly trustedRandomAccess?: boolean | undefined;
 	};
 	readonly part_1: {
-		readonly eq: (left: [V, number], right: [V, number], at?: Location) => boolean;
+		readonly eq: (left: [V, number], right: [V, number], at?: LocationType) => boolean;
 	} & {
 		readonly isEq?: boolean | undefined;
 	};
 	readonly part_2: {
-		readonly clone: (value: [V, number], at?: Location) => [V, number];
+		readonly clone: (value: [V, number], at?: LocationType) => [V, number];
 	} & {
-		"cloneFrom"?(target: [V, number] | Ref<[V, number]>, source: [V, number], at?: Location): undefined;
+		"cloneFrom"?(target: [V, number] | Ref<[V, number]>, source: [V, number], at?: LocationType): undefined;
 	};
 	readonly Part_drop?: ((value: [V, number]) => void) | undefined;
 } {
 	const record6 = {
-		part: (arg0: Tile<V>) => {
+		part: (arg0: Tile<V>): [V, number] => {
 			return part<V>(arg0, dictionary1, dictionary2, dictionary3, drop0);
 		},
 		matches: <U>(arg0: Tile<V>, arg1: U, dictionary5: {
-			readonly eq: (left: U, right: [V, number], at?: Location) => boolean;
+			readonly eq: (left: U, right: [V, number], at?: LocationType) => boolean;
 		} & {
 			readonly isEq?: boolean | undefined;
 		}, drop1?: (value: U) => void): boolean => {
 			return matches(arg0, arg1, dictionary1, dictionary2, dictionary3, dictionary5, drop0, drop1);
 		},
 		copied: (arg0: Tile<V>, dictionary4: {
-			readonly clone: (value: [V, number], at?: Location) => [V, number];
+			readonly clone: (value: [V, number], at?: LocationType) => [V, number];
 		} & {
-			"cloneFrom"?(target: Ref<[V, number]>, source: [V, number], at?: Location): undefined;
-		}) => {
+			"cloneFrom"?(target: Ref<[V, number]>, source: [V, number], at?: LocationType): undefined;
+		}): [V, number] => {
 			return copied<V>(arg0, dictionary1, dictionary2, dictionary3, dictionary4, drop0);
 		},
 		labelled: <L>(arg0: Tile<V>, arg1: L, dictionary5: DynBound<L, {
-			"label"(arg0: L, arg1: [V, number]): RustString;
+			"label"(arg0: L, arg1: [V, number]): RustStringType;
 		}, {
-			"label"(arg0: L, arg1: [V, number]): RustString;
-		}>, drop1?: (value: L) => void): RustString => {
+			"label"(arg0: L, arg1: [V, number]): RustStringType;
+		}>, drop1?: (value: L) => void): RustStringType => {
 			return labelled(arg0, arg1, dictionary1, dictionary2, dictionary3, dictionary5, drop0, drop1);
 		},
-		wrapped: (arg0: Tile<V>, arg1: number) => {
+		wrapped: (arg0: Tile<V>, arg1: number): Wrapped<[V, number]> => {
 			return wrapped<V>(arg0, arg1, dictionary1, dictionary2, dictionary3, drop0);
 		},
-		chosen: (arg0: Tile<V>, arg1: Either<[V, number]>) => {
+		chosen: (arg0: Tile<V>, arg1: Either<[V, number]>): RustStringType => {
 			return chosen<V>(arg0, arg1, dictionary1, dictionary2, dictionary3, drop0);
 		},
-		chained: (arg0: Tile<V>, arg1: number) => {
+		chained: (arg0: Tile<V>, arg1: number): Chain<[V, number]> => {
 			return chained<V>(arg0, arg1, dictionary1, dictionary2, dictionary3, drop0);
 		},
-		length: (arg0: Tile<V>, arg1: Chain<[V, number]>) => {
+		length: (arg0: Tile<V>, arg1: Chain<[V, number]>): number | bigint => {
 			return length<V>(arg0, arg1, dictionary1, dictionary2, dictionary3, drop0);
 		},
 		Part_drop: (value: [V, number]): void => {
 			dropGlue0(value, drop0);
 		},
-		part_0: Tuple.Debug<[V, number]>([dictionary1, U8.Debug]),
-		part_1: Tuple.PartialEq<[V, number]>([dictionary3, {
+		part_0: (Tuple.Debug<[V, number]>([dictionary1, U8.Debug]) satisfies {
+			"fmt"(value: [V, number], formatter: FormatterType): unknown;
+		} & {
+			readonly trustedRandomAccess?: boolean | undefined;
+		}) as {
+			"fmt"(value: [V, number], formatter: FormatterType): unknown;
+		} & {
+			readonly trustedRandomAccess?: boolean | undefined;
+		},
+		part_1: (Tuple.PartialEq<[V, number]>([dictionary3, {
 			...U8.PartialEq,
 			isEq: true
-		}]),
-		part_2: Tuple.Clone<[V, number]>([dictionary2, U8.Clone], [drop0, void 0]),
+		}]) satisfies {
+			readonly eq: (left: [V, number], right: [V, number], at?: LocationType) => boolean;
+		} & {
+			readonly isEq?: boolean | undefined;
+		}) as {
+			readonly eq: (left: [V, number], right: [V, number], at?: LocationType) => boolean;
+		} & {
+			readonly isEq?: boolean | undefined;
+		},
+		part_2: (Tuple.Clone<[V, number]>([dictionary2, U8.Clone], [drop0, void 0]) satisfies {
+			readonly clone: (value: [V, number], at?: LocationType) => [V, number];
+		} & {
+			"cloneFrom"?(target: Ref<[V, number]>, source: [V, number], at?: LocationType): undefined;
+		}) as {
+			readonly clone: (value: [V, number], at?: LocationType) => [V, number];
+		} & {
+			"cloneFrom"?(target: Ref<[V, number]>, source: [V, number], at?: LocationType): undefined;
+		},
 		Debug: supertrait0
 	};
 	return record6;
@@ -1306,33 +1330,81 @@ export interface impl6_Made_Part extends TypeLambda {
 }
 export const impl6 = {
 	make: <V>(arg0: Workshop, arg1: V, dictionary1: {
-		"fmt"(value: V, formatter: Formatter): unknown;
+		"fmt"(value: V, formatter: FormatterType): unknown;
 	} & {
 		readonly trustedRandomAccess?: boolean | undefined;
 	}, dictionary2: {
-		readonly clone: (value: V, at?: Location) => V;
+		readonly clone: (value: V, at?: LocationType) => V;
 	} & {
-		"cloneFrom"?(target: V | Ref<V>, source: V, at?: Location): undefined;
+		"cloneFrom"?(target: V | Ref<V>, source: V, at?: LocationType): undefined;
 	}, dictionary3: {
-		readonly eq: (left: V, right: V, at?: Location) => boolean;
+		readonly eq: (left: V, right: V, at?: LocationType) => boolean;
 	} & {
 		readonly isEq?: boolean | undefined;
 	}, drop0?: (value: V) => void): Tile<V> => {
 		return make(arg0, arg1, dictionary1, dictionary2, dictionary3, drop0);
 	},
 	made_0: <V>(dictionary1: {
-		"fmt"(value: V, formatter: Formatter): unknown;
+		"fmt"(value: V, formatter: FormatterType): unknown;
 	} & {
 		readonly trustedRandomAccess?: boolean | undefined;
 	}, dictionary2: {
-		readonly clone: (value: V, at?: Location) => V;
+		readonly clone: (value: V, at?: LocationType) => V;
 	} & {
-		"cloneFrom"?(target: V | Ref<V>, source: V, at?: Location): undefined;
+		"cloneFrom"?(target: V | Ref<V>, source: V, at?: LocationType): undefined;
 	}, dictionary3: {
-		readonly eq: (left: V, right: V, at?: Location) => boolean;
+		readonly eq: (left: V, right: V, at?: LocationType) => boolean;
 	} & {
 		readonly isEq?: boolean | undefined;
-	}) => {
+	}): {
+		"part"(arg0: Tile<V>): [V, number];
+		"matches"<U>(arg0: Tile<V>, arg1: U, dictionary4: {
+			readonly eq: (left: U, right: [V, number], at?: LocationType) => boolean;
+		} & {
+			readonly isEq?: boolean | undefined;
+		}, drop1?: (value: U) => void): boolean;
+		"copied"(arg0: Tile<V>, dictionary3: {
+			readonly clone: (value: [V, number], at?: LocationType) => [V, number];
+		} & {
+			"cloneFrom"?(target: [V, number] | Ref<[V, number]>, source: [V, number], at?: LocationType): undefined;
+		}): [V, number];
+		"labelled"<L>(arg0: Tile<V>, arg1: L, dictionary4: DynBound<L, {
+			"label"(arg0: L, arg1: [V, number]): RustStringType;
+		}, {
+			"label"(arg0: L, arg1: [V, number]): RustStringType;
+		}>, drop1?: (value: L) => void): RustStringType;
+		"wrapped"(arg0: Tile<V>, arg1: number): Wrapped<[V, number]>;
+		"chosen"(arg0: Tile<V>, arg1: Either<[V, number]>): RustStringType;
+		"chained"(arg0: Tile<V>, arg1: number): Chain<[V, number]>;
+		"length"(arg0: Tile<V>, arg1: Chain<[V, number]>): number | bigint;
+		readonly Debug: {
+			"fmt"(value: Tile<V>, formatter: FormatterType): unknown;
+		} & {
+			readonly trustedRandomAccess?: boolean | undefined;
+		};
+		readonly part_0: {
+			"fmt"(value: [V, number], formatter: FormatterType): unknown;
+		} & {
+			readonly trustedRandomAccess?: boolean | undefined;
+		};
+		readonly part_1: {
+			readonly eq: (left: [V, number], right: [V, number], at?: LocationType) => boolean;
+		} & {
+			readonly isEq?: boolean | undefined;
+		};
+		readonly part_2: {
+			readonly clone: (value: [V, number], at?: LocationType) => [V, number];
+		} & {
+			"cloneFrom"?(target: [V, number] | Ref<[V, number]>, source: [V, number], at?: LocationType): undefined;
+		};
+		readonly Part_drop?: ((value: [V, number]) => void) | undefined;
+	} & {
+		readonly Debug: {
+			"fmt"(value: Tile<V>, formatter: FormatterType): unknown;
+		} & {
+			readonly trustedRandomAccess?: boolean | undefined;
+		};
+	} => {
 		return {
 			...impl5<V>(dictionary1, dictionary2, dictionary3, impl4<V>(dictionary1)),
 			Debug: impl4<V>(dictionary1)

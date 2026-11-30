@@ -1,16 +1,16 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
 import { I64, U8, Usize, IntegerCrossing, Bool, Char, Str, RustString, Fmt, Dyn, print, Process, Vec, unwinding, Option, Tuple, Range, deref, Rc, Discriminant, Iter, Location } from "@rydshift/mirror";
-import type { DynBound, Arguments, Argument, Ref, SliceIndexRecord, SortLayout, ArrayIter } from "@rydshift/mirror";
+import type { DynType, DynBound, OptionType, Arguments, Argument, RangeType, Ref, RcType, RustStringType, SliceIndexRecord, SortLayout, ArrayIter, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/testground/src/holding_objects.rs", 29, 9);
 const panicSite1 = Location.at("tooling/testground/src/holding_objects.rs", 55, 9);
 const panicSite2 = Location.at("tooling/testground/src/holding_objects.rs", 126, 44);
 function dropGlue0(value: Loud): void {
 	drop(value);
 }
-function dropGlue1(value: Dyn<{
+function dropGlue1(value: DynType<{
 	"base"(arg0: unknown): bigint;
 } & {
 	readonly Negated: {
@@ -20,7 +20,7 @@ function dropGlue1(value: Dyn<{
 	[Dyn.DROP_GLUE]?(value: unknown): void;
 	readonly [Dyn.COPY_KEY]?: string;
 	readonly [Dyn.PLACED]?: boolean;
-}, Rc<unknown>>): void {
+}, RcType<unknown>>): void {
 	if (Rc.drop(value.data)) {
 		Dyn.drop({
 			data: value.data.value,
@@ -29,11 +29,11 @@ function dropGlue1(value: Dyn<{
 		});
 	}
 }
-function dropGlue2(value: Dyn<{
+function dropGlue2(value: DynType<{
 	[Dyn.DROP_GLUE]?(value: unknown): void;
 	readonly [Dyn.COPY_KEY]?: string;
 	readonly [Dyn.PLACED]?: boolean;
-}, Rc<unknown>>): void {
+}, RcType<unknown>>): void {
 	if (Rc.drop(value.data)) {
 		Dyn.drop({
 			data: value.data.value,
@@ -42,7 +42,7 @@ function dropGlue2(value: Dyn<{
 		});
 	}
 }
-export function label(self: Range<number | bigint>): string {
+export function label(self: RangeType<number | bigint>): string {
 	return "p";
 }
 type Loud = {
@@ -115,7 +115,7 @@ function labeled<P>(picker: P, dictionary1: DynBound<P, {
 	return [dictionary1.label(picker), picked<P>(picker, dictionary1.SliceIndex, layout0, drop0)] satisfies [string, number | bigint];
 }
 function negatable<T>(value: T, dictionary1: {
-	readonly neg: (value: T, at?: Location) => bigint;
+	readonly neg: (value: T, at?: LocationType) => bigint;
 } & {
 	readonly Output_drop?: ((value: bigint) => void) | undefined;
 }, layout0: SortLayout, drop0?: (value: T) => void): number | bigint {
@@ -124,14 +124,14 @@ function negatable<T>(value: T, dictionary1: {
 function based<T>(value: T, dictionary1: DynBound<T, {
 	"base"(arg0: T): bigint;
 	readonly Neg: {
-		readonly neg: (value: T, at?: Location) => bigint;
+		readonly neg: (value: T, at?: LocationType) => bigint;
 	} & {
 		readonly Output_drop?: ((value: bigint) => void) | undefined;
 	};
 }, {
 	"base"(arg0: T): bigint;
 	readonly Neg: {
-		readonly neg: (value: T, at?: Location) => bigint;
+		readonly neg: (value: T, at?: LocationType) => bigint;
 	} & {
 		readonly Output_drop?: ((value: bigint) => void) | undefined;
 	};
@@ -139,14 +139,14 @@ function based<T>(value: T, dictionary1: DynBound<T, {
 	return [dictionary1.base(value), negatable<T>(value, dictionary1.Neg, layout0, drop0)] satisfies [bigint, number | bigint];
 }
 function lessened<T>(value: T, dictionary1: {
-	readonly sub: (left: T, right: number, at?: Location) => number;
+	readonly sub: (left: T, right: number, at?: LocationType) => number;
 } & {
 	readonly Output_drop?: ((value: number) => void) | undefined;
 }, layout0: SortLayout, drop0?: (value: T) => void): number | bigint {
 	return size<T>(value, layout0, drop0);
 }
 function flippable<T>(value: T, dictionary1: {
-	readonly not: (value: T, at?: Location) => boolean;
+	readonly not: (value: T, at?: LocationType) => boolean;
 } & {
 	readonly Output_drop?: ((value: boolean) => void) | undefined;
 }, layout0: SortLayout, drop0?: (value: T) => void): number | bigint {
@@ -163,40 +163,40 @@ function stepped<
 >(value: T, iterator: Associated0, dictionary1: {
 	readonly intoIter: (value: T) => Associated0;
 	readonly intoIter_0: {
-		readonly next: (iterator: Associated0, caller0?: Location) => Option<string>;
-		readonly sizeHint?: ((iterator: Associated0, caller0?: Location) => [number | bigint, Option<number | bigint>]) | undefined;
-		readonly count?: ((iterator: Associated0, caller0?: Location) => number | bigint) | undefined;
-		readonly last?: ((iterator: Associated0, caller0?: Location) => Option<string>) | undefined;
-		readonly nth?: ((iterator: Associated0, index: number | bigint, caller0?: Location) => Option<string>) | undefined;
+		readonly next: (iterator: Associated0, caller0?: LocationType) => OptionType<string>;
+		readonly sizeHint?: ((iterator: Associated0, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
+		readonly count?: ((iterator: Associated0, caller0?: LocationType) => number | bigint) | undefined;
+		readonly last?: ((iterator: Associated0, caller0?: LocationType) => OptionType<string>) | undefined;
+		readonly nth?: ((iterator: Associated0, index: number | bigint, caller0?: LocationType) => OptionType<string>) | undefined;
 		"fold"?<Folded>(iterator: Associated0, initial: Folded, folder: (accumulated: Folded, value: string) => Folded): Folded;
-		"any"?(iterator: Associated0, value: unknown, caller0?: Location): boolean;
-		"all"?(iterator: Associated0, value: unknown, caller0?: Location): boolean;
-		"find"?(iterator: Associated0, value: unknown, caller0?: Location): Option<string>;
-		"rfind"?(iterator: Associated0, value: unknown, caller0?: Location): Option<string>;
-		"position"?(iterator: Associated0, value: unknown, caller0?: Location): Option<number | bigint>;
-		"rposition"?(iterator: Associated0, value: unknown, caller0?: Location): Option<number | bigint>;
-		"forEach"?(iterator: Associated0, value: unknown, caller0?: Location): undefined;
-		"reduce"?(iterator: Associated0, value: unknown, caller0?: Location): Option<string>;
-		"maxBy"?(iterator: Associated0, value: unknown, caller0?: Location): Option<string>;
-		"minBy"?(iterator: Associated0, value: unknown, caller0?: Location): Option<string>;
-		"nthBack"?(iterator: Associated0, index: number | bigint, caller0?: Location): Option<string>;
-		"findMap"?<Mapped>(iterator: Associated0, value: unknown, caller0?: Location): Option<Mapped>;
+		"any"?(iterator: Associated0, value: unknown, caller0?: LocationType): boolean;
+		"all"?(iterator: Associated0, value: unknown, caller0?: LocationType): boolean;
+		"find"?(iterator: Associated0, value: unknown, caller0?: LocationType): OptionType<string>;
+		"rfind"?(iterator: Associated0, value: unknown, caller0?: LocationType): OptionType<string>;
+		"position"?(iterator: Associated0, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+		"rposition"?(iterator: Associated0, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+		"forEach"?(iterator: Associated0, value: unknown, caller0?: LocationType): undefined;
+		"reduce"?(iterator: Associated0, value: unknown, caller0?: LocationType): OptionType<string>;
+		"maxBy"?(iterator: Associated0, value: unknown, caller0?: LocationType): OptionType<string>;
+		"minBy"?(iterator: Associated0, value: unknown, caller0?: LocationType): OptionType<string>;
+		"nthBack"?(iterator: Associated0, index: number | bigint, caller0?: LocationType): OptionType<string>;
+		"findMap"?<Mapped>(iterator: Associated0, value: unknown, caller0?: LocationType): OptionType<Mapped>;
 		readonly Item_drop?: ((value: string) => void) | undefined;
 	};
 	readonly Item_drop?: ((value: string) => void) | undefined;
 } & {
 	readonly Item_drop?: ((value: string) => void) | undefined;
 	readonly IntoIter_drop?: ((value: Associated0) => void) | undefined;
-}, layout0: SortLayout, drop0?: (value: T) => void): RustString {
+}, layout0: SortLayout, drop0?: (value: T) => void): RustStringType {
 	let live = true;
 	{
 		let unwound = false;
 		try {
-			let v!: RustString;
+			let v!: RustStringType;
 			let v2!: Arguments;
 			const s: number | bigint = size<T>(value, layout0, drop0);
 			const impl = dictionary1.intoIter_0;
-			let provided!: RustString;
+			let provided!: RustStringType;
 			const own = Reflect.get(impl, "collect");
 			if (own !== void 0) {
 				live = false;
@@ -206,36 +206,36 @@ function stepped<
 				>(iterator: Taken, takenRecord: {
 					readonly intoIter: (value: Taken) => Made;
 					readonly intoIter_0: {
-						readonly next: (iterator: Made, caller0?: Location) => Option<string>;
-						readonly sizeHint?: ((iterator: Made, caller0?: Location) => [number | bigint, Option<number | bigint>]) | undefined;
-						readonly count?: ((iterator: Made, caller0?: Location) => number | bigint) | undefined;
-						readonly last?: ((iterator: Made, caller0?: Location) => Option<string>) | undefined;
-						readonly nth?: ((iterator: Made, index: number | bigint, caller0?: Location) => Option<string>) | undefined;
+						readonly next: (iterator: Made, caller0?: LocationType) => OptionType<string>;
+						readonly sizeHint?: ((iterator: Made, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
+						readonly count?: ((iterator: Made, caller0?: LocationType) => number | bigint) | undefined;
+						readonly last?: ((iterator: Made, caller0?: LocationType) => OptionType<string>) | undefined;
+						readonly nth?: ((iterator: Made, index: number | bigint, caller0?: LocationType) => OptionType<string>) | undefined;
 						"fold"?<Folded>(iterator: Made, initial: Folded, folder: (accumulated: Folded, value: string) => Folded): Folded;
-						"any"?(iterator: Made, value: unknown, caller0?: Location): boolean;
-						"all"?(iterator: Made, value: unknown, caller0?: Location): boolean;
-						"find"?(iterator: Made, value: unknown, caller0?: Location): Option<string>;
-						"rfind"?(iterator: Made, value: unknown, caller0?: Location): Option<string>;
-						"position"?(iterator: Made, value: unknown, caller0?: Location): Option<number | bigint>;
-						"rposition"?(iterator: Made, value: unknown, caller0?: Location): Option<number | bigint>;
-						"forEach"?(iterator: Made, value: unknown, caller0?: Location): undefined;
-						"reduce"?(iterator: Made, value: unknown, caller0?: Location): Option<string>;
-						"maxBy"?(iterator: Made, value: unknown, caller0?: Location): Option<string>;
-						"minBy"?(iterator: Made, value: unknown, caller0?: Location): Option<string>;
-						"nthBack"?(iterator: Made, index: number | bigint, caller0?: Location): Option<string>;
-						"findMap"?<Mapped>(iterator: Made, value: unknown, caller0?: Location): Option<Mapped>;
+						"any"?(iterator: Made, value: unknown, caller0?: LocationType): boolean;
+						"all"?(iterator: Made, value: unknown, caller0?: LocationType): boolean;
+						"find"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<string>;
+						"rfind"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<string>;
+						"position"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+						"rposition"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+						"forEach"?(iterator: Made, value: unknown, caller0?: LocationType): undefined;
+						"reduce"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<string>;
+						"maxBy"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<string>;
+						"minBy"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<string>;
+						"nthBack"?(iterator: Made, index: number | bigint, caller0?: LocationType): OptionType<string>;
+						"findMap"?<Mapped>(iterator: Made, value: unknown, caller0?: LocationType): OptionType<Mapped>;
 						readonly Item_drop?: ((value: string) => void) | undefined;
 					};
 					readonly IntoIter_drop?: ((value: Made) => void) | undefined;
 					readonly Item_drop?: ((value: string) => void) | undefined;
-				}, dropTaken?: (value: Taken) => void): RustString => {
+				}, dropTaken?: (value: Taken) => void): RustStringType => {
 					return RustString.collectChars(Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop));
 				} }, panicSite2);
 			} else {
 				live = false;
 				provided = RustString.collectChars(Iter.fromRecordHybrid(iterator, dictionary1.intoIter_0, dictionary1.IntoIter_drop));
 			}
-			const args: [number | bigint, RustString] = [s, provided] satisfies [number | bigint, RustString];
+			const args: [number | bigint, RustStringType] = [s, provided] satisfies [number | bigint, RustStringType];
 			const args2: Argument[] = [Fmt.arg(args[0], Usize.Display.fmt), Fmt.arg(args[1], RustString.Display.fmt)] satisfies Argument[];
 			v2 = Fmt.compose([
 				"",
@@ -290,24 +290,24 @@ function counted<T>(value: T, iterator: ArrayIter<string>, dictionary1: DynBound
 	readonly IntoIterator: {
 		readonly intoIter: (value: T) => ArrayIter<string>;
 		readonly intoIter_0: {
-			readonly next: (iterator: ArrayIter<string>, caller0?: Location) => Option<string>;
-			readonly sizeHint?: ((iterator: ArrayIter<string>, caller0?: Location) => [number | bigint, Option<number | bigint>]) | undefined;
-			readonly count?: ((iterator: ArrayIter<string>, caller0?: Location) => number | bigint) | undefined;
-			readonly last?: ((iterator: ArrayIter<string>, caller0?: Location) => Option<string>) | undefined;
-			readonly nth?: ((iterator: ArrayIter<string>, index: number | bigint, caller0?: Location) => Option<string>) | undefined;
+			readonly next: (iterator: ArrayIter<string>, caller0?: LocationType) => OptionType<string>;
+			readonly sizeHint?: ((iterator: ArrayIter<string>, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
+			readonly count?: ((iterator: ArrayIter<string>, caller0?: LocationType) => number | bigint) | undefined;
+			readonly last?: ((iterator: ArrayIter<string>, caller0?: LocationType) => OptionType<string>) | undefined;
+			readonly nth?: ((iterator: ArrayIter<string>, index: number | bigint, caller0?: LocationType) => OptionType<string>) | undefined;
 			"fold"?<Folded>(iterator: ArrayIter<string>, initial: Folded, folder: (accumulated: Folded, value: string) => Folded): Folded;
-			"any"?(iterator: ArrayIter<string>, value: unknown, caller0?: Location): boolean;
-			"all"?(iterator: ArrayIter<string>, value: unknown, caller0?: Location): boolean;
-			"find"?(iterator: ArrayIter<string>, value: unknown, caller0?: Location): Option<string>;
-			"rfind"?(iterator: ArrayIter<string>, value: unknown, caller0?: Location): Option<string>;
-			"position"?(iterator: ArrayIter<string>, value: unknown, caller0?: Location): Option<number | bigint>;
-			"rposition"?(iterator: ArrayIter<string>, value: unknown, caller0?: Location): Option<number | bigint>;
-			"forEach"?(iterator: ArrayIter<string>, value: unknown, caller0?: Location): undefined;
-			"reduce"?(iterator: ArrayIter<string>, value: unknown, caller0?: Location): Option<string>;
-			"maxBy"?(iterator: ArrayIter<string>, value: unknown, caller0?: Location): Option<string>;
-			"minBy"?(iterator: ArrayIter<string>, value: unknown, caller0?: Location): Option<string>;
-			"nthBack"?(iterator: ArrayIter<string>, index: number | bigint, caller0?: Location): Option<string>;
-			"findMap"?<Mapped>(iterator: ArrayIter<string>, value: unknown, caller0?: Location): Option<Mapped>;
+			"any"?(iterator: ArrayIter<string>, value: unknown, caller0?: LocationType): boolean;
+			"all"?(iterator: ArrayIter<string>, value: unknown, caller0?: LocationType): boolean;
+			"find"?(iterator: ArrayIter<string>, value: unknown, caller0?: LocationType): OptionType<string>;
+			"rfind"?(iterator: ArrayIter<string>, value: unknown, caller0?: LocationType): OptionType<string>;
+			"position"?(iterator: ArrayIter<string>, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+			"rposition"?(iterator: ArrayIter<string>, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+			"forEach"?(iterator: ArrayIter<string>, value: unknown, caller0?: LocationType): undefined;
+			"reduce"?(iterator: ArrayIter<string>, value: unknown, caller0?: LocationType): OptionType<string>;
+			"maxBy"?(iterator: ArrayIter<string>, value: unknown, caller0?: LocationType): OptionType<string>;
+			"minBy"?(iterator: ArrayIter<string>, value: unknown, caller0?: LocationType): OptionType<string>;
+			"nthBack"?(iterator: ArrayIter<string>, index: number | bigint, caller0?: LocationType): OptionType<string>;
+			"findMap"?<Mapped>(iterator: ArrayIter<string>, value: unknown, caller0?: LocationType): OptionType<Mapped>;
 			readonly Item_drop?: ((value: string) => void) | undefined;
 		};
 		readonly Item_drop?: ((value: string) => void) | undefined;
@@ -320,24 +320,24 @@ function counted<T>(value: T, iterator: ArrayIter<string>, dictionary1: DynBound
 	readonly IntoIterator: {
 		readonly intoIter: (value: T) => ArrayIter<string>;
 		readonly intoIter_0: {
-			readonly next: (iterator: ArrayIter<string>, caller0?: Location) => Option<string>;
-			readonly sizeHint?: ((iterator: ArrayIter<string>, caller0?: Location) => [number | bigint, Option<number | bigint>]) | undefined;
-			readonly count?: ((iterator: ArrayIter<string>, caller0?: Location) => number | bigint) | undefined;
-			readonly last?: ((iterator: ArrayIter<string>, caller0?: Location) => Option<string>) | undefined;
-			readonly nth?: ((iterator: ArrayIter<string>, index: number | bigint, caller0?: Location) => Option<string>) | undefined;
+			readonly next: (iterator: ArrayIter<string>, caller0?: LocationType) => OptionType<string>;
+			readonly sizeHint?: ((iterator: ArrayIter<string>, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
+			readonly count?: ((iterator: ArrayIter<string>, caller0?: LocationType) => number | bigint) | undefined;
+			readonly last?: ((iterator: ArrayIter<string>, caller0?: LocationType) => OptionType<string>) | undefined;
+			readonly nth?: ((iterator: ArrayIter<string>, index: number | bigint, caller0?: LocationType) => OptionType<string>) | undefined;
 			"fold"?<Folded>(iterator: ArrayIter<string>, initial: Folded, folder: (accumulated: Folded, value: string) => Folded): Folded;
-			"any"?(iterator: ArrayIter<string>, value: unknown, caller0?: Location): boolean;
-			"all"?(iterator: ArrayIter<string>, value: unknown, caller0?: Location): boolean;
-			"find"?(iterator: ArrayIter<string>, value: unknown, caller0?: Location): Option<string>;
-			"rfind"?(iterator: ArrayIter<string>, value: unknown, caller0?: Location): Option<string>;
-			"position"?(iterator: ArrayIter<string>, value: unknown, caller0?: Location): Option<number | bigint>;
-			"rposition"?(iterator: ArrayIter<string>, value: unknown, caller0?: Location): Option<number | bigint>;
-			"forEach"?(iterator: ArrayIter<string>, value: unknown, caller0?: Location): undefined;
-			"reduce"?(iterator: ArrayIter<string>, value: unknown, caller0?: Location): Option<string>;
-			"maxBy"?(iterator: ArrayIter<string>, value: unknown, caller0?: Location): Option<string>;
-			"minBy"?(iterator: ArrayIter<string>, value: unknown, caller0?: Location): Option<string>;
-			"nthBack"?(iterator: ArrayIter<string>, index: number | bigint, caller0?: Location): Option<string>;
-			"findMap"?<Mapped>(iterator: ArrayIter<string>, value: unknown, caller0?: Location): Option<Mapped>;
+			"any"?(iterator: ArrayIter<string>, value: unknown, caller0?: LocationType): boolean;
+			"all"?(iterator: ArrayIter<string>, value: unknown, caller0?: LocationType): boolean;
+			"find"?(iterator: ArrayIter<string>, value: unknown, caller0?: LocationType): OptionType<string>;
+			"rfind"?(iterator: ArrayIter<string>, value: unknown, caller0?: LocationType): OptionType<string>;
+			"position"?(iterator: ArrayIter<string>, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+			"rposition"?(iterator: ArrayIter<string>, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+			"forEach"?(iterator: ArrayIter<string>, value: unknown, caller0?: LocationType): undefined;
+			"reduce"?(iterator: ArrayIter<string>, value: unknown, caller0?: LocationType): OptionType<string>;
+			"maxBy"?(iterator: ArrayIter<string>, value: unknown, caller0?: LocationType): OptionType<string>;
+			"minBy"?(iterator: ArrayIter<string>, value: unknown, caller0?: LocationType): OptionType<string>;
+			"nthBack"?(iterator: ArrayIter<string>, index: number | bigint, caller0?: LocationType): OptionType<string>;
+			"findMap"?<Mapped>(iterator: ArrayIter<string>, value: unknown, caller0?: LocationType): OptionType<Mapped>;
 			readonly Item_drop?: ((value: string) => void) | undefined;
 		};
 		readonly Item_drop?: ((value: string) => void) | undefined;
@@ -345,10 +345,10 @@ function counted<T>(value: T, iterator: ArrayIter<string>, dictionary1: DynBound
 		readonly Item_drop?: ((value: string) => void) | undefined;
 		readonly IntoIter_drop?: ((value: ArrayIter<string>) => void) | undefined;
 	};
-}>, layout0: SortLayout, drop0?: (value: T) => void): RustString {
-	let v!: RustString;
+}>, layout0: SortLayout, drop0?: (value: T) => void): RustStringType {
+	let v!: RustStringType;
 	let v2!: Arguments;
-	const args: [number | bigint, RustString] = [dictionary1.count(value), stepped<T, ArrayIter<string>>(value, iterator, dictionary1.IntoIterator, layout0, drop0)] satisfies [number | bigint, RustString];
+	const args: [number | bigint, RustStringType] = [dictionary1.count(value), stepped<T, ArrayIter<string>>(value, iterator, dictionary1.IntoIterator, layout0, drop0)] satisfies [number | bigint, RustStringType];
 	const args2: Argument[] = [Fmt.arg(args[0], Usize.Display.fmt), Fmt.arg(args[1], RustString.Display.fmt)] satisfies Argument[];
 	v2 = Fmt.compose([
 		"",
@@ -380,20 +380,20 @@ function counted<T>(value: T, iterator: ArrayIter<string>, dictionary1: DynBound
 }
 export function main(): undefined {
 	const vt = impl0({
-		get: (left: string, right: Range<number | bigint>, at?: Location) => {
+		get: (left: string, right: RangeType<number | bigint>, at?: LocationType) => {
 			return Str.getRange(left, IntegerCrossing.narrowRangeHybrid(right));
 		},
-		getMut: (left: Ref<string>, right: Range<number | bigint>, at?: Location) => {
+		getMut: (left: Ref<string>, right: RangeType<number | bigint>, at?: LocationType) => {
 			return Str.getRangeMut(left, IntegerCrossing.narrowRangeHybrid(right));
 		},
-		index: (left: string, right: Range<number | bigint>, at?: Location) => {
+		index: (left: string, right: RangeType<number | bigint>, at?: LocationType) => {
 			return Str.sliceRange(left, IntegerCrossing.narrowRangeHybrid(right), at);
 		},
-		indexMut: (left: Ref<string>, right: Range<number | bigint>, at?: Location) => {
+		indexMut: (left: Ref<string>, right: RangeType<number | bigint>, at?: LocationType) => {
 			return Str.sliceRangeMut(left, IntegerCrossing.narrowRangeHybrid(right), at);
 		}
 	});
-	const picker: Dyn<{
+	const picker: DynType<{
 		"label"(arg0: unknown): string;
 	} & {
 		readonly Picker: {
@@ -424,7 +424,7 @@ export function main(): undefined {
 		let unwound7 = false;
 		try {
 			let v!: Arguments;
-			const dyn: Dyn<{
+			const dyn: DynType<{
 				"label"(arg0: unknown): string;
 			} & {
 				readonly Picker: {
@@ -435,7 +435,7 @@ export function main(): undefined {
 				readonly [Dyn.COPY_KEY]?: string;
 				readonly [Dyn.PLACED]?: boolean;
 			}> = deref(picker);
-			const args: [string, [string, number | bigint]] = [dyn.vtable.label(dyn.data), labeled<Dyn<{
+			const args: [string, [string, number | bigint]] = [dyn.vtable.label(dyn.data), labeled<DynType<{
 				"label"(arg0: unknown): string;
 			} & {
 				readonly Picker: {
@@ -446,7 +446,7 @@ export function main(): undefined {
 				readonly [Dyn.COPY_KEY]?: string;
 				readonly [Dyn.PLACED]?: boolean;
 			}>>(picker, {
-				label: (arg0: Dyn<{
+				label: (arg0: DynType<{
 					"label"(arg0: unknown): string;
 				} & {
 					readonly Picker: {
@@ -481,7 +481,7 @@ export function main(): undefined {
 				name: "dyn testground::holding_objects::Picker",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-			}, (value: Dyn<{
+			}, (value: DynType<{
 				"label"(arg0: unknown): string;
 			} & {
 				readonly Picker: {
@@ -523,7 +523,7 @@ export function main(): undefined {
 			print(v);
 			live = false;
 			const dyn2 = picker;
-			const pickerUp: Dyn<{
+			const pickerUp: DynType<{
 				[Dyn.DROP_GLUE]?(value: unknown): void;
 				readonly [Dyn.COPY_KEY]?: string;
 				readonly [Dyn.PLACED]?: boolean;
@@ -532,7 +532,7 @@ export function main(): undefined {
 				let unwound6 = false;
 				try {
 					let v2!: Arguments;
-					const args3: [number | bigint] = [picked<Dyn<{
+					const args3: [number | bigint] = [picked<DynType<{
 						[Dyn.DROP_GLUE]?(value: unknown): void;
 						readonly [Dyn.COPY_KEY]?: string;
 						readonly [Dyn.PLACED]?: boolean;
@@ -557,7 +557,7 @@ export function main(): undefined {
 						name: "dyn core::slice::index::SliceIndex<str, Output = str>",
 						identity: "[identity]",
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-					}, (value: Dyn<{
+					}, (value: DynType<{
 						[Dyn.DROP_GLUE]?(value: unknown): void;
 						readonly [Dyn.COPY_KEY]?: string;
 						readonly [Dyn.PLACED]?: boolean;
@@ -578,7 +578,7 @@ export function main(): undefined {
 					}]);
 					print(v2);
 					const vt2 = impl3(impl1);
-					const loud: Dyn<{
+					const loud: DynType<{
 						"base"(arg0: unknown): bigint;
 					} & {
 						readonly Negated: {
@@ -610,7 +610,7 @@ export function main(): undefined {
 						let unwound5 = false;
 						try {
 							let v3!: Arguments;
-							const args5: [[bigint, number | bigint]] = [based<Dyn<{
+							const args5: [[bigint, number | bigint]] = [based<DynType<{
 								"base"(arg0: unknown): bigint;
 							} & {
 								readonly Negated: {
@@ -621,7 +621,7 @@ export function main(): undefined {
 								readonly [Dyn.COPY_KEY]?: string;
 								readonly [Dyn.PLACED]?: boolean;
 							}>>(loud, {
-								base: (arg0: Dyn<{
+								base: (arg0: DynType<{
 									"base"(arg0: unknown): bigint;
 								} & {
 									readonly Negated: {
@@ -645,7 +645,7 @@ export function main(): undefined {
 								name: "dyn testground::holding_objects::Negated",
 								identity: "[identity]",
 								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-							}, (value: Dyn<{
+							}, (value: DynType<{
 								"base"(arg0: unknown): bigint;
 							} & {
 								readonly Negated: {
@@ -673,7 +673,7 @@ export function main(): undefined {
 							print(v3);
 							live2 = false;
 							const dyn3 = loud;
-							const loudUp: Dyn<{
+							const loudUp: DynType<{
 								[Dyn.DROP_GLUE]?(value: unknown): void;
 								readonly [Dyn.COPY_KEY]?: string;
 								readonly [Dyn.PLACED]?: boolean;
@@ -683,7 +683,7 @@ export function main(): undefined {
 								let unwound4 = false;
 								try {
 									let v4!: Arguments;
-									const args7: [number | bigint] = [negatable<Dyn<{
+									const args7: [number | bigint] = [negatable<DynType<{
 										[Dyn.DROP_GLUE]?(value: unknown): void;
 										readonly [Dyn.COPY_KEY]?: string;
 										readonly [Dyn.PLACED]?: boolean;
@@ -697,7 +697,7 @@ export function main(): undefined {
 										name: "dyn core::ops::arith::Neg<Output = i64>",
 										identity: "[identity]",
 										discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-									}, (value: Dyn<{
+									}, (value: DynType<{
 										[Dyn.DROP_GLUE]?(value: unknown): void;
 										readonly [Dyn.COPY_KEY]?: string;
 										readonly [Dyn.PLACED]?: boolean;
@@ -720,7 +720,7 @@ export function main(): undefined {
 									live3 = false;
 									Dyn.drop(loudUp);
 									const vt3 = impl3(impl1);
-									const shared: Dyn<{
+									const shared: DynType<{
 										"base"(arg0: unknown): bigint;
 									} & {
 										readonly Negated: {
@@ -730,7 +730,7 @@ export function main(): undefined {
 										[Dyn.DROP_GLUE]?(value: unknown): void;
 										readonly [Dyn.COPY_KEY]?: string;
 										readonly [Dyn.PLACED]?: boolean;
-									}, Rc<unknown>> = {
+									}, RcType<unknown>> = {
 										data: Rc.new({ 0: 4n } satisfies Loud),
 										layout: {
 											size: 8,
@@ -751,7 +751,7 @@ export function main(): undefined {
 									{
 										let unwound3 = false;
 										try {
-											const fat: Dyn<{
+											const fat: DynType<{
 												"base"(arg0: unknown): bigint;
 											} & {
 												readonly Negated: {
@@ -761,17 +761,17 @@ export function main(): undefined {
 												[Dyn.DROP_GLUE]?(value: unknown): void;
 												readonly [Dyn.COPY_KEY]?: string;
 												readonly [Dyn.PLACED]?: boolean;
-											}, Rc<unknown>> = shared;
+											}, RcType<unknown>> = shared;
 											const dyn4 = {
 												data: Rc.Clone<unknown>().clone(fat.data),
 												layout: fat.layout,
 												vtable: fat.vtable
 											};
-											const sharedUp: Dyn<{
+											const sharedUp: DynType<{
 												[Dyn.DROP_GLUE]?(value: unknown): void;
 												readonly [Dyn.COPY_KEY]?: string;
 												readonly [Dyn.PLACED]?: boolean;
-											}, Rc<unknown>> = Dyn.viewed(dyn4, { ...dyn4.vtable });
+											}, RcType<unknown>> = Dyn.viewed(dyn4, { ...dyn4.vtable });
 											let live5 = true;
 											{
 												let unwound2 = false;
@@ -779,12 +779,12 @@ export function main(): undefined {
 													live4 = false;
 													dropGlue1(shared);
 													let v5!: Arguments;
-													const fat2: Dyn<{
+													const fat2: DynType<{
 														[Dyn.DROP_GLUE]?(value: unknown): void;
 														readonly [Dyn.COPY_KEY]?: string;
 														readonly [Dyn.PLACED]?: boolean;
-													}, Rc<unknown>> = sharedUp;
-													const args9: [number | bigint] = [negatable<Dyn<{
+													}, RcType<unknown>> = sharedUp;
+													const args9: [number | bigint] = [negatable<DynType<{
 														[Dyn.DROP_GLUE]?(value: unknown): void;
 														readonly [Dyn.COPY_KEY]?: string;
 														readonly [Dyn.PLACED]?: boolean;
@@ -802,7 +802,7 @@ export function main(): undefined {
 														name: "dyn core::ops::arith::Neg<Output = i64>",
 														identity: "[identity]",
 														discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-													}, (value: Dyn<{
+													}, (value: DynType<{
 														[Dyn.DROP_GLUE]?(value: unknown): void;
 														readonly [Dyn.COPY_KEY]?: string;
 														readonly [Dyn.PLACED]?: boolean;
@@ -825,7 +825,7 @@ export function main(): undefined {
 													live5 = false;
 													dropGlue2(sharedUp);
 													const vt4 = impl4(U8.Sub);
-													const lessenedValue: Dyn<{
+													const lessenedValue: DynType<{
 														"half"(arg0: unknown): number;
 													} & {
 														readonly Lessened: {
@@ -853,13 +853,13 @@ export function main(): undefined {
 														}
 													};
 													const dyn5 = lessenedValue;
-													const lessenedUp: Dyn<{
+													const lessenedUp: DynType<{
 														[Dyn.DROP_GLUE]?(value: unknown): void;
 														readonly [Dyn.COPY_KEY]?: string;
 														readonly [Dyn.PLACED]?: boolean;
 													}> = Dyn.viewed(dyn5, { ...dyn5.vtable });
 													let v6!: Arguments;
-													const dyn6: Dyn<{
+													const dyn6: DynType<{
 														"half"(arg0: unknown): number;
 													} & {
 														readonly Lessened: {
@@ -870,7 +870,7 @@ export function main(): undefined {
 														readonly [Dyn.COPY_KEY]?: string;
 														readonly [Dyn.PLACED]?: boolean;
 													}> = deref(lessenedValue);
-													const args11: [number, number | bigint] = [dyn6.vtable.half(dyn6.data), lessened<Dyn<{
+													const args11: [number, number | bigint] = [dyn6.vtable.half(dyn6.data), lessened<DynType<{
 														[Dyn.DROP_GLUE]?(value: unknown): void;
 														readonly [Dyn.COPY_KEY]?: string;
 														readonly [Dyn.PLACED]?: boolean;
@@ -884,7 +884,7 @@ export function main(): undefined {
 														name: "dyn core::ops::arith::Sub<u8, Output = u8>",
 														identity: "[identity]",
 														discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-													}, (value: Dyn<{
+													}, (value: DynType<{
 														[Dyn.DROP_GLUE]?(value: unknown): void;
 														readonly [Dyn.COPY_KEY]?: string;
 														readonly [Dyn.PLACED]?: boolean;
@@ -919,7 +919,7 @@ export function main(): undefined {
 													}]);
 													print(v6);
 													const vt5 = impl5(Bool.Not);
-													const flipped: Dyn<{
+													const flipped: DynType<{
 														"held"(arg0: unknown): boolean;
 													} & {
 														readonly Flipped: {
@@ -953,13 +953,13 @@ export function main(): undefined {
 														}
 													};
 													const dyn7 = flipped;
-													const flippedUp: Dyn<{
+													const flippedUp: DynType<{
 														[Dyn.DROP_GLUE]?(value: unknown): void;
 														readonly [Dyn.COPY_KEY]?: string;
 														readonly [Dyn.PLACED]?: boolean;
 													}> = Dyn.viewed(dyn7, { ...dyn7.vtable });
 													let v7!: Arguments;
-													const dyn8: Dyn<{
+													const dyn8: DynType<{
 														"held"(arg0: unknown): boolean;
 													} & {
 														readonly Flipped: {
@@ -970,7 +970,7 @@ export function main(): undefined {
 														readonly [Dyn.COPY_KEY]?: string;
 														readonly [Dyn.PLACED]?: boolean;
 													}> = deref(flipped);
-													const args13: [boolean, number | bigint] = [dyn8.vtable.held(dyn8.data), flippable<Dyn<{
+													const args13: [boolean, number | bigint] = [dyn8.vtable.held(dyn8.data), flippable<DynType<{
 														[Dyn.DROP_GLUE]?(value: unknown): void;
 														readonly [Dyn.COPY_KEY]?: string;
 														readonly [Dyn.PLACED]?: boolean;
@@ -984,7 +984,7 @@ export function main(): undefined {
 														name: "dyn core::ops::bit::Not<Output = bool>",
 														identity: "[identity]",
 														discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-													}, (value: Dyn<{
+													}, (value: DynType<{
 														[Dyn.DROP_GLUE]?(value: unknown): void;
 														readonly [Dyn.COPY_KEY]?: string;
 														readonly [Dyn.PLACED]?: boolean;
@@ -1019,7 +1019,7 @@ export function main(): undefined {
 													}]);
 													print(v7);
 													const vt6 = impl6(Process.TerminationExitCode);
-													const ended: Dyn<{
+													const ended: DynType<{
 														"code"(arg0: unknown): number;
 													} & {
 														readonly Ended: {
@@ -1047,13 +1047,13 @@ export function main(): undefined {
 														}
 													};
 													const dyn9 = ended;
-													const endedUp: Dyn<{
+													const endedUp: DynType<{
 														[Dyn.DROP_GLUE]?(value: unknown): void;
 														readonly [Dyn.COPY_KEY]?: string;
 														readonly [Dyn.PLACED]?: boolean;
 													}> = Dyn.viewed(dyn9, { ...dyn9.vtable });
 													let v8!: Arguments;
-													const dyn10: Dyn<{
+													const dyn10: DynType<{
 														"code"(arg0: unknown): number;
 													} & {
 														readonly Ended: {
@@ -1064,7 +1064,7 @@ export function main(): undefined {
 														readonly [Dyn.COPY_KEY]?: string;
 														readonly [Dyn.PLACED]?: boolean;
 													}> = deref(ended);
-													const args15: [number, number | bigint] = [dyn10.vtable.code(dyn10.data), ending<Dyn<{
+													const args15: [number, number | bigint] = [dyn10.vtable.code(dyn10.data), ending<DynType<{
 														[Dyn.DROP_GLUE]?(value: unknown): void;
 														readonly [Dyn.COPY_KEY]?: string;
 														readonly [Dyn.PLACED]?: boolean;
@@ -1078,7 +1078,7 @@ export function main(): undefined {
 														name: "dyn std::process::Termination",
 														identity: "[identity]",
 														discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-													}, (value: Dyn<{
+													}, (value: DynType<{
 														[Dyn.DROP_GLUE]?(value: unknown): void;
 														readonly [Dyn.COPY_KEY]?: string;
 														readonly [Dyn.PLACED]?: boolean;
@@ -1131,7 +1131,7 @@ export function main(): undefined {
 															}
 														}
 													}));
-													const deep: Dyn<{} & {
+													const deep: DynType<{} & {
 														readonly Deep: {};
 														readonly Listed: {
 															"count"(arg0: unknown): number | bigint;
@@ -1199,7 +1199,7 @@ export function main(): undefined {
 														let unwound = false;
 														try {
 															let v9!: Arguments;
-															const args17: [RustString] = [counted<Dyn<{} & {
+															const args17: [RustStringType] = [counted<DynType<{} & {
 																readonly Deep: {};
 																readonly Listed: {
 																	"count"(arg0: unknown): number | bigint;
@@ -1223,7 +1223,7 @@ export function main(): undefined {
 																identity: "[identity]",
 																discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 															}), void 0, "positional"), {
-																count: (arg0: Dyn<{} & {
+																count: (arg0: DynType<{} & {
 																	readonly Deep: {};
 																	readonly Listed: {
 																		"count"(arg0: unknown): number | bigint;
@@ -1262,7 +1262,7 @@ export function main(): undefined {
 																name: "dyn testground::holding_objects::Deep",
 																identity: "[identity]",
 																discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-															}, (value: Dyn<{} & {
+															}, (value: DynType<{} & {
 																readonly Deep: {};
 																readonly Listed: {
 																	"count"(arg0: unknown): number | bigint;
@@ -1273,7 +1273,7 @@ export function main(): undefined {
 																readonly [Dyn.PLACED]?: boolean;
 															}>): void => {
 																Dyn.drop(value);
-															})] satisfies [RustString];
+															})] satisfies [RustStringType];
 															const args18: Argument[] = [Fmt.arg(args17[0], RustString.Display.fmt)] satisfies Argument[];
 															v9 = Fmt.compose(["", "\n"], args18, [{
 																arg: 0,
@@ -1288,7 +1288,7 @@ export function main(): undefined {
 															}]);
 															print(v9);
 															const dyn11 = deep;
-															const listed: Dyn<{
+															const listed: DynType<{
 																"count"(arg0: unknown): number | bigint;
 															} & {
 																readonly Listed: {
@@ -1303,7 +1303,7 @@ export function main(): undefined {
 																...dyn11.vtable.Listed
 															});
 															let v10!: Arguments;
-															const args19: [RustString] = [counted<Dyn<{
+															const args19: [RustStringType] = [counted<DynType<{
 																"count"(arg0: unknown): number | bigint;
 															} & {
 																readonly Listed: {
@@ -1328,7 +1328,7 @@ export function main(): undefined {
 																identity: "[identity]",
 																discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 															}), void 0, "positional"), {
-																count: (arg0: Dyn<{
+																count: (arg0: DynType<{
 																	"count"(arg0: unknown): number | bigint;
 																} & {
 																	readonly Listed: {
@@ -1368,7 +1368,7 @@ export function main(): undefined {
 																name: "dyn testground::holding_objects::Listed",
 																identity: "[identity]",
 																discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-															}, (value: Dyn<{
+															}, (value: DynType<{
 																"count"(arg0: unknown): number | bigint;
 															} & {
 																readonly Listed: {
@@ -1380,7 +1380,7 @@ export function main(): undefined {
 																readonly [Dyn.PLACED]?: boolean;
 															}>): void => {
 																Dyn.drop(value);
-															})] satisfies [RustString];
+															})] satisfies [RustStringType];
 															const args20: Argument[] = [Fmt.arg(args19[0], RustString.Display.fmt)] satisfies Argument[];
 															v10 = Fmt.compose(["", "\n"], args20, [{
 																arg: 0,
@@ -1500,35 +1500,35 @@ export function main(): undefined {
 		}
 	}
 }
-export function impl0(supertrait0: SliceIndexRecord<string, Ref<string>, Range<number | bigint>, string, Ref<string>>): {
-	"label"(arg0: Range<number | bigint>): string;
-	readonly SliceIndex: SliceIndexRecord<string, Ref<string>, Range<number | bigint>, string, Ref<string>>;
+export function impl0(supertrait0: SliceIndexRecord<string, Ref<string>, RangeType<number | bigint>, string, Ref<string>>): {
+	"label"(arg0: RangeType<number | bigint>): string;
+	readonly SliceIndex: SliceIndexRecord<string, Ref<string>, RangeType<number | bigint>, string, Ref<string>>;
 } {
 	const record = {
-		label: (arg0: Range<number | bigint>) => {
+		label: (arg0: RangeType<number | bigint>): string => {
 			return label(arg0);
 		},
 		SliceIndex: supertrait0
 	};
 	return record;
 }
-export const impl1 = { neg: (arg0: Loud) => {
+export const impl1 = { neg: (arg0: Loud): bigint => {
 	return neg(arg0);
 } };
 export function impl3(supertrait0: {
-	readonly neg: (value: Loud, at?: Location) => bigint;
+	readonly neg: (value: Loud, at?: LocationType) => bigint;
 } & {
 	readonly Output_drop?: ((value: bigint) => void) | undefined;
 }): {
 	"base"(arg0: Loud): bigint;
 	readonly Neg: {
-		readonly neg: (value: Loud, at?: Location) => bigint;
+		readonly neg: (value: Loud, at?: LocationType) => bigint;
 	} & {
 		readonly Output_drop?: ((value: bigint) => void) | undefined;
 	};
 } {
 	const record2 = {
-		base: (arg0: Loud) => {
+		base: (arg0: Loud): bigint => {
 			return base(arg0);
 		},
 		Neg: supertrait0
@@ -1536,19 +1536,19 @@ export function impl3(supertrait0: {
 	return record2;
 }
 export function impl4(supertrait0: {
-	readonly sub: (left: number, right: number, at?: Location) => number;
+	readonly sub: (left: number, right: number, at?: LocationType) => number;
 } & {
 	readonly Output_drop?: ((value: number) => void) | undefined;
 }): {
 	"half"(arg0: number): number;
 	readonly Sub: {
-		readonly sub: (left: number, right: number, at?: Location) => number;
+		readonly sub: (left: number, right: number, at?: LocationType) => number;
 	} & {
 		readonly Output_drop?: ((value: number) => void) | undefined;
 	};
 } {
 	const record3 = {
-		half: (arg0: number) => {
+		half: (arg0: number): number => {
 			return half(arg0);
 		},
 		Sub: supertrait0
@@ -1556,19 +1556,19 @@ export function impl4(supertrait0: {
 	return record3;
 }
 export function impl5(supertrait0: {
-	readonly not: (value: boolean, at?: Location) => boolean;
+	readonly not: (value: boolean, at?: LocationType) => boolean;
 } & {
 	readonly Output_drop?: ((value: boolean) => void) | undefined;
 }): {
 	"held"(arg0: boolean): boolean;
 	readonly Not: {
-		readonly not: (value: boolean, at?: Location) => boolean;
+		readonly not: (value: boolean, at?: LocationType) => boolean;
 	} & {
 		readonly Output_drop?: ((value: boolean) => void) | undefined;
 	};
 } {
 	const record4 = {
-		held: (arg0: boolean) => {
+		held: (arg0: boolean): boolean => {
 			return held(arg0);
 		},
 		Not: supertrait0
@@ -1584,7 +1584,7 @@ export function impl6(supertrait0: {
 	};
 } {
 	const record5 = {
-		code: (arg0: number) => {
+		code: (arg0: number): number => {
 			return code(arg0);
 		},
 		Termination: supertrait0
@@ -1594,24 +1594,24 @@ export function impl6(supertrait0: {
 export function impl7(supertrait0: {
 	readonly intoIter: (value: string[]) => ArrayIter<string>;
 	readonly intoIter_0: {
-		readonly next: (iterator: ArrayIter<string>, caller0?: Location) => Option<string>;
-		readonly sizeHint?: ((iterator: ArrayIter<string>, caller0?: Location) => [number | bigint, Option<number | bigint>]) | undefined;
-		readonly count?: ((iterator: ArrayIter<string>, caller0?: Location) => number | bigint) | undefined;
-		readonly last?: ((iterator: ArrayIter<string>, caller0?: Location) => Option<string>) | undefined;
-		readonly nth?: ((iterator: ArrayIter<string>, index: number | bigint, caller0?: Location) => Option<string>) | undefined;
+		readonly next: (iterator: ArrayIter<string>, caller0?: LocationType) => OptionType<string>;
+		readonly sizeHint?: ((iterator: ArrayIter<string>, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
+		readonly count?: ((iterator: ArrayIter<string>, caller0?: LocationType) => number | bigint) | undefined;
+		readonly last?: ((iterator: ArrayIter<string>, caller0?: LocationType) => OptionType<string>) | undefined;
+		readonly nth?: ((iterator: ArrayIter<string>, index: number | bigint, caller0?: LocationType) => OptionType<string>) | undefined;
 		"fold"?<Folded>(iterator: ArrayIter<string>, initial: Folded, folder: (accumulated: Folded, value: string) => Folded): Folded;
-		"any"?(iterator: ArrayIter<string>, value: unknown, caller0?: Location): boolean;
-		"all"?(iterator: ArrayIter<string>, value: unknown, caller0?: Location): boolean;
-		"find"?(iterator: ArrayIter<string>, value: unknown, caller0?: Location): Option<string>;
-		"rfind"?(iterator: ArrayIter<string>, value: unknown, caller0?: Location): Option<string>;
-		"position"?(iterator: ArrayIter<string>, value: unknown, caller0?: Location): Option<number | bigint>;
-		"rposition"?(iterator: ArrayIter<string>, value: unknown, caller0?: Location): Option<number | bigint>;
-		"forEach"?(iterator: ArrayIter<string>, value: unknown, caller0?: Location): undefined;
-		"reduce"?(iterator: ArrayIter<string>, value: unknown, caller0?: Location): Option<string>;
-		"maxBy"?(iterator: ArrayIter<string>, value: unknown, caller0?: Location): Option<string>;
-		"minBy"?(iterator: ArrayIter<string>, value: unknown, caller0?: Location): Option<string>;
-		"nthBack"?(iterator: ArrayIter<string>, index: number | bigint, caller0?: Location): Option<string>;
-		"findMap"?<Mapped>(iterator: ArrayIter<string>, value: unknown, caller0?: Location): Option<Mapped>;
+		"any"?(iterator: ArrayIter<string>, value: unknown, caller0?: LocationType): boolean;
+		"all"?(iterator: ArrayIter<string>, value: unknown, caller0?: LocationType): boolean;
+		"find"?(iterator: ArrayIter<string>, value: unknown, caller0?: LocationType): OptionType<string>;
+		"rfind"?(iterator: ArrayIter<string>, value: unknown, caller0?: LocationType): OptionType<string>;
+		"position"?(iterator: ArrayIter<string>, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+		"rposition"?(iterator: ArrayIter<string>, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+		"forEach"?(iterator: ArrayIter<string>, value: unknown, caller0?: LocationType): undefined;
+		"reduce"?(iterator: ArrayIter<string>, value: unknown, caller0?: LocationType): OptionType<string>;
+		"maxBy"?(iterator: ArrayIter<string>, value: unknown, caller0?: LocationType): OptionType<string>;
+		"minBy"?(iterator: ArrayIter<string>, value: unknown, caller0?: LocationType): OptionType<string>;
+		"nthBack"?(iterator: ArrayIter<string>, index: number | bigint, caller0?: LocationType): OptionType<string>;
+		"findMap"?<Mapped>(iterator: ArrayIter<string>, value: unknown, caller0?: LocationType): OptionType<Mapped>;
 		readonly Item_drop?: ((value: string) => void) | undefined;
 	};
 	readonly Item_drop?: ((value: string) => void) | undefined;
@@ -1623,24 +1623,24 @@ export function impl7(supertrait0: {
 	readonly IntoIterator: {
 		readonly intoIter: (value: string[]) => ArrayIter<string>;
 		readonly intoIter_0: {
-			readonly next: (iterator: ArrayIter<string>, caller0?: Location) => Option<string>;
-			readonly sizeHint?: ((iterator: ArrayIter<string>, caller0?: Location) => [number | bigint, Option<number | bigint>]) | undefined;
-			readonly count?: ((iterator: ArrayIter<string>, caller0?: Location) => number | bigint) | undefined;
-			readonly last?: ((iterator: ArrayIter<string>, caller0?: Location) => Option<string>) | undefined;
-			readonly nth?: ((iterator: ArrayIter<string>, index: number | bigint, caller0?: Location) => Option<string>) | undefined;
+			readonly next: (iterator: ArrayIter<string>, caller0?: LocationType) => OptionType<string>;
+			readonly sizeHint?: ((iterator: ArrayIter<string>, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
+			readonly count?: ((iterator: ArrayIter<string>, caller0?: LocationType) => number | bigint) | undefined;
+			readonly last?: ((iterator: ArrayIter<string>, caller0?: LocationType) => OptionType<string>) | undefined;
+			readonly nth?: ((iterator: ArrayIter<string>, index: number | bigint, caller0?: LocationType) => OptionType<string>) | undefined;
 			"fold"?<Folded>(iterator: ArrayIter<string>, initial: Folded, folder: (accumulated: Folded, value: string) => Folded): Folded;
-			"any"?(iterator: ArrayIter<string>, value: unknown, caller0?: Location): boolean;
-			"all"?(iterator: ArrayIter<string>, value: unknown, caller0?: Location): boolean;
-			"find"?(iterator: ArrayIter<string>, value: unknown, caller0?: Location): Option<string>;
-			"rfind"?(iterator: ArrayIter<string>, value: unknown, caller0?: Location): Option<string>;
-			"position"?(iterator: ArrayIter<string>, value: unknown, caller0?: Location): Option<number | bigint>;
-			"rposition"?(iterator: ArrayIter<string>, value: unknown, caller0?: Location): Option<number | bigint>;
-			"forEach"?(iterator: ArrayIter<string>, value: unknown, caller0?: Location): undefined;
-			"reduce"?(iterator: ArrayIter<string>, value: unknown, caller0?: Location): Option<string>;
-			"maxBy"?(iterator: ArrayIter<string>, value: unknown, caller0?: Location): Option<string>;
-			"minBy"?(iterator: ArrayIter<string>, value: unknown, caller0?: Location): Option<string>;
-			"nthBack"?(iterator: ArrayIter<string>, index: number | bigint, caller0?: Location): Option<string>;
-			"findMap"?<Mapped>(iterator: ArrayIter<string>, value: unknown, caller0?: Location): Option<Mapped>;
+			"any"?(iterator: ArrayIter<string>, value: unknown, caller0?: LocationType): boolean;
+			"all"?(iterator: ArrayIter<string>, value: unknown, caller0?: LocationType): boolean;
+			"find"?(iterator: ArrayIter<string>, value: unknown, caller0?: LocationType): OptionType<string>;
+			"rfind"?(iterator: ArrayIter<string>, value: unknown, caller0?: LocationType): OptionType<string>;
+			"position"?(iterator: ArrayIter<string>, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+			"rposition"?(iterator: ArrayIter<string>, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+			"forEach"?(iterator: ArrayIter<string>, value: unknown, caller0?: LocationType): undefined;
+			"reduce"?(iterator: ArrayIter<string>, value: unknown, caller0?: LocationType): OptionType<string>;
+			"maxBy"?(iterator: ArrayIter<string>, value: unknown, caller0?: LocationType): OptionType<string>;
+			"minBy"?(iterator: ArrayIter<string>, value: unknown, caller0?: LocationType): OptionType<string>;
+			"nthBack"?(iterator: ArrayIter<string>, index: number | bigint, caller0?: LocationType): OptionType<string>;
+			"findMap"?<Mapped>(iterator: ArrayIter<string>, value: unknown, caller0?: LocationType): OptionType<Mapped>;
 			readonly Item_drop?: ((value: string) => void) | undefined;
 		};
 		readonly Item_drop?: ((value: string) => void) | undefined;
@@ -1650,7 +1650,7 @@ export function impl7(supertrait0: {
 	};
 } {
 	const record6 = {
-		count: (arg0: string[]) => {
+		count: (arg0: string[]): number | bigint => {
 			return count(arg0);
 		},
 		IntoIterator: supertrait0
@@ -1662,24 +1662,24 @@ export function impl8(supertrait0: {
 	readonly IntoIterator: {
 		readonly intoIter: (value: string[]) => ArrayIter<string>;
 		readonly intoIter_0: {
-			readonly next: (iterator: ArrayIter<string>, caller0?: Location) => Option<string>;
-			readonly sizeHint?: ((iterator: ArrayIter<string>, caller0?: Location) => [number | bigint, Option<number | bigint>]) | undefined;
-			readonly count?: ((iterator: ArrayIter<string>, caller0?: Location) => number | bigint) | undefined;
-			readonly last?: ((iterator: ArrayIter<string>, caller0?: Location) => Option<string>) | undefined;
-			readonly nth?: ((iterator: ArrayIter<string>, index: number | bigint, caller0?: Location) => Option<string>) | undefined;
+			readonly next: (iterator: ArrayIter<string>, caller0?: LocationType) => OptionType<string>;
+			readonly sizeHint?: ((iterator: ArrayIter<string>, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
+			readonly count?: ((iterator: ArrayIter<string>, caller0?: LocationType) => number | bigint) | undefined;
+			readonly last?: ((iterator: ArrayIter<string>, caller0?: LocationType) => OptionType<string>) | undefined;
+			readonly nth?: ((iterator: ArrayIter<string>, index: number | bigint, caller0?: LocationType) => OptionType<string>) | undefined;
 			"fold"?<Folded>(iterator: ArrayIter<string>, initial: Folded, folder: (accumulated: Folded, value: string) => Folded): Folded;
-			"any"?(iterator: ArrayIter<string>, value: unknown, caller0?: Location): boolean;
-			"all"?(iterator: ArrayIter<string>, value: unknown, caller0?: Location): boolean;
-			"find"?(iterator: ArrayIter<string>, value: unknown, caller0?: Location): Option<string>;
-			"rfind"?(iterator: ArrayIter<string>, value: unknown, caller0?: Location): Option<string>;
-			"position"?(iterator: ArrayIter<string>, value: unknown, caller0?: Location): Option<number | bigint>;
-			"rposition"?(iterator: ArrayIter<string>, value: unknown, caller0?: Location): Option<number | bigint>;
-			"forEach"?(iterator: ArrayIter<string>, value: unknown, caller0?: Location): undefined;
-			"reduce"?(iterator: ArrayIter<string>, value: unknown, caller0?: Location): Option<string>;
-			"maxBy"?(iterator: ArrayIter<string>, value: unknown, caller0?: Location): Option<string>;
-			"minBy"?(iterator: ArrayIter<string>, value: unknown, caller0?: Location): Option<string>;
-			"nthBack"?(iterator: ArrayIter<string>, index: number | bigint, caller0?: Location): Option<string>;
-			"findMap"?<Mapped>(iterator: ArrayIter<string>, value: unknown, caller0?: Location): Option<Mapped>;
+			"any"?(iterator: ArrayIter<string>, value: unknown, caller0?: LocationType): boolean;
+			"all"?(iterator: ArrayIter<string>, value: unknown, caller0?: LocationType): boolean;
+			"find"?(iterator: ArrayIter<string>, value: unknown, caller0?: LocationType): OptionType<string>;
+			"rfind"?(iterator: ArrayIter<string>, value: unknown, caller0?: LocationType): OptionType<string>;
+			"position"?(iterator: ArrayIter<string>, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+			"rposition"?(iterator: ArrayIter<string>, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+			"forEach"?(iterator: ArrayIter<string>, value: unknown, caller0?: LocationType): undefined;
+			"reduce"?(iterator: ArrayIter<string>, value: unknown, caller0?: LocationType): OptionType<string>;
+			"maxBy"?(iterator: ArrayIter<string>, value: unknown, caller0?: LocationType): OptionType<string>;
+			"minBy"?(iterator: ArrayIter<string>, value: unknown, caller0?: LocationType): OptionType<string>;
+			"nthBack"?(iterator: ArrayIter<string>, index: number | bigint, caller0?: LocationType): OptionType<string>;
+			"findMap"?<Mapped>(iterator: ArrayIter<string>, value: unknown, caller0?: LocationType): OptionType<Mapped>;
 			readonly Item_drop?: ((value: string) => void) | undefined;
 		};
 		readonly Item_drop?: ((value: string) => void) | undefined;
@@ -1693,24 +1693,24 @@ export function impl8(supertrait0: {
 		readonly IntoIterator: {
 			readonly intoIter: (value: string[]) => ArrayIter<string>;
 			readonly intoIter_0: {
-				readonly next: (iterator: ArrayIter<string>, caller0?: Location) => Option<string>;
-				readonly sizeHint?: ((iterator: ArrayIter<string>, caller0?: Location) => [number | bigint, Option<number | bigint>]) | undefined;
-				readonly count?: ((iterator: ArrayIter<string>, caller0?: Location) => number | bigint) | undefined;
-				readonly last?: ((iterator: ArrayIter<string>, caller0?: Location) => Option<string>) | undefined;
-				readonly nth?: ((iterator: ArrayIter<string>, index: number | bigint, caller0?: Location) => Option<string>) | undefined;
+				readonly next: (iterator: ArrayIter<string>, caller0?: LocationType) => OptionType<string>;
+				readonly sizeHint?: ((iterator: ArrayIter<string>, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
+				readonly count?: ((iterator: ArrayIter<string>, caller0?: LocationType) => number | bigint) | undefined;
+				readonly last?: ((iterator: ArrayIter<string>, caller0?: LocationType) => OptionType<string>) | undefined;
+				readonly nth?: ((iterator: ArrayIter<string>, index: number | bigint, caller0?: LocationType) => OptionType<string>) | undefined;
 				"fold"?<Folded>(iterator: ArrayIter<string>, initial: Folded, folder: (accumulated: Folded, value: string) => Folded): Folded;
-				"any"?(iterator: ArrayIter<string>, value: unknown, caller0?: Location): boolean;
-				"all"?(iterator: ArrayIter<string>, value: unknown, caller0?: Location): boolean;
-				"find"?(iterator: ArrayIter<string>, value: unknown, caller0?: Location): Option<string>;
-				"rfind"?(iterator: ArrayIter<string>, value: unknown, caller0?: Location): Option<string>;
-				"position"?(iterator: ArrayIter<string>, value: unknown, caller0?: Location): Option<number | bigint>;
-				"rposition"?(iterator: ArrayIter<string>, value: unknown, caller0?: Location): Option<number | bigint>;
-				"forEach"?(iterator: ArrayIter<string>, value: unknown, caller0?: Location): undefined;
-				"reduce"?(iterator: ArrayIter<string>, value: unknown, caller0?: Location): Option<string>;
-				"maxBy"?(iterator: ArrayIter<string>, value: unknown, caller0?: Location): Option<string>;
-				"minBy"?(iterator: ArrayIter<string>, value: unknown, caller0?: Location): Option<string>;
-				"nthBack"?(iterator: ArrayIter<string>, index: number | bigint, caller0?: Location): Option<string>;
-				"findMap"?<Mapped>(iterator: ArrayIter<string>, value: unknown, caller0?: Location): Option<Mapped>;
+				"any"?(iterator: ArrayIter<string>, value: unknown, caller0?: LocationType): boolean;
+				"all"?(iterator: ArrayIter<string>, value: unknown, caller0?: LocationType): boolean;
+				"find"?(iterator: ArrayIter<string>, value: unknown, caller0?: LocationType): OptionType<string>;
+				"rfind"?(iterator: ArrayIter<string>, value: unknown, caller0?: LocationType): OptionType<string>;
+				"position"?(iterator: ArrayIter<string>, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+				"rposition"?(iterator: ArrayIter<string>, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+				"forEach"?(iterator: ArrayIter<string>, value: unknown, caller0?: LocationType): undefined;
+				"reduce"?(iterator: ArrayIter<string>, value: unknown, caller0?: LocationType): OptionType<string>;
+				"maxBy"?(iterator: ArrayIter<string>, value: unknown, caller0?: LocationType): OptionType<string>;
+				"minBy"?(iterator: ArrayIter<string>, value: unknown, caller0?: LocationType): OptionType<string>;
+				"nthBack"?(iterator: ArrayIter<string>, index: number | bigint, caller0?: LocationType): OptionType<string>;
+				"findMap"?<Mapped>(iterator: ArrayIter<string>, value: unknown, caller0?: LocationType): OptionType<Mapped>;
 				readonly Item_drop?: ((value: string) => void) | undefined;
 			};
 			readonly Item_drop?: ((value: string) => void) | undefined;

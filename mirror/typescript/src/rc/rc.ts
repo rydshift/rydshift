@@ -1,10 +1,10 @@
 import type { Formatter } from "../fmt/fmt.ts";
 import type { Hasher } from "../hash/hash.ts";
-import type { Option } from "../option/index.ts";
+import type { Option } from "../option/option.ts";
 import { some } from "../option/option.ts";
 import type { Ref } from "../lang/ref.ts";
 import { err, ok } from "../result/result.ts";
-import type { Result } from "../result/index.ts";
+import type { Result } from "../result/result.ts";
 import type {
   Clone,
   Debug,
@@ -19,7 +19,7 @@ import { writeStrFormatter } from "../fmt/fmt.ts";
 import { forwardPartialOrd, notEqual } from "../cmp/cmp.ts";
 import { stdAt } from "../lang/std-site.ts";
 import { RC_EQ_IDENTITY_VALUE, RC_EQ_VALUE, RC_MAKE_MUT_CLONE_VALUE } from "../lang/std-locations.ts";
-import type { Dyn } from "../lang/index.ts";
+import type { Dyn } from "../lang/dyn.ts";
 
 type Allocation<T> = {
   value: T;

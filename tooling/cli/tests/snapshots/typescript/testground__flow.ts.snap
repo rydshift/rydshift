@@ -3,7 +3,7 @@ source: tooling/cli/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
 import { I32, U8, Bool, Str, Fmt, print, Process, Island, Vec, panicLiteral, Tuple, Range, Discriminant, Iter, Location } from "@rydshift/mirror";
-import type { Arguments, Argument, SliceMut } from "@rydshift/mirror";
+import type { Arguments, Argument, SliceMut, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/testground/src/flow.rs", 20, 12);
 const panicSite1 = Location.at("tooling/testground/src/flow.rs", 23, 9);
 const panicSite2 = Location.at("tooling/testground/src/flow.rs", 34, 20);
@@ -743,7 +743,7 @@ export function main(): undefined {
 	print(v8);
 	const direct: number = Process.id();
 	const id: {
-		"call"(caller0?: Location, traitCaller?: Location): number;
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"] = pointed$[crate]_104305;
 	const indirect: number = Process.id();
 	let v14!: Arguments;
@@ -801,7 +801,7 @@ export function main(): undefined {
 	return;
 }
 const pointed$[crate]_104305: {
-	"call"(caller0?: Location, traitCaller?: Location): number;
+	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"] = (): number => {
 	return Process.id();
 };

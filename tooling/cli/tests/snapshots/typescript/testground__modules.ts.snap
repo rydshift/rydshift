@@ -1,9 +1,9 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
 import { I32, I64, U32, Usize, IntegerCrossing, F64, Bool, Str, RustString, Fmt, print, Vec, panicLiteral, Tuple, Location } from "@rydshift/mirror";
-import type { Arguments, Argument } from "@rydshift/mirror";
+import type { Arguments, Argument, RustStringType, LocationType } from "@rydshift/mirror";
 import { area as area3 } from "./modules/elsewhere.ts";
 import { describe as describe2 } from "./modules/first.ts";
 import { impl0 as impl0_2 } from "./modules/implementation.ts";
@@ -28,7 +28,7 @@ const panicSite3 = Location.at("tooling/testground/src/modules.rs", 304, 9);
 const panicSite4 = Location.at("tooling/testground/src/modules.rs", 315, 9);
 const panicSite5 = Location.at("tooling/testground/src/modules.rs", 375, 42);
 function kindOf<T>(dictionary1: {
-	"summary"(arg0: T): RustString;
+	"summary"(arg0: T): RustStringType;
 	readonly KIND: () => string;
 }, drop0?: (value: T) => void): string {
 	return dictionary1.KIND();
@@ -329,12 +329,12 @@ function reserved(): undefined {
 export function main(): undefined {
 	let meter: Meter = Meter.make(7n);
 	let v!: Arguments;
-	const args: [bigint, bigint, bigint, RustString] = [
+	const args: [bigint, bigint, bigint, RustStringType] = [
 		Meter.scaled(meter),
 		Meter.read(meter),
 		Meter.read(meter),
 		Meter.summary(meter)
-	] satisfies [bigint, bigint, bigint, RustString];
+	] satisfies [bigint, bigint, bigint, RustStringType];
 	const args2: Argument[] = [
 		Fmt.arg(args[0], I64.Display.fmt),
 		Fmt.arg(args[1], I64.Display.fmt),
@@ -396,7 +396,7 @@ export function main(): undefined {
 	print(v);
 	const high: Meter = Meter.make(500n);
 	const byPath: {
-		"call"(arg0: Meter, caller0?: Location, traitCaller?: Location): bigint;
+		"call"(arg0: Meter, caller0?: LocationType, traitCaller?: LocationType): bigint;
 	}["call"] = Meter.scaled;
 	loop: for (const item of [Meter.level(meter), Meter.level(high)] satisfies Level[]) {
 		const level: Level = item;
@@ -458,13 +458,13 @@ export function main(): undefined {
 	}]);
 	print(v3);
 	let v4!: Arguments;
-	const args7: [number, number, string, RustString, number] = [
+	const args7: [number, number, string, RustStringType, number] = [
 		area(4, 5),
 		area2(3),
 		area3(),
 		describe(),
 		reach()
-	] satisfies [number, number, string, RustString, number];
+	] satisfies [number, number, string, RustStringType, number];
 	const args8: Argument[] = [
 		Fmt.arg(args7[0], U32.Display.fmt),
 		Fmt.arg(args7[1], U32.Display.fmt),
@@ -625,7 +625,7 @@ export function main(): undefined {
 	loop2: for (const item2 of readings) {
 		const reading: Reading = item2;
 		let v6!: Arguments;
-		const args11: [RustString, boolean] = [headline<Reading>(reading, impl0_2), valid(reading)] satisfies [RustString, boolean];
+		const args11: [RustStringType, boolean] = [headline<Reading>(reading, impl0_2), valid(reading)] satisfies [RustStringType, boolean];
 		const args12: Argument[] = [Fmt.arg(args11[0], RustString.Display.fmt), Fmt.arg(args11[1], Bool.Display.fmt)] satisfies Argument[];
 		v6 = Fmt.compose([
 			"",
@@ -660,7 +660,7 @@ export function main(): undefined {
 		label("public"),
 		kindOf<Reading>(impl0_2),
 		map<number, number, {
-			"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+			"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 		}["call"]>(21, (value: number): number => {
 			return I32.mul(value, 2, panicSite5);
 		})
@@ -725,11 +725,11 @@ export function main(): undefined {
 	]);
 	print(v7);
 	let v8!: Arguments;
-	const args15: [RustString, number, number] = [
+	const args15: [RustStringType, number, number] = [
 		report(3),
 		capped(120),
 		capped(-130)
-	] satisfies [RustString, number, number];
+	] satisfies [RustStringType, number, number];
 	const args16: Argument[] = [
 		Fmt.arg(args15[0], RustString.Display.fmt),
 		Fmt.arg(args15[1], I32.Display.fmt),
@@ -777,7 +777,7 @@ export function main(): undefined {
 	]);
 	print(v8);
 	let v9!: Arguments;
-	const args17: [RustString, number[]] = [describe2(), TABLE()] satisfies [RustString, number[]];
+	const args17: [RustStringType, number[]] = [describe2(), TABLE()] satisfies [RustStringType, number[]];
 	const args18: Argument[] = [Fmt.arg(args17[0], RustString.Display.fmt), Fmt.arg(args17[1], Vec.Debug(U32.Debug).fmt)] satisfies Argument[];
 	v9 = Fmt.compose([
 		"",

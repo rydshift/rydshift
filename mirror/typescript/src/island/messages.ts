@@ -22,7 +22,7 @@ import { BuildHasherDefault } from "../hash/build.ts";
 import { RandomState } from "../hash/random.ts";
 import type { Hash, Ord, PartialEq, PartialOrd } from "../lang/traits.ts";
 import type { Bound } from "../ops/bound.ts";
-import type { Range, RangeFrom, RangeFull, RangeInclusive, RangeTo, RangeToInclusive } from "../ops/index.ts";
+import type { Range, RangeFrom, RangeFull, RangeInclusive, RangeTo, RangeToInclusive } from "../ops/range-types.ts";
 import { RangeInclusiveImpl } from "../ops/range.ts";
 import { newRangeFull, newRangeTo, newRangeToInclusive } from "../ops/range_records.ts";
 import { Duration } from "../time/duration.ts";

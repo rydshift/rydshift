@@ -3,7 +3,7 @@ source: tooling/cli/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
 import { U8, Usize, IntegerCrossing, Bool, RustString, Fmt, print, Island, Vec, Option, Result, Tuple, RefRecord, Discriminant, Iter, OsStr, Path, Env, SplitPaths, VarError, JoinPathsError } from "@rydshift/mirror";
-import type { EnvArgs, EnvArgsOs, EnvVars, EnvVarsOs, Arguments, Argument, ArrayIter, Location } from "@rydshift/mirror";
+import type { EnvArgsType, EnvArgsOsType, EnvVarsType, EnvVarsOsType, SplitPathsType, VarErrorType, JoinPathsErrorType, OptionType, ResultType, Arguments, Argument, RustStringType, ArrayIter, LocationType } from "@rydshift/mirror";
 var KEYCell: {
 	v: string;
 } | undefined;
@@ -16,7 +16,7 @@ function KEY(): string {
 function variables(): undefined {
 	Env.setVariable(OsStr.ofText(KEY()), OsStr.ofText("first"));
 	let v!: Arguments;
-	const args: [Result<RustString, VarError>] = [Env.variable(OsStr.ofText(KEY()), Env.STRING_OBJECTS)] satisfies [Result<RustString, VarError>];
+	const args: [ResultType<RustStringType, VarErrorType>] = [Env.variable(OsStr.ofText(KEY()), Env.STRING_OBJECTS)] satisfies [ResultType<RustStringType, VarErrorType>];
 	const args2: Argument[] = [Fmt.arg(args[0], Result.Debug(RustString.Debug, VarError.Debug).fmt)] satisfies Argument[];
 	v = Fmt.compose(["", "\n"], args2, [{
 		arg: 0,
@@ -31,7 +31,7 @@ function variables(): undefined {
 	}]);
 	print(v);
 	let v2!: Arguments;
-	const args3: [Option<number[]>] = [Env.variableOs(OsStr.ofText(KEY()))] satisfies [Option<number[]>];
+	const args3: [OptionType<number[]>] = [Env.variableOs(OsStr.ofText(KEY()))] satisfies [OptionType<number[]>];
 	const args4: Argument[] = [Fmt.arg(args3[0], Option.Debug(OsStr.Debug).fmt)] satisfies Argument[];
 	v2 = Fmt.compose(["", "\n"], args4, [{
 		arg: 0,
@@ -47,9 +47,9 @@ function variables(): undefined {
 	print(v2);
 	Env.setVariable(OsStr.ofText(KEY()), OsStr.ofText("second value"));
 	let v3!: Arguments;
-	const args5: [Result<RustString, VarError>, Result<number | bigint, VarError>] = [Env.variable(OsStr.ofText(KEY()), Env.STRING_OBJECTS), Result.map(Env.variable(OsStr.ofText(KEY()), Env.STRING_OBJECTS), (value: RustString): number | bigint => {
+	const args5: [ResultType<RustStringType, VarErrorType>, ResultType<number | bigint, VarErrorType>] = [Env.variable(OsStr.ofText(KEY()), Env.STRING_OBJECTS), Result.map(Env.variable(OsStr.ofText(KEY()), Env.STRING_OBJECTS), (value: RustStringType): number | bigint => {
 		return IntegerCrossing.wideHybrid(RustString.len(value));
-	})] satisfies [Result<RustString, VarError>, Result<number | bigint, VarError>];
+	})] satisfies [ResultType<RustStringType, VarErrorType>, ResultType<number | bigint, VarErrorType>];
 	const args6: Argument[] = [Fmt.arg(args5[0], Result.Debug(RustString.Debug, VarError.Debug).fmt), Fmt.arg(args5[1], Result.Debug(Usize.Debug, VarError.Debug).fmt)] satisfies Argument[];
 	v3 = Fmt.compose([
 		"",
@@ -77,8 +77,8 @@ function variables(): undefined {
 		debugHex: null
 	}]);
 	print(v3);
-	const ours: [RustString, RustString][] = Iter.collectVec(Iter.filter(Env.vars(Env.STRING_OBJECTS) satisfies EnvVars<RustString>, (parameter: [RustString, RustString]): boolean => {
-		let key!: RustString;
+	const ours: [RustStringType, RustStringType][] = Iter.collectVec(Iter.filter(Env.vars(Env.STRING_OBJECTS) satisfies EnvVarsType<RustStringType>, (parameter: [RustStringType, RustStringType]): boolean => {
+		let key!: RustStringType;
 		const patternValue = parameter;
 		true && (key = patternValue[0], true) && true;
 		return {
@@ -104,8 +104,8 @@ function variables(): undefined {
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v4!: Arguments;
-	const args7: [[RustString, RustString][]] = [ours] satisfies [[RustString, RustString][]];
-	const args8: Argument[] = [Fmt.arg(args7[0], Vec.Debug(Tuple.Debug<[RustString, RustString]>([RustString.Debug, RustString.Debug])).fmt)] satisfies Argument[];
+	const args7: [[RustStringType, RustStringType][]] = [ours] satisfies [[RustStringType, RustStringType][]];
+	const args8: Argument[] = [Fmt.arg(args7[0], Vec.Debug(Tuple.Debug<[RustStringType, RustStringType]>([RustString.Debug, RustString.Debug])).fmt)] satisfies Argument[];
 	v4 = Fmt.compose(["", "\n"], args8, [{
 		arg: 0,
 		fill: " ",
@@ -118,7 +118,7 @@ function variables(): undefined {
 		debugHex: null
 	}]);
 	print(v4);
-	const oursOs: [number[], number[]][] = Iter.collectVec(Iter.filter(Env.varsOs() satisfies EnvVarsOs, (parameter2: [number[], number[]]): boolean => {
+	const oursOs: [number[], number[]][] = Iter.collectVec(Iter.filter(Env.varsOs() satisfies EnvVarsOsType, (parameter2: [number[], number[]]): boolean => {
 		let key2!: number[];
 		const patternValue2 = parameter2;
 		true && (key2 = patternValue2[0], true) && true;
@@ -161,7 +161,7 @@ function variables(): undefined {
 	print(v5);
 	Env.removeVariable(OsStr.ofText(KEY()));
 	let v6!: Arguments;
-	const args11: [Result<RustString, VarError>, Option<number[]>] = [Env.variable(OsStr.ofText(KEY()), Env.STRING_OBJECTS), Env.variableOs(OsStr.ofText(KEY()))] satisfies [Result<RustString, VarError>, Option<number[]>];
+	const args11: [ResultType<RustStringType, VarErrorType>, OptionType<number[]>] = [Env.variable(OsStr.ofText(KEY()), Env.STRING_OBJECTS), Env.variableOs(OsStr.ofText(KEY()))] satisfies [ResultType<RustStringType, VarErrorType>, OptionType<number[]>];
 	const args12: Argument[] = [Fmt.arg(args11[0], Result.Debug(RustString.Debug, VarError.Debug).fmt), Fmt.arg(args11[1], Option.Debug(OsStr.Debug).fmt)] satisfies Argument[];
 	v6 = Fmt.compose([
 		"",
@@ -192,9 +192,9 @@ function variables(): undefined {
 	return;
 }
 function errors(): undefined {
-	const absent: Result<RustString, VarError> = Env.variable(OsStr.ofText("RYDSHIFT_FIXTURE_ABSENT"), Env.STRING_OBJECTS);
+	const absent: ResultType<RustStringType, VarErrorType> = Env.variable(OsStr.ofText("RYDSHIFT_FIXTURE_ABSENT"), Env.STRING_OBJECTS);
 	let v!: Arguments;
-	const args: [Result<RustString, VarError>] = [absent] satisfies [Result<RustString, VarError>];
+	const args: [ResultType<RustStringType, VarErrorType>] = [absent] satisfies [ResultType<RustStringType, VarErrorType>];
 	const args2: Argument[] = [Fmt.arg(args[0], Result.Debug(RustString.Debug, VarError.Debug).fmt)] satisfies Argument[];
 	v = Fmt.compose(["", "\n"], args2, [{
 		arg: 0,
@@ -208,11 +208,11 @@ function errors(): undefined {
 		debugHex: null
 	}]);
 	print(v);
-	let error!: VarError;
-	let patternValue: Result<RustString, VarError> = absent;
+	let error!: VarErrorType;
+	let patternValue: ResultType<RustStringType, VarErrorType> = absent;
 	if (true && !patternValue.ok && (error = patternValue.error, true)) {
 		let v2!: Arguments;
-		const args3: [VarError] = [error] satisfies [VarError];
+		const args3: [VarErrorType] = [error] satisfies [VarErrorType];
 		const args4: Argument[] = [Fmt.arg(args3[0], RustString.unspecialized(VarError.Display).fmt), Fmt.arg(args3[0], VarError.Debug.fmt)] satisfies Argument[];
 		v2 = Fmt.compose([
 			"",
@@ -263,9 +263,9 @@ function errors(): undefined {
 		111
 	] satisfies number[]);
 	Env.setVariable(OsStr.ofText(KEY()), invalid);
-	const read: Result<RustString, VarError> = Env.variable(OsStr.ofText(KEY()), Env.STRING_OBJECTS);
+	const read: ResultType<RustStringType, VarErrorType> = Env.variable(OsStr.ofText(KEY()), Env.STRING_OBJECTS);
 	let v3!: Arguments;
-	const args5: [Result<RustString, VarError>] = [read] satisfies [Result<RustString, VarError>];
+	const args5: [ResultType<RustStringType, VarErrorType>] = [read] satisfies [ResultType<RustStringType, VarErrorType>];
 	const args6: Argument[] = [Fmt.arg(args5[0], Result.Debug(RustString.Debug, VarError.Debug).fmt)] satisfies Argument[];
 	v3 = Fmt.compose(["", "\n"], args6, [{
 		arg: 0,
@@ -280,7 +280,7 @@ function errors(): undefined {
 	}]);
 	print(v3);
 	let text!: number[];
-	let patternValue2: Result<RustString, VarError> = read;
+	let patternValue2: ResultType<RustStringType, VarErrorType> = read;
 	if (true && !patternValue2.ok && true && patternValue2.error.tag === "NotUnicode" && (text = patternValue2.error[0], true)) {
 		let v4!: Arguments;
 		const args7: [number | bigint, number[]] = [IntegerCrossing.wideHybrid(Vec.len(text)), text] satisfies [number | bigint, number[]];
@@ -312,11 +312,11 @@ function errors(): undefined {
 		}]);
 		print(v4);
 		let v5!: Arguments;
-		const variant: VarError = {
+		const variant: VarErrorType = {
 			tag: "NotUnicode",
 			0: OsStr.Clone.clone(text)
 		};
-		const args9: [VarError] = [variant] satisfies [VarError];
+		const args9: [VarErrorType] = [variant] satisfies [VarErrorType];
 		const args10: Argument[] = [Fmt.arg(args9[0], VarError.Display.fmt)] satisfies Argument[];
 		v5 = Fmt.compose(["", "\n"], args10, [{
 			arg: 0,
@@ -332,7 +332,7 @@ function errors(): undefined {
 		print(v5);
 	}
 	let v6!: Arguments;
-	const args11: [Option<number[]>] = [Option.map(Env.variableOs(OsStr.ofText(KEY())), pointed$[crate]_92635)] satisfies [Option<number[]>];
+	const args11: [OptionType<number[]>] = [Option.map(Env.variableOs(OsStr.ofText(KEY())), pointed$[crate]_92635)] satisfies [OptionType<number[]>];
 	const args12: Argument[] = [Fmt.arg(args11[0], Option.Debug(Vec.Debug(U8.Debug)).fmt)] satisfies Argument[];
 	v6 = Fmt.compose(["", "\n"], args12, [{
 		arg: 0,
@@ -381,7 +381,7 @@ function listedPaths(): undefined {
 	}]);
 	print(v);
 	let v2!: Arguments;
-	const args3: [SplitPaths] = [Env.splitPaths(OsStr.ofText(""))] satisfies [SplitPaths];
+	const args3: [SplitPathsType] = [Env.splitPaths(OsStr.ofText(""))] satisfies [SplitPathsType];
 	const args4: Argument[] = [Fmt.arg(args3[0], SplitPaths.Debug.fmt)] satisfies Argument[];
 	v2 = Fmt.compose(["", "\n"], args4, [{
 		arg: 0,
@@ -414,7 +414,7 @@ function listedPaths(): undefined {
 			}
 		}
 	};
-	const joined: Result<number[], JoinPathsError> = Env.joinPaths(Iter.fromRecordHybrid(iterable.intoIter(Vec.iter([
+	const joined: ResultType<number[], JoinPathsErrorType> = Env.joinPaths(Iter.fromRecordHybrid(iterable.intoIter(Vec.iter([
 		"/a",
 		"/b/c",
 		"d"
@@ -422,7 +422,7 @@ function listedPaths(): undefined {
 		return OsStr.ofText(path);
 	});
 	let v3!: Arguments;
-	const args5: [Result<number[], JoinPathsError>] = [joined] satisfies [Result<number[], JoinPathsError>];
+	const args5: [ResultType<number[], JoinPathsErrorType>] = [joined] satisfies [ResultType<number[], JoinPathsErrorType>];
 	const args6: Argument[] = [Fmt.arg(args5[0], Result.Debug(OsStr.Debug, JoinPathsError.Debug).fmt)] satisfies Argument[];
 	v3 = Fmt.compose(["", "\n"], args6, [{
 		arg: 0,
@@ -455,11 +455,11 @@ function listedPaths(): undefined {
 			}
 		}
 	};
-	const refused: Result<number[], JoinPathsError> = Env.joinPaths(Iter.fromRecordHybrid(iterable2.intoIter(Vec.iter(["/a", "b:c"] satisfies string[])), iterable2.intoIter_0), (path2: string) => {
+	const refused: ResultType<number[], JoinPathsErrorType> = Env.joinPaths(Iter.fromRecordHybrid(iterable2.intoIter(Vec.iter(["/a", "b:c"] satisfies string[])), iterable2.intoIter_0), (path2: string) => {
 		return OsStr.ofText(path2);
 	});
 	let v4!: Arguments;
-	const args7: [Result<number[], JoinPathsError>] = [refused] satisfies [Result<number[], JoinPathsError>];
+	const args7: [ResultType<number[], JoinPathsErrorType>] = [refused] satisfies [ResultType<number[], JoinPathsErrorType>];
 	const args8: Argument[] = [Fmt.arg(args7[0], Result.Debug(OsStr.Debug, JoinPathsError.Debug).fmt)] satisfies Argument[];
 	v4 = Fmt.compose(["", "\n"], args8, [{
 		arg: 0,
@@ -473,11 +473,11 @@ function listedPaths(): undefined {
 		debugHex: null
 	}]);
 	print(v4);
-	let error!: JoinPathsError;
-	let patternValue: Result<number[], JoinPathsError> = refused;
+	let error!: JoinPathsErrorType;
+	let patternValue: ResultType<number[], JoinPathsErrorType> = refused;
 	if (true && !patternValue.ok && (error = patternValue.error, true)) {
 		let v5!: Arguments;
-		const args9: [JoinPathsError] = [error] satisfies [JoinPathsError];
+		const args9: [JoinPathsErrorType] = [error] satisfies [JoinPathsErrorType];
 		const args10: Argument[] = [Fmt.arg(args9[0], RustString.unspecialized(JoinPathsError.Display).fmt), Fmt.arg(args9[0], JoinPathsError.Debug.fmt)] satisfies Argument[];
 		v5 = Fmt.compose([
 			"",
@@ -506,16 +506,16 @@ function listedPaths(): undefined {
 		}]);
 		print(v5);
 	}
-	let paths: SplitPaths = Env.splitPaths(OsStr.ofText("/one:/two:/three"));
+	let paths: SplitPathsType = Env.splitPaths(OsStr.ofText("/one:/two:/three"));
 	let v6!: Arguments;
-	const args11: [Option<number[]>, [number | bigint, Option<number | bigint>]] = [Iter.next(paths), IntegerCrossing.pair(Iter.sizeHint(paths), (crossed7) => {
+	const args11: [OptionType<number[]>, [number | bigint, OptionType<number | bigint>]] = [Iter.next(paths), IntegerCrossing.pair(Iter.sizeHint(paths), (crossed7) => {
 		return IntegerCrossing.wideHybrid(crossed7);
 	}, (crossed8) => {
 		return Option.map(crossed8, (crossed9) => {
 			return IntegerCrossing.wideHybrid(crossed9);
 		});
-	})] satisfies [Option<number[]>, [number | bigint, Option<number | bigint>]];
-	const args12: Argument[] = [Fmt.arg(args11[0], Option.Debug(Path.Debug).fmt), Fmt.arg(args11[1], Tuple.Debug<[number | bigint, Option<number | bigint>]>([Usize.Debug, Option.Debug(Usize.Debug)]).fmt)] satisfies Argument[];
+	})] satisfies [OptionType<number[]>, [number | bigint, OptionType<number | bigint>]];
+	const args12: Argument[] = [Fmt.arg(args11[0], Option.Debug(Path.Debug).fmt), Fmt.arg(args11[1], Tuple.Debug<[number | bigint, OptionType<number | bigint>]>([Usize.Debug, Option.Debug(Usize.Debug)]).fmt)] satisfies Argument[];
 	v6 = Fmt.compose([
 		"",
 		" ",
@@ -545,7 +545,7 @@ function listedPaths(): undefined {
 	return;
 }
 function iterators(): undefined {
-	const rest: RustString[] = Iter.collectVec(Iter.skip(Env.args(Env.STRING_OBJECTS) satisfies EnvArgs<RustString>, IntegerCrossing.narrowHybrid(1)), void 0, {
+	const rest: RustStringType[] = Iter.collectVec(Iter.skip(Env.args(Env.STRING_OBJECTS) satisfies EnvArgsType<RustStringType>, IntegerCrossing.narrowHybrid(1)), void 0, {
 		size: 24,
 		align: 8,
 		niche: {
@@ -561,7 +561,7 @@ function iterators(): undefined {
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v!: Arguments;
-	const args: [boolean] = [IntegerCrossing.pair(Iter.sizeHint(Iter.skip(Env.args(Env.STRING_OBJECTS) satisfies EnvArgs<RustString>, IntegerCrossing.narrowHybrid(1))), (crossed) => {
+	const args: [boolean] = [IntegerCrossing.pair(Iter.sizeHint(Iter.skip(Env.args(Env.STRING_OBJECTS) satisfies EnvArgsType<RustStringType>, IntegerCrossing.narrowHybrid(1))), (crossed) => {
 		return IntegerCrossing.wideHybrid(crossed);
 	}, (crossed2) => {
 		return Option.map(crossed2, (crossed3) => {
@@ -581,7 +581,7 @@ function iterators(): undefined {
 		debugHex: null
 	}]);
 	print(v);
-	const restOs: number[][] = Iter.collectVec(Iter.skip(Env.argsOs() satisfies EnvArgsOs, IntegerCrossing.narrowHybrid(1)), void 0, {
+	const restOs: number[][] = Iter.collectVec(Iter.skip(Env.argsOs() satisfies EnvArgsOsType, IntegerCrossing.narrowHybrid(1)), void 0, {
 		size: 24,
 		align: 8,
 		niche: {
@@ -611,7 +611,7 @@ function iterators(): undefined {
 		debugHex: null
 	}]);
 	print(v2);
-	const firstIsPath: boolean = Option.isSome(Iter.next(Env.args(Env.STRING_OBJECTS) satisfies EnvArgs<RustString>));
+	const firstIsPath: boolean = Option.isSome(Iter.next(Env.args(Env.STRING_OBJECTS) satisfies EnvArgsType<RustStringType>));
 	let v3!: Arguments;
 	const args5: [boolean] = [firstIsPath] satisfies [boolean];
 	const args6: Argument[] = [Fmt.arg(args5[0], Bool.Display.fmt)] satisfies Argument[];
@@ -649,7 +649,7 @@ export function panicCaseSetVarValueWithNul(): undefined {
 	return;
 }
 const pointed$[crate]_92635: {
-	"call"(arg0: number[], caller0?: Location, traitCaller?: Location): number[];
+	"call"(arg0: number[], caller0?: LocationType, traitCaller?: LocationType): number[];
 }["call"] = (argument0_: number[]): number[] => {
 	return argument0_;
 };

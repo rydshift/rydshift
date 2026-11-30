@@ -7,7 +7,7 @@ import type { FmtResult, Formatter } from "../../fmt/fmt.ts";
 import { listOf } from "../../iter/debug.ts";
 import { ArrayIter, type ControlFlow, type Iter, proceed } from "../../iter/iter.ts";
 import type { Debug } from "../../lang/traits.ts";
-import type { Option } from "../../option/index.ts";
+import type { Option } from "../../option/option.ts";
 import { deref, type Ref } from "../../lang/ref.ts";
 
 /** Rust's name of the iterator. */

@@ -4,7 +4,7 @@ source: tooling/cli/tests/generated.rs
 import RydshiftMirror
 import Foundation
 import RydshiftApple
-import rydshift_0_1_0_[crate]
+import rydshift_[version]_[crate]
 
 extension crate {
     public enum text {
@@ -66,10 +66,10 @@ extension crate {
                 let value_15 = text
                 let value_16 = RydshiftMirror.Str("Hello, Rust")
                 let value_17 = RydshiftApple.Bridge.platformText(value_16)
-                let args_6: RydshiftMirror.Tuple1<rydshift_0_1_0_[crate].crate.apple.foundation.ComparisonResult> = RydshiftMirror.Tuple1(rydshift_0_1_0_[crate].crate.apple.foundation.ComparisonResult(value_15.compare(value_17).rawValue))
-                let value_18: rydshift_0_1_0_[crate].crate.apple.foundation.ComparisonResult = args_6._0
+                let args_6: RydshiftMirror.Tuple1<rydshift_[version]_[crate].crate.apple.foundation.ComparisonResult> = RydshiftMirror.Tuple1(rydshift_[version]_[crate].crate.apple.foundation.ComparisonResult(value_15.compare(value_17).rawValue))
+                let value_18: rydshift_[version]_[crate].crate.apple.foundation.ComparisonResult = args_6._0
                 let called_closure_4: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_3: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
-                    return try rydshift_0_1_0_[crate].crate.apple.foundation.impl66.fmt(value_18, formatter_3)
+                    return try rydshift_[version]_[crate].crate.apple.foundation.impl66.fmt(value_18, formatter_3)
                 }
                 let args_7: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_4)]
                 value_14 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_7)
@@ -79,13 +79,13 @@ extension crate {
                 var value_19: RydshiftMirror.Arguments
                 let value_20 = text
                 let value_21 = RydshiftMirror.Str("hello, swift")
-                let value_22 = rydshift_0_1_0_[crate].crate.apple.foundation.NsStringCompareOptions.CASE_INSENSITIVE
+                let value_22 = rydshift_[version]_[crate].crate.apple.foundation.NsStringCompareOptions.CASE_INSENSITIVE
                 let value_23 = RydshiftApple.Bridge.platformText(value_21)
                 let value_24 = Foundation.NSString.CompareOptions(rawValue: value_22._0)
-                let args_8: RydshiftMirror.Tuple1<rydshift_0_1_0_[crate].crate.apple.foundation.ComparisonResult> = RydshiftMirror.Tuple1(rydshift_0_1_0_[crate].crate.apple.foundation.ComparisonResult(value_20.compare(value_23, options: value_24).rawValue))
-                let value_25: rydshift_0_1_0_[crate].crate.apple.foundation.ComparisonResult = args_8._0
+                let args_8: RydshiftMirror.Tuple1<rydshift_[version]_[crate].crate.apple.foundation.ComparisonResult> = RydshiftMirror.Tuple1(rydshift_[version]_[crate].crate.apple.foundation.ComparisonResult(value_20.compare(value_23, options: value_24).rawValue))
+                let value_25: rydshift_[version]_[crate].crate.apple.foundation.ComparisonResult = args_8._0
                 let called_closure_5: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_4: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
-                    return try rydshift_0_1_0_[crate].crate.apple.foundation.impl66.fmt(value_25, formatter_4)
+                    return try rydshift_[version]_[crate].crate.apple.foundation.impl66.fmt(value_25, formatter_4)
                 }
                 let args_9: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_5)]
                 value_19 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_9)
@@ -96,15 +96,15 @@ extension crate {
                 let value_27 = text
                 let value_28 = RydshiftMirror.Str("Hello, Swiftly")
                 let value_29 = RydshiftApple.Bridge.platformText(value_28)
-                let value_33: Swift.Bool = try rydshift_0_1_0_[crate].crate.apple.foundation.impl63.eq(rydshift_0_1_0_[crate].crate.apple.foundation.ComparisonResult(value_27.compare(value_29).rawValue), rydshift_0_1_0_[crate].crate.apple.foundation.ComparisonResult.ORDERED_ASCENDING)
+                let value_33: Swift.Bool = try rydshift_[version]_[crate].crate.apple.foundation.impl63.eq(rydshift_[version]_[crate].crate.apple.foundation.ComparisonResult(value_27.compare(value_29).rawValue), rydshift_[version]_[crate].crate.apple.foundation.ComparisonResult.ORDERED_ASCENDING)
                 let value_30 = text
                 let value_31 = RydshiftMirror.Str("Hello, Swift")
                 let value_32 = RydshiftApple.Bridge.platformText(value_31)
-                let value_37: Swift.Bool = try rydshift_0_1_0_[crate].crate.apple.foundation.impl63.eq(rydshift_0_1_0_[crate].crate.apple.foundation.ComparisonResult(value_30.compare(value_32).rawValue), rydshift_0_1_0_[crate].crate.apple.foundation.ComparisonResult.ORDERED_SAME)
+                let value_37: Swift.Bool = try rydshift_[version]_[crate].crate.apple.foundation.impl63.eq(rydshift_[version]_[crate].crate.apple.foundation.ComparisonResult(value_30.compare(value_32).rawValue), rydshift_[version]_[crate].crate.apple.foundation.ComparisonResult.ORDERED_SAME)
                 let value_34 = text
                 let value_35 = RydshiftMirror.Str("Hello, Rust")
                 let value_36 = RydshiftApple.Bridge.platformText(value_35)
-                let args_10: (Swift.Bool, Swift.Bool, Swift.Bool) = (value_33, value_37, try rydshift_0_1_0_[crate].crate.apple.foundation.impl63.eq(rydshift_0_1_0_[crate].crate.apple.foundation.ComparisonResult(value_34.compare(value_36).rawValue), rydshift_0_1_0_[crate].crate.apple.foundation.ComparisonResult.ORDERED_DESCENDING))
+                let args_10: (Swift.Bool, Swift.Bool, Swift.Bool) = (value_33, value_37, try rydshift_[version]_[crate].crate.apple.foundation.impl63.eq(rydshift_[version]_[crate].crate.apple.foundation.ComparisonResult(value_34.compare(value_36).rawValue), rydshift_[version]_[crate].crate.apple.foundation.ComparisonResult.ORDERED_DESCENDING))
                 let value_38: Swift.Bool = args_10.0
                 let called_closure_6: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_5: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try RydshiftMirror.Boolean.Display.fmt(value_38, formatter_5)
@@ -127,7 +127,7 @@ extension crate {
             let value_44 = RydshiftMirror.Str("Swift")
             let value_45 = RydshiftApple.Bridge.platformText(value_44)
             let given: Foundation.NSRange = value_43.range(of: value_45)
-            let found: rydshift_0_1_0_[crate].crate.apple.foundation.NsRange = rydshift_0_1_0_[crate].crate.apple.foundation.NsRange(location: given.location, length: given.length)
+            let found: rydshift_[version]_[crate].crate.apple.foundation.NsRange = rydshift_[version]_[crate].crate.apple.foundation.NsRange(location: given.location, length: given.length)
             do {
                 var value_46: RydshiftMirror.Arguments
                 let args_12: (Swift.Int, Swift.Int) = (found.location, found.length)
@@ -148,7 +148,7 @@ extension crate {
             let value_51 = RydshiftMirror.Str("Rust")
             let value_52 = RydshiftApple.Bridge.platformText(value_51)
             let given_1: Foundation.NSRange = value_50.range(of: value_52)
-            let missing: rydshift_0_1_0_[crate].crate.apple.foundation.NsRange = rydshift_0_1_0_[crate].crate.apple.foundation.NsRange(location: given_1.location, length: given_1.length)
+            let missing: rydshift_[version]_[crate].crate.apple.foundation.NsRange = rydshift_[version]_[crate].crate.apple.foundation.NsRange(location: given_1.location, length: given_1.length)
             do {
                 var value_53: RydshiftMirror.Arguments
                 let args_14: (Swift.Int, Swift.Int) = (missing.location, missing.length)

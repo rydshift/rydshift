@@ -6,11 +6,11 @@ import Foundation
 import RydshiftApple
 import Swift
 import SwiftUI
-import rydshift_0_1_0_[crate]
+import rydshift_[version]_[crate]
 
 extension crate {
     public enum views {
-        public static func framed<V, Witness1: rydshift_0_1_0_[crate].crate.apple.swiftui.View, DropV: RydshiftMirror.DropGlue>(_ platform: RydshiftApple.Platform, _ view: V, _ witness1: Witness1.Type, _ dropV: DropV.Type) throws(RydshiftMirror.Panic) -> some SwiftUI.View where Witness1.Value == V, DropV.Value == V {
+        public static func framed<V, Witness1: rydshift_[version]_[crate].crate.apple.swiftui.View, DropV: RydshiftMirror.DropGlue>(_ platform: RydshiftApple.Platform, _ view: V, _ witness1: Witness1.Type, _ dropV: DropV.Type) throws(RydshiftMirror.Panic) -> some SwiftUI.View where Witness1.Value == V, DropV.Value == V {
             var live_view: Swift.Bool = true
             do throws(RydshiftMirror.Panic) {
                 live_view = false
@@ -34,7 +34,7 @@ extension crate {
             }
         }
 
-        public static func stacked<Content, Witness1: rydshift_0_1_0_[crate].crate.apple.swiftui.View, DropContent: RydshiftMirror.DropGlue>(_ platform: RydshiftApple.Platform, _ content: Content, _ witness1: Witness1.Type, _ dropContent: DropContent.Type) throws(RydshiftMirror.Panic) -> SwiftUI.VStack<Witness1.Content> where Witness1.Value == Content, DropContent.Value == Content {
+        public static func stacked<Content, Witness1: rydshift_[version]_[crate].crate.apple.swiftui.View, DropContent: RydshiftMirror.DropGlue>(_ platform: RydshiftApple.Platform, _ content: Content, _ witness1: Witness1.Type, _ dropContent: DropContent.Type) throws(RydshiftMirror.Panic) -> SwiftUI.VStack<Witness1.Content> where Witness1.Value == Content, DropContent.Value == Content {
             var live_content: Swift.Bool = true
             do throws(RydshiftMirror.Panic) {
                 let _: RydshiftApple.Platform = platform
@@ -78,7 +78,7 @@ extension crate {
             }
         }
 
-        public enum impl0: rydshift_0_1_0_[crate].crate.apple.swiftui.View {
+        public enum impl0: rydshift_[version]_[crate].crate.apple.swiftui.View {
             public typealias Value = crate.views.Greeting
 
             @MainActor public static func body(_ this: crate.views.Greeting, _ main: RydshiftApple.MainThread, _ caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> some SwiftUI.View {
@@ -95,7 +95,7 @@ extension crate {
                 _ = this.platform
                 let value = this.name
                 let value_1 = RydshiftApple.Bridge.platformText(value)
-                return try crate.views.framed(value_2, SwiftUI.Text(verbatim: value_1), rydshift_0_1_0_[crate].crate.apple.swiftui.View_Itself<SwiftUI.Text>.self, RydshiftMirror.NoGlue<SwiftUI.Text>.self)
+                return try crate.views.framed(value_2, SwiftUI.Text(verbatim: value_1), rydshift_[version]_[crate].crate.apple.swiftui.View_Itself<SwiftUI.Text>.self, RydshiftMirror.NoGlue<SwiftUI.Text>.self)
             }
 
             public typealias Content = crate.views.Greeting
@@ -124,7 +124,7 @@ extension crate {
             }
         }
 
-        public enum impl1<V, Witness1: rydshift_0_1_0_[crate].crate.apple.swiftui.View, Witness2: RydshiftMirror.CopyWitness, Witness3: RydshiftMirror.CloneWitness>: rydshift_0_1_0_[crate].crate.apple.swiftui.View where Witness1.Value == V, Witness2.Value == V, Witness3.Value == V {
+        public enum impl1<V, Witness1: rydshift_[version]_[crate].crate.apple.swiftui.View, Witness2: RydshiftMirror.CopyWitness, Witness3: RydshiftMirror.CloneWitness>: rydshift_[version]_[crate].crate.apple.swiftui.View where Witness1.Value == V, Witness2.Value == V, Witness3.Value == V {
             public typealias Value = crate.views.Boxed<V>
 
             @MainActor public static func body(_ this: crate.views.Boxed<V>, _ main: RydshiftApple.MainThread, _ caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> some SwiftUI.View {
@@ -170,7 +170,7 @@ extension crate {
             }
         }
 
-        public enum impl2: rydshift_0_1_0_[crate].crate.apple.swiftui.View {
+        public enum impl2: rydshift_[version]_[crate].crate.apple.swiftui.View {
             public typealias Value = crate.views.Specialized<Swift.UInt32>
 
             @MainActor public static func body(_ this: crate.views.Specialized<Swift.UInt32>, _ main: RydshiftApple.MainThread, _ caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> SwiftUI.Text {
@@ -316,7 +316,7 @@ extension crate {
             }
         }
 
-        public enum impl4<T, Witness1: crate.views.Shown, Witness2: RydshiftMirror.CopyWitness, Witness3: RydshiftMirror.CloneWitness>: rydshift_0_1_0_[crate].crate.apple.swiftui.View where Witness1.Value == T, Witness2.Value == T, Witness3.Value == T {
+        public enum impl4<T, Witness1: crate.views.Shown, Witness2: RydshiftMirror.CopyWitness, Witness3: RydshiftMirror.CloneWitness>: rydshift_[version]_[crate].crate.apple.swiftui.View where Witness1.Value == T, Witness2.Value == T, Witness3.Value == T {
             public typealias Value = crate.views.RustBound<T>
 
             @MainActor public static func body(_ this: crate.views.RustBound<T>, _ main: RydshiftApple.MainThread, _ caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> SwiftUI.Text {
@@ -362,7 +362,7 @@ extension crate {
             }
         }
 
-        public enum impl5: rydshift_0_1_0_[crate].crate.apple.swiftui.View {
+        public enum impl5: rydshift_[version]_[crate].crate.apple.swiftui.View {
             public typealias Value = crate.views.Card
 
             @MainActor public static func body(_ this: crate.views.Card, _ main: RydshiftApple.MainThread, _ caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> some SwiftUI.View {
@@ -383,8 +383,8 @@ extension crate {
                 _ = this.platform
                 let value_2 = RydshiftMirror.Str("text")
                 let value_3 = RydshiftApple.Bridge.platformText(value_2)
-                let text = try crate.views.framed(value_4, SwiftUI.Text(verbatim: value_3), rydshift_0_1_0_[crate].crate.apple.swiftui.View_Itself<SwiftUI.Text>.self, RydshiftMirror.NoGlue<SwiftUI.Text>.self)
-                let value_5 = try crate.views.stacked(this.platform, (title, text), rydshift_0_1_0_[crate].crate.apple.swiftui.View_Tuple2<rydshift_0_1_0_[crate].crate.apple.swiftui.View_Itself<SwiftUI.Text>, rydshift_0_1_0_[crate].crate.apple.swiftui.View_Itself<_>>.self, RydshiftMirror.NoGlue<(SwiftUI.Text, _)>.self)
+                let text = try crate.views.framed(value_4, SwiftUI.Text(verbatim: value_3), rydshift_[version]_[crate].crate.apple.swiftui.View_Itself<SwiftUI.Text>.self, RydshiftMirror.NoGlue<SwiftUI.Text>.self)
+                let value_5 = try crate.views.stacked(this.platform, (title, text), rydshift_[version]_[crate].crate.apple.swiftui.View_Tuple2<rydshift_[version]_[crate].crate.apple.swiftui.View_Itself<SwiftUI.Text>, rydshift_[version]_[crate].crate.apple.swiftui.View_Itself<_>>.self, RydshiftMirror.NoGlue<(SwiftUI.Text, _)>.self)
                 _ = this.platform
                 let value_6 = RydshiftMirror.Str("card")
                 let value_7 = RydshiftApple.Bridge.platformText(value_6)
@@ -438,7 +438,7 @@ extension crate {
             }
         }
 
-        public enum impl9: rydshift_0_1_0_[crate].crate.apple.swiftui.View {
+        public enum impl9: rydshift_[version]_[crate].crate.apple.swiftui.View {
             public typealias Value = crate.views.Pair
 
             @MainActor public static func body(_ this: crate.views.Pair, _ main: RydshiftApple.MainThread, _ caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> (SwiftUI.Text, SwiftUI.Text) {
@@ -483,7 +483,7 @@ extension crate {
             }
         }
 
-        public enum impl10: rydshift_0_1_0_[crate].crate.apple.swiftui.View {
+        public enum impl10: rydshift_[version]_[crate].crate.apple.swiftui.View {
             public typealias Value = crate.views.Counter
 
             @MainActor public static func body(_ this: crate.views.Counter, _ main: RydshiftApple.MainThread, _ caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> SwiftUI.VStack<SwiftUI.TupleView<(SwiftUI.Text, SwiftUI.Button<SwiftUI.Text>)>> {
@@ -528,7 +528,7 @@ extension crate {
                         return
                     }
                     let called_closure_1: () throws(RydshiftMirror.Panic) -> RydshiftMirror.Owning<()> = { () throws(RydshiftMirror.Panic) -> RydshiftMirror.Owning<()> in
-                        let cloned: SwiftUI.State<Swift.Int32> = try rydshift_0_1_0_[crate].crate.apple.swiftui.impl1348<Swift.Int32, RydshiftMirror.NoGlue<Swift.Int32>>.clone(count_1, at: RydshiftMirror.StdLocations.current.library.closureCloneCapture)
+                        let cloned: SwiftUI.State<Swift.Int32> = try rydshift_[version]_[crate].crate.apple.swiftui.impl1348<Swift.Int32, RydshiftMirror.NoGlue<Swift.Int32>>.clone(count_1, at: RydshiftMirror.StdLocations.current.library.closureCloneCapture)
                         return make(cloned)
                     }
                     let called_closure_2: () -> RydshiftMirror.Owning<()> = { () -> RydshiftMirror.Owning<()> in
@@ -549,7 +549,7 @@ extension crate {
                 }, label: { () -> SwiftUI.Text in
                     return value_15
                 })
-                return try crate.views.stacked(this.platform, (shown, add), rydshift_0_1_0_[crate].crate.apple.swiftui.View_Tuple2<rydshift_0_1_0_[crate].crate.apple.swiftui.View_Itself<SwiftUI.Text>, rydshift_0_1_0_[crate].crate.apple.swiftui.View_Itself<SwiftUI.Button<SwiftUI.Text>>>.self, RydshiftMirror.NoGlue<(SwiftUI.Text, SwiftUI.Button<SwiftUI.Text>)>.self)
+                return try crate.views.stacked(this.platform, (shown, add), rydshift_[version]_[crate].crate.apple.swiftui.View_Tuple2<rydshift_[version]_[crate].crate.apple.swiftui.View_Itself<SwiftUI.Text>, rydshift_[version]_[crate].crate.apple.swiftui.View_Itself<SwiftUI.Button<SwiftUI.Text>>>.self, RydshiftMirror.NoGlue<(SwiftUI.Text, SwiftUI.Button<SwiftUI.Text>)>.self)
             }
 
             public typealias Content = crate.views.Counter
@@ -574,7 +574,7 @@ extension crate {
             }
         }
 
-        public enum impl11: rydshift_0_1_0_[crate].crate.apple.swiftui.View {
+        public enum impl11: rydshift_[version]_[crate].crate.apple.swiftui.View {
             public typealias Value = crate.views.SharedCount
 
             @MainActor public static func body(_ this: crate.views.SharedCount, _ main: RydshiftApple.MainThread, _ caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> SwiftUI.Text {
@@ -637,7 +637,7 @@ extension crate {
             }
         }
 
-        public enum impl13: rydshift_0_1_0_[crate].crate.apple.swiftui.View {
+        public enum impl13: rydshift_[version]_[crate].crate.apple.swiftui.View {
             public typealias Value = crate.views.Dropping
 
             @MainActor public static func body(_ this: crate.views.Dropping, _ main: RydshiftApple.MainThread, _ caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> SwiftUI.Text {
@@ -686,7 +686,7 @@ extension crate {
             }
         }
 
-        public enum impl14: rydshift_0_1_0_[crate].crate.apple.swiftui.View {
+        public enum impl14: rydshift_[version]_[crate].crate.apple.swiftui.View {
             public typealias Value = crate.views.Named
 
             @MainActor public static func body(_ this: crate.views.Named, _ main: RydshiftApple.MainThread, _ caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> SwiftUI.Text {
@@ -731,7 +731,7 @@ extension crate {
             }
         }
 
-        public enum impl15: rydshift_0_1_0_[crate].crate.apple.swiftui.View {
+        public enum impl15: rydshift_[version]_[crate].crate.apple.swiftui.View {
             public typealias Value = crate.views.Counted
 
             @MainActor public static func body(_ this: crate.views.Counted, _ main: RydshiftApple.MainThread, _ caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> SwiftUI.Text {
@@ -797,7 +797,7 @@ extension crate {
             }
         }
 
-        public enum impl16<T, DropT: RydshiftMirror.DropGlue>: rydshift_0_1_0_[crate].crate.apple.swiftui.View where DropT.Value == T {
+        public enum impl16<T, DropT: RydshiftMirror.DropGlue>: rydshift_[version]_[crate].crate.apple.swiftui.View where DropT.Value == T {
             public typealias Value = crate.views.Holding<T>
 
             @MainActor public static func body(_ this: crate.views.Holding<T>, _ main: RydshiftApple.MainThread, _ caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> SwiftUI.Text {
@@ -849,7 +849,7 @@ extension crate {
             }
         }
 
-        public enum impl17: rydshift_0_1_0_[crate].crate.apple.swiftui.View {
+        public enum impl17: rydshift_[version]_[crate].crate.apple.swiftui.View {
             public typealias Value = crate.views.Nested
 
             @MainActor public static func body(_ this: crate.views.Nested, _ main: RydshiftApple.MainThread, _ caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> SwiftUI.VStack<SwiftUI.TupleView<(crate.views.impl14.Content, crate.views.impl15.Content, crate.views.impl2.Content, SwiftUI.TupleView<(crate.views.impl16<crate.views.Dropping, crate.views.drop_glue_0>.Content, Swift.Optional<crate.views.impl13.Content>)>, crate.views.impl11.Content, some SwiftUI.View)>> {
@@ -877,7 +877,7 @@ extension crate {
                 do throws(RydshiftMirror.Panic) {
                     let value_3: RydshiftApple.Platform = this.platform
                     live_content = false
-                    let result = try crate.views.stacked(value_3, content, rydshift_0_1_0_[crate].crate.apple.swiftui.View_Tuple6<crate.views.impl14, crate.views.impl15, crate.views.impl2, rydshift_0_1_0_[crate].crate.apple.swiftui.View_Tuple2<crate.views.impl16<crate.views.Dropping, crate.views.drop_glue_0>, rydshift_0_1_0_[crate].crate.apple.swiftui.View_Optional<crate.views.impl13>>, crate.views.impl11, rydshift_0_1_0_[crate].crate.apple.swiftui.View_Itself<_>>.self, crate.views.drop_glue_1<_, RydshiftMirror.NoGlue<_>>.self)
+                    let result = try crate.views.stacked(value_3, content, rydshift_[version]_[crate].crate.apple.swiftui.View_Tuple6<crate.views.impl14, crate.views.impl15, crate.views.impl2, rydshift_[version]_[crate].crate.apple.swiftui.View_Tuple2<crate.views.impl16<crate.views.Dropping, crate.views.drop_glue_0>, rydshift_[version]_[crate].crate.apple.swiftui.View_Optional<crate.views.impl13>>, crate.views.impl11, rydshift_[version]_[crate].crate.apple.swiftui.View_Itself<_>>.self, crate.views.drop_glue_1<_, RydshiftMirror.NoGlue<_>>.self)
                     if RydshiftMirror.Live.holds(live_content) {
                         live_content = false
                         do throws(RydshiftMirror.Panic) {
@@ -983,7 +983,7 @@ extension crate {
             }
         }
 
-        public enum impl18: rydshift_0_1_0_[crate].crate.apple.swiftui.View {
+        public enum impl18: rydshift_[version]_[crate].crate.apple.swiftui.View {
             public typealias Value = crate.views.Given
 
             @MainActor public static func body(_ this: crate.views.Given, _ main: RydshiftApple.MainThread, _ caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> crate.views.Dropping {
@@ -1024,7 +1024,7 @@ extension crate {
             }
         }
 
-        public enum impl19: rydshift_0_1_0_[crate].crate.apple.swiftui.View {
+        public enum impl19: rydshift_[version]_[crate].crate.apple.swiftui.View {
             public typealias Value = crate.views.Settings
 
             @MainActor public static func body(_ this: crate.views.Settings, _ main: RydshiftApple.MainThread, _ caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> SwiftUI.VStack<SwiftUI.TupleView<(SwiftUI.Toggle<SwiftUI.Text>, SwiftUI.Text, SwiftUI.TextField<SwiftUI.Text>, SwiftUI.Text)>> {
@@ -1091,7 +1091,7 @@ extension crate {
                 _ = platform
                 let value_23 = greeting.str
                 let value_24 = RydshiftApple.Bridge.platformText(value_23)
-                return try crate.views.stacked(value_28, (value_25, value_26, value_27, SwiftUI.Text(verbatim: value_24)), rydshift_0_1_0_[crate].crate.apple.swiftui.View_Tuple4<rydshift_0_1_0_[crate].crate.apple.swiftui.View_Itself<SwiftUI.Toggle<SwiftUI.Text>>, rydshift_0_1_0_[crate].crate.apple.swiftui.View_Itself<SwiftUI.Text>, rydshift_0_1_0_[crate].crate.apple.swiftui.View_Itself<SwiftUI.TextField<SwiftUI.Text>>, rydshift_0_1_0_[crate].crate.apple.swiftui.View_Itself<SwiftUI.Text>>.self, RydshiftMirror.NoGlue<(SwiftUI.Toggle<SwiftUI.Text>, SwiftUI.Text, SwiftUI.TextField<SwiftUI.Text>, SwiftUI.Text)>.self)
+                return try crate.views.stacked(value_28, (value_25, value_26, value_27, SwiftUI.Text(verbatim: value_24)), rydshift_[version]_[crate].crate.apple.swiftui.View_Tuple4<rydshift_[version]_[crate].crate.apple.swiftui.View_Itself<SwiftUI.Toggle<SwiftUI.Text>>, rydshift_[version]_[crate].crate.apple.swiftui.View_Itself<SwiftUI.Text>, rydshift_[version]_[crate].crate.apple.swiftui.View_Itself<SwiftUI.TextField<SwiftUI.Text>>, rydshift_[version]_[crate].crate.apple.swiftui.View_Itself<SwiftUI.Text>>.self, RydshiftMirror.NoGlue<(SwiftUI.Toggle<SwiftUI.Text>, SwiftUI.Text, SwiftUI.TextField<SwiftUI.Text>, SwiftUI.Text)>.self)
             }
 
             public typealias Content = crate.views.Settings
@@ -1116,7 +1116,7 @@ extension crate {
             }
         }
 
-        public enum impl20: rydshift_0_1_0_[crate].crate.apple.swiftui.View {
+        public enum impl20: rydshift_[version]_[crate].crate.apple.swiftui.View {
             public typealias Value = crate.views.Listed
 
             @MainActor public static func body(_ this: crate.views.Listed, _ main: RydshiftApple.MainThread, _ caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.Optional<RydshiftApple.Keyed<SwiftUI.Text>> {
@@ -1185,7 +1185,7 @@ extension crate {
             }
         }
 
-        public enum impl21: rydshift_0_1_0_[crate].crate.apple.swiftui.View {
+        public enum impl21: rydshift_[version]_[crate].crate.apple.swiftui.View {
             public typealias Value = crate.views.Chosen
 
             @MainActor public static func body(_ this: crate.views.Chosen, _ main: RydshiftApple.MainThread, _ caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> RydshiftApple.Either<SwiftUI.Text, SwiftUI.VStack<SwiftUI.TupleView<(SwiftUI.Text, SwiftUI.Text)>>> {
@@ -1209,7 +1209,7 @@ extension crate {
                     _ = platform
                     let value_2 = RydshiftMirror.Str("bottom")
                     let value_3 = RydshiftApple.Bridge.platformText(value_2)
-                    let value_7 = try crate.views.stacked(value_5, (value_4, SwiftUI.Text(verbatim: value_3)), rydshift_0_1_0_[crate].crate.apple.swiftui.View_Tuple2<rydshift_0_1_0_[crate].crate.apple.swiftui.View_Itself<SwiftUI.Text>, rydshift_0_1_0_[crate].crate.apple.swiftui.View_Itself<SwiftUI.Text>>.self, RydshiftMirror.NoGlue<(SwiftUI.Text, SwiftUI.Text)>.self)
+                    let value_7 = try crate.views.stacked(value_5, (value_4, SwiftUI.Text(verbatim: value_3)), rydshift_[version]_[crate].crate.apple.swiftui.View_Tuple2<rydshift_[version]_[crate].crate.apple.swiftui.View_Itself<SwiftUI.Text>, rydshift_[version]_[crate].crate.apple.swiftui.View_Itself<SwiftUI.Text>>.self, RydshiftMirror.NoGlue<(SwiftUI.Text, SwiftUI.Text)>.self)
                     return RydshiftApple.Either(second: value_7)
                 } else {
                     let _: RydshiftApple.Platform = platform
@@ -1243,7 +1243,7 @@ extension crate {
             }
         }
 
-        public enum impl22: rydshift_0_1_0_[crate].crate.apple.swiftui.View {
+        public enum impl22: rydshift_[version]_[crate].crate.apple.swiftui.View {
             public typealias Value = crate.views.Waiting
 
             @MainActor public static func body(_ this: crate.views.Waiting, _ main: RydshiftApple.MainThread, _ caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> RydshiftApple.Tasked<SwiftUI.Text> {
@@ -1286,8 +1286,8 @@ extension crate {
                         return crate.views.Future_0(this, main, main_2, waited_3)
                     }
                     let called_closure_1: () throws(RydshiftMirror.Panic) -> RydshiftMirror.Owning<RydshiftMirror.Future<()>> = { () throws(RydshiftMirror.Panic) -> RydshiftMirror.Owning<RydshiftMirror.Future<()>> in
-                        let cloned: SwiftUI.State<Swift.Int32> = try rydshift_0_1_0_[crate].crate.apple.swiftui.impl1348<Swift.Int32, RydshiftMirror.NoGlue<Swift.Int32>>.clone(waited_1, at: RydshiftMirror.StdLocations.current.library.closureCloneCapture)
-                        let cloned_1: RydshiftApple.MainThread = try rydshift_0_1_0_[crate].crate.apple.host.impl15.clone(main_1, at: RydshiftMirror.StdLocations.current.library.closureCloneCapture)
+                        let cloned: SwiftUI.State<Swift.Int32> = try rydshift_[version]_[crate].crate.apple.swiftui.impl1348<Swift.Int32, RydshiftMirror.NoGlue<Swift.Int32>>.clone(waited_1, at: RydshiftMirror.StdLocations.current.library.closureCloneCapture)
+                        let cloned_1: RydshiftApple.MainThread = try rydshift_[version]_[crate].crate.apple.host.impl15.clone(main_1, at: RydshiftMirror.StdLocations.current.library.closureCloneCapture)
                         return make(cloned, cloned_1)
                     }
                     let called_closure_2: () -> RydshiftMirror.Owning<RydshiftMirror.Future<()>> = { () -> RydshiftMirror.Owning<RydshiftMirror.Future<()>> in
@@ -1325,7 +1325,7 @@ extension crate {
             }
         }
 
-        public enum impl23: rydshift_0_1_0_[crate].crate.apple.swiftui.App {
+        public enum impl23: rydshift_[version]_[crate].crate.apple.swiftui.App {
             public typealias Value = crate.views.Launched
 
             @MainActor public static func new(_ main: RydshiftApple.MainThread, _ caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> crate.views.Launched {
@@ -1375,14 +1375,14 @@ extension crate {
             }
         }
 
-        @MainActor public static func launched_by<A, Witness1: rydshift_0_1_0_[crate].crate.apple.swiftui.App, DropA: RydshiftMirror.DropGlue>(_ main: RydshiftApple.MainThread, _ witness1: Witness1.Type, _ dropA: DropA.Type) throws(RydshiftMirror.Panic) -> A where Witness1.Value == A, DropA.Value == A {
+        @MainActor public static func launched_by<A, Witness1: rydshift_[version]_[crate].crate.apple.swiftui.App, DropA: RydshiftMirror.DropGlue>(_ main: RydshiftApple.MainThread, _ witness1: Witness1.Type, _ dropA: DropA.Type) throws(RydshiftMirror.Panic) -> A where Witness1.Value == A, DropA.Value == A {
             let called_closure_0: () throws(RydshiftMirror.Panic) -> A = { () throws(RydshiftMirror.Panic) -> A in
                 return try Witness1.new(main, RydshiftMirror.Location(file: "tooling/fixtures/swiftui/src/views.rs", line: (420 as Swift.UInt32), column: (5 as Swift.UInt32)))
             }
             return try RydshiftMirror.Fresh.made(called_closure_0)
         }
 
-        @MainActor public static func launching<A, Witness1: rydshift_0_1_0_[crate].crate.apple.swiftui.App, DropA: RydshiftMirror.DropGlue, Layout0: RydshiftMirror.TypeLayoutKind>(_ witness1: Witness1.Type, _ layout0: Layout0.Type, _ dropA: DropA.Type) throws(RydshiftMirror.Panic) -> RydshiftMirror.FnPointer<(RydshiftApple.MainThread) throws(RydshiftMirror.Panic) -> A> where Witness1.Value == A, DropA.Value == A {
+        @MainActor public static func launching<A, Witness1: rydshift_[version]_[crate].crate.apple.swiftui.App, DropA: RydshiftMirror.DropGlue, Layout0: RydshiftMirror.TypeLayoutKind>(_ witness1: Witness1.Type, _ layout0: Layout0.Type, _ dropA: DropA.Type) throws(RydshiftMirror.Panic) -> RydshiftMirror.FnPointer<(RydshiftApple.MainThread) throws(RydshiftMirror.Panic) -> A> where Witness1.Value == A, DropA.Value == A {
             let closure: (RydshiftApple.MainThread) throws(RydshiftMirror.Panic) -> A = { (argument: RydshiftApple.MainThread) throws(RydshiftMirror.Panic) -> A in
                 return try Witness1.new(argument, RydshiftMirror.Location(file: "rydshift/src/apple/swiftui/any_shape.rs", line: (190 as Swift.UInt32), column: (5 as Swift.UInt32)))
             }
@@ -1592,7 +1592,7 @@ extension crate {
                                                         let operand_3: Swift.Optional<(crate.views.Named, crate.views.Dropping)> = .`some`((crate.views.Named(platform: platform, name: RydshiftMirror.RustString(RydshiftMirror.Str("paired"))), crate.views.Dropping(platform: platform)))
                                                         let _: RydshiftApple.Platform = platform
                                                         let value_19 = operand_3!
-                                                        let pair_1 = rydshift_0_1_0_[crate].crate.apple.swiftui.View_Tuple2<crate.views.impl14, crate.views.impl13>.content(value_19).padding((1.0 as Swift.Double))
+                                                        let pair_1 = rydshift_[version]_[crate].crate.apple.swiftui.View_Tuple2<crate.views.impl14, crate.views.impl13>.content(value_19).padding((1.0 as Swift.Double))
                                                         try RydshiftMirror.Io.print(RydshiftMirror.Arguments(text: RydshiftMirror.Str("made the pair of views\n")))
                                                         _ = pair_1
                                                         let value_20: RydshiftApple.Platform = platform
@@ -2003,7 +2003,7 @@ extension crate {
             }
         }
 
-        public struct AddressedFunction0<A, Witness1: rydshift_0_1_0_[crate].crate.apple.swiftui.App, DropA: RydshiftMirror.DropGlue, Layout0: RydshiftMirror.TypeLayoutKind> where Witness1.Value == A, DropA.Value == A {
+        public struct AddressedFunction0<A, Witness1: rydshift_[version]_[crate].crate.apple.swiftui.App, DropA: RydshiftMirror.DropGlue, Layout0: RydshiftMirror.TypeLayoutKind> where Witness1.Value == A, DropA.Value == A {
             public var function: (RydshiftApple.MainThread) throws(RydshiftMirror.Panic) -> A
         }
 
@@ -2299,7 +2299,7 @@ extension crate.views.RustBound: SwiftUI.DynamicProperty {
         get {
             return RydshiftApple.Boundary.entered({ () throws(RydshiftMirror.Panic) -> SwiftUI.TupleView<(SwiftUI.Text, SwiftUI.Text)> in
                 let given: (SwiftUI.Text, SwiftUI.Text) = try crate.views.impl9.body(self, RydshiftApple.MainThread())
-                return rydshift_0_1_0_[crate].crate.apple.swiftui.View_Tuple2<rydshift_0_1_0_[crate].crate.apple.swiftui.View_Itself<SwiftUI.Text>, rydshift_0_1_0_[crate].crate.apple.swiftui.View_Itself<SwiftUI.Text>>.content(given)
+                return rydshift_[version]_[crate].crate.apple.swiftui.View_Tuple2<rydshift_[version]_[crate].crate.apple.swiftui.View_Itself<SwiftUI.Text>, rydshift_[version]_[crate].crate.apple.swiftui.View_Itself<SwiftUI.Text>>.content(given)
             })
         }
     }
@@ -2418,7 +2418,7 @@ extension crate.views.Holding: SwiftUI.DynamicProperty {
         get {
             return RydshiftApple.Boundary.entered({ () throws(RydshiftMirror.Panic) -> Swift.Optional<RydshiftApple.Keyed<SwiftUI.Text>> in
                 let given: Swift.Optional<RydshiftApple.Keyed<SwiftUI.Text>> = try crate.views.impl20.body(self, RydshiftApple.MainThread())
-                return rydshift_0_1_0_[crate].crate.apple.swiftui.View_Optional<rydshift_0_1_0_[crate].crate.apple.swiftui.View_Itself<RydshiftApple.Keyed<SwiftUI.Text>>>.content(given)
+                return rydshift_[version]_[crate].crate.apple.swiftui.View_Optional<rydshift_[version]_[crate].crate.apple.swiftui.View_Itself<RydshiftApple.Keyed<SwiftUI.Text>>>.content(given)
             })
         }
     }

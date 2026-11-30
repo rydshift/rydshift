@@ -1,18 +1,18 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
 import { U32, F64, Bool, Str, RustString, Fmt, print } from "@rydshift/mirror";
-import type { Arguments, Argument } from "@rydshift/mirror";
+import type { Arguments, Argument, RustStringType } from "@rydshift/mirror";
 type Account = {
-	userName: RustString;
+	userName: RustStringType;
 	userId: number;
-	emailAddress: RustString;
+	emailAddress: RustStringType;
 	isActive: boolean;
 	accountBalance: number;
 };
 const Account = {
-	make: function(userName: RustString, userId: number, emailAddress: RustString): Account {
+	make: function(userName: RustStringType, userId: number, emailAddress: RustStringType): Account {
 		return {
 			userName,
 			userId,
@@ -21,10 +21,10 @@ const Account = {
 			accountBalance: 0
 		} satisfies Account;
 	},
-	displayName: function(self: Account): RustString {
-		let v!: RustString;
+	displayName: function(self: Account): RustStringType {
+		let v!: RustStringType;
 		let v2!: Arguments;
-		const args: [RustString] = [self.userName] satisfies [RustString];
+		const args: [RustStringType] = [self.userName] satisfies [RustStringType];
 		const args2: Argument[] = [Fmt.arg(args[0], RustString.Display.fmt)] satisfies Argument[];
 		v2 = Fmt.compose(["User: ", ""], args2, [{
 			arg: 0,
@@ -48,12 +48,12 @@ function accounts(): undefined {
 	let account: Account = Account.make(RustString.from("john_doe"), 12345, RustString.from("john@example.com"));
 	account.accountBalance = 250.75;
 	let v!: Arguments;
-	const args: [RustString, number, RustString, boolean] = [
+	const args: [RustStringType, number, RustStringType, boolean] = [
 		account.userName,
 		account.userId,
 		account.emailAddress,
 		account.isActive
-	] satisfies [RustString, number, RustString, boolean];
+	] satisfies [RustStringType, number, RustStringType, boolean];
 	const args2: Argument[] = [
 		Fmt.arg(args[0], RustString.Display.fmt),
 		Fmt.arg(args[1], U32.Display.fmt),
@@ -114,11 +114,11 @@ function accounts(): undefined {
 	]);
 	print(v);
 	let v2!: Arguments;
-	const args3: [number, RustString, boolean] = [
+	const args3: [number, RustStringType, boolean] = [
 		account.accountBalance,
 		Account.displayName(account),
 		Account.isPremium(account)
-	] satisfies [number, RustString, boolean];
+	] satisfies [number, RustStringType, boolean];
 	const args4: Argument[] = [
 		Fmt.arg(args3[0], F64.Display.fmt),
 		Fmt.arg(args3[1], RustString.Display.fmt),
@@ -166,7 +166,7 @@ function accounts(): undefined {
 	]);
 	print(v2);
 	let v3!: Arguments;
-	const s: RustString = Account.displayName(account);
+	const s: RustStringType = Account.displayName(account);
 	const s2: number = account.userId;
 	const s3: number = account.accountBalance;
 	const c: boolean = Account.isPremium(account);
@@ -178,12 +178,12 @@ function accounts(): undefined {
 		v7 = "standard";
 		v6 = v7;
 	}
-	const args5: [RustString, number, number, string] = [
+	const args5: [RustStringType, number, number, string] = [
 		s,
 		s2,
 		s3,
 		v6
-	] satisfies [RustString, number, number, string];
+	] satisfies [RustStringType, number, number, string];
 	const args6: Argument[] = [
 		Fmt.arg(args5[0], RustString.Display.fmt),
 		Fmt.arg(args5[1], U32.Display.fmt),

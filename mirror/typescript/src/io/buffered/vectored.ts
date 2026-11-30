@@ -4,7 +4,7 @@
 // last that ends a line straight and buffers what follows, as `LineWriterShim` does.
 
 import { type ByteCount, wrappingAdd } from "../count.ts";
-import type { Result } from "../../result/index.ts";
+import type { Result } from "../../result/result.ts";
 import { ok } from "../../result/result.ts";
 import { capacity } from "../../vec/capacity.ts";
 import { arrayOf, length, type Slice } from "../../vec/indexing.ts";

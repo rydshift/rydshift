@@ -3,7 +3,7 @@ source: tooling/cli/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
 import { I8, I32, I64, I128, U8, U32, U64, Usize, IntegerCrossing, Bool, Char, Str, RustString, Fmt, print, Island, Vec, Cmp, panicLiteral, unwinding, continued, continueUnwinding, Option, Tuple, RangeInclusive, Range, RangeFrom, ref, RefRecord, RangeFull, Discriminant, HashMap, BTreeMap, BTreeSet, VecDeque, RangeTo, RangeToInclusive, Iter, Location, Bound, RandomState } from "@rydshift/mirror";
-import type { Result, Arguments, Argument, Ref, Formatter, OrderingType, SliceMut, FmtError, Hasher, RangeBoundsRecord } from "@rydshift/mirror";
+import type { OptionType, ResultType, Arguments, Argument, IterType, RangeInclusiveType, RangeType, RangeFromType, Ref, FormatterType, OrderingType, RangeFullType, SliceMut, FmtErrorType, HashMapType, BTreeMapType, BTreeSetType, VecDequeType, RustStringType, RangeToType, RangeToInclusiveType, HasherType, RandomStateType, BoundType, RangeBoundsRecord, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/testground/src/ranges.rs", 34, 9);
 const panicSite1 = Location.at("tooling/testground/src/ranges.rs", 37, 5);
 const panicSite2 = Location.at("tooling/testground/src/ranges.rs", 76, 24);
@@ -20,7 +20,7 @@ const panicSite12 = Location.at("tooling/testground/src/ranges.rs", 351, 17);
 const panicSite13 = Location.at("tooling/testground/src/ranges.rs", 383, 21);
 const panicSite14 = Location.at("tooling/testground/src/ranges.rs", 389, 22);
 const panicSite15 = Location.at("tooling/testground/src/ranges.rs", 393, 22);
-function dropGlue0<T>(value: RangeFrom<T>, drop0?: (value: T) => void): void {
+function dropGlue0<T>(value: RangeFromType<T>, drop0?: (value: T) => void): void {
 	{
 		const dropped = value.start;
 		if (drop0 !== void 0) {
@@ -28,7 +28,7 @@ function dropGlue0<T>(value: RangeFrom<T>, drop0?: (value: T) => void): void {
 		}
 	}
 }
-function dropGlue1<T>(value: RangeInclusive<T>, drop0?: (value: T) => void): void {
+function dropGlue1<T>(value: RangeInclusiveType<T>, drop0?: (value: T) => void): void {
 	let failure!: unknown;
 	try {
 		{
@@ -54,7 +54,7 @@ function dropGlue1<T>(value: RangeInclusive<T>, drop0?: (value: T) => void): voi
 		throw continueUnwinding(failure);
 	}
 }
-function dropGlue2<T>(value: Range<T>, drop0?: (value: T) => void): void {
+function dropGlue2<T>(value: RangeType<T>, drop0?: (value: T) => void): void {
 	let failure2!: unknown;
 	try {
 		{
@@ -81,24 +81,24 @@ function dropGlue2<T>(value: Range<T>, drop0?: (value: T) => void): void {
 	}
 }
 type Span = {
-	range: Range<number | bigint>;
+	range: RangeType<number | bigint>;
 };
 export function clone(self: Span): Span {
 	return { range: Range.Clone(Usize.Clone).clone(self.range) } satisfies Span;
 }
-export function fmt(self: Span, f: Formatter): Result<undefined, FmtError> {
+export function fmt(self: Span, f: FormatterType): ResultType<undefined, FmtErrorType> {
 	return Fmt.debugStructFieldsFinish(f, "Span", ["range"], [self.range], [{
 		...Range.Debug(Usize.Debug),
 		trustedRandomAccess: true
 	}]);
 }
 export function default_(): Span {
-	return { range: Range.Default<number | bigint>(Usize.Default).default() satisfies Range<number | bigint> } satisfies Span;
+	return { range: Range.Default<number | bigint>(Usize.Default).default() satisfies RangeType<number | bigint> } satisfies Span;
 }
 export function assertFieldsAreEq(self: Span): undefined {
 	return;
 }
-export function hash<__H>(self: Span, state: Hasher, drop0?: (value: Hasher) => void): undefined {
+export function hash<__H>(self: Span, state: HasherType, drop0?: (value: HasherType) => void): undefined {
 	return Range.Hash(Usize.Hash).hash(self.range, state);
 }
 export function eq(self: Span, other: Span): boolean {
@@ -110,8 +110,8 @@ export function eq(self: Span, other: Span): boolean {
 		isEq: true
 	}.eq(self.range, other.range);
 }
-function generic<T>(range: Range<T>, inclusive: RangeInclusive<T>, from: RangeFrom<T>, dictionary1: {
-	"fmt"(value: T, formatter: Formatter): unknown;
+function generic<T>(range: RangeType<T>, inclusive: RangeInclusiveType<T>, from: RangeFromType<T>, dictionary1: {
+	"fmt"(value: T, formatter: FormatterType): unknown;
 } & {
 	readonly trustedRandomAccess?: boolean | undefined;
 }, drop0?: (value: T) => void): undefined {
@@ -243,7 +243,7 @@ function generic<T>(range: Range<T>, inclusive: RangeInclusive<T>, from: RangeFr
 	}
 }
 function valuesAndFields(): undefined {
-	const span: Range<number> = Range.new<number>(3, 9);
+	const span: RangeType<number> = Range.new<number>(3, 9);
 	let v!: Arguments;
 	const args: [number, number, number] = [
 		span.start,
@@ -296,17 +296,17 @@ function valuesAndFields(): undefined {
 		}
 	]);
 	print(v);
-	let cursor: Range<number> = Range.new<number>(0, 4);
+	let cursor: RangeType<number> = Range.new<number>(0, 4);
 	cursor.start = I32.add(cursor.start, 1, panicSite1);
 	cursor.end = 3;
-	let from: RangeFrom<number> = RangeFrom.new<number>(5, I32.MAX);
+	let from: RangeFromType<number> = RangeFrom.new<number>(5, I32.MAX);
 	from.start = 6;
-	let to: RangeTo<number> = RangeTo.new(7);
+	let to: RangeToType<number> = RangeTo.new(7);
 	to.end = 6;
-	let toInclusive: RangeToInclusive<number> = RangeToInclusive.new(8);
+	let toInclusive: RangeToInclusiveType<number> = RangeToInclusive.new(8);
 	toInclusive.end = 7;
 	let v2!: Arguments;
-	const args3: [number[], number[], Range<number>, RangeFrom<number>, RangeTo<number>, RangeToInclusive<number>] = [
+	const args3: [number[], number[], RangeType<number>, RangeFromType<number>, RangeToType<number>, RangeToInclusiveType<number>] = [
 		Iter.collectVec(Range.Clone(I32.Clone).clone(cursor), void 0, {
 			size: 4,
 			align: 4,
@@ -329,7 +329,7 @@ function valuesAndFields(): undefined {
 		from,
 		to,
 		toInclusive
-	] satisfies [number[], number[], Range<number>, RangeFrom<number>, RangeTo<number>, RangeToInclusive<number>];
+	] satisfies [number[], number[], RangeType<number>, RangeFromType<number>, RangeToType<number>, RangeToInclusiveType<number>];
 	const args4: Argument[] = [
 		Fmt.arg(args3[2], {
 			...Range.Debug(I32.Debug),
@@ -418,13 +418,13 @@ function valuesAndFields(): undefined {
 		}
 	]);
 	print(v2);
-	let forward: Range<number> = Range.new<number>(1, 6);
+	let forward: RangeType<number> = Range.new<number>(1, 6);
 	let v3!: Arguments;
-	const args5: [Option<number>, number | bigint, Range<number>] = [
+	const args5: [OptionType<number>, number | bigint, RangeType<number>] = [
 		Iter.next(forward),
 		IntegerCrossing.wideHybrid(Iter.len(forward)),
 		forward
-	] satisfies [Option<number>, number | bigint, Range<number>];
+	] satisfies [OptionType<number>, number | bigint, RangeType<number>];
 	const args6: Argument[] = [
 		Fmt.arg(args5[0], Option.Debug(I32.Debug).fmt),
 		Fmt.arg(args5[2], {
@@ -475,7 +475,7 @@ function valuesAndFields(): undefined {
 	]);
 	print(v3);
 	let v4!: Arguments;
-	const args7: [number[], Option<number>, number[], number] = [
+	const args7: [number[], OptionType<number>, number[], number] = [
 		Iter.collectVec(Iter.rev(Range.new<number>(1, 5)), void 0, {
 			size: 4,
 			align: 4,
@@ -496,7 +496,7 @@ function valuesAndFields(): undefined {
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		}),
 		Iter.sum(RangeInclusive.new<number>(1, 5, I32), I32)
-	] satisfies [number[], Option<number>, number[], number];
+	] satisfies [number[], OptionType<number>, number[], number];
 	const args8: Argument[] = [
 		Fmt.arg(args7[0], Vec.Debug(I32.Debug).fmt),
 		Fmt.arg(args7[1], Option.Debug(I32.Debug).fmt),
@@ -556,15 +556,15 @@ function valuesAndFields(): undefined {
 		}
 	]);
 	print(v4);
-	let inclusive: RangeInclusive<number> = RangeInclusive.new<number>(1, 3, I32);
+	let inclusive: RangeInclusiveType<number> = RangeInclusive.new<number>(1, 3, I32);
 	let v5!: Arguments;
-	const args9: [Option<number>, Option<number>, Option<number>, Option<number>, RangeInclusive<number>] = [
+	const args9: [OptionType<number>, OptionType<number>, OptionType<number>, OptionType<number>, RangeInclusiveType<number>] = [
 		Iter.next(inclusive),
 		Iter.nextBack(inclusive),
 		Iter.next(inclusive),
 		Iter.next(inclusive),
 		inclusive
-	] satisfies [Option<number>, Option<number>, Option<number>, Option<number>, RangeInclusive<number>];
+	] satisfies [OptionType<number>, OptionType<number>, OptionType<number>, OptionType<number>, RangeInclusiveType<number>];
 	const args10: Argument[] = [
 		Fmt.arg(args9[0], Option.Debug(I32.Debug).fmt),
 		Fmt.arg(args9[1], Option.Debug(I32.Debug).fmt),
@@ -1001,15 +1001,15 @@ function valuesAndFields(): undefined {
 	return;
 }
 function records(): undefined {
-	const original: Range<number> = Range.new<number>(2, 5);
-	let clone2: Range<number> = Range.Clone(I32.Clone).clone(original);
+	const original: RangeType<number> = Range.new<number>(2, 5);
+	let clone2: RangeType<number> = Range.Clone(I32.Clone).clone(original);
 	clone2.start = 3;
-	let left!: Range<number>;
-	let right!: Range<number>;
-	const patternValue = [Range.new<number>(1, 3), Range.new<number>(1, 3)] satisfies [Range<number>, Range<number>];
+	let left!: RangeType<number>;
+	let right!: RangeType<number>;
+	const patternValue = [Range.new<number>(1, 3), Range.new<number>(1, 3)] satisfies [RangeType<number>, RangeType<number>];
 	true && (left = patternValue[0], true) && (right = patternValue[1], true);
 	let v!: Arguments;
-	const args: [boolean, boolean, Range<number>, Range<number>] = [
+	const args: [boolean, boolean, RangeType<number>, RangeType<number>] = [
 		{
 			...Range.PartialEq({
 				...I32.PartialEq,
@@ -1026,7 +1026,7 @@ function records(): undefined {
 		}.eq(RangeInclusive.new<number>(1, 3, I32), RangeInclusive.new<number>(1, 4, I32)),
 		original,
 		clone2
-	] satisfies [boolean, boolean, Range<number>, Range<number>];
+	] satisfies [boolean, boolean, RangeType<number>, RangeType<number>];
 	const args2: Argument[] = [
 		Fmt.arg(args[2], {
 			...Range.Debug(I32.Debug),
@@ -1092,7 +1092,7 @@ function records(): undefined {
 		}
 	]);
 	print(v);
-	const ranges: HashMap<Range<number>, string, RandomState> = HashMap.from([[Range.new<number>(1, 4), "first"] satisfies [Range<number>, string], [Range.new<number>(5, 8), "second"] satisfies [Range<number>, string]] satisfies [Range<number>, string][], Range.Hash(I32.Hash), {
+	const ranges: HashMapType<RangeType<number>, string, RandomStateType> = HashMap.from([[Range.new<number>(1, 4), "first"] satisfies [RangeType<number>, string], [Range.new<number>(5, 8), "second"] satisfies [RangeType<number>, string]] satisfies [RangeType<number>, string][], Range.Hash(I32.Hash), {
 		...Range.PartialEq({
 			...I32.PartialEq,
 			isEq: true
@@ -1114,7 +1114,7 @@ function records(): undefined {
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, HashMap.WIDE);
 	let v2!: Arguments;
-	const args3: [Option<string>, Option<string>] = [HashMap.getBorrowed(ranges, Range.new<number>(1, 4), { borrow: (value: Range<number>) => {
+	const args3: [OptionType<string>, OptionType<string>] = [HashMap.getBorrowed(ranges, Range.new<number>(1, 4), { borrow: (value: RangeType<number>) => {
 		return value;
 	} }, Range.Hash(I32.Hash), {
 		...Range.PartialEq({
@@ -1122,7 +1122,7 @@ function records(): undefined {
 			isEq: true
 		}),
 		isEq: true
-	}, RandomState.BuildHasher), HashMap.getBorrowed(ranges, Range.new<number>(2, 4), { borrow: (value: Range<number>) => {
+	}, RandomState.BuildHasher), HashMap.getBorrowed(ranges, Range.new<number>(2, 4), { borrow: (value: RangeType<number>) => {
 		return value;
 	} }, Range.Hash(I32.Hash), {
 		...Range.PartialEq({
@@ -1130,7 +1130,7 @@ function records(): undefined {
 			isEq: true
 		}),
 		isEq: true
-	}, RandomState.BuildHasher)] satisfies [Option<string>, Option<string>];
+	}, RandomState.BuildHasher)] satisfies [OptionType<string>, OptionType<string>];
 	const args4: Argument[] = [Fmt.arg(args3[0], Option.Debug(Str.Debug).fmt), Fmt.arg(args3[1], Option.Debug(Str.Debug).fmt)] satisfies Argument[];
 	v2 = Fmt.compose([
 		"hash ",
@@ -1212,14 +1212,14 @@ function records(): undefined {
 	]);
 	print(v3);
 	let v4!: Arguments;
-	const args7: [Range<number>, RangeInclusive<number>, RangeFrom<number>, RangeTo<number>, RangeToInclusive<number>, RangeFull] = [
+	const args7: [RangeType<number>, RangeInclusiveType<number>, RangeFromType<number>, RangeToType<number>, RangeToInclusiveType<number>, RangeFullType] = [
 		Range.new<number>(1, 2),
 		RangeInclusive.new<number>(1, 2, I32),
 		RangeFrom.new<number>(1, I32.MAX),
 		RangeTo.new(2),
 		RangeToInclusive.new(2),
 		RangeFull.new()
-	] satisfies [Range<number>, RangeInclusive<number>, RangeFrom<number>, RangeTo<number>, RangeToInclusive<number>, RangeFull];
+	] satisfies [RangeType<number>, RangeInclusiveType<number>, RangeFromType<number>, RangeToType<number>, RangeToInclusiveType<number>, RangeFullType];
 	const args8: Argument[] = [
 		Fmt.arg(args7[0], {
 			...Range.Debug(I32.Debug),
@@ -1309,7 +1309,7 @@ function records(): undefined {
 	]);
 	print(v4);
 	let v5!: Arguments;
-	const args9: [Range<string>, Range<string>] = [Range.bounds<string>("b", "k"), Range.bounds<string>("b", "k")] satisfies [Range<string>, Range<string>];
+	const args9: [RangeType<string>, RangeType<string>] = [Range.bounds<string>("b", "k"), Range.bounds<string>("b", "k")] satisfies [RangeType<string>, RangeType<string>];
 	const args10: Argument[] = [Fmt.arg(args9[0], Range.Debug(Str.Debug).fmt), Fmt.arg(args9[1], Range.Debug(Str.Debug).fmt)] satisfies Argument[];
 	v5 = Fmt.compose([
 		"pretty ",
@@ -1340,9 +1340,9 @@ function records(): undefined {
 	return;
 }
 function elements(): undefined {
-	const letters: RustString = RustString.collectChars(RangeInclusive.chars("a", "e"));
+	const letters: RustStringType = RustString.collectChars(RangeInclusive.chars("a", "e"));
 	let v!: Arguments;
-	const args: [string[], RustString] = [Iter.collectVec(Iter.rev(Range.chars("a", "e")), void 0, {
+	const args: [string[], RustStringType] = [Iter.collectVec(Iter.rev(Range.chars("a", "e")), void 0, {
 		size: 4,
 		align: 4,
 		niche: {
@@ -1356,7 +1356,7 @@ function elements(): undefined {
 		name: "char",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	}), letters] satisfies [string[], RustString];
+	}), letters] satisfies [string[], RustStringType];
 	const args2: Argument[] = [Fmt.arg(args[1], RustString.Display.fmt), Fmt.arg(args[0], Vec.Debug(Char.Debug).fmt)] satisfies Argument[];
 	v = Fmt.compose([
 		"chars ",
@@ -1455,8 +1455,8 @@ function elements(): undefined {
 		}
 	]);
 	print(v3);
-	const digits: RangeInclusive<string> = RangeInclusive.chars("0", "9");
-	const empty: Range<string> = Range.chars("z", "a");
+	const digits: RangeInclusiveType<string> = RangeInclusive.chars("0", "9");
+	const empty: RangeType<string> = Range.chars("z", "a");
 	let v4!: Arguments;
 	const args7: [boolean, boolean, boolean, number | bigint] = [
 		RangeInclusive.isEmptyWith(digits, Char.PartialOrd),
@@ -1591,9 +1591,9 @@ function elements(): undefined {
 		debugHex: null
 	}]);
 	print(v6);
-	let open: RangeFrom<string> = RangeFrom.chars("a");
+	let open: RangeFromType<string> = RangeFrom.chars("a");
 	let v7!: Arguments;
-	const args13: [Option<string>, Option<string>] = [Iter.next(open), Iter.nth(open, IntegerCrossing.narrowHybrid(2))] satisfies [Option<string>, Option<string>];
+	const args13: [OptionType<string>, OptionType<string>] = [Iter.next(open), Iter.nth(open, IntegerCrossing.narrowHybrid(2))] satisfies [OptionType<string>, OptionType<string>];
 	const args14: Argument[] = [Fmt.arg(args13[0], Option.Debug(Char.Debug).fmt), Fmt.arg(args13[1], Option.Debug(Char.Debug).fmt)] satisfies Argument[];
 	v7 = Fmt.compose([
 		"open ",
@@ -1622,7 +1622,7 @@ function elements(): undefined {
 	}]);
 	print(v7);
 	let v8!: Arguments;
-	const args15: [RustString, number | bigint] = [RustString.collectChars(Iter.stepBy(RangeInclusive.chars("a", "z"), IntegerCrossing.narrowHybrid(5))), IntegerCrossing.wideHybrid(Iter.count(RangeInclusive.chars("a", "z"), void 0, panicSite6))] satisfies [RustString, number | bigint];
+	const args15: [RustStringType, number | bigint] = [RustString.collectChars(Iter.stepBy(RangeInclusive.chars("a", "z"), IntegerCrossing.narrowHybrid(5))), IntegerCrossing.wideHybrid(Iter.count(RangeInclusive.chars("a", "z"), void 0, panicSite6))] satisfies [RustStringType, number | bigint];
 	const args16: Argument[] = [Fmt.arg(args15[0], RustString.Display.fmt), Fmt.arg(args15[1], Usize.Display.fmt)] satisfies Argument[];
 	v8 = Fmt.compose([
 		"stepped ",
@@ -1650,8 +1650,8 @@ function elements(): undefined {
 		debugHex: null
 	}]);
 	print(v8);
-	const words: Range<string> = Range.bounds<string>("b", "k");
-	const owned: Range<RustString> = Range.bounds<RustString>(RustString.from("ant"), RustString.from("yak"));
+	const words: RangeType<string> = Range.bounds<string>("b", "k");
+	const owned: RangeType<RustStringType> = Range.bounds<RustStringType>(RustString.from("ant"), RustString.from("yak"));
 	let v9!: Arguments;
 	const args17: [string, string, boolean, boolean, boolean] = [
 		words.start,
@@ -1732,7 +1732,7 @@ function elements(): undefined {
 		}
 	]);
 	print(v9);
-	const ages: BTreeMap<string, number> = BTreeMap.from([
+	const ages: BTreeMapType<string, number> = BTreeMap.from([
 		["ann", 31] satisfies [string, number],
 		["bob", 25] satisfies [string, number],
 		["cy", 40] satisfies [string, number],
@@ -1870,15 +1870,15 @@ function elements(): undefined {
 		}
 	]);
 	print(v10);
-	generic<RustString>(Range.bounds<RustString>(RustString.from("ant"), RustString.from("cat")), RangeInclusive.bounds<RustString>(RustString.from("dog"), RustString.from("fox")), RangeFrom.bounds<RustString>(RustString.from("gnu")), RustString.Debug);
+	generic<RustStringType>(Range.bounds<RustStringType>(RustString.from("ant"), RustString.from("cat")), RangeInclusive.bounds<RustStringType>(RustString.from("dog"), RustString.from("fox")), RangeFrom.bounds<RustStringType>(RustString.from("gnu")), RustString.Debug);
 	return;
 }
-function described(bound: Bound<number>): RustString {
+function described(bound: BoundType<number>): RustStringType {
 	let matched: boolean = false;
 	let value!: number;
 	if (!matched && true && bound.tag === "Included" && (value = bound[0], true)) {
 		matched = true;
-		let v!: RustString;
+		let v!: RustStringType;
 		let v2!: Arguments;
 		const args: [number] = [value] satisfies [number];
 		const args2: Argument[] = [Fmt.arg(args[0], RustString.unspecialized(U8.Display).fmt)] satisfies Argument[];
@@ -1899,7 +1899,7 @@ function described(bound: Bound<number>): RustString {
 	let value2!: number;
 	if (!matched && true && bound.tag === "Excluded" && (value2 = bound[0], true)) {
 		matched = true;
-		let v3!: RustString;
+		let v3!: RustStringType;
 		let v4!: Arguments;
 		const args3: [number] = [value2] satisfies [number];
 		const args4: Argument[] = [Fmt.arg(args3[0], RustString.unspecialized(U8.Display).fmt)] satisfies Argument[];
@@ -1923,8 +1923,8 @@ function described(bound: Bound<number>): RustString {
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-function ends<R>(range: R, dictionary1: RangeBoundsRecord<R, number>, drop0?: (value: R) => void): [RustString, RustString] {
-	return [described(dictionary1.startBound(range)), described(dictionary1.endBound(range))] satisfies [RustString, RustString];
+function ends<R>(range: R, dictionary1: RangeBoundsRecord<R, number>, drop0?: (value: R) => void): [RustStringType, RustStringType] {
+	return [described(dictionary1.startBound(range)), described(dictionary1.endBound(range))] satisfies [RustStringType, RustStringType];
 }
 function holds<R>(range: R, value: number, dictionary1: RangeBoundsRecord<R, number>, drop0?: (value: R) => void): boolean {
 	{
@@ -2033,26 +2033,26 @@ function drained<R>(values2: number[], range: R, dictionary1: RangeBoundsRecord<
 type UpTo = {
 	0: number | bigint;
 };
-export function startBound(self: UpTo): Bound<number | bigint> {
+export function startBound(self: UpTo): BoundType<number | bigint> {
 	return { tag: "Unbounded" };
 }
-export function endBound(self: UpTo): Bound<number | bigint> {
-	const variant: Bound<number | bigint> = {
+export function endBound(self: UpTo): BoundType<number | bigint> {
+	const variant: BoundType<number | bigint> = {
 		tag: "Included",
 		0: self[0]
 	};
 	return variant;
 }
 export function contains<Item>(self: UpTo, _item: Item, dictionary1: {
-	readonly partialCmp: (left: number | bigint, right: Item, at?: Location) => Option<OrderingType>;
+	readonly partialCmp: (left: number | bigint, right: Item, at?: LocationType) => OptionType<OrderingType>;
 }, dictionary2: {
-	readonly eq: (left: number | bigint, right: Item, at?: Location) => boolean;
+	readonly eq: (left: number | bigint, right: Item, at?: LocationType) => boolean;
 } & {
 	readonly isEq?: boolean | undefined;
 }, dictionary3: {
-	readonly partialCmp: (left: Item, right: number | bigint, at?: Location) => Option<OrderingType>;
+	readonly partialCmp: (left: Item, right: number | bigint, at?: LocationType) => OptionType<OrderingType>;
 }, dictionary4: {
-	readonly eq: (left: Item, right: number | bigint, at?: Location) => boolean;
+	readonly eq: (left: Item, right: number | bigint, at?: LocationType) => boolean;
 } & {
 	readonly isEq?: boolean | undefined;
 }, drop0?: (value: Item) => void): boolean {
@@ -2064,26 +2064,26 @@ type UpToKey = {
 type Below = {
 	0: number;
 };
-export function startBound2(self: Below): Bound<number> {
+export function startBound2(self: Below): BoundType<number> {
 	return { tag: "Unbounded" };
 }
-export function endBound2(self: Below): Bound<number> {
-	const variant: Bound<number> = {
+export function endBound2(self: Below): BoundType<number> {
+	const variant: BoundType<number> = {
 		tag: "Excluded",
 		0: self[0]
 	};
 	return variant;
 }
 export function contains2<Item>(self: Below, item: Item, dictionary1: {
-	readonly partialCmp: (left: Item, right: number, at?: Location) => Option<OrderingType>;
+	readonly partialCmp: (left: Item, right: number, at?: LocationType) => OptionType<OrderingType>;
 }, dictionary2: {
-	readonly eq: (left: Item, right: number, at?: Location) => boolean;
+	readonly eq: (left: Item, right: number, at?: LocationType) => boolean;
 } & {
 	readonly isEq?: boolean | undefined;
 }, dictionary3: {
-	readonly partialCmp: (left: number, right: Item, at?: Location) => Option<OrderingType>;
+	readonly partialCmp: (left: number, right: Item, at?: LocationType) => OptionType<OrderingType>;
 }, dictionary4: {
-	readonly eq: (left: number, right: Item, at?: Location) => boolean;
+	readonly eq: (left: number, right: Item, at?: LocationType) => boolean;
 } & {
 	readonly isEq?: boolean | undefined;
 }, drop0?: (value: Item) => void): boolean {
@@ -2092,11 +2092,11 @@ export function contains2<Item>(self: Below, item: Item, dictionary1: {
 		isEq: true
 	}, self[0], item, panicSite8);
 }
-export function startBound3(self: UpToKey): Bound<number> {
+export function startBound3(self: UpToKey): BoundType<number> {
 	return { tag: "Unbounded" };
 }
-export function endBound3(self: UpToKey): Bound<number> {
-	const variant: Bound<number> = {
+export function endBound3(self: UpToKey): BoundType<number> {
+	const variant: BoundType<number> = {
 		tag: "Included",
 		0: self[0]
 	};
@@ -2120,19 +2120,19 @@ function values(): number[] {
 	});
 }
 function bounds(): undefined {
-	const variant: Bound<number> = {
+	const variant: BoundType<number> = {
 		tag: "Excluded",
 		0: 2
 	};
-	const start: Bound<number> = variant;
-	const copy: Bound<number> = start;
+	const start: BoundType<number> = variant;
+	const copy: BoundType<number> = start;
 	let v!: Arguments;
-	const variant2: Bound<number> = {
+	const variant2: BoundType<number> = {
 		tag: "Included",
 		0: 3
 	};
-	const s2: Bound<number> = variant2;
-	const s3: Bound<number> = { tag: "Unbounded" };
+	const s2: BoundType<number> = variant2;
+	const s3: BoundType<number> = { tag: "Unbounded" };
 	const s4: boolean = {
 		...Bound.PartialEq({
 			...U8.PartialEq,
@@ -2140,12 +2140,12 @@ function bounds(): undefined {
 		}),
 		isEq: true
 	}.eq(start, copy);
-	const s: Bound<number> = start;
-	const variant3: Bound<number> = {
+	const s: BoundType<number> = start;
+	const variant3: BoundType<number> = {
 		tag: "Included",
 		0: 2
 	};
-	const args: [Bound<number>, Bound<number>, boolean, boolean, Bound<number>] = [
+	const args: [BoundType<number>, BoundType<number>, boolean, boolean, BoundType<number>] = [
 		s2,
 		s3,
 		s4,
@@ -2157,7 +2157,7 @@ function bounds(): undefined {
 			isEq: true
 		}.eq(s, variant3),
 		start
-	] satisfies [Bound<number>, Bound<number>, boolean, boolean, Bound<number>];
+	] satisfies [BoundType<number>, BoundType<number>, boolean, boolean, BoundType<number>];
 	const args2: Argument[] = [
 		Fmt.arg(args[4], Bound.Debug(U8.Debug).fmt),
 		Fmt.arg(args[0], Bound.Debug(U8.Debug).fmt),
@@ -2231,9 +2231,9 @@ function bounds(): undefined {
 	]);
 	print(v);
 	let v2!: Arguments;
-	const args3: [Bound<number>, Bound<number>] = [Bound.map(start, (value: number): number => {
+	const args3: [BoundType<number>, BoundType<number>] = [Bound.map(start, (value: number): number => {
 		return U8.mul(value, 10, panicSite9);
-	}), Bound.cloned(Bound.asRef(start), U8.Clone)] satisfies [Bound<number>, Bound<number>];
+	}), Bound.cloned(Bound.asRef(start), U8.Clone)] satisfies [BoundType<number>, BoundType<number>];
 	const args4: Argument[] = [Fmt.arg(args3[0], Bound.Debug(U8.Debug).fmt), Fmt.arg(args3[1], Bound.Debug(U8.Debug).fmt)] satisfies Argument[];
 	v2 = Fmt.compose([
 		"",
@@ -2262,23 +2262,23 @@ function bounds(): undefined {
 	}]);
 	print(v2);
 	let v3!: Arguments;
-	const s5: [RustString, RustString] = ends<Range<number>>(Range.new<number>(1, 4), Bound.RangeRangeBounds());
-	const s6: [RustString, RustString] = ends<RangeToInclusive<number>>(RangeToInclusive.new(7), Bound.RangeRangeBounds());
-	const variant4: Bound<number> = {
+	const s5: [RustStringType, RustStringType] = ends<RangeType<number>>(Range.new<number>(1, 4), Bound.RangeRangeBounds());
+	const s6: [RustStringType, RustStringType] = ends<RangeToInclusiveType<number>>(RangeToInclusive.new(7), Bound.RangeRangeBounds());
+	const variant4: BoundType<number> = {
 		tag: "Excluded",
 		0: 1
 	};
-	const args5: [[RustString, RustString], [RustString, RustString], [RustString, RustString], [RustString, RustString]] = [
+	const args5: [[RustStringType, RustStringType], [RustStringType, RustStringType], [RustStringType, RustStringType], [RustStringType, RustStringType]] = [
 		s5,
 		s6,
-		ends<[Bound<number>, Bound<number>]>([variant4, { tag: "Unbounded" }] satisfies [Bound<number>, Bound<number>], Bound.PairRangeBounds()),
-		ends<RangeFrom<number>>(RangeFrom.new<number>(3, U8.MAX), Bound.RangeRangeBounds())
-	] satisfies [[RustString, RustString], [RustString, RustString], [RustString, RustString], [RustString, RustString]];
+		ends<[BoundType<number>, BoundType<number>]>([variant4, { tag: "Unbounded" }] satisfies [BoundType<number>, BoundType<number>], Bound.PairRangeBounds()),
+		ends<RangeFromType<number>>(RangeFrom.new<number>(3, U8.MAX), Bound.RangeRangeBounds())
+	] satisfies [[RustStringType, RustStringType], [RustStringType, RustStringType], [RustStringType, RustStringType], [RustStringType, RustStringType]];
 	const args6: Argument[] = [
-		Fmt.arg(args5[0], Tuple.Debug<[RustString, RustString]>([RustString.Debug, RustString.Debug]).fmt),
-		Fmt.arg(args5[1], Tuple.Debug<[RustString, RustString]>([RustString.Debug, RustString.Debug]).fmt),
-		Fmt.arg(args5[2], Tuple.Debug<[RustString, RustString]>([RustString.Debug, RustString.Debug]).fmt),
-		Fmt.arg(args5[3], Tuple.Debug<[RustString, RustString]>([RustString.Debug, RustString.Debug]).fmt)
+		Fmt.arg(args5[0], Tuple.Debug<[RustStringType, RustStringType]>([RustString.Debug, RustString.Debug]).fmt),
+		Fmt.arg(args5[1], Tuple.Debug<[RustStringType, RustStringType]>([RustString.Debug, RustString.Debug]).fmt),
+		Fmt.arg(args5[2], Tuple.Debug<[RustStringType, RustStringType]>([RustString.Debug, RustString.Debug]).fmt),
+		Fmt.arg(args5[3], Tuple.Debug<[RustStringType, RustStringType]>([RustString.Debug, RustString.Debug]).fmt)
 	] satisfies Argument[];
 	v3 = Fmt.compose([
 		"",
@@ -2333,24 +2333,24 @@ function bounds(): undefined {
 		}
 	]);
 	print(v3);
-	const variant5: Bound<number> = {
+	const variant5: BoundType<number> = {
 		tag: "Excluded",
 		0: 1
 	};
-	const s7: Bound<number> = variant5;
-	const variant6: Bound<number> = {
+	const s7: BoundType<number> = variant5;
+	const variant6: BoundType<number> = {
 		tag: "Included",
 		0: 4
 	};
-	const pair: [Bound<number>, Bound<number>] = [s7, variant6] satisfies [Bound<number>, Bound<number>];
+	const pair: [BoundType<number>, BoundType<number>] = [s7, variant6] satisfies [BoundType<number>, BoundType<number>];
 	let v4!: Arguments;
-	const copy2: [Bound<number>, Bound<number>] = pair;
-	const s8: boolean = holds<[Bound<number>, Bound<number>]>([copy2[0], copy2[1]] as [Bound<number>, Bound<number>], 1, Bound.PairRangeBounds());
-	const copy3: [Bound<number>, Bound<number>] = pair;
+	const copy2: [BoundType<number>, BoundType<number>] = pair;
+	const s8: boolean = holds<[BoundType<number>, BoundType<number>]>([copy2[0], copy2[1]] as [BoundType<number>, BoundType<number>], 1, Bound.PairRangeBounds());
+	const copy3: [BoundType<number>, BoundType<number>] = pair;
 	const args7: [boolean, boolean, boolean, boolean] = [
 		s8,
-		holds<[Bound<number>, Bound<number>]>([copy3[0], copy3[1]] as [Bound<number>, Bound<number>], 4, Bound.PairRangeBounds()),
-		holds<RangeInclusive<number>>(RangeInclusive.new<number>(2, 2, U8), 2, Bound.RangeRangeBounds()),
+		holds<[BoundType<number>, BoundType<number>]>([copy3[0], copy3[1]] as [BoundType<number>, BoundType<number>], 4, Bound.PairRangeBounds()),
+		holds<RangeInclusiveType<number>>(RangeInclusive.new<number>(2, 2, U8), 2, Bound.RangeRangeBounds()),
 		holdsIndex<UpTo>({ 0: 4 } satisfies UpTo, 2, impl7)
 	] satisfies [boolean, boolean, boolean, boolean];
 	const args8: Argument[] = [
@@ -2449,12 +2449,12 @@ function bounds(): undefined {
 		...U8.PartialEq,
 		isEq: true
 	});
-	const s9: Bound<number> = { tag: "Unbounded" };
-	const variant7: Bound<number> = {
+	const s9: BoundType<number> = { tag: "Unbounded" };
+	const variant7: BoundType<number> = {
 		tag: "Excluded",
 		0: 3
 	};
-	const args11: [boolean, boolean] = [s10, Bound.contains([s9, variant7] satisfies [Bound<number>, Bound<number>], Bound.PairRangeBounds(), 3, U8.PartialOrd, U8.PartialOrd, {
+	const args11: [boolean, boolean] = [s10, Bound.contains([s9, variant7] satisfies [BoundType<number>, BoundType<number>], Bound.PairRangeBounds(), 3, U8.PartialOrd, U8.PartialOrd, {
 		...U8.PartialEq,
 		isEq: true
 	}, {
@@ -2490,22 +2490,22 @@ function bounds(): undefined {
 	print(v6);
 	let v7!: Arguments;
 	const s12: number[] = values();
-	const variant8: Bound<number | bigint> = {
+	const variant8: BoundType<number | bigint> = {
 		tag: "Excluded",
 		0: 0
 	};
-	const s11: Bound<number | bigint> = variant8;
-	const variant9: Bound<number | bigint> = {
+	const s11: BoundType<number | bigint> = variant8;
+	const variant9: BoundType<number | bigint> = {
 		tag: "Included",
 		0: 2
 	};
-	const s14: number[] | SliceMut<number> = Vec.indexRange(s12, IntegerCrossing.narrowRangeHybrid(Bound.range([s11, variant9] satisfies [Bound<number | bigint>, Bound<number | bigint>], Bound.PairRangeBounds())), panicSite10);
+	const s14: number[] | SliceMut<number> = Vec.indexRange(s12, IntegerCrossing.narrowRangeHybrid(Bound.range([s11, variant9] satisfies [BoundType<number | bigint>, BoundType<number | bigint>], Bound.PairRangeBounds())), panicSite10);
 	const s13: number[] | SliceMut<number> = values();
-	const variant10: Bound<number | bigint> = {
+	const variant10: BoundType<number | bigint> = {
 		tag: "Included",
 		0: 4
 	};
-	const args13: [number[] | SliceMut<number>, Option<number[] | SliceMut<number>>] = [s14, Vec.getRange(s13, IntegerCrossing.narrowRangeHybrid(Bound.range([variant10, { tag: "Unbounded" }] satisfies [Bound<number | bigint>, Bound<number | bigint>], Bound.PairRangeBounds())))] satisfies [number[] | SliceMut<number>, Option<number[] | SliceMut<number>>];
+	const args13: [number[] | SliceMut<number>, OptionType<number[] | SliceMut<number>>] = [s14, Vec.getRange(s13, IntegerCrossing.narrowRangeHybrid(Bound.range([variant10, { tag: "Unbounded" }] satisfies [BoundType<number | bigint>, BoundType<number | bigint>], Bound.PairRangeBounds())))] satisfies [number[] | SliceMut<number>, OptionType<number[] | SliceMut<number>>];
 	const args14: Argument[] = [Fmt.arg(args13[0], Vec.Debug(U8.Debug).fmt), Fmt.arg(args13[1], Option.Debug(Vec.Debug(U8.Debug)).fmt)] satisfies Argument[];
 	v7 = Fmt.compose([
 		"",
@@ -2535,16 +2535,16 @@ function bounds(): undefined {
 	print(v7);
 	let v8!: Arguments;
 	const s16: number[] | SliceMut<number> = values();
-	const variant11: Bound<number | bigint> = {
+	const variant11: BoundType<number | bigint> = {
 		tag: "Excluded",
 		0: 4
 	};
-	const s15: Bound<number | bigint> = variant11;
-	const variant12: Bound<number | bigint> = {
+	const s15: BoundType<number | bigint> = variant11;
+	const variant12: BoundType<number | bigint> = {
 		tag: "Excluded",
 		0: 9
 	};
-	const args15: [Option<number[] | SliceMut<number>>] = [Vec.getRange(s16, IntegerCrossing.narrowRangeHybrid(Bound.range([s15, variant12] satisfies [Bound<number | bigint>, Bound<number | bigint>], Bound.PairRangeBounds())))] satisfies [Option<number[] | SliceMut<number>>];
+	const args15: [OptionType<number[] | SliceMut<number>>] = [Vec.getRange(s16, IntegerCrossing.narrowRangeHybrid(Bound.range([s15, variant12] satisfies [BoundType<number | bigint>, BoundType<number | bigint>], Bound.PairRangeBounds())))] satisfies [OptionType<number[] | SliceMut<number>>];
 	const args16: Argument[] = [Fmt.arg(args15[0], Option.Debug(Vec.Debug(U8.Debug)).fmt)] satisfies Argument[];
 	v8 = Fmt.compose(["", "\n"], args16, [{
 		arg: 0,
@@ -2560,18 +2560,18 @@ function bounds(): undefined {
 	print(v8);
 	let v9!: Arguments;
 	const s18: number[] = values();
-	const variant13: Bound<number | bigint> = {
+	const variant13: BoundType<number | bigint> = {
 		tag: "Included",
 		0: 1
 	};
-	const s17: Bound<number | bigint> = variant13;
-	const variant14: Bound<number | bigint> = {
+	const s17: BoundType<number | bigint> = variant13;
+	const variant14: BoundType<number | bigint> = {
 		tag: "Excluded",
 		0: 3
 	};
 	const args17: [[number[], number[]], [number[], number[]], [number[], number[]]] = [
-		drained<[Bound<number | bigint>, Bound<number | bigint>]>(s18, [s17, variant14] satisfies [Bound<number | bigint>, Bound<number | bigint>], Bound.PairRangeBounds()),
-		drained<RangeFrom<number | bigint>>(values(), RangeFrom.new<number | bigint>(3, Usize.MAX), Bound.RangeRangeBounds()),
+		drained<[BoundType<number | bigint>, BoundType<number | bigint>]>(s18, [s17, variant14] satisfies [BoundType<number | bigint>, BoundType<number | bigint>], Bound.PairRangeBounds()),
+		drained<RangeFromType<number | bigint>>(values(), RangeFrom.new<number | bigint>(3, Usize.MAX), Bound.RangeRangeBounds()),
 		drained<UpTo>(values(), { 0: 1 } satisfies UpTo, impl7)
 	] satisfies [[number[], number[]], [number[], number[]], [number[], number[]]];
 	const args18: Argument[] = [
@@ -2622,16 +2622,16 @@ function bounds(): undefined {
 	print(v9);
 	let spliced: number[] = values();
 	const s20: number[] = spliced;
-	const variant15: Bound<number | bigint> = {
+	const variant15: BoundType<number | bigint> = {
 		tag: "Excluded",
 		0: 0
 	};
-	const s19: Bound<number | bigint> = variant15;
-	const variant16: Bound<number | bigint> = {
+	const s19: BoundType<number | bigint> = variant15;
+	const variant16: BoundType<number | bigint> = {
 		tag: "Excluded",
 		0: 2
 	};
-	const removed: number[] = Iter.collectVec(Vec.splice(s20, IntegerCrossing.narrowRangeHybrid(Bound.range([s19, variant16] satisfies [Bound<number | bigint>, Bound<number | bigint>], Bound.PairRangeBounds())), [
+	const removed: number[] = Iter.collectVec(Vec.splice(s20, IntegerCrossing.narrowRangeHybrid(Bound.range([s19, variant16] satisfies [BoundType<number | bigint>, BoundType<number | bigint>], Bound.PairRangeBounds())), [
 		7,
 		8,
 		9
@@ -2644,7 +2644,7 @@ function bounds(): undefined {
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
-	let deque: VecDeque<number> = VecDeque.from(values(), {
+	let deque: VecDequeType<number> = VecDeque.from(values(), {
 		size: 1,
 		align: 1,
 		copy: true,
@@ -2653,13 +2653,13 @@ function bounds(): undefined {
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
-	const s22: VecDeque<number> = deque;
-	const s21: Bound<number | bigint> = { tag: "Unbounded" };
-	const variant17: Bound<number | bigint> = {
+	const s22: VecDequeType<number> = deque;
+	const s21: BoundType<number | bigint> = { tag: "Unbounded" };
+	const variant17: BoundType<number | bigint> = {
 		tag: "Included",
 		0: 1
 	};
-	const front: number[] = Iter.collectVec(VecDeque.drain(s22, IntegerCrossing.narrowRangeHybrid(Bound.range([s21, variant17] satisfies [Bound<number | bigint>, Bound<number | bigint>], Bound.PairRangeBounds()))), void 0, {
+	const front: number[] = Iter.collectVec(VecDeque.drain(s22, IntegerCrossing.narrowRangeHybrid(Bound.range([s21, variant17] satisfies [BoundType<number | bigint>, BoundType<number | bigint>], Bound.PairRangeBounds()))), void 0, {
 		size: 1,
 		align: 1,
 		copy: true,
@@ -2669,12 +2669,12 @@ function bounds(): undefined {
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v10!: Arguments;
-	const args19: [number[], number[], number[], VecDeque<number>] = [
+	const args19: [number[], number[], number[], VecDequeType<number>] = [
 		removed,
 		spliced,
 		front,
 		deque
-	] satisfies [number[], number[], number[], VecDeque<number>];
+	] satisfies [number[], number[], number[], VecDequeType<number>];
 	const args20: Argument[] = [
 		Fmt.arg(args19[0], Vec.Debug(U8.Debug).fmt),
 		Fmt.arg(args19[1], Vec.Debug(U8.Debug).fmt),
@@ -2734,35 +2734,35 @@ function bounds(): undefined {
 		}
 	]);
 	print(v10);
-	let text: RustString = RustString.from("héllo");
-	const s23: Ref<RustString> = ref(() => {
+	let text: RustStringType = RustString.from("héllo");
+	const s23: Ref<RustStringType> = ref(() => {
 		return text;
-	}, (value2: RustString) => {
+	}, (value2: RustStringType) => {
 		text = value2;
 	});
-	const variant18: Bound<number | bigint> = {
+	const variant18: BoundType<number | bigint> = {
 		tag: "Excluded",
 		0: 2
 	};
-	const string_: Ref<RustString> = s23;
-	const stringMutation: [RustString, Iter<string>] = RustString.drainIterRange(string_.v, IntegerCrossing.narrowRangeHybrid(Bound.range([variant18, { tag: "Unbounded" }] satisfies [Bound<number | bigint>, Bound<number | bigint>], Bound.PairRangeBounds())), panicSite11);
+	const string_: Ref<RustStringType> = s23;
+	const stringMutation: [RustStringType, IterType<string>] = RustString.drainIterRange(string_.v, IntegerCrossing.narrowRangeHybrid(Bound.range([variant18, { tag: "Unbounded" }] satisfies [BoundType<number | bigint>, BoundType<number | bigint>], Bound.PairRangeBounds())), panicSite11);
 	string_.v = stringMutation[0];
-	const taken: RustString = RustString.collectChars(stringMutation[1]);
+	const taken: RustStringType = RustString.collectChars(stringMutation[1]);
 	let v11!: Arguments;
-	const variant19: Bound<number | bigint> = {
+	const variant19: BoundType<number | bigint> = {
 		tag: "Included",
 		0: 1
 	};
-	const s24: Bound<number | bigint> = variant19;
-	const variant20: Bound<number | bigint> = {
+	const s24: BoundType<number | bigint> = variant19;
+	const variant20: BoundType<number | bigint> = {
 		tag: "Excluded",
 		0: 3
 	};
-	const args21: [string, RustString, RustString] = [
-		Str.sliceRange("héllo", IntegerCrossing.narrowRangeHybrid(Bound.range([s24, variant20] satisfies [Bound<number | bigint>, Bound<number | bigint>], Bound.PairRangeBounds())), panicSite12),
+	const args21: [string, RustStringType, RustStringType] = [
+		Str.sliceRange("héllo", IntegerCrossing.narrowRangeHybrid(Bound.range([s24, variant20] satisfies [BoundType<number | bigint>, BoundType<number | bigint>], Bound.PairRangeBounds())), panicSite12),
 		taken,
 		text
-	] satisfies [string, RustString, RustString];
+	] satisfies [string, RustStringType, RustStringType];
 	const args22: Argument[] = [
 		Fmt.arg(args21[1], RustString.Debug.fmt),
 		Fmt.arg(args21[2], RustString.Debug.fmt),
@@ -2809,7 +2809,7 @@ function bounds(): undefined {
 		}
 	]);
 	print(v11);
-	const map: BTreeMap<number, string> = Iter.collectBTreeMap(Vec.intoIter<[number, string]>([
+	const map: BTreeMapType<number, string> = Iter.collectBTreeMap(Vec.intoIter<[number, string]>([
 		[1, "a"] satisfies [number, string],
 		[2, "b"] satisfies [number, string],
 		[3, "c"] satisfies [number, string],
@@ -2833,17 +2833,17 @@ function bounds(): undefined {
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v12!: Arguments;
-	const s26: BTreeMap<number, string> = map;
-	const variant21: Bound<number> = {
+	const s26: BTreeMapType<number, string> = map;
+	const variant21: BoundType<number> = {
 		tag: "Excluded",
 		0: 1
 	};
-	const s25: Bound<number> = variant21;
-	const variant22: Bound<number> = {
+	const s25: BoundType<number> = variant21;
+	const variant22: BoundType<number> = {
 		tag: "Included",
 		0: 3
 	};
-	const args23: [[number, string][]] = [Iter.collectVec(BTreeMap.range(s26, Bound.range([s25, variant22] satisfies [Bound<number>, Bound<number>], Bound.PairRangeBounds()), U8.PartialOrd, {
+	const args23: [[number, string][]] = [Iter.collectVec(BTreeMap.range(s26, Bound.range([s25, variant22] satisfies [BoundType<number>, BoundType<number>], Bound.PairRangeBounds()), U8.PartialOrd, {
 		...U8.PartialEq,
 		isEq: true
 	}), void 0, {
@@ -2875,12 +2875,12 @@ function bounds(): undefined {
 	}]);
 	print(v12);
 	let v13!: Arguments;
-	const s27: BTreeMap<number, string> = map;
-	const variant23: Bound<number> = {
+	const s27: BTreeMapType<number, string> = map;
+	const variant23: BoundType<number> = {
 		tag: "Excluded",
 		0: 2
 	};
-	const args25: [[number, string][]] = [Iter.collectVec(BTreeMap.range(s27, Bound.range([variant23, { tag: "Unbounded" }] satisfies [Bound<number>, Bound<number>], Bound.PairRangeBounds()), U8.PartialOrd, {
+	const args25: [[number, string][]] = [Iter.collectVec(BTreeMap.range(s27, Bound.range([variant23, { tag: "Unbounded" }] satisfies [BoundType<number>, BoundType<number>], Bound.PairRangeBounds()), U8.PartialOrd, {
 		...U8.PartialEq,
 		isEq: true
 	}), void 0, {
@@ -2911,7 +2911,7 @@ function bounds(): undefined {
 		debugHex: null
 	}]);
 	print(v13);
-	const set: BTreeSet<number> = Iter.collectBTreeSet(RangeInclusive.new<number>(1, 6, U8), U8.Ord, U8.PartialOrd, {
+	const set: BTreeSetType<number> = Iter.collectBTreeSet(RangeInclusive.new<number>(1, 6, U8), U8.Ord, U8.PartialOrd, {
 		...U8.PartialEq,
 		isEq: true
 	}, {
@@ -2924,17 +2924,17 @@ function bounds(): undefined {
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v14!: Arguments;
-	const s29: BTreeSet<number> = set;
-	const variant24: Bound<number> = {
+	const s29: BTreeSetType<number> = set;
+	const variant24: BoundType<number> = {
 		tag: "Excluded",
 		0: 4
 	};
-	const s28: Bound<number> = variant24;
-	const variant25: Bound<number> = {
+	const s28: BoundType<number> = variant24;
+	const variant25: BoundType<number> = {
 		tag: "Excluded",
 		0: 6
 	};
-	const args27: [number[]] = [Iter.collectVec(BTreeSet.range(s29, Bound.range([s28, variant25] satisfies [Bound<number>, Bound<number>], Bound.PairRangeBounds()), U8.PartialOrd, {
+	const args27: [number[]] = [Iter.collectVec(BTreeSet.range(s29, Bound.range([s28, variant25] satisfies [BoundType<number>, BoundType<number>], Bound.PairRangeBounds()), U8.PartialOrd, {
 		...U8.PartialEq,
 		isEq: true
 	}), void 0, {
@@ -3007,55 +3007,55 @@ export function main(): undefined {
 	return;
 }
 export function panicCaseRangeFromOverflow(): undefined {
-	let range: RangeFrom<number> = RangeFrom.new<number>(U8.sub(255, 1, panicSite13), U8.MAX);
+	let range: RangeFromType<number> = RangeFrom.new<number>(U8.sub(255, 1, panicSite13), U8.MAX);
 	Iter.next(range);
 	Iter.next(range);
 	return;
 }
 export function panicCasePairEndPastLength(): undefined {
 	const s2: number[] = values();
-	const variant: Bound<number | bigint> = {
+	const variant: BoundType<number | bigint> = {
 		tag: "Excluded",
 		0: 1
 	};
-	const s: Bound<number | bigint> = variant;
-	const variant2: Bound<number | bigint> = {
+	const s: BoundType<number | bigint> = variant;
+	const variant2: BoundType<number | bigint> = {
 		tag: "Excluded",
 		0: 9
 	};
-	Vec.indexRange(s2, IntegerCrossing.narrowRangeHybrid(Bound.range([s, variant2] satisfies [Bound<number | bigint>, Bound<number | bigint>], Bound.PairRangeBounds())), panicSite14);
+	Vec.indexRange(s2, IntegerCrossing.narrowRangeHybrid(Bound.range([s, variant2] satisfies [BoundType<number | bigint>, BoundType<number | bigint>], Bound.PairRangeBounds())), panicSite14);
 	return;
 }
 export function panicCasePairStartPastEnd(): undefined {
 	const s2: number[] = values();
-	const variant: Bound<number | bigint> = {
+	const variant: BoundType<number | bigint> = {
 		tag: "Excluded",
 		0: 3
 	};
-	const s: Bound<number | bigint> = variant;
-	const variant2: Bound<number | bigint> = {
+	const s: BoundType<number | bigint> = variant;
+	const variant2: BoundType<number | bigint> = {
 		tag: "Excluded",
 		0: 3
 	};
-	Vec.indexRange(s2, IntegerCrossing.narrowRangeHybrid(Bound.range([s, variant2] satisfies [Bound<number | bigint>, Bound<number | bigint>], Bound.PairRangeBounds())), panicSite15);
+	Vec.indexRange(s2, IntegerCrossing.narrowRangeHybrid(Bound.range([s, variant2] satisfies [BoundType<number | bigint>, BoundType<number | bigint>], Bound.PairRangeBounds())), panicSite15);
 	return;
 }
 export function panicCasePairDrainStartPastLength(): undefined {
 	const s2: number[] = values();
-	const variant: Bound<number | bigint> = {
+	const variant: BoundType<number | bigint> = {
 		tag: "Included",
 		0: 7
 	};
-	const s: Bound<number | bigint> = variant;
-	const variant2: Bound<number | bigint> = {
+	const s: BoundType<number | bigint> = variant;
+	const variant2: BoundType<number | bigint> = {
 		tag: "Included",
 		0: 4
 	};
-	Vec.drain(s2, IntegerCrossing.narrowRangeHybrid(Bound.range([s, variant2] satisfies [Bound<number | bigint>, Bound<number | bigint>], Bound.PairRangeBounds())));
+	Vec.drain(s2, IntegerCrossing.narrowRangeHybrid(Bound.range([s, variant2] satisfies [BoundType<number | bigint>, BoundType<number | bigint>], Bound.PairRangeBounds())));
 	return;
 }
 export function panicCaseTreeEqualExcluded(): undefined {
-	const map: BTreeMap<number, number> = Iter.collectBTreeMap(Vec.intoIter<[number, number]>([[1, 1] satisfies [number, number]] satisfies [number, number][], void 0, "positional"), U8.Ord, {
+	const map: BTreeMapType<number, number> = Iter.collectBTreeMap(Vec.intoIter<[number, number]>([[1, 1] satisfies [number, number]] satisfies [number, number][], void 0, "positional"), U8.Ord, {
 		...U8.PartialEq,
 		isEq: true
 	}, {
@@ -3067,24 +3067,24 @@ export function panicCaseTreeEqualExcluded(): undefined {
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
-	const s2: BTreeMap<number, number> = map;
-	const variant: Bound<number> = {
+	const s2: BTreeMapType<number, number> = map;
+	const variant: BoundType<number> = {
 		tag: "Excluded",
 		0: 1
 	};
-	const s: Bound<number> = variant;
-	const variant2: Bound<number> = {
+	const s: BoundType<number> = variant;
+	const variant2: BoundType<number> = {
 		tag: "Excluded",
 		0: 1
 	};
-	BTreeMap.range(s2, Bound.range([s, variant2] satisfies [Bound<number>, Bound<number>], Bound.PairRangeBounds()), U8.PartialOrd, {
+	BTreeMap.range(s2, Bound.range([s, variant2] satisfies [BoundType<number>, BoundType<number>], Bound.PairRangeBounds()), U8.PartialOrd, {
 		...U8.PartialEq,
 		isEq: true
 	});
 	return;
 }
 export function panicCaseTreeStartPastEnd(): undefined {
-	const set: BTreeSet<number> = Iter.collectBTreeSet(Vec.intoIter<number>([1] satisfies number[], void 0, "positional"), U8.Ord, U8.PartialOrd, {
+	const set: BTreeSetType<number> = Iter.collectBTreeSet(Vec.intoIter<number>([1] satisfies number[], void 0, "positional"), U8.Ord, U8.PartialOrd, {
 		...U8.PartialEq,
 		isEq: true
 	}, {
@@ -3096,54 +3096,54 @@ export function panicCaseTreeStartPastEnd(): undefined {
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
-	const s2: BTreeSet<number> = set;
-	const variant: Bound<number> = {
+	const s2: BTreeSetType<number> = set;
+	const variant: BoundType<number> = {
 		tag: "Excluded",
 		0: 3
 	};
-	const s: Bound<number> = variant;
-	const variant2: Bound<number> = {
+	const s: BoundType<number> = variant;
+	const variant2: BoundType<number> = {
 		tag: "Included",
 		0: 2
 	};
-	BTreeSet.range(s2, Bound.range([s, variant2] satisfies [Bound<number>, Bound<number>], Bound.PairRangeBounds()), U8.PartialOrd, {
+	BTreeSet.range(s2, Bound.range([s, variant2] satisfies [BoundType<number>, BoundType<number>], Bound.PairRangeBounds()), U8.PartialOrd, {
 		...U8.PartialEq,
 		isEq: true
 	});
 	return;
 }
-export const impl0 = { clone: (arg0: Span, _at?: Location) => {
+export const impl0 = { clone: (arg0: Span, _at?: LocationType): Span => {
 	return clone(arg0);
 } };
-export const impl1 = { fmt: (arg0: Span, arg1: Formatter) => {
+export const impl1 = { fmt: (arg0: Span, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt(arg0, arg1);
 } };
-export const impl2 = { default: () => {
+export const impl2 = { default: (): Span => {
 	return default_();
 } };
-export const impl6 = { eq: (arg0: Span, arg1: Span, _at?: Location) => {
+export const impl6 = { eq: (arg0: Span, arg1: Span, _at?: LocationType): boolean => {
 	return eq(arg0, arg1);
 } };
-export const impl4 = { hash: <__H>(arg0: Span, arg1: Hasher, drop0?: (value: Hasher) => void): undefined => {
+export const impl4 = { hash: <__H>(arg0: Span, arg1: HasherType, drop0?: (value: HasherType) => void): undefined => {
 	return hash(arg0, arg1, drop0);
 } };
 export const impl7 = {
-	startBound: (arg0: UpTo) => {
+	startBound: (arg0: UpTo): BoundType<number | bigint> => {
 		return startBound(arg0);
 	},
-	endBound: (arg0: UpTo) => {
+	endBound: (arg0: UpTo): BoundType<number | bigint> => {
 		return endBound(arg0);
 	},
 	contains: <Item>(arg0: UpTo, arg1: Item, dictionary0: {
-		readonly partialCmp: (left: number | bigint, right: Item, at?: Location) => Option<OrderingType>;
+		readonly partialCmp: (left: number | bigint, right: Item, at?: LocationType) => OptionType<OrderingType>;
 	}, dictionary1: {
-		readonly partialCmp: (left: Item, right: number | bigint, at?: Location) => Option<OrderingType>;
+		readonly partialCmp: (left: Item, right: number | bigint, at?: LocationType) => OptionType<OrderingType>;
 	}, dictionary2: {
-		readonly eq: (left: number | bigint, right: Item, at?: Location) => boolean;
+		readonly eq: (left: number | bigint, right: Item, at?: LocationType) => boolean;
 	} & {
 		readonly isEq?: boolean | undefined;
 	}, dictionary3: {
-		readonly eq: (left: Item, right: number | bigint, at?: Location) => boolean;
+		readonly eq: (left: Item, right: number | bigint, at?: LocationType) => boolean;
 	} & {
 		readonly isEq?: boolean | undefined;
 	}, drop0?: (value: Item) => void): boolean => {
@@ -3151,22 +3151,22 @@ export const impl7 = {
 	}
 };
 export const impl8 = {
-	startBound: (arg0: Below) => {
+	startBound: (arg0: Below): BoundType<number> => {
 		return startBound2(arg0);
 	},
-	endBound: (arg0: Below) => {
+	endBound: (arg0: Below): BoundType<number> => {
 		return endBound2(arg0);
 	},
 	contains: <Item>(arg0: Below, arg1: Item, dictionary0: {
-		readonly partialCmp: (left: number, right: Item, at?: Location) => Option<OrderingType>;
+		readonly partialCmp: (left: number, right: Item, at?: LocationType) => OptionType<OrderingType>;
 	}, dictionary1: {
-		readonly partialCmp: (left: Item, right: number, at?: Location) => Option<OrderingType>;
+		readonly partialCmp: (left: Item, right: number, at?: LocationType) => OptionType<OrderingType>;
 	}, dictionary2: {
-		readonly eq: (left: number, right: Item, at?: Location) => boolean;
+		readonly eq: (left: number, right: Item, at?: LocationType) => boolean;
 	} & {
 		readonly isEq?: boolean | undefined;
 	}, dictionary3: {
-		readonly eq: (left: Item, right: number, at?: Location) => boolean;
+		readonly eq: (left: Item, right: number, at?: LocationType) => boolean;
 	} & {
 		readonly isEq?: boolean | undefined;
 	}, drop0?: (value: Item) => void): boolean => {
@@ -3174,15 +3174,15 @@ export const impl8 = {
 	}
 };
 export const impl9 = {
-	startBound: (arg0: UpToKey) => {
+	startBound: (arg0: UpToKey): BoundType<number> => {
 		return startBound3(arg0);
 	},
-	endBound: (arg0: UpToKey) => {
+	endBound: (arg0: UpToKey): BoundType<number> => {
 		return endBound3(arg0);
 	}
 };
 const pointed$[crate]_238136: {
-	"call"(arg0: number, caller0?: Location, traitCaller?: Location): bigint;
+	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): bigint;
 }["call"] = (argument0_: number): bigint => {
 	return I64.cast(argument0_, "i32");
 };

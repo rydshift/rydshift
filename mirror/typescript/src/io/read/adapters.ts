@@ -4,7 +4,7 @@ import { ref, type Ref } from "../../lang/ref.ts";
 import { stdAt } from "../../lang/std-site.ts";
 import { IO_TAKE_LIMIT } from "../../lang/std-locations.ts";
 import { some } from "../../option/option.ts";
-import type { Result } from "../../result/index.ts";
+import type { Result } from "../../result/result.ts";
 import { err, ok } from "../../result/result.ts";
 import { length, set, sliceMut, arrayOf } from "../../vec/indexing.ts";
 import { type ByteCount, wrappingAdd } from "../count.ts";

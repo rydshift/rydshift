@@ -3,7 +3,7 @@ source: tooling/cli/tests/generated.rs
 ---
 import "./testground_islands.std-locations.ts";
 import { I32, I64, U8, U16, U32, U64, Usize, IntegerCrossing, F32, F64, Bool, Char, Str, Fmt, print, Island, Vec, some, unwinding, Option, Tuple, Range, Discriminant, RangeTo, Location } from "@rydshift/mirror";
-import type { Arguments, Argument, SliceMut } from "@rydshift/mirror";
+import type { OptionType, Arguments, Argument, SliceMut } from "@rydshift/mirror";
 import { island } from "./testground_islands.island.ts";
 const panicSite0 = Location.at("tooling/testground/islands/src/crossed_sequences.rs", 340, 34);
 const panicSite1 = Location.at("tooling/testground/islands/src/crossed_sequences.rs", 412, 23);
@@ -298,7 +298,7 @@ function splitHalves(text2: string): [string, string] {
 	Island.finish(answer);
 	return value;
 }
-function firstOf(words2: string[] | SliceMut<string>): Option<string> {
+function firstOf(words2: string[] | SliceMut<string>): OptionType<string> {
 	const call = Island.begin();
 	Island.vec(Island.string).encode(call, words2);
 	const answer = Island.send(island, "rydshift:lib:testground_islands:island:83", call);
@@ -306,7 +306,7 @@ function firstOf(words2: string[] | SliceMut<string>): Option<string> {
 	Island.finish(answer);
 	return value;
 }
-function counted(pair: [string, number[] | SliceMut<number>], extra: Option<string>, count: Option<number>): [number, number, number] {
+function counted(pair: [string, number[] | SliceMut<number>], extra: OptionType<string>, count: OptionType<number>): [number, number, number] {
 	const call = Island.begin();
 	Island.of<[string, number[] | SliceMut<number>]>({
 		encode: (writer, value) => {
@@ -601,12 +601,12 @@ function bytes(): undefined {
 	print(v2);
 	const back: number[] = reversed(megabytes);
 	let v3!: Arguments;
-	const args5: [number | bigint, Option<number>, Option<number>, number[]] = [
+	const args5: [number | bigint, OptionType<number>, OptionType<number>, number[]] = [
 		IntegerCrossing.wideHybrid(Vec.len(back)),
 		Vec.first(back),
 		Vec.last(back),
 		filled(4, 0)
-	] satisfies [number | bigint, Option<number>, Option<number>, number[]];
+	] satisfies [number | bigint, OptionType<number>, OptionType<number>, number[]];
 	const args6: Argument[] = [
 		Fmt.arg(args5[0], Usize.Display.fmt),
 		Fmt.arg(args5[1], Option.Debug(U8.Debug).fmt),
@@ -1518,7 +1518,7 @@ function text(): undefined {
 	print(v4);
 	const extra: string = "extra";
 	let v5!: Arguments;
-	const args9: [Option<string>, Option<string>, [number, number, number], [number, number, number]] = [
+	const args9: [OptionType<string>, OptionType<string>, [number, number, number], [number, number, number]] = [
 		firstOf(["one", "two"] satisfies string[]),
 		firstOf([] satisfies string[]),
 		counted(["ab", [
@@ -1527,7 +1527,7 @@ function text(): undefined {
 			3
 		] satisfies number[]] satisfies [string, number[] | SliceMut<number>], some(extra), some(7)),
 		counted(["", [] satisfies number[]] satisfies [string, number[] | SliceMut<number>], null, null)
-	] satisfies [Option<string>, Option<string>, [number, number, number], [number, number, number]];
+	] satisfies [OptionType<string>, OptionType<string>, [number, number, number], [number, number, number]];
 	const args10: Argument[] = [
 		Fmt.arg(args9[0], Option.Debug(Str.Debug).fmt),
 		Fmt.arg(args9[1], Option.Debug(Str.Debug).fmt),

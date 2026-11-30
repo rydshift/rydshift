@@ -3,7 +3,7 @@ source: tooling/cli/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
 import { U8, U16, U32, U64, U128, Usize, IntegerCrossing, F64, Bool, Char, Str, RustString, Fmt, Formatter, Dyn, print, Io, IpAddr, Ipv4Addr, Ipv6Addr, Island, Vec, Cmp, some, ok, err, panicLiteral, unwinding, Option, Result, RangeInclusive, ref, SystemTime, Duration, TryFromCharError, Discriminant, Iter, Location, Waker, Context } from "@rydshift/mirror";
-import type { ErrorVtable, ErrorKind, IoError, Arguments, Argument, Ref, FmtError } from "@rydshift/mirror";
+import type { DynType, ErrorVtable, ErrorKind, IoError, IpAddrType, Ipv4AddrType, OptionType, ResultType, Arguments, Argument, Ref, TryFromCharErrorType, DurationType, FormatterType, FmtErrorType, RustStringType, ContextType, WakerType, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/testground/src/io_time.rs", 27, 34);
 const panicSite1 = Location.at("tooling/testground/src/io_time.rs", 29, 31);
 const panicSite2 = Location.at("tooling/testground/src/io_time.rs", 32, 43);
@@ -12,7 +12,7 @@ const panicSite4 = Location.at("tooling/testground/src/io_time.rs", 36, 42);
 const panicSite5 = Location.at("tooling/testground/src/io_time.rs", 37, 50);
 const panicSite6 = Location.at("tooling/testground/src/io_time.rs", 160, 63);
 const panicSite7 = Location.at("tooling/testground/src/io_time.rs", 182, 9);
-function dropGlue0(value: Option<Dyn<ErrorVtable>>): void {
+function dropGlue0(value: OptionType<DynType<ErrorVtable>>): void {
 	if (value !== null) {
 		Dyn.drop(value);
 	}
@@ -154,20 +154,20 @@ function streams(): undefined {
 	return;
 }
 type Root = {};
-export function fmt(self: Root, f: Formatter): Result<undefined, FmtError> {
+export function fmt(self: Root, f: FormatterType): ResultType<undefined, FmtErrorType> {
 	return Formatter.writeStr(f, "Root");
 }
-export function fmt2(self: Root, formatter: Formatter): Result<undefined, FmtError> {
+export function fmt2(self: Root, formatter: FormatterType): ResultType<undefined, FmtErrorType> {
 	return Formatter.writeStr(formatter, "root");
 }
 type Outer = {};
-export function fmt3(self: Outer, f: Formatter): Result<undefined, FmtError> {
+export function fmt3(self: Outer, f: FormatterType): ResultType<undefined, FmtErrorType> {
 	return Formatter.writeStr(f, "Outer");
 }
-export function fmt4(self: Outer, formatter: Formatter): Result<undefined, FmtError> {
+export function fmt4(self: Outer, formatter: FormatterType): ResultType<undefined, FmtErrorType> {
 	return Formatter.writeStr(formatter, "outer");
 }
-export function source(self: Outer): Option<Dyn<ErrorVtable>> {
+export function source(self: Outer): OptionType<DynType<ErrorVtable>> {
 	const vt = impl2;
 	return some({
 		data: {} satisfies Root,
@@ -188,11 +188,11 @@ export function source(self: Outer): Option<Dyn<ErrorVtable>> {
 		}
 	});
 }
-function kindFailure(): Result<undefined, ErrorKind> {
+function kindFailure(): ResultType<undefined, ErrorKind> {
 	return err("PermissionDenied");
 }
-function converted(): Result<undefined, IoError> {
-	const try_: Result<undefined, ErrorKind> = kindFailure();
+function converted(): ResultType<undefined, IoError> {
+	const try_: ResultType<undefined, ErrorKind> = kindFailure();
 	if (!try_.ok) {
 		return err({ from: (value: ErrorKind) => {
 			return Io.fromKind(value);
@@ -276,11 +276,11 @@ function errors(): undefined {
 		});
 	} }.from("plain"));
 	let v2!: Arguments;
-	const args3: [IoError, IoError, Option<RustString>] = [
+	const args3: [IoError, IoError, OptionType<RustStringType>] = [
 		other,
 		other,
 		Option.map(Io.getRef(other), pointed$[crate]_146858)
-	] satisfies [IoError, IoError, Option<RustString>];
+	] satisfies [IoError, IoError, OptionType<RustStringType>];
 	const args4: Argument[] = [
 		Fmt.arg(args3[0], Io.Debug.fmt),
 		Fmt.arg(args3[1], Io.Display.fmt),
@@ -379,9 +379,9 @@ function errors(): undefined {
 	}]);
 	print(v3);
 	let v4!: Arguments;
-	const args7: [Option<RustString>, Option<RustString>] = [Option.map(Io.getRef(custom), pointed$[crate]_146931), Option.map({ source: (value: IoError) => {
+	const args7: [OptionType<RustStringType>, OptionType<RustStringType>] = [Option.map(Io.getRef(custom), pointed$[crate]_146931), Option.map({ source: (value: IoError) => {
 		return Io.source(value);
-	} }.source(custom), pointed$[crate]_146941)] satisfies [Option<RustString>, Option<RustString>];
+	} }.source(custom), pointed$[crate]_146941)] satisfies [OptionType<RustStringType>, OptionType<RustStringType>];
 	const args8: Argument[] = [Fmt.arg(args7[0], Option.Debug(RustString.Debug).fmt), Fmt.arg(args7[1], Option.Debug(RustString.Debug).fmt)] satisfies Argument[];
 	v4 = Fmt.compose([
 		"inner ",
@@ -410,20 +410,20 @@ function errors(): undefined {
 	}]);
 	print(v4);
 	let v5!: Arguments;
-	const held: Option<Dyn<ErrorVtable>> = Io.intoInner(custom);
+	const held: OptionType<DynType<ErrorVtable>> = Io.intoInner(custom);
 	let s!: {
-		"call"(arg0: Dyn<ErrorVtable>, caller0?: Location, traitCaller?: Location): RustString;
+		"call"(arg0: DynType<ErrorVtable>, caller0?: LocationType, traitCaller?: LocationType): RustStringType;
 	}["call"];
 	let live = true;
 	{
 		let unwound2 = false;
 		try {
-			s = (error: Dyn<ErrorVtable>): RustString => {
+			s = (error: DynType<ErrorVtable>): RustStringType => {
 				{
 					let unwound = false;
 					try {
 						return RustString.toString(error, Dyn.Display as {
-							"fmt"(value: Dyn<ErrorVtable>, formatter: Formatter): unknown;
+							"fmt"(value: DynType<ErrorVtable>, formatter: FormatterType): unknown;
 						});
 					} catch (thrown) {
 						unwound = true;
@@ -455,7 +455,7 @@ function errors(): undefined {
 			}
 		}
 	}
-	const args9: [Option<RustString>] = [Option.map(held, s)] satisfies [Option<RustString>];
+	const args9: [OptionType<RustStringType>] = [Option.map(held, s)] satisfies [OptionType<RustStringType>];
 	const args10: Argument[] = [Fmt.arg(args9[0], Option.Debug(RustString.Debug).fmt)] satisfies Argument[];
 	v5 = Fmt.compose(["owned ", "\n"], args10, [{
 		arg: 0,
@@ -469,7 +469,7 @@ function errors(): undefined {
 		debugHex: null
 	}]);
 	print(v5);
-	let patternValue: Result<undefined, IoError> = converted();
+	let patternValue: ResultType<undefined, IoError> = converted();
 	let matched: boolean = false;
 	if (!matched && true && patternValue.ok) {
 		matched = true;
@@ -512,7 +512,7 @@ function errors(): undefined {
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-function version(address: IpAddr): number {
+function version(address: IpAddrType): number {
 	let matched: boolean = false;
 	if (!matched && true && address.tag === "V4" && true) {
 		matched = true;
@@ -524,8 +524,8 @@ function version(address: IpAddr): number {
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-function fourOf(address: IpAddr): Option<Ipv4Addr> {
-	let four!: Ipv4Addr;
+function fourOf(address: IpAddrType): OptionType<Ipv4AddrType> {
+	let four!: Ipv4AddrType;
 	if (true && address.tag === "V4" && (four = address[0], true)) {
 		return some(four);
 	} else {
@@ -533,16 +533,16 @@ function fourOf(address: IpAddr): Option<Ipv4Addr> {
 	}
 }
 function addresses(): undefined {
-	const variant: IpAddr = {
+	const variant: IpAddrType = {
 		tag: "V4",
 		0: Ipv4Addr.LOCALHOST
 	};
-	const four: IpAddr = variant;
-	const variant2: IpAddr = {
+	const four: IpAddrType = variant;
+	const variant2: IpAddrType = {
 		tag: "V6",
 		0: Ipv6Addr.LOCALHOST
 	};
-	const six: IpAddr = variant2;
+	const six: IpAddrType = variant2;
 	let v!: Arguments;
 	const args: [number, number] = [version({ ...four }), version({ ...six })] satisfies [number, number];
 	const args2: Argument[] = [Fmt.arg(args[0], U8.Display.fmt), Fmt.arg(args[1], U8.Display.fmt)] satisfies Argument[];
@@ -691,11 +691,11 @@ function addresses(): undefined {
 }
 function times(): undefined {
 	let v!: Arguments;
-	const args: [Duration, Duration, boolean] = [
+	const args: [DurationType, DurationType, boolean] = [
 		Duration.ZERO,
 		Duration.MAX,
 		Duration.isZero(Duration.ZERO)
-	] satisfies [Duration, Duration, boolean];
+	] satisfies [DurationType, DurationType, boolean];
 	const args2: Argument[] = [
 		Fmt.arg(args[0], Duration.Debug.fmt),
 		Fmt.arg(args[1], Duration.Debug.fmt),
@@ -742,17 +742,17 @@ function times(): undefined {
 		}
 	]);
 	print(v);
-	const parts: Duration[] = [
+	const parts: DurationType[] = [
 		Duration.fromMillis(1500n),
 		Duration.fromSecs(2n),
 		Duration.fromMicros(250n)
-	] satisfies Duration[];
-	const total: Duration = Duration.sum(Vec.iter(parts));
-	const owned: Duration = Duration.sum(Vec.intoIter<Duration>(parts.map((element: Duration): Duration => {
+	] satisfies DurationType[];
+	const total: DurationType = Duration.sum(Vec.iter(parts));
+	const owned: DurationType = Duration.sum(Vec.intoIter<DurationType>(parts.map((element: DurationType): DurationType => {
 		return element;
 	})));
 	let v2!: Arguments;
-	const args3: [Duration, Duration] = [total, owned] satisfies [Duration, Duration];
+	const args3: [DurationType, DurationType] = [total, owned] satisfies [DurationType, DurationType];
 	const args4: Argument[] = [Fmt.arg(args3[0], Duration.Debug.fmt), Fmt.arg(args3[1], Duration.Debug.fmt)] satisfies Argument[];
 	v2 = Fmt.compose([
 		"",
@@ -781,9 +781,9 @@ function times(): undefined {
 	}]);
 	print(v2);
 	let v3!: Arguments;
-	const args5: [Option<bigint>] = [Result.ok(Result.map(SystemTime.durationSince(SystemTime.UNIX_EPOCH, SystemTime.UNIX_EPOCH), (elapsed: Duration): bigint => {
+	const args5: [OptionType<bigint>] = [Result.ok(Result.map(SystemTime.durationSince(SystemTime.UNIX_EPOCH, SystemTime.UNIX_EPOCH), (elapsed: DurationType): bigint => {
 		return Duration.asSecs(elapsed);
-	}))] satisfies [Option<bigint>];
+	}))] satisfies [OptionType<bigint>];
 	const args6: Argument[] = [Fmt.arg(args5[0], Option.Debug(U64.Debug).fmt)] satisfies Argument[];
 	v3 = Fmt.compose(["", "\n"], args6, [{
 		arg: 0,
@@ -813,7 +813,7 @@ function times(): undefined {
 	}]);
 	print(v4);
 	let v5!: Arguments;
-	const args9: [Duration, Duration] = [Duration.Add.add(total, Duration.fromSecs(1n)), Duration.Mul.mul(total, 2)] satisfies [Duration, Duration];
+	const args9: [DurationType, DurationType] = [Duration.Add.add(total, Duration.fromSecs(1n)), Duration.Mul.mul(total, 2)] satisfies [DurationType, DurationType];
 	const args10: Argument[] = [Fmt.arg(args9[0], Duration.Debug.fmt), Fmt.arg(args9[1], Duration.Debug.fmt)] satisfies Argument[];
 	v5 = Fmt.compose([
 		"",
@@ -842,7 +842,7 @@ function times(): undefined {
 	}]);
 	print(v5);
 	let v6!: Arguments;
-	const args11: [Duration, Duration] = [Duration.Sub.sub(total, Duration.fromMillis(500n)), Duration.Div.div(total, 4, panicSite6)] satisfies [Duration, Duration];
+	const args11: [DurationType, DurationType] = [Duration.Sub.sub(total, Duration.fromMillis(500n)), Duration.Div.div(total, 4, panicSite6)] satisfies [DurationType, DurationType];
 	const args12: Argument[] = [Fmt.arg(args11[0], Duration.Debug.fmt), Fmt.arg(args11[1], Duration.Debug.fmt)] satisfies Argument[];
 	v6 = Fmt.compose([
 		"",
@@ -870,33 +870,33 @@ function times(): undefined {
 		debugHex: null
 	}]);
 	print(v6);
-	let running: Duration = Duration.fromSecs(1n);
-	const target: Ref<Duration> = ref(() => {
+	let running: DurationType = Duration.fromSecs(1n);
+	const target: Ref<DurationType> = ref(() => {
 		return running;
-	}, (value: Duration) => {
+	}, (value: DurationType) => {
 		running = value;
 	});
 	target.v = Duration.Add.add(target.v, Duration.fromMillis(250n));
-	const target2: Ref<Duration> = ref(() => {
+	const target2: Ref<DurationType> = ref(() => {
 		return running;
-	}, (value2: Duration) => {
+	}, (value2: DurationType) => {
 		running = value2;
 	});
 	target2.v = Duration.Sub.sub(target2.v, Duration.fromMillis(50n));
-	const target3: Ref<Duration> = ref(() => {
+	const target3: Ref<DurationType> = ref(() => {
 		return running;
-	}, (value3: Duration) => {
+	}, (value3: DurationType) => {
 		running = value3;
 	});
 	target3.v = Duration.Mul.mul(target3.v, 3);
-	const target4: Ref<Duration> = ref(() => {
+	const target4: Ref<DurationType> = ref(() => {
 		return running;
-	}, (value4: Duration) => {
+	}, (value4: DurationType) => {
 		running = value4;
 	});
 	target4.v = Duration.Div.div(target4.v, 2);
 	let v7!: Arguments;
-	const args13: [boolean, Duration] = [Cmp.gt(Duration.PartialOrd, running, total), running] satisfies [boolean, Duration];
+	const args13: [boolean, DurationType] = [Cmp.gt(Duration.PartialOrd, running, total), running] satisfies [boolean, DurationType];
 	const args14: Argument[] = [Fmt.arg(args13[1], Duration.Debug.fmt), Fmt.arg(args13[0], Bool.Display.fmt)] satisfies Argument[];
 	v7 = Fmt.compose([
 		"",
@@ -927,15 +927,15 @@ function times(): undefined {
 	return;
 }
 function durations(): undefined {
-	const second: Duration = Duration.fromSecs(1n);
-	const half: Duration = Duration.fromMillis(500n);
-	const tiny: Duration = Duration.fromNanos(1n);
+	const second: DurationType = Duration.fromSecs(1n);
+	const half: DurationType = Duration.fromMillis(500n);
+	const tiny: DurationType = Duration.fromNanos(1n);
 	let v!: Arguments;
-	const args: [Duration, Duration, Duration] = [
+	const args: [DurationType, DurationType, DurationType] = [
 		Duration.Add.add(second, half),
 		Duration.Sub.sub(second, half),
 		Duration.Add.add(second, tiny)
-	] satisfies [Duration, Duration, Duration];
+	] satisfies [DurationType, DurationType, DurationType];
 	const args2: Argument[] = [
 		Fmt.arg(args[0], Duration.Debug.fmt),
 		Fmt.arg(args[1], Duration.Debug.fmt),
@@ -983,11 +983,11 @@ function durations(): undefined {
 	]);
 	print(v);
 	let v2!: Arguments;
-	const args3: [Duration, Duration, Duration] = [
+	const args3: [DurationType, DurationType, DurationType] = [
 		Duration.Mul.mul(half, 3),
 		Duration.Div.div(second, 4, panicSite7),
 		Duration.fromMicros(1500n)
-	] satisfies [Duration, Duration, Duration];
+	] satisfies [DurationType, DurationType, DurationType];
 	const args4: Argument[] = [
 		Fmt.arg(args3[0], Duration.Debug.fmt),
 		Fmt.arg(args3[1], Duration.Debug.fmt),
@@ -1035,7 +1035,7 @@ function durations(): undefined {
 	]);
 	print(v2);
 	let v3!: Arguments;
-	const args5: [Option<Duration>, Option<Duration>] = [Duration.checkedSub(half, second), Duration.checkedSub(second, half)] satisfies [Option<Duration>, Option<Duration>];
+	const args5: [OptionType<DurationType>, OptionType<DurationType>] = [Duration.checkedSub(half, second), Duration.checkedSub(second, half)] satisfies [OptionType<DurationType>, OptionType<DurationType>];
 	const args6: Argument[] = [Fmt.arg(args5[0], Option.Debug(Duration.Debug).fmt), Fmt.arg(args5[1], Option.Debug(Duration.Debug).fmt)] satisfies Argument[];
 	v3 = Fmt.compose([
 		"",
@@ -1064,7 +1064,7 @@ function durations(): undefined {
 	}]);
 	print(v3);
 	let v4!: Arguments;
-	const args7: [Duration, Option<Duration>] = [Duration.saturatingSub(half, second), Duration.checkedAdd(Duration.MAX, tiny)] satisfies [Duration, Option<Duration>];
+	const args7: [DurationType, OptionType<DurationType>] = [Duration.saturatingSub(half, second), Duration.checkedAdd(Duration.MAX, tiny)] satisfies [DurationType, OptionType<DurationType>];
 	const args8: Argument[] = [Fmt.arg(args7[0], Duration.Debug.fmt), Fmt.arg(args7[1], Option.Debug(Duration.Debug).fmt)] satisfies Argument[];
 	v4 = Fmt.compose([
 		"",
@@ -1188,11 +1188,11 @@ function durations(): undefined {
 	}]);
 	print(v6);
 	let v7!: Arguments;
-	const args13: [Duration, Duration, Duration] = [
+	const args13: [DurationType, DurationType, DurationType] = [
 		Duration.fromSecsF64(2.25),
 		Duration.ZERO,
 		Duration.fromSecs(3725n)
-	] satisfies [Duration, Duration, Duration];
+	] satisfies [DurationType, DurationType, DurationType];
 	const args14: Argument[] = [
 		Fmt.arg(args13[0], Duration.Debug.fmt),
 		Fmt.arg(args13[1], Duration.Debug.fmt),
@@ -1240,11 +1240,11 @@ function durations(): undefined {
 	]);
 	print(v7);
 	let v8!: Arguments;
-	const args15: [Duration, Duration, Duration] = [
+	const args15: [DurationType, DurationType, DurationType] = [
 		Duration.Add.add(half, tiny),
 		Duration.fromNanos(1234567n),
 		half
-	] satisfies [Duration, Duration, Duration];
+	] satisfies [DurationType, DurationType, DurationType];
 	const args16: Argument[] = [
 		Fmt.arg(args15[0], Duration.Debug.fmt),
 		Fmt.arg(args15[1], Duration.Debug.fmt),
@@ -1323,22 +1323,22 @@ function durations(): undefined {
 		debugHex: null
 	}]);
 	print(v9);
-	let total: Duration = Duration.ZERO;
+	let total: DurationType = Duration.ZERO;
 	loop: for (const item of [
 		half,
 		half,
 		tiny
-	] satisfies Duration[]) {
-		const step: Duration = item;
-		const target: Ref<Duration> = ref(() => {
+	] satisfies DurationType[]) {
+		const step: DurationType = item;
+		const target: Ref<DurationType> = ref(() => {
 			return total;
-		}, (value: Duration) => {
+		}, (value: DurationType) => {
 			total = value;
 		});
 		target.v = Duration.Add.add(target.v, step);
 	}
 	let v10!: Arguments;
-	const args19: [boolean, Duration] = [Duration.isZero(total), total] satisfies [boolean, Duration];
+	const args19: [boolean, DurationType] = [Duration.isZero(total), total] satisfies [boolean, DurationType];
 	const args20: Argument[] = [Fmt.arg(args19[1], Duration.Debug.fmt), Fmt.arg(args19[0], Bool.Display.fmt)] satisfies Argument[];
 	v10 = Fmt.compose([
 		"",
@@ -1373,14 +1373,14 @@ export function panicCaseSubtractionOverflow(): undefined {
 	return;
 }
 function shown<T>(value: T, dictionary1: {
-	"fmt"(value: T, formatter: Formatter): unknown;
+	"fmt"(value: T, formatter: FormatterType): unknown;
 } & {
 	readonly trustedRandomAccess?: boolean | undefined;
-}, drop0?: (value: T) => void): RustString {
+}, drop0?: (value: T) => void): RustStringType {
 	{
 		let unwound = false;
 		try {
-			let v!: RustString;
+			let v!: RustStringType;
 			let v2!: Arguments;
 			const args: [T] = [value] satisfies [T];
 			const args2: Argument[] = [Fmt.arg(args[0], dictionary1.fmt)] satisfies Argument[];
@@ -1422,10 +1422,10 @@ function pointer(text: string): boolean {
 	});
 }
 function wakers(): undefined {
-	const waker: Waker = Waker.noop();
-	let v!: RustString;
+	const waker: WakerType = Waker.noop();
+	let v!: RustStringType;
 	let v2!: Arguments;
-	const args: [Waker] = [waker] satisfies [Waker];
+	const args: [WakerType] = [waker] satisfies [WakerType];
 	const args2: Argument[] = [Fmt.arg(args[0], Waker.Debug.fmt)] satisfies Argument[];
 	v2 = Fmt.compose(["", ""], args2, [{
 		arg: 0,
@@ -1439,8 +1439,8 @@ function wakers(): undefined {
 		debugHex: null
 	}]);
 	v = RustString.format(v2);
-	const text: RustString = v;
-	let patternValue: Option<[string, string]> = Str.splitOnce(text.text, ", vtable: ");
+	const text: RustStringType = v;
+	let patternValue: OptionType<[string, string]> = Str.splitOnce(text.text, ", vtable: ");
 	let matched: boolean = false;
 	let data!: string;
 	let rest!: string;
@@ -1480,7 +1480,7 @@ function wakers(): undefined {
 	if (!matched && true && patternValue === null) {
 		matched = true;
 		let v5!: Arguments;
-		const args7: [RustString] = [text] satisfies [RustString];
+		const args7: [RustStringType] = [text] satisfies [RustStringType];
 		const args8: Argument[] = [Fmt.arg(args7[0], RustString.Display.fmt)] satisfies Argument[];
 		v5 = Fmt.compose(["no vtable in ", "\n"], args8, [{
 			arg: 0,
@@ -1498,9 +1498,9 @@ function wakers(): undefined {
 	if (!matched) {
 		panicLiteral("internal error: entered unreachable code: no match arm matched");
 	}
-	let v6!: RustString;
+	let v6!: RustStringType;
 	let v7!: Arguments;
-	const args9: [Waker] = [waker] satisfies [Waker];
+	const args9: [WakerType] = [waker] satisfies [WakerType];
 	const args10: Argument[] = [Fmt.arg(args9[0], Waker.Debug.fmt)] satisfies Argument[];
 	v7 = Fmt.compose(["", ""], args10, [{
 		arg: 0,
@@ -1514,10 +1514,10 @@ function wakers(): undefined {
 		debugHex: null
 	}]);
 	v6 = RustString.format(v7);
-	const pretty: RustString = v6;
+	const pretty: RustStringType = v6;
 	loop: for (const item of Str.lines(pretty.text)) {
 		const line: string = item;
-		let patternValue2: Option<string> = Str.stripPrefix(Str.trim(line), "vtable: ");
+		let patternValue2: OptionType<string> = Str.stripPrefix(Str.trim(line), "vtable: ");
 		let matched2: boolean = false;
 		let vtable!: string;
 		if (!matched2 && true && patternValue2 !== null && (vtable = patternValue2, true)) {
@@ -1574,9 +1574,9 @@ function wakers(): undefined {
 			panicLiteral("internal error: entered unreachable code: no match arm matched");
 		}
 	}
-	let v10!: RustString;
+	let v10!: RustStringType;
 	let v11!: Arguments;
-	const args15: [Waker] = [waker] satisfies [Waker];
+	const args15: [WakerType] = [waker] satisfies [WakerType];
 	const args16: Argument[] = [Fmt.arg(args15[0], Waker.Debug.fmt)] satisfies Argument[];
 	v11 = Fmt.compose(["", ""], args16, [{
 		arg: 0,
@@ -1590,7 +1590,7 @@ function wakers(): undefined {
 		debugHex: null
 	}]);
 	v10 = RustString.format(v11);
-	const padded: RustString = v10;
+	const padded: RustStringType = v10;
 	let v12!: Arguments;
 	const args17: [boolean] = [Str.startsWith(padded.text, "Waker { data:      0x0, vtable: ")] satisfies [boolean];
 	const args18: Argument[] = [Fmt.arg(args17[0], Bool.Display.fmt)] satisfies Argument[];
@@ -1610,7 +1610,7 @@ function wakers(): undefined {
 	const args19: [boolean] = [{
 		...RustString.PartialEq,
 		isEq: true
-	}.eq(shown<Waker>(Waker.Clone.clone(waker), Waker.Debug), text)] satisfies [boolean];
+	}.eq(shown<WakerType>(Waker.Clone.clone(waker), Waker.Debug), text)] satisfies [boolean];
 	const args20: Argument[] = [Fmt.arg(args19[0], Bool.Display.fmt)] satisfies Argument[];
 	v13 = Fmt.compose(["", "\n"], args20, [{
 		arg: 0,
@@ -1624,11 +1624,11 @@ function wakers(): undefined {
 		debugHex: null
 	}]);
 	print(v13);
-	const context: Context = Context.fromWaker(waker);
+	const context: ContextType = Context.fromWaker(waker);
 	let v14!: Arguments;
-	let v15!: RustString;
+	let v15!: RustStringType;
 	let v16!: Arguments;
-	const args21: [Context] = [context] satisfies [Context];
+	const args21: [ContextType] = [context] satisfies [ContextType];
 	const args22: Argument[] = [Fmt.arg(args21[0], Context.Debug.fmt)] satisfies Argument[];
 	v16 = Fmt.compose(["", ""], args22, [{
 		arg: 0,
@@ -1642,10 +1642,10 @@ function wakers(): undefined {
 		debugHex: null
 	}]);
 	v15 = RustString.format(v16);
-	const s: RustString = v15;
-	let v17!: RustString;
+	const s: RustStringType = v15;
+	let v17!: RustStringType;
 	let v18!: Arguments;
-	const args23: [RustString] = [text] satisfies [RustString];
+	const args23: [RustStringType] = [text] satisfies [RustStringType];
 	const args24: Argument[] = [Fmt.arg(args23[0], RustString.Display.fmt)] satisfies Argument[];
 	v18 = Fmt.compose(["Context { waker: ", " }"], args24, [{
 		arg: 0,
@@ -1680,7 +1680,7 @@ function wakers(): undefined {
 }
 function charConversions(): undefined {
 	let v!: Arguments;
-	const args: [Result<number, TryFromCharError>] = [Char.tryIntoInteger(U8.tryCast("A", "char"))] satisfies [Result<number, TryFromCharError>];
+	const args: [ResultType<number, TryFromCharErrorType>] = [Char.tryIntoInteger(U8.tryCast("A", "char"))] satisfies [ResultType<number, TryFromCharErrorType>];
 	const args2: Argument[] = [Fmt.arg(args[0], Result.Debug(U8.Debug, TryFromCharError.Debug).fmt)] satisfies Argument[];
 	v = Fmt.compose(["", "\n"], args2, [{
 		arg: 0,
@@ -1695,7 +1695,7 @@ function charConversions(): undefined {
 	}]);
 	print(v);
 	let v2!: Arguments;
-	const args3: [Result<number, TryFromCharError>] = [Char.tryIntoInteger(U8.tryCast("€", "char"))] satisfies [Result<number, TryFromCharError>];
+	const args3: [ResultType<number, TryFromCharErrorType>] = [Char.tryIntoInteger(U8.tryCast("€", "char"))] satisfies [ResultType<number, TryFromCharErrorType>];
 	const args4: Argument[] = [Fmt.arg(args3[0], Result.Debug(U8.Debug, TryFromCharError.Debug).fmt)] satisfies Argument[];
 	v2 = Fmt.compose(["", "\n"], args4, [{
 		arg: 0,
@@ -1710,7 +1710,7 @@ function charConversions(): undefined {
 	}]);
 	print(v2);
 	let v3!: Arguments;
-	const args5: [Result<number, TryFromCharError>] = [Char.tryIntoInteger(U16.tryCast("⚧", "char"))] satisfies [Result<number, TryFromCharError>];
+	const args5: [ResultType<number, TryFromCharErrorType>] = [Char.tryIntoInteger(U16.tryCast("⚧", "char"))] satisfies [ResultType<number, TryFromCharErrorType>];
 	const args6: Argument[] = [Fmt.arg(args5[0], Result.Debug(U16.Debug, TryFromCharError.Debug).fmt)] satisfies Argument[];
 	v3 = Fmt.compose(["", "\n"], args6, [{
 		arg: 0,
@@ -1725,7 +1725,7 @@ function charConversions(): undefined {
 	}]);
 	print(v3);
 	let v4!: Arguments;
-	const args7: [Result<number, TryFromCharError>] = [Char.tryIntoInteger(U16.tryCast("🥷", "char"))] satisfies [Result<number, TryFromCharError>];
+	const args7: [ResultType<number, TryFromCharErrorType>] = [Char.tryIntoInteger(U16.tryCast("🥷", "char"))] satisfies [ResultType<number, TryFromCharErrorType>];
 	const args8: Argument[] = [Fmt.arg(args7[0], Result.Debug(U16.Debug, TryFromCharError.Debug).fmt)] satisfies Argument[];
 	v4 = Fmt.compose(["", "\n"], args8, [{
 		arg: 0,
@@ -1740,7 +1740,7 @@ function charConversions(): undefined {
 	}]);
 	print(v4);
 	let v5!: Arguments;
-	const args9: [Result<number | bigint, TryFromCharError>] = [Char.tryIntoInteger(Usize.tryCast("􏿿", "char"))] satisfies [Result<number | bigint, TryFromCharError>];
+	const args9: [ResultType<number | bigint, TryFromCharErrorType>] = [Char.tryIntoInteger(Usize.tryCast("􏿿", "char"))] satisfies [ResultType<number | bigint, TryFromCharErrorType>];
 	const args10: Argument[] = [Fmt.arg(args9[0], Result.Debug(Usize.Debug, TryFromCharError.Debug).fmt)] satisfies Argument[];
 	v5 = Fmt.compose(["", "\n"], args10, [{
 		arg: 0,
@@ -1766,22 +1766,22 @@ export function main(): undefined {
 	charConversions();
 	return;
 }
-export const impl0 = { fmt: (arg0: Root, arg1: Formatter) => {
+export const impl0 = { fmt: (arg0: Root, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt(arg0, arg1);
 } };
-export const impl1 = { fmt: (arg0: Root, arg1: Formatter) => {
+export const impl1 = { fmt: (arg0: Root, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt2(arg0, arg1);
 } };
-export const impl2 = { source: (value: Root) => {
+export const impl2 = { source: (value: Root): null => {
 	return null;
 } };
-export const impl3 = { fmt: (arg0: Outer, arg1: Formatter) => {
+export const impl3 = { fmt: (arg0: Outer, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt3(arg0, arg1);
 } };
-export const impl4 = { fmt: (arg0: Outer, arg1: Formatter) => {
+export const impl4 = { fmt: (arg0: Outer, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt4(arg0, arg1);
 } };
-export const impl5 = { source: (arg0: Outer) => {
+export const impl5 = { source: (arg0: Outer): OptionType<DynType<ErrorVtable>> => {
 	return source(arg0);
 } };
 Dyn.textErrorLayout({
@@ -1800,10 +1800,10 @@ Dyn.textErrorLayout({
 	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 });
 const pointed$[crate]_146858: {
-	"call"(arg0: Dyn<ErrorVtable>, caller0?: Location, traitCaller?: Location): RustString;
-}["call"] = (argument0_: Dyn<ErrorVtable>): RustString => {
+	"call"(arg0: DynType<ErrorVtable>, caller0?: LocationType, traitCaller?: LocationType): RustStringType;
+}["call"] = (argument0_: DynType<ErrorVtable>): RustStringType => {
 	return RustString.toString(argument0_, Dyn.Display as {
-		"fmt"(value: Dyn<ErrorVtable>, formatter: Formatter): unknown;
+		"fmt"(value: DynType<ErrorVtable>, formatter: FormatterType): unknown;
 	});
 };
 Island.registerValue("[crate]:146858", pointed$[crate]_146858);
@@ -1831,18 +1831,18 @@ Island.registerObject("[crate]:146894", Island.of<Outer>({
 	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 });
 const pointed$[crate]_146931: {
-	"call"(arg0: Dyn<ErrorVtable>, caller0?: Location, traitCaller?: Location): RustString;
-}["call"] = (argument0_2: Dyn<ErrorVtable>): RustString => {
+	"call"(arg0: DynType<ErrorVtable>, caller0?: LocationType, traitCaller?: LocationType): RustStringType;
+}["call"] = (argument0_2: DynType<ErrorVtable>): RustStringType => {
 	return RustString.toString(argument0_2, Dyn.Display as {
-		"fmt"(value: Dyn<ErrorVtable>, formatter: Formatter): unknown;
+		"fmt"(value: DynType<ErrorVtable>, formatter: FormatterType): unknown;
 	});
 };
 Island.registerValue("[crate]:146931", pointed$[crate]_146931);
 const pointed$[crate]_146941: {
-	"call"(arg0: Dyn<ErrorVtable>, caller0?: Location, traitCaller?: Location): RustString;
-}["call"] = (argument0_3: Dyn<ErrorVtable>): RustString => {
+	"call"(arg0: DynType<ErrorVtable>, caller0?: LocationType, traitCaller?: LocationType): RustStringType;
+}["call"] = (argument0_3: DynType<ErrorVtable>): RustStringType => {
 	return RustString.toString(argument0_3, Dyn.Display as {
-		"fmt"(value: Dyn<ErrorVtable>, formatter: Formatter): unknown;
+		"fmt"(value: DynType<ErrorVtable>, formatter: FormatterType): unknown;
 	});
 };
 Island.registerValue("[crate]:146941", pointed$[crate]_146941);

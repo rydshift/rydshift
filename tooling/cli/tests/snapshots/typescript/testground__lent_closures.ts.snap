@@ -3,7 +3,7 @@ source: tooling/cli/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
 import { U8, Usize, IntegerCrossing, Bool, RustString, Fmt, Closure, print, Island, Vec, some, panicArguments, unwinding, Option, Tuple, Range, Discriminant, HashMap, HashSet, BTreeMap, BTreeSet, VecDeque, BinaryHeap, Iter, Location, DefaultHasher, RandomState, BuildHasherDefault } from "@rydshift/mirror";
-import type { Arguments, Argument, OrderingType, SliceMut, Entry, BTreeEntry, Hasher, ArrayIter, MapIter, Remade } from "@rydshift/mirror";
+import type { OptionType, Arguments, Argument, OrderingType, SliceMut, HashMapType, HashSetType, BTreeMapType, BTreeSetType, VecDequeType, BinaryHeapType, EntryType, BTreeEntryType, HasherType, RandomStateType, BuildHasherDefaultType, ArrayIter, MapIter, Remade, LocationType } from "@rydshift/mirror";
 import { impl0 as impl0_2, drop as drop_3, drop_4, ticks } from "./kit.ts";
 import type { Loud, Tick } from "./kit.ts";
 const panicSite0 = Location.at("tooling/testground/src/lent_closures.rs", 63, 67);
@@ -37,7 +37,7 @@ function dropGlue0(value: Tick): void {
 function dropGlue1(value: Key): void {
 	drop(value);
 }
-function dropGlue2(value: Option<Tick>): void {
+function dropGlue2(value: OptionType<Tick>): void {
 	if (value !== null) {
 		dropGlue0(value);
 	}
@@ -50,12 +50,12 @@ function dropGlue3(value: Tick[]): void {
 function dropGlue4(value: Tagged): void {
 	drop_2(value);
 }
-function dropGlue5(value: BTreeSet<Tagged>): void {
+function dropGlue5(value: BTreeSetType<Tagged>): void {
 	Vec.dropEach(BTreeSet.dropOrder(value), (element) => {
 		dropGlue4(element);
 	});
 }
-function dropGlue6(value: HashSet<Tagged, RandomState>): void {
+function dropGlue6(value: HashSetType<Tagged, RandomStateType>): void {
 	for (const entry of value) {
 		dropGlue4(entry);
 	}
@@ -63,27 +63,27 @@ function dropGlue6(value: HashSet<Tagged, RandomState>): void {
 function dropGlue7(value: Loud): void {
 	drop_3(value);
 }
-function dropGlue8(value: VecDeque<Tick>): void {
+function dropGlue8(value: VecDequeType<Tick>): void {
 	Vec.dropEach(value, (element) => {
 		dropGlue0(element);
 	});
 }
-function dropGlue9(value: BTreeMap<number, Tick>): void {
+function dropGlue9(value: BTreeMapType<number, Tick>): void {
 	Vec.dropEach(BTreeMap.dropOrder(value), (entry) => {
 		dropGlue0(entry[1]);
 	});
 }
-function dropGlue10(value: HashMap<number, Tick, RandomState>): void {
+function dropGlue10(value: HashMapType<number, Tick, RandomStateType>): void {
 	for (const entry of value) {
 		dropGlue0(entry[1]);
 	}
 }
-function dropGlue11(value: HashSet<Tagged, BuildHasherDefault>): void {
+function dropGlue11(value: HashSetType<Tagged, BuildHasherDefaultType>): void {
 	for (const entry of value) {
 		dropGlue4(entry);
 	}
 }
-function dropGlue12(value: BinaryHeap<Tagged>): void {
+function dropGlue12(value: BinaryHeapType<Tagged>): void {
 	Vec.dropEach(value, (element) => {
 		dropGlue4(element);
 	});
@@ -97,7 +97,7 @@ export function eq(self: Key, other: Key): boolean {
 export function assertFieldsAreEq(self: Key): undefined {
 	return;
 }
-export function partialCmp(self: Key, other: Key): Option<OrderingType> {
+export function partialCmp(self: Key, other: Key): OptionType<OrderingType> {
 	return some(cmp(self, other));
 }
 export function cmp(self: Key, other: Key): OrderingType {
@@ -128,13 +128,13 @@ type Tagged = {
 export function eq2(self: Tagged, other: Tagged): boolean {
 	return self[0] === other[0];
 }
-export function partialCmp2(self: Tagged, other: Tagged): Option<OrderingType> {
+export function partialCmp2(self: Tagged, other: Tagged): OptionType<OrderingType> {
 	return some(cmp2(self, other));
 }
 export function cmp2(self: Tagged, other: Tagged): OrderingType {
 	return U8.Ord.cmp(self[0], other[0]);
 }
-export function hash<H>(self: Tagged, state: Hasher, drop0?: (value: Hasher) => void): undefined {
+export function hash<H>(self: Tagged, state: HasherType, drop0?: (value: HasherType) => void): undefined {
 	U8.Hash.hash(self[0], state);
 	return;
 }
@@ -176,7 +176,7 @@ function tagged(pairs: [number, number][] | SliceMut<[number, number]>): MapIter
 export function main(): undefined {
 	const held: ArrayIter<Tick> = Vec.intoIter<Tick>(ticks(Range.new<number>(10, 14)), dropGlue0);
 	let s!: {
-		"call"(arg0: Tick, caller0?: Location, traitCaller?: Location): Key;
+		"call"(arg0: Tick, caller0?: LocationType, traitCaller?: LocationType): Key;
 	}["call"];
 	let live = true;
 	{
@@ -202,15 +202,15 @@ export function main(): undefined {
 			}
 		}
 	}
-	const largest: Option<Tick> = Iter.maxByKey(held, s, impl4, impl3, dropGlue0, dropGlue1);
+	const largest: OptionType<Tick> = Iter.maxByKey(held, s, impl4, impl3, dropGlue0, dropGlue1);
 	let live2 = true;
 	{
 		let unwound7 = false;
 		try {
 			let v!: Arguments;
-			const args: [Option<number>] = [Option.map(Option.asRef(largest), (tick2: Tick): number => {
+			const args: [OptionType<number>] = [Option.map(Option.asRef(largest), (tick2: Tick): number => {
 				return tick2[0];
-			})] satisfies [Option<number>];
+			})] satisfies [OptionType<number>];
 			const args2: Argument[] = [Fmt.arg(args[0], Option.Debug(U8.Debug).fmt)] satisfies Argument[];
 			v = Fmt.compose(["largest ", "\n"], args2, [{
 				arg: 0,
@@ -228,7 +228,7 @@ export function main(): undefined {
 			dropGlue2(largest);
 			const held2: ArrayIter<Tick> = Vec.intoIter<Tick>(ticks(Range.new<number>(20, 24)), dropGlue0);
 			let s2!: {
-				"call"(arg0: Tick, caller0?: Location, traitCaller?: Location): Key;
+				"call"(arg0: Tick, caller0?: LocationType, traitCaller?: LocationType): Key;
 			}["call"];
 			let live3 = true;
 			{
@@ -254,15 +254,15 @@ export function main(): undefined {
 					}
 				}
 			}
-			const smallest: Option<Tick> = Iter.minByKey(held2, s2, impl4, impl3, dropGlue0, dropGlue1);
+			const smallest: OptionType<Tick> = Iter.minByKey(held2, s2, impl4, impl3, dropGlue0, dropGlue1);
 			let live4 = true;
 			{
 				let unwound6 = false;
 				try {
 					let v2!: Arguments;
-					const args3: [Option<number>] = [Option.map(Option.asRef(smallest), (tick4: Tick): number => {
+					const args3: [OptionType<number>] = [Option.map(Option.asRef(smallest), (tick4: Tick): number => {
 						return tick4[0];
-					})] satisfies [Option<number>];
+					})] satisfies [OptionType<number>];
 					const args4: Argument[] = [Fmt.arg(args3[0], Option.Debug(U8.Debug).fmt)] satisfies Argument[];
 					v2 = Fmt.compose(["smallest ", "\n"], args4, [{
 						arg: 0,
@@ -306,7 +306,7 @@ export function main(): undefined {
 							print(v3);
 							live5 = false;
 							dropGlue3(values);
-							const ordered: BTreeSet<Tagged> = Iter.collectBTreeSet(tagged([
+							const ordered: BTreeSetType<Tagged> = Iter.collectBTreeSet(tagged([
 								[1, 50] satisfies [number, number],
 								[2, 51] satisfies [number, number],
 								[1, 52] satisfies [number, number]
@@ -343,7 +343,7 @@ export function main(): undefined {
 									print(v4);
 									live6 = false;
 									dropGlue5(ordered);
-									const hashed: HashSet<Tagged, RandomState> = Iter.collectHashSet(tagged([[1, 60] satisfies [number, number], [1, 61] satisfies [number, number]] satisfies [number, number][]), impl10, {
+									const hashed: HashSetType<Tagged, RandomStateType> = Iter.collectHashSet(tagged([[1, 60] satisfies [number, number], [1, 61] satisfies [number, number]] satisfies [number, number][]), impl10, {
 										...impl6,
 										isEq: true
 									}, RandomState.Default, RandomState.BuildHasher, {
@@ -466,7 +466,7 @@ export function panicCaseVecRetain(): undefined {
 		try {
 			const s: Tick[] = values;
 			let v!: Remade<{
-				"call"(arg0: Tick, caller0?: Location, traitCaller?: Location): boolean;
+				"call"(arg0: Tick, caller0?: LocationType, traitCaller?: LocationType): boolean;
 			}["call"]>;
 			const capture: Loud = { 0: "retain closure" } satisfies Loud;
 			let live = true;
@@ -475,7 +475,7 @@ export function panicCaseVecRetain(): undefined {
 				try {
 					live = false;
 					const make = (capture2: Loud): Remade<{
-						"call"(arg0: Tick, caller0?: Location, traitCaller?: Location): boolean;
+						"call"(arg0: Tick, caller0?: LocationType, traitCaller?: LocationType): boolean;
 					}["call"]> => {
 						let owned = true;
 						return Closure.remade(Closure.owning((tick: Tick): boolean => {
@@ -502,7 +502,7 @@ export function panicCaseVecRetain(): undefined {
 								dropGlue7(capture2);
 							}
 						}), (): Remade<{
-							"call"(arg0: Tick, caller0?: Location, traitCaller?: Location): boolean;
+							"call"(arg0: Tick, caller0?: LocationType, traitCaller?: LocationType): boolean;
 						}["call"]> => {
 							const made: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue7], Location.stdAt(stdSite0)).clone([capture2]);
 							return make(made[0]);
@@ -526,7 +526,7 @@ export function panicCaseVecRetain(): undefined {
 				}
 			}
 			const closure: Remade<{
-				"call"(arg0: Tick, caller0?: Location, traitCaller?: Location): boolean;
+				"call"(arg0: Tick, caller0?: LocationType, traitCaller?: LocationType): boolean;
 			}["call"]> = v;
 			let v3!: undefined;
 			{
@@ -566,7 +566,7 @@ export function panicCaseVecRetainMut(): undefined {
 		try {
 			const s: Tick[] = values;
 			let v!: Remade<{
-				"call"(arg0: Tick, caller0?: Location, traitCaller?: Location): boolean;
+				"call"(arg0: Tick, caller0?: LocationType, traitCaller?: LocationType): boolean;
 			}["call"]>;
 			const capture: Loud = { 0: "retain mut closure" } satisfies Loud;
 			let live = true;
@@ -575,7 +575,7 @@ export function panicCaseVecRetainMut(): undefined {
 				try {
 					live = false;
 					const make = (capture2: Loud): Remade<{
-						"call"(arg0: Tick, caller0?: Location, traitCaller?: Location): boolean;
+						"call"(arg0: Tick, caller0?: LocationType, traitCaller?: LocationType): boolean;
 					}["call"]> => {
 						let owned = true;
 						return Closure.remade(Closure.owning((tick: Tick): boolean => {
@@ -602,7 +602,7 @@ export function panicCaseVecRetainMut(): undefined {
 								dropGlue7(capture2);
 							}
 						}), (): Remade<{
-							"call"(arg0: Tick, caller0?: Location, traitCaller?: Location): boolean;
+							"call"(arg0: Tick, caller0?: LocationType, traitCaller?: LocationType): boolean;
 						}["call"]> => {
 							const made: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue7], Location.stdAt(stdSite0)).clone([capture2]);
 							return make(made[0]);
@@ -626,7 +626,7 @@ export function panicCaseVecRetainMut(): undefined {
 				}
 			}
 			const closure: Remade<{
-				"call"(arg0: Tick, caller0?: Location, traitCaller?: Location): boolean;
+				"call"(arg0: Tick, caller0?: LocationType, traitCaller?: LocationType): boolean;
 			}["call"]> = v;
 			let v3!: undefined;
 			{
@@ -788,7 +788,7 @@ export function panicCaseVecDedupBy(): undefined {
 		try {
 			const s11: Tick[] = values;
 			let v!: Remade<{
-				"call"(arg0: Tick, arg1: Tick, caller0?: Location, traitCaller?: Location): boolean;
+				"call"(arg0: Tick, arg1: Tick, caller0?: LocationType, traitCaller?: LocationType): boolean;
 			}["call"]>;
 			const capture: Loud = { 0: "dedup closure" } satisfies Loud;
 			let live5 = true;
@@ -797,7 +797,7 @@ export function panicCaseVecDedupBy(): undefined {
 				try {
 					live5 = false;
 					const make = (capture2: Loud): Remade<{
-						"call"(arg0: Tick, arg1: Tick, caller0?: Location, traitCaller?: Location): boolean;
+						"call"(arg0: Tick, arg1: Tick, caller0?: LocationType, traitCaller?: LocationType): boolean;
 					}["call"]> => {
 						let owned = true;
 						return Closure.remade(Closure.owning((later: Tick, earlier: Tick): boolean => {
@@ -838,7 +838,7 @@ export function panicCaseVecDedupBy(): undefined {
 								dropGlue7(capture2);
 							}
 						}), (): Remade<{
-							"call"(arg0: Tick, arg1: Tick, caller0?: Location, traitCaller?: Location): boolean;
+							"call"(arg0: Tick, arg1: Tick, caller0?: LocationType, traitCaller?: LocationType): boolean;
 						}["call"]> => {
 							const made: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue7], Location.stdAt(stdSite0)).clone([capture2]);
 							return make(made[0]);
@@ -862,7 +862,7 @@ export function panicCaseVecDedupBy(): undefined {
 				}
 			}
 			const closure: Remade<{
-				"call"(arg0: Tick, arg1: Tick, caller0?: Location, traitCaller?: Location): boolean;
+				"call"(arg0: Tick, arg1: Tick, caller0?: LocationType, traitCaller?: LocationType): boolean;
 			}["call"]> = v;
 			let v3!: undefined;
 			{
@@ -902,7 +902,7 @@ export function panicCaseVecDedupByKey(): undefined {
 		try {
 			const s: Tick[] = values;
 			let v!: Remade<{
-				"call"(arg0: Tick, caller0?: Location, traitCaller?: Location): Key;
+				"call"(arg0: Tick, caller0?: LocationType, traitCaller?: LocationType): Key;
 			}["call"]>;
 			const capture: Loud = { 0: "dedup key closure" } satisfies Loud;
 			let live = true;
@@ -911,7 +911,7 @@ export function panicCaseVecDedupByKey(): undefined {
 				try {
 					live = false;
 					const make = (capture2: Loud): Remade<{
-						"call"(arg0: Tick, caller0?: Location, traitCaller?: Location): Key;
+						"call"(arg0: Tick, caller0?: LocationType, traitCaller?: LocationType): Key;
 					}["call"]> => {
 						let owned = true;
 						return Closure.remade(Closure.owning((tick: Tick): Key => {
@@ -938,7 +938,7 @@ export function panicCaseVecDedupByKey(): undefined {
 								dropGlue7(capture2);
 							}
 						}), (): Remade<{
-							"call"(arg0: Tick, caller0?: Location, traitCaller?: Location): Key;
+							"call"(arg0: Tick, caller0?: LocationType, traitCaller?: LocationType): Key;
 						}["call"]> => {
 							const made: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue7], Location.stdAt(stdSite0)).clone([capture2]);
 							return make(made[0]);
@@ -962,7 +962,7 @@ export function panicCaseVecDedupByKey(): undefined {
 				}
 			}
 			const closure: Remade<{
-				"call"(arg0: Tick, caller0?: Location, traitCaller?: Location): Key;
+				"call"(arg0: Tick, caller0?: LocationType, traitCaller?: LocationType): Key;
 			}["call"]> = v;
 			let v3!: undefined;
 			{
@@ -1015,7 +1015,7 @@ export function panicCaseVecResizeWith(): undefined {
 			const s: Tick[] = values;
 			const s2 = IntegerCrossing.narrowHybrid(2);
 			let v!: Remade<{
-				"call"(caller0?: Location, traitCaller?: Location): Tick;
+				"call"(caller0?: LocationType, traitCaller?: LocationType): Tick;
 			}["call"]>;
 			const capture: Loud = { 0: "resize closure" } satisfies Loud;
 			let live = true;
@@ -1024,7 +1024,7 @@ export function panicCaseVecResizeWith(): undefined {
 				try {
 					live = false;
 					const make = (capture2: Loud, made2: number): Remade<{
-						"call"(caller0?: Location, traitCaller?: Location): Tick;
+						"call"(caller0?: LocationType, traitCaller?: LocationType): Tick;
 					}["call"]> => {
 						let owned = true;
 						return Closure.remade(Closure.owning((): Tick => {
@@ -1038,7 +1038,7 @@ export function panicCaseVecResizeWith(): undefined {
 								dropGlue7(capture2);
 							}
 						}), (): Remade<{
-							"call"(caller0?: Location, traitCaller?: Location): Tick;
+							"call"(caller0?: LocationType, traitCaller?: LocationType): Tick;
 						}["call"]> => {
 							const made3: [Loud, number] = Tuple.Clone<[Loud, number]>([impl0_2, U8.Clone], [dropGlue7, void 0], Location.stdAt(stdSite0)).clone([capture2, made2]);
 							return make(made3[0], made3[1]);
@@ -1062,7 +1062,7 @@ export function panicCaseVecResizeWith(): undefined {
 				}
 			}
 			const closure: Remade<{
-				"call"(caller0?: Location, traitCaller?: Location): Tick;
+				"call"(caller0?: LocationType, traitCaller?: LocationType): Tick;
 			}["call"]> = v;
 			let v2!: undefined;
 			{
@@ -1096,7 +1096,7 @@ export function panicCaseVecResizeWith(): undefined {
 	}
 }
 export function panicCaseDequeRetain(): undefined {
-	let values: VecDeque<Tick> = Iter.collectVecDeque(Vec.intoIter<Tick>(ticks(Range.new<number>(30, 35)), dropGlue0), {
+	let values: VecDequeType<Tick> = Iter.collectVecDeque(Vec.intoIter<Tick>(ticks(Range.new<number>(30, 35)), dropGlue0), {
 		size: 1,
 		align: 1,
 		copy: false,
@@ -1108,9 +1108,9 @@ export function panicCaseDequeRetain(): undefined {
 	{
 		let unwound3 = false;
 		try {
-			const s: VecDeque<Tick> = values;
+			const s: VecDequeType<Tick> = values;
 			let v!: Remade<{
-				"call"(arg0: Tick, caller0?: Location, traitCaller?: Location): boolean;
+				"call"(arg0: Tick, caller0?: LocationType, traitCaller?: LocationType): boolean;
 			}["call"]>;
 			const capture: Loud = { 0: "deque closure" } satisfies Loud;
 			let live = true;
@@ -1119,7 +1119,7 @@ export function panicCaseDequeRetain(): undefined {
 				try {
 					live = false;
 					const make = (capture2: Loud): Remade<{
-						"call"(arg0: Tick, caller0?: Location, traitCaller?: Location): boolean;
+						"call"(arg0: Tick, caller0?: LocationType, traitCaller?: LocationType): boolean;
 					}["call"]> => {
 						let owned = true;
 						return Closure.remade(Closure.owning((tick: Tick): boolean => {
@@ -1146,7 +1146,7 @@ export function panicCaseDequeRetain(): undefined {
 								dropGlue7(capture2);
 							}
 						}), (): Remade<{
-							"call"(arg0: Tick, caller0?: Location, traitCaller?: Location): boolean;
+							"call"(arg0: Tick, caller0?: LocationType, traitCaller?: LocationType): boolean;
 						}["call"]> => {
 							const made: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue7], Location.stdAt(stdSite0)).clone([capture2]);
 							return make(made[0]);
@@ -1170,7 +1170,7 @@ export function panicCaseDequeRetain(): undefined {
 				}
 			}
 			const closure: Remade<{
-				"call"(arg0: Tick, caller0?: Location, traitCaller?: Location): boolean;
+				"call"(arg0: Tick, caller0?: LocationType, traitCaller?: LocationType): boolean;
 			}["call"]> = v;
 			let v3!: undefined;
 			{
@@ -1204,7 +1204,7 @@ export function panicCaseDequeRetain(): undefined {
 	}
 }
 export function panicCaseBtreeMapRetain(): undefined {
-	let values: BTreeMap<number, Tick> = Iter.collectBTreeMap(Iter.map(Range.new<number>(40, 45), (key: number): [number, Tick] => {
+	let values: BTreeMapType<number, Tick> = Iter.collectBTreeMap(Iter.map(Range.new<number>(40, 45), (key: number): [number, Tick] => {
 		return [key, { 0: key } satisfies Tick] satisfies [number, Tick];
 	}), U8.Ord, {
 		...U8.PartialEq,
@@ -1221,9 +1221,9 @@ export function panicCaseBtreeMapRetain(): undefined {
 	{
 		let unwound3 = false;
 		try {
-			const s: BTreeMap<number, Tick> = values;
+			const s: BTreeMapType<number, Tick> = values;
 			let v!: Remade<{
-				"call"(arg0: number, arg1: Tick, caller0?: Location, traitCaller?: Location): boolean;
+				"call"(arg0: number, arg1: Tick, caller0?: LocationType, traitCaller?: LocationType): boolean;
 			}["call"]>;
 			const capture: Loud = { 0: "tree closure" } satisfies Loud;
 			let live = true;
@@ -1232,7 +1232,7 @@ export function panicCaseBtreeMapRetain(): undefined {
 				try {
 					live = false;
 					const make = (capture2: Loud): Remade<{
-						"call"(arg0: number, arg1: Tick, caller0?: Location, traitCaller?: Location): boolean;
+						"call"(arg0: number, arg1: Tick, caller0?: LocationType, traitCaller?: LocationType): boolean;
 					}["call"]> => {
 						let owned = true;
 						return Closure.remade(Closure.owning((key2: number, _value: Tick): boolean => {
@@ -1259,7 +1259,7 @@ export function panicCaseBtreeMapRetain(): undefined {
 								dropGlue7(capture2);
 							}
 						}), (): Remade<{
-							"call"(arg0: number, arg1: Tick, caller0?: Location, traitCaller?: Location): boolean;
+							"call"(arg0: number, arg1: Tick, caller0?: LocationType, traitCaller?: LocationType): boolean;
 						}["call"]> => {
 							const made: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue7], Location.stdAt(stdSite0)).clone([capture2]);
 							return make(made[0]);
@@ -1283,7 +1283,7 @@ export function panicCaseBtreeMapRetain(): undefined {
 				}
 			}
 			const closure: Remade<{
-				"call"(arg0: number, arg1: Tick, caller0?: Location, traitCaller?: Location): boolean;
+				"call"(arg0: number, arg1: Tick, caller0?: LocationType, traitCaller?: LocationType): boolean;
 			}["call"]> = v;
 			let v3!: undefined;
 			{
@@ -1317,7 +1317,7 @@ export function panicCaseBtreeMapRetain(): undefined {
 	}
 }
 export function panicCaseHashMapRetain(): undefined {
-	let values: HashMap<number, Tick, RandomState> = HashMap.from([[50, { 0: 50 } satisfies Tick] satisfies [number, Tick]] satisfies [number, Tick][], U8.Hash, {
+	let values: HashMapType<number, Tick, RandomStateType> = HashMap.from([[50, { 0: 50 } satisfies Tick] satisfies [number, Tick]] satisfies [number, Tick][], U8.Hash, {
 		...U8.PartialEq,
 		isEq: true
 	}, {
@@ -1332,9 +1332,9 @@ export function panicCaseHashMapRetain(): undefined {
 	{
 		let unwound3 = false;
 		try {
-			const s: HashMap<number, Tick, RandomState> = values;
+			const s: HashMapType<number, Tick, RandomStateType> = values;
 			let v!: Remade<{
-				"call"(arg0: number, arg1: Tick, caller0?: Location, traitCaller?: Location): boolean;
+				"call"(arg0: number, arg1: Tick, caller0?: LocationType, traitCaller?: LocationType): boolean;
 			}["call"]>;
 			const capture: Loud = { 0: "hash closure" } satisfies Loud;
 			let live = true;
@@ -1343,7 +1343,7 @@ export function panicCaseHashMapRetain(): undefined {
 				try {
 					live = false;
 					const make = (capture2: Loud): Remade<{
-						"call"(arg0: number, arg1: Tick, caller0?: Location, traitCaller?: Location): boolean;
+						"call"(arg0: number, arg1: Tick, caller0?: LocationType, traitCaller?: LocationType): boolean;
 					}["call"]> => {
 						let owned = true;
 						return Closure.remade(Closure.owning((key: number, _value: Tick): boolean => {
@@ -1371,7 +1371,7 @@ export function panicCaseHashMapRetain(): undefined {
 								dropGlue7(capture2);
 							}
 						}), (): Remade<{
-							"call"(arg0: number, arg1: Tick, caller0?: Location, traitCaller?: Location): boolean;
+							"call"(arg0: number, arg1: Tick, caller0?: LocationType, traitCaller?: LocationType): boolean;
 						}["call"]> => {
 							const made: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue7], Location.stdAt(stdSite0)).clone([capture2]);
 							return make(made[0]);
@@ -1395,7 +1395,7 @@ export function panicCaseHashMapRetain(): undefined {
 				}
 			}
 			const closure: Remade<{
-				"call"(arg0: number, arg1: Tick, caller0?: Location, traitCaller?: Location): boolean;
+				"call"(arg0: number, arg1: Tick, caller0?: LocationType, traitCaller?: LocationType): boolean;
 			}["call"]> = v;
 			let v3!: undefined;
 			{
@@ -1429,7 +1429,7 @@ export function panicCaseHashMapRetain(): undefined {
 	}
 }
 export function panicCaseBtreeSetRetain(): undefined {
-	let values: BTreeSet<Tagged> = Iter.collectBTreeSet(Iter.map(Range.new<number>(60, 65), (value: number): Tagged => {
+	let values: BTreeSetType<Tagged> = Iter.collectBTreeSet(Iter.map(Range.new<number>(60, 65), (value: number): Tagged => {
 		return {
 			0: value,
 			1: value
@@ -1449,9 +1449,9 @@ export function panicCaseBtreeSetRetain(): undefined {
 	{
 		let unwound3 = false;
 		try {
-			const s: BTreeSet<Tagged> = values;
+			const s: BTreeSetType<Tagged> = values;
 			let v!: Remade<{
-				"call"(arg0: Tagged, caller0?: Location, traitCaller?: Location): boolean;
+				"call"(arg0: Tagged, caller0?: LocationType, traitCaller?: LocationType): boolean;
 			}["call"]>;
 			const capture: Loud = { 0: "set closure" } satisfies Loud;
 			let live = true;
@@ -1460,7 +1460,7 @@ export function panicCaseBtreeSetRetain(): undefined {
 				try {
 					live = false;
 					const make = (capture2: Loud): Remade<{
-						"call"(arg0: Tagged, caller0?: Location, traitCaller?: Location): boolean;
+						"call"(arg0: Tagged, caller0?: LocationType, traitCaller?: LocationType): boolean;
 					}["call"]> => {
 						let owned = true;
 						return Closure.remade(Closure.owning((tagged2: Tagged): boolean => {
@@ -1487,7 +1487,7 @@ export function panicCaseBtreeSetRetain(): undefined {
 								dropGlue7(capture2);
 							}
 						}), (): Remade<{
-							"call"(arg0: Tagged, caller0?: Location, traitCaller?: Location): boolean;
+							"call"(arg0: Tagged, caller0?: LocationType, traitCaller?: LocationType): boolean;
 						}["call"]> => {
 							const made: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue7], Location.stdAt(stdSite0)).clone([capture2]);
 							return make(made[0]);
@@ -1511,7 +1511,7 @@ export function panicCaseBtreeSetRetain(): undefined {
 				}
 			}
 			const closure: Remade<{
-				"call"(arg0: Tagged, caller0?: Location, traitCaller?: Location): boolean;
+				"call"(arg0: Tagged, caller0?: LocationType, traitCaller?: LocationType): boolean;
 			}["call"]> = v;
 			let v3!: undefined;
 			{
@@ -1545,7 +1545,7 @@ export function panicCaseBtreeSetRetain(): undefined {
 	}
 }
 export function panicCaseHashSetRetain(): undefined {
-	let values: HashSet<Tagged, BuildHasherDefault> = Iter.collectHashSet(Iter.map(Range.new<number>(65, 70), (value: number): Tagged => {
+	let values: HashSetType<Tagged, BuildHasherDefaultType> = Iter.collectHashSet(Iter.map(Range.new<number>(65, 70), (value: number): Tagged => {
 		return {
 			0: value,
 			1: value
@@ -1567,9 +1567,9 @@ export function panicCaseHashSetRetain(): undefined {
 	{
 		let unwound3 = false;
 		try {
-			const s: HashSet<Tagged, BuildHasherDefault> = values;
+			const s: HashSetType<Tagged, BuildHasherDefaultType> = values;
 			let v!: Remade<{
-				"call"(arg0: Tagged, caller0?: Location, traitCaller?: Location): boolean;
+				"call"(arg0: Tagged, caller0?: LocationType, traitCaller?: LocationType): boolean;
 			}["call"]>;
 			const capture: Loud = { 0: "hash set closure" } satisfies Loud;
 			let live = true;
@@ -1578,7 +1578,7 @@ export function panicCaseHashSetRetain(): undefined {
 				try {
 					live = false;
 					const make = (capture2: Loud): Remade<{
-						"call"(arg0: Tagged, caller0?: Location, traitCaller?: Location): boolean;
+						"call"(arg0: Tagged, caller0?: LocationType, traitCaller?: LocationType): boolean;
 					}["call"]> => {
 						let owned = true;
 						return Closure.remade(Closure.owning((tagged2: Tagged): boolean => {
@@ -1606,7 +1606,7 @@ export function panicCaseHashSetRetain(): undefined {
 								dropGlue7(capture2);
 							}
 						}), (): Remade<{
-							"call"(arg0: Tagged, caller0?: Location, traitCaller?: Location): boolean;
+							"call"(arg0: Tagged, caller0?: LocationType, traitCaller?: LocationType): boolean;
 						}["call"]> => {
 							const made: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue7], Location.stdAt(stdSite0)).clone([capture2]);
 							return make(made[0]);
@@ -1630,7 +1630,7 @@ export function panicCaseHashSetRetain(): undefined {
 				}
 			}
 			const closure: Remade<{
-				"call"(arg0: Tagged, caller0?: Location, traitCaller?: Location): boolean;
+				"call"(arg0: Tagged, caller0?: LocationType, traitCaller?: LocationType): boolean;
 			}["call"]> = v;
 			let v3!: undefined;
 			{
@@ -1664,7 +1664,7 @@ export function panicCaseHashSetRetain(): undefined {
 	}
 }
 export function panicCaseHeapRetain(): undefined {
-	let values: BinaryHeap<Tagged> = Iter.collectBinaryHeap(Iter.map(Range.new<number>(70, 75), (value: number): Tagged => {
+	let values: BinaryHeapType<Tagged> = Iter.collectBinaryHeap(Iter.map(Range.new<number>(70, 75), (value: number): Tagged => {
 		return {
 			0: value,
 			1: value
@@ -1681,9 +1681,9 @@ export function panicCaseHeapRetain(): undefined {
 	{
 		let unwound3 = false;
 		try {
-			const s: BinaryHeap<Tagged> = values;
+			const s: BinaryHeapType<Tagged> = values;
 			let v!: Remade<{
-				"call"(arg0: Tagged, caller0?: Location, traitCaller?: Location): boolean;
+				"call"(arg0: Tagged, caller0?: LocationType, traitCaller?: LocationType): boolean;
 			}["call"]>;
 			const capture: Loud = { 0: "heap closure" } satisfies Loud;
 			let live = true;
@@ -1692,7 +1692,7 @@ export function panicCaseHeapRetain(): undefined {
 				try {
 					live = false;
 					const make = (capture2: Loud): Remade<{
-						"call"(arg0: Tagged, caller0?: Location, traitCaller?: Location): boolean;
+						"call"(arg0: Tagged, caller0?: LocationType, traitCaller?: LocationType): boolean;
 					}["call"]> => {
 						let owned = true;
 						return Closure.remade(Closure.owning((tagged2: Tagged): boolean => {
@@ -1720,7 +1720,7 @@ export function panicCaseHeapRetain(): undefined {
 								dropGlue7(capture2);
 							}
 						}), (): Remade<{
-							"call"(arg0: Tagged, caller0?: Location, traitCaller?: Location): boolean;
+							"call"(arg0: Tagged, caller0?: LocationType, traitCaller?: LocationType): boolean;
 						}["call"]> => {
 							const made: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue7], Location.stdAt(stdSite0)).clone([capture2]);
 							return make(made[0]);
@@ -1744,7 +1744,7 @@ export function panicCaseHeapRetain(): undefined {
 				}
 			}
 			const closure: Remade<{
-				"call"(arg0: Tagged, caller0?: Location, traitCaller?: Location): boolean;
+				"call"(arg0: Tagged, caller0?: LocationType, traitCaller?: LocationType): boolean;
 			}["call"]> = v;
 			let v3!: undefined;
 			{
@@ -1778,7 +1778,7 @@ export function panicCaseHeapRetain(): undefined {
 	}
 }
 export function panicCaseHashEntry(): undefined {
-	let values: HashMap<number, Tick, RandomState> = HashMap.new(U8.Hash, {
+	let values: HashMapType<number, Tick, RandomStateType> = HashMap.new(U8.Hash, {
 		...U8.PartialEq,
 		isEq: true
 	}, {
@@ -1789,13 +1789,13 @@ export function panicCaseHashEntry(): undefined {
 		name: "(u8, testground::kit::Tick)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	}, HashMap.WIDE) satisfies HashMap<number, Tick, RandomState>;
+	}, HashMap.WIDE) satisfies HashMapType<number, Tick, RandomStateType>;
 	{
 		let unwound3 = false;
 		try {
-			const s: Entry<number, Tick> = HashMap.entry(values, 1, { value: dropGlue0 });
+			const s: EntryType<number, Tick> = HashMap.entry(values, 1, { value: dropGlue0 });
 			let v!: Remade<{
-				"call"(caller0?: Location, traitCaller?: Location): Tick;
+				"call"(caller0?: LocationType, traitCaller?: LocationType): Tick;
 			}["call"]>;
 			const capture: Loud = { 0: "hash entry closure" } satisfies Loud;
 			let live = true;
@@ -1804,7 +1804,7 @@ export function panicCaseHashEntry(): undefined {
 				try {
 					live = false;
 					const make = (capture2: Loud): Remade<{
-						"call"(caller0?: Location, traitCaller?: Location): Tick;
+						"call"(caller0?: LocationType, traitCaller?: LocationType): Tick;
 					}["call"]> => {
 						let owned = true;
 						return Closure.remade(Closure.owning((): Tick => {
@@ -1814,7 +1814,7 @@ export function panicCaseHashEntry(): undefined {
 								dropGlue7(capture2);
 							}
 						}), (): Remade<{
-							"call"(caller0?: Location, traitCaller?: Location): Tick;
+							"call"(caller0?: LocationType, traitCaller?: LocationType): Tick;
 						}["call"]> => {
 							const made: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue7], Location.stdAt(stdSite0)).clone([capture2]);
 							return make(made[0]);
@@ -1838,7 +1838,7 @@ export function panicCaseHashEntry(): undefined {
 				}
 			}
 			const closure: Remade<{
-				"call"(caller0?: Location, traitCaller?: Location): Tick;
+				"call"(caller0?: LocationType, traitCaller?: LocationType): Tick;
 			}["call"]> = v;
 			let v2!: Tick;
 			{
@@ -1872,13 +1872,13 @@ export function panicCaseHashEntry(): undefined {
 	}
 }
 export function panicCaseBtreeEntry(): undefined {
-	let values: BTreeMap<number, Tick> = BTreeMap.new(U8.Ord) satisfies BTreeMap<number, Tick>;
+	let values: BTreeMapType<number, Tick> = BTreeMap.new(U8.Ord) satisfies BTreeMapType<number, Tick>;
 	{
 		let unwound3 = false;
 		try {
-			const s: BTreeEntry<number, Tick> = BTreeMap.entry(values, 1);
+			const s: BTreeEntryType<number, Tick> = BTreeMap.entry(values, 1);
 			let v!: Remade<{
-				"call"(arg0: number, caller0?: Location, traitCaller?: Location): Tick;
+				"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): Tick;
 			}["call"]>;
 			const capture: Loud = { 0: "tree entry closure" } satisfies Loud;
 			let live = true;
@@ -1887,7 +1887,7 @@ export function panicCaseBtreeEntry(): undefined {
 				try {
 					live = false;
 					const make = (capture2: Loud): Remade<{
-						"call"(arg0: number, caller0?: Location, traitCaller?: Location): Tick;
+						"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): Tick;
 					}["call"]> => {
 						let owned = true;
 						return Closure.remade(Closure.owning((key: number): Tick => {
@@ -1911,7 +1911,7 @@ export function panicCaseBtreeEntry(): undefined {
 								dropGlue7(capture2);
 							}
 						}), (): Remade<{
-							"call"(arg0: number, caller0?: Location, traitCaller?: Location): Tick;
+							"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): Tick;
 						}["call"]> => {
 							const made: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue7], Location.stdAt(stdSite0)).clone([capture2]);
 							return make(made[0]);
@@ -1935,7 +1935,7 @@ export function panicCaseBtreeEntry(): undefined {
 				}
 			}
 			const closure: Remade<{
-				"call"(arg0: number, caller0?: Location, traitCaller?: Location): Tick;
+				"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): Tick;
 			}["call"]> = v;
 			let v3!: Tick;
 			{
@@ -1971,7 +1971,7 @@ export function panicCaseBtreeEntry(): undefined {
 export function panicCaseMinBy(): undefined {
 	const held: ArrayIter<Tick> = Vec.intoIter<Tick>(ticks(Range.new<number>(70, 74)), dropGlue0);
 	let s!: {
-		"call"(arg0: Tick, arg1: Tick, caller0?: Location, traitCaller?: Location): OrderingType;
+		"call"(arg0: Tick, arg1: Tick, caller0?: LocationType, traitCaller?: LocationType): OrderingType;
 	}["call"];
 	let live = true;
 	{
@@ -2028,7 +2028,7 @@ export function panicCaseMinBy(): undefined {
 			}
 		}
 	}
-	const smallest: Option<Tick> = Iter.minBy(held, s, dropGlue0);
+	const smallest: OptionType<Tick> = Iter.minBy(held, s, dropGlue0);
 	{
 		let unwound2 = false;
 		try {
@@ -2064,7 +2064,7 @@ export function panicCaseMinBy(): undefined {
 export function panicCaseMinByKey(): undefined {
 	const held: ArrayIter<Tick> = Vec.intoIter<Tick>(ticks(Range.new<number>(80, 84)), dropGlue0);
 	let s!: {
-		"call"(arg0: Tick, caller0?: Location, traitCaller?: Location): Key;
+		"call"(arg0: Tick, caller0?: LocationType, traitCaller?: LocationType): Key;
 	}["call"];
 	let live = true;
 	{
@@ -2107,7 +2107,7 @@ export function panicCaseMinByKey(): undefined {
 			}
 		}
 	}
-	const smallest: Option<Tick> = Iter.minByKey(held, s, impl4, impl3, dropGlue0, dropGlue1);
+	const smallest: OptionType<Tick> = Iter.minByKey(held, s, impl4, impl3, dropGlue0, dropGlue1);
 	{
 		let unwound2 = false;
 		try {
@@ -2140,29 +2140,29 @@ export function panicCaseMinByKey(): undefined {
 		}
 	}
 }
-export const impl1 = { eq: (arg0: Key, arg1: Key, _at?: Location) => {
+export const impl1 = { eq: (arg0: Key, arg1: Key, _at?: LocationType): boolean => {
 	return eq(arg0, arg1);
 } };
-export const impl3 = { partialCmp: (arg0: Key, arg1: Key, _at?: Location) => {
+export const impl3 = { partialCmp: (arg0: Key, arg1: Key, _at?: LocationType): OptionType<OrderingType> => {
 	return partialCmp(arg0, arg1);
 } };
-export const impl4 = { cmp: (arg0: Key, arg1: Key) => {
+export const impl4 = { cmp: (arg0: Key, arg1: Key): OrderingType => {
 	return cmp(arg0, arg1);
 } };
-export const impl6 = { eq: (arg0: Tagged, arg1: Tagged, _at?: Location) => {
+export const impl6 = { eq: (arg0: Tagged, arg1: Tagged, _at?: LocationType): boolean => {
 	return eq2(arg0, arg1);
 } };
-export const impl8 = { partialCmp: (arg0: Tagged, arg1: Tagged, _at?: Location) => {
+export const impl8 = { partialCmp: (arg0: Tagged, arg1: Tagged, _at?: LocationType): OptionType<OrderingType> => {
 	return partialCmp2(arg0, arg1);
 } };
-export const impl9 = { cmp: (arg0: Tagged, arg1: Tagged) => {
+export const impl9 = { cmp: (arg0: Tagged, arg1: Tagged): OrderingType => {
 	return cmp2(arg0, arg1);
 } };
-export const impl10 = { hash: <H>(arg0: Tagged, arg1: Hasher, drop0?: (value: Hasher) => void): undefined => {
+export const impl10 = { hash: <H>(arg0: Tagged, arg1: HasherType, drop0?: (value: HasherType) => void): undefined => {
 	return hash(arg0, arg1, drop0);
 } };
 const closureOf$[crate]_167889 = (): {
-	"call"(arg0: [number, number], caller0?: Location, traitCaller?: Location): Tagged;
+	"call"(arg0: [number, number], caller0?: LocationType, traitCaller?: LocationType): Tagged;
 }["call"] => {
 	return Island.closureMade("[crate]:167889", [], (parameter: [number, number]): Tagged => {
 		let value!: number;

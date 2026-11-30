@@ -33,6 +33,7 @@ export {
   Unwind,
   unwinding,
 } from "./lang/index.ts";
+export type { AssertUnwindSafeType, DynType, LocationType } from "./lang/index.ts";
 export type {
   Applied,
   Binary,
@@ -61,12 +62,12 @@ export type {
 } from "./lang/index.ts";
 
 export { copySome, Option, Some, some, unwrapSome } from "./option/index.ts";
-export type { Option as OptionType } from "./option/index.ts";
+export type { OptionType } from "./option/index.ts";
 export { err, ok, Result, Tries } from "./result/index.ts";
-export type { Result as ResultType } from "./result/index.ts";
+export type { ResultType } from "./result/index.ts";
 export type { FromResidualRecord, ResidualRecord, TryRecord } from "./result/index.ts";
 export { Cmp, Ordering, Reverse } from "./cmp/index.ts";
-export type { Ordering as OrderingType } from "./cmp/index.ts";
+export type { OrderingType, ReverseType } from "./cmp/index.ts";
 export { IoError } from "./io/index.ts";
 export type { ErrorKind, IoWriteRecord } from "./io/index.ts";
 export type { BufReadRecord, IoReadRecord, ReadCursor, SeekRecord } from "./io/index.ts";
@@ -74,6 +75,7 @@ export {
 	BorrowedBuf, BorrowedCursor, BufReader, BufWriter, Cursor, IntoInnerError, IoChain, IoEmpty, IoRepeat, IoSink, IoTake, LineWriter, SeekFrom, Stdin, StdinLock,
 	WriterPanicked,
 } from "./io/index.ts";
+export type { BorrowedBufType, BorrowedCursorType, BufReaderType, BufWriterType, CursorType, IntoInnerErrorType, IoChainType, IoEmptyType, IoRepeatType, IoSinkType, IoTakeType, LineWriterType, SeekFromType, WriterPanickedType } from "./io/index.ts";
 export { Mem } from "./mem/index.ts";
 export { ManuallyDrop } from "./mem/manually-drop/index.ts";
 export { UnsafeCell } from "./cell/unsafe-cell/index.ts";
@@ -85,7 +87,9 @@ export {
   Hasher,
   RandomState,
 } from "./hash/index.ts";
+export type { BuildHasherDefaultType, DefaultHasherType, HasherType, RandomStateType } from "./hash/index.ts";
 export { Cow, Pin } from "./borrow/index.ts";
+export type { CowType } from "./borrow/index.ts";
 export type { ToOwned } from "./borrow/index.ts";
 export type { BuildHasher, HasherRecord } from "./hash/index.ts";
 export type { MessageCodec } from "./island/messages.ts";
@@ -105,6 +109,7 @@ export {
   panicArguments,
   writeStr,
 } from "./fmt/index.ts";
+export type { DebugListType, DebugMapType, DebugStructType, DebugTupleType, FmtErrorType, FormatterType } from "./fmt/index.ts";
 export type {
   Alignment,
   Argument,
@@ -116,6 +121,7 @@ export type {
 } from "./fmt/index.ts";
 
 export { Bool, ParseBoolError } from "./bool/index.ts";
+export type { ParseBoolErrorType } from "./bool/index.ts";
 export {
   Char,
   CharTryFromError,
@@ -124,10 +130,12 @@ export {
   ToUppercase,
   TryFromCharError,
 } from "./char/index.ts";
+export type { CharTryFromErrorType, ParseCharErrorType, ToLowercaseType, ToUppercaseType, TryFromCharErrorType } from "./char/index.ts";
 export { DecodeUtf16Error, FromUtf8Error, measureInUtf16, Str, Utf8Chunk, Utf8Error } from "./str/index.ts";
+export type { DecodeUtf16ErrorType, FromUtf8ErrorType, Utf8ChunkType, Utf8ErrorType } from "./str/index.ts";
 export type { DecodeUtf16, EncodeUtf16, StrPattern, Utf8Chunks } from "./str/index.ts";
 export { RustString } from "./string/index.ts";
-export type { RustString as RustStringType } from "./string/index.ts";
+export type { RustStringType } from "./string/index.ts";
 export { Ascii, Cast } from "./num/index.ts";
 export {
   I128,
@@ -152,6 +160,7 @@ export {
   Usize,
   UsizeWide,
 } from "./num/integer/index.ts";
+export type { ParseIntErrorType, TryFromIntErrorType } from "./num/integer/index.ts";
 export type {
   CastSourceKind,
   IntegerNamespace,
@@ -159,9 +168,11 @@ export type {
   ParseIntErrorKind,
 } from "./num/integer/index.ts";
 export { F32, F64, ParseFloatError } from "./num/float/index.ts";
+export type { ParseFloatErrorType } from "./num/float/index.ts";
 export type { FloatNamespace } from "./num/float/index.ts";
 
 export { Iter, IterDebug, Peekable, branched, proceed, stop } from "./iter/index.ts";
+export type { IterType } from "./iter/index.ts";
 export type {
   ArrayIter,
   BoxedIter,
@@ -209,15 +220,20 @@ export {
   RangeTo,
   RangeToInclusive,
 } from "./ops/index.ts";
+export type { BoundType, RangeType, RangeFromType, RangeFullType, RangeInclusiveType, RangeToType, RangeToInclusiveType } from "./ops/index.ts";
 export type { RangeBounds, RangeBoundsRecord } from "./ops/index.ts";
 
 export { SliceMut, Vec } from "./vec/index.ts";
 export type { MutSlice } from "./vec/index.ts";
 export { Entry, HashMap } from "./collections/hash-map/index.ts";
+export type { EntryType, HashMapType } from "./collections/hash-map/index.ts";
 export type { HashDrain } from "./collections/hash-map/index.ts";
 export { HashSet } from "./collections/hash-set/index.ts";
+export type { HashSetType } from "./collections/hash-set/index.ts";
 export { BTreeEntry, BTreeMap } from "./collections/btree-map/index.ts";
+export type { BTreeEntryType, BTreeMapType } from "./collections/btree-map/index.ts";
 export { BTreeSet } from "./collections/btree-set/index.ts";
+export type { BTreeSetType } from "./collections/btree-set/index.ts";
 export type {
   BTreeSetDifference,
   BTreeSetIntersection,
@@ -225,9 +241,13 @@ export type {
   BTreeSetUnion,
 } from "./collections/btree-set/index.ts";
 export { VecDeque } from "./collections/vec-deque/index.ts";
+export type { VecDequeType } from "./collections/vec-deque/index.ts";
 export { LinkedList } from "./collections/linked-list/index.ts";
+export type { LinkedListType } from "./collections/linked-list/index.ts";
 export { BinaryHeap, PeekMut } from "./collections/binary-heap/index.ts";
+export type { BinaryHeapType, PeekMutType } from "./collections/binary-heap/index.ts";
 export { TryReserveError } from "./collections/try-reserve-error/index.ts";
+export type { TryReserveErrorType } from "./collections/try-reserve-error/index.ts";
 
 export {
   BorrowError,
@@ -241,7 +261,9 @@ export {
   OnceLock,
   RefCell,
 } from "./cell/index.ts";
+export type { BorrowErrorType, BorrowMutErrorType, BorrowRefType, BorrowRefMutType, CellType, LazyCellType, LazyLockType, OnceCellType, OnceLockType, RefCellType } from "./cell/index.ts";
 export { Rc, Weak } from "./rc/index.ts";
+export type { RcType, WeakType } from "./rc/index.ts";
 export type { RcValue } from "./rc/index.ts";
 export {
   Mutex,
@@ -257,14 +279,14 @@ export {
   TryRecvError,
   RecvTimeoutError,
 } from "./sync/index.ts";
+export type { MutexType, MutexGuardType, PoisonErrorType, RwLockType, RwLockReadGuardType, RwLockWriteGuardType, TryLockErrorType } from "./sync/index.ts";
 export { Atomic, AtomicOrdering } from "./sync/atomic/index.ts";
-export type {
-  Atomic as AtomicType,
-  AtomicOrdering as AtomicOrderingType,
-} from "./sync/atomic/index.ts";
+export type { AtomicType, AtomicOrderingType } from "./sync/atomic/index.ts";
 export { AccessError, LocalKey, Thread } from "./thread/index.ts";
+export type { AccessErrorType, LocalKeyType } from "./thread/index.ts";
 
 export { Context, Future, Poll, Waker } from "./future/index.ts";
+export type { ContextType, FutureType, PollType, WakerType } from "./future/index.ts";
 export { Browser, host } from "./browser/index.ts";
 export type {
   Host,
@@ -281,27 +303,35 @@ export {
   SystemTimeError,
   TryFromFloatSecsError,
 } from "./time/index.ts";
+export type { DurationType, InstantType, SystemTimeType, SystemTimeErrorType, TryFromFloatSecsErrorType } from "./time/index.ts";
 export { eprint, Io, print, ProcessExit } from "./io/index.ts";
 export { ExitCode, Process } from "./process/index.ts";
 export {
 	AddrParseError, IpAddr, Ipv4Addr, Ipv6Addr, Ipv6MulticastScope, SocketAddr, SocketAddrV4, SocketAddrV6,
 } from "./net/index.ts";
+export type { AddrParseErrorType, IpAddrType, Ipv4AddrType, Ipv6AddrType, Ipv6MulticastScopeType, SocketAddrType, SocketAddrV4Type, SocketAddrV6Type } from "./net/index.ts";
 export {
 	NormalizeError, OsStr, Path, PathAncestors, PathComponent, PathComponents, PathIter, PathPrefix, PathPrefixComponent,
 	StripPrefixError,
 } from "./path/index.ts";
+export type { NormalizeErrorType, OsStrType, PathType, PathAncestorsType, PathComponentType, PathComponentsType, PathIterType, PathPrefixType, PathPrefixComponentType, StripPrefixErrorType } from "./path/index.ts";
 export {
 	Env, EnvArgs, EnvArgsOs, EnvVars, EnvVarsOs, JoinPathsError, SplitPaths, VarError,
 } from "./env/index.ts";
+export type { EnvArgsType, EnvArgsOsType, EnvVarsType, EnvVarsOsType, JoinPathsErrorType, SplitPathsType, VarErrorType } from "./env/index.ts";
 export {
 	CStr, FromBytesUntilNulError, FromBytesWithNulError, FromVecWithNulError, IntoStringError, NulError,
 } from "./ffi/index.ts";
+export type { CStrType, FromBytesUntilNulErrorType, FromBytesWithNulErrorType, FromVecWithNulErrorType, IntoStringErrorType, NulErrorType } from "./ffi/index.ts";
 export type { CStrBytes } from "./ffi/index.ts";
 export {
 	Fs, FsDirBuilder, FsDirEntry, FsFile, FsFileTimes, FsFileType, FsMetadata, FsOpenOptions, FsPermissions, FsReadDir,
 	FsTryLockError,
 } from "./fs/index.ts";
+export type { FsDirBuilderType, FsDirEntryType, FsFileObject, FsFileTimesType, FsFileTypeType, FsMetadataType, FsOpenOptionsType, FsPermissionsType, FsReadDirType, FsTryLockErrorType } from "./fs/index.ts";
 export { Island } from "./island/index.ts";
+export type { IslandType } from "./island/index.ts";
 export type { Handle } from "./island/index.ts";
 export { Layouts, TryFromSliceError } from "./slice/index.ts";
+export type { TryFromSliceErrorType } from "./slice/index.ts";
 export type { RustLayout, SliceIndexRecord, SortLayout } from "./slice/index.ts";

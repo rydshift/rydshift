@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { Cell, LocalKey, RefCell } from "../src/index.ts";
+import { Cell, LocalKey, RefCell, type CellType, type LocalKeyType } from "../src/index.ts";
 import type { Default } from "../src/lang/traits.ts";
 
 const numberDefault: Default<number> = { default: () => 0 };
@@ -52,7 +52,7 @@ describe("LocalKey", () => {
 	it("keeps the value an initializer makes over one it made reading its own key", () => {
 		let depth = 0;
 		const seen: number[] = [];
-		const key: LocalKey<Cell<number>> = LocalKey.new(() => {
+		const key: LocalKeyType<CellType<number>> = LocalKey.new(() => {
 			depth += 1;
 			const level = depth;
 			if (level === 1) seen.push(LocalKey.get(key));

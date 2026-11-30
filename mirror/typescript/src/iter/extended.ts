@@ -6,7 +6,7 @@ import { unwinding, withCleanup } from "../lang/panic.ts";
 import { cell, deref, type Ref } from "../lang/ref.ts";
 import { stdAt } from "../lang/std-site.ts";
 import { ITERATOR_PARTITION_FOLD, TUPLE_EXTEND_FOR_EACH, TUPLE_EXTEND_SIZE_HINT } from "../lang/std-locations.ts";
-import type { Option } from "../option/index.ts";
+import type { Option } from "../option/option.ts";
 import type { SortLayout } from "../slice/sort/layout.ts";
 import { type Count, grownByOne, made, reserved } from "../vec/capacity.ts";
 import { forEach } from "./consumers.ts";

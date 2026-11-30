@@ -7,7 +7,7 @@ import { madeCount } from "../count.ts";
 import { clear as clearDeque } from "../../collections/vec-deque/moves.ts";
 import { asSlices, type VecDeque } from "../../collections/vec-deque/vec-deque.ts";
 import type { Ref } from "../../lang/ref.ts";
-import type { Result } from "../../result/index.ts";
+import type { Result } from "../../result/result.ts";
 import { ok } from "../../result/result.ts";
 import { capacity } from "../../vec/capacity.ts";
 import { length, type MutSlice, type Slice, sliceMut } from "../../vec/indexing.ts";

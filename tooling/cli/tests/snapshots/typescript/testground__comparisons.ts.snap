@@ -3,16 +3,16 @@ source: tooling/cli/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
 import { I8, I16, I32, Isize, U8, U16, U32, Usize, IntegerCrossing, F32, F64, Bool, Char, Str, RustString, Fmt, Formatter, Dyn, print, Island, Vec, Cmp, some, panicLiteral, unwinding, continued, continueUnwinding, Option, Tuple, RefRecord, Rc, Cell, RefCell, Ordering, RangeFull, Discriminant, Reverse, Iter, Layouts, Location } from "@rydshift/mirror";
-import type { Result, Arguments, Argument, OrderingType, SliceMut, FmtError, SortLayout } from "@rydshift/mirror";
+import type { OptionType, ResultType, Arguments, Argument, RcType, CellType, RefCellType, FormatterType, OrderingType, SliceMut, FmtErrorType, RustStringType, ReverseType, SortLayout, LocationType } from "@rydshift/mirror";
 const stdSite0 = Location.librarySite("library/core/src/slice/cmp.rs", 123, 25);
 const panicSite0 = Location.at("tooling/testground/src/comparisons.rs", 351, 15);
 function dropGlue0(value: Noisy): void {
 	drop(value);
 }
-function dropGlue1(value: Rc<Loud>): void {
+function dropGlue1(value: RcType<Loud>): void {
 	Rc.drop(value);
 }
-function dropGlue2(value: Rc<number>): void {
+function dropGlue2(value: RcType<number>): void {
 	Rc.drop(value);
 }
 var BELOWCell: {
@@ -36,7 +36,7 @@ function ABOVE(): string {
 type Tag = {
 	0: string;
 };
-export function fmt(self: Tag, f: Formatter): Result<undefined, FmtError> {
+export function fmt(self: Tag, f: FormatterType): ResultType<undefined, FmtErrorType> {
 	return Fmt.debugTupleFieldsFinish(f, "Tag", [self[0]], [Char.Debug]);
 }
 export function clone(self: Tag): Tag {
@@ -50,7 +50,7 @@ type Label = {
 	tag: Tag;
 	weight: number;
 };
-export function fmt2(self: Label, f: Formatter): Result<undefined, FmtError> {
+export function fmt2(self: Label, f: FormatterType): ResultType<undefined, FmtErrorType> {
 	return Fmt.debugStructFieldsFinish(f, "Label", ["tag", "weight"], [self.tag, self.weight], [impl0, U8.Debug]);
 }
 export function eq2(self: Label, other: Label): boolean {
@@ -60,7 +60,7 @@ type Version = {
 	major: number;
 	name: string;
 };
-export function fmt3(self: Version, f: Formatter): Result<undefined, FmtError> {
+export function fmt3(self: Version, f: FormatterType): ResultType<undefined, FmtErrorType> {
 	return Fmt.debugStructFieldsFinish(f, "Version", ["major", "name"], [self.major, self.name], [U32.Debug, Str.Debug]);
 }
 export function eq3(self: Version, other: Version): boolean {
@@ -72,14 +72,14 @@ export function eq3(self: Version, other: Version): boolean {
 		isEq: true
 	}.eq(self.name, other.name);
 }
-export function partialCmp(self: Version, other: Version): Option<OrderingType> {
-	let patternValue: Option<OrderingType> = U32.PartialOrd.partialCmp(self.major, other.major);
+export function partialCmp(self: Version, other: Version): OptionType<OrderingType> {
+	let patternValue: OptionType<OrderingType> = U32.PartialOrd.partialCmp(self.major, other.major);
 	let matched: boolean = false;
 	if (!matched && true && patternValue !== null && true && patternValue === Ordering.Equal) {
 		matched = true;
 		return RefRecord.sharedPartialOrd(Str.PartialOrd).partialCmp(self.name, other.name);
 	}
-	let cmp5!: Option<OrderingType>;
+	let cmp5!: OptionType<OrderingType>;
 	if (!matched && (cmp5 = patternValue, true)) {
 		matched = true;
 		return cmp5;
@@ -95,7 +95,7 @@ type Level = {
 	readonly tag: "High";
 	boost: number;
 };
-export function fmt4(self: Level, f: Formatter): Result<undefined, FmtError> {
+export function fmt4(self: Level, f: FormatterType): ResultType<undefined, FmtErrorType> {
 	let matched: boolean = false;
 	if (!matched && true && self.tag === "Low") {
 		matched = true;
@@ -160,7 +160,7 @@ export function eq4(self: Level, other: Level): boolean {
 export function assertFieldsAreEq(self: Level): undefined {
 	return;
 }
-export function partialCmp2(self: Level, other: Level): Option<OrderingType> {
+export function partialCmp2(self: Level, other: Level): OptionType<OrderingType> {
 	return some(cmp(self, other));
 }
 export function cmp(self: Level, other: Level): OrderingType {
@@ -318,8 +318,8 @@ function textOrder(): undefined {
 		debugHex: null
 	}]);
 	print(v4);
-	const ownedBelow: RustString = RustString.from(BELOW());
-	const ownedAbove: RustString = RustString.from(ABOVE());
+	const ownedBelow: RustStringType = RustString.from(BELOW());
+	const ownedAbove: RustStringType = RustString.from(ABOVE());
 	let v5!: Arguments;
 	const args9: [boolean, OrderingType] = [Cmp.lt(RustString.PartialOrd, ownedBelow, ownedAbove), RustString.Ord.cmp(ownedBelow, ownedAbove)] satisfies [boolean, OrderingType];
 	const args10: Argument[] = [Fmt.arg(args9[0], Bool.Display.fmt), Fmt.arg(args9[1], Ordering.Debug.fmt)] satisfies Argument[];
@@ -415,10 +415,10 @@ function textOrder(): undefined {
 	return;
 }
 function optionOrder(): undefined {
-	const none: Option<string> = null;
-	const otherNone: Option<string> = null;
-	const below2: Option<string> = some(BELOW());
-	const above: Option<string> = some(ABOVE());
+	const none: OptionType<string> = null;
+	const otherNone: OptionType<string> = null;
+	const below2: OptionType<string> = some(BELOW());
+	const above: OptionType<string> = some(ABOVE());
 	let v!: Arguments;
 	const args: [boolean, boolean, boolean] = [
 		Cmp.lt(Option.PartialOrd(RefRecord.sharedPartialOrd(Str.PartialOrd)), below2, above),
@@ -657,7 +657,7 @@ function optionOrder(): undefined {
 	}]);
 	print(v5);
 	let v6!: Arguments;
-	const args11: [Option<number | bigint>] = [Option.map(Cmp.max(below2, above, Option.Ord(Str.Ord), Option.PartialOrd(RefRecord.sharedPartialOrd(Str.PartialOrd))), pointed$[crate]_64292)] satisfies [Option<number | bigint>];
+	const args11: [OptionType<number | bigint>] = [Option.map(Cmp.max(below2, above, Option.Ord(Str.Ord), Option.PartialOrd(RefRecord.sharedPartialOrd(Str.PartialOrd))), pointed$[crate]_64292)] satisfies [OptionType<number | bigint>];
 	const args12: Argument[] = [Fmt.arg(args11[0], Option.Debug(Usize.Debug).fmt)] satisfies Argument[];
 	v6 = Fmt.compose(["option max = ", "\n"], args12, [{
 		arg: 0,
@@ -671,15 +671,15 @@ function optionOrder(): undefined {
 		debugHex: null
 	}]);
 	print(v6);
-	const nested: Option<Option<number>>[] = [
+	const nested: OptionType<OptionType<number>>[] = [
 		null,
 		some(null),
 		some(some(-1))
-	] satisfies Option<Option<number>>[];
+	] satisfies OptionType<OptionType<number>>[];
 	loop: for (const item of nested.slice()) {
-		const left: Option<Option<number>> = item;
+		const left: OptionType<OptionType<number>> = item;
 		loop2: for (const item2 of nested.slice()) {
-			const right: Option<Option<number>> = item2;
+			const right: OptionType<OptionType<number>> = item2;
 			let v7!: Arguments;
 			const args13: [number, number] = [U8.cast(Cmp.lt(Option.PartialOrd(Option.PartialOrd(I32.PartialOrd)), left, right), "bool"), U8.cast(Cmp.ge(Option.PartialOrd(Option.PartialOrd(I32.PartialOrd)), left, right), "bool")] satisfies [number, number];
 			const args14: Argument[] = [Fmt.arg(args13[0], U8.Display.fmt), Fmt.arg(args13[1], U8.Display.fmt)] satisfies Argument[];
@@ -712,9 +712,9 @@ function optionOrder(): undefined {
 		}
 	}
 	print(Fmt.compose(["\n"], [], []));
-	const first: Option<[number, string]> = some([1, "b"] satisfies [number, string]);
-	const second: Option<[number, string]> = some([1, "a"] satisfies [number, string]);
-	const missing: Option<[number, string]> = null;
+	const first: OptionType<[number, string]> = some([1, "b"] satisfies [number, string]);
+	const second: OptionType<[number, string]> = some([1, "a"] satisfies [number, string]);
+	const missing: OptionType<[number, string]> = null;
 	let v8!: Arguments;
 	const args15: [boolean, boolean, boolean] = [
 		Cmp.gt(Option.PartialOrd(Tuple.PartialOrd<[number, string]>([I32.PartialOrd, RefRecord.sharedPartialOrd(Str.PartialOrd)])), first, second),
@@ -782,8 +782,8 @@ function optionOrder(): undefined {
 		}
 	]);
 	print(v8);
-	const zero: Option<number> = some(0);
-	const noNumber: Option<number> = null;
+	const zero: OptionType<number> = some(0);
+	const noNumber: OptionType<number> = null;
 	let v9!: Arguments;
 	const args17: [boolean, boolean, boolean] = [
 		Cmp.gt(Option.PartialOrd(I32.PartialOrd), zero, noNumber),
@@ -842,11 +842,11 @@ function floatOrder(): undefined {
 	const nan: number = Number.NaN;
 	const otherNan: number = Number.NaN;
 	let v!: Arguments;
-	const args: [Option<OrderingType>, Option<OrderingType>, Option<OrderingType>] = [
+	const args: [OptionType<OrderingType>, OptionType<OrderingType>, OptionType<OrderingType>] = [
 		F64.PartialOrd.partialCmp(1, 2),
 		F64.PartialOrd.partialCmp(nan, 1),
 		F64.PartialOrd.partialCmp(0, -0)
-	] satisfies [Option<OrderingType>, Option<OrderingType>, Option<OrderingType>];
+	] satisfies [OptionType<OrderingType>, OptionType<OrderingType>, OptionType<OrderingType>];
 	const args2: Argument[] = [
 		Fmt.arg(args[0], Option.Debug(Ordering.Debug).fmt),
 		Fmt.arg(args[1], Option.Debug(Ordering.Debug).fmt),
@@ -974,8 +974,8 @@ function floatOrder(): undefined {
 		}
 	]);
 	print(v3);
-	const someNan: Option<number> = some(nan);
-	const noFloat: Option<number> = null;
+	const someNan: OptionType<number> = some(nan);
+	const noFloat: OptionType<number> = null;
 	let v4!: Arguments;
 	const args7: [boolean, boolean, boolean, boolean] = [
 		Cmp.lt(Option.PartialOrd(F64.PartialOrd), someNan, some(1)),
@@ -1053,7 +1053,7 @@ function floatOrder(): undefined {
 function userEquality(): undefined {
 	const upper: Tag = { 0: "A" } satisfies Tag;
 	const lower: Tag = { 0: "a" } satisfies Tag;
-	const noTag: Option<Tag> = null;
+	const noTag: OptionType<Tag> = null;
 	let v!: Arguments;
 	const args: [boolean, boolean] = [eq(upper, lower), Cmp.ne({
 		...impl4,
@@ -1088,7 +1088,7 @@ function userEquality(): undefined {
 	print(v);
 	let v2!: Arguments;
 	const copy: Tag = upper;
-	const s: Option<Tag> = some({ 0: copy[0] } satisfies Tag);
+	const s: OptionType<Tag> = some({ 0: copy[0] } satisfies Tag);
 	const copy2: Tag = lower;
 	const s2: boolean = {
 		...Option.PartialEq({
@@ -1315,7 +1315,7 @@ function derivedOrder(): undefined {
 		name: BELOW()
 	} satisfies Version;
 	let v!: Arguments;
-	const args: [boolean, Option<OrderingType>] = [Cmp.gt(impl11, old, new_), partialCmp(old, new_)] satisfies [boolean, Option<OrderingType>];
+	const args: [boolean, OptionType<OrderingType>] = [Cmp.gt(impl11, old, new_), partialCmp(old, new_)] satisfies [boolean, OptionType<OrderingType>];
 	const args2: Argument[] = [Fmt.arg(args[0], Bool.Display.fmt), Fmt.arg(args[1], Option.Debug(Ordering.Debug).fmt)] satisfies Argument[];
 	v = Fmt.compose([
 		"version = ",
@@ -1484,10 +1484,10 @@ function derivedOrder(): undefined {
 	]);
 	print(v3);
 	let v4!: Arguments;
-	const args7: [Option<Level>, Level] = [Iter.max(Vec.iter(levels), impl17, RefRecord.sharedPartialOrd(impl16)), Cmp.max(({
+	const args7: [OptionType<Level>, Level] = [Iter.max(Vec.iter(levels), impl17, RefRecord.sharedPartialOrd(impl16)), Cmp.max(({
 		tag: "Mid",
 		0: 1
-	} satisfies Level) as Level, ({ tag: "Low" } satisfies Level) as Level, impl17, impl16)] satisfies [Option<Level>, Level];
+	} satisfies Level) as Level, ({ tag: "Low" } satisfies Level) as Level, impl17, impl16)] satisfies [OptionType<Level>, Level];
 	const args8: Argument[] = [Fmt.arg(args7[0], Option.Debug(impl12).fmt), Fmt.arg(args7[1], impl12.fmt)] satisfies Argument[];
 	v4 = Fmt.compose([
 		"level max = ",
@@ -1550,7 +1550,7 @@ type Loud = {
 	0: number;
 	1: string;
 };
-export function fmt5(self: Loud, f: Formatter): Result<undefined, FmtError> {
+export function fmt5(self: Loud, f: FormatterType): ResultType<undefined, FmtErrorType> {
 	return Fmt.debugTupleFieldsFinish(f, "Loud", [self[0], self[1]], [U32.Debug, Char.Debug]);
 }
 export function eq5(self: Loud, other: Loud): boolean {
@@ -1622,7 +1622,7 @@ export function eq5(self: Loud, other: Loud): boolean {
 	print(v);
 	return self[0] === other[0];
 }
-export function partialCmp3(self: Loud, other: Loud): Option<OrderingType> {
+export function partialCmp3(self: Loud, other: Loud): OptionType<OrderingType> {
 	return some(cmp2(self, other));
 }
 export function lt(self: Loud, other: Loud): boolean {
@@ -1835,7 +1835,7 @@ export function cmp2(self: Loud, other: Loud): OrderingType {
 type Noisy = {
 	0: number;
 };
-export function fmt6(self: Noisy, f: Formatter): Result<undefined, FmtError> {
+export function fmt6(self: Noisy, f: FormatterType): ResultType<undefined, FmtErrorType> {
 	return Fmt.debugTupleFieldsFinish(f, "Noisy", [self[0]], [U32.Debug]);
 }
 export function eq6(self: Noisy, other: Noisy): boolean {
@@ -1844,7 +1844,7 @@ export function eq6(self: Noisy, other: Noisy): boolean {
 export function assertFieldsAreEq2(self: Noisy): undefined {
 	return;
 }
-export function partialCmp4(self: Noisy, other: Noisy): Option<OrderingType> {
+export function partialCmp4(self: Noisy, other: Noisy): OptionType<OrderingType> {
 	return some(cmp3(self, other));
 }
 export function cmp3(self: Noisy, other: Noisy): OrderingType {
@@ -1871,7 +1871,7 @@ export function drop(self: Noisy): undefined {
 type Picky = {
 	0: number;
 };
-export function fmt7(self: Picky, f: Formatter): Result<undefined, FmtError> {
+export function fmt7(self: Picky, f: FormatterType): ResultType<undefined, FmtErrorType> {
 	return Fmt.debugTupleFieldsFinish(f, "Picky", [self[0]], [U32.Debug]);
 }
 export function eq7(self: Picky, other: Picky): boolean {
@@ -1880,7 +1880,7 @@ export function eq7(self: Picky, other: Picky): boolean {
 export function assertFieldsAreEq3(self: Picky): undefined {
 	return;
 }
-export function partialCmp5(self: Picky, other: Picky): Option<OrderingType> {
+export function partialCmp5(self: Picky, other: Picky): OptionType<OrderingType> {
 	return some(cmp4(self, other));
 }
 export function cmp4(self: Picky, other: Picky): OrderingType {
@@ -1895,23 +1895,23 @@ export function max(self: Picky, other: Picky): Picky {
 	}
 }
 function below<T>(left: T, right: T, dictionary1: {
-	readonly partialCmp: (left: T, right: T, at?: Location) => Option<OrderingType>;
+	readonly partialCmp: (left: T, right: T, at?: LocationType) => OptionType<OrderingType>;
 }, dictionary2: {
-	readonly eq: (left: T, right: T, at?: Location) => boolean;
+	readonly eq: (left: T, right: T, at?: LocationType) => boolean;
 } & {
 	readonly isEq?: boolean | undefined;
 }, drop0?: (value: T) => void): boolean {
 	return Cmp.lt(RefRecord.sharedPartialOrd(dictionary1), left, right);
 }
 function differ<T>(left: T, right: T, dictionary1: {
-	readonly eq: (left: T, right: T, at?: Location) => boolean;
+	readonly eq: (left: T, right: T, at?: LocationType) => boolean;
 } & {
 	readonly isEq?: boolean | undefined;
 }, drop0?: (value: T) => void): boolean {
 	return Cmp.ne(RefRecord.sharedPartialEq(dictionary1), left, right);
 }
-function sharedEqual<T>(left: Rc<T>, right: Rc<T>, dictionary1: {
-	readonly eq: (left: T, right: T, at?: Location) => boolean;
+function sharedEqual<T>(left: RcType<T>, right: RcType<T>, dictionary1: {
+	readonly eq: (left: T, right: T, at?: LocationType) => boolean;
 } & {
 	readonly isEq?: boolean | undefined;
 }, drop0?: (value: T) => void): boolean {
@@ -1920,9 +1920,9 @@ function sharedEqual<T>(left: Rc<T>, right: Rc<T>, dictionary1: {
 function largest<T>(left: T, right: T, dictionary1: {
 	readonly cmp: (left: T, right: T) => OrderingType;
 }, dictionary2: {
-	readonly partialCmp: (left: T, right: T, at?: Location) => Option<OrderingType>;
+	readonly partialCmp: (left: T, right: T, at?: LocationType) => OptionType<OrderingType>;
 }, dictionary3: {
-	readonly eq: (left: T, right: T, at?: Location) => boolean;
+	readonly eq: (left: T, right: T, at?: LocationType) => boolean;
 } & {
 	readonly isEq?: boolean | undefined;
 }, drop0?: (value: T) => void): T {
@@ -2466,7 +2466,7 @@ function order(): undefined {
 			const held8: Noisy = { 0: 2 } satisfies Noisy;
 			let s9!: Noisy;
 			let s10!: {
-				"call"(arg0: Noisy, caller0?: Location, traitCaller?: Location): Reverse<number>;
+				"call"(arg0: Noisy, caller0?: LocationType, traitCaller?: LocationType): ReverseType<number>;
 			}["call"];
 			let live8 = true;
 			{
@@ -2474,13 +2474,13 @@ function order(): undefined {
 				try {
 					const held7: Noisy = { 0: 8 } satisfies Noisy;
 					let s8!: {
-						"call"(arg0: Noisy, caller0?: Location, traitCaller?: Location): Reverse<number>;
+						"call"(arg0: Noisy, caller0?: LocationType, traitCaller?: LocationType): ReverseType<number>;
 					}["call"];
 					let live7 = true;
 					{
 						let unwound12 = false;
 						try {
-							s8 = (noisy: Noisy): Reverse<number> => {
+							s8 = (noisy: Noisy): ReverseType<number> => {
 								return Reverse.new(noisy[0]);
 							};
 							live7 = false;
@@ -2806,7 +2806,7 @@ function order(): undefined {
 	}]);
 	print(v22);
 	let v23!: Arguments;
-	const args45: [boolean] = [below<Reverse<Loud>>(Reverse.new({
+	const args45: [boolean] = [below<ReverseType<Loud>>(Reverse.new({
 		0: 1,
 		1: "a"
 	} satisfies Loud), Reverse.new({
@@ -2832,24 +2832,24 @@ function order(): undefined {
 		debugHex: null
 	}]);
 	print(v23);
-	let tmp7!: Rc<Loud> | undefined;
-	let tmp8!: Rc<Loud> | undefined;
+	let tmp7!: RcType<Loud> | undefined;
+	let tmp8!: RcType<Loud> | undefined;
 	{
 		let unwound15 = false;
 		try {
 			let v24!: Arguments;
-			const t7: Rc<Loud> = Rc.new({
+			const t7: RcType<Loud> = Rc.new({
 				0: 1,
 				1: "a"
 			} satisfies Loud);
 			tmp7 = t7;
-			const s11: Rc<Loud> = t7;
-			const t8: Rc<Loud> = Rc.new({
+			const s11: RcType<Loud> = t7;
+			const t8: RcType<Loud> = Rc.new({
 				0: 2,
 				1: "b"
 			} satisfies Loud);
 			tmp8 = t8;
-			const args47: [boolean] = [below<Rc<Loud>>(s11, t8, Rc.PartialOrd(impl24), {
+			const args47: [boolean] = [below<RcType<Loud>>(s11, t8, Rc.PartialOrd(impl24), {
 				...Rc.PartialEqIdentity({
 					...impl22,
 					isEq: true
@@ -2916,7 +2916,7 @@ function order(): undefined {
 		}
 	}
 	let v25!: Arguments;
-	const args49: [boolean] = [below<RefCell<Loud>>(RefCell.new({
+	const args49: [boolean] = [below<RefCellType<Loud>>(RefCell.new({
 		0: 1,
 		1: "a"
 	} satisfies Loud), RefCell.new({
@@ -2943,7 +2943,7 @@ function order(): undefined {
 	}]);
 	print(v25);
 	let v26!: Arguments;
-	const args51: [boolean] = [below<Cell<number>>(Cell.new(1), Cell.new(2), Cell.PartialOrd(I32.PartialOrd), {
+	const args51: [boolean] = [below<CellType<number>>(Cell.new(1), Cell.new(2), Cell.PartialOrd(I32.PartialOrd), {
 		...Cell.PartialEq({
 			...I32.PartialEq,
 			isEq: true
@@ -2964,7 +2964,7 @@ function order(): undefined {
 	}]);
 	print(v26);
 	let v27!: Arguments;
-	const args53: [boolean] = [below<Option<Loud>>(some({
+	const args53: [boolean] = [below<OptionType<Loud>>(some({
 		0: 1,
 		1: "a"
 	} satisfies Loud), some({
@@ -2990,17 +2990,17 @@ function order(): undefined {
 		debugHex: null
 	}]);
 	print(v27);
-	const nan: Rc<number> = Rc.new(Number.NaN);
+	const nan: RcType<number> = Rc.new(Number.NaN);
 	{
 		let unwound23 = false;
 		try {
-			let tmp9!: Rc<number> | undefined;
+			let tmp9!: RcType<number> | undefined;
 			{
 				let unwound16 = false;
 				try {
 					let v28!: Arguments;
-					const s12: Rc<number> = nan;
-					const t9: Rc<number> = Rc.Clone<number>().clone(nan);
+					const s12: RcType<number> = nan;
+					const t9: RcType<number> = Rc.Clone<number>().clone(nan);
 					tmp9 = t9;
 					const args55: [boolean] = [{
 						...Rc.PartialEq({
@@ -3038,21 +3038,21 @@ function order(): undefined {
 					}
 				}
 			}
-			const loud2: Rc<Loud> = Rc.new({
+			const loud2: RcType<Loud> = Rc.new({
 				0: 1,
 				1: "a"
 			} satisfies Loud);
 			{
 				let unwound22 = false;
 				try {
-					let tmp10!: Rc<Loud> | undefined;
-					let tmp11!: Rc<Loud> | undefined;
+					let tmp10!: RcType<Loud> | undefined;
+					let tmp11!: RcType<Loud> | undefined;
 					{
 						let unwound17 = false;
 						try {
 							let v29!: Arguments;
-							const s13: Rc<Loud> = loud2;
-							const t10: Rc<Loud> = Rc.Clone<Loud>().clone(loud2);
+							const s13: RcType<Loud> = loud2;
+							const t10: RcType<Loud> = Rc.Clone<Loud>().clone(loud2);
 							tmp10 = t10;
 							const s15: boolean = {
 								...Rc.PartialEqIdentity({
@@ -3061,8 +3061,8 @@ function order(): undefined {
 								}),
 								isEq: true
 							}.eq(s13, t10);
-							const s14: Rc<Loud> = loud2;
-							const t11: Rc<Loud> = Rc.Clone<Loud>().clone(loud2);
+							const s14: RcType<Loud> = loud2;
+							const t11: RcType<Loud> = Rc.Clone<Loud>().clone(loud2);
 							tmp11 = t11;
 							const args57: [boolean, boolean] = [s15, Cmp.ne({
 								...Rc.PartialEqIdentity({
@@ -3144,13 +3144,13 @@ function order(): undefined {
 							}
 						}
 					}
-					let tmp12!: Rc<Loud> | undefined;
+					let tmp12!: RcType<Loud> | undefined;
 					{
 						let unwound18 = false;
 						try {
 							let v30!: Arguments;
-							const s16: Rc<Loud> = loud2;
-							const t12: Rc<Loud> = Rc.new({
+							const s16: RcType<Loud> = loud2;
+							const t12: RcType<Loud> = Rc.new({
 								0: 1,
 								1: "b"
 							} satisfies Loud);
@@ -3191,13 +3191,13 @@ function order(): undefined {
 							}
 						}
 					}
-					let tmp13!: Rc<Loud> | undefined;
+					let tmp13!: RcType<Loud> | undefined;
 					{
 						let unwound19 = false;
 						try {
 							let v31!: Arguments;
-							const s17: Rc<Loud> = loud2;
-							const t13: Rc<Loud> = Rc.Clone<Loud>().clone(loud2);
+							const s17: RcType<Loud> = loud2;
+							const t13: RcType<Loud> = Rc.Clone<Loud>().clone(loud2);
 							tmp13 = t13;
 							const args61: [boolean] = [sharedEqual<Loud>(s17, t13, {
 								...impl22,
@@ -3232,13 +3232,13 @@ function order(): undefined {
 							}
 						}
 					}
-					let tmp14!: Rc<Loud> | undefined;
+					let tmp14!: RcType<Loud> | undefined;
 					{
 						let unwound20 = false;
 						try {
 							let v32!: Arguments;
-							const s18: Rc<Loud> = loud2;
-							const t14: Rc<Loud> = Rc.new({
+							const s18: RcType<Loud> = loud2;
+							const t14: RcType<Loud> = Rc.new({
 								0: 1,
 								1: "c"
 							} satisfies Loud);
@@ -3276,13 +3276,13 @@ function order(): undefined {
 							}
 						}
 					}
-					let tmp15!: Rc<number> | undefined;
+					let tmp15!: RcType<number> | undefined;
 					{
 						let unwound21 = false;
 						try {
 							let v33!: Arguments;
-							const s19: Rc<number> = nan;
-							const t15: Rc<number> = Rc.Clone<number>().clone(nan);
+							const s19: RcType<number> = nan;
+							const t15: RcType<number> = Rc.Clone<number>().clone(nan);
 							tmp15 = t15;
 							const args65: [boolean] = [sharedEqual<number>(s19, t15, {
 								...F64.PartialEq,
@@ -3436,8 +3436,8 @@ export function panicCaseClampBoundsReversed(): undefined {
 export type Celsius = {
 	0: number;
 };
-export function fmt8(self: Celsius, formatter: Formatter): Result<undefined, FmtError> {
-	const s: Formatter = formatter;
+export function fmt8(self: Celsius, formatter: FormatterType): ResultType<undefined, FmtErrorType> {
+	const s: FormatterType = formatter;
 	let v!: Arguments;
 	const args: [number] = [self[0]] satisfies [number];
 	const args2: Argument[] = [Fmt.arg(args[0], I32.Display.fmt)] satisfies Argument[];
@@ -3455,15 +3455,15 @@ export function fmt8(self: Celsius, formatter: Formatter): Result<undefined, Fmt
 	return Formatter.writeFmt(s, v);
 }
 export type Reading = {
-	station: RustString;
+	station: RustStringType;
 	hour: number;
 	temperature: Celsius;
 	humidity: number;
 	gusts: number[];
-	note: Option<string>;
+	note: OptionType<string>;
 	calibrated: boolean;
 };
-export function fmt9(self: Reading, f: Formatter): Result<undefined, FmtError> {
+export function fmt9(self: Reading, f: FormatterType): ResultType<undefined, FmtErrorType> {
 	const names: string[] = [
 		"station",
 		"hour",
@@ -3654,7 +3654,7 @@ export type Six = {
 	4: [number, number];
 	5: number[];
 };
-export function fmt10(self: Six, f: Formatter): Result<undefined, FmtError> {
+export function fmt10(self: Six, f: FormatterType): ResultType<undefined, FmtErrorType> {
 	const vt = U8.Debug;
 	const s: unknown = {
 		data: self[0],
@@ -3804,7 +3804,7 @@ export type Event = {
 	readonly tag: "Quiet";
 } | {
 	readonly tag: "Storm";
-	name: RustString;
+	name: RustStringType;
 	level: number;
 	wind: number;
 	rain: number;
@@ -3819,13 +3819,13 @@ export type Event = {
 	4: number;
 	5: Celsius;
 };
-export function fmt11(self: Event, f: Formatter): Result<undefined, FmtError> {
+export function fmt11(self: Event, f: FormatterType): ResultType<undefined, FmtErrorType> {
 	let matched: boolean = false;
 	if (!matched && true && self.tag === "Quiet") {
 		matched = true;
 		return Formatter.writeStr(f, "Quiet");
 	}
-	let __self0!: RustString;
+	let __self0!: RustStringType;
 	let __self1!: number;
 	let __self2!: number;
 	let __self3!: number;
@@ -4131,16 +4131,16 @@ export function fmt11(self: Event, f: Formatter): Result<undefined, FmtError> {
 export type Wide<T> = {
 	first: T;
 	second: T;
-	third: Option<T>;
+	third: OptionType<T>;
 	fourth: T[];
 	fifth: [T, number];
 	sixth: number;
 };
-export function fmt12<T>(self: Wide<T>, f: Formatter, dictionary1: {
-	"fmt"(value: T, formatter: Formatter): unknown;
+export function fmt12<T>(self: Wide<T>, f: FormatterType, dictionary1: {
+	"fmt"(value: T, formatter: FormatterType): unknown;
 } & {
 	readonly trustedRandomAccess?: boolean | undefined;
-}, layout0: SortLayout, drop0?: (value: T) => void): Result<undefined, FmtError> {
+}, layout0: SortLayout, drop0?: (value: T) => void): ResultType<undefined, FmtErrorType> {
 	const names: string[] = [
 		"first",
 		"second",
@@ -4489,47 +4489,47 @@ export function main(): undefined {
 	derives();
 	return;
 }
-export const impl0 = { fmt: (arg0: Tag, arg1: Formatter) => {
+export const impl0 = { fmt: (arg0: Tag, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt(arg0, arg1);
 } };
-export const impl2 = { clone: (arg0: Tag, _at?: Location) => {
+export const impl2 = { clone: (arg0: Tag, _at?: LocationType): Tag => {
 	return clone(arg0);
 } };
 export const impl3 = { clone: (value: Tag): Tag => {
 	const copy: Tag = value;
 	return { 0: copy[0] } satisfies Tag;
 } };
-export const impl4 = { eq: (arg0: Tag, arg1: Tag, _at?: Location) => {
+export const impl4 = { eq: (arg0: Tag, arg1: Tag, _at?: LocationType): boolean => {
 	return eq(arg0, arg1);
 } };
-export const impl5 = { fmt: (arg0: Label, arg1: Formatter) => {
+export const impl5 = { fmt: (arg0: Label, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt2(arg0, arg1);
 } };
-export const impl7 = { eq: (arg0: Label, arg1: Label, _at?: Location) => {
+export const impl7 = { eq: (arg0: Label, arg1: Label, _at?: LocationType): boolean => {
 	return eq2(arg0, arg1);
 } };
-export const impl8 = { fmt: (arg0: Version, arg1: Formatter) => {
+export const impl8 = { fmt: (arg0: Version, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt3(arg0, arg1);
 } };
-export const impl10 = { eq: (arg0: Version, arg1: Version, _at?: Location) => {
+export const impl10 = { eq: (arg0: Version, arg1: Version, _at?: LocationType): boolean => {
 	return eq3(arg0, arg1);
 } };
-export const impl11 = { partialCmp: (arg0: Version, arg1: Version, _at?: Location) => {
+export const impl11 = { partialCmp: (arg0: Version, arg1: Version, _at?: LocationType): OptionType<OrderingType> => {
 	return partialCmp(arg0, arg1);
 } };
-export const impl12 = { fmt: (arg0: Level, arg1: Formatter) => {
+export const impl12 = { fmt: (arg0: Level, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt4(arg0, arg1);
 } };
-export const impl14 = { eq: (arg0: Level, arg1: Level, _at?: Location) => {
+export const impl14 = { eq: (arg0: Level, arg1: Level, _at?: LocationType): boolean => {
 	return eq4(arg0, arg1);
 } };
-export const impl16 = { partialCmp: (arg0: Level, arg1: Level, _at?: Location) => {
+export const impl16 = { partialCmp: (arg0: Level, arg1: Level, _at?: LocationType): OptionType<OrderingType> => {
 	return partialCmp2(arg0, arg1);
 } };
-export const impl17 = { cmp: (arg0: Level, arg1: Level) => {
+export const impl17 = { cmp: (arg0: Level, arg1: Level): OrderingType => {
 	return cmp(arg0, arg1);
 } };
-export const impl19 = { clone: (arg0: Level, _at?: Location) => {
+export const impl19 = { clone: (arg0: Level, _at?: LocationType): Level => {
 	return clone2(arg0);
 } };
 export const impl20 = { clone: (value: Level): Level => {
@@ -4546,83 +4546,83 @@ export const impl20 = { clone: (value: Level): Level => {
 		}).boost
 	} satisfies Level;
 } };
-export const impl21 = { fmt: (arg0: Loud, arg1: Formatter) => {
+export const impl21 = { fmt: (arg0: Loud, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt5(arg0, arg1);
 } };
-export const impl22 = { eq: (arg0: Loud, arg1: Loud, _at?: Location) => {
+export const impl22 = { eq: (arg0: Loud, arg1: Loud, _at?: LocationType): boolean => {
 	return eq5(arg0, arg1);
 } };
 export const impl24 = {
-	partialCmp: (arg0: Loud, arg1: Loud, _at?: Location) => {
+	partialCmp: (arg0: Loud, arg1: Loud, _at?: LocationType): OptionType<OrderingType> => {
 		return partialCmp3(arg0, arg1);
 	},
-	lt: (arg0: Loud, arg1: Loud, _at?: Location) => {
+	lt: (arg0: Loud, arg1: Loud, _at?: LocationType): boolean => {
 		return lt(arg0, arg1);
 	},
-	gt: (arg0: Loud, arg1: Loud, _at?: Location) => {
+	gt: (arg0: Loud, arg1: Loud, _at?: LocationType): boolean => {
 		return gt(arg0, arg1);
 	}
 };
-export const impl25 = { cmp: (arg0: Loud, arg1: Loud) => {
+export const impl25 = { cmp: (arg0: Loud, arg1: Loud): OrderingType => {
 	return cmp2(arg0, arg1);
 } };
-export const impl26 = { fmt: (arg0: Noisy, arg1: Formatter) => {
+export const impl26 = { fmt: (arg0: Noisy, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt6(arg0, arg1);
 } };
-export const impl28 = { eq: (arg0: Noisy, arg1: Noisy, _at?: Location) => {
+export const impl28 = { eq: (arg0: Noisy, arg1: Noisy, _at?: LocationType): boolean => {
 	return eq6(arg0, arg1);
 } };
-export const impl30 = { partialCmp: (arg0: Noisy, arg1: Noisy, _at?: Location) => {
+export const impl30 = { partialCmp: (arg0: Noisy, arg1: Noisy, _at?: LocationType): OptionType<OrderingType> => {
 	return partialCmp4(arg0, arg1);
 } };
-export const impl31 = { cmp: (arg0: Noisy, arg1: Noisy) => {
+export const impl31 = { cmp: (arg0: Noisy, arg1: Noisy): OrderingType => {
 	return cmp3(arg0, arg1);
 } };
-export const impl33 = { fmt: (arg0: Picky, arg1: Formatter) => {
+export const impl33 = { fmt: (arg0: Picky, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt7(arg0, arg1);
 } };
-export const impl35 = { eq: (arg0: Picky, arg1: Picky, _at?: Location) => {
+export const impl35 = { eq: (arg0: Picky, arg1: Picky, _at?: LocationType): boolean => {
 	return eq7(arg0, arg1);
 } };
-export const impl37 = { partialCmp: (arg0: Picky, arg1: Picky, _at?: Location) => {
+export const impl37 = { partialCmp: (arg0: Picky, arg1: Picky, _at?: LocationType): OptionType<OrderingType> => {
 	return partialCmp5(arg0, arg1);
 } };
 export const impl38 = {
-	cmp: (arg0: Picky, arg1: Picky) => {
+	cmp: (arg0: Picky, arg1: Picky): OrderingType => {
 		return cmp4(arg0, arg1);
 	},
-	max: (arg0: Picky, arg1: Picky) => {
+	max: (arg0: Picky, arg1: Picky): Picky => {
 		return max(arg0, arg1);
 	}
 };
-export const impl39 = { fmt: (arg0: Celsius, arg1: Formatter) => {
+export const impl39 = { fmt: (arg0: Celsius, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt8(arg0, arg1);
 } };
-export const impl40 = { fmt: (arg0: Reading, arg1: Formatter) => {
+export const impl40 = { fmt: (arg0: Reading, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt9(arg0, arg1);
 } };
-export const impl41 = { fmt: (arg0: Six, arg1: Formatter) => {
+export const impl41 = { fmt: (arg0: Six, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt10(arg0, arg1);
 } };
-export const impl42 = { fmt: (arg0: Event, arg1: Formatter) => {
+export const impl42 = { fmt: (arg0: Event, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt11(arg0, arg1);
 } };
 export function impl43<T>(dictionary1: {
-	"fmt"(value: T, formatter: Formatter): unknown;
+	"fmt"(value: T, formatter: FormatterType): unknown;
 } & {
 	readonly trustedRandomAccess?: boolean | undefined;
 }, layout0: SortLayout, drop0?: (value: T) => void): {
-	"fmt"(value: Wide<T>, formatter: Formatter): unknown;
+	"fmt"(value: Wide<T>, formatter: FormatterType): unknown;
 } & {
 	readonly trustedRandomAccess?: boolean | undefined;
 } {
-	const record = { fmt: (arg0: Wide<T>, arg1: Formatter) => {
+	const record = { fmt: (arg0: Wide<T>, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 		return fmt12<T>(arg0, arg1, dictionary1, layout0, drop0);
 	} };
 	return record;
 }
 const pointed$[crate]_64292: {
-	"call"(arg0: string, caller0?: Location, traitCaller?: Location): number | bigint;
+	"call"(arg0: string, caller0?: LocationType, traitCaller?: LocationType): number | bigint;
 }["call"] = (argument0_: string): number | bigint => {
 	return IntegerCrossing.wideHybrid(Str.len(argument0_));
 };

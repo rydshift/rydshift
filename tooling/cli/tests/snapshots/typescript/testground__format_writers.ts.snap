@@ -1,9 +1,9 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
 import { I8, I16, I32, I64, I128, U8, U16, U32, U64, U128, Usize, IntegerCrossing, F32, F64, Atomic, AtomicOrdering, Char, Str, RustString, Fmt, Formatter, DebugStruct, DebugTuple, DebugList, DebugMap, Dyn, print, Vec, some, ok, err, unwinding, Option, Result, Unit, ref, deref, FmtError, Discriminant, Iter } from "@rydshift/mirror";
-import type { Arguments, Argument, Ref, SliceMut, WriteRecord, AtomicType, ArrayIter, FlatMapIter } from "@rydshift/mirror";
+import type { OptionType, ResultType, Arguments, Argument, Ref, FormatterType, DebugStructType, DebugTupleType, DebugListType, SliceMut, FmtErrorType, RustStringType, WriteRecord, AtomicType, ArrayIter, FlatMapIter } from "@rydshift/mirror";
 function dropGlue0(value: Entry): void {
 	drop(value);
 }
@@ -19,7 +19,7 @@ function ENTRY_DROPS(): AtomicType<number | bigint> {
 type Entry = {
 	0: string;
 };
-export function fmt(self: Entry, formatter: Formatter): Result<undefined, FmtError> {
+export function fmt(self: Entry, formatter: FormatterType): ResultType<undefined, FmtErrorType> {
 	return Formatter.writeStr(formatter, self[0]);
 }
 export function drop(self: Entry): undefined {
@@ -27,8 +27,8 @@ export function drop(self: Entry): undefined {
 	return;
 }
 type OwnedEntries = {};
-export function fmt2(self: OwnedEntries, formatter: Formatter): Result<undefined, FmtError> {
-	const s2: DebugList = Formatter.debugList(formatter);
+export function fmt2(self: OwnedEntries, formatter: FormatterType): ResultType<undefined, FmtErrorType> {
+	const s2: DebugListType = Formatter.debugList(formatter);
 	const held: Entry = { 0: "first" } satisfies Entry;
 	let s!: Entry;
 	let live = true;
@@ -56,12 +56,12 @@ export function fmt2(self: OwnedEntries, formatter: Formatter): Result<undefined
 	return DebugList.finish(DebugList.entries(s2, Iter.from([held, s] satisfies Entry[], dropGlue0), impl0, dropGlue0));
 }
 type Pieces = {
-	written: RustString[];
-	failAfter: Option<number | bigint>;
+	written: RustStringType[];
+	failAfter: OptionType<number | bigint>;
 };
 export function default_(): Pieces {
 	return {
-		written: Vec.Default<RustString>({
+		written: Vec.Default<RustStringType>({
 			size: 24,
 			align: 8,
 			niche: {
@@ -75,11 +75,11 @@ export function default_(): Pieces {
 			name: "alloc::string::String",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-		}).default() satisfies RustString[],
-		failAfter: Option.Default<number | bigint>().default() satisfies Option<number | bigint>
+		}).default() satisfies RustStringType[],
+		failAfter: Option.Default<number | bigint>().default() satisfies OptionType<number | bigint>
 	} satisfies Pieces;
 }
-export function writeStr(self: Pieces, piece: string): Result<undefined, FmtError> {
+export function writeStr(self: Pieces, piece: string): ResultType<undefined, FmtErrorType> {
 	if ({
 		...Option.PartialEq({
 			...Usize.PartialEq,
@@ -89,8 +89,8 @@ export function writeStr(self: Pieces, piece: string): Result<undefined, FmtErro
 	}.eq(self.failAfter, some(IntegerCrossing.wideHybrid(Vec.len(self.written))))) {
 		return err(FmtError.error());
 	}
-	const s: RustString[] = self.written;
-	let v!: RustString;
+	const s: RustStringType[] = self.written;
+	let v!: RustStringType;
 	let v2!: Arguments;
 	const args: [string] = [piece] satisfies [string];
 	const args2: Argument[] = [Fmt.arg(args[0], Str.Debug.fmt)] satisfies Argument[];
@@ -109,7 +109,7 @@ export function writeStr(self: Pieces, piece: string): Result<undefined, FmtErro
 	Vec.push(s, v);
 	return ok(void 0);
 }
-export function writeChar(self: Pieces, character: string): Result<undefined, FmtError> {
+export function writeChar(self: Pieces, character: string): ResultType<undefined, FmtErrorType> {
 	if ({
 		...Option.PartialEq({
 			...Usize.PartialEq,
@@ -119,8 +119,8 @@ export function writeChar(self: Pieces, character: string): Result<undefined, Fm
 	}.eq(self.failAfter, some(IntegerCrossing.wideHybrid(Vec.len(self.written))))) {
 		return err(FmtError.error());
 	}
-	const s: RustString[] = self.written;
-	let v!: RustString;
+	const s: RustStringType[] = self.written;
+	let v!: RustStringType;
 	let v2!: Arguments;
 	const args: [string] = [character] satisfies [string];
 	const args2: Argument[] = [Fmt.arg(args[0], Char.Debug.fmt)] satisfies Argument[];
@@ -139,13 +139,13 @@ export function writeChar(self: Pieces, character: string): Result<undefined, Fm
 	Vec.push(s, v);
 	return ok(void 0);
 }
-function emit<Writer>(sink: Writer | Ref<Writer>, dictionary1: WriteRecord<Writer | Ref<Writer>>, drop0?: (value: Writer) => void): Result<undefined, FmtError> {
-	const try_: Result<undefined, FmtError> = dictionary1.writeStr(sink, "generic ");
+function emit<Writer>(sink: Writer | Ref<Writer>, dictionary1: WriteRecord<Writer | Ref<Writer>>, drop0?: (value: Writer) => void): ResultType<undefined, FmtErrorType> {
+	const try_: ResultType<undefined, FmtErrorType> = dictionary1.writeStr(sink, "generic ");
 	if (!try_.ok) {
 		return err(try_.error);
 	}
 	try_.value;
-	const try_2: Result<undefined, FmtError> = dictionary1.writeChar(sink, "G");
+	const try_2: ResultType<undefined, FmtErrorType> = dictionary1.writeChar(sink, "G");
 	if (!try_2.ok) {
 		return err(try_2.error);
 	}
@@ -167,8 +167,8 @@ function emit<Writer>(sink: Writer | Ref<Writer>, dictionary1: WriteRecord<Write
 	}]);
 	return dictionary1.writeFmt(s, v);
 }
-function throughReference<Writer>(sink: Writer | Ref<Writer>, dictionary1: WriteRecord<Writer | Ref<Writer>>, drop0?: (value: Writer) => void): Result<undefined, FmtError> {
-	const try_: Result<undefined, FmtError> = dictionary1.writeStr(ref(() => {
+function throughReference<Writer>(sink: Writer | Ref<Writer>, dictionary1: WriteRecord<Writer | Ref<Writer>>, drop0?: (value: Writer) => void): ResultType<undefined, FmtErrorType> {
+	const try_: ResultType<undefined, FmtErrorType> = dictionary1.writeStr(ref(() => {
 		return sink;
 	}, (value: Writer | Ref<Writer>) => {
 		sink = value;
@@ -186,7 +186,7 @@ function throughReference<Writer>(sink: Writer | Ref<Writer>, dictionary1: Write
 function writers(): undefined {
 	let sink: Pieces = impl3.default();
 	let v!: Arguments;
-	const args: [Result<undefined, FmtError>, Result<undefined, FmtError>] = [impl4.writeFmt(sink, Fmt.compose(["literal"], [], [])), impl4.writeFmt(sink, Fmt.compose([" line\n"], [], []))] satisfies [Result<undefined, FmtError>, Result<undefined, FmtError>];
+	const args: [ResultType<undefined, FmtErrorType>, ResultType<undefined, FmtErrorType>] = [impl4.writeFmt(sink, Fmt.compose(["literal"], [], [])), impl4.writeFmt(sink, Fmt.compose([" line\n"], [], []))] satisfies [ResultType<undefined, FmtErrorType>, ResultType<undefined, FmtErrorType>];
 	const args2: Argument[] = [Fmt.arg(args[0], Result.Debug(Unit.Debug, FmtError.Debug).fmt), Fmt.arg(args[1], Result.Debug(Unit.Debug, FmtError.Debug).fmt)] satisfies Argument[];
 	v = Fmt.compose([
 		"",
@@ -281,7 +281,7 @@ function writers(): undefined {
 			debugHex: null
 		}
 	]);
-	const args5: [Result<undefined, FmtError>] = [impl4.writeFmt(s, v3)] satisfies [Result<undefined, FmtError>];
+	const args5: [ResultType<undefined, FmtErrorType>] = [impl4.writeFmt(s, v3)] satisfies [ResultType<undefined, FmtErrorType>];
 	const args6: Argument[] = [Fmt.arg(args5[0], Result.Debug(Unit.Debug, FmtError.Debug).fmt)] satisfies Argument[];
 	v2 = Fmt.compose(["", "\n"], args6, [{
 		arg: 0,
@@ -296,12 +296,12 @@ function writers(): undefined {
 	}]);
 	print(v2);
 	let v4!: Arguments;
-	const args7: [Result<undefined, FmtError>, Result<undefined, FmtError>, Result<undefined, FmtError>, Result<undefined, FmtError>] = [
+	const args7: [ResultType<undefined, FmtErrorType>, ResultType<undefined, FmtErrorType>, ResultType<undefined, FmtErrorType>, ResultType<undefined, FmtErrorType>] = [
 		writeStr(sink, " direct"),
 		writeChar(sink, "D"),
 		emit<Pieces>(sink, impl4),
 		throughReference<Pieces>(sink, impl4)
-	] satisfies [Result<undefined, FmtError>, Result<undefined, FmtError>, Result<undefined, FmtError>, Result<undefined, FmtError>];
+	] satisfies [ResultType<undefined, FmtErrorType>, ResultType<undefined, FmtErrorType>, ResultType<undefined, FmtErrorType>, ResultType<undefined, FmtErrorType>];
 	const args8: Argument[] = [
 		Fmt.arg(args7[0], Result.Debug(Unit.Debug, FmtError.Debug).fmt),
 		Fmt.arg(args7[1], Result.Debug(Unit.Debug, FmtError.Debug).fmt),
@@ -377,7 +377,7 @@ function writers(): undefined {
 		precision: null,
 		debugHex: null
 	}]);
-	const s4: Result<undefined, FmtError> = impl4.writeFmt(s2, v6);
+	const s4: ResultType<undefined, FmtErrorType> = impl4.writeFmt(s2, v6);
 	const s3: Pieces = sink;
 	let v7!: Arguments;
 	const args11: [FlatMapIter<string, Iterable<string>, string>] = [Str.escapeDebug("q\n")] satisfies [FlatMapIter<string, Iterable<string>, string>];
@@ -393,7 +393,7 @@ function writers(): undefined {
 		precision: null,
 		debugHex: null
 	}]);
-	const args13: [Result<undefined, FmtError>, Result<undefined, FmtError>] = [s4, impl4.writeFmt(s3, v7)] satisfies [Result<undefined, FmtError>, Result<undefined, FmtError>];
+	const args13: [ResultType<undefined, FmtErrorType>, ResultType<undefined, FmtErrorType>] = [s4, impl4.writeFmt(s3, v7)] satisfies [ResultType<undefined, FmtErrorType>, ResultType<undefined, FmtErrorType>];
 	const args14: Argument[] = [Fmt.arg(args13[0], Result.Debug(Unit.Debug, FmtError.Debug).fmt), Fmt.arg(args13[1], Result.Debug(Unit.Debug, FmtError.Debug).fmt)] satisfies Argument[];
 	v5 = Fmt.compose([
 		"",
@@ -422,7 +422,7 @@ function writers(): undefined {
 	}]);
 	print(v5);
 	let v8!: Arguments;
-	const args15: [RustString[]] = [sink.written] satisfies [RustString[]];
+	const args15: [RustStringType[]] = [sink.written] satisfies [RustStringType[]];
 	const args16: Argument[] = [Fmt.arg(args15[0], Vec.Debug(RustString.Debug).fmt)] satisfies Argument[];
 	v8 = Fmt.compose(["pieces ", "\n"], args16, [{
 		arg: 0,
@@ -451,11 +451,11 @@ function writers(): undefined {
 			name: "alloc::string::String",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-		}) satisfies RustString[],
+		}) satisfies RustStringType[],
 		failAfter: some(2)
 	} satisfies Pieces;
 	let v9!: Arguments;
-	const args17: [Result<undefined, FmtError>, RustString[]] = [impl4.writeFmt(failing, Fmt.compose(["a2c"], [], [])), failing.written] satisfies [Result<undefined, FmtError>, RustString[]];
+	const args17: [ResultType<undefined, FmtErrorType>, RustStringType[]] = [impl4.writeFmt(failing, Fmt.compose(["a2c"], [], [])), failing.written] satisfies [ResultType<undefined, FmtErrorType>, RustStringType[]];
 	const args18: Argument[] = [Fmt.arg(args17[0], Result.Debug(Unit.Debug, FmtError.Debug).fmt), Fmt.arg(args17[1], Vec.Debug(RustString.Debug).fmt)] satisfies Argument[];
 	v9 = Fmt.compose([
 		"failure ",
@@ -483,21 +483,21 @@ function writers(): undefined {
 		debugHex: null
 	}]);
 	print(v9);
-	let text: RustString = RustString.new();
+	let text: RustStringType = RustString.new();
 	let v10!: Arguments;
-	const args19: [Result<undefined, FmtError>, Result<undefined, FmtError>, RustString] = [
-		emit<RustString>(ref(() => {
+	const args19: [ResultType<undefined, FmtErrorType>, ResultType<undefined, FmtErrorType>, RustStringType] = [
+		emit<RustStringType>(ref(() => {
 			return text;
-		}, (value: RustString) => {
+		}, (value: RustStringType) => {
 			text = value;
 		}), RustString.FmtWrite),
-		throughReference<RustString>(ref(() => {
+		throughReference<RustStringType>(ref(() => {
 			return text;
-		}, (value2: RustString) => {
+		}, (value2: RustStringType) => {
 			text = value2;
 		}), RustString.FmtWrite),
 		text
-	] satisfies [Result<undefined, FmtError>, Result<undefined, FmtError>, RustString];
+	] satisfies [ResultType<undefined, FmtErrorType>, ResultType<undefined, FmtErrorType>, RustStringType];
 	const args20: Argument[] = [
 		Fmt.arg(args19[0], Result.Debug(Unit.Debug, FmtError.Debug).fmt),
 		Fmt.arg(args19[1], Result.Debug(Unit.Debug, FmtError.Debug).fmt),
@@ -579,10 +579,10 @@ type Point = {
 	x: number;
 	y: number;
 };
-export function fmt3(self: Point, formatter: Formatter): Result<undefined, FmtError> {
-	const s: DebugStruct = Formatter.debugStruct(formatter, "Point");
+export function fmt3(self: Point, formatter: FormatterType): ResultType<undefined, FmtErrorType> {
+	const s: DebugStructType = Formatter.debugStruct(formatter, "Point");
 	const vt = F64.Debug;
-	const s2: DebugStruct = DebugStruct.field(s, "x", {
+	const s2: DebugStructType = DebugStruct.field(s, "x", {
 		data: self.x,
 		layout: {
 			size: 8,
@@ -622,10 +622,10 @@ type Pair = {
 	0: number;
 	1: string;
 };
-export function fmt4(self: Pair, formatter: Formatter): Result<undefined, FmtError> {
-	const s: DebugTuple = Formatter.debugTuple(formatter, "Pair");
+export function fmt4(self: Pair, formatter: FormatterType): ResultType<undefined, FmtErrorType> {
+	const s: DebugTupleType = Formatter.debugTuple(formatter, "Pair");
 	const vt = U8.Debug;
-	const s2: DebugTuple = DebugTuple.field(s, {
+	const s2: DebugTupleType = DebugTuple.field(s, {
 		data: self[0],
 		layout: {
 			size: 1,
@@ -670,13 +670,13 @@ export function fmt4(self: Pair, formatter: Formatter): Result<undefined, FmtErr
 type Bag = {
 	0: number[];
 };
-export function fmt5(self: Bag, formatter: Formatter): Result<undefined, FmtError> {
+export function fmt5(self: Bag, formatter: FormatterType): ResultType<undefined, FmtErrorType> {
 	return DebugList.finish(DebugList.entries(Formatter.debugList(formatter), Vec.iter(self[0]), U8.Debug));
 }
 type Table = {
 	0: [string, number][];
 };
-export function fmt6(self: Table, formatter: Formatter): Result<undefined, FmtError> {
+export function fmt6(self: Table, formatter: FormatterType): ResultType<undefined, FmtErrorType> {
 	return DebugMap.finish(DebugMap.entries(Formatter.debugMap(formatter), Iter.map(Vec.iter(self[0]), (parameter: [string, number]): [string, number] => {
 		let key!: string;
 		let value!: number;
@@ -688,14 +688,14 @@ export function fmt6(self: Table, formatter: Formatter): Result<undefined, FmtEr
 type Tags = {
 	0: string[];
 };
-export function fmt7(self: Tags, formatter: Formatter): Result<undefined, FmtError> {
+export function fmt7(self: Tags, formatter: FormatterType): ResultType<undefined, FmtErrorType> {
 	return DebugList.finish(DebugList.setEntries(Formatter.debugSet(formatter), Vec.iter(self[0]), Char.Debug));
 }
 type Secret = {
 	shown: number;
 };
-export function fmt8(self: Secret, formatter: Formatter): Result<undefined, FmtError> {
-	const s: DebugStruct = Formatter.debugStruct(formatter, "Secret");
+export function fmt8(self: Secret, formatter: FormatterType): ResultType<undefined, FmtErrorType> {
+	const s: DebugStructType = Formatter.debugStruct(formatter, "Secret");
 	const vt = U8.Debug;
 	return DebugStruct.finishNonExhaustive(DebugStruct.field(s, "shown", {
 		data: self.shown,
@@ -718,9 +718,9 @@ export function fmt8(self: Secret, formatter: Formatter): Result<undefined, FmtE
 type Handle = {
 	0: number;
 };
-export function fmt9(self: Handle, formatter: Formatter): Result<undefined, FmtError> {
-	const s: Formatter = formatter;
-	let v!: RustString;
+export function fmt9(self: Handle, formatter: FormatterType): ResultType<undefined, FmtErrorType> {
+	const s: FormatterType = formatter;
+	let v!: RustStringType;
 	let v2!: Arguments;
 	const args: [number] = [self[0]] satisfies [number];
 	const args2: Argument[] = [Fmt.arg(args[0], U32.LowerHex.fmt)] satisfies Argument[];
@@ -739,9 +739,9 @@ export function fmt9(self: Handle, formatter: Formatter): Result<undefined, FmtE
 	return Formatter.pad(s, v.text);
 }
 function shown<T>(value: T, dictionary1: {
-	"fmt"(value: T, formatter: Formatter): unknown;
-}, drop0?: (value: T) => void): RustString {
-	let v!: RustString;
+	"fmt"(value: T, formatter: FormatterType): unknown;
+}, drop0?: (value: T) => void): RustStringType {
+	let v!: RustStringType;
 	let v2!: Arguments;
 	const args: [T] = [value] satisfies [T];
 	const args2: Argument[] = [Fmt.arg(args[0], dictionary1.fmt)] satisfies Argument[];
@@ -1060,7 +1060,7 @@ function builders(): undefined {
 	print(v8);
 	const handle: Handle = { 0: 255 } satisfies Handle;
 	let v9!: Arguments;
-	const args17: [RustString, Handle] = [shown<Handle>(handle, impl11), handle] satisfies [RustString, Handle];
+	const args17: [RustStringType, Handle] = [shown<Handle>(handle, impl11), handle] satisfies [RustStringType, Handle];
 	const args18: Argument[] = [Fmt.arg(args17[1], impl11.fmt), Fmt.arg(args17[0], RustString.Display.fmt)] satisfies Argument[];
 	v9 = Fmt.compose([
 		"",
@@ -1091,10 +1091,10 @@ function builders(): undefined {
 	return;
 }
 function exponents<T>(values: T[] | SliceMut<T>, dictionary1: {
-	"fmt"(value: T, formatter: Formatter): unknown;
-}, drop0?: (value: T) => void): RustString {
-	return RustString.joinBorrowed(Iter.collectVec(Iter.map(Vec.iter(values), (value: T): RustString => {
-		let v!: RustString;
+	"fmt"(value: T, formatter: FormatterType): unknown;
+}, drop0?: (value: T) => void): RustStringType {
+	return RustString.joinBorrowed(Iter.collectVec(Iter.map(Vec.iter(values), (value: T): RustStringType => {
+		let v!: RustStringType;
 		let v2!: Arguments;
 		const args: [T] = [value] satisfies [T];
 		const args2: Argument[] = [Fmt.arg(args[0], dictionary1.fmt)] satisfies Argument[];
@@ -1125,15 +1125,15 @@ function exponents<T>(values: T[] | SliceMut<T>, dictionary1: {
 		name: "alloc::string::String",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	}), " ", { borrow: (value: RustString) => {
+	}), " ", { borrow: (value: RustStringType) => {
 		return value.text;
 	} });
 }
 function hexes<T>(values: T[] | SliceMut<T>, dictionary1: {
-	"fmt"(value: T, formatter: Formatter): unknown;
-}, drop0?: (value: T) => void): RustString {
-	return RustString.joinBorrowed(Iter.collectVec(Iter.map(Vec.iter(values), (value: T): RustString => {
-		let v!: RustString;
+	"fmt"(value: T, formatter: FormatterType): unknown;
+}, drop0?: (value: T) => void): RustStringType {
+	return RustString.joinBorrowed(Iter.collectVec(Iter.map(Vec.iter(values), (value: T): RustStringType => {
+		let v!: RustStringType;
 		let v2!: Arguments;
 		const args: [T] = [value] satisfies [T];
 		const args2: Argument[] = [Fmt.arg(args[0], dictionary1.fmt)] satisfies Argument[];
@@ -1164,7 +1164,7 @@ function hexes<T>(values: T[] | SliceMut<T>, dictionary1: {
 		name: "alloc::string::String",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	}), " ", { borrow: (value: RustString) => {
+	}), " ", { borrow: (value: RustStringType) => {
 		return value.text;
 	} });
 }
@@ -1769,11 +1769,11 @@ function radixes(): undefined {
 	]);
 	print(v9);
 	let v10!: Arguments;
-	const args19: [RustString, RustString] = [exponents<bigint>([
+	const args19: [RustStringType, RustStringType] = [exponents<bigint>([
 		10n,
 		1000000n,
 		123n
-	] satisfies bigint[], U64.LowerExp), hexes<number>([255, 4096] satisfies number[], U16.UpperHex)] satisfies [RustString, RustString];
+	] satisfies bigint[], U64.LowerExp), hexes<number>([255, 4096] satisfies number[], U16.UpperHex)] satisfies [RustStringType, RustStringType];
 	const args20: Argument[] = [Fmt.arg(args19[0], RustString.Display.fmt), Fmt.arg(args19[1], RustString.Display.fmt)] satisfies Argument[];
 	v10 = Fmt.compose([
 		"",
@@ -1809,44 +1809,44 @@ export function main(): undefined {
 	radixes();
 	return;
 }
-export const impl0 = { fmt: (arg0: Entry, arg1: Formatter) => {
+export const impl0 = { fmt: (arg0: Entry, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt(arg0, arg1);
 } };
-export const impl2 = { fmt: (arg0: OwnedEntries, arg1: Formatter) => {
+export const impl2 = { fmt: (arg0: OwnedEntries, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt2(arg0, arg1);
 } };
-export const impl3 = { default: () => {
+export const impl3 = { default: (): Pieces => {
 	return default_();
 } };
 export const impl4 = {
-	writeStr: (arg0: Pieces | Ref<Pieces>, arg1: string) => {
+	writeStr: (arg0: Pieces | Ref<Pieces>, arg1: string): ResultType<undefined, FmtErrorType> => {
 		return writeStr(deref(arg0), arg1);
 	},
-	writeChar: (arg0: Pieces | Ref<Pieces>, arg1: string) => {
+	writeChar: (arg0: Pieces | Ref<Pieces>, arg1: string): ResultType<undefined, FmtErrorType> => {
 		return writeChar(deref(arg0), arg1);
 	},
-	writeFmt: (writer: Pieces, argumentsValue: Arguments) => {
+	writeFmt: (writer: Pieces, argumentsValue: Arguments): ResultType<undefined, FmtErrorType> => {
 		return Fmt.defaultWriteFmt(impl4, writer, argumentsValue);
 	}
 };
-export const impl5 = { fmt: (arg0: Point, arg1: Formatter) => {
+export const impl5 = { fmt: (arg0: Point, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt3(arg0, arg1);
 } };
-export const impl6 = { fmt: (arg0: Pair, arg1: Formatter) => {
+export const impl6 = { fmt: (arg0: Pair, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt4(arg0, arg1);
 } };
-export const impl7 = { fmt: (arg0: Bag, arg1: Formatter) => {
+export const impl7 = { fmt: (arg0: Bag, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt5(arg0, arg1);
 } };
-export const impl8 = { fmt: (arg0: Table, arg1: Formatter) => {
+export const impl8 = { fmt: (arg0: Table, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt6(arg0, arg1);
 } };
-export const impl9 = { fmt: (arg0: Tags, arg1: Formatter) => {
+export const impl9 = { fmt: (arg0: Tags, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt7(arg0, arg1);
 } };
-export const impl10 = { fmt: (arg0: Secret, arg1: Formatter) => {
+export const impl10 = { fmt: (arg0: Secret, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt8(arg0, arg1);
 } };
-export const impl11 = { fmt: (arg0: Handle, arg1: Formatter) => {
+export const impl11 = { fmt: (arg0: Handle, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt9(arg0, arg1);
 } };

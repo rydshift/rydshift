@@ -1,7 +1,7 @@
 // `hash_map::Drain` and `hash_set::Drain`: what a table gave up, in the order it iterated. It is
 // exact in size and fused, and neither `TrustedLen` nor double-ended, as Rust's is not.
 
-import type { Option } from "../../option/index.ts";
+import type { Option } from "../../option/option.ts";
 import { some } from "../../option/option.ts";
 import { Iter } from "../../iter/iter.ts";
 import type { Store } from "./store/store.ts";

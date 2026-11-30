@@ -1,9 +1,9 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
 import { U8, Usize, IntegerCrossing, Bool, Str, Fmt, print, Vec, Mem, some as mirrorSome, ok as mirrorOk, err as mirrorErr, unwinding, continued, continueUnwinding, Option, Result, RefRecord, Rc, Weak, RefCell, BorrowRef, BorrowRefMut, Discriminant, Location } from "@rydshift/mirror";
-import type { Arguments, Argument } from "@rydshift/mirror";
+import type { OptionType, ResultType, Arguments, Argument, RcType, WeakType, RefCellType, BorrowRefType, BorrowRefMutType, LocationType } from "@rydshift/mirror";
 import { impl1, drop, made, Brittle, drop_2 } from "./kit.ts";
 import type { Loud } from "./kit.ts";
 const panicSite0 = Location.at("tooling/testground/src/discards.rs", 41, 11);
@@ -17,23 +17,23 @@ const panicSite7 = Location.at("tooling/testground/src/discards.rs", 68, 45);
 const panicSite8 = Location.at("tooling/testground/src/discards.rs", 82, 17);
 const panicSite9 = Location.at("tooling/testground/src/discards.rs", 83, 18);
 const panicSite10 = Location.at("tooling/testground/src/discards.rs", 84, 17);
-function dropGlue0(value: RefCell<Weak<Node>>): void {
+function dropGlue0(value: RefCellType<WeakType<Node>>): void {
 	Weak.drop(RefCell.intoInner(value));
 }
 function dropGlue1(value: Loud): void {
 	drop(value);
 }
-function dropGlue2(value: Option<Loud>): void {
+function dropGlue2(value: OptionType<Loud>): void {
 	if (value !== null) {
 		dropGlue1(value);
 	}
 }
-function dropGlue6(value: Rc<Node>[]): void {
+function dropGlue6(value: RcType<Node>[]): void {
 	Vec.dropEach(value, (element) => {
 		dropGlue3(element);
 	});
 }
-function dropGlue5(value: RefCell<Rc<Node>[]>): void {
+function dropGlue5(value: RefCellType<RcType<Node>[]>): void {
 	dropGlue6(RefCell.intoInner(value));
 }
 function dropGlue4(value: Node): void {
@@ -52,12 +52,12 @@ function dropGlue4(value: Node): void {
 		throw continueUnwinding(failure);
 	}
 }
-function dropGlue3(value: Rc<Node>): void {
+function dropGlue3(value: RcType<Node>): void {
 	if (Rc.drop(value)) {
 		dropGlue4(value.value);
 	}
 }
-function dropGlue7(value: Option<Rc<Node>>): void {
+function dropGlue7(value: OptionType<RcType<Node>>): void {
 	if (value !== null) {
 		dropGlue3(value);
 	}
@@ -67,7 +67,7 @@ function dropGlue8(value: Loud[]): void {
 		dropGlue1(element);
 	});
 }
-function dropGlue9(value: Result<Loud, Loud>): void {
+function dropGlue9(value: ResultType<Loud, Loud>): void {
 	if (value.ok) {
 		dropGlue1(value.value);
 	} else {
@@ -90,7 +90,7 @@ function dropGlue11(value: [Loud, Loud]): void {
 		throw continueUnwinding(failure5);
 	}
 }
-function dropGlue10(value: Option<[Loud, Loud]>): void {
+function dropGlue10(value: OptionType<[Loud, Loud]>): void {
 	if (value !== null) {
 		dropGlue11(value);
 	}
@@ -98,7 +98,7 @@ function dropGlue10(value: Option<[Loud, Loud]>): void {
 function dropGlue12(value: Brittle): void {
 	drop_2(value);
 }
-function dropGlue13(value: Option<Brittle>): void {
+function dropGlue13(value: OptionType<Brittle>): void {
 	if (value !== null) {
 		dropGlue12(value);
 	}
@@ -119,12 +119,12 @@ function dropGlue15(value: [Brittle, Brittle]): void {
 		throw continueUnwinding(failure);
 	}
 }
-function dropGlue14(value: Option<[Brittle, Brittle]>): void {
+function dropGlue14(value: OptionType<[Brittle, Brittle]>): void {
 	if (value !== null) {
 		dropGlue15(value);
 	}
 }
-function dropGlue16(value: Result<Brittle, Brittle>): void {
+function dropGlue16(value: ResultType<Brittle, Brittle>): void {
 	if (value.ok) {
 		dropGlue12(value.value);
 	} else {
@@ -132,12 +132,12 @@ function dropGlue16(value: Result<Brittle, Brittle>): void {
 	}
 }
 type Node = {
-	parent: RefCell<Weak<Node>>;
-	children: RefCell<Rc<Node>[]>;
+	parent: RefCellType<WeakType<Node>>;
+	children: RefCellType<RcType<Node>[]>;
 };
-function node(): Rc<Node> {
-	const held2: RefCell<Weak<Node>> = RefCell.new(Weak.new() satisfies Weak<Node>);
-	let s!: RefCell<Rc<Node>[]>;
+function node(): RcType<Node> {
+	const held2: RefCellType<WeakType<Node>> = RefCell.new(Weak.new() satisfies WeakType<Node>);
+	let s!: RefCellType<RcType<Node>[]>;
 	let live = true;
 	{
 		let unwound = false;
@@ -156,7 +156,7 @@ function node(): Rc<Node> {
 				name: "alloc::rcs::rc::Rc<testground::discards::Node>",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-			}) satisfies Rc<Node>[]);
+			}) satisfies RcType<Node>[]);
 			live = false;
 		} catch (thrown) {
 			unwound = true;
@@ -179,16 +179,16 @@ function node(): Rc<Node> {
 		children: s
 	} satisfies Node);
 }
-function ok(label: string): Result<Loud, Loud> {
+function ok(label: string): ResultType<Loud, Loud> {
 	return mirrorOk({ 0: label } satisfies Loud);
 }
-function err(label: string): Result<Loud, Loud> {
+function err(label: string): ResultType<Loud, Loud> {
 	return mirrorErr({ 0: label } satisfies Loud);
 }
-function some(label: string): Option<Loud> {
+function some(label: string): OptionType<Loud> {
 	return mirrorSome({ 0: label } satisfies Loud);
 }
-function none(): Option<Loud> {
+function none(): OptionType<Loud> {
 	return null;
 }
 function removed(): undefined {
@@ -288,11 +288,11 @@ function removed(): undefined {
 				}
 			}
 			print(Fmt.compose(["after remove\n"], [], []));
-			let tmp2!: Option<Loud> | undefined;
+			let tmp2!: OptionType<Loud> | undefined;
 			{
 				let unwound4 = false;
 				try {
-					const t2: Option<Loud> = Vec.pop(items);
+					const t2: OptionType<Loud> = Vec.pop(items);
 					tmp2 = t2;
 				} catch (thrown4) {
 					unwound4 = true;
@@ -374,31 +374,31 @@ function removed(): undefined {
 						debugHex: null
 					}]);
 					print(v);
-					const root: Rc<Node> = node();
+					const root: RcType<Node> = node();
 					{
 						let unwound20 = false;
 						try {
-							const child: Rc<Node> = node();
+							const child: RcType<Node> = node();
 							let live3 = true;
 							{
 								let unwound19 = false;
 								try {
-									const leaf: Rc<Node> = node();
+									const leaf: RcType<Node> = node();
 									{
 										let unwound18 = false;
 										try {
-											let tmp5!: BorrowRefMut<Weak<Node>> | undefined;
+											let tmp5!: BorrowRefMutType<WeakType<Node>> | undefined;
 											{
 												let unwound9 = false;
 												try {
-													const value: Weak<Node> = Rc.downgrade(root);
+													const value: WeakType<Node> = Rc.downgrade(root);
 													let live4 = true;
 													{
 														let unwound8 = false;
 														try {
-															const t5: BorrowRefMut<Weak<Node>> = RefCell.borrowMut(child.value.parent, panicSite1);
+															const t5: BorrowRefMutType<WeakType<Node>> = RefCell.borrowMut(child.value.parent, panicSite1);
 															tmp5 = t5;
-															const place: Weak<Node> = t5.v;
+															const place: WeakType<Node> = t5.v;
 															live4 = false;
 															{
 																let unwound7 = false;
@@ -448,18 +448,18 @@ function removed(): undefined {
 													}
 												}
 											}
-											let tmp6!: BorrowRefMut<Weak<Node>> | undefined;
+											let tmp6!: BorrowRefMutType<WeakType<Node>> | undefined;
 											{
 												let unwound12 = false;
 												try {
-													const value2: Weak<Node> = Rc.downgrade(child);
+													const value2: WeakType<Node> = Rc.downgrade(child);
 													let live5 = true;
 													{
 														let unwound11 = false;
 														try {
-															const t6: BorrowRefMut<Weak<Node>> = RefCell.borrowMut(leaf.value.parent, panicSite2);
+															const t6: BorrowRefMutType<WeakType<Node>> = RefCell.borrowMut(leaf.value.parent, panicSite2);
 															tmp6 = t6;
-															const place2: Weak<Node> = t6.v;
+															const place2: WeakType<Node> = t6.v;
 															live5 = false;
 															{
 																let unwound10 = false;
@@ -509,11 +509,11 @@ function removed(): undefined {
 													}
 												}
 											}
-											let tmp7!: BorrowRefMut<Rc<Node>[]> | undefined;
+											let tmp7!: BorrowRefMutType<RcType<Node>[]> | undefined;
 											{
 												let unwound13 = false;
 												try {
-													const t7: BorrowRefMut<Rc<Node>[]> = RefCell.borrowMut(root.value.children, panicSite3);
+													const t7: BorrowRefMutType<RcType<Node>[]> = RefCell.borrowMut(root.value.children, panicSite3);
 													tmp7 = t7;
 													Vec.push(t7.v, Rc.Clone<Node>().clone(child));
 												} catch (thrown13) {
@@ -532,11 +532,11 @@ function removed(): undefined {
 													}
 												}
 											}
-											let tmp8!: BorrowRefMut<Rc<Node>[]> | undefined;
+											let tmp8!: BorrowRefMutType<RcType<Node>[]> | undefined;
 											{
 												let unwound14 = false;
 												try {
-													const t8: BorrowRefMut<Rc<Node>[]> = RefCell.borrowMut(child.value.children, panicSite4);
+													const t8: BorrowRefMutType<RcType<Node>[]> = RefCell.borrowMut(child.value.children, panicSite4);
 													tmp8 = t8;
 													Vec.push(t8.v, Rc.Clone<Node>().clone(leaf));
 												} catch (thrown14) {
@@ -584,14 +584,14 @@ function removed(): undefined {
 												debugHex: null
 											}]);
 											print(v2);
-											let tmp9!: BorrowRefMut<Rc<Node>[]> | undefined;
-											let tmp10!: Rc<Node> | undefined;
+											let tmp9!: BorrowRefMutType<RcType<Node>[]> | undefined;
+											let tmp10!: RcType<Node> | undefined;
 											{
 												let unwound15 = false;
 												try {
-													const t9: BorrowRefMut<Rc<Node>[]> = RefCell.borrowMut(root.value.children, panicSite5);
+													const t9: BorrowRefMutType<RcType<Node>[]> = RefCell.borrowMut(root.value.children, panicSite5);
 													tmp9 = t9;
-													const t10: Rc<Node> = Vec.remove(t9.v, IntegerCrossing.narrowHybrid(0), panicSite6);
+													const t10: RcType<Node> = Vec.remove(t9.v, IntegerCrossing.narrowHybrid(0), panicSite6);
 													tmp10 = t10;
 												} catch (thrown15) {
 													unwound15 = true;
@@ -670,15 +670,15 @@ function removed(): undefined {
 											print(v3);
 											live3 = false;
 											dropGlue3(child);
-											let tmp11!: BorrowRef<Weak<Node>> | undefined;
-											let tmp12!: Option<Rc<Node>> | undefined;
+											let tmp11!: BorrowRefType<WeakType<Node>> | undefined;
+											let tmp12!: OptionType<RcType<Node>> | undefined;
 											{
 												let unwound16 = false;
 												try {
 													let v4!: Arguments;
-													const t11: BorrowRef<Weak<Node>> = RefCell.borrow(leaf.value.parent, panicSite7);
+													const t11: BorrowRefType<WeakType<Node>> = RefCell.borrow(leaf.value.parent, panicSite7);
 													tmp11 = t11;
-													const t12: Option<Rc<Node>> = Weak.upgrade(t11.v);
+													const t12: OptionType<RcType<Node>> = Weak.upgrade(t11.v);
 													tmp12 = t12;
 													const args7: [boolean] = [Option.isSome(t12)] satisfies [boolean];
 													const args8: Argument[] = [Fmt.arg(args7[0], Bool.Display.fmt)] satisfies Argument[];
@@ -844,14 +844,14 @@ function removed(): undefined {
 	}
 }
 function combinators(): undefined {
-	let tmp!: Option<Loud> | undefined;
-	let tmp2!: Option<Loud> | undefined;
+	let tmp!: OptionType<Loud> | undefined;
+	let tmp2!: OptionType<Loud> | undefined;
 	{
 		let unwound3 = false;
 		try {
 			let v!: Arguments;
-			const operand: Result<Loud, Loud> = ok("a");
-			let v2!: Option<Loud>;
+			const operand: ResultType<Loud, Loud> = ok("a");
+			let v2!: OptionType<Loud>;
 			{
 				let unwound = false;
 				try {
@@ -872,11 +872,11 @@ function combinators(): undefined {
 					}
 				}
 			}
-			const t: Option<Loud> = v2;
+			const t: OptionType<Loud> = v2;
 			tmp = t;
 			const s: boolean = Option.isSome(t);
-			const operand2: Result<Loud, Loud> = err("b");
-			let v3!: Option<Loud>;
+			const operand2: ResultType<Loud, Loud> = err("b");
+			let v3!: OptionType<Loud>;
 			{
 				let unwound2 = false;
 				try {
@@ -897,7 +897,7 @@ function combinators(): undefined {
 					}
 				}
 			}
-			const t2: Option<Loud> = v3;
+			const t2: OptionType<Loud> = v3;
 			tmp2 = t2;
 			const args: [boolean, boolean] = [s, Option.isSome(t2)] satisfies [boolean, boolean];
 			const args2: Argument[] = [Fmt.arg(args[0], Bool.Display.fmt), Fmt.arg(args[1], Bool.Display.fmt)] satisfies Argument[];
@@ -973,14 +973,14 @@ function combinators(): undefined {
 			}
 		}
 	}
-	let tmp3!: Option<Loud> | undefined;
-	let tmp4!: Option<Loud> | undefined;
+	let tmp3!: OptionType<Loud> | undefined;
+	let tmp4!: OptionType<Loud> | undefined;
 	{
 		let unwound6 = false;
 		try {
 			let v4!: Arguments;
-			const operand3: Result<Loud, Loud> = ok("c");
-			let v5!: Option<Loud>;
+			const operand3: ResultType<Loud, Loud> = ok("c");
+			let v5!: OptionType<Loud>;
 			{
 				let unwound4 = false;
 				try {
@@ -1001,11 +1001,11 @@ function combinators(): undefined {
 					}
 				}
 			}
-			const t3: Option<Loud> = v5;
+			const t3: OptionType<Loud> = v5;
 			tmp3 = t3;
 			const s2: boolean = Option.isSome(t3);
-			const operand4: Result<Loud, Loud> = err("d");
-			let v6!: Option<Loud>;
+			const operand4: ResultType<Loud, Loud> = err("d");
+			let v6!: OptionType<Loud>;
 			{
 				let unwound5 = false;
 				try {
@@ -1026,7 +1026,7 @@ function combinators(): undefined {
 					}
 				}
 			}
-			const t4: Option<Loud> = v6;
+			const t4: OptionType<Loud> = v6;
 			tmp4 = t4;
 			const args3: [boolean, boolean] = [s2, Option.isSome(t4)] satisfies [boolean, boolean];
 			const args4: Argument[] = [Fmt.arg(args3[0], Bool.Display.fmt), Fmt.arg(args3[1], Bool.Display.fmt)] satisfies Argument[];
@@ -1109,7 +1109,7 @@ function combinators(): undefined {
 		let unwound10 = false;
 		try {
 			let v7!: Arguments;
-			const operand5: Result<Loud, Loud> = ok("e");
+			const operand5: ResultType<Loud, Loud> = ok("e");
 			let v8!: Loud;
 			{
 				let unwound7 = false;
@@ -1134,7 +1134,7 @@ function combinators(): undefined {
 			const t5: Loud = v8;
 			tmp5 = t5;
 			const s3: string = t5[0];
-			const operand6: Result<Loud, Loud> = err("f");
+			const operand6: ResultType<Loud, Loud> = err("f");
 			let v9!: Loud;
 			{
 				let unwound8 = false;
@@ -1160,7 +1160,7 @@ function combinators(): undefined {
 			tmp6 = t6;
 			const s4: string = s3;
 			const s5: string = t6[0];
-			const operand7: Result<Loud, Loud> = ok("g");
+			const operand7: ResultType<Loud, Loud> = ok("g");
 			const operand8: string = "ok";
 			let v10!: Loud;
 			{
@@ -1301,7 +1301,7 @@ function combinators(): undefined {
 		let unwound13 = false;
 		try {
 			let v11!: Arguments;
-			const held2: Result<Loud, Loud> = ok("h");
+			const held2: ResultType<Loud, Loud> = ok("h");
 			let s6!: Loud;
 			let live = true;
 			{
@@ -1325,7 +1325,7 @@ function combinators(): undefined {
 					}
 				}
 			}
-			const operand9: Result<Loud, Loud> = held2;
+			const operand9: ResultType<Loud, Loud> = held2;
 			const operand10: Loud = s6;
 			let v12!: Loud;
 			{
@@ -1389,7 +1389,7 @@ function combinators(): undefined {
 		let unwound16 = false;
 		try {
 			let v13!: Arguments;
-			const held3: Result<Loud, Loud> = err("i");
+			const held3: ResultType<Loud, Loud> = err("i");
 			let s7!: Loud;
 			let live2 = true;
 			{
@@ -1413,7 +1413,7 @@ function combinators(): undefined {
 					}
 				}
 			}
-			const operand11: Result<Loud, Loud> = held3;
+			const operand11: ResultType<Loud, Loud> = held3;
 			const operand12: Loud = s7;
 			let v14!: Loud;
 			{
@@ -1473,8 +1473,8 @@ function combinators(): undefined {
 		}
 	}
 	let v15!: Arguments;
-	const held4: Option<Loud> = some("j");
-	let s8!: Option<Loud>;
+	const held4: OptionType<Loud> = some("j");
+	let s8!: OptionType<Loud>;
 	let live3 = true;
 	{
 		let unwound17 = false;
@@ -1497,10 +1497,10 @@ function combinators(): undefined {
 			}
 		}
 	}
-	const operand13: Option<Loud> = held4;
-	const operand14: Option<Loud> = s8;
+	const operand13: OptionType<Loud> = held4;
+	const operand14: OptionType<Loud> = s8;
 	const unused: boolean = operand13 !== null;
-	let v16!: Option<Loud>;
+	let v16!: OptionType<Loud>;
 	{
 		let unwound18 = false;
 		try {
@@ -1521,9 +1521,9 @@ function combinators(): undefined {
 			}
 		}
 	}
-	const held5: Option<Loud> = v16;
+	const held5: OptionType<Loud> = v16;
 	let s9!: {
-		"call"(arg0: Loud, caller0?: Location, traitCaller?: Location): string;
+		"call"(arg0: Loud, caller0?: LocationType, traitCaller?: LocationType): string;
 	}["call"];
 	let live4 = true;
 	{
@@ -1564,7 +1564,7 @@ function combinators(): undefined {
 			}
 		}
 	}
-	const args11: [Option<string>] = [Option.map(held5, s9)] satisfies [Option<string>];
+	const args11: [OptionType<string>] = [Option.map(held5, s9)] satisfies [OptionType<string>];
 	const args12: Argument[] = [Fmt.arg(args11[0], Option.Debug(Str.Debug).fmt)] satisfies Argument[];
 	v15 = Fmt.compose(["or ", "\n"], args12, [{
 		arg: 0,
@@ -1579,8 +1579,8 @@ function combinators(): undefined {
 	}]);
 	print(v15);
 	let v17!: Arguments;
-	const held6: Option<Loud> = none();
-	let s10!: Option<Loud>;
+	const held6: OptionType<Loud> = none();
+	let s10!: OptionType<Loud>;
 	let live5 = true;
 	{
 		let unwound21 = false;
@@ -1603,10 +1603,10 @@ function combinators(): undefined {
 			}
 		}
 	}
-	const operand15: Option<Loud> = held6;
-	const operand16: Option<Loud> = s10;
+	const operand15: OptionType<Loud> = held6;
+	const operand16: OptionType<Loud> = s10;
 	const unused2: boolean = operand15 !== null;
-	let v18!: Option<Loud>;
+	let v18!: OptionType<Loud>;
 	{
 		let unwound22 = false;
 		try {
@@ -1627,9 +1627,9 @@ function combinators(): undefined {
 			}
 		}
 	}
-	const held7: Option<Loud> = v18;
+	const held7: OptionType<Loud> = v18;
 	let s11!: {
-		"call"(arg0: Loud, caller0?: Location, traitCaller?: Location): string;
+		"call"(arg0: Loud, caller0?: LocationType, traitCaller?: LocationType): string;
 	}["call"];
 	let live6 = true;
 	{
@@ -1670,7 +1670,7 @@ function combinators(): undefined {
 			}
 		}
 	}
-	const args13: [Option<string>] = [Option.map(held7, s11)] satisfies [Option<string>];
+	const args13: [OptionType<string>] = [Option.map(held7, s11)] satisfies [OptionType<string>];
 	const args14: Argument[] = [Fmt.arg(args13[0], Option.Debug(Str.Debug).fmt)] satisfies Argument[];
 	v17 = Fmt.compose(["or ", "\n"], args14, [{
 		arg: 0,
@@ -1689,7 +1689,7 @@ function combinators(): undefined {
 		let unwound27 = false;
 		try {
 			let v19!: Arguments;
-			const held8: Option<Loud> = some("l");
+			const held8: OptionType<Loud> = some("l");
 			let s12!: Loud;
 			let live7 = true;
 			{
@@ -1713,7 +1713,7 @@ function combinators(): undefined {
 					}
 				}
 			}
-			const operand17: Option<Loud> = held8;
+			const operand17: OptionType<Loud> = held8;
 			const operand18: Loud = s12;
 			const unused3: boolean = operand17 !== null;
 			let v20!: Loud;
@@ -1774,7 +1774,7 @@ function combinators(): undefined {
 		let unwound30 = false;
 		try {
 			let v21!: Arguments;
-			const held9: Option<Loud> = none();
+			const held9: OptionType<Loud> = none();
 			let s13!: Loud;
 			let live8 = true;
 			{
@@ -1798,7 +1798,7 @@ function combinators(): undefined {
 					}
 				}
 			}
-			const operand19: Option<Loud> = held9;
+			const operand19: OptionType<Loud> = held9;
 			const operand20: Loud = s13;
 			const unused4: boolean = operand19 !== null;
 			let v22!: Loud;
@@ -1854,13 +1854,13 @@ function combinators(): undefined {
 			}
 		}
 	}
-	let tmp12!: Result<Loud, Loud> | undefined;
-	let tmp13!: Result<Loud, Loud> | undefined;
+	let tmp12!: ResultType<Loud, Loud> | undefined;
+	let tmp13!: ResultType<Loud, Loud> | undefined;
 	{
 		let unwound35 = false;
 		try {
 			let v23!: Arguments;
-			const held10: Option<Loud> = some("n");
+			const held10: OptionType<Loud> = some("n");
 			let s14!: Loud;
 			let live9 = true;
 			{
@@ -1884,10 +1884,10 @@ function combinators(): undefined {
 					}
 				}
 			}
-			const operand21: Option<Loud> = held10;
+			const operand21: OptionType<Loud> = held10;
 			const operand22: Loud = s14;
 			const unused5: boolean = operand21 !== null;
-			let v24!: Result<Loud, Loud>;
+			let v24!: ResultType<Loud, Loud>;
 			{
 				let unwound32 = false;
 				try {
@@ -1908,10 +1908,10 @@ function combinators(): undefined {
 					}
 				}
 			}
-			const t12: Result<Loud, Loud> = v24;
+			const t12: ResultType<Loud, Loud> = v24;
 			tmp12 = t12;
 			const s16: boolean = Result.isOk(t12);
-			const held11: Option<Loud> = none();
+			const held11: OptionType<Loud> = none();
 			let s15!: Loud;
 			let live10 = true;
 			{
@@ -1935,10 +1935,10 @@ function combinators(): undefined {
 					}
 				}
 			}
-			const operand23: Option<Loud> = held11;
+			const operand23: OptionType<Loud> = held11;
 			const operand24: Loud = s15;
 			const unused6: boolean = operand23 !== null;
-			let v25!: Result<Loud, Loud>;
+			let v25!: ResultType<Loud, Loud>;
 			{
 				let unwound34 = false;
 				try {
@@ -1959,7 +1959,7 @@ function combinators(): undefined {
 					}
 				}
 			}
-			const t13: Result<Loud, Loud> = v25;
+			const t13: ResultType<Loud, Loud> = v25;
 			tmp13 = t13;
 			const args19: [boolean, boolean] = [s16, Result.isOk(t13)] satisfies [boolean, boolean];
 			const args20: Argument[] = [Fmt.arg(args19[0], Bool.Display.fmt), Fmt.arg(args19[1], Bool.Display.fmt)] satisfies Argument[];
@@ -2035,10 +2035,10 @@ function combinators(): undefined {
 			}
 		}
 	}
-	const held13: Option<Loud> = some("p");
+	const held13: OptionType<Loud> = some("p");
 	let s18!: Loud;
 	let s19!: {
-		"call"(arg0: Loud, caller0?: Location, traitCaller?: Location): Loud;
+		"call"(arg0: Loud, caller0?: LocationType, traitCaller?: LocationType): Loud;
 	}["call"];
 	let live13 = true;
 	{
@@ -2046,7 +2046,7 @@ function combinators(): undefined {
 		try {
 			const held12: Loud = { 0: "p fallback" } satisfies Loud;
 			let s17!: {
-				"call"(arg0: Loud, caller0?: Location, traitCaller?: Location): Loud;
+				"call"(arg0: Loud, caller0?: LocationType, traitCaller?: LocationType): Loud;
 			}["call"];
 			let live12 = true;
 			{
@@ -2127,10 +2127,10 @@ function combinators(): undefined {
 			}
 		}
 	}
-	const operand25: Option<Loud> = held13;
+	const operand25: OptionType<Loud> = held13;
 	const operand26: Loud = s18;
 	const operand27: {
-		"call"(arg0: Loud, caller0?: Location, traitCaller?: Location): Loud;
+		"call"(arg0: Loud, caller0?: LocationType, traitCaller?: LocationType): Loud;
 	}["call"] = s19;
 	const unused7: boolean = operand25 !== null;
 	let v27!: Loud;
@@ -2176,14 +2176,14 @@ function combinators(): undefined {
 			print(v28);
 			live14 = false;
 			dropGlue1(mapped);
-			let tmp14!: Option<Loud> | undefined;
+			let tmp14!: OptionType<Loud> | undefined;
 			{
 				let unwound42 = false;
 				try {
 					let v29!: Arguments;
-					const held14: Option<Loud> = some("q");
+					const held14: OptionType<Loud> = some("q");
 					let s20!: {
-						"call"(arg0: Loud, caller0?: Location, traitCaller?: Location): boolean;
+						"call"(arg0: Loud, caller0?: LocationType, traitCaller?: LocationType): boolean;
 					}["call"];
 					let live15 = true;
 					{
@@ -2215,11 +2215,11 @@ function combinators(): undefined {
 							}
 						}
 					}
-					const operand28: Option<Loud> = held14;
+					const operand28: OptionType<Loud> = held14;
 					const operand29: {
-						"call"(arg0: Loud, caller0?: Location, traitCaller?: Location): boolean;
+						"call"(arg0: Loud, caller0?: LocationType, traitCaller?: LocationType): boolean;
 					}["call"] = s20;
-					let v30!: Option<Loud>;
+					let v30!: OptionType<Loud>;
 					let kept3 = false;
 					{
 						let unwound41 = false;
@@ -2242,7 +2242,7 @@ function combinators(): undefined {
 							}
 						}
 					}
-					const t14: Option<Loud> = v30;
+					const t14: OptionType<Loud> = v30;
 					tmp14 = t14;
 					const args25: [boolean] = [Option.isSome(t14)] satisfies [boolean];
 					const args26: Argument[] = [Fmt.arg(args25[0], Bool.Display.fmt)] satisfies Argument[];
@@ -2274,14 +2274,14 @@ function combinators(): undefined {
 					}
 				}
 			}
-			let tmp15!: Option<Loud> | undefined;
+			let tmp15!: OptionType<Loud> | undefined;
 			{
 				let unwound45 = false;
 				try {
 					let v31!: Arguments;
-					const held15: Option<Loud> = some("r");
+					const held15: OptionType<Loud> = some("r");
 					let s21!: {
-						"call"(arg0: Loud, caller0?: Location, traitCaller?: Location): boolean;
+						"call"(arg0: Loud, caller0?: LocationType, traitCaller?: LocationType): boolean;
 					}["call"];
 					let live16 = true;
 					{
@@ -2313,11 +2313,11 @@ function combinators(): undefined {
 							}
 						}
 					}
-					const operand30: Option<Loud> = held15;
+					const operand30: OptionType<Loud> = held15;
 					const operand31: {
-						"call"(arg0: Loud, caller0?: Location, traitCaller?: Location): boolean;
+						"call"(arg0: Loud, caller0?: LocationType, traitCaller?: LocationType): boolean;
 					}["call"] = s21;
-					let v32!: Option<Loud>;
+					let v32!: OptionType<Loud>;
 					let kept4 = false;
 					{
 						let unwound44 = false;
@@ -2340,7 +2340,7 @@ function combinators(): undefined {
 							}
 						}
 					}
-					const t15: Option<Loud> = v32;
+					const t15: OptionType<Loud> = v32;
 					tmp15 = t15;
 					const args27: [boolean] = [Option.isSome(t15)] satisfies [boolean];
 					const args28: Argument[] = [Fmt.arg(args27[0], Bool.Display.fmt)] satisfies Argument[];
@@ -2372,14 +2372,14 @@ function combinators(): undefined {
 					}
 				}
 			}
-			let tmp16!: Option<[Loud, Loud]> | undefined;
-			let tmp17!: Option<[Loud, Loud]> | undefined;
+			let tmp16!: OptionType<[Loud, Loud]> | undefined;
+			let tmp17!: OptionType<[Loud, Loud]> | undefined;
 			{
 				let unwound50 = false;
 				try {
 					let v33!: Arguments;
-					const held16: Option<Loud> = some("s");
-					let s22!: Option<Loud>;
+					const held16: OptionType<Loud> = some("s");
+					let s22!: OptionType<Loud>;
 					let live17 = true;
 					{
 						let unwound46 = false;
@@ -2402,9 +2402,9 @@ function combinators(): undefined {
 							}
 						}
 					}
-					const operand32: Option<Loud> = held16;
-					const operand33: Option<Loud> = s22;
-					let v34!: Option<[Loud, Loud]>;
+					const operand32: OptionType<Loud> = held16;
+					const operand33: OptionType<Loud> = s22;
+					let v34!: OptionType<[Loud, Loud]>;
 					v34 = Option.zip(operand32, operand33);
 					if (v34 === null) {
 						{
@@ -2424,11 +2424,11 @@ function combinators(): undefined {
 							}
 						}
 					}
-					const t16: Option<[Loud, Loud]> = v34;
+					const t16: OptionType<[Loud, Loud]> = v34;
 					tmp16 = t16;
 					const s24: boolean = Option.isSome(t16);
-					const held17: Option<Loud> = some("t");
-					let s23!: Option<Loud>;
+					const held17: OptionType<Loud> = some("t");
+					let s23!: OptionType<Loud>;
 					let live18 = true;
 					{
 						let unwound48 = false;
@@ -2451,9 +2451,9 @@ function combinators(): undefined {
 							}
 						}
 					}
-					const operand34: Option<Loud> = held17;
-					const operand35: Option<Loud> = s23;
-					let v35!: Option<[Loud, Loud]>;
+					const operand34: OptionType<Loud> = held17;
+					const operand35: OptionType<Loud> = s23;
+					let v35!: OptionType<[Loud, Loud]>;
 					v35 = Option.zip(operand34, operand35);
 					if (v35 === null) {
 						{
@@ -2473,7 +2473,7 @@ function combinators(): undefined {
 							}
 						}
 					}
-					const t17: Option<[Loud, Loud]> = v35;
+					const t17: OptionType<[Loud, Loud]> = v35;
 					tmp17 = t17;
 					const args29: [boolean, boolean] = [s24, Option.isSome(t17)] satisfies [boolean, boolean];
 					const args30: Argument[] = [Fmt.arg(args29[0], Bool.Display.fmt), Fmt.arg(args29[1], Bool.Display.fmt)] satisfies Argument[];
@@ -2549,14 +2549,14 @@ function combinators(): undefined {
 					}
 				}
 			}
-			let tmp18!: Option<Loud> | undefined;
-			let tmp19!: Option<Loud> | undefined;
+			let tmp18!: OptionType<Loud> | undefined;
+			let tmp19!: OptionType<Loud> | undefined;
 			{
 				let unwound55 = false;
 				try {
 					let v36!: Arguments;
-					const held18: Option<Loud> = some("u");
-					let s25!: Option<Loud>;
+					const held18: OptionType<Loud> = some("u");
+					let s25!: OptionType<Loud>;
 					let live19 = true;
 					{
 						let unwound51 = false;
@@ -2579,9 +2579,9 @@ function combinators(): undefined {
 							}
 						}
 					}
-					const operand36: Option<Loud> = held18;
-					const operand37: Option<Loud> = s25;
-					let v37!: Option<Loud>;
+					const operand36: OptionType<Loud> = held18;
+					const operand37: OptionType<Loud> = s25;
+					let v37!: OptionType<Loud>;
 					v37 = Option.xor(operand36, operand37);
 					if (v37 === null) {
 						{
@@ -2601,11 +2601,11 @@ function combinators(): undefined {
 							}
 						}
 					}
-					const t18: Option<Loud> = v37;
+					const t18: OptionType<Loud> = v37;
 					tmp18 = t18;
 					const s27: boolean = Option.isSome(t18);
-					const held19: Option<Loud> = none();
-					let s26!: Option<Loud>;
+					const held19: OptionType<Loud> = none();
+					let s26!: OptionType<Loud>;
 					let live20 = true;
 					{
 						let unwound53 = false;
@@ -2628,9 +2628,9 @@ function combinators(): undefined {
 							}
 						}
 					}
-					const operand38: Option<Loud> = held19;
-					const operand39: Option<Loud> = s26;
-					let v38!: Option<Loud>;
+					const operand38: OptionType<Loud> = held19;
+					const operand39: OptionType<Loud> = s26;
+					let v38!: OptionType<Loud>;
 					v38 = Option.xor(operand38, operand39);
 					if (v38 === null) {
 						{
@@ -2650,7 +2650,7 @@ function combinators(): undefined {
 							}
 						}
 					}
-					const t19: Option<Loud> = v38;
+					const t19: OptionType<Loud> = v38;
 					tmp19 = t19;
 					const args31: [boolean, boolean] = [s27, Option.isSome(t19)] satisfies [boolean, boolean];
 					const args32: Argument[] = [Fmt.arg(args31[0], Bool.Display.fmt), Fmt.arg(args31[1], Bool.Display.fmt)] satisfies Argument[];
@@ -2727,7 +2727,7 @@ function combinators(): undefined {
 				}
 			}
 			const chosen: boolean = true;
-			let tmp20!: Option<Loud> | undefined;
+			let tmp20!: OptionType<Loud> | undefined;
 			{
 				let unwound57 = false;
 				try {
@@ -2735,7 +2735,7 @@ function combinators(): undefined {
 					const operand40: boolean = chosen;
 					const operand41: Loud = { 0: "w" } satisfies Loud;
 					const unused8: boolean = !operand40;
-					let v40!: Option<Loud>;
+					let v40!: OptionType<Loud>;
 					{
 						let unwound56 = false;
 						try {
@@ -2756,7 +2756,7 @@ function combinators(): undefined {
 							}
 						}
 					}
-					const t20: Option<Loud> = v40;
+					const t20: OptionType<Loud> = v40;
 					tmp20 = t20;
 					const args33: [boolean] = [Option.isSome(t20)] satisfies [boolean];
 					const args34: Argument[] = [Fmt.arg(args33[0], Bool.Display.fmt)] satisfies Argument[];
@@ -2788,7 +2788,7 @@ function combinators(): undefined {
 					}
 				}
 			}
-			let tmp21!: Option<Loud> | undefined;
+			let tmp21!: OptionType<Loud> | undefined;
 			{
 				let unwound59 = false;
 				try {
@@ -2796,7 +2796,7 @@ function combinators(): undefined {
 					const operand42: boolean = !chosen;
 					const operand43: Loud = { 0: "x" } satisfies Loud;
 					const unused9: boolean = !operand42;
-					let v42!: Option<Loud>;
+					let v42!: OptionType<Loud>;
 					{
 						let unwound58 = false;
 						try {
@@ -2817,7 +2817,7 @@ function combinators(): undefined {
 							}
 						}
 					}
-					const t21: Option<Loud> = v42;
+					const t21: OptionType<Loud> = v42;
 					tmp21 = t21;
 					const args35: [boolean] = [Option.isSome(t21)] satisfies [boolean];
 					const args36: Argument[] = [Fmt.arg(args35[0], Bool.Display.fmt)] satisfies Argument[];
@@ -2873,7 +2873,7 @@ export function main(): undefined {
 	print(Fmt.compose(["end\n"], [], []));
 	return;
 }
-function held(value: Brittle): Option<Brittle> {
+function held(value: Brittle): OptionType<Brittle> {
 	let live = true;
 	{
 		let unwound = false;
@@ -2897,10 +2897,10 @@ function held(value: Brittle): Option<Brittle> {
 		}
 	}
 }
-function empty(): Option<Brittle> {
+function empty(): OptionType<Brittle> {
 	return null;
 }
-function failed(error: Brittle): Result<Brittle, Brittle> {
+function failed(error: Brittle): ResultType<Brittle, Brittle> {
 	let live = true;
 	{
 		let unwound = false;
@@ -2929,7 +2929,7 @@ export function panicCaseUnwrapOrFallback(): undefined {
 	{
 		let unwound3 = false;
 		try {
-			const held2: Option<Brittle> = held(Brittle.quiet("held while fallback unwinds"));
+			const held2: OptionType<Brittle> = held(Brittle.quiet("held while fallback unwinds"));
 			let s!: Brittle;
 			let live = true;
 			{
@@ -2953,7 +2953,7 @@ export function panicCaseUnwrapOrFallback(): undefined {
 					}
 				}
 			}
-			const operand: Option<Brittle> = held2;
+			const operand: OptionType<Brittle> = held2;
 			const operand2: Brittle = s;
 			const unused: boolean = operand !== null;
 			let v!: Brittle;
@@ -2998,14 +2998,14 @@ export function panicCaseUnwrapOrFallback(): undefined {
 	return;
 }
 export function panicCaseThenSome(): undefined {
-	let tmp!: Option<Brittle> | undefined;
+	let tmp!: OptionType<Brittle> | undefined;
 	{
 		let unwound2 = false;
 		try {
 			const operand: boolean = false;
 			const operand2: Brittle = Brittle.panicking("then_some value");
 			const unused: boolean = !operand;
-			let v!: Option<Brittle>;
+			let v!: OptionType<Brittle>;
 			{
 				let unwound = false;
 				try {
@@ -3026,7 +3026,7 @@ export function panicCaseThenSome(): undefined {
 					}
 				}
 			}
-			const t: Option<Brittle> = v;
+			const t: OptionType<Brittle> = v;
 			tmp = t;
 		} catch (thrown2) {
 			unwound2 = true;
@@ -3047,13 +3047,13 @@ export function panicCaseThenSome(): undefined {
 	return;
 }
 export function panicCaseFilter(): undefined {
-	let tmp!: Option<Brittle> | undefined;
+	let tmp!: OptionType<Brittle> | undefined;
 	{
 		let unwound3 = false;
 		try {
-			const held2: Option<Brittle> = held(Brittle.panicking("filtered payload"));
+			const held2: OptionType<Brittle> = held(Brittle.panicking("filtered payload"));
 			let s!: {
-				"call"(arg0: Brittle, caller0?: Location, traitCaller?: Location): boolean;
+				"call"(arg0: Brittle, caller0?: LocationType, traitCaller?: LocationType): boolean;
 			}["call"];
 			let live = true;
 			{
@@ -3079,11 +3079,11 @@ export function panicCaseFilter(): undefined {
 					}
 				}
 			}
-			const operand: Option<Brittle> = held2;
+			const operand: OptionType<Brittle> = held2;
 			const operand2: {
-				"call"(arg0: Brittle, caller0?: Location, traitCaller?: Location): boolean;
+				"call"(arg0: Brittle, caller0?: LocationType, traitCaller?: LocationType): boolean;
 			}["call"] = s;
-			let v!: Option<Brittle>;
+			let v!: OptionType<Brittle>;
 			let kept = false;
 			{
 				let unwound2 = false;
@@ -3106,7 +3106,7 @@ export function panicCaseFilter(): undefined {
 					}
 				}
 			}
-			const t: Option<Brittle> = v;
+			const t: OptionType<Brittle> = v;
 			tmp = t;
 		} catch (thrown3) {
 			unwound3 = true;
@@ -3127,12 +3127,12 @@ export function panicCaseFilter(): undefined {
 	return;
 }
 export function panicCaseZip(): undefined {
-	let tmp!: Option<[Brittle, Brittle]> | undefined;
+	let tmp!: OptionType<[Brittle, Brittle]> | undefined;
 	{
 		let unwound3 = false;
 		try {
-			const held2: Option<Brittle> = held(Brittle.panicking("unpartnered payload"));
-			let s!: Option<Brittle>;
+			const held2: OptionType<Brittle> = held(Brittle.panicking("unpartnered payload"));
+			let s!: OptionType<Brittle>;
 			let live = true;
 			{
 				let unwound = false;
@@ -3155,9 +3155,9 @@ export function panicCaseZip(): undefined {
 					}
 				}
 			}
-			const operand: Option<Brittle> = held2;
-			const operand2: Option<Brittle> = s;
-			let v!: Option<[Brittle, Brittle]>;
+			const operand: OptionType<Brittle> = held2;
+			const operand2: OptionType<Brittle> = s;
+			let v!: OptionType<[Brittle, Brittle]>;
 			v = Option.zip(operand, operand2);
 			if (v === null) {
 				{
@@ -3177,7 +3177,7 @@ export function panicCaseZip(): undefined {
 					}
 				}
 			}
-			const t: Option<[Brittle, Brittle]> = v;
+			const t: OptionType<[Brittle, Brittle]> = v;
 			tmp = t;
 		} catch (thrown3) {
 			unwound3 = true;
@@ -3198,12 +3198,12 @@ export function panicCaseZip(): undefined {
 	return;
 }
 export function panicCaseXor(): undefined {
-	let tmp!: Option<Brittle> | undefined;
+	let tmp!: OptionType<Brittle> | undefined;
 	{
 		let unwound3 = false;
 		try {
-			const held2: Option<Brittle> = held(Brittle.panicking("xor left"));
-			let s!: Option<Brittle>;
+			const held2: OptionType<Brittle> = held(Brittle.panicking("xor left"));
+			let s!: OptionType<Brittle>;
 			let live = true;
 			{
 				let unwound = false;
@@ -3226,9 +3226,9 @@ export function panicCaseXor(): undefined {
 					}
 				}
 			}
-			const operand: Option<Brittle> = held2;
-			const operand2: Option<Brittle> = s;
-			let v!: Option<Brittle>;
+			const operand: OptionType<Brittle> = held2;
+			const operand2: OptionType<Brittle> = s;
+			let v!: OptionType<Brittle>;
 			v = Option.xor(operand, operand2);
 			if (v === null) {
 				{
@@ -3248,7 +3248,7 @@ export function panicCaseXor(): undefined {
 					}
 				}
 			}
-			const t: Option<Brittle> = v;
+			const t: OptionType<Brittle> = v;
 			tmp = t;
 		} catch (thrown3) {
 			unwound3 = true;
@@ -3273,10 +3273,10 @@ export function panicCaseMapOrFallback(): undefined {
 	{
 		let unwound5 = false;
 		try {
-			const held3: Option<Brittle> = mirrorSome(Brittle.quiet("mapped input"));
+			const held3: OptionType<Brittle> = mirrorSome(Brittle.quiet("mapped input"));
 			let s2!: Brittle;
 			let s3!: {
-				"call"(arg0: Brittle, caller0?: Location, traitCaller?: Location): Brittle;
+				"call"(arg0: Brittle, caller0?: LocationType, traitCaller?: LocationType): Brittle;
 			}["call"];
 			let live3 = true;
 			{
@@ -3284,7 +3284,7 @@ export function panicCaseMapOrFallback(): undefined {
 				try {
 					const held2: Brittle = Brittle.panicking("map fallback");
 					let s!: {
-						"call"(arg0: Brittle, caller0?: Location, traitCaller?: Location): Brittle;
+						"call"(arg0: Brittle, caller0?: LocationType, traitCaller?: LocationType): Brittle;
 					}["call"];
 					let live2 = true;
 					{
@@ -3366,10 +3366,10 @@ export function panicCaseMapOrFallback(): undefined {
 					}
 				}
 			}
-			const operand: Option<Brittle> = held3;
+			const operand: OptionType<Brittle> = held3;
 			const operand2: Brittle = s2;
 			const operand3: {
-				"call"(arg0: Brittle, caller0?: Location, traitCaller?: Location): Brittle;
+				"call"(arg0: Brittle, caller0?: LocationType, traitCaller?: LocationType): Brittle;
 			}["call"] = s3;
 			const unused: boolean = operand !== null;
 			let v2!: Brittle;
@@ -3418,7 +3418,7 @@ export function panicCaseResultError(): undefined {
 	{
 		let unwound3 = false;
 		try {
-			const held2: Result<Brittle, Brittle> = failed(Brittle.panicking("result error"));
+			const held2: ResultType<Brittle, Brittle> = failed(Brittle.panicking("result error"));
 			let s!: Brittle;
 			let live = true;
 			{
@@ -3442,7 +3442,7 @@ export function panicCaseResultError(): undefined {
 					}
 				}
 			}
-			const operand: Result<Brittle, Brittle> = held2;
+			const operand: ResultType<Brittle, Brittle> = held2;
 			const operand2: Brittle = s;
 			let v!: Brittle;
 			{
@@ -3490,12 +3490,12 @@ export function panicCaseResultError(): undefined {
 	return;
 }
 export function panicCaseResultOk(): undefined {
-	let tmp!: Option<Brittle> | undefined;
+	let tmp!: OptionType<Brittle> | undefined;
 	{
 		let unwound2 = false;
 		try {
-			const operand: Result<Brittle, Brittle> = failed(Brittle.panicking("ok discarded error"));
-			let v!: Option<Brittle>;
+			const operand: ResultType<Brittle, Brittle> = failed(Brittle.panicking("ok discarded error"));
+			let v!: OptionType<Brittle>;
 			{
 				let unwound = false;
 				try {
@@ -3516,7 +3516,7 @@ export function panicCaseResultOk(): undefined {
 					}
 				}
 			}
-			const t: Option<Brittle> = v;
+			const t: OptionType<Brittle> = v;
 			tmp = t;
 		} catch (thrown2) {
 			unwound2 = true;
@@ -3537,12 +3537,12 @@ export function panicCaseResultOk(): undefined {
 	return;
 }
 export function panicCaseResultErr(): undefined {
-	let tmp!: Option<Brittle> | undefined;
+	let tmp!: OptionType<Brittle> | undefined;
 	{
 		let unwound2 = false;
 		try {
-			const operand: Result<Brittle, Brittle> = mirrorOk(Brittle.panicking("err discarded value"));
-			let v!: Option<Brittle>;
+			const operand: ResultType<Brittle, Brittle> = mirrorOk(Brittle.panicking("err discarded value"));
+			let v!: OptionType<Brittle>;
 			{
 				let unwound = false;
 				try {
@@ -3563,7 +3563,7 @@ export function panicCaseResultErr(): undefined {
 					}
 				}
 			}
-			const t: Option<Brittle> = v;
+			const t: OptionType<Brittle> = v;
 			tmp = t;
 		} catch (thrown2) {
 			unwound2 = true;

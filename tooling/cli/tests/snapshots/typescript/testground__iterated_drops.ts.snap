@@ -3,7 +3,7 @@ source: tooling/cli/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
 import { I32, U8, Usize, IntegerCrossing, Bool, Fmt, print, Island, Vec, some, panicArguments, unwinding, continued, continueUnwinding, Option, Range, Rc, Weak, Discriminant, HashMap, BTreeMap, Iter, Location, RandomState } from "@rydshift/mirror";
-import type { Arguments, Argument, Ref, OrderingType, Peekable, ArrayIter, MapIter, FilterIter, ZipIter, ChainIter, SkipIter, TakeWhileIter, SkipWhileIter, MapWhileIter, StepByIter, RevIter, FlatMapIter, FlattenIter, InspectIter, FuseIter } from "@rydshift/mirror";
+import type { OptionType, Arguments, Argument, IterType, Ref, RcType, WeakType, OrderingType, HashMapType, BTreeMapType, RandomStateType, Peekable, ArrayIter, MapIter, FilterIter, ZipIter, ChainIter, SkipIter, TakeWhileIter, SkipWhileIter, MapWhileIter, StepByIter, RevIter, FlatMapIter, FlattenIter, InspectIter, FuseIter, LocationType } from "@rydshift/mirror";
 import { drop_4, ticks } from "./kit.ts";
 import type { Tick } from "./kit.ts";
 const panicSite0 = Location.at("tooling/testground/src/iterated_drops.rs", 19, 38);
@@ -61,12 +61,12 @@ function dropGlue3(value: Tick[]): void {
 function dropGlue4(value: [number, Tick]): void {
 	dropGlue0(value[1]);
 }
-function dropGlue5(value: BTreeMap<number, Tick>): void {
+function dropGlue5(value: BTreeMapType<number, Tick>): void {
 	Vec.dropEach(BTreeMap.dropOrder(value), (entry) => {
 		dropGlue0(entry[1]);
 	});
 }
-function dropGlue6(value: HashMap<number, Tick, RandomState>): void {
+function dropGlue6(value: HashMapType<number, Tick, RandomStateType>): void {
 	for (const entry of value) {
 		dropGlue0(entry[1]);
 	}
@@ -90,20 +90,20 @@ function dropGlue8(value: [Tick[], Tick[]]): void {
 		throw continueUnwinding(failure);
 	}
 }
-function dropGlue9(value: Option<Tick>): void {
+function dropGlue9(value: OptionType<Tick>): void {
 	if (value !== null) {
 		dropGlue0(value);
 	}
 }
-function dropGlue10(value: Rc<number>): void {
+function dropGlue10(value: RcType<number>): void {
 	Rc.drop(value);
 }
-function dropGlue11(value: Option<Rc<number>>): void {
+function dropGlue11(value: OptionType<RcType<number>>): void {
 	if (value !== null) {
 		dropGlue10(value);
 	}
 }
-function dropGlue12(value: Rc<number>[]): void {
+function dropGlue12(value: RcType<number>[]): void {
 	Vec.dropEach(value, (element) => {
 		dropGlue10(element);
 	});
@@ -213,11 +213,11 @@ function adapters(): undefined {
 		}
 	}
 	print(Fmt.compose(["after mapped until\n"], [], []));
-	loop3: for (const item5 of Iter.filterMap(Range.new<number>(20, 26), (value: number): Option<Tick> => {
+	loop3: for (const item5 of Iter.filterMap(Range.new<number>(20, 26), (value: number): OptionType<Tick> => {
 		const operand: boolean = U8.rem(value, 2, panicSite0) === 0;
 		const operand2: Tick = { 0: value } satisfies Tick;
 		const unused: boolean = !operand;
-		let v5!: Option<Tick>;
+		let v5!: OptionType<Tick>;
 		{
 			let unwound3 = false;
 			try {
@@ -423,7 +423,7 @@ function adapters(): undefined {
 		let unwound48 = false;
 		try {
 			let next!: Tick;
-			let patternValue2: Option<Tick> = Iter.peek(peeked);
+			let patternValue2: OptionType<Tick> = Iter.peek(peeked);
 			if (true && patternValue2 !== null && (next = patternValue2, true)) {
 				let v9!: Arguments;
 				const args15: [number] = [next[0]] satisfies [number];
@@ -516,9 +516,9 @@ function adapters(): undefined {
 				let unwound47 = false;
 				try {
 					let v12!: Arguments;
-					const args21: [Option<number>] = [Option.map(Iter.peek(peeked2), (next2: Tick): number => {
+					const args21: [OptionType<number>] = [Option.map(Iter.peek(peeked2), (next2: Tick): number => {
 						return next2[0];
-					})] satisfies [Option<number>];
+					})] satisfies [OptionType<number>];
 					const args22: Argument[] = [Fmt.arg(args21[0], Option.Debug(U8.Debug).fmt)] satisfies Argument[];
 					v12 = Fmt.compose(["peeked ", "\n"], args22, [{
 						arg: 0,
@@ -1048,7 +1048,7 @@ function adapters(): undefined {
 						}
 					}
 					print(Fmt.compose(["after stepped\n"], [], []));
-					loop12: for (const item23 of Iter.scanRef<number, number, Tick>(Range.new<number>(170, 175), 0, (count: Ref<number>, value3: number): Option<Tick> => {
+					loop12: for (const item23 of Iter.scanRef<number, number, Tick>(Range.new<number>(170, 175), 0, (count: Ref<number>, value3: number): OptionType<Tick> => {
 						count.v = U8.add(count.v, 1, panicSite3);
 						return Option.boolThen(count.v < 3, (): Tick => {
 							return { 0: value3 } satisfies Tick;
@@ -1107,7 +1107,7 @@ function adapters(): undefined {
 					print(Fmt.compose(["after scanned\n"], [], []));
 					const held4: ArrayIter<Tick> = Vec.intoIter<Tick>(ticks(Range.new<number>(180, 183)), dropGlue0);
 					let s6!: {
-						"call"(arg0: Tick, caller0?: Location, traitCaller?: Location): undefined;
+						"call"(arg0: Tick, caller0?: LocationType, traitCaller?: LocationType): undefined;
 					}["call"];
 					let live6 = true;
 					{
@@ -1218,7 +1218,7 @@ function adapters(): undefined {
 					print(Fmt.compose(["after inspected\n"], [], []));
 					const held5: ArrayIter<Tick> = Vec.intoIter<Tick>(ticks(Range.new<number>(190, 195)), dropGlue0);
 					let s7!: {
-						"call"(arg0: Tick, caller0?: Location, traitCaller?: Location): boolean;
+						"call"(arg0: Tick, caller0?: LocationType, traitCaller?: LocationType): boolean;
 					}["call"];
 					let live7 = true;
 					{
@@ -1314,7 +1314,7 @@ function adapters(): undefined {
 					print(Fmt.compose(["after taken while\n"], [], []));
 					const held6: ArrayIter<Tick> = Vec.intoIter<Tick>(ticks(Range.new<number>(200, 206)), dropGlue0);
 					let s8!: {
-						"call"(arg0: Tick, caller0?: Location, traitCaller?: Location): boolean;
+						"call"(arg0: Tick, caller0?: LocationType, traitCaller?: LocationType): boolean;
 					}["call"];
 					let live8 = true;
 					{
@@ -1410,13 +1410,13 @@ function adapters(): undefined {
 					print(Fmt.compose(["after skipped while\n"], [], []));
 					const held7: ArrayIter<Tick> = Vec.intoIter<Tick>(ticks(Range.new<number>(210, 215)), dropGlue0);
 					let s10!: {
-						"call"(arg0: Tick, caller0?: Location, traitCaller?: Location): Option<Tick>;
+						"call"(arg0: Tick, caller0?: LocationType, traitCaller?: LocationType): OptionType<Tick>;
 					}["call"];
 					let live10 = true;
 					{
 						let unwound37 = false;
 						try {
-							s10 = (tick5: Tick): Option<Tick> => {
+							s10 = (tick5: Tick): OptionType<Tick> => {
 								let live9 = true;
 								{
 									let unwound36 = false;
@@ -1426,7 +1426,7 @@ function adapters(): undefined {
 										const operand3: boolean = s9;
 										const operand4: Tick = tick5;
 										const unused2: boolean = !operand3;
-										let v33!: Option<Tick>;
+										let v33!: OptionType<Tick>;
 										{
 											let unwound35 = false;
 											try {
@@ -1695,7 +1695,7 @@ function adapters(): undefined {
 							{
 								let unwound45 = false;
 								try {
-									const iterator13: Iter<Tick> = Vec.drain(values2, IntegerCrossing.range(Range.new<number | bigint>(1, 4), (crossed3) => {
+									const iterator13: IterType<Tick> = Vec.drain(values2, IntegerCrossing.range(Range.new<number | bigint>(1, 4), (crossed3) => {
 										return IntegerCrossing.narrowHybrid(crossed3);
 									}), dropGlue0);
 									{
@@ -1925,7 +1925,7 @@ function collections(): undefined {
 		}
 	}
 	print(Fmt.compose(["after queue\n"], [], []));
-	const ordered: BTreeMap<number, Tick> = Iter.collectBTreeMap(Iter.map(Range.new<number>(244, 248), (key: number): [number, Tick] => {
+	const ordered: BTreeMapType<number, Tick> = Iter.collectBTreeMap(Iter.map(Range.new<number>(244, 248), (key: number): [number, Tick] => {
 		return [key, { 0: key } satisfies Tick] satisfies [number, Tick];
 	}), U8.Ord, {
 		...U8.PartialEq,
@@ -2027,7 +2027,7 @@ function collections(): undefined {
 					}
 				}
 			}
-			const duplicated: BTreeMap<number, Tick> = Iter.collectBTreeMap(Iter.map(Vec.intoIter<[number, number]>([
+			const duplicated: BTreeMapType<number, Tick> = Iter.collectBTreeMap(Iter.map(Vec.intoIter<[number, number]>([
 				[1, 1] satisfies [number, number],
 				[2, 2] satisfies [number, number],
 				[1, 3] satisfies [number, number]
@@ -2070,7 +2070,7 @@ function collections(): undefined {
 					print(v4);
 					live2 = false;
 					dropGlue5(duplicated);
-					const hashed: HashMap<number, Tick, RandomState> = Iter.collectHashMap(Iter.map(Vec.intoIter<[number, number]>([[1, 4] satisfies [number, number], [1, 5] satisfies [number, number]] satisfies [number, number][], void 0, "positional"), (parameter2: [number, number]): [number, Tick] => {
+					const hashed: HashMapType<number, Tick, RandomStateType> = Iter.collectHashMap(Iter.map(Vec.intoIter<[number, number]>([[1, 4] satisfies [number, number], [1, 5] satisfies [number, number]] satisfies [number, number][], void 0, "positional"), (parameter2: [number, number]): [number, Tick] => {
 						let key4!: number;
 						let value2!: number;
 						const patternValue3 = parameter2;
@@ -2319,7 +2319,7 @@ function collections(): undefined {
 function consumers(): undefined {
 	const held: ArrayIter<Tick> = Vec.intoIter<Tick>(ticks(Range.new<number>(0, 5)), dropGlue0);
 	let s!: {
-		"call"(arg0: Tick, caller0?: Location, traitCaller?: Location): boolean;
+		"call"(arg0: Tick, caller0?: LocationType, traitCaller?: LocationType): boolean;
 	}["call"];
 	let live = true;
 	{
@@ -2474,9 +2474,9 @@ function consumers(): undefined {
 							}]);
 							print(v2);
 							let v3!: Arguments;
-							const held4: Option<Tick> = Iter.last(Vec.intoIter<Tick>(ticks(Range.new<number>(30, 33)), dropGlue0), dropGlue0, panicSite6);
+							const held4: OptionType<Tick> = Iter.last(Vec.intoIter<Tick>(ticks(Range.new<number>(30, 33)), dropGlue0), dropGlue0, panicSite6);
 							let s5!: {
-								"call"(arg0: Tick, caller0?: Location, traitCaller?: Location): number;
+								"call"(arg0: Tick, caller0?: LocationType, traitCaller?: LocationType): number;
 							}["call"];
 							let live7 = true;
 							{
@@ -2517,7 +2517,7 @@ function consumers(): undefined {
 									}
 								}
 							}
-							const args5: [Option<number>] = [Option.map(held4, s5)] satisfies [Option<number>];
+							const args5: [OptionType<number>] = [Option.map(held4, s5)] satisfies [OptionType<number>];
 							const args6: Argument[] = [Fmt.arg(args5[0], Option.Debug(U8.Debug).fmt)] satisfies Argument[];
 							v3 = Fmt.compose(["last ", "\n"], args6, [{
 								arg: 0,
@@ -2538,9 +2538,9 @@ function consumers(): undefined {
 									let v4!: Arguments;
 									const t: ArrayIter<Tick> = Vec.intoIter<Tick>(ticks(Range.new<number>(40, 45)), dropGlue0);
 									tmp = t;
-									const held5: Option<Tick> = Iter.nth(t, IntegerCrossing.narrowHybrid(2), dropGlue0);
+									const held5: OptionType<Tick> = Iter.nth(t, IntegerCrossing.narrowHybrid(2), dropGlue0);
 									let s6!: {
-										"call"(arg0: Tick, caller0?: Location, traitCaller?: Location): number;
+										"call"(arg0: Tick, caller0?: LocationType, traitCaller?: LocationType): number;
 									}["call"];
 									let live8 = true;
 									{
@@ -2581,7 +2581,7 @@ function consumers(): undefined {
 											}
 										}
 									}
-									const args7: [Option<number>] = [Option.map(held5, s6)] satisfies [Option<number>];
+									const args7: [OptionType<number>] = [Option.map(held5, s6)] satisfies [OptionType<number>];
 									const args8: Argument[] = [Fmt.arg(args7[0], Option.Debug(U8.Debug).fmt)] satisfies Argument[];
 									v4 = Fmt.compose(["nth ", "\n"], args8, [{
 										arg: 0,
@@ -2618,11 +2618,11 @@ function consumers(): undefined {
 									let v5!: Arguments;
 									const t2: ArrayIter<Tick> = Vec.intoIter<Tick>(ticks(Range.new<number>(50, 55)), dropGlue0);
 									tmp2 = t2;
-									const held6: Option<Tick> = Iter.find(t2, (item4: Tick): boolean => {
+									const held6: OptionType<Tick> = Iter.find(t2, (item4: Tick): boolean => {
 										return item4[0] === 52;
 									}, dropGlue0);
 									let s7!: {
-										"call"(arg0: Tick, caller0?: Location, traitCaller?: Location): number;
+										"call"(arg0: Tick, caller0?: LocationType, traitCaller?: LocationType): number;
 									}["call"];
 									let live9 = true;
 									{
@@ -2663,7 +2663,7 @@ function consumers(): undefined {
 											}
 										}
 									}
-									const args9: [Option<number>] = [Option.map(held6, s7)] satisfies [Option<number>];
+									const args9: [OptionType<number>] = [Option.map(held6, s7)] satisfies [OptionType<number>];
 									const args10: Argument[] = [Fmt.arg(args9[0], Option.Debug(U8.Debug).fmt)] satisfies Argument[];
 									v5 = Fmt.compose(["found ", "\n"], args10, [{
 										arg: 0,
@@ -2696,7 +2696,7 @@ function consumers(): undefined {
 							let v6!: Arguments;
 							const held7: ArrayIter<Tick> = Vec.intoIter<Tick>(ticks(Range.new<number>(60, 64)), dropGlue0);
 							let s8!: {
-								"call"(arg0: Tick, caller0?: Location, traitCaller?: Location): number;
+								"call"(arg0: Tick, caller0?: LocationType, traitCaller?: LocationType): number;
 							}["call"];
 							let live10 = true;
 							{
@@ -2722,9 +2722,9 @@ function consumers(): undefined {
 									}
 								}
 							}
-							const held8: Option<Tick> = Iter.maxByKey(held7, s8, U8.Ord, U8.PartialOrd, dropGlue0);
+							const held8: OptionType<Tick> = Iter.maxByKey(held7, s8, U8.Ord, U8.PartialOrd, dropGlue0);
 							let s9!: {
-								"call"(arg0: Tick, caller0?: Location, traitCaller?: Location): number;
+								"call"(arg0: Tick, caller0?: LocationType, traitCaller?: LocationType): number;
 							}["call"];
 							let live11 = true;
 							{
@@ -2765,7 +2765,7 @@ function consumers(): undefined {
 									}
 								}
 							}
-							const args11: [Option<number>] = [Option.map(held8, s9)] satisfies [Option<number>];
+							const args11: [OptionType<number>] = [Option.map(held8, s9)] satisfies [OptionType<number>];
 							const args12: Argument[] = [Fmt.arg(args11[0], Option.Debug(U8.Debug).fmt)] satisfies Argument[];
 							v6 = Fmt.compose(["largest ", "\n"], args12, [{
 								arg: 0,
@@ -2813,7 +2813,7 @@ function consumers(): undefined {
 									dropGlue3(mapped);
 									const held9: ArrayIter<Tick> = Vec.intoIter<Tick>(ticks(Range.new<number>(70, 74)), dropGlue0);
 									let s10!: {
-										"call"(arg0: Tick, caller0?: Location, traitCaller?: Location): Tick;
+										"call"(arg0: Tick, caller0?: LocationType, traitCaller?: LocationType): Tick;
 									}["call"];
 									let live13 = true;
 									{
@@ -2859,7 +2859,7 @@ function consumers(): undefined {
 									{
 										let unwound26 = false;
 										try {
-											const first: Option<Tick> = Iter.next(iterator);
+											const first: OptionType<Tick> = Iter.next(iterator);
 											let live15 = true;
 											{
 												let unwound25 = false;
@@ -2867,9 +2867,9 @@ function consumers(): undefined {
 													live14 = false;
 													Iter.drop(iterator);
 													let v8!: Arguments;
-													const args15: [Option<number>] = [Option.map(Option.asRef(first), (item10: Tick): number => {
+													const args15: [OptionType<number>] = [Option.map(Option.asRef(first), (item10: Tick): number => {
 														return item10[0];
-													})] satisfies [Option<number>];
+													})] satisfies [OptionType<number>];
 													const args16: Argument[] = [Fmt.arg(args15[0], Option.Debug(U8.Debug).fmt)] satisfies Argument[];
 													v8 = Fmt.compose(["first ", "\n"], args16, [{
 														arg: 0,
@@ -2924,7 +2924,7 @@ function consumers(): undefined {
 														try {
 															const held11: ArrayIter<Tick> = Vec.intoIter<Tick>(ticks(Range.new<number>(90, 95)), dropGlue0);
 															let s12!: {
-																"call"(arg0: Tick, caller0?: Location, traitCaller?: Location): boolean;
+																"call"(arg0: Tick, caller0?: LocationType, traitCaller?: LocationType): boolean;
 															}["call"];
 															let live18 = true;
 															{
@@ -2996,11 +2996,11 @@ function consumers(): undefined {
 																	const s13: Tick[] = stepped;
 																	live19 = false;
 																	dropGlue8([s13, prefix] satisfies [Tick[], Tick[]]);
-																	const shared: Rc<number> = Rc.new(5);
+																	const shared: RcType<number> = Rc.new(5);
 																	{
 																		let unwound22 = false;
 																		try {
-																			const clones: Rc<number>[] = Iter.collectVec(Iter.map(Range.new<number>(0, 3), (_: number): Rc<number> => {
+																			const clones: RcType<number>[] = Iter.collectVec(Iter.map(Range.new<number>(0, 3), (_: number): RcType<number> => {
 																				return Rc.Clone<number>().clone(shared);
 																			}), dropGlue10, {
 																				size: 8,
@@ -3037,7 +3037,7 @@ function consumers(): undefined {
 																					}]);
 																					print(v10);
 																					live20 = false;
-																					const held12: ArrayIter<Rc<number>> = Vec.intoIter<Rc<number>>(clones, dropGlue10);
+																					const held12: ArrayIter<RcType<number>> = Vec.intoIter<RcType<number>>(clones, dropGlue10);
 																					let s14!: number;
 																					let live21 = true;
 																					{
@@ -3091,15 +3091,15 @@ function consumers(): undefined {
 																						debugHex: null
 																					}]);
 																					print(v11);
-																					let tmp3!: Weak<number> | undefined;
-																					let tmp4!: Option<Rc<number>> | undefined;
+																					let tmp3!: WeakType<number> | undefined;
+																					let tmp4!: OptionType<RcType<number>> | undefined;
 																					{
 																						let unwound20 = false;
 																						try {
 																							let v12!: Arguments;
-																							const t3: Weak<number> = Rc.downgrade(shared);
+																							const t3: WeakType<number> = Rc.downgrade(shared);
 																							tmp3 = t3;
-																							const t4: Option<Rc<number>> = Weak.upgrade(t3);
+																							const t4: OptionType<RcType<number>> = Weak.upgrade(t3);
 																							tmp4 = t4;
 																							const args23: [boolean] = [Option.isSome(t4)] satisfies [boolean];
 																							const args24: Argument[] = [Fmt.arg(args23[0], Bool.Display.fmt)] satisfies Argument[];
@@ -3366,7 +3366,7 @@ export function panicCaseLoopBody(): undefined {
 export function panicCaseMapClosure(): undefined {
 	const held: ArrayIter<Tick> = Vec.intoIter<Tick>(ticks(Range.new<number>(0, 4)), dropGlue0);
 	let s2!: {
-		"call"(arg0: Tick, caller0?: Location, traitCaller?: Location): [number, Tick];
+		"call"(arg0: Tick, caller0?: LocationType, traitCaller?: LocationType): [number, Tick];
 	}["call"];
 	let live2 = true;
 	{
@@ -3546,7 +3546,7 @@ export function panicCaseMapClosure(): undefined {
 export function panicCaseFilterClosure(): undefined {
 	const held: ArrayIter<Tick> = Vec.intoIter<Tick>(ticks(Range.new<number>(10, 14)), dropGlue0);
 	let s!: {
-		"call"(arg0: Tick, caller0?: Location, traitCaller?: Location): boolean;
+		"call"(arg0: Tick, caller0?: LocationType, traitCaller?: LocationType): boolean;
 	}["call"];
 	let live = true;
 	{
@@ -3663,7 +3663,7 @@ export function panicCaseFilterClosure(): undefined {
 export function panicCaseTakeWhileClosure(): undefined {
 	const held: ArrayIter<Tick> = Vec.intoIter<Tick>(ticks(Range.new<number>(20, 24)), dropGlue0);
 	let s!: {
-		"call"(arg0: Tick, caller0?: Location, traitCaller?: Location): boolean;
+		"call"(arg0: Tick, caller0?: LocationType, traitCaller?: LocationType): boolean;
 	}["call"];
 	let live = true;
 	{
@@ -3780,7 +3780,7 @@ export function panicCaseTakeWhileClosure(): undefined {
 export function panicCaseSkipWhileClosure(): undefined {
 	const held: ArrayIter<Tick> = Vec.intoIter<Tick>(ticks(Range.new<number>(30, 34)), dropGlue0);
 	let s!: {
-		"call"(arg0: Tick, caller0?: Location, traitCaller?: Location): boolean;
+		"call"(arg0: Tick, caller0?: LocationType, traitCaller?: LocationType): boolean;
 	}["call"];
 	let live = true;
 	{
@@ -3897,7 +3897,7 @@ export function panicCaseSkipWhileClosure(): undefined {
 export function panicCaseInspectClosure(): undefined {
 	const held: ArrayIter<Tick> = Vec.intoIter<Tick>(ticks(Range.new<number>(40, 44)), dropGlue0);
 	let s!: {
-		"call"(arg0: Tick, caller0?: Location, traitCaller?: Location): undefined;
+		"call"(arg0: Tick, caller0?: LocationType, traitCaller?: LocationType): undefined;
 	}["call"];
 	let live = true;
 	{
@@ -4010,7 +4010,7 @@ export function panicCaseInspectClosure(): undefined {
 	return;
 }
 export function panicCaseFindClosure(): undefined {
-	let v2!: Option<Tick>;
+	let v2!: OptionType<Tick>;
 	let tmp!: ArrayIter<Tick> | undefined;
 	{
 		let unwound = false;
@@ -4054,7 +4054,7 @@ export function panicCaseFindClosure(): undefined {
 			}
 		}
 	}
-	const found: Option<Tick> = v2;
+	const found: OptionType<Tick> = v2;
 	{
 		let unwound2 = false;
 		try {
@@ -4090,7 +4090,7 @@ export function panicCaseFindClosure(): undefined {
 export function panicCaseForEachClosure(): undefined {
 	const held: ArrayIter<Tick> = Vec.intoIter<Tick>(ticks(Range.new<number>(60, 64)), dropGlue0);
 	let s!: {
-		"call"(arg0: Tick, caller0?: Location, traitCaller?: Location): undefined;
+		"call"(arg0: Tick, caller0?: LocationType, traitCaller?: LocationType): undefined;
 	}["call"];
 	let live = true;
 	{
@@ -4153,7 +4153,7 @@ export function panicCaseForEachClosure(): undefined {
 export function panicCaseFoldClosure(): undefined {
 	const held: ArrayIter<Tick> = Vec.intoIter<Tick>(ticks(Range.new<number>(70, 74)), dropGlue0);
 	let s!: {
-		"call"(arg0: number, arg1: Tick, caller0?: Location, traitCaller?: Location): number;
+		"call"(arg0: number, arg1: Tick, caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"];
 	let live = true;
 	{
@@ -4232,7 +4232,7 @@ export function panicCaseFoldClosure(): undefined {
 export function panicCaseMaxByClosure(): undefined {
 	const held: ArrayIter<Tick> = Vec.intoIter<Tick>(ticks(Range.new<number>(80, 84)), dropGlue0);
 	let s!: {
-		"call"(arg0: Tick, arg1: Tick, caller0?: Location, traitCaller?: Location): OrderingType;
+		"call"(arg0: Tick, arg1: Tick, caller0?: LocationType, traitCaller?: LocationType): OrderingType;
 	}["call"];
 	let live = true;
 	{
@@ -4289,7 +4289,7 @@ export function panicCaseMaxByClosure(): undefined {
 			}
 		}
 	}
-	const largest: Option<Tick> = Iter.maxBy(held, s, dropGlue0);
+	const largest: OptionType<Tick> = Iter.maxBy(held, s, dropGlue0);
 	{
 		let unwound2 = false;
 		try {
@@ -4325,7 +4325,7 @@ export function panicCaseMaxByClosure(): undefined {
 export function panicCaseMaxByKeyClosure(): undefined {
 	const held: ArrayIter<Tick> = Vec.intoIter<Tick>(ticks(Range.new<number>(90, 94)), dropGlue0);
 	let s!: {
-		"call"(arg0: Tick, caller0?: Location, traitCaller?: Location): number;
+		"call"(arg0: Tick, caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"];
 	let live = true;
 	{
@@ -4368,7 +4368,7 @@ export function panicCaseMaxByKeyClosure(): undefined {
 			}
 		}
 	}
-	const largest: Option<Tick> = Iter.maxByKey(held, s, U8.Ord, U8.PartialOrd, dropGlue0);
+	const largest: OptionType<Tick> = Iter.maxByKey(held, s, U8.Ord, U8.PartialOrd, dropGlue0);
 	{
 		let unwound2 = false;
 		try {
@@ -4404,7 +4404,7 @@ export function panicCaseMaxByKeyClosure(): undefined {
 export function panicCasePartitionClosure(): undefined {
 	const held: ArrayIter<Tick> = Vec.intoIter<Tick>(ticks(Range.new<number>(100, 105)), dropGlue0);
 	let s!: {
-		"call"(arg0: Tick, caller0?: Location, traitCaller?: Location): boolean;
+		"call"(arg0: Tick, caller0?: LocationType, traitCaller?: LocationType): boolean;
 	}["call"];
 	let live = true;
 	{
@@ -4536,7 +4536,7 @@ export function panicCaseNextIfClosure(): undefined {
 	{
 		let unwound3 = false;
 		try {
-			const first: Option<Tick> = Iter.nextIf(values, (tick: Tick): boolean => {
+			const first: OptionType<Tick> = Iter.nextIf(values, (tick: Tick): boolean => {
 				return tick[0] === 110;
 			});
 			let live = true;
@@ -4560,7 +4560,7 @@ export function panicCaseNextIfClosure(): undefined {
 					print(v);
 					live = false;
 					dropGlue9(first);
-					const second: Option<Tick> = Iter.nextIf(values, (tick2: Tick): boolean => {
+					const second: OptionType<Tick> = Iter.nextIf(values, (tick2: Tick): boolean => {
 						let b: boolean = tick2[0] === 111;
 						let v2!: Arguments;
 						if (b) {
@@ -4642,55 +4642,55 @@ export function panicCaseNextIfClosure(): undefined {
 	}
 }
 const pointed$[crate]_152612: {
-	"call"(arg0: number, caller0?: Location, traitCaller?: Location): Tick;
+	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): Tick;
 }["call"] = (argument0: number) => {
 	return { 0: argument0 };
 };
 Island.registerValue("[crate]:152612", pointed$[crate]_152612);
 const pointed$[crate]_152678: {
-	"call"(arg0: number, caller0?: Location, traitCaller?: Location): Tick;
+	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): Tick;
 }["call"] = (argument0: number) => {
 	return { 0: argument0 };
 };
 Island.registerValue("[crate]:152678", pointed$[crate]_152678);
 const pointed$[crate]_152820: {
-	"call"(arg0: number, caller0?: Location, traitCaller?: Location): Tick;
+	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): Tick;
 }["call"] = (argument0: number) => {
 	return { 0: argument0 };
 };
 Island.registerValue("[crate]:152820", pointed$[crate]_152820);
 const pointed$[crate]_152867: {
-	"call"(arg0: number, caller0?: Location, traitCaller?: Location): Tick;
+	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): Tick;
 }["call"] = (argument0: number) => {
 	return { 0: argument0 };
 };
 Island.registerValue("[crate]:152867", pointed$[crate]_152867);
 const pointed$[crate]_152968: {
-	"call"(arg0: number, caller0?: Location, traitCaller?: Location): Tick;
+	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): Tick;
 }["call"] = (argument0: number) => {
 	return { 0: argument0 };
 };
 Island.registerValue("[crate]:152968", pointed$[crate]_152968);
 const pointed$[crate]_153088: {
-	"call"(arg0: number, caller0?: Location, traitCaller?: Location): Tick;
+	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): Tick;
 }["call"] = (argument0: number) => {
 	return { 0: argument0 };
 };
 Island.registerValue("[crate]:153088", pointed$[crate]_153088);
 const pointed$[crate]_153159: {
-	"call"(arg0: number, caller0?: Location, traitCaller?: Location): Tick;
+	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): Tick;
 }["call"] = (argument0: number) => {
 	return { 0: argument0 };
 };
 Island.registerValue("[crate]:153159", pointed$[crate]_153159);
 const pointed$[crate]_154646: {
-	"call"(arg0: number, caller0?: Location, traitCaller?: Location): Tick;
+	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): Tick;
 }["call"] = (argument0: number) => {
 	return { 0: argument0 };
 };
 Island.registerValue("[crate]:154646", pointed$[crate]_154646);
 const pointed$[crate]_154933: {
-	"call"(arg0: number, caller0?: Location, traitCaller?: Location): Tick;
+	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): Tick;
 }["call"] = (argument0: number) => {
 	return { 0: argument0 };
 };

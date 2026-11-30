@@ -1,16 +1,16 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
 import { I8, I32, I128, U8, U32, Usize, IntegerCrossing, F64, Bool, Char, Str, RustString, Fmt, print, Vec, Cmp, unwinding, Option, Result, Tuple, Range, ref, Discriminant, RangeTo, Iter, Location, Cow } from "@rydshift/mirror";
-import type { Arguments, Argument, Ref, Formatter, TextIter } from "@rydshift/mirror";
+import type { OptionType, Arguments, Argument, IterType, Ref, FormatterType, RustStringType, CowType, TextIter, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/testground/src/string_capacities.rs", 64, 14);
 const panicSite1 = Location.at("tooling/testground/src/string_capacities.rs", 66, 14);
 const panicSite2 = Location.at("tooling/testground/src/string_capacities.rs", 225, 10);
 const panicSite3 = Location.at("tooling/testground/src/string_capacities.rs", 227, 24);
 const panicSite4 = Location.at("tooling/testground/src/string_capacities.rs", 229, 32);
 function shown<T>(value: T, dictionary1: {
-	"fmt"(value: T, formatter: Formatter): unknown;
+	"fmt"(value: T, formatter: FormatterType): unknown;
 }, drop0?: (value: T) => void): number | bigint {
 	{
 		let unwound = false;
@@ -37,27 +37,27 @@ function extendedBy<
 	I,
 	Associated0 = unknown,
 	Associated1 = unknown
->(text: RustString, items: I, dictionary1: {
+>(text: RustStringType, items: I, dictionary1: {
 	readonly intoIter: (value: I) => Associated0;
 	readonly intoIter_0: {
-		readonly next: (iterator: Associated0, caller0?: Location) => Option<Associated1>;
-		readonly sizeHint?: ((iterator: Associated0, caller0?: Location) => [number | bigint, Option<number | bigint>]) | undefined;
-		readonly count?: ((iterator: Associated0, caller0?: Location) => number | bigint) | undefined;
-		readonly last?: ((iterator: Associated0, caller0?: Location) => Option<Associated1>) | undefined;
-		readonly nth?: ((iterator: Associated0, index: number | bigint, caller0?: Location) => Option<Associated1>) | undefined;
+		readonly next: (iterator: Associated0, caller0?: LocationType) => OptionType<Associated1>;
+		readonly sizeHint?: ((iterator: Associated0, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
+		readonly count?: ((iterator: Associated0, caller0?: LocationType) => number | bigint) | undefined;
+		readonly last?: ((iterator: Associated0, caller0?: LocationType) => OptionType<Associated1>) | undefined;
+		readonly nth?: ((iterator: Associated0, index: number | bigint, caller0?: LocationType) => OptionType<Associated1>) | undefined;
 		"fold"?<Folded>(iterator: Associated0, initial: Folded, folder: (accumulated: Folded, value: Associated1) => Folded): Folded;
-		"any"?(iterator: Associated0, value: unknown, caller0?: Location): boolean;
-		"all"?(iterator: Associated0, value: unknown, caller0?: Location): boolean;
-		"find"?(iterator: Associated0, value: unknown, caller0?: Location): Option<Associated1>;
-		"rfind"?(iterator: Associated0, value: unknown, caller0?: Location): Option<Associated1>;
-		"position"?(iterator: Associated0, value: unknown, caller0?: Location): Option<number | bigint>;
-		"rposition"?(iterator: Associated0, value: unknown, caller0?: Location): Option<number | bigint>;
-		"forEach"?(iterator: Associated0, value: unknown, caller0?: Location): undefined;
-		"reduce"?(iterator: Associated0, value: unknown, caller0?: Location): Option<Associated1>;
-		"maxBy"?(iterator: Associated0, value: unknown, caller0?: Location): Option<Associated1>;
-		"minBy"?(iterator: Associated0, value: unknown, caller0?: Location): Option<Associated1>;
-		"nthBack"?(iterator: Associated0, index: number | bigint, caller0?: Location): Option<Associated1>;
-		"findMap"?<Mapped>(iterator: Associated0, value: unknown, caller0?: Location): Option<Mapped>;
+		"any"?(iterator: Associated0, value: unknown, caller0?: LocationType): boolean;
+		"all"?(iterator: Associated0, value: unknown, caller0?: LocationType): boolean;
+		"find"?(iterator: Associated0, value: unknown, caller0?: LocationType): OptionType<Associated1>;
+		"rfind"?(iterator: Associated0, value: unknown, caller0?: LocationType): OptionType<Associated1>;
+		"position"?(iterator: Associated0, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+		"rposition"?(iterator: Associated0, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+		"forEach"?(iterator: Associated0, value: unknown, caller0?: LocationType): undefined;
+		"reduce"?(iterator: Associated0, value: unknown, caller0?: LocationType): OptionType<Associated1>;
+		"maxBy"?(iterator: Associated0, value: unknown, caller0?: LocationType): OptionType<Associated1>;
+		"minBy"?(iterator: Associated0, value: unknown, caller0?: LocationType): OptionType<Associated1>;
+		"nthBack"?(iterator: Associated0, index: number | bigint, caller0?: LocationType): OptionType<Associated1>;
+		"findMap"?<Mapped>(iterator: Associated0, value: unknown, caller0?: LocationType): OptionType<Mapped>;
 		readonly Item_drop?: ((value: Associated1) => void) | undefined;
 	};
 	readonly Item_drop?: ((value: Associated1) => void) | undefined;
@@ -68,42 +68,42 @@ function extendedBy<
 	"extend"<
 		Taken,
 		Made
-	>(value: Ref<RustString>, iterator: Taken, takenRecord: {
+	>(value: Ref<RustStringType>, iterator: Taken, takenRecord: {
 		readonly intoIter: (value: Taken) => Made;
 		readonly intoIter_0: {
-			readonly next: (iterator: Made, caller0?: Location) => Option<Associated1>;
-			readonly sizeHint?: ((iterator: Made, caller0?: Location) => [number | bigint, Option<number | bigint>]) | undefined;
-			readonly count?: ((iterator: Made, caller0?: Location) => number | bigint) | undefined;
-			readonly last?: ((iterator: Made, caller0?: Location) => Option<Associated1>) | undefined;
-			readonly nth?: ((iterator: Made, index: number | bigint, caller0?: Location) => Option<Associated1>) | undefined;
+			readonly next: (iterator: Made, caller0?: LocationType) => OptionType<Associated1>;
+			readonly sizeHint?: ((iterator: Made, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
+			readonly count?: ((iterator: Made, caller0?: LocationType) => number | bigint) | undefined;
+			readonly last?: ((iterator: Made, caller0?: LocationType) => OptionType<Associated1>) | undefined;
+			readonly nth?: ((iterator: Made, index: number | bigint, caller0?: LocationType) => OptionType<Associated1>) | undefined;
 			"fold"?<Folded>(iterator: Made, initial: Folded, folder: (accumulated: Folded, value: Associated1) => Folded): Folded;
-			"any"?(iterator: Made, value: unknown, caller0?: Location): boolean;
-			"all"?(iterator: Made, value: unknown, caller0?: Location): boolean;
-			"find"?(iterator: Made, value: unknown, caller0?: Location): Option<Associated1>;
-			"rfind"?(iterator: Made, value: unknown, caller0?: Location): Option<Associated1>;
-			"position"?(iterator: Made, value: unknown, caller0?: Location): Option<number | bigint>;
-			"rposition"?(iterator: Made, value: unknown, caller0?: Location): Option<number | bigint>;
-			"forEach"?(iterator: Made, value: unknown, caller0?: Location): undefined;
-			"reduce"?(iterator: Made, value: unknown, caller0?: Location): Option<Associated1>;
-			"maxBy"?(iterator: Made, value: unknown, caller0?: Location): Option<Associated1>;
-			"minBy"?(iterator: Made, value: unknown, caller0?: Location): Option<Associated1>;
-			"nthBack"?(iterator: Made, index: number | bigint, caller0?: Location): Option<Associated1>;
-			"findMap"?<Mapped>(iterator: Made, value: unknown, caller0?: Location): Option<Mapped>;
+			"any"?(iterator: Made, value: unknown, caller0?: LocationType): boolean;
+			"all"?(iterator: Made, value: unknown, caller0?: LocationType): boolean;
+			"find"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<Associated1>;
+			"rfind"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<Associated1>;
+			"position"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+			"rposition"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+			"forEach"?(iterator: Made, value: unknown, caller0?: LocationType): undefined;
+			"reduce"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<Associated1>;
+			"maxBy"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<Associated1>;
+			"minBy"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<Associated1>;
+			"nthBack"?(iterator: Made, index: number | bigint, caller0?: LocationType): OptionType<Associated1>;
+			"findMap"?<Mapped>(iterator: Made, value: unknown, caller0?: LocationType): OptionType<Mapped>;
 			readonly Item_drop?: ((value: Associated1) => void) | undefined;
 		};
 		readonly IntoIter_drop?: ((value: Made) => void) | undefined;
 		readonly Item_drop?: ((value: Associated1) => void) | undefined;
 	}, dropTaken?: (value: Taken) => void): undefined;
-	"extendOne"?(value: Ref<RustString>, item: Associated1): undefined;
-	"extendReserve"?(value: Ref<RustString>, additional: number | bigint): undefined;
-}, drop0?: (value: I) => void): RustString {
+	"extendOne"?(value: Ref<RustStringType>, item: Associated1): undefined;
+	"extendReserve"?(value: Ref<RustStringType>, additional: number | bigint): undefined;
+}, drop0?: (value: I) => void): RustStringType {
 	let live = true;
 	{
 		let unwound = false;
 		try {
-			const s: Ref<RustString> = ref(() => {
+			const s: Ref<RustStringType> = ref(() => {
 				return text;
-			}, (value: RustString) => {
+			}, (value: RustStringType) => {
 				text = value;
 			});
 			live = false;
@@ -131,11 +131,11 @@ function extendedBy<
 	}
 }
 function growth(text: string): (number | bigint)[] {
-	let string_: RustString = RustString.new();
+	let string_: RustStringType = RustString.new();
 	return Iter.collectVec(Iter.map(Str.chars(text), (character: string): number | bigint => {
-		const string_2: Ref<RustString> = ref(() => {
+		const string_2: Ref<RustStringType> = ref(() => {
 			return string_;
-		}, (value: RustString) => {
+		}, (value: RustStringType) => {
 			string_ = value;
 		});
 		string_2.v = RustString.push(string_2.v, character);
@@ -222,7 +222,7 @@ function room(): undefined {
 		debugHex: null
 	}]);
 	print(v2);
-	let reserved: RustString = RustString.withCapacity(3);
+	let reserved: RustStringType = RustString.withCapacity(3);
 	let caps: (number | bigint)[] = Vec.made([IntegerCrossing.wideHybrid(RustString.capacity(reserved))] satisfies (number | bigint)[], {
 		size: 8,
 		align: 8,
@@ -232,72 +232,72 @@ function room(): undefined {
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
-	const string_: Ref<RustString> = ref(() => {
+	const string_: Ref<RustStringType> = ref(() => {
 		return reserved;
-	}, (value: RustString) => {
+	}, (value: RustStringType) => {
 		reserved = value;
 	});
 	string_.v = RustString.reserve(string_.v, 1);
 	Vec.push(caps, IntegerCrossing.wideHybrid(RustString.capacity(reserved)));
-	const string_2: Ref<RustString> = ref(() => {
+	const string_2: Ref<RustStringType> = ref(() => {
 		return reserved;
-	}, (value2: RustString) => {
+	}, (value2: RustStringType) => {
 		reserved = value2;
 	});
 	string_2.v = RustString.pushStr(string_2.v, "ab");
-	const string_3: Ref<RustString> = ref(() => {
+	const string_3: Ref<RustStringType> = ref(() => {
 		return reserved;
-	}, (value3: RustString) => {
+	}, (value3: RustStringType) => {
 		reserved = value3;
 	});
 	string_3.v = RustString.reserve(string_3.v, 20);
 	Vec.push(caps, IntegerCrossing.wideHybrid(RustString.capacity(reserved)));
-	const string_4: Ref<RustString> = ref(() => {
+	const string_4: Ref<RustStringType> = ref(() => {
 		return reserved;
-	}, (value4: RustString) => {
+	}, (value4: RustStringType) => {
 		reserved = value4;
 	});
 	string_4.v = RustString.reserveExact(string_4.v, 40);
 	Vec.push(caps, IntegerCrossing.wideHybrid(RustString.capacity(reserved)));
-	const string_5: Ref<RustString> = ref(() => {
+	const string_5: Ref<RustStringType> = ref(() => {
 		return reserved;
-	}, (value5: RustString) => {
+	}, (value5: RustStringType) => {
 		reserved = value5;
 	});
 	string_5.v = RustString.shrinkTo(string_5.v, IntegerCrossing.narrowHybrid(20));
 	Vec.push(caps, IntegerCrossing.wideHybrid(RustString.capacity(reserved)));
-	const string_6: Ref<RustString> = ref(() => {
+	const string_6: Ref<RustStringType> = ref(() => {
 		return reserved;
-	}, (value6: RustString) => {
+	}, (value6: RustStringType) => {
 		reserved = value6;
 	});
 	string_6.v = RustString.shrinkToFit(string_6.v);
 	Vec.push(caps, IntegerCrossing.wideHybrid(RustString.capacity(reserved)));
-	const string_7: Ref<RustString> = ref(() => {
+	const string_7: Ref<RustStringType> = ref(() => {
 		return reserved;
-	}, (value7: RustString) => {
+	}, (value7: RustStringType) => {
 		reserved = value7;
 	});
 	string_7.v = RustString.insert(string_7.v, IntegerCrossing.narrowHybrid(1), "🦀", panicSite0);
 	Vec.push(caps, IntegerCrossing.wideHybrid(RustString.capacity(reserved)));
-	const string_8: Ref<RustString> = ref(() => {
+	const string_8: Ref<RustStringType> = ref(() => {
 		return reserved;
-	}, (value8: RustString) => {
+	}, (value8: RustStringType) => {
 		reserved = value8;
 	});
 	string_8.v = RustString.insertStr(string_8.v, IntegerCrossing.narrowHybrid(0), "€", panicSite1);
 	Vec.push(caps, IntegerCrossing.wideHybrid(RustString.capacity(reserved)));
-	const string_9: Ref<RustString> = ref(() => {
+	const string_9: Ref<RustStringType> = ref(() => {
 		return reserved;
-	}, (value9: RustString) => {
+	}, (value9: RustStringType) => {
 		reserved = value9;
 	});
 	string_9.v = RustString.clear(string_9.v);
 	Vec.push(caps, IntegerCrossing.wideHybrid(RustString.capacity(reserved)));
-	let roomy: RustString = RustString.withCapacity(100);
-	const string_10: Ref<RustString> = ref(() => {
+	let roomy: RustStringType = RustString.withCapacity(100);
+	const string_10: Ref<RustStringType> = ref(() => {
 		return roomy;
-	}, (value10: RustString) => {
+	}, (value10: RustStringType) => {
 		roomy = value10;
 	});
 	string_10.v = RustString.pushStr(string_10.v, "hello");
@@ -317,7 +317,7 @@ function room(): undefined {
 		108,
 		111
 	], U8.Clone);
-	const from: RustString = Result.unwrapOr(RustString.fromUtf8(bytes), RustString.new());
+	const from: RustStringType = Result.unwrapOr(RustString.fromUtf8(bytes), RustString.new());
 	let v3!: Arguments;
 	const args5: [number | bigint, number | bigint, number | bigint, (number | bigint)[]] = [
 		IntegerCrossing.wideHybrid(RustString.capacity(RustString.Clone.clone(roomy))),
@@ -387,25 +387,25 @@ function room(): undefined {
 	return;
 }
 function gathered(): undefined {
-	const chars: RustString = RustString.collectChars(Iter.map(Range.new<number>(0, 7), (_: number): string => {
+	const chars: RustStringType = RustString.collectChars(Iter.map(Range.new<number>(0, 7), (_: number): string => {
 		return "a";
 	}));
-	const filteredChars: RustString = RustString.collectChars(Iter.map(Iter.filter(Range.new<number>(0, 7), (_2: number): boolean => {
+	const filteredChars: RustStringType = RustString.collectChars(Iter.map(Iter.filter(Range.new<number>(0, 7), (_2: number): boolean => {
 		return true;
 	}), (_3: number): string => {
 		return "a";
 	}));
-	const strs: RustString = RustString.collectStrs(Vec.intoIter<string>([
+	const strs: RustStringType = RustString.collectStrs(Vec.intoIter<string>([
 		"a",
 		"bc",
 		"def"
 	] satisfies string[], void 0, "positional"));
 	const repeat: string = "a";
-	const manyStrs: RustString = RustString.collectStrs(Vec.intoIter<string>(Array.from({ length: 10 }, () => {
+	const manyStrs: RustStringType = RustString.collectStrs(Vec.intoIter<string>(Array.from({ length: 10 }, () => {
 		return repeat;
 	}), void 0, "positional"));
-	const strings: RustString = RustString.collectStrings(Vec.intoIter<RustString>([RustString.withCapacity(20), RustString.from("abc")] satisfies RustString[]));
-	let smallStrings: RustString[] = Vec.made([RustString.new()] satisfies RustString[], {
+	const strings: RustStringType = RustString.collectStrings(Vec.intoIter<RustStringType>([RustString.withCapacity(20), RustString.from("abc")] satisfies RustStringType[]));
+	let smallStrings: RustStringType[] = Vec.made([RustString.new()] satisfies RustStringType[], {
 		size: 24,
 		align: 8,
 		niche: {
@@ -420,10 +420,10 @@ function gathered(): undefined {
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
-	Vec.extend(smallStrings, Iter.map(Range.new<number>(0, 10), (_4: number): RustString => {
+	Vec.extend(smallStrings, Iter.map(Range.new<number>(0, 10), (_4: number): RustStringType => {
 		return RustString.from("a");
 	}));
-	const stringsSmall: RustString = RustString.collectStrings(Vec.intoIter<RustString>(smallStrings));
+	const stringsSmall: RustStringType = RustString.collectStrings(Vec.intoIter<RustStringType>(smallStrings));
 	let v!: Arguments;
 	const args: [(number | bigint)[]] = [[
 		IntegerCrossing.wideHybrid(RustString.capacity(chars)),
@@ -446,30 +446,30 @@ function gathered(): undefined {
 		debugHex: null
 	}]);
 	print(v);
-	let text: RustString = RustString.new();
-	const s: Ref<RustString> = ref(() => {
+	let text: RustStringType = RustString.new();
+	const s: Ref<RustStringType> = ref(() => {
 		return text;
-	}, (value: RustString) => {
+	}, (value: RustStringType) => {
 		text = value;
 	});
 	const repeat2: string = "a";
-	const extended: Ref<RustString> = s;
+	const extended: Ref<RustStringType> = s;
 	RustString.extendChars(extended, Array.from({ length: 20 }, () => {
 		return repeat2;
 	}));
-	let filtered: RustString = RustString.new();
-	const extended2: Ref<RustString> = ref(() => {
+	let filtered: RustStringType = RustString.new();
+	const extended2: Ref<RustStringType> = ref(() => {
 		return filtered;
-	}, (value2: RustString) => {
+	}, (value2: RustStringType) => {
 		filtered = value2;
 	});
 	RustString.extendChars(extended2, Iter.filter(Str.chars("abcdefghijklmnopqrstu"), (_5: string): boolean => {
 		return true;
 	}));
-	let pieces: RustString = RustString.withCapacity(3);
-	const extended3: Ref<RustString> = ref(() => {
+	let pieces: RustStringType = RustString.withCapacity(3);
+	const extended3: Ref<RustStringType> = ref(() => {
 		return pieces;
-	}, (value3: RustString) => {
+	}, (value3: RustStringType) => {
 		pieces = value3;
 	});
 	RustString.extendStrArray(extended3, [
@@ -477,14 +477,14 @@ function gathered(): undefined {
 		"efghijklm",
 		"n"
 	] satisfies string[]);
-	let owned: RustString = RustString.from("x");
-	const extended4: Ref<RustString> = ref(() => {
+	let owned: RustStringType = RustString.from("x");
+	const extended4: Ref<RustStringType> = ref(() => {
 		return owned;
-	}, (value4: RustString) => {
+	}, (value4: RustStringType) => {
 		owned = value4;
 	});
-	RustString.extendStrings(extended4, [RustString.from("0123456789"), RustString.from("abc")] satisfies RustString[]);
-	const generic: RustString = extendedBy(RustString.withCapacity(5), Str.chars("abcdefgh"), {
+	RustString.extendStrings(extended4, [RustString.from("0123456789"), RustString.from("abc")] satisfies RustStringType[]);
+	const generic: RustStringType = extendedBy(RustString.withCapacity(5), Str.chars("abcdefgh"), {
 		intoIter: (value: TextIter<string>) => {
 			return value;
 		},
@@ -506,36 +506,36 @@ function gathered(): undefined {
 		extend: <
 			Taken,
 			Made
-		>(value: Ref<RustString>, iterator: Taken, takenRecord: {
+		>(value: Ref<RustStringType>, iterator: Taken, takenRecord: {
 			readonly intoIter: (value: Taken) => Made;
 			readonly intoIter_0: {
-				readonly next: (iterator: Made, caller0?: Location) => Option<string>;
-				readonly sizeHint?: ((iterator: Made, caller0?: Location) => [number | bigint, Option<number | bigint>]) | undefined;
-				readonly count?: ((iterator: Made, caller0?: Location) => number | bigint) | undefined;
-				readonly last?: ((iterator: Made, caller0?: Location) => Option<string>) | undefined;
-				readonly nth?: ((iterator: Made, index: number | bigint, caller0?: Location) => Option<string>) | undefined;
+				readonly next: (iterator: Made, caller0?: LocationType) => OptionType<string>;
+				readonly sizeHint?: ((iterator: Made, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
+				readonly count?: ((iterator: Made, caller0?: LocationType) => number | bigint) | undefined;
+				readonly last?: ((iterator: Made, caller0?: LocationType) => OptionType<string>) | undefined;
+				readonly nth?: ((iterator: Made, index: number | bigint, caller0?: LocationType) => OptionType<string>) | undefined;
 				"fold"?<Folded>(iterator: Made, initial: Folded, folder: (accumulated: Folded, value: string) => Folded): Folded;
-				"any"?(iterator: Made, value: unknown, caller0?: Location): boolean;
-				"all"?(iterator: Made, value: unknown, caller0?: Location): boolean;
-				"find"?(iterator: Made, value: unknown, caller0?: Location): Option<string>;
-				"rfind"?(iterator: Made, value: unknown, caller0?: Location): Option<string>;
-				"position"?(iterator: Made, value: unknown, caller0?: Location): Option<number | bigint>;
-				"rposition"?(iterator: Made, value: unknown, caller0?: Location): Option<number | bigint>;
-				"forEach"?(iterator: Made, value: unknown, caller0?: Location): undefined;
-				"reduce"?(iterator: Made, value: unknown, caller0?: Location): Option<string>;
-				"maxBy"?(iterator: Made, value: unknown, caller0?: Location): Option<string>;
-				"minBy"?(iterator: Made, value: unknown, caller0?: Location): Option<string>;
-				"nthBack"?(iterator: Made, index: number | bigint, caller0?: Location): Option<string>;
-				"findMap"?<Mapped>(iterator: Made, value: unknown, caller0?: Location): Option<Mapped>;
+				"any"?(iterator: Made, value: unknown, caller0?: LocationType): boolean;
+				"all"?(iterator: Made, value: unknown, caller0?: LocationType): boolean;
+				"find"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<string>;
+				"rfind"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<string>;
+				"position"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+				"rposition"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+				"forEach"?(iterator: Made, value: unknown, caller0?: LocationType): undefined;
+				"reduce"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<string>;
+				"maxBy"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<string>;
+				"minBy"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<string>;
+				"nthBack"?(iterator: Made, index: number | bigint, caller0?: LocationType): OptionType<string>;
+				"findMap"?<Mapped>(iterator: Made, value: unknown, caller0?: LocationType): OptionType<Mapped>;
 				readonly Item_drop?: ((value: string) => void) | undefined;
 			};
 			readonly IntoIter_drop?: ((value: Made) => void) | undefined;
 			readonly Item_drop?: ((value: string) => void) | undefined;
 		}, dropTaken?: (value: Taken) => void): undefined => {
-			const extended5: Ref<RustString> = value;
+			const extended5: Ref<RustStringType> = value;
 			RustString.extendChars(extended5, Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop));
 		},
-		extendReserve: (value: Ref<RustString>, additional: number | bigint) => {
+		extendReserve: (value: Ref<RustStringType>, additional: number | bigint) => {
 			return RustString.extendReserveChars(value, additional);
 		}
 	});
@@ -546,7 +546,7 @@ function gathered(): undefined {
 		pieces,
 		owned,
 		generic
-	] satisfies RustString[], (text2: RustString): [number | bigint, number | bigint] => {
+	] satisfies RustStringType[], (text2: RustStringType): [number | bigint, number | bigint] => {
 		return [IntegerCrossing.wideHybrid(RustString.len(text2)), IntegerCrossing.wideHybrid(RustString.capacity(text2))] satisfies [number | bigint, number | bigint];
 	})] satisfies [[number | bigint, number | bigint][]];
 	const args4: Argument[] = [Fmt.arg(args3[0], Vec.Debug(Tuple.Debug<[number | bigint, number | bigint]>([Usize.Debug, Usize.Debug])).fmt)] satisfies Argument[];
@@ -567,10 +567,10 @@ function gathered(): undefined {
 function converted(): undefined {
 	const number_: number = 5;
 	let v!: Arguments;
-	let v2!: RustString;
+	let v2!: RustStringType;
 	v2 = RustString.format(Fmt.compose(["abc"], [], []));
-	const s: RustString = v2;
-	let v3!: RustString;
+	const s: RustStringType = v2;
+	let v3!: RustStringType;
 	let v4!: Arguments;
 	const args: [number] = [number_] satisfies [number];
 	const args2: Argument[] = [Fmt.arg(args[0], I32.Display.fmt)] satisfies Argument[];
@@ -586,9 +586,9 @@ function converted(): undefined {
 		debugHex: null
 	}]);
 	v3 = RustString.format(v4);
-	const s2: RustString = s;
-	const s3: RustString = v3;
-	let v5!: RustString;
+	const s2: RustStringType = s;
+	const s3: RustStringType = v3;
+	let v5!: RustStringType;
 	let v6!: Arguments;
 	const args3: [number] = [number_] satisfies [number];
 	const args4: Argument[] = [Fmt.arg(args3[0], I32.Display.fmt)] satisfies Argument[];
@@ -604,10 +604,10 @@ function converted(): undefined {
 		debugHex: null
 	}]);
 	v5 = RustString.format(v6);
-	const s4: RustString = s2;
-	const s5: RustString = s3;
-	const s6: RustString = v5;
-	let v7!: RustString;
+	const s4: RustStringType = s2;
+	const s5: RustStringType = s3;
+	const s6: RustStringType = v5;
+	let v7!: RustStringType;
 	let v8!: Arguments;
 	const args5: [number] = [number_] satisfies [number];
 	const args6: Argument[] = [Fmt.arg(args5[0], I32.Display.fmt)] satisfies Argument[];
@@ -623,11 +623,11 @@ function converted(): undefined {
 		debugHex: null
 	}]);
 	v7 = RustString.format(v8);
-	const s7: RustString = s4;
-	const s8: RustString = s5;
-	const s9: RustString = s6;
-	const s10: RustString = v7;
-	let v9!: RustString;
+	const s7: RustStringType = s4;
+	const s8: RustStringType = s5;
+	const s9: RustStringType = s6;
+	const s10: RustStringType = v7;
+	let v9!: RustStringType;
 	let v10!: Arguments;
 	const args7: [number] = [number_] satisfies [number];
 	const args8: Argument[] = [Fmt.arg(args7[0], I32.Display.fmt)] satisfies Argument[];
@@ -643,12 +643,12 @@ function converted(): undefined {
 		debugHex: null
 	}]);
 	v9 = RustString.format(v10);
-	const s11: RustString = s7;
-	const s12: RustString = s8;
-	const s13: RustString = s9;
-	const s14: RustString = s10;
-	const s15: RustString = v9;
-	let v11!: RustString;
+	const s11: RustStringType = s7;
+	const s12: RustStringType = s8;
+	const s13: RustStringType = s9;
+	const s14: RustStringType = s10;
+	const s15: RustStringType = v9;
+	let v11!: RustStringType;
 	let v12!: Arguments;
 	const args9: [number, number] = [1.5, number_] satisfies [number, number];
 	const args10: Argument[] = [
@@ -704,7 +704,7 @@ function converted(): undefined {
 		s14,
 		s15,
 		v11
-	] satisfies RustString[], (text: RustString): number | bigint => {
+	] satisfies RustStringType[], (text: RustStringType): number | bigint => {
 		return IntegerCrossing.wideHybrid(RustString.capacity(text));
 	})] satisfies [(number | bigint)[]];
 	const args12: Argument[] = [Fmt.arg(args11[0], Vec.Debug(Usize.Debug).fmt)] satisfies Argument[];
@@ -721,16 +721,16 @@ function converted(): undefined {
 	}]);
 	print(v);
 	let v13!: Arguments;
-	const s16: RustString = RustString.toString(5, I32.Display);
-	const s17: RustString = RustString.toString(-5, I32.Display);
-	const s18: RustString = RustString.toString(255, U8.Display);
-	const s19: RustString = RustString.toString(-1, I8.Display);
-	const s20: RustString = RustString.toString(-170141183460469231731687303715884105728n, I128.Display);
-	const s21: RustString = RustString.toString("é", Char.Display);
-	const s22: RustString = RustString.toString(true, Bool.Display);
-	const s23: RustString = RustString.toString("abc", Str.Display);
-	const s24: RustString = RustString.toString(RustString.withCapacity(30), RustString.Display);
-	const variant: Cow<string, RustString> = {
+	const s16: RustStringType = RustString.toString(5, I32.Display);
+	const s17: RustStringType = RustString.toString(-5, I32.Display);
+	const s18: RustStringType = RustString.toString(255, U8.Display);
+	const s19: RustStringType = RustString.toString(-1, I8.Display);
+	const s20: RustStringType = RustString.toString(-170141183460469231731687303715884105728n, I128.Display);
+	const s21: RustStringType = RustString.toString("é", Char.Display);
+	const s22: RustStringType = RustString.toString(true, Bool.Display);
+	const s23: RustStringType = RustString.toString("abc", Str.Display);
+	const s24: RustStringType = RustString.toString(RustString.withCapacity(30), RustString.Display);
+	const variant: CowType<string, RustStringType> = {
 		tag: "Borrowed",
 		0: "ab"
 	};
@@ -748,12 +748,12 @@ function converted(): undefined {
 			toOwned: (value: string) => {
 				return RustString.from(value);
 			},
-			owned_0: { borrow: (value: RustString) => {
+			owned_0: { borrow: (value: RustStringType) => {
 				return value.text;
 			} }
 		}, RustString.Display)),
 		RustString.toString(1.5, F64.Display)
-	] satisfies RustString[], (text2: RustString): number | bigint => {
+	] satisfies RustStringType[], (text2: RustStringType): number | bigint => {
 		return IntegerCrossing.wideHybrid(RustString.capacity(text2));
 	})] satisfies [(number | bigint)[]];
 	const args14: Argument[] = [Fmt.arg(args13[0], Vec.Debug(Usize.Debug).fmt)] satisfies Argument[];
@@ -769,7 +769,7 @@ function converted(): undefined {
 		debugHex: null
 	}]);
 	print(v13);
-	const five: number = Option.unwrapOr(((value: number): Option<number> => {
+	const five: number = Option.unwrapOr(((value: number): OptionType<number> => {
 		return value === 0 ? null : value;
 	})(5), 1);
 	let v14!: Arguments;
@@ -777,8 +777,8 @@ function converted(): undefined {
 		shown<number>(5, U32.Display),
 		shown<number>(5, RustString.unspecialized(I32.Display)),
 		shown<string>("ab", Str.Display),
-		shown<RustString>(RustString.from("abc"), RustString.Display),
-		shown<RustString>(RustString.from("abc"), RustString.unspecialized(RustString.Display)),
+		shown<RustStringType>(RustString.from("abc"), RustString.Display),
+		shown<RustStringType>(RustString.from("abc"), RustString.unspecialized(RustString.Display)),
 		shown<number>(five, RustString.unspecialized(U32.Display))
 	] satisfies [number | bigint, number | bigint, number | bigint, number | bigint, number | bigint, number | bigint];
 	const args16: Argument[] = [
@@ -884,7 +884,7 @@ function remade(): undefined {
 		}, "+"),
 		RustString.replace(text, ["a", "b"] satisfies string[], "xyz"),
 		RustString.replacen(text, "-", "+", IntegerCrossing.narrowHybrid(2))
-	] satisfies RustString[], (text2: RustString): number | bigint => {
+	] satisfies RustStringType[], (text2: RustStringType): number | bigint => {
 		return IntegerCrossing.wideHybrid(RustString.capacity(text2));
 	})] satisfies [(number | bigint)[]];
 	const args2: Argument[] = [Fmt.arg(args[0], Vec.Debug(Usize.Debug).fmt)] satisfies Argument[];
@@ -907,7 +907,7 @@ function remade(): undefined {
 		RustString.toLowercase("ΣΑΣ ΟΔΟΣ"),
 		RustString.toUppercase("abcdefghijklmnopqrstuvwxyzß"),
 		RustString.toLowercase("İ")
-	] satisfies RustString[], (text3: RustString): number | bigint => {
+	] satisfies RustStringType[], (text3: RustStringType): number | bigint => {
 		return IntegerCrossing.wideHybrid(RustString.capacity(text3));
 	})] satisfies [(number | bigint)[]];
 	const args4: Argument[] = [Fmt.arg(args3[0], Vec.Debug(Usize.Debug).fmt)] satisfies Argument[];
@@ -935,7 +935,7 @@ function remade(): undefined {
 			toOwned: (value: string) => {
 				return RustString.from(value);
 			},
-			owned_0: { borrow: (value: RustString) => {
+			owned_0: { borrow: (value: RustStringType) => {
 				return value.text;
 			} }
 		}),
@@ -949,13 +949,13 @@ function remade(): undefined {
 			toOwned: (value: string) => {
 				return RustString.from(value);
 			},
-			owned_0: { borrow: (value: RustString) => {
+			owned_0: { borrow: (value: RustStringType) => {
 				return value.text;
 			} }
 		}),
 		RustString.toAsciiLowercase("MiXeD"),
 		RustString.toAsciiUppercase("MiXeD")
-	] satisfies RustString[], (text4: RustString): number | bigint => {
+	] satisfies RustStringType[], (text4: RustStringType): number | bigint => {
 		return IntegerCrossing.wideHybrid(RustString.capacity(text4));
 	})] satisfies [(number | bigint)[]];
 	const args6: Argument[] = [Fmt.arg(args5[0], Vec.Debug(Usize.Debug).fmt)] satisfies Argument[];
@@ -983,13 +983,13 @@ function remade(): undefined {
 		RustString.concatBorrowed(["ab", "c"] satisfies string[], { borrow: (value: string) => {
 			return value;
 		} }),
-		RustString.joinBorrowed([RustString.from("x"), RustString.from("yz")] satisfies RustString[], " ", { borrow: (value: RustString) => {
+		RustString.joinBorrowed([RustString.from("x"), RustString.from("yz")] satisfies RustStringType[], " ", { borrow: (value: RustStringType) => {
 			return value.text;
 		} }),
 		RustString.repeat("ab", IntegerCrossing.narrowHybrid(3)),
 		RustString.repeat("", IntegerCrossing.narrowHybrid(18446744073709551615n)),
 		RustString.repeat("é", IntegerCrossing.narrowHybrid(0))
-	] satisfies RustString[], (text5: RustString): number | bigint => {
+	] satisfies RustStringType[], (text5: RustStringType): number | bigint => {
 		return IntegerCrossing.wideHybrid(RustString.capacity(text5));
 	})] satisfies [(number | bigint)[]];
 	const args8: Argument[] = [Fmt.arg(args7[0], Vec.Debug(Usize.Debug).fmt)] satisfies Argument[];
@@ -1005,38 +1005,38 @@ function remade(): undefined {
 		debugHex: null
 	}]);
 	print(v4);
-	let text6: RustString = RustString.withCapacity(32);
-	const string_: Ref<RustString> = ref(() => {
+	let text6: RustStringType = RustString.withCapacity(32);
+	const string_: Ref<RustStringType> = ref(() => {
 		return text6;
-	}, (value: RustString) => {
+	}, (value: RustStringType) => {
 		text6 = value;
 	});
 	string_.v = RustString.pushStr(string_.v, "hello, world");
-	const string_2: Ref<RustString> = ref(() => {
+	const string_2: Ref<RustStringType> = ref(() => {
 		return text6;
-	}, (value2: RustString) => {
+	}, (value2: RustStringType) => {
 		text6 = value2;
 	});
 	string_2.v = RustString.truncate(string_2.v, IntegerCrossing.narrowCountHybrid(10), panicSite2);
-	const string_3: Ref<RustString> = ref(() => {
+	const string_3: Ref<RustStringType> = ref(() => {
 		return text6;
-	}, (value3: RustString) => {
+	}, (value3: RustStringType) => {
 		text6 = value3;
 	});
-	const stringMutation: [RustString, Option<string>] = RustString.pop(string_3.v);
+	const stringMutation: [RustStringType, OptionType<string>] = RustString.pop(string_3.v);
 	string_3.v = stringMutation[0];
-	const popped: Option<string> = stringMutation[1];
-	const string_4: Ref<RustString> = ref(() => {
+	const popped: OptionType<string> = stringMutation[1];
+	const string_4: Ref<RustStringType> = ref(() => {
 		return text6;
-	}, (value4: RustString) => {
+	}, (value4: RustStringType) => {
 		text6 = value4;
 	});
-	const stringMutation2: [RustString, string] = RustString.remove(string_4.v, IntegerCrossing.narrowHybrid(0), panicSite3);
+	const stringMutation2: [RustStringType, string] = RustString.remove(string_4.v, IntegerCrossing.narrowHybrid(0), panicSite3);
 	string_4.v = stringMutation2[0];
 	const removed: string = stringMutation2[1];
-	const string_5: Ref<RustString> = ref(() => {
+	const string_5: Ref<RustStringType> = ref(() => {
 		return text6;
-	}, (value5: RustString) => {
+	}, (value5: RustStringType) => {
 		text6 = value5;
 	});
 	string_5.v = RustString.retain(string_5.v, (character2: string): boolean => {
@@ -1045,24 +1045,24 @@ function remade(): undefined {
 			isEq: true
 		}, character2, "l");
 	});
-	const string_6: Ref<RustString> = ref(() => {
+	const string_6: Ref<RustStringType> = ref(() => {
 		return text6;
-	}, (value6: RustString) => {
+	}, (value6: RustStringType) => {
 		text6 = value6;
 	});
-	const stringMutation3: [RustString, Iter<string>] = RustString.drainIterRange(string_6.v, IntegerCrossing.range(RangeTo.new(2), (crossed) => {
+	const stringMutation3: [RustStringType, IterType<string>] = RustString.drainIterRange(string_6.v, IntegerCrossing.range(RangeTo.new(2), (crossed) => {
 		return IntegerCrossing.narrowHybrid(crossed);
 	}), panicSite4);
 	string_6.v = stringMutation3[0];
-	const drained: RustString = RustString.collectChars(stringMutation3[1]);
+	const drained: RustStringType = RustString.collectChars(stringMutation3[1]);
 	let v5!: Arguments;
-	const args9: [number | bigint, number | bigint, Option<string>, string, RustString] = [
+	const args9: [number | bigint, number | bigint, OptionType<string>, string, RustStringType] = [
 		IntegerCrossing.wideHybrid(RustString.capacity(text6)),
 		IntegerCrossing.wideHybrid(RustString.capacity(drained)),
 		popped,
 		removed,
 		drained
-	] satisfies [number | bigint, number | bigint, Option<string>, string, RustString];
+	] satisfies [number | bigint, number | bigint, OptionType<string>, string, RustStringType];
 	const args10: Argument[] = [
 		Fmt.arg(args9[0], Usize.Display.fmt),
 		Fmt.arg(args9[2], Option.Debug(Char.Debug).fmt),
@@ -1145,10 +1145,10 @@ export function main(): undefined {
 	return;
 }
 export function panicCaseStringCapacityOverflow(): undefined {
-	let string_: RustString = RustString.new();
-	const string_2: Ref<RustString> = ref(() => {
+	let string_: RustStringType = RustString.new();
+	const string_2: Ref<RustStringType> = ref(() => {
 		return string_;
-	}, (value: RustString) => {
+	}, (value: RustStringType) => {
 		string_ = value;
 	});
 	string_2.v = RustString.reserve(string_2.v, 18446744073709551615n);

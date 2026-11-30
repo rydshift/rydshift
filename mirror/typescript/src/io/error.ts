@@ -1,10 +1,10 @@
 import { debugStruct, debugTuple, fieldDebugStruct, fieldDebugTuple, finishDebugStruct, finishDebugTuple } from "../fmt/builders.ts";
 import { writeStrFormatter } from "../fmt/fmt.ts";
-import type { Dyn, ErrorVtable } from "../lang/index.ts";
+import type { Dyn, ErrorVtable } from "../lang/dyn.ts";
 import type { Debug as DebugRecord, Display as DisplayRecord } from "../lang/traits.ts";
 import { some } from "../option/option.ts";
 import { DebugStr, DisplayStr } from "../str/records.ts";
-import type { Option } from "../option/index.ts";
+import type { Option } from "../option/option.ts";
 import { Debug as DebugI32 } from "../num/integer/namespaces/i32.ts";
 import { OS_ERRORS, type OsErrorTable } from "./os-errors.ts";
 

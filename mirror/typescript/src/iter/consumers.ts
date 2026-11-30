@@ -20,10 +20,10 @@ import { grownByOne, made, reserved } from "../vec/capacity.ts";
 import { drop as dropClosure } from "../lang/closure.ts";
 import { unwinding, withCleanup } from "../lang/panic.ts";
 import type { Ord, PartialEq, PartialOrd } from "../lang/traits.ts";
-import type { Option } from "../option/index.ts";
+import type { Option } from "../option/option.ts";
 import { some, unwrapSome } from "../option/option.ts";
-import type { Result } from "../result/index.ts";
-import type { Ordering } from "../cmp/index.ts";
+import type { Result } from "../result/result.ts";
+import type { Ordering } from "../cmp/cmp.ts";
 import { lessThan, max as ordMax, min as ordMin } from "../cmp/cmp.ts";
 import { cell, deref, type Ref } from "../lang/ref.ts";
 import {

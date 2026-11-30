@@ -1,9 +1,9 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./uses_library.std-locations.ts";
 import { I32, Isize, U8, U32, Usize, IntegerCrossing, Bool, Str, RustString, Fmt, print, Process, Vec, panicLiteral, unwinding, Mutex, MutexGuard, Discriminant, Iter, Location } from "@rydshift/mirror";
-import type { Result, Arguments, Argument, PoisonError } from "@rydshift/mirror";
+import type { ResultType, Arguments, Argument, MutexGuardType, PoisonErrorType, RustStringType, LocationType } from "@rydshift/mirror";
 import { LIMIT, GREETINGS, VISITS, Point, impl0 as impl0_2, impl1 as impl1_2, eq, impl5, impl9, describe, impl12, area as area2, totalArea, drop, open, clampToLimit, visit, produceAll, applyTwice, next } from "../library.ts";
 import type { Shape, Logger, Countdown } from "../library.ts";
 const panicSite0 = Location.at("tooling/testground/src/bin/uses_library.rs", 18, 9);
@@ -127,7 +127,7 @@ function main(): undefined {
 		if (!matched && true && shape.tag === "Circle" && (radius = shape.radius, true)) {
 			matched = true;
 			let v2!: Arguments;
-			const args3: [RustString, number] = [describe<Shape>(shape, impl12), radius] satisfies [RustString, number];
+			const args3: [RustStringType, number] = [describe<Shape>(shape, impl12), radius] satisfies [RustStringType, number];
 			const args4: Argument[] = [Fmt.arg(args3[1], U32.Display.fmt), Fmt.arg(args3[0], RustString.Display.fmt)] satisfies Argument[];
 			v2 = Fmt.compose([
 				"circle of ",
@@ -219,7 +219,7 @@ function main(): undefined {
 		depth: 1
 	} satisfies Plot] satisfies Plot[];
 	let v5!: Arguments;
-	const args9: [number, number, RustString] = [
+	const args9: [number, number, RustStringType] = [
 		totalArea<Shape>(shapes, impl12, {
 			size: 8,
 			align: 4,
@@ -258,7 +258,7 @@ function main(): undefined {
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		}),
 		describe<Plot>(Vec.index(plots, IntegerCrossing.narrowHybrid(0), panicSite1), impl0)
-	] satisfies [number, number, RustString];
+	] satisfies [number, number, RustStringType];
 	const args10: Argument[] = [
 		Fmt.arg(args9[0], U32.Display.fmt),
 		Fmt.arg(args9[1], U32.Display.fmt),
@@ -382,7 +382,7 @@ function main(): undefined {
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}), applyTwice<{
-		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>((value: number): number => {
 		return U32.add(value, offset, panicSite3);
 	}, 1)] satisfies [(number | bigint)[], number];
@@ -463,8 +463,8 @@ function main(): undefined {
 		debugHex: null
 	}]);
 	print(v9);
-	let visits!: MutexGuard<number>;
-	let patternValue: Result<MutexGuard<number>, PoisonError<MutexGuard<number>>> = Mutex.lock(VISITS());
+	let visits!: MutexGuardType<number>;
+	let patternValue: ResultType<MutexGuardType<number>, PoisonErrorType<MutexGuardType<number>>> = Mutex.lock(VISITS());
 	if (true && patternValue.ok && (visits = patternValue.value, true)) {
 		{
 			let unwound = false;
@@ -504,7 +504,7 @@ function main(): undefined {
 		let unwound3 = false;
 		try {
 			let v11!: Arguments;
-			const args21: [RustString] = [logger.name] satisfies [RustString];
+			const args21: [RustStringType] = [logger.name] satisfies [RustStringType];
 			const args22: Argument[] = [Fmt.arg(args21[0], RustString.Display.fmt)] satisfies Argument[];
 			v11 = Fmt.compose(["logging to ", "\n"], args22, [{
 				arg: 0,
@@ -556,14 +556,14 @@ function main(): undefined {
 	}
 }
 const impl0 = {
-	area: (arg0: Plot, caller0?: Location) => {
+	area: (arg0: Plot, caller0?: LocationType): number => {
 		return area(arg0);
 	},
-	describe: (arg0: Plot, caller0?: Location) => {
+	describe: (arg0: Plot, caller0?: LocationType): RustStringType => {
 		return describe<Plot>(arg0, impl0);
 	}
 };
-const impl1 = { produce: (arg0: Word, caller0?: Location) => {
+const impl1 = { produce: (arg0: Word, caller0?: LocationType): number | bigint => {
 	return produce(arg0);
 } };
 Process.run(main);

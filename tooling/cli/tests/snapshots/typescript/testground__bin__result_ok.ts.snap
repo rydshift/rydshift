@@ -1,10 +1,10 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./result_ok.std-locations.ts";
 import { Str, Fmt, print, Process, ok } from "@rydshift/mirror";
-import type { Result } from "@rydshift/mirror";
-function main(): Result<undefined, string> {
+import type { ResultType } from "@rydshift/mirror";
+function main(): ResultType<undefined, string> {
 	print(Fmt.compose(["result: ok\n"], [], []));
 	return ok(void 0);
 }

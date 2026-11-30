@@ -3,7 +3,7 @@
 // elements hash; its `Clone` by `extend` of a cloned iterator and its `clone_from` that clones
 // into the nodes it has; `Debug` of it and of `Iter`, `IterMut` and `IntoIter`; its `Default`.
 
-import type { Ordering } from "../../cmp/index.ts";
+import type { Ordering } from "../../cmp/cmp.ts";
 import { debugList, debugTuple, entriesDebugList, fieldDebugTuple, finishDebugList, finishDebugTuple } from "../../fmt/builders.ts";
 import type { FmtResult, Formatter } from "../../fmt/fmt.ts";
 import { writeLengthPrefix } from "../../hash/hash.ts";

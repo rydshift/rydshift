@@ -8,7 +8,7 @@ import { of } from "../iter/sources.ts";
 import type { Location } from "../lang/location.ts";
 import { LITERAL, panic } from "../lang/panic.ts";
 import type { Debug } from "../lang/traits.ts";
-import type { Option } from "../option/index.ts";
+import type { Option } from "../option/option.ts";
 import { Debug as DebugUsize } from "../num/integer/namespaces/usize.ts";
 import { arrayOf, length, type Slice, sliceMut } from "./indexing.ts";
 import { Debug as DebugSlice } from "./records.ts";

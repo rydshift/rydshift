@@ -1,6 +1,6 @@
 import type { FmtResult, Formatter } from "../fmt/fmt.ts";
 import type { Hasher } from "../hash/hash.ts";
-import type { Option } from "../option/index.ts";
+import type { Option } from "../option/option.ts";
 import { some } from "../option/option.ts";
 import { LITERAL, panic } from "../lang/panic.ts";
 import { stdAt } from "../lang/std-site.ts";
@@ -175,7 +175,7 @@ export function escapeDebug(character: string): ArrayIter<string> {
  * left, unpadded.
  */
 export const DisplayEscapeDebug = {
-	fmt: (escape: ArrayIter<string>, formatter: Formatter) => {
+	fmt: (escape: ArrayIter<string>, formatter: Formatter): FmtResult => {
 		const [only] = escape.values;
 		if (escape.values.length === 1 && only !== undefined) return writeCharFormatter(formatter, only.value);
 		return writeStrFormatter(
@@ -188,7 +188,7 @@ export const DisplayEscapeDebug = {
 /** `char::EscapeDebug`'s `Debug`: `EscapeDebug(EscapeIterInner('..'))`, what its `Display` writes,
  * quoted. */
 export const DebugEscapeDebug = {
-	fmt: (escape: ArrayIter<string>, formatter: Formatter) => {
+	fmt: (escape: ArrayIter<string>, formatter: Formatter): FmtResult => {
 		const quoted = {
 			fmt: (value: ArrayIter<string>, inner: Formatter) => {
 				const opened = writeStrFormatter(inner, "'");
@@ -213,7 +213,7 @@ export const PartialOrdChar = { partialCmp: compare } satisfies PartialOrd<strin
 export const OrdChar = { cmp: compare } satisfies Ord<string>;
 
 export const HashChar = {
-		hash: (value: string, state: Hasher) => writeU32Hasher(state, codePoint(value)),
+		hash: (value: string, state: Hasher): undefined => writeU32Hasher(state, codePoint(value)),
 		primitiveKey: true,
 	} satisfies Hash<string> & { primitiveKey: true };
 
@@ -223,7 +223,7 @@ export const DefaultChar = { default: () => "\0" } satisfies Default<string>;
 
 /** Rust's: the `char` by `write_char` where nothing pads or cuts it, and padded otherwise. */
 export const DisplayChar = {
-		fmt: (value: string, formatter: Formatter) =>
+		fmt: (value: string, formatter: Formatter): FmtResult =>
 			formatter.spec.width === null && formatter.spec.precision === null
 				? writeCharFormatter(formatter, value)
 				: padFormatter(formatter, value),

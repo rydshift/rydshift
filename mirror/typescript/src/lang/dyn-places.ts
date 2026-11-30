@@ -1,4 +1,4 @@
-import type { Dyn } from "./index.ts";
+import type { Dyn } from "./dyn.ts";
 import { fieldRef, isRef, type Ref } from "./ref.ts";
 import type { SortLayout } from "../slice/sort/layout.ts";
 

@@ -1,9 +1,9 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "../testground.std-locations.ts";
 import { U8, Usize, IntegerCrossing, RustString, Fmt, print, Vec, unwinding, Discriminant, Layouts } from "@rydshift/mirror";
-import type { DynBound, Arguments, Argument, TypeLambda, Applied, SortLayout } from "@rydshift/mirror";
+import type { DynBound, Arguments, Argument, TypeLambda, Applied, RustStringType, SortLayout } from "@rydshift/mirror";
 function dropGlue0<V>(value: V[], drop0?: (value: V) => void): void {
 	Vec.dropEach(value, (element) => {
 		if (drop0 !== void 0) {
@@ -61,10 +61,10 @@ function measured<
 		"size"(arg0: Applied<Associated0, [V]>): number | bigint;
 		"grown"(arg0: Applied<Associated0, [V]>): number | bigint;
 	}>;
-}, drop0?: (value: H) => void): RustString {
+}, drop0?: (value: H) => void): RustStringType {
 	const small: Applied<Associated0, [number]> = dictionary1.hold(holder);
 	const large: Applied<Associated0, [number[]]> = dictionary1.hold(holder);
-	let v!: RustString;
+	let v!: RustStringType;
 	let v2!: Arguments;
 	const args: [number | bigint, number | bigint, number | bigint, number | bigint] = [
 		dictionary1.holding_0({
@@ -178,9 +178,9 @@ function measuredAt<
 		"size"(arg0: Applied<Associated0, [V]>): number | bigint;
 		"grown"(arg0: Applied<Associated0, [V]>): number | bigint;
 	}>;
-}, layout0: SortLayout, drop0?: (value: H) => void, drop1?: (value: Value) => void): RustString {
+}, layout0: SortLayout, drop0?: (value: H) => void, drop1?: (value: Value) => void): RustStringType {
 	const held: Applied<Associated0, [Value]> = dictionary2.hold(holder, drop1);
-	let v!: RustString;
+	let v!: RustStringType;
 	let v2!: Arguments;
 	const args: [number | bigint, number | bigint] = [dictionary2.holding_0(layout0).size(held), dictionary2.holding_0(layout0).grown(held)] satisfies [number | bigint, number | bigint];
 	const args2: Argument[] = [Fmt.arg(args[0], Usize.Display.fmt), Fmt.arg(args[1], Usize.Display.fmt)] satisfies Argument[];
@@ -214,7 +214,7 @@ function measuredAt<
 }
 export function shapedBounds(): undefined {
 	let v!: Arguments;
-	const args: [RustString] = [measured<Shaping<Same>, impl3_Holding<Same, never>>({ 0: void 0 } satisfies Shaping<Same>, impl3(impl0, {
+	const args: [RustStringType] = [measured<Shaping<Same>, impl3_Holding<Same, never>>({ 0: void 0 } satisfies Shaping<Same>, impl3(impl0, {
 		size: 0,
 		align: 1,
 		copy: false,
@@ -222,7 +222,7 @@ export function shapedBounds(): undefined {
 		name: "testground::associated_records::mixed::Same",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	}))] satisfies [RustString];
+	}))] satisfies [RustStringType];
 	const args2: Argument[] = [Fmt.arg(args[0], RustString.Display.fmt)] satisfies Argument[];
 	v = Fmt.compose(["", "\n"], args2, [{
 		arg: 0,
@@ -237,7 +237,7 @@ export function shapedBounds(): undefined {
 	}]);
 	print(v);
 	let v2!: Arguments;
-	const args3: [RustString] = [measured<Shaping<Paired>, impl3_Holding<Paired, never>>({ 0: void 0 } satisfies Shaping<Paired>, impl3(impl1, {
+	const args3: [RustStringType] = [measured<Shaping<Paired>, impl3_Holding<Paired, never>>({ 0: void 0 } satisfies Shaping<Paired>, impl3(impl1, {
 		size: 0,
 		align: 1,
 		copy: false,
@@ -245,7 +245,7 @@ export function shapedBounds(): undefined {
 		name: "testground::associated_records::mixed::Paired",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	}))] satisfies [RustString];
+	}))] satisfies [RustStringType];
 	const args4: Argument[] = [Fmt.arg(args3[0], RustString.Display.fmt)] satisfies Argument[];
 	v2 = Fmt.compose(["", "\n"], args4, [{
 		arg: 0,
@@ -260,7 +260,7 @@ export function shapedBounds(): undefined {
 	}]);
 	print(v2);
 	let v3!: Arguments;
-	const args5: [RustString] = [measuredAt<Shaping<Paired>, bigint, impl3_Holding<Paired, never>>({ 0: void 0 } satisfies Shaping<Paired>, impl3(impl1, {
+	const args5: [RustStringType] = [measuredAt<Shaping<Paired>, bigint, impl3_Holding<Paired, never>>({ 0: void 0 } satisfies Shaping<Paired>, impl3(impl1, {
 		size: 0,
 		align: 1,
 		copy: false,
@@ -276,7 +276,7 @@ export function shapedBounds(): undefined {
 		name: "u64",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	})] satisfies [RustString];
+	})] satisfies [RustStringType];
 	const args6: Argument[] = [Fmt.arg(args5[0], RustString.Display.fmt)] satisfies Argument[];
 	v3 = Fmt.compose(["", "\n"], args6, [{
 		arg: 0,
@@ -305,10 +305,10 @@ export function impl2<V>(layout0: SortLayout, drop0?: (value: V) => void): {
 	"grown"(arg0: Held<V>): number | bigint;
 } {
 	const record = {
-		size: (arg0: Held<V>) => {
+		size: (arg0: Held<V>): number | bigint => {
 			return size<V>(arg0, layout0, drop0);
 		},
-		grown: (arg0: Held<V>) => {
+		grown: (arg0: Held<V>): number | bigint => {
 			return grown<V>(arg0, layout0, drop0);
 		}
 	};
@@ -340,7 +340,10 @@ export function impl3<
 		hold: <V>(arg0: Shaping<Shape>, drop1?: (value: V) => void): Held<Applied<Associated0, [V]>> => {
 			return hold(arg0, dictionary1, drop0, drop1);
 		},
-		holding_0: <V>(required0: SortLayout) => {
+		holding_0: <V>(required0: SortLayout): {
+			"size"(arg0: Held<Applied<Associated0, [V]>>): number | bigint;
+			"grown"(arg0: Held<Applied<Associated0, [V]>>): number | bigint;
+		} => {
 			return impl2<Applied<Associated0, [V]>>(Layouts.tabled("[identity]", [layout0, required0]));
 		}
 	};

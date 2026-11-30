@@ -3,7 +3,7 @@ source: tooling/cli/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
 import { I32, U8, U32, IntegerCrossing, F64, Bool, RustString, Fmt, print, Island, Vec, Mem, unwrapSome, panicLiteral, unwinding, Tuple, ref, deref, asRef, Discriminant, Location } from "@rydshift/mirror";
-import type { DynBound, Option, Result, Arguments, Argument, Ref, Formatter, SliceMut, FmtError } from "@rydshift/mirror";
+import type { DynBound, OptionType, ResultType, Arguments, Argument, Ref, FormatterType, SliceMut, FmtErrorType, RustStringType, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/testground/src/generic_ops.rs", 24, 16);
 const panicSite1 = Location.at("tooling/testground/src/generic_ops.rs", 25, 16);
 const panicSite2 = Location.at("tooling/testground/src/generic_ops.rs", 35, 16);
@@ -57,7 +57,7 @@ export function clone(self: Vector): Vector {
 		y: copy.y
 	} satisfies Vector;
 }
-export function fmt(self: Vector, f: Formatter): Result<undefined, FmtError> {
+export function fmt(self: Vector, f: FormatterType): ResultType<undefined, FmtErrorType> {
 	return Fmt.debugStructFieldsFinish(f, "Vector", ["x", "y"], [self.x, self.y], [I32.Debug, I32.Debug]);
 }
 export function eq(self: Vector, other: Vector): boolean {
@@ -121,7 +121,7 @@ export function clone2(self: Flags): Flags {
 	const copy: Flags = self;
 	return { 0: copy[0] } satisfies Flags;
 }
-export function fmt2(self: Flags, f: Formatter): Result<undefined, FmtError> {
+export function fmt2(self: Flags, f: FormatterType): ResultType<undefined, FmtErrorType> {
 	return Fmt.debugTupleFieldsFinish(f, "Flags", [self[0]], [U8.Debug]);
 }
 export function eq2(self: Flags, other: Flags): boolean {
@@ -151,7 +151,7 @@ export function bitxorAssign(self: Flags, other: Flags): undefined {
 	return;
 }
 function difference<T>(left: T, right: T, dictionary1: {
-	readonly sub: (left: T, right: T, at?: Location) => T;
+	readonly sub: (left: T, right: T, at?: LocationType) => T;
 } & {
 	readonly Output_drop?: ((value: T) => void) | undefined;
 }, drop0?: (value: T) => void): T {
@@ -209,40 +209,40 @@ function difference<T>(left: T, right: T, dictionary1: {
 	}
 }
 function quotient<T>(left: T, right: T, dictionary1: {
-	readonly div: (left: T, right: T, at?: Location) => T;
+	readonly div: (left: T, right: T, at?: LocationType) => T;
 } & {
 	readonly Output_drop?: ((value: T) => void) | undefined;
 }, dictionary2: {
-	readonly rem: (left: T, right: T, at?: Location) => T;
+	readonly rem: (left: T, right: T, at?: LocationType) => T;
 } & {
 	readonly Output_drop?: ((value: T) => void) | undefined;
 }, dictionary3: {
 	readonly clone: (value: T) => T;
 }, dictionary4: {
-	readonly clone: (value: T, at?: Location) => T;
+	readonly clone: (value: T, at?: LocationType) => T;
 } & {
-	"cloneFrom"?(target: T | Ref<T>, source: T, at?: Location): undefined;
+	"cloneFrom"?(target: T | Ref<T>, source: T, at?: LocationType): undefined;
 }): [T, T] {
 	return [dictionary1.div(dictionary3.clone(left), dictionary3.clone(right), panicSite21), dictionary2.rem(dictionary3.clone(left), dictionary3.clone(right), panicSite22)] satisfies [T, T];
 }
 function masked<T>(left: T, right: T, dictionary1: {
-	readonly bitand: (left: T, right: T, at?: Location) => T;
+	readonly bitand: (left: T, right: T, at?: LocationType) => T;
 } & {
 	readonly Output_drop?: ((value: T) => void) | undefined;
 }, dictionary2: {
-	readonly bitor: (left: T, right: T, at?: Location) => T;
+	readonly bitor: (left: T, right: T, at?: LocationType) => T;
 } & {
 	readonly Output_drop?: ((value: T) => void) | undefined;
 }, dictionary3: {
-	readonly bitxor: (left: T, right: T, at?: Location) => T;
+	readonly bitxor: (left: T, right: T, at?: LocationType) => T;
 } & {
 	readonly Output_drop?: ((value: T) => void) | undefined;
 }, dictionary4: {
 	readonly clone: (value: T) => T;
 }, dictionary5: {
-	readonly clone: (value: T, at?: Location) => T;
+	readonly clone: (value: T, at?: LocationType) => T;
 } & {
-	"cloneFrom"?(target: T | Ref<T>, source: T, at?: Location): undefined;
+	"cloneFrom"?(target: T | Ref<T>, source: T, at?: LocationType): undefined;
 }): [T, T, T] {
 	return [
 		dictionary1.bitand(dictionary4.clone(left), dictionary4.clone(right), panicSite23),
@@ -251,24 +251,24 @@ function masked<T>(left: T, right: T, dictionary1: {
 	] satisfies [T, T, T];
 }
 function shifted<T>(value2: T, dictionary1: {
-	readonly shl: (left: T, right: number, at?: Location) => T;
+	readonly shl: (left: T, right: number, at?: LocationType) => T;
 } & {
 	readonly Output_drop?: ((value: T) => void) | undefined;
 }, dictionary2: {
-	readonly shr: (left: T, right: number, at?: Location) => T;
+	readonly shr: (left: T, right: number, at?: LocationType) => T;
 } & {
 	readonly Output_drop?: ((value: T) => void) | undefined;
 }, dictionary3: {
 	readonly clone: (value: T) => T;
 }, dictionary4: {
-	readonly clone: (value: T, at?: Location) => T;
+	readonly clone: (value: T, at?: LocationType) => T;
 } & {
-	"cloneFrom"?(target: T | Ref<T>, source: T, at?: Location): undefined;
+	"cloneFrom"?(target: T | Ref<T>, source: T, at?: LocationType): undefined;
 }): [T, T] {
 	return [dictionary1.shl(dictionary3.clone(value2), 2, panicSite26), dictionary2.shr(dictionary3.clone(value2), 1, panicSite27)] satisfies [T, T];
 }
 function inverted<T>(value2: T, dictionary1: {
-	readonly not: (value: T, at?: Location) => T;
+	readonly not: (value: T, at?: LocationType) => T;
 } & {
 	readonly Output_drop?: ((value: T) => void) | undefined;
 }, drop0?: (value: T) => void): T {
@@ -300,7 +300,7 @@ function inverted<T>(value2: T, dictionary1: {
 	}
 }
 function negated<T>(value2: T, dictionary1: {
-	readonly neg: (value: T, at?: Location) => T;
+	readonly neg: (value: T, at?: LocationType) => T;
 } & {
 	readonly Output_drop?: ((value: T) => void) | undefined;
 }, drop0?: (value: T) => void): T {
@@ -332,17 +332,17 @@ function negated<T>(value2: T, dictionary1: {
 	}
 }
 function accumulate<T>(start: T, step: T, dictionary1: {
-	"addAssign"(left: T | Ref<T>, right: T, at?: Location): undefined;
+	"addAssign"(left: T | Ref<T>, right: T, at?: LocationType): undefined;
 }, dictionary2: {
-	"subAssign"(left: T | Ref<T>, right: T, at?: Location): undefined;
+	"subAssign"(left: T | Ref<T>, right: T, at?: LocationType): undefined;
 }, dictionary3: {
-	"mulAssign"(left: T | Ref<T>, right: T, at?: Location): undefined;
+	"mulAssign"(left: T | Ref<T>, right: T, at?: LocationType): undefined;
 }, dictionary4: {
 	readonly clone: (value: T) => T;
 }, dictionary5: {
-	readonly clone: (value: T, at?: Location) => T;
+	readonly clone: (value: T, at?: LocationType) => T;
 } & {
-	"cloneFrom"?(target: T | Ref<T>, source: T, at?: Location): undefined;
+	"cloneFrom"?(target: T | Ref<T>, source: T, at?: LocationType): undefined;
 }): T {
 	let total: T = dictionary4.clone(start);
 	dictionary1.addAssign(ref(() => {
@@ -1019,7 +1019,7 @@ export function bumpTwice<Self>(self: Self | Ref<Self>, dictionary1: DynBound<Se
 }
 type Counter = {
 	count: number;
-	label: RustString;
+	label: RustStringType;
 };
 export function clone3(self: Counter): Counter {
 	return {
@@ -1027,7 +1027,7 @@ export function clone3(self: Counter): Counter {
 		label: RustString.Clone.clone(self.label)
 	} satisfies Counter;
 }
-export function fmt3(self: Counter, f: Formatter): Result<undefined, FmtError> {
+export function fmt3(self: Counter, f: FormatterType): ResultType<undefined, FmtErrorType> {
 	return Fmt.debugStructFieldsFinish(f, "Counter", ["count", "label"], [self.count, self.label], [I32.Debug, RustString.Debug]);
 }
 export function default_(): Counter {
@@ -1205,9 +1205,9 @@ function takeIt<T>(slot: T | Ref<T>, dictionary1: {
 	return Mem.replaceThrough(slot, dictionary1.default());
 }
 function fill<T>(items: T[] | SliceMut<T>, value2: T, dictionary1: {
-	readonly clone: (value: T, at?: Location) => T;
+	readonly clone: (value: T, at?: LocationType) => T;
 } & {
-	"cloneFrom"?(target: T | Ref<T>, source: T, at?: Location): undefined;
+	"cloneFrom"?(target: T | Ref<T>, source: T, at?: LocationType): undefined;
 }, drop0?: (value: T) => void): undefined {
 	loop: for (const item of Vec.iterMut(items)) {
 		const item2: T | Ref<T> = item;
@@ -1224,7 +1224,7 @@ function setFirst<T>(items: T[] | SliceMut<T>, value2: T, drop0?: (value: T) => 
 	{
 		let unwound = false;
 		try {
-			let patternValue: Option<T | Ref<T>> = Vec.firstMut(items);
+			let patternValue: OptionType<T | Ref<T>> = Vec.firstMut(items);
 			let matched: boolean = false;
 			let first!: T | Ref<T>;
 			if (!matched && true && patternValue !== null && (first = unwrapSome<T | Ref<T>>(patternValue), true)) {
@@ -1265,7 +1265,7 @@ function setFirst<T>(items: T[] | SliceMut<T>, value2: T, drop0?: (value: T) => 
 function twice<
 	T,
 	Parameter1 extends {
-		"call"(arg0: T | Ref<T>, caller0?: Location, traitCaller?: Location): undefined;
+		"call"(arg0: T | Ref<T>, caller0?: LocationType, traitCaller?: LocationType): undefined;
 	}["call"]
 >(value2: T | Ref<T>, change2: Parameter1, drop0?: (value: T) => void, drop1?: (value: Parameter1) => void): undefined {
 	{
@@ -1363,18 +1363,18 @@ function references(): undefined {
 	}), 2);
 	let held: Counter = counter(1, "held");
 	replaceWith<Counter>(held, counter(2, "replaced"));
-	let text: RustString = RustString.from("before");
-	replaceWith<RustString>(ref(() => {
+	let text: RustStringType = RustString.from("before");
+	replaceWith<RustStringType>(ref(() => {
 		return text;
-	}, (value3: RustString) => {
+	}, (value3: RustStringType) => {
 		text = value3;
 	}), RustString.from("after"));
 	let v!: Arguments;
-	const args: [number, Counter, RustString] = [
+	const args: [number, Counter, RustStringType] = [
 		number_,
 		held,
 		text
-	] satisfies [number, Counter, RustString];
+	] satisfies [number, Counter, RustStringType];
 	const args2: Argument[] = [
 		Fmt.arg(args[0], I32.Display.fmt),
 		Fmt.arg(args[1], impl29.fmt),
@@ -1600,9 +1600,9 @@ function references(): undefined {
 	const patternValue2 = [counter(1, "left"), counter(2, "right")] satisfies [Counter, Counter];
 	true && (leftCounter = patternValue2[0], true) && (rightCounter = patternValue2[1], true);
 	const place2: Counter = deref(pick<Counter>(leftCounter, rightCounter, true));
-	const string_: Ref<RustString> = ref(() => {
+	const string_: Ref<RustStringType> = ref(() => {
 		return place2.label;
-	}, (value13: RustString) => {
+	}, (value13: RustStringType) => {
 		place2.label = value13;
 	});
 	string_.v = RustString.pushStr(string_.v, " picked");
@@ -2011,7 +2011,7 @@ function references(): undefined {
 	print(v10);
 	let number_2: number = 1;
 	twice<number, {
-		"call"(arg0: Ref<number>, caller0?: Location, traitCaller?: Location): undefined;
+		"call"(arg0: Ref<number>, caller0?: LocationType, traitCaller?: LocationType): undefined;
 	}["call"]>(ref(() => {
 		return number_2;
 	}, (value18: number) => {
@@ -2022,13 +2022,13 @@ function references(): undefined {
 	});
 	let held2: Counter = counter(1, "twice");
 	twice<Counter, {
-		"call"(arg0: Counter, caller0?: Location, traitCaller?: Location): undefined;
+		"call"(arg0: Counter, caller0?: LocationType, traitCaller?: LocationType): undefined;
 	}["call"]>(held2, (value20: Counter): undefined => {
 		value20.count = I32.mul(value20.count, 3, panicSite40);
 		return;
 	});
 	twice<Counter, {
-		"call"(arg0: Counter, caller0?: Location, traitCaller?: Location): undefined;
+		"call"(arg0: Counter, caller0?: LocationType, traitCaller?: LocationType): undefined;
 	}["call"]>(held2, pointed$[crate]_115172);
 	let selected: number[] = Vec.made([
 		1,
@@ -2146,7 +2146,7 @@ export function main(): undefined {
 	references();
 	return;
 }
-export const impl1 = { clone: (arg0: Vector, _at?: Location) => {
+export const impl1 = { clone: (arg0: Vector, _at?: LocationType): Vector => {
 	return clone(arg0);
 } };
 export const impl2 = { clone: (value: Vector): Vector => {
@@ -2156,118 +2156,118 @@ export const impl2 = { clone: (value: Vector): Vector => {
 		y: copy.y
 	} satisfies Vector;
 } };
-export const impl3 = { fmt: (arg0: Vector, arg1: Formatter) => {
+export const impl3 = { fmt: (arg0: Vector, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt(arg0, arg1);
 } };
-export const impl5 = { eq: (arg0: Vector, arg1: Vector, _at?: Location) => {
+export const impl5 = { eq: (arg0: Vector, arg1: Vector, _at?: LocationType): boolean => {
 	return eq(arg0, arg1);
 } };
-export const impl6 = { add: (arg0: Vector, arg1: Vector) => {
+export const impl6 = { add: (arg0: Vector, arg1: Vector): Vector => {
 	return add(arg0, arg1);
 } };
-export const impl7 = { sub: (arg0: Vector, arg1: Vector) => {
+export const impl7 = { sub: (arg0: Vector, arg1: Vector): Vector => {
 	return sub(arg0, arg1);
 } };
-export const impl8 = { mul: (arg0: Vector, arg1: number) => {
+export const impl8 = { mul: (arg0: Vector, arg1: number): Vector => {
 	return mul(arg0, arg1);
 } };
-export const impl9 = { div: (arg0: Vector, arg1: number) => {
+export const impl9 = { div: (arg0: Vector, arg1: number): Vector => {
 	return div(arg0, arg1);
 } };
-export const impl10 = { rem: (arg0: Vector, arg1: number) => {
+export const impl10 = { rem: (arg0: Vector, arg1: number): Vector => {
 	return rem(arg0, arg1);
 } };
-export const impl11 = { neg: (arg0: Vector) => {
+export const impl11 = { neg: (arg0: Vector): Vector => {
 	return neg(arg0);
 } };
-export const impl12 = { subAssign: (arg0: Vector | Ref<Vector>, arg1: Vector) => {
+export const impl12 = { subAssign: (arg0: Vector | Ref<Vector>, arg1: Vector): undefined => {
 	return subAssign(deref(arg0), arg1);
 } };
-export const impl13 = { mulAssign: (arg0: Vector | Ref<Vector>, arg1: number) => {
+export const impl13 = { mulAssign: (arg0: Vector | Ref<Vector>, arg1: number): undefined => {
 	return mulAssign(deref(arg0), arg1);
 } };
-export const impl14 = { divAssign: (arg0: Vector | Ref<Vector>, arg1: number) => {
+export const impl14 = { divAssign: (arg0: Vector | Ref<Vector>, arg1: number): undefined => {
 	return divAssign(deref(arg0), arg1);
 } };
-export const impl16 = { clone: (arg0: Flags, _at?: Location) => {
+export const impl16 = { clone: (arg0: Flags, _at?: LocationType): Flags => {
 	return clone2(arg0);
 } };
 export const impl17 = { clone: (value: Flags): Flags => {
 	const copy2: Flags = value;
 	return { 0: copy2[0] } satisfies Flags;
 } };
-export const impl18 = { fmt: (arg0: Flags, arg1: Formatter) => {
+export const impl18 = { fmt: (arg0: Flags, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt2(arg0, arg1);
 } };
-export const impl20 = { eq: (arg0: Flags, arg1: Flags, _at?: Location) => {
+export const impl20 = { eq: (arg0: Flags, arg1: Flags, _at?: LocationType): boolean => {
 	return eq2(arg0, arg1);
 } };
-export const impl21 = { bitand: (arg0: Flags, arg1: Flags) => {
+export const impl21 = { bitand: (arg0: Flags, arg1: Flags): Flags => {
 	return bitand(arg0, arg1);
 } };
-export const impl22 = { bitor: (arg0: Flags, arg1: Flags) => {
+export const impl22 = { bitor: (arg0: Flags, arg1: Flags): Flags => {
 	return bitor(arg0, arg1);
 } };
-export const impl23 = { bitxor: (arg0: Flags, arg1: Flags) => {
+export const impl23 = { bitxor: (arg0: Flags, arg1: Flags): Flags => {
 	return bitxor(arg0, arg1);
 } };
-export const impl24 = { not: (arg0: Flags) => {
+export const impl24 = { not: (arg0: Flags): Flags => {
 	return not(arg0);
 } };
-export const impl25 = { shl: (arg0: Flags, arg1: number) => {
+export const impl25 = { shl: (arg0: Flags, arg1: number): Flags => {
 	return shl(arg0, arg1);
 } };
-export const impl26 = { shr: (arg0: Flags, arg1: number) => {
+export const impl26 = { shr: (arg0: Flags, arg1: number): Flags => {
 	return shr(arg0, arg1);
 } };
-export const impl27 = { bitxorAssign: (arg0: Flags | Ref<Flags>, arg1: Flags) => {
+export const impl27 = { bitxorAssign: (arg0: Flags | Ref<Flags>, arg1: Flags): undefined => {
 	return bitxorAssign(deref(arg0), arg1);
 } };
-export const impl28 = { clone: (arg0: Counter, _at?: Location) => {
+export const impl28 = { clone: (arg0: Counter, _at?: LocationType): Counter => {
 	return clone3(arg0);
 } };
-export const impl29 = { fmt: (arg0: Counter, arg1: Formatter) => {
+export const impl29 = { fmt: (arg0: Counter, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt3(arg0, arg1);
 } };
-export const impl30 = { default: () => {
+export const impl30 = { default: (): Counter => {
 	return default_();
 } };
-export const impl32 = { eq: (arg0: Counter, arg1: Counter, _at?: Location) => {
+export const impl32 = { eq: (arg0: Counter, arg1: Counter, _at?: LocationType): boolean => {
 	return eq3(arg0, arg1);
 } };
 export const impl33 = {
-	bump: (arg0: Counter | Ref<Counter>) => {
+	bump: (arg0: Counter | Ref<Counter>): undefined => {
 		return bump(deref(arg0));
 	},
-	level: (arg0: Counter) => {
+	level: (arg0: Counter): number => {
 		return level(arg0);
 	},
-	bumpTwice: (arg0: Counter) => {
+	bumpTwice: (arg0: Counter): undefined => {
 		return bumpTwice<Counter>(arg0, impl33);
 	}
 };
 export const impl34 = {
-	bump: (arg0: Ref<number>) => {
+	bump: (arg0: Ref<number>): undefined => {
 		return bump2(arg0);
 	},
-	level: (arg0: number) => {
+	level: (arg0: number): number => {
 		return level2(arg0);
 	},
-	bumpTwice: (arg0: Ref<number>) => {
+	bumpTwice: (arg0: Ref<number>): undefined => {
 		return bumpTwice<number>(arg0, impl34);
 	}
 };
-export const impl35 = { select: (arg0: Selected, arg1: number[] | Ref<number[]>) => {
+export const impl35 = { select: (arg0: Selected, arg1: number[] | Ref<number[]>): number[] => {
 	return select(arg0, deref(arg1));
 } };
-export const impl36 = { change: (arg0: FirstSlice, arg1: (number[] | SliceMut<number>) | Ref<number[] | SliceMut<number>>) => {
+export const impl36 = { change: (arg0: FirstSlice, arg1: (number[] | SliceMut<number>) | Ref<number[] | SliceMut<number>>): undefined => {
 	return change(arg0, deref(arg1));
 } };
-export const impl37 = { value: (arg0: SliceArray | Ref<SliceArray>) => {
+export const impl37 = { value: (arg0: SliceArray | Ref<SliceArray>): number[] | SliceMut<number> => {
 	return value(deref(arg0));
 } };
 const pointed$[crate]_115172: {
-	"call"(arg0: Counter, caller0?: Location, traitCaller?: Location): undefined;
+	"call"(arg0: Counter, caller0?: LocationType, traitCaller?: LocationType): undefined;
 }["call"] = (argument0: Counter): undefined => {
 	return impl33.bump(argument0);
 };

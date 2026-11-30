@@ -3,7 +3,7 @@ source: tooling/cli/tests/generated.rs
 ---
 import "./testground_wrapping.std-locations.ts";
 import { I8, I16, I32, I64, I128, U8, U16, U32, U64, U128, Usize, Bool, Fmt, print, Island, Vec, unwinding, Option, Tuple, RangeInclusive, Discriminant, Iter, Location } from "@rydshift/mirror";
-import type { Arguments, Argument } from "@rydshift/mirror";
+import type { OptionType, Arguments, Argument, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/testground/wrapping/src/wrapped_arithmetic.rs", 8, 5);
 const panicSite1 = Location.at("tooling/testground/wrapping/src/wrapped_arithmetic.rs", 12, 5);
 const panicSite2 = Location.at("tooling/testground/wrapping/src/wrapped_arithmetic.rs", 16, 5);
@@ -13,7 +13,7 @@ const panicSite5 = Location.at("tooling/testground/wrapping/src/wrapped_arithmet
 const panicSite6 = Location.at("tooling/testground/wrapping/src/wrapped_arithmetic.rs", 79, 20);
 const panicSite7 = Location.at("tooling/testground/wrapping/src/wrapped_arithmetic.rs", 83, 20);
 function add<T>(left: T, right: T, dictionary1: {
-	readonly add: (left: T, right: T, at?: Location) => T;
+	readonly add: (left: T, right: T, at?: LocationType) => T;
 } & {
 	readonly Output_drop?: ((value: T) => void) | undefined;
 }, drop0?: (value: T) => void): T {
@@ -71,7 +71,7 @@ function add<T>(left: T, right: T, dictionary1: {
 	}
 }
 function sub<T>(left: T, right: T, dictionary1: {
-	readonly sub: (left: T, right: T, at?: Location) => T;
+	readonly sub: (left: T, right: T, at?: LocationType) => T;
 } & {
 	readonly Output_drop?: ((value: T) => void) | undefined;
 }, drop0?: (value: T) => void): T {
@@ -129,7 +129,7 @@ function sub<T>(left: T, right: T, dictionary1: {
 	}
 }
 function mul<T>(left: T, right: T, dictionary1: {
-	readonly mul: (left: T, right: T, at?: Location) => T;
+	readonly mul: (left: T, right: T, at?: LocationType) => T;
 } & {
 	readonly Output_drop?: ((value: T) => void) | undefined;
 }, drop0?: (value: T) => void): T {
@@ -187,7 +187,7 @@ function mul<T>(left: T, right: T, dictionary1: {
 	}
 }
 function neg<T>(value: T, dictionary1: {
-	readonly neg: (value: T, at?: Location) => T;
+	readonly neg: (value: T, at?: LocationType) => T;
 } & {
 	readonly Output_drop?: ((value: T) => void) | undefined;
 }, drop0?: (value: T) => void): T {
@@ -602,13 +602,13 @@ export function main(): undefined {
 	]);
 	print(v5);
 	let v6!: Arguments;
-	const args11: [Option<number>, Option<number>, [number, boolean], number, number] = [
+	const args11: [OptionType<number>, OptionType<number>, [number, boolean], number, number] = [
 		I32.checkedPow(3, 21),
 		I32.checkedAbs(-2147483648),
 		I32.overflowingAdd(2147483647, 1),
 		I32.remEuclid(-7, 3, panicSite4),
 		I32.wrappingDiv(-2147483648, -1, panicSite5)
-	] satisfies [Option<number>, Option<number>, [number, boolean], number, number];
+	] satisfies [OptionType<number>, OptionType<number>, [number, boolean], number, number];
 	const args12: Argument[] = [
 		Fmt.arg(args11[0], Option.Debug(I32.Debug).fmt),
 		Fmt.arg(args11[1], Option.Debug(I32.Debug).fmt),
@@ -720,7 +720,7 @@ export function panicCaseMinimumOverNegativeOneStillPanics(): undefined {
 	return;
 }
 const pointed$[crate]_526: {
-	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"] = (argument0_: number): number => {
 	return U32.cast(argument0_, "u8");
 };

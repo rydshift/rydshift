@@ -2,16 +2,21 @@
 
 ## How the runtime is laid out
 
-`@rydshift/mirror`, the runtime the generated code imports. Published on npm; `pixi run
-build:mirror` builds its `dist/`. Its float functions (`src/num/libm/`) are a port of Rust's `libm`,
+`@rydshift/mirror`, the runtime the generated code imports. Published on JSR, as its sources
+(`jsr.json`), which is where a package of generated code imports it from, and on npm, as the `dist/`
+that `pixi run build:mirror` builds. Its float functions (`src/num/libm/`) are a port of Rust's `libm`,
 the toolchain's own (`tooling/oracles/libm`), which `pixi run test:float` holds it to; nothing in it
 is itself WebAssembly. Its sources are one directory per family, named for the family's path in
 `std` (`option/`, `cmp/`, `fmt/`, `cell/`, `sync/`, `collections/hash-map/`, `num/integer/`);
 `lang/` holds what the language itself needs and no library module does (references, trait objects,
 tuples, closures, the trait record types, panics). A family's directory holds its implementation, a
 `namespaces/<name>.ts` for each namespace generated code reaches, and an `index.ts` that is the
-family's face: it exports each namespace with `export * as`, beside the type that shares its name
-where there is one, and the package index exports from the family indexes only. A new item goes in
+family's face: it exports each namespace with `export * as`, and the type of what the namespace is
+of under that name and `Type` (`Option` and `OptionType`; `FsFile`'s is `FsFileObject`, as
+`FsFileType` is a namespace), since the declarations JSR makes of a module keep one export of a
+name. The package index exports from the family indexes only, and a module of the runtime's own
+imports a type from where it is defined. JSR takes what is exported with its type written out, and
+no declaration of another module's or of the platform's. A new item goes in
 the directory of its `std` path, never in a catch-all. A namespace (`Vec`, `Option`, `I32`) is a
 module of functions, so a bundler keeps only what a program calls. A runtime type (`HashMap`, `Rc`,
 `Formatter`) is a class of fields only; what it does is functions of the namespace with its name,

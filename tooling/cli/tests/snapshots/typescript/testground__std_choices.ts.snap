@@ -1,9 +1,9 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
 import { U8, Str, Fmt, Closure, print, Vec, Mem, Cmp, some, panicArguments, unwinding, Tuple, ref, Cell, RefCell, BorrowRef, BorrowRefMut, Discriminant, Iter, Location } from "@rydshift/mirror";
-import type { Option, Result, Arguments, Argument, Ref, Formatter, OrderingType, FmtError, Remade } from "@rydshift/mirror";
+import type { OptionType, ResultType, Arguments, Argument, Ref, CellType, RefCellType, BorrowRefType, BorrowRefMutType, FormatterType, OrderingType, FmtErrorType, Remade, LocationType } from "@rydshift/mirror";
 import { impl0 as impl0_2, drop, Brittle, impl10, clone2, drop_2 } from "./kit.ts";
 import type { Loud } from "./kit.ts";
 const panicSite0 = Location.at("tooling/testground/src/std_choices.rs", 51, 13);
@@ -34,14 +34,14 @@ function dropGlue3(value: Ranked[]): void {
 function dropGlue4(value: Holder): void {
 	dropGlue1(value[0]);
 }
-function dropGlue5(value: Cell<Brittle>): void {
+function dropGlue5(value: CellType<Brittle>): void {
 	dropGlue1(Cell.intoInner(value));
 }
 type Ranked = {
 	held: Brittle;
 	rank: number;
 };
-export function fmt(self: Ranked, f: Formatter): Result<undefined, FmtError> {
+export function fmt(self: Ranked, f: FormatterType): ResultType<undefined, FmtErrorType> {
 	return Fmt.debugStructFieldsFinish(f, "Ranked", ["held", "rank"], [self.held, self.rank], [impl10, U8.Debug]);
 }
 function quiet(name: string, rank: number): Ranked {
@@ -59,7 +59,7 @@ function panicking(name: string, rank: number): Ranked {
 export function eq(self: Ranked, other: Ranked): boolean {
 	return self.rank === other.rank;
 }
-export function partialCmp(self: Ranked, other: Ranked): Option<OrderingType> {
+export function partialCmp(self: Ranked, other: Ranked): OptionType<OrderingType> {
 	return some(cmp(self, other));
 }
 export function cmp(self: Ranked, other: Ranked): OrderingType {
@@ -740,7 +740,7 @@ function choices(): undefined {
 			const held16: Ranked = quiet("max_by low", 1);
 			let s20!: Ranked;
 			let s21!: Remade<{
-				"call"(arg0: Ranked, arg1: Ranked, caller0?: Location, traitCaller?: Location): OrderingType;
+				"call"(arg0: Ranked, arg1: Ranked, caller0?: LocationType, traitCaller?: LocationType): OrderingType;
 			}["call"]>;
 			let live17 = true;
 			{
@@ -748,14 +748,14 @@ function choices(): undefined {
 				try {
 					const held15: Ranked = quiet("max_by high", 2);
 					let s19!: Remade<{
-						"call"(arg0: Ranked, arg1: Ranked, caller0?: Location, traitCaller?: Location): OrderingType;
+						"call"(arg0: Ranked, arg1: Ranked, caller0?: LocationType, traitCaller?: LocationType): OrderingType;
 					}["call"]>;
 					let live16 = true;
 					{
 						let unwound22 = false;
 						try {
 							let v8!: Remade<{
-								"call"(arg0: Ranked, arg1: Ranked, caller0?: Location, traitCaller?: Location): OrderingType;
+								"call"(arg0: Ranked, arg1: Ranked, caller0?: LocationType, traitCaller?: LocationType): OrderingType;
 							}["call"]>;
 							const capture: Loud = { 0: "max_by" } satisfies Loud;
 							let live15 = true;
@@ -764,7 +764,7 @@ function choices(): undefined {
 								try {
 									live15 = false;
 									const make = (capture2: Loud): Remade<{
-										"call"(arg0: Ranked, arg1: Ranked, caller0?: Location, traitCaller?: Location): OrderingType;
+										"call"(arg0: Ranked, arg1: Ranked, caller0?: LocationType, traitCaller?: LocationType): OrderingType;
 									}["call"]> => {
 										let owned = true;
 										return Closure.remade(Closure.owning((left: Ranked, right: Ranked): OrderingType => {
@@ -774,7 +774,7 @@ function choices(): undefined {
 												dropGlue2(capture2);
 											}
 										}), (): Remade<{
-											"call"(arg0: Ranked, arg1: Ranked, caller0?: Location, traitCaller?: Location): OrderingType;
+											"call"(arg0: Ranked, arg1: Ranked, caller0?: LocationType, traitCaller?: LocationType): OrderingType;
 										}["call"]> => {
 											const made: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue2], Location.stdAt(stdSite0)).clone([capture2]);
 											return make(made[0]);
@@ -835,7 +835,7 @@ function choices(): undefined {
 				}
 			}
 			const closure: Remade<{
-				"call"(arg0: Ranked, arg1: Ranked, caller0?: Location, traitCaller?: Location): OrderingType;
+				"call"(arg0: Ranked, arg1: Ranked, caller0?: LocationType, traitCaller?: LocationType): OrderingType;
 			}["call"]> = s21;
 			let v9!: Ranked;
 			{
@@ -876,7 +876,7 @@ function choices(): undefined {
 					const held18: Ranked = quiet("min_by low", 1);
 					let s23!: Ranked;
 					let s24!: Remade<{
-						"call"(arg0: Ranked, arg1: Ranked, caller0?: Location, traitCaller?: Location): OrderingType;
+						"call"(arg0: Ranked, arg1: Ranked, caller0?: LocationType, traitCaller?: LocationType): OrderingType;
 					}["call"]>;
 					let live20 = true;
 					{
@@ -884,14 +884,14 @@ function choices(): undefined {
 						try {
 							const held17: Ranked = quiet("min_by high", 2);
 							let s22!: Remade<{
-								"call"(arg0: Ranked, arg1: Ranked, caller0?: Location, traitCaller?: Location): OrderingType;
+								"call"(arg0: Ranked, arg1: Ranked, caller0?: LocationType, traitCaller?: LocationType): OrderingType;
 							}["call"]>;
 							let live19 = true;
 							{
 								let unwound26 = false;
 								try {
 									let v11!: Remade<{
-										"call"(arg0: Ranked, arg1: Ranked, caller0?: Location, traitCaller?: Location): OrderingType;
+										"call"(arg0: Ranked, arg1: Ranked, caller0?: LocationType, traitCaller?: LocationType): OrderingType;
 									}["call"]>;
 									const capture3: Loud = { 0: "min_by" } satisfies Loud;
 									let live18 = true;
@@ -900,7 +900,7 @@ function choices(): undefined {
 										try {
 											live18 = false;
 											const make2 = (capture4: Loud): Remade<{
-												"call"(arg0: Ranked, arg1: Ranked, caller0?: Location, traitCaller?: Location): OrderingType;
+												"call"(arg0: Ranked, arg1: Ranked, caller0?: LocationType, traitCaller?: LocationType): OrderingType;
 											}["call"]> => {
 												let owned2 = true;
 												return Closure.remade(Closure.owning((left2: Ranked, right2: Ranked): OrderingType => {
@@ -910,7 +910,7 @@ function choices(): undefined {
 														dropGlue2(capture4);
 													}
 												}), (): Remade<{
-													"call"(arg0: Ranked, arg1: Ranked, caller0?: Location, traitCaller?: Location): OrderingType;
+													"call"(arg0: Ranked, arg1: Ranked, caller0?: LocationType, traitCaller?: LocationType): OrderingType;
 												}["call"]> => {
 													const made2: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue2], Location.stdAt(stdSite0)).clone([capture4]);
 													return make2(made2[0]);
@@ -971,7 +971,7 @@ function choices(): undefined {
 						}
 					}
 					const closure2: Remade<{
-						"call"(arg0: Ranked, arg1: Ranked, caller0?: Location, traitCaller?: Location): OrderingType;
+						"call"(arg0: Ranked, arg1: Ranked, caller0?: LocationType, traitCaller?: LocationType): OrderingType;
 					}["call"]> = s24;
 					let v12!: Ranked;
 					{
@@ -1012,7 +1012,7 @@ function choices(): undefined {
 							const held20: Ranked = quiet("max_by_key low", 1);
 							let s26!: Ranked;
 							let s27!: Remade<{
-								"call"(arg0: Ranked, caller0?: Location, traitCaller?: Location): number;
+								"call"(arg0: Ranked, caller0?: LocationType, traitCaller?: LocationType): number;
 							}["call"]>;
 							let live23 = true;
 							{
@@ -1020,14 +1020,14 @@ function choices(): undefined {
 								try {
 									const held19: Ranked = quiet("max_by_key high", 2);
 									let s25!: Remade<{
-										"call"(arg0: Ranked, caller0?: Location, traitCaller?: Location): number;
+										"call"(arg0: Ranked, caller0?: LocationType, traitCaller?: LocationType): number;
 									}["call"]>;
 									let live22 = true;
 									{
 										let unwound30 = false;
 										try {
 											let v14!: Remade<{
-												"call"(arg0: Ranked, caller0?: Location, traitCaller?: Location): number;
+												"call"(arg0: Ranked, caller0?: LocationType, traitCaller?: LocationType): number;
 											}["call"]>;
 											const capture5: Loud = { 0: "max_by_key" } satisfies Loud;
 											let live21 = true;
@@ -1036,7 +1036,7 @@ function choices(): undefined {
 												try {
 													live21 = false;
 													const make3 = (capture6: Loud): Remade<{
-														"call"(arg0: Ranked, caller0?: Location, traitCaller?: Location): number;
+														"call"(arg0: Ranked, caller0?: LocationType, traitCaller?: LocationType): number;
 													}["call"]> => {
 														let owned3 = true;
 														return Closure.remade(Closure.owning((value2: Ranked): number => {
@@ -1046,7 +1046,7 @@ function choices(): undefined {
 																dropGlue2(capture6);
 															}
 														}), (): Remade<{
-															"call"(arg0: Ranked, caller0?: Location, traitCaller?: Location): number;
+															"call"(arg0: Ranked, caller0?: LocationType, traitCaller?: LocationType): number;
 														}["call"]> => {
 															const made3: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue2], Location.stdAt(stdSite0)).clone([capture6]);
 															return make3(made3[0]);
@@ -1107,7 +1107,7 @@ function choices(): undefined {
 								}
 							}
 							const closure3: Remade<{
-								"call"(arg0: Ranked, caller0?: Location, traitCaller?: Location): number;
+								"call"(arg0: Ranked, caller0?: LocationType, traitCaller?: LocationType): number;
 							}["call"]> = s27;
 							let v15!: Ranked;
 							{
@@ -1148,7 +1148,7 @@ function choices(): undefined {
 									const held22: Ranked = quiet("min_by_key low", 1);
 									let s29!: Ranked;
 									let s30!: Remade<{
-										"call"(arg0: Ranked, caller0?: Location, traitCaller?: Location): number;
+										"call"(arg0: Ranked, caller0?: LocationType, traitCaller?: LocationType): number;
 									}["call"]>;
 									let live26 = true;
 									{
@@ -1156,14 +1156,14 @@ function choices(): undefined {
 										try {
 											const held21: Ranked = quiet("min_by_key high", 2);
 											let s28!: Remade<{
-												"call"(arg0: Ranked, caller0?: Location, traitCaller?: Location): number;
+												"call"(arg0: Ranked, caller0?: LocationType, traitCaller?: LocationType): number;
 											}["call"]>;
 											let live25 = true;
 											{
 												let unwound34 = false;
 												try {
 													let v17!: Remade<{
-														"call"(arg0: Ranked, caller0?: Location, traitCaller?: Location): number;
+														"call"(arg0: Ranked, caller0?: LocationType, traitCaller?: LocationType): number;
 													}["call"]>;
 													const capture7: Loud = { 0: "min_by_key" } satisfies Loud;
 													let live24 = true;
@@ -1172,7 +1172,7 @@ function choices(): undefined {
 														try {
 															live24 = false;
 															const make4 = (capture8: Loud): Remade<{
-																"call"(arg0: Ranked, caller0?: Location, traitCaller?: Location): number;
+																"call"(arg0: Ranked, caller0?: LocationType, traitCaller?: LocationType): number;
 															}["call"]> => {
 																let owned4 = true;
 																return Closure.remade(Closure.owning((value3: Ranked): number => {
@@ -1182,7 +1182,7 @@ function choices(): undefined {
 																		dropGlue2(capture8);
 																	}
 																}), (): Remade<{
-																	"call"(arg0: Ranked, caller0?: Location, traitCaller?: Location): number;
+																	"call"(arg0: Ranked, caller0?: LocationType, traitCaller?: LocationType): number;
 																}["call"]> => {
 																	const made4: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue2], Location.stdAt(stdSite0)).clone([capture8]);
 																	return make4(made4[0]);
@@ -1243,7 +1243,7 @@ function choices(): undefined {
 										}
 									}
 									const closure4: Remade<{
-										"call"(arg0: Ranked, caller0?: Location, traitCaller?: Location): number;
+										"call"(arg0: Ranked, caller0?: LocationType, traitCaller?: LocationType): number;
 									}["call"]> = s30;
 									let v18!: Ranked;
 									{
@@ -1284,7 +1284,7 @@ function choices(): undefined {
 											const held24: Ranked = quiet("keyed by value low", 1);
 											let s32!: Ranked;
 											let s33!: {
-												"call"(arg0: Ranked, caller0?: Location, traitCaller?: Location): Ranked;
+												"call"(arg0: Ranked, caller0?: LocationType, traitCaller?: LocationType): Ranked;
 											}["call"];
 											let live28 = true;
 											{
@@ -1292,7 +1292,7 @@ function choices(): undefined {
 												try {
 													const held23: Ranked = quiet("keyed by value high", 2);
 													let s31!: {
-														"call"(arg0: Ranked, caller0?: Location, traitCaller?: Location): Ranked;
+														"call"(arg0: Ranked, caller0?: LocationType, traitCaller?: LocationType): Ranked;
 													}["call"];
 													let live27 = true;
 													{
@@ -1438,16 +1438,16 @@ function choices(): undefined {
 	}
 }
 function replacements(): undefined {
-	const value: Cell<Brittle> = Cell.new(Brittle.quiet("old"));
+	const value: CellType<Brittle> = Cell.new(Brittle.quiet("old"));
 	{
 		let unwound10 = false;
 		try {
 			Cell.set(value, Brittle.quiet("new"), dropGlue1);
 			print(Fmt.compose(["set done\n"], [], []));
-			const value2: RefCell<number> = RefCell.new(3);
-			const s: RefCell<number> = value2;
+			const value2: RefCellType<number> = RefCell.new(3);
+			const s: RefCellType<number> = value2;
 			let v!: Remade<{
-				"call"(arg0: Ref<number>, caller0?: Location, traitCaller?: Location): number;
+				"call"(arg0: Ref<number>, caller0?: LocationType, traitCaller?: LocationType): number;
 			}["call"]>;
 			const capture: Loud = { 0: "replace_with closure" } satisfies Loud;
 			let live = true;
@@ -1456,7 +1456,7 @@ function replacements(): undefined {
 				try {
 					live = false;
 					const make = (capture2: Loud): Remade<{
-						"call"(arg0: Ref<number>, caller0?: Location, traitCaller?: Location): number;
+						"call"(arg0: Ref<number>, caller0?: LocationType, traitCaller?: LocationType): number;
 					}["call"]> => {
 						let owned = true;
 						return Closure.remade(Closure.owning((held: Ref<number>): number => {
@@ -1466,7 +1466,7 @@ function replacements(): undefined {
 								dropGlue2(capture2);
 							}
 						}), (): Remade<{
-							"call"(arg0: Ref<number>, caller0?: Location, traitCaller?: Location): number;
+							"call"(arg0: Ref<number>, caller0?: LocationType, traitCaller?: LocationType): number;
 						}["call"]> => {
 							const made: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue2], Location.stdAt(stdSite0)).clone([capture2]);
 							return make(made[0]);
@@ -1490,7 +1490,7 @@ function replacements(): undefined {
 				}
 			}
 			const closure: Remade<{
-				"call"(arg0: Ref<number>, caller0?: Location, traitCaller?: Location): number;
+				"call"(arg0: Ref<number>, caller0?: LocationType, traitCaller?: LocationType): number;
 			}["call"]> = v;
 			let v2!: number;
 			{
@@ -1510,14 +1510,14 @@ function replacements(): undefined {
 				}
 			}
 			const previous: number = v2;
-			let tmp!: BorrowRef<number> | undefined;
+			let tmp!: BorrowRefType<number> | undefined;
 			{
 				let unwound3 = false;
 				try {
 					let v3!: Arguments;
-					const t: BorrowRef<number> = RefCell.borrow(value2, panicSite2);
+					const t: BorrowRefType<number> = RefCell.borrow(value2, panicSite2);
 					tmp = t;
-					const args: [BorrowRef<number>, number] = [t, previous] satisfies [BorrowRef<number>, number];
+					const args: [BorrowRefType<number>, number] = [t, previous] satisfies [BorrowRefType<number>, number];
 					const args2: Argument[] = [Fmt.arg(args[1], U8.Display.fmt), Fmt.arg(args[0], BorrowRef.Display(U8.Display).fmt)] satisfies Argument[];
 					v3 = Fmt.compose([
 						"replaced ",
@@ -1561,17 +1561,17 @@ function replacements(): undefined {
 					}
 				}
 			}
-			const value3: RefCell<[number, number]> = RefCell.new([5, 6] satisfies [number, number]);
-			const held3: BorrowRefMut<[number, number]> = RefCell.borrowMut(value3, panicSite3);
+			const value3: RefCellType<[number, number]> = RefCell.new([5, 6] satisfies [number, number]);
+			const held3: BorrowRefMutType<[number, number]> = RefCell.borrowMut(value3, panicSite3);
 			let s2!: Remade<{
-				"call"(arg0: Ref<[number, number]>, caller0?: Location, traitCaller?: Location): Ref<number>;
+				"call"(arg0: Ref<[number, number]>, caller0?: LocationType, traitCaller?: LocationType): Ref<number>;
 			}["call"]>;
 			let live3 = true;
 			{
 				let unwound5 = false;
 				try {
 					let v4!: Remade<{
-						"call"(arg0: Ref<[number, number]>, caller0?: Location, traitCaller?: Location): Ref<number>;
+						"call"(arg0: Ref<[number, number]>, caller0?: LocationType, traitCaller?: LocationType): Ref<number>;
 					}["call"]>;
 					const capture3: Loud = { 0: "ref mut map closure" } satisfies Loud;
 					let live2 = true;
@@ -1580,7 +1580,7 @@ function replacements(): undefined {
 						try {
 							live2 = false;
 							const make2 = (capture4: Loud): Remade<{
-								"call"(arg0: Ref<[number, number]>, caller0?: Location, traitCaller?: Location): Ref<number>;
+								"call"(arg0: Ref<[number, number]>, caller0?: LocationType, traitCaller?: LocationType): Ref<number>;
 							}["call"]> => {
 								let owned2 = true;
 								return Closure.remade(Closure.owning((held2: Ref<[number, number]>): Ref<number> => {
@@ -1597,7 +1597,7 @@ function replacements(): undefined {
 										dropGlue2(capture4);
 									}
 								}), (): Remade<{
-									"call"(arg0: Ref<[number, number]>, caller0?: Location, traitCaller?: Location): Ref<number>;
+									"call"(arg0: Ref<[number, number]>, caller0?: LocationType, traitCaller?: LocationType): Ref<number>;
 								}["call"]> => {
 									const made2: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue2], Location.stdAt(stdSite0)).clone([capture4]);
 									return make2(made2[0]);
@@ -1639,9 +1639,9 @@ function replacements(): undefined {
 				}
 			}
 			const closure2: Remade<{
-				"call"(arg0: Ref<[number, number]>, caller0?: Location, traitCaller?: Location): Ref<number>;
+				"call"(arg0: Ref<[number, number]>, caller0?: LocationType, traitCaller?: LocationType): Ref<number>;
 			}["call"]> = s2;
-			let v6!: BorrowRefMut<number>;
+			let v6!: BorrowRefMutType<number>;
 			{
 				let unwound6 = false;
 				try {
@@ -1658,13 +1658,13 @@ function replacements(): undefined {
 					}
 				}
 			}
-			const mapped: BorrowRefMut<number> = v6;
+			const mapped: BorrowRefMutType<number> = v6;
 			let live4 = true;
 			{
 				let unwound9 = false;
 				try {
 					let v7!: Arguments;
-					const args3: [BorrowRefMut<number>] = [mapped] satisfies [BorrowRefMut<number>];
+					const args3: [BorrowRefMutType<number>] = [mapped] satisfies [BorrowRefMutType<number>];
 					const args4: Argument[] = [Fmt.arg(args3[0], BorrowRefMut.Display(U8.Display).fmt)] satisfies Argument[];
 					v7 = Fmt.compose(["mapped ", "\n"], args4, [{
 						arg: 0,
@@ -2149,7 +2149,7 @@ export function panicCaseMaxByClosure(): undefined {
 	const held2: Ranked = quiet("max_by left", 1);
 	let s2!: Ranked;
 	let s3!: Remade<{
-		"call"(arg0: Ranked, arg1: Ranked, caller0?: Location, traitCaller?: Location): OrderingType;
+		"call"(arg0: Ranked, arg1: Ranked, caller0?: LocationType, traitCaller?: LocationType): OrderingType;
 	}["call"]>;
 	let live3 = true;
 	{
@@ -2157,14 +2157,14 @@ export function panicCaseMaxByClosure(): undefined {
 		try {
 			const held: Ranked = quiet("max_by right", 2);
 			let s!: Remade<{
-				"call"(arg0: Ranked, arg1: Ranked, caller0?: Location, traitCaller?: Location): OrderingType;
+				"call"(arg0: Ranked, arg1: Ranked, caller0?: LocationType, traitCaller?: LocationType): OrderingType;
 			}["call"]>;
 			let live2 = true;
 			{
 				let unwound2 = false;
 				try {
 					let v!: Remade<{
-						"call"(arg0: Ranked, arg1: Ranked, caller0?: Location, traitCaller?: Location): OrderingType;
+						"call"(arg0: Ranked, arg1: Ranked, caller0?: LocationType, traitCaller?: LocationType): OrderingType;
 					}["call"]>;
 					const capture: Loud = { 0: "max_by panicking" } satisfies Loud;
 					let live = true;
@@ -2173,7 +2173,7 @@ export function panicCaseMaxByClosure(): undefined {
 						try {
 							live = false;
 							const make = (capture2: Loud): Remade<{
-								"call"(arg0: Ranked, arg1: Ranked, caller0?: Location, traitCaller?: Location): OrderingType;
+								"call"(arg0: Ranked, arg1: Ranked, caller0?: LocationType, traitCaller?: LocationType): OrderingType;
 							}["call"]> => {
 								let owned = true;
 								return Closure.remade(Closure.owning((_left: Ranked, _right: Ranked): OrderingType => {
@@ -2183,7 +2183,7 @@ export function panicCaseMaxByClosure(): undefined {
 										dropGlue2(capture2);
 									}
 								}), (): Remade<{
-									"call"(arg0: Ranked, arg1: Ranked, caller0?: Location, traitCaller?: Location): OrderingType;
+									"call"(arg0: Ranked, arg1: Ranked, caller0?: LocationType, traitCaller?: LocationType): OrderingType;
 								}["call"]> => {
 									const made: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue2], Location.stdAt(stdSite0)).clone([capture2]);
 									return make(made[0]);
@@ -2244,7 +2244,7 @@ export function panicCaseMaxByClosure(): undefined {
 		}
 	}
 	const closure: Remade<{
-		"call"(arg0: Ranked, arg1: Ranked, caller0?: Location, traitCaller?: Location): OrderingType;
+		"call"(arg0: Ranked, arg1: Ranked, caller0?: LocationType, traitCaller?: LocationType): OrderingType;
 	}["call"]> = s3;
 	let v2!: Ranked;
 	{
@@ -2285,7 +2285,7 @@ export function panicCaseMinByKeyKey(): undefined {
 	const held2: Ranked = quiet("min_by_key left", 1);
 	let s2!: Ranked;
 	let s3!: Remade<{
-		"call"(arg0: Ranked, caller0?: Location, traitCaller?: Location): number;
+		"call"(arg0: Ranked, caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>;
 	let live3 = true;
 	{
@@ -2293,14 +2293,14 @@ export function panicCaseMinByKeyKey(): undefined {
 		try {
 			const held: Ranked = quiet("min_by_key right", 2);
 			let s!: Remade<{
-				"call"(arg0: Ranked, caller0?: Location, traitCaller?: Location): number;
+				"call"(arg0: Ranked, caller0?: LocationType, traitCaller?: LocationType): number;
 			}["call"]>;
 			let live2 = true;
 			{
 				let unwound2 = false;
 				try {
 					let v!: Remade<{
-						"call"(arg0: Ranked, caller0?: Location, traitCaller?: Location): number;
+						"call"(arg0: Ranked, caller0?: LocationType, traitCaller?: LocationType): number;
 					}["call"]>;
 					const capture: Loud = { 0: "min_by_key panicking" } satisfies Loud;
 					let live = true;
@@ -2309,7 +2309,7 @@ export function panicCaseMinByKeyKey(): undefined {
 						try {
 							live = false;
 							const make = (capture2: Loud): Remade<{
-								"call"(arg0: Ranked, caller0?: Location, traitCaller?: Location): number;
+								"call"(arg0: Ranked, caller0?: LocationType, traitCaller?: LocationType): number;
 							}["call"]> => {
 								let owned = true;
 								return Closure.remade(Closure.owning((value: Ranked): number => {
@@ -2322,7 +2322,7 @@ export function panicCaseMinByKeyKey(): undefined {
 										dropGlue2(capture2);
 									}
 								}), (): Remade<{
-									"call"(arg0: Ranked, caller0?: Location, traitCaller?: Location): number;
+									"call"(arg0: Ranked, caller0?: LocationType, traitCaller?: LocationType): number;
 								}["call"]> => {
 									const made: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue2], Location.stdAt(stdSite0)).clone([capture2]);
 									return make(made[0]);
@@ -2383,7 +2383,7 @@ export function panicCaseMinByKeyKey(): undefined {
 		}
 	}
 	const closure: Remade<{
-		"call"(arg0: Ranked, caller0?: Location, traitCaller?: Location): number;
+		"call"(arg0: Ranked, caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]> = s3;
 	let v2!: Ranked;
 	{
@@ -2424,7 +2424,7 @@ export function panicCaseMaxByUnreturnedDrop(): undefined {
 	const held2: Ranked = panicking("max_by low panics", 1);
 	let s2!: Ranked;
 	let s3!: Remade<{
-		"call"(arg0: Ranked, arg1: Ranked, caller0?: Location, traitCaller?: Location): OrderingType;
+		"call"(arg0: Ranked, arg1: Ranked, caller0?: LocationType, traitCaller?: LocationType): OrderingType;
 	}["call"]>;
 	let live3 = true;
 	{
@@ -2432,14 +2432,14 @@ export function panicCaseMaxByUnreturnedDrop(): undefined {
 		try {
 			const held: Ranked = quiet("max_by high returned", 2);
 			let s!: Remade<{
-				"call"(arg0: Ranked, arg1: Ranked, caller0?: Location, traitCaller?: Location): OrderingType;
+				"call"(arg0: Ranked, arg1: Ranked, caller0?: LocationType, traitCaller?: LocationType): OrderingType;
 			}["call"]>;
 			let live2 = true;
 			{
 				let unwound2 = false;
 				try {
 					let v!: Remade<{
-						"call"(arg0: Ranked, arg1: Ranked, caller0?: Location, traitCaller?: Location): OrderingType;
+						"call"(arg0: Ranked, arg1: Ranked, caller0?: LocationType, traitCaller?: LocationType): OrderingType;
 					}["call"]>;
 					const capture: Loud = { 0: "max_by dropping" } satisfies Loud;
 					let live = true;
@@ -2448,7 +2448,7 @@ export function panicCaseMaxByUnreturnedDrop(): undefined {
 						try {
 							live = false;
 							const make = (capture2: Loud): Remade<{
-								"call"(arg0: Ranked, arg1: Ranked, caller0?: Location, traitCaller?: Location): OrderingType;
+								"call"(arg0: Ranked, arg1: Ranked, caller0?: LocationType, traitCaller?: LocationType): OrderingType;
 							}["call"]> => {
 								let owned = true;
 								return Closure.remade(Closure.owning((left: Ranked, right: Ranked): OrderingType => {
@@ -2458,7 +2458,7 @@ export function panicCaseMaxByUnreturnedDrop(): undefined {
 										dropGlue2(capture2);
 									}
 								}), (): Remade<{
-									"call"(arg0: Ranked, arg1: Ranked, caller0?: Location, traitCaller?: Location): OrderingType;
+									"call"(arg0: Ranked, arg1: Ranked, caller0?: LocationType, traitCaller?: LocationType): OrderingType;
 								}["call"]> => {
 									const made: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue2], Location.stdAt(stdSite0)).clone([capture2]);
 									return make(made[0]);
@@ -2519,7 +2519,7 @@ export function panicCaseMaxByUnreturnedDrop(): undefined {
 		}
 	}
 	const closure: Remade<{
-		"call"(arg0: Ranked, arg1: Ranked, caller0?: Location, traitCaller?: Location): OrderingType;
+		"call"(arg0: Ranked, arg1: Ranked, caller0?: LocationType, traitCaller?: LocationType): OrderingType;
 	}["call"]> = s3;
 	let v2!: Ranked;
 	{
@@ -2557,7 +2557,7 @@ export function panicCaseMaxByUnreturnedDrop(): undefined {
 	}
 }
 export function panicCaseCellSetAsOldUnwinds(): undefined {
-	const value: Cell<Brittle> = Cell.new(Brittle.panicking("old panic"));
+	const value: CellType<Brittle> = Cell.new(Brittle.panicking("old panic"));
 	{
 		let unwound = false;
 		try {
@@ -2577,10 +2577,10 @@ export function panicCaseCellSetAsOldUnwinds(): undefined {
 	}
 }
 export function panicCaseReplaceWithClosure(): undefined {
-	const value: RefCell<number> = RefCell.new(7);
-	const s: RefCell<number> = value;
+	const value: RefCellType<number> = RefCell.new(7);
+	const s: RefCellType<number> = value;
 	let v!: Remade<{
-		"call"(arg0: Ref<number>, caller0?: Location, traitCaller?: Location): number;
+		"call"(arg0: Ref<number>, caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>;
 	const capture: Loud = { 0: "replace_with panic closure" } satisfies Loud;
 	let live = true;
@@ -2589,7 +2589,7 @@ export function panicCaseReplaceWithClosure(): undefined {
 		try {
 			live = false;
 			const make = (capture2: Loud): Remade<{
-				"call"(arg0: Ref<number>, caller0?: Location, traitCaller?: Location): number;
+				"call"(arg0: Ref<number>, caller0?: LocationType, traitCaller?: LocationType): number;
 			}["call"]> => {
 				let owned = true;
 				return Closure.remade(Closure.owning((_held: Ref<number>): number => {
@@ -2599,7 +2599,7 @@ export function panicCaseReplaceWithClosure(): undefined {
 						dropGlue2(capture2);
 					}
 				}), (): Remade<{
-					"call"(arg0: Ref<number>, caller0?: Location, traitCaller?: Location): number;
+					"call"(arg0: Ref<number>, caller0?: LocationType, traitCaller?: LocationType): number;
 				}["call"]> => {
 					const made: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue2], Location.stdAt(stdSite0)).clone([capture2]);
 					return make(made[0]);
@@ -2623,7 +2623,7 @@ export function panicCaseReplaceWithClosure(): undefined {
 		}
 	}
 	const closure: Remade<{
-		"call"(arg0: Ref<number>, caller0?: Location, traitCaller?: Location): number;
+		"call"(arg0: Ref<number>, caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]> = v;
 	let v2!: number;
 	{
@@ -2646,17 +2646,17 @@ export function panicCaseReplaceWithClosure(): undefined {
 	return;
 }
 export function panicCaseRefMutMapClosure(): undefined {
-	const value: RefCell<[number, number]> = RefCell.new([8, 9] satisfies [number, number]);
-	const held: BorrowRefMut<[number, number]> = RefCell.borrowMut(value, panicSite8);
+	const value: RefCellType<[number, number]> = RefCell.new([8, 9] satisfies [number, number]);
+	const held: BorrowRefMutType<[number, number]> = RefCell.borrowMut(value, panicSite8);
 	let s!: Remade<{
-		"call"(arg0: Ref<[number, number]>, caller0?: Location, traitCaller?: Location): Ref<number>;
+		"call"(arg0: Ref<[number, number]>, caller0?: LocationType, traitCaller?: LocationType): Ref<number>;
 	}["call"]>;
 	let live2 = true;
 	{
 		let unwound2 = false;
 		try {
 			let v!: Remade<{
-				"call"(arg0: Ref<[number, number]>, caller0?: Location, traitCaller?: Location): Ref<number>;
+				"call"(arg0: Ref<[number, number]>, caller0?: LocationType, traitCaller?: LocationType): Ref<number>;
 			}["call"]>;
 			const capture: Loud = { 0: "ref mut map panic closure" } satisfies Loud;
 			let live = true;
@@ -2665,7 +2665,7 @@ export function panicCaseRefMutMapClosure(): undefined {
 				try {
 					live = false;
 					const make = (capture2: Loud): Remade<{
-						"call"(arg0: Ref<[number, number]>, caller0?: Location, traitCaller?: Location): Ref<number>;
+						"call"(arg0: Ref<[number, number]>, caller0?: LocationType, traitCaller?: LocationType): Ref<number>;
 					}["call"]> => {
 						let owned = true;
 						return Closure.remade(Closure.owning((_held: Ref<[number, number]>): Ref<number> => {
@@ -2677,7 +2677,7 @@ export function panicCaseRefMutMapClosure(): undefined {
 								dropGlue2(capture2);
 							}
 						}), (): Remade<{
-							"call"(arg0: Ref<[number, number]>, caller0?: Location, traitCaller?: Location): Ref<number>;
+							"call"(arg0: Ref<[number, number]>, caller0?: LocationType, traitCaller?: LocationType): Ref<number>;
 						}["call"]> => {
 							const made: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue2], Location.stdAt(stdSite0)).clone([capture2]);
 							return make(made[0]);
@@ -2719,9 +2719,9 @@ export function panicCaseRefMutMapClosure(): undefined {
 		}
 	}
 	const closure: Remade<{
-		"call"(arg0: Ref<[number, number]>, caller0?: Location, traitCaller?: Location): Ref<number>;
+		"call"(arg0: Ref<[number, number]>, caller0?: LocationType, traitCaller?: LocationType): Ref<number>;
 	}["call"]> = s;
-	let v3!: BorrowRefMut<number>;
+	let v3!: BorrowRefMutType<number>;
 	{
 		let unwound3 = false;
 		try {
@@ -2738,7 +2738,7 @@ export function panicCaseRefMutMapClosure(): undefined {
 			}
 		}
 	}
-	const _mapped: BorrowRefMut<number> = v3;
+	const _mapped: BorrowRefMutType<number> = v3;
 	{
 		let unwound4 = false;
 		try {
@@ -2795,18 +2795,18 @@ export function panicCaseCloneFromAsOldUnwinds(): undefined {
 		}
 	}
 }
-export const impl0 = { fmt: (arg0: Ranked, arg1: Formatter) => {
+export const impl0 = { fmt: (arg0: Ranked, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt(arg0, arg1);
 } };
-export const impl1 = { eq: (arg0: Ranked, arg1: Ranked, _at?: Location) => {
+export const impl1 = { eq: (arg0: Ranked, arg1: Ranked, _at?: LocationType): boolean => {
 	return eq(arg0, arg1);
 } };
-export const impl3 = { partialCmp: (arg0: Ranked, arg1: Ranked, _at?: Location) => {
+export const impl3 = { partialCmp: (arg0: Ranked, arg1: Ranked, _at?: LocationType): OptionType<OrderingType> => {
 	return partialCmp(arg0, arg1);
 } };
-export const impl4 = { cmp: (arg0: Ranked, arg1: Ranked) => {
+export const impl4 = { cmp: (arg0: Ranked, arg1: Ranked): OrderingType => {
 	return cmp(arg0, arg1);
 } };
-export const impl5 = { clone: (arg0: Holder, _at?: Location) => {
+export const impl5 = { clone: (arg0: Holder, _at?: LocationType): Holder => {
 	return clone(arg0);
 } };

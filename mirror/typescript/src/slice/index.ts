@@ -7,4 +7,4 @@ export type { SortLayout } from "./sort/layout.ts";
 export type { RustLayout } from "./sort/rust-layout.ts";
 export * as Layouts from "./namespaces/layouts.ts";
 export * as TryFromSliceError from "./namespaces/try-from-slice-error.ts";
-export type TryFromSliceError = TryFromSliceErrorObject;
+export type TryFromSliceErrorType = TryFromSliceErrorObject;

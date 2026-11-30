@@ -1,7 +1,7 @@
 // What moves a deque's elements in its ring, each as Rust's moves them: an insertion and a removal
 // move the shorter side, a rotation moves the fewer elements round, `make_contiguous` joins the
 // two slices by Rust's cases, and what grows the deque reserves as Rust's does first.
-import type { Ordering } from "../../cmp/index.ts";
+import type { Ordering } from "../../cmp/cmp.ts";
 import { LITERAL, panic, unwinding } from "../../lang/panic.ts";
 import { stdAt } from "../../lang/std-site.ts";
 import {
@@ -19,7 +19,7 @@ import {
 } from "../../lang/std-locations.ts";
 import type { Clone, Ord, PartialEq } from "../../lang/traits.ts";
 import type { Ref } from "../../lang/ref.ts";
-import type { Option } from "../../option/index.ts";
+import type { Option } from "../../option/option.ts";
 import { ArrayIter, Iter, isPresent, saturatingAdd } from "../../iter/iter.ts";
 import { consume } from "../../iter/consume.ts";
 import { some, unwrapSome } from "../../option/option.ts";

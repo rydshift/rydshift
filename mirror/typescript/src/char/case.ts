@@ -1,7 +1,7 @@
 import { debugList, debugTuple, entriesDebugList, fieldDebugTuple, finishDebugList, finishDebugTuple } from "../fmt/builders.ts";
 import { writeStrFormatter } from "../fmt/fmt.ts";
 import type { Clone, Debug, Display } from "../lang/traits.ts";
-import type { Option } from "../option/index.ts";
+import type { Option } from "../option/option.ts";
 import { some } from "../option/option.ts";
 import { type DoubleEndedIter, Iter } from "../iter/iter.ts";
 import { DebugChar } from "./char.ts";
@@ -72,5 +72,5 @@ function debugCaseMapping(name: string): Debug<CaseMapping> {
 	};
 }
 
-export const DebugToUppercase = debugCaseMapping("ToUppercase");
-export const DebugToLowercase = debugCaseMapping("ToLowercase");
+export const DebugToUppercase: Debug<CaseMapping> = debugCaseMapping("ToUppercase");
+export const DebugToLowercase: Debug<CaseMapping> = debugCaseMapping("ToLowercase");

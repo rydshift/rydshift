@@ -3,7 +3,7 @@ source: tooling/cli/tests/generated.rs
 ---
 import "./testground_islands.std-locations.ts";
 import { I32, I128, U8, U16, U32, U64, F32, F64, Bool, Char, Str, Fmt, Formatter, print, Island, Vec, some, panicLiteral, Option, Tuple, RefRecord, Discriminant, Location } from "@rydshift/mirror";
-import type { Result, Arguments, Argument, SliceMut, FmtError } from "@rydshift/mirror";
+import type { OptionType, ResultType, Arguments, Argument, FormatterType, SliceMut, FmtErrorType, LocationType } from "@rydshift/mirror";
 import { Circle, impl0 as impl0_2, grown, radius } from "./crossed_types/shapes.ts";
 import { island } from "./testground_islands.island.ts";
 const stdSite0 = Location.librarySite("library/alloc/src/slice.rs", 432, 38);
@@ -11,8 +11,8 @@ type Direction = "North" | "East" | "South" | "West";
 export function clone(self: Direction): Direction {
 	return self;
 }
-export function fmt(self: Direction, f: Formatter): Result<undefined, FmtError> {
-	const s: Formatter = f;
+export function fmt(self: Direction, f: FormatterType): ResultType<undefined, FmtErrorType> {
+	const s: FormatterType = f;
 	let v!: string;
 	let matched: boolean = false;
 	if (!matched && self === "North") {
@@ -92,7 +92,7 @@ export function clone2(self: Shape): Shape {
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-export function fmt2(self: Shape, f: Formatter): Result<undefined, FmtError> {
+export function fmt2(self: Shape, f: FormatterType): ResultType<undefined, FmtErrorType> {
 	let matched: boolean = false;
 	if (!matched && true && self.tag === "Empty") {
 		matched = true;
@@ -193,7 +193,7 @@ type Only = {
 	readonly tag: "One";
 	value: number;
 };
-export function fmt3(self: Only, f: Formatter): Result<undefined, FmtError> {
+export function fmt3(self: Only, f: FormatterType): ResultType<undefined, FmtErrorType> {
 	let matched: boolean = false;
 	let __self0!: number;
 	if (!matched && true && self.tag === "One" && (__self0 = self.value, true)) {
@@ -203,8 +203,8 @@ export function fmt3(self: Only, f: Formatter): Result<undefined, FmtError> {
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
 type Level = "Low" | "High";
-export function fmt4(self: Level, f: Formatter): Result<undefined, FmtError> {
-	const s: Formatter = f;
+export function fmt4(self: Level, f: FormatterType): ResultType<undefined, FmtErrorType> {
+	const s: FormatterType = f;
 	let v!: string;
 	let matched: boolean = false;
 	if (!matched && self === "Low") {
@@ -225,7 +225,7 @@ type Sign = {
 	shape: Shape;
 	levels: Level[];
 };
-export function fmt5(self: Sign, f: Formatter): Result<undefined, FmtError> {
+export function fmt5(self: Sign, f: FormatterType): ResultType<undefined, FmtErrorType> {
 	return Fmt.debugStructFieldsFinish(f, "Sign", [
 		"facing",
 		"shape",
@@ -276,7 +276,7 @@ function opposite(direction: Direction): Direction {
 	Island.finish(answer);
 	return value;
 }
-function heading(degrees: number): Option<Direction> {
+function heading(degrees: number): OptionType<Direction> {
 	const call = Island.begin();
 	Island.u16.encode(call, degrees);
 	const answer = Island.send(island, "rydshift:lib:testground_islands:island:174", call);
@@ -873,7 +873,7 @@ export function clone3(self: Point): Point {
 		y: I32.Clone.clone(self.y)
 	} satisfies Point;
 }
-export function fmt6(self: Point, f: Formatter): Result<undefined, FmtError> {
+export function fmt6(self: Point, f: FormatterType): ResultType<undefined, FmtErrorType> {
 	return Fmt.debugStructFieldsFinish(f, "Point", ["x", "y"], [self.x, self.y], [I32.Debug, I32.Debug]);
 }
 export function eq3(self: Point, other: Point): boolean {
@@ -883,7 +883,7 @@ type Label = {
 	text: string;
 	at: Point;
 	tags: string[];
-	weight: Option<number>;
+	weight: OptionType<number>;
 };
 export function clone4(self: Label): Label {
 	return {
@@ -893,7 +893,7 @@ export function clone4(self: Label): Label {
 		weight: Option.Clone(F64.Clone).clone(self.weight)
 	} satisfies Label;
 }
-export function fmt7(self: Label, f: Formatter): Result<undefined, FmtError> {
+export function fmt7(self: Label, f: FormatterType): ResultType<undefined, FmtErrorType> {
 	return Fmt.debugStructFieldsFinish(f, "Label", [
 		"text",
 		"at",
@@ -922,11 +922,11 @@ export function clone5(self: Pair): Pair {
 		1: copy[1]
 	} satisfies Pair;
 }
-export function fmt8(self: Pair, f: Formatter): Result<undefined, FmtError> {
+export function fmt8(self: Pair, f: FormatterType): ResultType<undefined, FmtErrorType> {
 	return Fmt.debugTupleFieldsFinish(f, "Pair", [self[0], self[1]], [U8.Debug, Bool.Debug]);
 }
 type Marker = {};
-export function fmt9(self: Marker, f: Formatter): Result<undefined, FmtError> {
+export function fmt9(self: Marker, f: FormatterType): ResultType<undefined, FmtErrorType> {
 	return Formatter.writeStr(f, "Marker");
 }
 type Wide = {
@@ -935,7 +935,7 @@ type Wide = {
 	letter: string;
 	parts: [number, number[]];
 };
-export function fmt10(self: Wide, f: Formatter): Result<undefined, FmtError> {
+export function fmt10(self: Wide, f: FormatterType): ResultType<undefined, FmtErrorType> {
 	return Fmt.debugStructFieldsFinish(f, "Wide", [
 		"low",
 		"high",
@@ -1203,7 +1203,7 @@ function wide(low: bigint): Wide {
 	Island.finish(answer);
 	return value;
 }
-function corners(points: Point[] | SliceMut<Point>): Option<[Point, Point]> {
+function corners(points: Point[] | SliceMut<Point>): OptionType<[Point, Point]> {
 	const call = Island.begin();
 	Island.vec(Island.of<Point>({
 		encode: (writer, value) => {
@@ -1301,7 +1301,7 @@ function enums(): undefined {
 		("West" satisfies Direction) as Direction
 	] satisfies Direction[];
 	let v!: Arguments;
-	const args: [Direction[], Direction[], Option<Direction>[]] = [
+	const args: [Direction[], Direction[], OptionType<Direction>[]] = [
 		Vec.map(directions.slice(), turned),
 		Vec.map(directions.slice(), (direction: Direction): Direction => {
 			return opposite(direction);
@@ -1311,7 +1311,7 @@ function enums(): undefined {
 			270,
 			45
 		] satisfies number[], heading)
-	] satisfies [Direction[], Direction[], Option<Direction>[]];
+	] satisfies [Direction[], Direction[], OptionType<Direction>[]];
 	const args2: Argument[] = [
 		Fmt.arg(args[0], Vec.Debug(impl3).fmt),
 		Fmt.arg(args[1], Vec.Debug(impl3).fmt),
@@ -1972,11 +1972,11 @@ function structs(): undefined {
 	]);
 	print(v2);
 	let v3!: Arguments;
-	const args5: [Option<[Point, Point]>, Option<[Point, Point]>, Point[]] = [
+	const args5: [OptionType<[Point, Point]>, OptionType<[Point, Point]>, Point[]] = [
 		corners(path(4)),
 		corners([] satisfies Point[]),
 		path(3)
-	] satisfies [Option<[Point, Point]>, Option<[Point, Point]>, Point[]];
+	] satisfies [OptionType<[Point, Point]>, OptionType<[Point, Point]>, Point[]];
 	const args6: Argument[] = [
 		Fmt.arg(args5[0], Option.Debug(Tuple.Debug<[Point, Point]>([impl14, impl14])).fmt),
 		Fmt.arg(args5[1], Option.Debug(Tuple.Debug<[Point, Point]>([impl14, impl14])).fmt),
@@ -2114,52 +2114,52 @@ export function panicCaseOverflowInAField(): undefined {
 	} satisfies Point, 1, 0);
 	return;
 }
-export const impl1 = { clone: (arg0: Direction, _at?: Location) => {
+export const impl1 = { clone: (arg0: Direction, _at?: LocationType): Direction => {
 	return clone(arg0);
 } };
 export const impl2 = { clone: (value: Direction): Direction => {
 	return value;
 } };
-export const impl3 = { fmt: (arg0: Direction, arg1: Formatter) => {
+export const impl3 = { fmt: (arg0: Direction, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt(arg0, arg1);
 } };
-export const impl5 = { eq: (arg0: Direction, arg1: Direction, _at?: Location) => {
+export const impl5 = { eq: (arg0: Direction, arg1: Direction, _at?: LocationType): boolean => {
 	return eq(arg0, arg1);
 } };
-export const impl6 = { clone: (arg0: Shape, _at?: Location) => {
+export const impl6 = { clone: (arg0: Shape, _at?: LocationType): Shape => {
 	return clone2(arg0);
 } };
-export const impl7 = { fmt: (arg0: Shape, arg1: Formatter) => {
+export const impl7 = { fmt: (arg0: Shape, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt2(arg0, arg1);
 } };
-export const impl9 = { eq: (arg0: Shape, arg1: Shape, _at?: Location) => {
+export const impl9 = { eq: (arg0: Shape, arg1: Shape, _at?: LocationType): boolean => {
 	return eq2(arg0, arg1);
 } };
-export const impl10 = { fmt: (arg0: Only, arg1: Formatter) => {
+export const impl10 = { fmt: (arg0: Only, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt3(arg0, arg1);
 } };
-export const impl11 = { fmt: (arg0: Level, arg1: Formatter) => {
+export const impl11 = { fmt: (arg0: Level, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt4(arg0, arg1);
 } };
-export const impl12 = { fmt: (arg0: Sign, arg1: Formatter) => {
+export const impl12 = { fmt: (arg0: Sign, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt5(arg0, arg1);
 } };
-export const impl13 = { clone: (arg0: Point, _at?: Location) => {
+export const impl13 = { clone: (arg0: Point, _at?: LocationType): Point => {
 	return clone3(arg0);
 } };
-export const impl14 = { fmt: (arg0: Point, arg1: Formatter) => {
+export const impl14 = { fmt: (arg0: Point, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt6(arg0, arg1);
 } };
-export const impl16 = { eq: (arg0: Point, arg1: Point, _at?: Location) => {
+export const impl16 = { eq: (arg0: Point, arg1: Point, _at?: LocationType): boolean => {
 	return eq3(arg0, arg1);
 } };
-export const impl17 = { clone: (arg0: Label, _at?: Location) => {
+export const impl17 = { clone: (arg0: Label, _at?: LocationType): Label => {
 	return clone4(arg0);
 } };
-export const impl18 = { fmt: (arg0: Label, arg1: Formatter) => {
+export const impl18 = { fmt: (arg0: Label, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt7(arg0, arg1);
 } };
-export const impl20 = { clone: (arg0: Pair, _at?: Location) => {
+export const impl20 = { clone: (arg0: Pair, _at?: LocationType): Pair => {
 	return clone5(arg0);
 } };
 export const impl21 = { clone: (value: Pair): Pair => {
@@ -2169,12 +2169,12 @@ export const impl21 = { clone: (value: Pair): Pair => {
 		1: copy[1]
 	} satisfies Pair;
 } };
-export const impl22 = { fmt: (arg0: Pair, arg1: Formatter) => {
+export const impl22 = { fmt: (arg0: Pair, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt8(arg0, arg1);
 } };
-export const impl23 = { fmt: (arg0: Marker, arg1: Formatter) => {
+export const impl23 = { fmt: (arg0: Marker, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt9(arg0, arg1);
 } };
-export const impl24 = { fmt: (arg0: Wide, arg1: Formatter) => {
+export const impl24 = { fmt: (arg0: Wide, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt10(arg0, arg1);
 } };

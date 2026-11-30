@@ -1,20 +1,20 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
 import { Isize, U8, U16, U32, U128, IntegerCrossing, Bool, Str, RustString, Fmt, print, IpAddr, Ipv4Addr, Ipv6Addr, SocketAddr, SocketAddrV4, SocketAddrV6, AddrParseError, Vec, Cmp, panicLiteral, Option, Result, ref, Discriminant, HashMap, HashSet, BTreeSet, Iter, Location, RandomState } from "@rydshift/mirror";
-import type { Arguments, Argument, Ref } from "@rydshift/mirror";
+import type { IpAddrType, Ipv4AddrType, Ipv6AddrType, SocketAddrType, SocketAddrV4Type, SocketAddrV6Type, AddrParseErrorType, OptionType, ResultType, Arguments, Argument, Ref, HashSetType, BTreeSetType, RandomStateType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/testground/src/net.rs", 164, 20);
 const panicSite1 = Location.at("tooling/testground/src/net.rs", 165, 43);
 function v4(): undefined {
-	const home: Ipv4Addr = Ipv4Addr.new(127, 0, 0, 1);
+	const home: Ipv4AddrType = Ipv4Addr.new(127, 0, 0, 1);
 	let v!: Arguments;
-	const args: [Ipv4Addr, Ipv4Addr, Ipv4Addr, Ipv4Addr] = [
+	const args: [Ipv4AddrType, Ipv4AddrType, Ipv4AddrType, Ipv4AddrType] = [
 		home,
 		home,
 		home,
 		home
-	] satisfies [Ipv4Addr, Ipv4Addr, Ipv4Addr, Ipv4Addr];
+	] satisfies [Ipv4AddrType, Ipv4AddrType, Ipv4AddrType, Ipv4AddrType];
 	const args2: Argument[] = [
 		Fmt.arg(args[3], Ipv4Addr.Display.fmt),
 		Fmt.arg(args[3], Ipv4Addr.Debug.fmt),
@@ -227,18 +227,18 @@ function v4(): undefined {
 		"a.b.c.d"
 	] satisfies string[]) {
 		const text: string = item;
-		let patternValue: Result<Ipv4Addr, AddrParseError> = Ipv4Addr.FromStr.fromStr(text);
+		let patternValue: ResultType<Ipv4AddrType, AddrParseErrorType> = Ipv4Addr.FromStr.fromStr(text);
 		let matched: boolean = false;
-		let address!: Ipv4Addr;
+		let address!: Ipv4AddrType;
 		if (!matched && true && patternValue.ok && (address = patternValue.value, true)) {
 			matched = true;
 			let v5!: Arguments;
-			const args7: [boolean, boolean, string, Ipv4Addr] = [
+			const args7: [boolean, boolean, string, Ipv4AddrType] = [
 				Ipv4Addr.isPrivate(address),
 				Ipv4Addr.isMulticast(address),
 				text,
 				address
-			] satisfies [boolean, boolean, string, Ipv4Addr];
+			] satisfies [boolean, boolean, string, Ipv4AddrType];
 			const args8: Argument[] = [
 				Fmt.arg(args7[2], Str.Debug.fmt),
 				Fmt.arg(args7[3], Ipv4Addr.Display.fmt),
@@ -299,11 +299,11 @@ function v4(): undefined {
 			]);
 			print(v5);
 		}
-		let error!: AddrParseError;
+		let error!: AddrParseErrorType;
 		if (!matched && true && !patternValue.ok && (error = patternValue.error, true)) {
 			matched = true;
 			let v7!: Arguments;
-			const args9: [string, AddrParseError] = [text, error] satisfies [string, AddrParseError];
+			const args9: [string, AddrParseErrorType] = [text, error] satisfies [string, AddrParseErrorType];
 			const args10: Argument[] = [
 				Fmt.arg(args9[0], Str.Debug.fmt),
 				Fmt.arg(args9[1], AddrParseError.Display.fmt),
@@ -357,11 +357,11 @@ function v4(): undefined {
 	}
 	const bits: number = Ipv4Addr.toBits(home);
 	let v8!: Arguments;
-	const args11: [Ipv4Addr, number, number] = [
+	const args11: [Ipv4AddrType, number, number] = [
 		Ipv4Addr.fromBits(bits),
 		Ipv4Addr.toBits(home),
 		bits
-	] satisfies [Ipv4Addr, number, number];
+	] satisfies [Ipv4AddrType, number, number];
 	const args12: Argument[] = [
 		Fmt.arg(args11[2], U32.Display.fmt),
 		Fmt.arg(args11[0], Ipv4Addr.Display.fmt),
@@ -409,12 +409,12 @@ function v4(): undefined {
 	]);
 	print(v8);
 	let v9!: Arguments;
-	const args13: [Ipv4Addr, Ipv4Addr] = [Ipv4Addr.fromOctets([
+	const args13: [Ipv4AddrType, Ipv4AddrType] = [Ipv4Addr.fromOctets([
 		10,
 		0,
 		0,
 		9
-	] satisfies number[]), Ipv4Addr.fromBits(167772161)] satisfies [Ipv4Addr, Ipv4Addr];
+	] satisfies number[]), Ipv4Addr.fromBits(167772161)] satisfies [Ipv4AddrType, Ipv4AddrType];
 	const args14: Argument[] = [Fmt.arg(args13[0], Ipv4Addr.Display.fmt), Fmt.arg(args13[1], Ipv4Addr.Display.fmt)] satisfies Argument[];
 	v9 = Fmt.compose([
 		"",
@@ -443,11 +443,11 @@ function v4(): undefined {
 	}]);
 	print(v9);
 	let v10!: Arguments;
-	const args15: [Ipv4Addr, Ipv4Addr, Ipv4Addr] = [
+	const args15: [Ipv4AddrType, Ipv4AddrType, Ipv4AddrType] = [
 		Ipv4Addr.LOCALHOST,
 		Ipv4Addr.UNSPECIFIED,
 		Ipv4Addr.BROADCAST
-	] satisfies [Ipv4Addr, Ipv4Addr, Ipv4Addr];
+	] satisfies [Ipv4AddrType, Ipv4AddrType, Ipv4AddrType];
 	const args16: Argument[] = [
 		Fmt.arg(args15[0], Ipv4Addr.Display.fmt),
 		Fmt.arg(args15[1], Ipv4Addr.Display.fmt),
@@ -495,7 +495,7 @@ function v4(): undefined {
 	]);
 	print(v10);
 	let v11!: Arguments;
-	const args17: [Ipv6Addr, Ipv6Addr] = [Ipv4Addr.toIpv6Compatible(home), Ipv4Addr.toIpv6Mapped(home)] satisfies [Ipv6Addr, Ipv6Addr];
+	const args17: [Ipv6AddrType, Ipv6AddrType] = [Ipv4Addr.toIpv6Compatible(home), Ipv4Addr.toIpv6Mapped(home)] satisfies [Ipv6AddrType, Ipv6AddrType];
 	const args18: Argument[] = [Fmt.arg(args17[0], Ipv6Addr.Display.fmt), Fmt.arg(args17[1], Ipv6Addr.Display.fmt)] satisfies Argument[];
 	v11 = Fmt.compose([
 		"",
@@ -523,11 +523,11 @@ function v4(): undefined {
 		debugHex: null
 	}]);
 	print(v11);
-	let sorted: Ipv4Addr[] = Vec.made([
+	let sorted: Ipv4AddrType[] = Vec.made([
 		Ipv4Addr.new(10, 0, 0, 2),
 		Ipv4Addr.new(9, 255, 0, 0),
 		home
-	] satisfies Ipv4Addr[], {
+	] satisfies Ipv4AddrType[], {
 		size: 4,
 		align: 1,
 		copy: true,
@@ -546,7 +546,7 @@ function v4(): undefined {
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v12!: Arguments;
-	const args19: [boolean, Ipv4Addr[]] = [Cmp.lt(Ipv4Addr.PartialOrd, home, Ipv4Addr.BROADCAST), sorted] satisfies [boolean, Ipv4Addr[]];
+	const args19: [boolean, Ipv4AddrType[]] = [Cmp.lt(Ipv4Addr.PartialOrd, home, Ipv4Addr.BROADCAST), sorted] satisfies [boolean, Ipv4AddrType[]];
 	const args20: Argument[] = [Fmt.arg(args19[1], Vec.Debug(Ipv4Addr.Debug).fmt), Fmt.arg(args19[0], Bool.Display.fmt)] satisfies Argument[];
 	v12 = Fmt.compose([
 		"",
@@ -574,7 +574,7 @@ function v4(): undefined {
 		debugHex: null
 	}]);
 	print(v12);
-	const set: HashSet<Ipv4Addr, RandomState> = Iter.collectHashSet(Iter.copied(Vec.iter(sorted)), Ipv4Addr.Hash, {
+	const set: HashSetType<Ipv4AddrType, RandomStateType> = Iter.collectHashSet(Iter.copied(Vec.iter(sorted)), Ipv4Addr.Hash, {
 		...Ipv4Addr.PartialEq,
 		isEq: true
 	}, RandomState.Default, RandomState.BuildHasher, {
@@ -587,7 +587,7 @@ function v4(): undefined {
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, HashMap.WIDE);
 	let v13!: Arguments;
-	const args21: [boolean] = [HashSet.containsBorrowed(set, home, { borrow: (value: Ipv4Addr) => {
+	const args21: [boolean] = [HashSet.containsBorrowed(set, home, { borrow: (value: Ipv4AddrType) => {
 		return value;
 	} }, Ipv4Addr.Hash, {
 		...Ipv4Addr.PartialEq,
@@ -609,7 +609,7 @@ function v4(): undefined {
 	return;
 }
 function v6(): undefined {
-	const samples: Ipv6Addr[] = [
+	const samples: Ipv6AddrType[] = [
 		Ipv6Addr.new(0, 0, 0, 0, 0, 0, 0, 0),
 		Ipv6Addr.new(0, 0, 0, 0, 0, 0, 0, 1),
 		Ipv6Addr.new(8193, 3512, 0, 0, 0, 0, 0, 1),
@@ -620,11 +620,11 @@ function v6(): undefined {
 		Ipv6Addr.new(65282, 0, 0, 0, 0, 0, 0, 1),
 		Ipv6Addr.new(1, 2, 3, 4, 5, 6, 7, 8),
 		Ipv6Addr.new(1, 0, 3, 4, 5, 6, 7, 8)
-	] satisfies Ipv6Addr[];
+	] satisfies Ipv6AddrType[];
 	loop: for (const item of samples.slice()) {
-		const address: Ipv6Addr = item;
+		const address: Ipv6AddrType = item;
 		let v!: Arguments;
-		const args: [Ipv6Addr, number[], number[], boolean, boolean, boolean, Option<Ipv4Addr>, Option<Ipv4Addr>, IpAddr, Ipv6Addr] = [
+		const args: [Ipv6AddrType, number[], number[], boolean, boolean, boolean, OptionType<Ipv4AddrType>, OptionType<Ipv4AddrType>, IpAddrType, Ipv6AddrType] = [
 			address,
 			Ipv6Addr.segments(address),
 			Ipv6Addr.octets(address),
@@ -635,7 +635,7 @@ function v6(): undefined {
 			Ipv6Addr.toIpv4Mapped(address),
 			Ipv6Addr.toCanonical(address),
 			address
-		] satisfies [Ipv6Addr, number[], number[], boolean, boolean, boolean, Option<Ipv4Addr>, Option<Ipv4Addr>, IpAddr, Ipv6Addr];
+		] satisfies [Ipv6AddrType, number[], number[], boolean, boolean, boolean, OptionType<Ipv4AddrType>, OptionType<Ipv4AddrType>, IpAddrType, Ipv6AddrType];
 		const args2: Argument[] = [
 			Fmt.arg(args[9], Ipv6Addr.Display.fmt),
 			Fmt.arg(args[9], Ipv6Addr.Debug.fmt),
@@ -802,13 +802,13 @@ function v6(): undefined {
 		":::"
 	] satisfies string[]) {
 		const text: string = item2;
-		let patternValue: Result<Ipv6Addr, AddrParseError> = Ipv6Addr.FromStr.fromStr(text);
+		let patternValue: ResultType<Ipv6AddrType, AddrParseErrorType> = Ipv6Addr.FromStr.fromStr(text);
 		let matched: boolean = false;
-		let address2!: Ipv6Addr;
+		let address2!: Ipv6AddrType;
 		if (!matched && true && patternValue.ok && (address2 = patternValue.value, true)) {
 			matched = true;
 			let v2!: Arguments;
-			const args3: [string, Ipv6Addr] = [text, address2] satisfies [string, Ipv6Addr];
+			const args3: [string, Ipv6AddrType] = [text, address2] satisfies [string, Ipv6AddrType];
 			const args4: Argument[] = [Fmt.arg(args3[0], Str.Debug.fmt), Fmt.arg(args3[1], Ipv6Addr.Display.fmt)] satisfies Argument[];
 			v2 = Fmt.compose([
 				"",
@@ -837,11 +837,11 @@ function v6(): undefined {
 			}]);
 			print(v2);
 		}
-		let error!: AddrParseError;
+		let error!: AddrParseErrorType;
 		if (!matched && true && !patternValue.ok && (error = patternValue.error, true)) {
 			matched = true;
 			let v3!: Arguments;
-			const args5: [string, AddrParseError] = [text, error] satisfies [string, AddrParseError];
+			const args5: [string, AddrParseErrorType] = [text, error] satisfies [string, AddrParseErrorType];
 			const args6: Argument[] = [
 				Fmt.arg(args5[0], Str.Debug.fmt),
 				Fmt.arg(args5[1], AddrParseError.Display.fmt),
@@ -895,11 +895,11 @@ function v6(): undefined {
 	}
 	const bits: bigint = Ipv6Addr.toBits(Ipv6Addr.LOCALHOST);
 	let v5!: Arguments;
-	const args7: [Ipv6Addr, bigint, bigint] = [
+	const args7: [Ipv6AddrType, bigint, bigint] = [
 		Ipv6Addr.fromBits(bits),
 		Ipv6Addr.toBits(Ipv6Addr.UNSPECIFIED),
 		bits
-	] satisfies [Ipv6Addr, bigint, bigint];
+	] satisfies [Ipv6AddrType, bigint, bigint];
 	const args8: Argument[] = [
 		Fmt.arg(args7[2], U128.Display.fmt),
 		Fmt.arg(args7[0], Ipv6Addr.Display.fmt),
@@ -947,7 +947,7 @@ function v6(): undefined {
 	]);
 	print(v5);
 	let v7!: Arguments;
-	const args9: [Ipv6Addr] = [Ipv6Addr.fromSegments([
+	const args9: [Ipv6AddrType] = [Ipv6Addr.fromSegments([
 		8193,
 		3512,
 		0,
@@ -956,7 +956,7 @@ function v6(): undefined {
 		0,
 		0,
 		2
-	] satisfies number[])] satisfies [Ipv6Addr];
+	] satisfies number[])] satisfies [Ipv6AddrType];
 	const args10: Argument[] = [Fmt.arg(args9[0], Ipv6Addr.Display.fmt)] satisfies Argument[];
 	v7 = Fmt.compose(["", "\n"], args10, [{
 		arg: 0,
@@ -971,7 +971,7 @@ function v6(): undefined {
 	}]);
 	print(v7);
 	let v8!: Arguments;
-	const args11: [Ipv6Addr] = [Ipv6Addr.fromOctets([
+	const args11: [Ipv6AddrType] = [Ipv6Addr.fromOctets([
 		0,
 		0,
 		0,
@@ -988,7 +988,7 @@ function v6(): undefined {
 		2,
 		3,
 		4
-	] satisfies number[])] satisfies [Ipv6Addr];
+	] satisfies number[])] satisfies [Ipv6AddrType];
 	const args12: Argument[] = [Fmt.arg(args11[0], Ipv6Addr.Display.fmt)] satisfies Argument[];
 	v8 = Fmt.compose(["", "\n"], args12, [{
 		arg: 0,
@@ -1002,7 +1002,7 @@ function v6(): undefined {
 		debugHex: null
 	}]);
 	print(v8);
-	const tree: BTreeSet<Ipv6Addr> = Iter.collectBTreeSet(Iter.copied(Vec.iter(samples)), Ipv6Addr.Ord, Ipv6Addr.PartialOrd, {
+	const tree: BTreeSetType<Ipv6AddrType> = Iter.collectBTreeSet(Iter.copied(Vec.iter(samples)), Ipv6Addr.Ord, Ipv6Addr.PartialOrd, {
 		...Ipv6Addr.PartialEq,
 		isEq: true
 	}, {
@@ -1015,7 +1015,7 @@ function v6(): undefined {
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v9!: Arguments;
-	const args13: [BTreeSet<Ipv6Addr>] = [tree] satisfies [BTreeSet<Ipv6Addr>];
+	const args13: [BTreeSetType<Ipv6AddrType>] = [tree] satisfies [BTreeSetType<Ipv6AddrType>];
 	const args14: Argument[] = [Fmt.arg(args13[0], BTreeSet.Debug(Ipv6Addr.Debug).fmt)] satisfies Argument[];
 	v9 = Fmt.compose(["", "\n"], args14, [{
 		arg: 0,
@@ -1032,16 +1032,16 @@ function v6(): undefined {
 	return;
 }
 function either(): undefined {
-	const variant: IpAddr = {
+	const variant: IpAddrType = {
 		tag: "V4",
 		0: Ipv4Addr.new(192, 168, 0, 1)
 	};
-	const s: IpAddr = variant;
-	const variant2: IpAddr = {
+	const s: IpAddrType = variant;
+	const variant2: IpAddrType = {
 		tag: "V6",
 		0: Ipv6Addr.LOCALHOST
 	};
-	const addresses: IpAddr[] = [
+	const addresses: IpAddrType[] = [
 		s,
 		variant2,
 		IpAddr.fromIpv4(Ipv4Addr.LOCALHOST),
@@ -1052,13 +1052,13 @@ function either(): undefined {
 			4
 		] satisfies number[]),
 		IpAddr.fromIpv6(Ipv6Addr.UNSPECIFIED)
-	] satisfies IpAddr[];
-	loop: for (const item of addresses.map((element: IpAddr): IpAddr => {
+	] satisfies IpAddrType[];
+	loop: for (const item of addresses.map((element: IpAddrType): IpAddrType => {
 		return { ...element };
 	})) {
-		const address: IpAddr = item;
+		const address: IpAddrType = item;
 		let v!: Arguments;
-		const args: [IpAddr, boolean, boolean, boolean, boolean, boolean, IpAddr, IpAddr] = [
+		const args: [IpAddrType, boolean, boolean, boolean, boolean, boolean, IpAddrType, IpAddrType] = [
 			address,
 			IpAddr.isIpv4(address),
 			IpAddr.isIpv6(address),
@@ -1067,7 +1067,7 @@ function either(): undefined {
 			IpAddr.isMulticast(address),
 			IpAddr.toCanonical(address),
 			address
-		] satisfies [IpAddr, boolean, boolean, boolean, boolean, boolean, IpAddr, IpAddr];
+		] satisfies [IpAddrType, boolean, boolean, boolean, boolean, boolean, IpAddrType, IpAddrType];
 		const args2: Argument[] = [
 			Fmt.arg(args[7], IpAddr.Display.fmt),
 			Fmt.arg(args[7], IpAddr.Debug.fmt),
@@ -1193,11 +1193,11 @@ function either(): undefined {
 		]);
 		print(v);
 		let matched: boolean = false;
-		let inner!: Ipv4Addr;
+		let inner!: Ipv4AddrType;
 		if (!matched && true && address.tag === "V4" && (inner = address[0], true)) {
 			matched = true;
 			let v2!: Arguments;
-			const args3: [Ipv4Addr] = [inner] satisfies [Ipv4Addr];
+			const args3: [Ipv4AddrType] = [inner] satisfies [Ipv4AddrType];
 			const args4: Argument[] = [Fmt.arg(args3[0], Ipv4Addr.Display.fmt)] satisfies Argument[];
 			v2 = Fmt.compose(["four ", "\n"], args4, [{
 				arg: 0,
@@ -1212,11 +1212,11 @@ function either(): undefined {
 			}]);
 			print(v2);
 		}
-		let inner2!: Ipv6Addr;
+		let inner2!: Ipv6AddrType;
 		if (!matched && true && address.tag === "V6" && (inner2 = address[0], true)) {
 			matched = true;
 			let v3!: Arguments;
-			const args5: [Ipv6Addr] = [inner2] satisfies [Ipv6Addr];
+			const args5: [Ipv6AddrType] = [inner2] satisfies [Ipv6AddrType];
 			const args6: Argument[] = [Fmt.arg(args5[0], Ipv6Addr.Display.fmt)] satisfies Argument[];
 			v3 = Fmt.compose(["six ", "\n"], args6, [{
 				arg: 0,
@@ -1241,9 +1241,9 @@ function either(): undefined {
 		"nope"
 	] satisfies string[]) {
 		const text: string = item2;
-		const parsed: Result<IpAddr, AddrParseError> = IpAddr.FromStr.fromStr(text);
+		const parsed: ResultType<IpAddrType, AddrParseErrorType> = IpAddr.FromStr.fromStr(text);
 		let v5!: Arguments;
-		const args7: [Result<IpAddr, AddrParseError>] = [parsed] satisfies [Result<IpAddr, AddrParseError>];
+		const args7: [ResultType<IpAddrType, AddrParseErrorType>] = [parsed] satisfies [ResultType<IpAddrType, AddrParseErrorType>];
 		const args8: Argument[] = [Fmt.arg(args7[0], Result.Debug(IpAddr.Debug, AddrParseError.Debug).fmt)] satisfies Argument[];
 		v5 = Fmt.compose(["", "\n"], args8, [{
 			arg: 0,
@@ -1294,7 +1294,7 @@ function either(): undefined {
 		debugHex: null
 	}]);
 	print(v8);
-	let sorted: IpAddr[] = Vec.made(Vec.toVec(addresses, IpAddr.Clone), {
+	let sorted: IpAddrType[] = Vec.made(Vec.toVec(addresses, IpAddr.Clone), {
 		size: 17,
 		align: 1,
 		niche: {
@@ -1337,7 +1337,7 @@ function either(): undefined {
 		}], Isize.Debug, Isize.Hash)
 	});
 	let v9!: Arguments;
-	const args13: [IpAddr[]] = [sorted] satisfies [IpAddr[]];
+	const args13: [IpAddrType[]] = [sorted] satisfies [IpAddrType[]];
 	const args14: Argument[] = [Fmt.arg(args13[0], Vec.Debug(IpAddr.Debug).fmt)] satisfies Argument[];
 	v9 = Fmt.compose(["", "\n"], args14, [{
 		arg: 0,
@@ -1354,14 +1354,14 @@ function either(): undefined {
 	return;
 }
 function sockets(): undefined {
-	let four: SocketAddrV4 = SocketAddrV4.new(Ipv4Addr.new(10, 0, 0, 1), 8080);
+	let four: SocketAddrV4Type = SocketAddrV4.new(Ipv4Addr.new(10, 0, 0, 1), 8080);
 	let v!: Arguments;
-	const args: [Ipv4Addr, number, SocketAddrV4, SocketAddrV4] = [
+	const args: [Ipv4AddrType, number, SocketAddrV4Type, SocketAddrV4Type] = [
 		SocketAddrV4.ip(four),
 		SocketAddrV4.port(four),
 		four,
 		four
-	] satisfies [Ipv4Addr, number, SocketAddrV4, SocketAddrV4];
+	] satisfies [Ipv4AddrType, number, SocketAddrV4Type, SocketAddrV4Type];
 	const args2: Argument[] = [
 		Fmt.arg(args[3], SocketAddrV4.Display.fmt),
 		Fmt.arg(args[3], SocketAddrV4.Debug.fmt),
@@ -1436,16 +1436,16 @@ function sockets(): undefined {
 	print(v);
 	SocketAddrV4.setPort(ref(() => {
 		return four;
-	}, (value: SocketAddrV4) => {
+	}, (value: SocketAddrV4Type) => {
 		four = value;
 	}), 443);
 	SocketAddrV4.setIp(ref(() => {
 		return four;
-	}, (value2: SocketAddrV4) => {
+	}, (value2: SocketAddrV4Type) => {
 		four = value2;
 	}), Ipv4Addr.LOCALHOST);
 	let v2!: Arguments;
-	const args3: [SocketAddrV4] = [four] satisfies [SocketAddrV4];
+	const args3: [SocketAddrV4Type] = [four] satisfies [SocketAddrV4Type];
 	const args4: Argument[] = [Fmt.arg(args3[0], SocketAddrV4.Display.fmt)] satisfies Argument[];
 	v2 = Fmt.compose(["", "\n"], args4, [{
 		arg: 0,
@@ -1459,15 +1459,15 @@ function sockets(): undefined {
 		debugHex: null
 	}]);
 	print(v2);
-	let six: SocketAddrV6 = SocketAddrV6.new(Ipv6Addr.LOCALHOST, 53, 7, 0);
+	let six: SocketAddrV6Type = SocketAddrV6.new(Ipv6Addr.LOCALHOST, 53, 7, 0);
 	let v3!: Arguments;
-	const args5: [Ipv6Addr, number, number, number, SocketAddrV6] = [
+	const args5: [Ipv6AddrType, number, number, number, SocketAddrV6Type] = [
 		SocketAddrV6.ip(six),
 		SocketAddrV6.port(six),
 		SocketAddrV6.flowinfo(six),
 		SocketAddrV6.scopeId(six),
 		six
-	] satisfies [Ipv6Addr, number, number, number, SocketAddrV6];
+	] satisfies [Ipv6AddrType, number, number, number, SocketAddrV6Type];
 	const args6: Argument[] = [
 		Fmt.arg(args5[4], SocketAddrV6.Display.fmt),
 		Fmt.arg(args5[4], SocketAddrV6.Debug.fmt),
@@ -1555,16 +1555,16 @@ function sockets(): undefined {
 	print(v3);
 	SocketAddrV6.setScopeId(ref(() => {
 		return six;
-	}, (value3: SocketAddrV6) => {
+	}, (value3: SocketAddrV6Type) => {
 		six = value3;
 	}), 4);
 	SocketAddrV6.setFlowinfo(ref(() => {
 		return six;
-	}, (value4: SocketAddrV6) => {
+	}, (value4: SocketAddrV6Type) => {
 		six = value4;
 	}), 9);
 	let v5!: Arguments;
-	const args7: [SocketAddrV6] = [six] satisfies [SocketAddrV6];
+	const args7: [SocketAddrV6Type] = [six] satisfies [SocketAddrV6Type];
 	const args8: Argument[] = [Fmt.arg(args7[0], SocketAddrV6.Display.fmt), Fmt.arg(args7[0], SocketAddrV6.Debug.fmt)] satisfies Argument[];
 	v5 = Fmt.compose([
 		"",
@@ -1592,15 +1592,15 @@ function sockets(): undefined {
 		debugHex: null
 	}]);
 	print(v5);
-	let either2: SocketAddr = SocketAddr.fromPair([Ipv4Addr.new(1, 1, 1, 1), 53] satisfies [Ipv4Addr, number], IpAddr.fromIpv4);
+	let either2: SocketAddrType = SocketAddr.fromPair([Ipv4Addr.new(1, 1, 1, 1), 53] satisfies [Ipv4AddrType, number], IpAddr.fromIpv4);
 	let v7!: Arguments;
-	const args9: [IpAddr, number, boolean, boolean, SocketAddr] = [
+	const args9: [IpAddrType, number, boolean, boolean, SocketAddrType] = [
 		SocketAddr.ip(either2),
 		SocketAddr.port(either2),
 		SocketAddr.isIpv4(either2),
 		SocketAddr.isIpv6(either2),
 		either2
-	] satisfies [IpAddr, number, boolean, boolean, SocketAddr];
+	] satisfies [IpAddrType, number, boolean, boolean, SocketAddrType];
 	const args10: Argument[] = [
 		Fmt.arg(args9[4], SocketAddr.Display.fmt),
 		Fmt.arg(args9[4], SocketAddr.Debug.fmt),
@@ -1688,21 +1688,21 @@ function sockets(): undefined {
 	print(v7);
 	SocketAddr.setPort(ref(() => {
 		return either2;
-	}, (value5: SocketAddr) => {
+	}, (value5: SocketAddrType) => {
 		either2 = value5;
 	}), 54);
-	const s: Ref<SocketAddr> = ref(() => {
+	const s: Ref<SocketAddrType> = ref(() => {
 		return either2;
-	}, (value6: SocketAddr) => {
+	}, (value6: SocketAddrType) => {
 		either2 = value6;
 	});
-	const variant: IpAddr = {
+	const variant: IpAddrType = {
 		tag: "V6",
 		0: Ipv6Addr.LOCALHOST
 	};
 	SocketAddr.setIp(s, variant);
 	let v8!: Arguments;
-	const args11: [SocketAddr] = [either2] satisfies [SocketAddr];
+	const args11: [SocketAddrType] = [either2] satisfies [SocketAddrType];
 	const args12: Argument[] = [Fmt.arg(args11[0], SocketAddr.Display.fmt)] satisfies Argument[];
 	v8 = Fmt.compose(["", "\n"], args12, [{
 		arg: 0,
@@ -1716,17 +1716,17 @@ function sockets(): undefined {
 		debugHex: null
 	}]);
 	print(v8);
-	const variant2: IpAddr = {
+	const variant2: IpAddrType = {
 		tag: "V4",
 		0: Ipv4Addr.LOCALHOST
 	};
-	const made: SocketAddr = SocketAddr.new(variant2, 1);
+	const made: SocketAddrType = SocketAddr.new(variant2, 1);
 	let v9!: Arguments;
-	const variant3: SocketAddr = {
+	const variant3: SocketAddrType = {
 		tag: "V6",
 		0: six
 	};
-	const args13: [SocketAddr, SocketAddr] = [variant3, made] satisfies [SocketAddr, SocketAddr];
+	const args13: [SocketAddrType, SocketAddrType] = [variant3, made] satisfies [SocketAddrType, SocketAddrType];
 	const args14: Argument[] = [Fmt.arg(args13[1], SocketAddr.Display.fmt), Fmt.arg(args13[0], SocketAddr.Display.fmt)] satisfies Argument[];
 	v9 = Fmt.compose([
 		"",
@@ -1764,13 +1764,13 @@ function sockets(): undefined {
 		"[fe80::1]:0"
 	] satisfies string[]) {
 		const text: string = item;
-		let patternValue: Result<SocketAddr, AddrParseError> = SocketAddr.FromStr.fromStr(text);
+		let patternValue: ResultType<SocketAddrType, AddrParseErrorType> = SocketAddr.FromStr.fromStr(text);
 		let matched: boolean = false;
-		let address!: SocketAddr;
+		let address!: SocketAddrType;
 		if (!matched && true && patternValue.ok && (address = { ...patternValue.value }, true)) {
 			matched = true;
 			let v10!: Arguments;
-			const args15: [string, SocketAddr] = [text, address] satisfies [string, SocketAddr];
+			const args15: [string, SocketAddrType] = [text, address] satisfies [string, SocketAddrType];
 			const args16: Argument[] = [Fmt.arg(args15[0], Str.Debug.fmt), Fmt.arg(args15[1], SocketAddr.Display.fmt)] satisfies Argument[];
 			v10 = Fmt.compose([
 				"",
@@ -1799,11 +1799,11 @@ function sockets(): undefined {
 			}]);
 			print(v10);
 		}
-		let error!: AddrParseError;
+		let error!: AddrParseErrorType;
 		if (!matched && true && !patternValue.ok && (error = patternValue.error, true)) {
 			matched = true;
 			let v11!: Arguments;
-			const args17: [string, AddrParseError] = [text, error] satisfies [string, AddrParseError];
+			const args17: [string, AddrParseErrorType] = [text, error] satisfies [string, AddrParseErrorType];
 			const args18: Argument[] = [
 				Fmt.arg(args17[0], Str.Debug.fmt),
 				Fmt.arg(args17[1], AddrParseError.Display.fmt),
@@ -1856,7 +1856,7 @@ function sockets(): undefined {
 		}
 	}
 	let v12!: Arguments;
-	const args19: [Result<SocketAddrV4, AddrParseError>] = [SocketAddrV4.FromStr.fromStr("1.2.3.4:5")] satisfies [Result<SocketAddrV4, AddrParseError>];
+	const args19: [ResultType<SocketAddrV4Type, AddrParseErrorType>] = [SocketAddrV4.FromStr.fromStr("1.2.3.4:5")] satisfies [ResultType<SocketAddrV4Type, AddrParseErrorType>];
 	const args20: Argument[] = [Fmt.arg(args19[0], Result.Debug(SocketAddrV4.Debug, AddrParseError.Debug).fmt)] satisfies Argument[];
 	v12 = Fmt.compose(["", "\n"], args20, [{
 		arg: 0,
@@ -1871,7 +1871,7 @@ function sockets(): undefined {
 	}]);
 	print(v12);
 	let v13!: Arguments;
-	const args21: [Result<SocketAddrV6, AddrParseError>] = [SocketAddrV6.FromStr.fromStr("[::2]:5")] satisfies [Result<SocketAddrV6, AddrParseError>];
+	const args21: [ResultType<SocketAddrV6Type, AddrParseErrorType>] = [SocketAddrV6.FromStr.fromStr("[::2]:5")] satisfies [ResultType<SocketAddrV6Type, AddrParseErrorType>];
 	const args22: Argument[] = [Fmt.arg(args21[0], Result.Debug(SocketAddrV6.Debug, AddrParseError.Debug).fmt)] satisfies Argument[];
 	v13 = Fmt.compose(["", "\n"], args22, [{
 		arg: 0,
@@ -1886,7 +1886,7 @@ function sockets(): undefined {
 	}]);
 	print(v13);
 	let v14!: Arguments;
-	const args23: [Result<SocketAddrV6, AddrParseError>] = [SocketAddrV6.FromStr.fromStr("1.2.3.4:5")] satisfies [Result<SocketAddrV6, AddrParseError>];
+	const args23: [ResultType<SocketAddrV6Type, AddrParseErrorType>] = [SocketAddrV6.FromStr.fromStr("1.2.3.4:5")] satisfies [ResultType<SocketAddrV6Type, AddrParseErrorType>];
 	const args24: Argument[] = [Fmt.arg(args23[0], Result.Debug(SocketAddrV6.Debug, AddrParseError.Debug).fmt)] satisfies Argument[];
 	v14 = Fmt.compose(["", "\n"], args24, [{
 		arg: 0,
@@ -1900,11 +1900,11 @@ function sockets(): undefined {
 		debugHex: null
 	}]);
 	print(v14);
-	let sorted: SocketAddr[] = Vec.made([
+	let sorted: SocketAddrType[] = Vec.made([
 		{ ...made },
 		{ ...either2 },
 		SocketAddr.fromV4(four)
-	] satisfies SocketAddr[], {
+	] satisfies SocketAddrType[], {
 		size: 32,
 		align: 4,
 		niche: {
@@ -1947,7 +1947,7 @@ function sockets(): undefined {
 		}], Isize.Debug, Isize.Hash)
 	});
 	let v15!: Arguments;
-	const args25: [SocketAddr[]] = [sorted] satisfies [SocketAddr[]];
+	const args25: [SocketAddrType[]] = [sorted] satisfies [SocketAddrType[]];
 	const args26: Argument[] = [Fmt.arg(args25[0], Vec.Debug(SocketAddr.Debug).fmt)] satisfies Argument[];
 	v15 = Fmt.compose(["", "\n"], args26, [{
 		arg: 0,

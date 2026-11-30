@@ -6,7 +6,7 @@ import AppKit
 import Foundation
 import ObjectiveC
 import RydshiftApple
-import rydshift_0_1_0_[crate]
+import rydshift_[version]_[crate]
 
 extension crate {
     public enum actions {
@@ -101,7 +101,7 @@ extension crate {
                             try crate.actions.Noisy._drop(held_1)
                         }
                     }
-                    let action: rydshift_0_1_0_[crate].crate.apple.actions.appkit.Action = try rydshift_0_1_0_[crate].crate.apple.actions.appkit.on_action(value_10, value_11, RydshiftMirror.Owning(value_9, drop: called_closure_0))
+                    let action: rydshift_[version]_[crate].crate.apple.actions.appkit.Action = try rydshift_[version]_[crate].crate.apple.actions.appkit.on_action(value_10, value_11, RydshiftMirror.Owning(value_9, drop: called_closure_0))
                     var live_action: Swift.Bool = true
                     do throws(RydshiftMirror.Panic) {
                         do {
@@ -131,8 +131,8 @@ extension crate {
                         }
                         do {
                             live_action = false
-                            let value_21: rydshift_0_1_0_[crate].crate.apple.actions.appkit.Action = action
-                            try rydshift_0_1_0_[crate].crate.apple.actions.appkit.Action._drop(value_21)
+                            let value_21: rydshift_[version]_[crate].crate.apple.actions.appkit.Action = action
+                            try rydshift_[version]_[crate].crate.apple.actions.appkit.Action._drop(value_21)
                         }
                         do {
                             let value_22 = button
@@ -143,7 +143,7 @@ extension crate {
                         try RydshiftMirror.Io.print(RydshiftMirror.Arguments(text: RydshiftMirror.Str("done\n")))
                         if RydshiftMirror.Live.holds(live_action) {
                             live_action = false
-                            try rydshift_0_1_0_[crate].crate.apple.actions.appkit.Action._drop(action)
+                            try rydshift_[version]_[crate].crate.apple.actions.appkit.Action._drop(action)
                         }
                         if RydshiftMirror.Live.holds(live_held) {
                             live_held = false
@@ -158,7 +158,7 @@ extension crate {
                     } catch let panic {
                         let called_closure_2: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                             if RydshiftMirror.Live.holds(live_action) {
-                                try rydshift_0_1_0_[crate].crate.apple.actions.appkit.Action._drop(action)
+                                try rydshift_[version]_[crate].crate.apple.actions.appkit.Action._drop(action)
                             }
                         }
                         RydshiftMirror.Panics.unwinding(panic, called_closure_2)

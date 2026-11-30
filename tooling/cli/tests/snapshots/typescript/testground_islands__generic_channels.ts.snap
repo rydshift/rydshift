@@ -1,14 +1,14 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./testground_islands.std-locations.ts";
 import { U32, Fmt, print, Island } from "@rydshift/mirror";
-import type { Result, Arguments, Argument, Formatter, FmtError, Handle } from "@rydshift/mirror";
+import type { ResultType, Arguments, Argument, FormatterType, FmtErrorType, Handle } from "@rydshift/mirror";
 import { island } from "./testground_islands.island.ts";
 type Loud = {
 	0: number;
 };
-export function fmt(self: Loud, f: Formatter): Result<undefined, FmtError> {
+export function fmt(self: Loud, f: FormatterType): ResultType<undefined, FmtErrorType> {
 	return Fmt.debugTupleFieldsFinish(f, "Loud", [self[0]], [U32.Debug]);
 }
 export function drop(self: Loud): undefined {
@@ -45,6 +45,6 @@ export function main(): undefined {
 	generic();
 	return;
 }
-export const impl0 = { fmt: (arg0: Loud, arg1: Formatter) => {
+export const impl0 = { fmt: (arg0: Loud, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt(arg0, arg1);
 } };

@@ -1,10 +1,10 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./result_err.std-locations.ts";
 import { Str, Fmt, print, Process, err } from "@rydshift/mirror";
-import type { Result } from "@rydshift/mirror";
-function main(): Result<undefined, string> {
+import type { ResultType } from "@rydshift/mirror";
+function main(): ResultType<undefined, string> {
 	print(Fmt.compose(["result: err\n"], [], []));
 	return err("requested failure");
 }

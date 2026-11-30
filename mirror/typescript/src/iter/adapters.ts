@@ -1,5 +1,5 @@
 import type { Clone } from "../lang/traits.ts";
-import type { Option } from "../option/index.ts";
+import type { Option } from "../option/option.ts";
 import type { Ref } from "../lang/ref.ts";
 import { LITERAL, panic, withCleanup } from "../lang/panic.ts";
 import { stdAt } from "../lang/std-site.ts";

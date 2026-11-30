@@ -1,4 +1,4 @@
-import type { Result } from "../../result/index.ts";
+import type { Result } from "../../result/result.ts";
 import type { ParseIntError, TryFromIntError } from "./errors.ts";
 import type {
   Binary,

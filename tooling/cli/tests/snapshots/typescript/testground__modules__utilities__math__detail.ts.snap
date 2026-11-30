@@ -1,15 +1,15 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "../../../testground.std-locations.ts";
 import { RustString, Fmt } from "@rydshift/mirror";
-import type { Result, Formatter, FmtError } from "@rydshift/mirror";
+import type { ResultType, FormatterType, FmtErrorType, RustStringType } from "@rydshift/mirror";
 export type Label = {
-	0: RustString;
+	0: RustStringType;
 };
-export function fmt(self: Label, formatter: Formatter): Result<undefined, FmtError> {
+export function fmt(self: Label, formatter: FormatterType): ResultType<undefined, FmtErrorType> {
 	return Fmt.outcome(RustString.Display.fmt(self[0], formatter));
 }
-export const impl0 = { fmt: (arg0: Label, arg1: Formatter) => {
+export const impl0 = { fmt: (arg0: Label, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt(arg0, arg1);
 } };

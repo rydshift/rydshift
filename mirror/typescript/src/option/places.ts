@@ -6,7 +6,7 @@ import { type Ref, ref } from "../lang/ref.ts";
 import type { Default } from "../lang/traits.ts";
 import type { ArrayIter } from "../iter/iter.ts";
 import { empty, once } from "../iter/sources.ts";
-import type { Option } from "./index.ts";
+import type { Option } from "./option.ts";
 import { some, unwrapSome } from "./option.ts";
 
 function mutablePayload<T>(place: Ref<Option<T>>, boxed: true): Ref<T>;

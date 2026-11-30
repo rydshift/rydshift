@@ -3,14 +3,14 @@ source: tooling/cli/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
 import { I64, U8, U64, Usize, IntegerCrossing, F32, F64, Bool, Char, Str, RustString, Fmt, Formatter, print, Island, ok, err, panicLiteral, Option, Result, Tuple, ref, ParseFloatError, FmtError, Iter } from "@rydshift/mirror";
-import type { Arguments, Argument, Ref, Alignment, ArrayIter, FlatMapIter, Location } from "@rydshift/mirror";
+import type { OptionType, ResultType, Arguments, Argument, Ref, ParseFloatErrorType, FormatterType, Alignment, FmtErrorType, RustStringType, ArrayIter, FlatMapIter, LocationType } from "@rydshift/mirror";
 type Flags = {};
-export function fmt(self: Flags, formatter: Formatter): Result<undefined, FmtError> {
-	const s2: Formatter = formatter;
+export function fmt(self: Flags, formatter: FormatterType): ResultType<undefined, FmtErrorType> {
+	const s2: FormatterType = formatter;
 	let v!: Arguments;
 	const s: string = Formatter.fill(formatter);
 	let v2!: string;
-	let patternValue: Option<Alignment> = Formatter.align(formatter);
+	let patternValue: OptionType<Alignment> = Formatter.align(formatter);
 	let matched: boolean = false;
 	if (!matched && true && patternValue !== null && true && patternValue === "Left") {
 		matched = true;
@@ -31,7 +31,7 @@ export function fmt(self: Flags, formatter: Formatter): Result<undefined, FmtErr
 	if (!matched) {
 		v2 = panicLiteral("internal error: entered unreachable code: no match arm matched");
 	}
-	const args: [string, string, Option<number | bigint>, Option<number | bigint>, boolean, boolean, boolean, boolean] = [
+	const args: [string, string, OptionType<number | bigint>, OptionType<number | bigint>, boolean, boolean, boolean, boolean] = [
 		s,
 		v2,
 		Option.map(Formatter.width(formatter), (crossed) => {
@@ -44,7 +44,7 @@ export function fmt(self: Flags, formatter: Formatter): Result<undefined, FmtErr
 		Formatter.signMinus(formatter),
 		Formatter.signAwareZeroPad(formatter),
 		Formatter.alternate(formatter)
-	] satisfies [string, string, Option<number | bigint>, Option<number | bigint>, boolean, boolean, boolean, boolean];
+	] satisfies [string, string, OptionType<number | bigint>, OptionType<number | bigint>, boolean, boolean, boolean, boolean];
 	const args2: Argument[] = [
 		Fmt.arg(args[0], Char.Debug.fmt),
 		Fmt.arg(args[1], Str.Display.fmt),
@@ -158,13 +158,13 @@ export function fmt(self: Flags, formatter: Formatter): Result<undefined, FmtErr
 	return Formatter.writeFmt(s2, v);
 }
 type Letters = {};
-export function fmt2(self: Letters, formatter: Formatter): Result<undefined, FmtError> {
-	const try_: Result<undefined, FmtError> = Formatter.writeChar(formatter, "a");
+export function fmt2(self: Letters, formatter: FormatterType): ResultType<undefined, FmtErrorType> {
+	const try_: ResultType<undefined, FmtErrorType> = Formatter.writeChar(formatter, "a");
 	if (!try_.ok) {
 		return err(try_.error);
 	}
 	try_.value;
-	const try_2: Result<undefined, FmtError> = Formatter.writeStr(formatter, "bc");
+	const try_2: ResultType<undefined, FmtErrorType> = Formatter.writeStr(formatter, "bc");
 	if (!try_2.ok) {
 		return err(try_2.error);
 	}
@@ -174,16 +174,16 @@ export function fmt2(self: Letters, formatter: Formatter): Result<undefined, Fmt
 type Number_ = {
 	0: bigint;
 };
-export function fmt3(self: Number_, formatter: Formatter): Result<undefined, FmtError> {
-	const digits: RustString = RustString.toString(I64.unsignedAbs(self[0]), U64.Display);
+export function fmt3(self: Number_, formatter: FormatterType): ResultType<undefined, FmtErrorType> {
+	const digits: RustStringType = RustString.toString(I64.unsignedAbs(self[0]), U64.Display);
 	return Formatter.padIntegral(formatter, self[0] >= 0n, "0x", digits.text);
 }
 type Pair = "Left" | "Right";
 export function clone(self: Pair): Pair {
 	return self;
 }
-export function fmt4(self: Pair, f: Formatter): Result<undefined, FmtError> {
-	const s: Formatter = f;
+export function fmt4(self: Pair, f: FormatterType): ResultType<undefined, FmtErrorType> {
+	const s: FormatterType = f;
 	let v!: string;
 	let matched: boolean = false;
 	if (!matched && self === "Left") {
@@ -203,8 +203,8 @@ type Weekday = "Sunday" | "Monday" | "Tuesday" | "Wednesday" | "Thursday" | "Fri
 export function clone2(self: Weekday): Weekday {
 	return self;
 }
-export function fmt5(self: Weekday, f: Formatter): Result<undefined, FmtError> {
-	const s: Formatter = f;
+export function fmt5(self: Weekday, f: FormatterType): ResultType<undefined, FmtErrorType> {
+	const s: FormatterType = f;
 	let v!: number | bigint;
 	let matched: boolean = false;
 	if (!matched && self === "Sunday") {
@@ -244,8 +244,8 @@ type Named = "Ä" | "Ünïcode" | "Ascii";
 export function clone3(self: Named): Named {
 	return self;
 }
-export function fmt6(self: Named, f: Formatter): Result<undefined, FmtError> {
-	const s: Formatter = f;
+export function fmt6(self: Named, f: FormatterType): ResultType<undefined, FmtErrorType> {
+	const s: FormatterType = f;
 	let v!: string;
 	let matched: boolean = false;
 	if (!matched && self === "Ä") {
@@ -824,13 +824,13 @@ function floats(): undefined {
 	]);
 	print(v8);
 	let v9!: Arguments;
-	const args17: [Result<number, ParseFloatError>, Result<number, ParseFloatError>, Result<number, ParseFloatError>, Result<boolean, ParseFloatError>, boolean] = [
+	const args17: [ResultType<number, ParseFloatErrorType>, ResultType<number, ParseFloatErrorType>, ResultType<number, ParseFloatErrorType>, ResultType<boolean, ParseFloatErrorType>, boolean] = [
 		F64.fromStr("1e3"),
 		F64.fromStr(".5"),
 		F64.fromStr("inf"),
 		Result.map(F64.fromStr("NaN"), pointed$[crate]_108720),
 		Result.isErr(F64.fromStr("1_0"))
-	] satisfies [Result<number, ParseFloatError>, Result<number, ParseFloatError>, Result<number, ParseFloatError>, Result<boolean, ParseFloatError>, boolean];
+	] satisfies [ResultType<number, ParseFloatErrorType>, ResultType<number, ParseFloatErrorType>, ResultType<number, ParseFloatErrorType>, ResultType<boolean, ParseFloatErrorType>, boolean];
 	const args18: Argument[] = [
 		Fmt.arg(args17[0], Result.Debug(F64.Debug, ParseFloatError.Debug).fmt),
 		Fmt.arg(args17[1], Result.Debug(F64.Debug, ParseFloatError.Debug).fmt),
@@ -905,7 +905,7 @@ function floats(): undefined {
 	print(v9);
 	return;
 }
-function formatterState(): Result<undefined, FmtError> {
+function formatterState(): ResultType<undefined, FmtErrorType> {
 	let v!: Arguments;
 	const args: [Flags] = [{} satisfies Flags] satisfies [Flags];
 	const args2: Argument[] = [Fmt.arg(args[0], impl0.fmt)] satisfies Argument[];
@@ -1060,41 +1060,41 @@ function formatterState(): Result<undefined, FmtError> {
 		}
 	]);
 	print(v5);
-	let text: RustString = RustString.new();
-	const try_: Result<undefined, FmtError> = RustString.writeString(ref(() => {
+	let text: RustStringType = RustString.new();
+	const try_: ResultType<undefined, FmtErrorType> = RustString.writeString(ref(() => {
 		return text;
-	}, (value: RustString) => {
+	}, (value: RustStringType) => {
 		text = value;
 	}), Fmt.compose(["1-2"], [], []));
 	if (!try_.ok) {
 		return err(try_.error);
 	}
 	try_.value;
-	const stringWriter: Ref<RustString> = ref(() => {
+	const stringWriter: Ref<RustStringType> = ref(() => {
 		return text;
-	}, (value2: RustString) => {
+	}, (value2: RustStringType) => {
 		text = value2;
 	});
 	stringWriter.v = RustString.pushStr(stringWriter.v, "!");
-	const try_2: Result<undefined, FmtError> = Fmt.OK_UNIT;
+	const try_2: ResultType<undefined, FmtErrorType> = Fmt.OK_UNIT;
 	if (!try_2.ok) {
 		return err(try_2.error);
 	}
 	try_2.value;
-	const stringWriter2: Ref<RustString> = ref(() => {
+	const stringWriter2: Ref<RustStringType> = ref(() => {
 		return text;
-	}, (value3: RustString) => {
+	}, (value3: RustStringType) => {
 		text = value3;
 	});
 	stringWriter2.v = RustString.push(stringWriter2.v, "?");
-	const try_3: Result<undefined, FmtError> = Fmt.OK_UNIT;
+	const try_3: ResultType<undefined, FmtErrorType> = Fmt.OK_UNIT;
 	if (!try_3.ok) {
 		return err(try_3.error);
 	}
 	try_3.value;
-	const try_4: Result<undefined, FmtError> = RustString.writeString(ref(() => {
+	const try_4: ResultType<undefined, FmtErrorType> = RustString.writeString(ref(() => {
 		return text;
-	}, (value4: RustString) => {
+	}, (value4: RustStringType) => {
 		text = value4;
 	}), Fmt.compose([" done\n"], [], []));
 	if (!try_4.ok) {
@@ -1102,7 +1102,7 @@ function formatterState(): Result<undefined, FmtError> {
 	}
 	try_4.value;
 	let v6!: Arguments;
-	const args11: [RustString] = [text] satisfies [RustString];
+	const args11: [RustStringType] = [text] satisfies [RustStringType];
 	const args12: Argument[] = [Fmt.arg(args11[0], RustString.Display.fmt)] satisfies Argument[];
 	v6 = Fmt.compose(["", ""], args12, [{
 		arg: 0,
@@ -1117,7 +1117,7 @@ function formatterState(): Result<undefined, FmtError> {
 	}]);
 	print(v6);
 	let v7!: Arguments;
-	const args13: [Option<string>, Option<string>] = [Fmt.asStr(Fmt.compose(["plain"], [], [])), Fmt.asStr(Fmt.compose(["1"], [], []))] satisfies [Option<string>, Option<string>];
+	const args13: [OptionType<string>, OptionType<string>] = [Fmt.asStr(Fmt.compose(["plain"], [], [])), Fmt.asStr(Fmt.compose(["1"], [], []))] satisfies [OptionType<string>, OptionType<string>];
 	const args14: Argument[] = [Fmt.arg(args13[0], Option.Debug(Str.Debug).fmt), Fmt.arg(args13[1], Option.Debug(Str.Debug).fmt)] satisfies Argument[];
 	v7 = Fmt.compose([
 		"",
@@ -1231,7 +1231,7 @@ function escapes(): undefined {
 	print(v2);
 	let literal: ArrayIter<string> = Char.escapeDebug("a");
 	let v3!: Arguments;
-	const args5: [Option<string>, [number | bigint, Option<number | bigint>], ArrayIter<string>] = [
+	const args5: [OptionType<string>, [number | bigint, OptionType<number | bigint>], ArrayIter<string>] = [
 		Iter.next(literal),
 		IntegerCrossing.pair(Iter.sizeHint(literal), (crossed) => {
 			return IntegerCrossing.wideHybrid(crossed);
@@ -1241,11 +1241,11 @@ function escapes(): undefined {
 			});
 		}),
 		literal
-	] satisfies [Option<string>, [number | bigint, Option<number | bigint>], ArrayIter<string>];
+	] satisfies [OptionType<string>, [number | bigint, OptionType<number | bigint>], ArrayIter<string>];
 	const args6: Argument[] = [
 		Fmt.arg(args5[0], Option.Debug(Char.Debug).fmt),
 		Fmt.arg(args5[2], Char.DisplayEscapeDebug.fmt),
-		Fmt.arg(args5[1], Tuple.Debug<[number | bigint, Option<number | bigint>]>([Usize.Debug, Option.Debug(Usize.Debug)]).fmt)
+		Fmt.arg(args5[1], Tuple.Debug<[number | bigint, OptionType<number | bigint>]>([Usize.Debug, Option.Debug(Usize.Debug)]).fmt)
 	] satisfies Argument[];
 	v3 = Fmt.compose([
 		"",
@@ -1289,7 +1289,7 @@ function escapes(): undefined {
 	]);
 	print(v3);
 	let v4!: Arguments;
-	const args7: [Option<string>, ArrayIter<string>] = [Iter.next(literal), literal] satisfies [Option<string>, ArrayIter<string>];
+	const args7: [OptionType<string>, ArrayIter<string>] = [Iter.next(literal), literal] satisfies [OptionType<string>, ArrayIter<string>];
 	const args8: Argument[] = [Fmt.arg(args7[0], Option.Debug(Char.Debug).fmt), Fmt.arg(args7[1], Char.DisplayEscapeDebug.fmt)] satisfies Argument[];
 	v4 = Fmt.compose([
 		"",
@@ -1319,7 +1319,7 @@ function escapes(): undefined {
 	print(v4);
 	let escaped: ArrayIter<string> = Char.escapeDebug("\"");
 	let v5!: Arguments;
-	const args9: [Option<string>, [number | bigint, Option<number | bigint>], ArrayIter<string>] = [
+	const args9: [OptionType<string>, [number | bigint, OptionType<number | bigint>], ArrayIter<string>] = [
 		Iter.next(escaped),
 		IntegerCrossing.pair(Iter.sizeHint(escaped), (crossed4) => {
 			return IntegerCrossing.wideHybrid(crossed4);
@@ -1329,11 +1329,11 @@ function escapes(): undefined {
 			});
 		}),
 		escaped
-	] satisfies [Option<string>, [number | bigint, Option<number | bigint>], ArrayIter<string>];
+	] satisfies [OptionType<string>, [number | bigint, OptionType<number | bigint>], ArrayIter<string>];
 	const args10: Argument[] = [
 		Fmt.arg(args9[0], Option.Debug(Char.Debug).fmt),
 		Fmt.arg(args9[2], Char.DisplayEscapeDebug.fmt),
-		Fmt.arg(args9[1], Tuple.Debug<[number | bigint, Option<number | bigint>]>([Usize.Debug, Option.Debug(Usize.Debug)]).fmt)
+		Fmt.arg(args9[1], Tuple.Debug<[number | bigint, OptionType<number | bigint>]>([Usize.Debug, Option.Debug(Usize.Debug)]).fmt)
 	] satisfies Argument[];
 	v5 = Fmt.compose([
 		"",
@@ -1378,11 +1378,11 @@ function escapes(): undefined {
 	print(v5);
 	const copy: ArrayIter<string> = Iter.cloneArray<string>().clone(escaped);
 	let v6!: Arguments;
-	const args11: [Option<string>, ArrayIter<string>, ArrayIter<string>] = [
+	const args11: [OptionType<string>, ArrayIter<string>, ArrayIter<string>] = [
 		Iter.next(escaped),
 		escaped,
 		copy
-	] satisfies [Option<string>, ArrayIter<string>, ArrayIter<string>];
+	] satisfies [OptionType<string>, ArrayIter<string>, ArrayIter<string>];
 	const args12: Argument[] = [
 		Fmt.arg(args11[0], Option.Debug(Char.Debug).fmt),
 		Fmt.arg(args11[1], Char.DisplayEscapeDebug.fmt),
@@ -1431,14 +1431,14 @@ function escapes(): undefined {
 	print(v6);
 	let text: FlatMapIter<string, Iterable<string>, string> = Str.escapeDebug("a\"b\n");
 	let v7!: Arguments;
-	const args13: [[number | bigint, Option<number | bigint>], FlatMapIter<string, Iterable<string>, string>] = [IntegerCrossing.pair(Iter.sizeHint(text), (crossed7) => {
+	const args13: [[number | bigint, OptionType<number | bigint>], FlatMapIter<string, Iterable<string>, string>] = [IntegerCrossing.pair(Iter.sizeHint(text), (crossed7) => {
 		return IntegerCrossing.wideHybrid(crossed7);
 	}, (crossed8) => {
 		return Option.map(crossed8, (crossed9) => {
 			return IntegerCrossing.wideHybrid(crossed9);
 		});
-	}), text] satisfies [[number | bigint, Option<number | bigint>], FlatMapIter<string, Iterable<string>, string>];
-	const args14: Argument[] = [Fmt.arg(args13[1], Str.DisplayTextEscape.fmt), Fmt.arg(args13[0], Tuple.Debug<[number | bigint, Option<number | bigint>]>([Usize.Debug, Option.Debug(Usize.Debug)]).fmt)] satisfies Argument[];
+	}), text] satisfies [[number | bigint, OptionType<number | bigint>], FlatMapIter<string, Iterable<string>, string>];
+	const args14: Argument[] = [Fmt.arg(args13[1], Str.DisplayTextEscape.fmt), Fmt.arg(args13[0], Tuple.Debug<[number | bigint, OptionType<number | bigint>]>([Usize.Debug, Option.Debug(Usize.Debug)]).fmt)] satisfies Argument[];
 	v7 = Fmt.compose([
 		"",
 		" ",
@@ -1468,14 +1468,14 @@ function escapes(): undefined {
 	Iter.next(text);
 	Iter.next(text);
 	let v8!: Arguments;
-	const args15: [[number | bigint, Option<number | bigint>], FlatMapIter<string, Iterable<string>, string>] = [IntegerCrossing.pair(Iter.sizeHint(text), (crossed10) => {
+	const args15: [[number | bigint, OptionType<number | bigint>], FlatMapIter<string, Iterable<string>, string>] = [IntegerCrossing.pair(Iter.sizeHint(text), (crossed10) => {
 		return IntegerCrossing.wideHybrid(crossed10);
 	}, (crossed11) => {
 		return Option.map(crossed11, (crossed12) => {
 			return IntegerCrossing.wideHybrid(crossed12);
 		});
-	}), text] satisfies [[number | bigint, Option<number | bigint>], FlatMapIter<string, Iterable<string>, string>];
-	const args16: Argument[] = [Fmt.arg(args15[1], Str.DisplayTextEscape.fmt), Fmt.arg(args15[0], Tuple.Debug<[number | bigint, Option<number | bigint>]>([Usize.Debug, Option.Debug(Usize.Debug)]).fmt)] satisfies Argument[];
+	}), text] satisfies [[number | bigint, OptionType<number | bigint>], FlatMapIter<string, Iterable<string>, string>];
+	const args16: Argument[] = [Fmt.arg(args15[1], Str.DisplayTextEscape.fmt), Fmt.arg(args15[0], Tuple.Debug<[number | bigint, OptionType<number | bigint>]>([Usize.Debug, Option.Debug(Usize.Debug)]).fmt)] satisfies Argument[];
 	v8 = Fmt.compose([
 		"[",
 		"] ",
@@ -1504,7 +1504,7 @@ function escapes(): undefined {
 	print(v8);
 	const rest: FlatMapIter<string, Iterable<string>, string> = Str.cloneTextEscape().clone(text);
 	let v9!: Arguments;
-	const args17: [RustString, [number | bigint, Option<number | bigint>], FlatMapIter<string, Iterable<string>, string>, FlatMapIter<string, Iterable<string>, string>] = [
+	const args17: [RustStringType, [number | bigint, OptionType<number | bigint>], FlatMapIter<string, Iterable<string>, string>, FlatMapIter<string, Iterable<string>, string>] = [
 		RustString.collectChars(text),
 		IntegerCrossing.pair(Iter.sizeHint(rest), (crossed13) => {
 			return IntegerCrossing.wideHybrid(crossed13);
@@ -1515,11 +1515,11 @@ function escapes(): undefined {
 		}),
 		Str.escapeDebug("x	y"),
 		rest
-	] satisfies [RustString, [number | bigint, Option<number | bigint>], FlatMapIter<string, Iterable<string>, string>, FlatMapIter<string, Iterable<string>, string>];
+	] satisfies [RustStringType, [number | bigint, OptionType<number | bigint>], FlatMapIter<string, Iterable<string>, string>, FlatMapIter<string, Iterable<string>, string>];
 	const args18: Argument[] = [
 		Fmt.arg(args17[0], RustString.Debug.fmt),
 		Fmt.arg(args17[3], Str.DisplayTextEscape.fmt),
-		Fmt.arg(args17[1], Tuple.Debug<[number | bigint, Option<number | bigint>]>([Usize.Debug, Option.Debug(Usize.Debug)]).fmt),
+		Fmt.arg(args17[1], Tuple.Debug<[number | bigint, OptionType<number | bigint>]>([Usize.Debug, Option.Debug(Usize.Debug)]).fmt),
 		Fmt.arg(args17[2], Str.DisplayTextEscape.fmt)
 	] satisfies Argument[];
 	v9 = Fmt.compose([
@@ -1733,11 +1733,11 @@ function enums(): undefined {
 }
 export function main(): undefined {
 	floats();
-	let error!: FmtError;
-	let patternValue: Result<undefined, FmtError> = formatterState();
+	let error!: FmtErrorType;
+	let patternValue: ResultType<undefined, FmtErrorType> = formatterState();
 	if (true && !patternValue.ok && (error = patternValue.error, true)) {
 		let v!: Arguments;
-		const args: [FmtError] = [error] satisfies [FmtError];
+		const args: [FmtErrorType] = [error] satisfies [FmtErrorType];
 		const args2: Argument[] = [Fmt.arg(args[0], FmtError.Display.fmt)] satisfies Argument[];
 		v = Fmt.compose(["unexpected ", "\n"], args2, [{
 			arg: 0,
@@ -1756,44 +1756,44 @@ export function main(): undefined {
 	enums();
 	return;
 }
-export const impl0 = { fmt: (arg0: Flags, arg1: Formatter) => {
+export const impl0 = { fmt: (arg0: Flags, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt(arg0, arg1);
 } };
-export const impl1 = { fmt: (arg0: Letters, arg1: Formatter) => {
+export const impl1 = { fmt: (arg0: Letters, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt2(arg0, arg1);
 } };
-export const impl2 = { fmt: (arg0: Number_, arg1: Formatter) => {
+export const impl2 = { fmt: (arg0: Number_, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt3(arg0, arg1);
 } };
-export const impl4 = { clone: (arg0: Pair, _at?: Location) => {
+export const impl4 = { clone: (arg0: Pair, _at?: LocationType): Pair => {
 	return clone(arg0);
 } };
 export const impl5 = { clone: (value: Pair): Pair => {
 	return value;
 } };
-export const impl6 = { fmt: (arg0: Pair, arg1: Formatter) => {
+export const impl6 = { fmt: (arg0: Pair, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt4(arg0, arg1);
 } };
-export const impl8 = { clone: (arg0: Weekday, _at?: Location) => {
+export const impl8 = { clone: (arg0: Weekday, _at?: LocationType): Weekday => {
 	return clone2(arg0);
 } };
 export const impl9 = { clone: (value: Weekday): Weekday => {
 	return value;
 } };
-export const impl10 = { fmt: (arg0: Weekday, arg1: Formatter) => {
+export const impl10 = { fmt: (arg0: Weekday, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt5(arg0, arg1);
 } };
-export const impl12 = { clone: (arg0: Named, _at?: Location) => {
+export const impl12 = { clone: (arg0: Named, _at?: LocationType): Named => {
 	return clone3(arg0);
 } };
 export const impl13 = { clone: (value: Named): Named => {
 	return value;
 } };
-export const impl14 = { fmt: (arg0: Named, arg1: Formatter) => {
+export const impl14 = { fmt: (arg0: Named, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt6(arg0, arg1);
 } };
 const pointed$[crate]_108720: {
-	"call"(arg0: number, caller0?: Location, traitCaller?: Location): boolean;
+	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): boolean;
 }["call"] = (argument0_: number): boolean => {
 	return F64.isNan(argument0_);
 };

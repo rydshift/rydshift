@@ -3,7 +3,7 @@ source: tooling/cli/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
 import { U8, Usize, IntegerCrossing, Char, Str, RustString, Fmt, Formatter, Dyn, print, Island, Vec, Mem, Cmp, some, Option, Result, Tuple, ref, RefRecord, Ordering, FmtError, Discriminant, HashMap, Iter, Location, RandomState } from "@rydshift/mirror";
-import type { Arguments, Argument, Ref, OrderingType, SliceMut, ToLowercase, ToUppercase } from "@rydshift/mirror";
+import type { OptionType, ResultType, Arguments, Argument, Ref, FormatterType, OrderingType, SliceMut, FmtErrorType, HashMapType, RustStringType, RandomStateType, ToLowercaseType, ToUppercaseType, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/testground/src/programs_text.rs", 23, 33);
 const panicSite1 = Location.at("tooling/testground/src/programs_text.rs", 24, 38);
 const panicSite2 = Location.at("tooling/testground/src/programs_text.rs", 29, 17);
@@ -36,7 +36,7 @@ type TextStats = {
 	digits: number | bigint;
 	whitespace: number | bigint;
 	punctuation: number | bigint;
-	frequencies: HashMap<RustString, number | bigint, RandomState>;
+	frequencies: HashMapType<RustStringType, number | bigint, RandomStateType>;
 };
 const TextStats = {
 	analyze: function(text: string): TextStats {
@@ -67,7 +67,7 @@ const TextStats = {
 		}
 		loop2: for (const item2 of Str.splitWhitespace(text)) {
 			const rawWord: string = item2;
-			const word: RustString = RustString.collectChars(Iter.flatMap<string, ToLowercase, string>(Str.chars(Str.trimMatches(rawWord, (ch2: string): boolean => {
+			const word: RustStringType = RustString.collectChars(Iter.flatMap<string, ToLowercaseType, string>(Str.chars(Str.trimMatches(rawWord, (ch2: string): boolean => {
 				return !Char.isAlphanumeric(ch2);
 			})), pointed$[crate]_233957, "keeps"));
 			if (!RustString.isEmpty(word)) {
@@ -79,8 +79,8 @@ const TextStats = {
 		return stats;
 	},
 	sortedWords: function(self: TextStats): [string, number | bigint][] {
-		let words: [string, number | bigint][] = Iter.collectVec(Iter.map(HashMap.iter(self.frequencies), (parameter: [RustString, number | bigint]): [string, number | bigint] => {
-			let word!: RustString;
+		let words: [string, number | bigint][] = Iter.collectVec(Iter.map(HashMap.iter(self.frequencies), (parameter: [RustStringType, number | bigint]): [string, number | bigint] => {
+			let word!: RustStringType;
 			let count!: number | bigint;
 			const patternValue = parameter;
 			true && (word = patternValue[0], true) && (count = patternValue[1], true);
@@ -125,7 +125,7 @@ const TextStats = {
 		return words;
 	}
 };
-export function fmt(self: TextStats, f: Formatter): Result<undefined, FmtError> {
+export function fmt(self: TextStats, f: FormatterType): ResultType<undefined, FmtErrorType> {
 	const names: string[] = [
 		"lines",
 		"words",
@@ -327,7 +327,7 @@ export function default_(): TextStats {
 		digits: Usize.Default.default(),
 		whitespace: Usize.Default.default(),
 		punctuation: Usize.Default.default(),
-		frequencies: HashMap.Default<RustString, number | bigint, RandomState>(RandomState.Default, RustString.Hash, {
+		frequencies: HashMap.Default<RustStringType, number | bigint, RandomStateType>(RandomState.Default, RustString.Hash, {
 			...RustString.PartialEq,
 			isEq: true
 		}, RandomState.BuildHasher, {
@@ -344,15 +344,15 @@ export function default_(): TextStats {
 			name: "(alloc::string::String, usize)",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-		}, HashMap.WIDE).default() satisfies HashMap<RustString, number | bigint, RandomState>
+		}, HashMap.WIDE).default() satisfies HashMapType<RustStringType, number | bigint, RandomStateType>
 	} satisfies TextStats;
 }
-function lineSummary(text: string): [number | bigint, RustString, number | bigint][] {
+function lineSummary(text: string): [number | bigint, RustStringType, number | bigint][] {
 	return Iter.collectVec(Iter.filterMap(IntegerCrossing.iterator(Iter.enumerate(Str.lines(text)), (crossed) => {
 		return IntegerCrossing.pair(crossed, (crossed2) => {
 			return IntegerCrossing.wideHybrid(crossed2);
 		}, IntegerCrossing.same);
-	}), (parameter: [number | bigint, string]): Option<[number | bigint, RustString, number | bigint]> => {
+	}), (parameter: [number | bigint, string]): OptionType<[number | bigint, RustStringType, number | bigint]> => {
 		let index!: number | bigint;
 		let line!: string;
 		const patternValue = parameter;
@@ -360,12 +360,12 @@ function lineSummary(text: string): [number | bigint, RustString, number | bigin
 		const trimmed: string = Str.trim(line);
 		const s: boolean = !Str.isEmpty(trimmed);
 		const trimmed2: string = trimmed;
-		return Option.boolThen(s, (): [number | bigint, RustString, number | bigint] => {
+		return Option.boolThen(s, (): [number | bigint, RustStringType, number | bigint] => {
 			return [
 				Usize.add(index, 1, panicSite8),
 				RustString.from(trimmed2),
 				IntegerCrossing.wideHybrid(Iter.count(Str.splitWhitespace(trimmed2), void 0, panicSite9))
-			] satisfies [number | bigint, RustString, number | bigint];
+			] satisfies [number | bigint, RustStringType, number | bigint];
 		});
 	}), void 0, {
 		size: 40,
@@ -383,7 +383,7 @@ function lineSummary(text: string): [number | bigint, RustString, number | bigin
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 }
-function renderReport(stats: TextStats): RustString {
+function renderReport(stats: TextStats): RustStringType {
 	const rows: [string, number | bigint][] = TextStats.sortedWords(stats);
 	const wordWidth: number | bigint = Usize.max(Option.unwrapOr(Iter.max(Iter.map(Vec.iter(rows), (parameter: [string, number | bigint]): number | bigint => {
 		let word!: string;
@@ -391,10 +391,10 @@ function renderReport(stats: TextStats): RustString {
 		true && (word = patternValue[0], true) && true;
 		return IntegerCrossing.wideHybrid(Iter.count(Str.chars(word), void 0, panicSite10));
 	}), Usize.Ord, Usize.PartialOrd), 4), 4);
-	let output: RustString = RustString.new();
-	const s: Ref<RustString> = ref(() => {
+	let output: RustStringType = RustString.new();
+	const s: Ref<RustStringType> = ref(() => {
 		return output;
-	}, (value: RustString) => {
+	}, (value: RustStringType) => {
 		output = value;
 	});
 	let v!: Arguments;
@@ -434,9 +434,9 @@ function renderReport(stats: TextStats): RustString {
 		debugHex: null
 	}]);
 	Result.unwrap(RustString.writeString(s, v), FmtError.Debug, panicSite12);
-	const s2: Ref<RustString> = ref(() => {
+	const s2: Ref<RustStringType> = ref(() => {
 		return output;
-	}, (value2: RustString) => {
+	}, (value2: RustStringType) => {
 		output = value2;
 	});
 	let v2!: Arguments;
@@ -482,9 +482,9 @@ function renderReport(stats: TextStats): RustString {
 		let count!: number | bigint;
 		const patternValue2 = item2;
 		true && (word2 = patternValue2[0], true) && (count = patternValue2[1], true);
-		const s3: Ref<RustString> = ref(() => {
+		const s3: Ref<RustStringType> = ref(() => {
 			return output;
-		}, (value3: RustString) => {
+		}, (value3: RustStringType) => {
 			output = value3;
 		});
 		let v3!: Arguments;
@@ -525,9 +525,9 @@ function renderReport(stats: TextStats): RustString {
 		}]);
 		Result.unwrap(RustString.writeString(s3, v3), FmtError.Debug, panicSite16);
 	}
-	const s4: Ref<RustString> = ref(() => {
+	const s4: Ref<RustStringType> = ref(() => {
 		return output;
-	}, (value4: RustString) => {
+	}, (value4: RustStringType) => {
 		output = value4;
 	});
 	let v4!: Arguments;
@@ -598,19 +598,19 @@ function renderReport(stats: TextStats): RustString {
 	Result.unwrap(RustString.writeString(s4, v4), FmtError.Debug, panicSite17);
 	return output;
 }
-function initials(name: string): RustString {
-	return RustString.collectChars(Iter.flatMap<string, ToUppercase, string>(Iter.filterMap(Iter.filter(Str.split(name, [
+function initials(name: string): RustStringType {
+	return RustString.collectChars(Iter.flatMap<string, ToUppercaseType, string>(Iter.filterMap(Iter.filter(Str.split(name, [
 		"-",
 		" ",
 		"	"
 	] satisfies string[], "array"), (part: string): boolean => {
 		return !Str.isEmpty(part);
-	}), (part2: string): Option<string> => {
+	}), (part2: string): OptionType<string> => {
 		return Iter.next(Str.chars(part2));
 	}), pointed$[crate]_234337, "keeps"));
 }
-function concordance(text: string): [RustString, (number | bigint)[]][] {
-	let positions: HashMap<RustString, (number | bigint)[], RandomState> = HashMap.new(RustString.Hash, {
+function concordance(text: string): [RustStringType, (number | bigint)[]][] {
+	let positions: HashMapType<RustStringType, (number | bigint)[], RandomStateType> = HashMap.new(RustString.Hash, {
 		...RustString.PartialEq,
 		isEq: true
 	}, {
@@ -627,7 +627,7 @@ function concordance(text: string): [RustString, (number | bigint)[]][] {
 		name: "(alloc::string::String, alloc::vec::Vec<usize>)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	}, HashMap.WIDE) satisfies HashMap<RustString, (number | bigint)[], RandomState>;
+	}, HashMap.WIDE) satisfies HashMapType<RustStringType, (number | bigint)[], RandomStateType>;
 	loop: for (const item of IntegerCrossing.iterator(Iter.enumerate(Str.lines(text)), (crossed) => {
 		return IntegerCrossing.pair(crossed, (crossed2) => {
 			return IntegerCrossing.wideHybrid(crossed2);
@@ -640,7 +640,7 @@ function concordance(text: string): [RustString, (number | bigint)[]][] {
 		true && (lineNumber = patternValue[0], true) && (line = patternValue[1], true);
 		loop2: for (const item3 of Str.splitWhitespace(line)) {
 			const rawWord: string = item3;
-			const word: RustString = RustString.collectChars(Iter.flatMap<string, ToLowercase, string>(Str.chars(Str.trimMatches(rawWord, (ch: string): boolean => {
+			const word: RustStringType = RustString.collectChars(Iter.flatMap<string, ToLowercaseType, string>(Str.chars(Str.trimMatches(rawWord, (ch: string): boolean => {
 				return !Char.isAlphanumeric(ch);
 			})), pointed$[crate]_234378, "keeps"));
 			if (!RustString.isEmpty(word)) {
@@ -668,7 +668,7 @@ function concordance(text: string): [RustString, (number | bigint)[]][] {
 			}
 		}
 	}
-	let rows: [RustString, (number | bigint)[]][] = Iter.collectVec(HashMap.intoIter(positions), void 0, {
+	let rows: [RustStringType, (number | bigint)[]][] = Iter.collectVec(HashMap.intoIter(positions), void 0, {
 		size: 48,
 		align: 8,
 		niche: {
@@ -683,7 +683,7 @@ function concordance(text: string): [RustString, (number | bigint)[]][] {
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
-	Vec.sortBy(rows, (left: [RustString, (number | bigint)[]], right: [RustString, (number | bigint)[]]): OrderingType => {
+	Vec.sortBy(rows, (left: [RustStringType, (number | bigint)[]], right: [RustStringType, (number | bigint)[]]): OrderingType => {
 		return RustString.Ord.cmp(left[0], right[0]);
 	}, {
 		size: 48,
@@ -702,8 +702,8 @@ function concordance(text: string): [RustString, (number | bigint)[]][] {
 	});
 	return rows;
 }
-function wrapWords(text: string, width: number | bigint): RustString[] {
-	let lines: RustString[] = Vec.made(Vec.new(), {
+function wrapWords(text: string, width: number | bigint): RustStringType[] {
+	let lines: RustStringType[] = Vec.made(Vec.new(), {
 		size: 24,
 		align: 8,
 		niche: {
@@ -717,29 +717,29 @@ function wrapWords(text: string, width: number | bigint): RustString[] {
 		name: "alloc::string::String",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	}) satisfies RustString[];
-	let current: RustString = RustString.new();
+	}) satisfies RustStringType[];
+	let current: RustStringType = RustString.new();
 	loop: for (const item of Str.splitWhitespace(text)) {
 		const word: string = item;
 		const separator: number | bigint = Usize.cast(!RustString.isEmpty(current), "bool");
 		if (!RustString.isEmpty(current) && Usize.add(Usize.add(IntegerCrossing.wideHybrid(Iter.count(Str.chars(current.text), void 0, panicSite20)), separator, panicSite21), IntegerCrossing.wideHybrid(Iter.count(Str.chars(word), void 0, panicSite22)), panicSite21) > width) {
 			Vec.push(lines, Mem.replace(ref(() => {
 				return current;
-			}, (value: RustString) => {
+			}, (value: RustStringType) => {
 				current = value;
 			}), RustString.new()));
 		}
 		if (!RustString.isEmpty(current)) {
-			const string_: Ref<RustString> = ref(() => {
+			const string_: Ref<RustStringType> = ref(() => {
 				return current;
-			}, (value2: RustString) => {
+			}, (value2: RustStringType) => {
 				current = value2;
 			});
 			string_.v = RustString.push(string_.v, " ");
 		}
-		const string_2: Ref<RustString> = ref(() => {
+		const string_2: Ref<RustStringType> = ref(() => {
 			return current;
-		}, (value3: RustString) => {
+		}, (value3: RustStringType) => {
 			current = value3;
 		});
 		string_2.v = RustString.pushStr(string_2.v, word);
@@ -916,18 +916,18 @@ function statistics(): undefined {
 	]);
 	print(v2);
 	loop: for (const item of lineSummary(text)) {
-		const item2: [number | bigint, RustString, number | bigint] = item;
+		const item2: [number | bigint, RustStringType, number | bigint] = item;
 		let number_!: number | bigint;
-		let line!: RustString;
+		let line!: RustStringType;
 		let words!: number | bigint;
 		const patternValue = item2;
 		true && (number_ = patternValue[0], true) && (line = patternValue[1], true) && (words = patternValue[2], true);
 		let v3!: Arguments;
-		const args5: [number | bigint, RustString, number | bigint] = [
+		const args5: [number | bigint, RustStringType, number | bigint] = [
 			number_,
 			line,
 			words
-		] satisfies [number | bigint, RustString, number | bigint];
+		] satisfies [number | bigint, RustStringType, number | bigint];
 		const args6: Argument[] = [
 			Fmt.arg(args5[0], Usize.Display.fmt),
 			Fmt.arg(args5[1], RustString.Display.fmt),
@@ -976,7 +976,7 @@ function statistics(): undefined {
 		print(v3);
 	}
 	let v4!: Arguments;
-	const args7: [RustString] = [renderReport(stats)] satisfies [RustString];
+	const args7: [RustStringType] = [renderReport(stats)] satisfies [RustStringType];
 	const args8: Argument[] = [Fmt.arg(args7[0], RustString.Display.fmt)] satisfies Argument[];
 	v4 = Fmt.compose(["frequencies\n", "\n"], args8, [{
 		arg: 0,
@@ -998,7 +998,7 @@ function statistics(): undefined {
 	] satisfies string[]) {
 		const sample: string = item3;
 		let v5!: Arguments;
-		const args9: [RustString, string] = [initials(sample), sample] satisfies [RustString, string];
+		const args9: [RustStringType, string] = [initials(sample), sample] satisfies [RustStringType, string];
 		const args10: Argument[] = [Fmt.arg(args9[1], Str.Debug.fmt), Fmt.arg(args9[0], RustString.Debug.fmt)] satisfies Argument[];
 		v5 = Fmt.compose([
 			"initials ",
@@ -1125,7 +1125,7 @@ function statistics(): undefined {
 		debugHex: null
 	}]);
 	print(v7);
-	const repeated: [RustString, (number | bigint)[]][] = Iter.collectVec(Iter.filter(Vec.intoIter<[RustString, (number | bigint)[]]>(concordance(text)), (parameter: [RustString, (number | bigint)[]]): boolean => {
+	const repeated: [RustStringType, (number | bigint)[]][] = Iter.collectVec(Iter.filter(Vec.intoIter<[RustStringType, (number | bigint)[]]>(concordance(text)), (parameter: [RustStringType, (number | bigint)[]]): boolean => {
 		let lines!: (number | bigint)[];
 		const patternValue2 = parameter;
 		true && true && (lines = patternValue2[1], true);
@@ -1146,8 +1146,8 @@ function statistics(): undefined {
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v8!: Arguments;
-	const args15: [[RustString, (number | bigint)[]][]] = [repeated] satisfies [[RustString, (number | bigint)[]][]];
-	const args16: Argument[] = [Fmt.arg(args15[0], Vec.Debug(Tuple.Debug<[RustString, (number | bigint)[]]>([RustString.Debug, Vec.Debug(Usize.Debug)])).fmt)] satisfies Argument[];
+	const args15: [[RustStringType, (number | bigint)[]][]] = [repeated] satisfies [[RustStringType, (number | bigint)[]][]];
+	const args16: Argument[] = [Fmt.arg(args15[0], Vec.Debug(Tuple.Debug<[RustStringType, (number | bigint)[]]>([RustString.Debug, Vec.Debug(Usize.Debug)])).fmt)] satisfies Argument[];
 	v8 = Fmt.compose(["repeated concordance ", "\n"], args16, [{
 		arg: 0,
 		fill: " ",
@@ -1161,7 +1161,7 @@ function statistics(): undefined {
 	}]);
 	print(v8);
 	let v9!: Arguments;
-	const args17: [RustString[]] = [wrapWords("Unicode-aware wrapping counts characters, not UTF-8 bytes.", 18)] satisfies [RustString[]];
+	const args17: [RustStringType[]] = [wrapWords("Unicode-aware wrapping counts characters, not UTF-8 bytes.", 18)] satisfies [RustStringType[]];
 	const args18: Argument[] = [Fmt.arg(args17[0], Vec.Debug(RustString.Debug).fmt)] satisfies Argument[];
 	v9 = Fmt.compose(["wrapped ", "\n"], args18, [{
 		arg: 0,
@@ -1196,32 +1196,32 @@ export function main(): undefined {
 	statistics();
 	return;
 }
-export const impl0 = { fmt: (arg0: TextStats, arg1: Formatter) => {
+export const impl0 = { fmt: (arg0: TextStats, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt(arg0, arg1);
 } };
-export const impl1 = { default: () => {
+export const impl1 = { default: (): TextStats => {
 	return default_();
 } };
 const pointed$[crate]_233957: {
-	"call"(arg0: string, caller0?: Location, traitCaller?: Location): ToLowercase;
-}["call"] = (argument0_: string): ToLowercase => {
+	"call"(arg0: string, caller0?: LocationType, traitCaller?: LocationType): ToLowercaseType;
+}["call"] = (argument0_: string): ToLowercaseType => {
 	return Char.toLowercase(argument0_);
 };
 Island.registerValue("[crate]:233957", pointed$[crate]_233957);
 const pointed$[crate]_234337: {
-	"call"(arg0: string, caller0?: Location, traitCaller?: Location): ToUppercase;
-}["call"] = (argument0_: string): ToUppercase => {
+	"call"(arg0: string, caller0?: LocationType, traitCaller?: LocationType): ToUppercaseType;
+}["call"] = (argument0_: string): ToUppercaseType => {
 	return Char.toUppercase(argument0_);
 };
 Island.registerValue("[crate]:234337", pointed$[crate]_234337);
 const pointed$[crate]_234378: {
-	"call"(arg0: string, caller0?: Location, traitCaller?: Location): ToLowercase;
-}["call"] = (argument0_: string): ToLowercase => {
+	"call"(arg0: string, caller0?: LocationType, traitCaller?: LocationType): ToLowercaseType;
+}["call"] = (argument0_: string): ToLowercaseType => {
 	return Char.toLowercase(argument0_);
 };
 Island.registerValue("[crate]:234378", pointed$[crate]_234378);
 const pointed$[crate]_234865: {
-	"call"(arg0: string, caller0?: Location, traitCaller?: Location): string;
+	"call"(arg0: string, caller0?: LocationType, traitCaller?: LocationType): string;
 }["call"] = (argument0_: string): string => {
 	return Str.trim(argument0_);
 };

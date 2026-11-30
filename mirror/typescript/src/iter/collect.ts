@@ -14,9 +14,9 @@ import type { Default, Hash, Ord, PartialEq, PartialOrd } from "../lang/traits.t
 import type { SortLayout } from "../slice/sort/layout.ts";
 import type { RustLayout } from "../slice/sort/rust-layout.ts";
 import type { Cow } from "../borrow/cow.ts";
-import type { Option } from "../option/index.ts";
+import type { Option } from "../option/option.ts";
 import { some, unwrapSome } from "../option/option.ts";
-import type { Result } from "../result/index.ts";
+import type { Result } from "../result/result.ts";
 import { ArrayIter, Iter, isPresent, owning } from "./iter.ts";
 import { type Buffer, capacityOverflow, full, inPlaceCap, made, minimumNonZeroCap, reserved } from "../vec/capacity.ts";
 import { fold, forEach } from "./consumers.ts";

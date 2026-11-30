@@ -3,7 +3,7 @@ source: tooling/cli/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
 import { I8, I16, I32, U8, U16, U64, Usize, IntegerCrossing, Bool, Atomic, AtomicOrdering, Str, RustString, Fmt, Dyn, Closure, print, Thread, Island, Vec, some, panicArguments, panicLiteral, unwinding, Option, Result, Tuple, fieldRef, deref, Mutex, MutexGuard, RwLock, RwLockReadGuard, RwLockWriteGuard, PoisonError, TryLockError, Never, Discriminant, AssertUnwindSafe, Unwind, Location, Future, Waker, Context, Poll } from "@rydshift/mirror";
-import type { Arguments, Argument, Ref, Formatter, FmtError, AtomicType, AtomicOrderingType, Remade } from "@rydshift/mirror";
+import type { DynType, OptionType, ResultType, Arguments, Argument, Ref, MutexType, MutexGuardType, RwLockType, RwLockReadGuardType, RwLockWriteGuardType, PoisonErrorType, TryLockErrorType, FormatterType, FmtErrorType, RustStringType, AssertUnwindSafeType, FutureType, ContextType, PollType, AtomicType, AtomicOrderingType, Remade, LocationType } from "@rydshift/mirror";
 import { Loud, impl0 as impl0_2, drop as drop_5 } from "./kit.ts";
 const panicSite0 = Location.at("tooling/testground/src/sync_state.rs", 39, 5);
 const stdSite0 = Location.librarySite("library/core/src/ops/function.rs", 79, 5);
@@ -36,7 +36,7 @@ const panicSite24 = Location.at("tooling/testground/src/sync_state.rs", 360, 5);
 function dropGlue0(value: Loud): void {
 	drop_5(value);
 }
-function dropGlue1(value: Result<never, Dyn<{
+function dropGlue1(value: ResultType<never, DynType<{
 	readonly typeId: string;
 } & {
 	readonly Any: {
@@ -51,43 +51,43 @@ function dropGlue1(value: Result<never, Dyn<{
 		Dyn.drop(value.error);
 	}
 }
-function dropGlue2(value: PoisonError<MutexGuard<number>>): void {
+function dropGlue2(value: PoisonErrorType<MutexGuardType<number>>): void {
 	MutexGuard.drop(PoisonError.intoInner(value));
 }
-function dropGlue3(value: TryLockError<MutexGuard<number>>): void {
+function dropGlue3(value: TryLockErrorType<MutexGuardType<number>>): void {
 	if (value.tag === "Poisoned") {
 		dropGlue2(value[0]);
 	}
 }
-function dropGlue4(value: PoisonError<RwLockWriteGuard<number>>): void {
+function dropGlue4(value: PoisonErrorType<RwLockWriteGuardType<number>>): void {
 	RwLockWriteGuard.drop(PoisonError.intoInner(value));
 }
-function dropGlue6(value: PoisonError<MutexGuard<PanickyDebug>>): void {
+function dropGlue6(value: PoisonErrorType<MutexGuardType<PanickyDebug>>): void {
 	MutexGuard.drop(PoisonError.intoInner(value));
 }
-function dropGlue5(value: Result<MutexGuard<PanickyDebug>, PoisonError<MutexGuard<PanickyDebug>>>): void {
+function dropGlue5(value: ResultType<MutexGuardType<PanickyDebug>, PoisonErrorType<MutexGuardType<PanickyDebug>>>): void {
 	if (value.ok) {
 		MutexGuard.drop(value.value);
 	} else {
 		dropGlue6(value.error);
 	}
 }
-function dropGlue7(value: PoisonError<MutexGuard<number[]>>): void {
+function dropGlue7(value: PoisonErrorType<MutexGuardType<number[]>>): void {
 	MutexGuard.drop(PoisonError.intoInner(value));
 }
-function dropGlue8(value: TryLockError<MutexGuard<number[]>>): void {
+function dropGlue8(value: TryLockErrorType<MutexGuardType<number[]>>): void {
 	if (value.tag === "Poisoned") {
 		dropGlue7(value[0]);
 	}
 }
-function dropGlue9(value: Result<MutexGuard<number[]>, TryLockError<MutexGuard<number[]>>>): void {
+function dropGlue9(value: ResultType<MutexGuardType<number[]>, TryLockErrorType<MutexGuardType<number[]>>>): void {
 	if (value.ok) {
 		MutexGuard.drop(value.value);
 	} else {
 		dropGlue8(value.error);
 	}
 }
-function dropGlue10(value: PoisonError<RwLockReadGuard<number>>): void {
+function dropGlue10(value: PoisonErrorType<RwLockReadGuardType<number>>): void {
 	RwLockReadGuard.drop(PoisonError.intoInner(value));
 }
 function dropGlue11(value: Witness): void {
@@ -139,7 +139,7 @@ function needsRefUnwindSafe<Value>(value: Value, drop0?: (value: Value) => void)
 function callDeref<
 	Wrapped,
 	Callable extends {
-		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]
 >(wrapped: Wrapped, input: number, dictionary2: {
 	"deref"(value: Wrapped): Callable;
@@ -151,7 +151,7 @@ function callDeref<
 function callDerefMut<
 	Wrapped,
 	Callable extends {
-		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]
 >(wrapped: Wrapped | Ref<Wrapped>, input: number, dictionary2: {
 	"derefMut"(value: Wrapped | Ref<Wrapped>): Callable | Ref<Callable>;
@@ -170,7 +170,7 @@ function plusFive(input: number): number {
 }
 function unwindSafety(): undefined {
 	let place: number = 1;
-	const outcome: Result<never, Dyn<{
+	const outcome: ResultType<never, DynType<{
 		readonly typeId: string;
 	} & {
 		readonly Any: {
@@ -250,14 +250,14 @@ function unwindSafety(): undefined {
 			}]);
 			print(v);
 			let held: number = 2;
-			const wrapped: AssertUnwindSafe<{
-				"call"(caller0?: Location, traitCaller?: Location): number;
+			const wrapped: AssertUnwindSafeType<{
+				"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 			}["call"]> = AssertUnwindSafe.new((): number => {
 				held = U8.add(held, 3, panicSite5);
 				return held;
 			});
 			let v2!: Arguments;
-			const operand: Result<number, Dyn<{
+			const operand: ResultType<number, DynType<{
 				readonly typeId: string;
 			} & {
 				readonly Any: {
@@ -301,7 +301,7 @@ function unwindSafety(): undefined {
 					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 				}
 			});
-			let v3!: Option<number>;
+			let v3!: OptionType<number>;
 			{
 				let unwound = false;
 				try {
@@ -322,8 +322,8 @@ function unwindSafety(): undefined {
 					}
 				}
 			}
-			const s: Option<number> = v3;
-			const operand2: Result<number, Dyn<{
+			const s: OptionType<number> = v3;
+			const operand2: ResultType<number, DynType<{
 				readonly typeId: string;
 			} & {
 				readonly Any: {
@@ -369,7 +369,7 @@ function unwindSafety(): undefined {
 					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 				}
 			});
-			let v4!: Option<number>;
+			let v4!: OptionType<number>;
 			{
 				let unwound2 = false;
 				try {
@@ -390,11 +390,11 @@ function unwindSafety(): undefined {
 					}
 				}
 			}
-			const args3: [Option<number>, Option<number>, number] = [
+			const args3: [OptionType<number>, OptionType<number>, number] = [
 				s,
 				v4,
 				held
-			] satisfies [Option<number>, Option<number>, number];
+			] satisfies [OptionType<number>, OptionType<number>, number];
 			const args4: Argument[] = [
 				Fmt.arg(args3[0], Option.Debug(U8.Debug).fmt),
 				Fmt.arg(args3[2], U8.Display.fmt),
@@ -442,19 +442,19 @@ function unwindSafety(): undefined {
 			]);
 			print(v2);
 			const marked: Marked = needsUnwindSafe<Marked>({ 0: 4 } satisfies Marked);
-			let number_: AssertUnwindSafe<number> = AssertUnwindSafe.Default<number>(U16.Default).default() satisfies AssertUnwindSafe<number>;
+			let number_: AssertUnwindSafeType<number> = AssertUnwindSafe.Default<number>(U16.Default).default() satisfies AssertUnwindSafeType<number>;
 			fieldRef(number_, 0).v = 9;
-			let text: AssertUnwindSafe<RustString> = AssertUnwindSafe.new(RustString.from("safe"));
-			const string_: Ref<RustString> = fieldRef(text, 0);
+			let text: AssertUnwindSafeType<RustStringType> = AssertUnwindSafe.new(RustString.from("safe"));
+			const string_: Ref<RustStringType> = fieldRef(text, 0);
 			string_.v = RustString.pushStr(string_.v, " wrapper");
 			let v5!: Arguments;
-			const args5: [number, number, number | bigint, RustString, AssertUnwindSafe<number>] = [
+			const args5: [number, number, number | bigint, RustStringType, AssertUnwindSafeType<number>] = [
 				needsRefUnwindSafe<Marked>(marked)[0],
 				number_[0],
 				IntegerCrossing.wideHybrid(RustString.len(text[0])),
 				text[0],
 				number_
-			] satisfies [number, number, number | bigint, RustString, AssertUnwindSafe<number>];
+			] satisfies [number, number, number | bigint, RustStringType, AssertUnwindSafeType<number>];
 			const args6: Argument[] = [
 				Fmt.arg(args5[0], U8.Display.fmt),
 				Fmt.arg(args5[4], AssertUnwindSafe.Debug(U16.Debug).fmt),
@@ -527,12 +527,12 @@ function unwindSafety(): undefined {
 				}
 			]);
 			print(v5);
-			let future: AssertUnwindSafe<Future<number>> = AssertUnwindSafe.new(Future.ready(13));
-			let context: Context = Context.fromWaker(Waker.noop());
+			let future: AssertUnwindSafeType<FutureType<number>> = AssertUnwindSafe.new(Future.ready(13));
+			let context: ContextType = Context.fromWaker(Waker.noop());
 			let v6!: Arguments;
-			const args7: [Poll<number>] = [{ poll: (value: Future<number> | Ref<Future<number>>, right: Context, at?: Location) => {
+			const args7: [PollType<number>] = [{ poll: (value: FutureType<number> | Ref<FutureType<number>>, right: ContextType, at?: LocationType) => {
 				return Future.Future.poll(value, deref(right), at);
-			} }.poll(future[0], context, panicSite6)] satisfies [Poll<number>];
+			} }.poll(future[0], context, panicSite6)] satisfies [PollType<number>];
 			const args8: Argument[] = [Fmt.arg(args7[0], Poll.Debug(U8.Debug).fmt)] satisfies Argument[];
 			v6 = Fmt.compose(["", "\n"], args8, [{
 				arg: 0,
@@ -546,69 +546,69 @@ function unwindSafety(): undefined {
 				debugHex: null
 			}]);
 			print(v6);
-			const closure: AssertUnwindSafe<{
-				"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+			const closure: AssertUnwindSafeType<{
+				"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 			}["call"]> = AssertUnwindSafe.new((input: number): number => {
 				return U8.add(input, 2, panicSite7);
 			});
-			let closureMut: AssertUnwindSafe<{
-				"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+			let closureMut: AssertUnwindSafeType<{
+				"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 			}["call"]> = AssertUnwindSafe.new((input2: number): number => {
 				return U8.add(input2, 3, panicSite8);
 			});
-			const function_: AssertUnwindSafe<{
-				"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+			const function_: AssertUnwindSafeType<{
+				"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 			}["call"]> = AssertUnwindSafe.new(plusFour);
-			let functionMut: AssertUnwindSafe<{
-				"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+			let functionMut: AssertUnwindSafeType<{
+				"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 			}["call"]> = AssertUnwindSafe.new(plusFive);
 			let v7!: Arguments;
 			const args9: [number, number, number, number] = [
-				callDeref<AssertUnwindSafe<{
-					"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+				callDeref<AssertUnwindSafeType<{
+					"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 				}["call"]>, {
-					"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
-				}["call"]>(closure, 3, { deref: (value: AssertUnwindSafe<{
-					"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+					"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+				}["call"]>(closure, 3, { deref: (value: AssertUnwindSafeType<{
+					"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 				}["call"]>) => {
 					return value[0];
 				} }),
-				callDerefMut<AssertUnwindSafe<{
-					"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+				callDerefMut<AssertUnwindSafeType<{
+					"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 				}["call"]>, {
-					"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
-				}["call"]>(closureMut, 3, { derefMut: (value: AssertUnwindSafe<{
-					"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
-				}["call"]> | Ref<AssertUnwindSafe<{
-					"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+					"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+				}["call"]>(closureMut, 3, { derefMut: (value: AssertUnwindSafeType<{
+					"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+				}["call"]> | Ref<AssertUnwindSafeType<{
+					"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 				}["call"]>>) => {
 					return fieldRef(deref(value), 0);
-				} }, { deref: (value: AssertUnwindSafe<{
-					"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+				} }, { deref: (value: AssertUnwindSafeType<{
+					"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 				}["call"]>) => {
 					return value[0];
 				} }),
-				callDeref<AssertUnwindSafe<{
-					"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+				callDeref<AssertUnwindSafeType<{
+					"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 				}["call"]>, {
-					"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
-				}["call"]>(function_, 3, { deref: (value: AssertUnwindSafe<{
-					"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+					"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+				}["call"]>(function_, 3, { deref: (value: AssertUnwindSafeType<{
+					"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 				}["call"]>) => {
 					return value[0];
 				} }),
-				callDerefMut<AssertUnwindSafe<{
-					"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+				callDerefMut<AssertUnwindSafeType<{
+					"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 				}["call"]>, {
-					"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
-				}["call"]>(functionMut, 3, { derefMut: (value: AssertUnwindSafe<{
-					"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
-				}["call"]> | Ref<AssertUnwindSafe<{
-					"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+					"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+				}["call"]>(functionMut, 3, { derefMut: (value: AssertUnwindSafeType<{
+					"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+				}["call"]> | Ref<AssertUnwindSafeType<{
+					"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 				}["call"]>>) => {
 					return fieldRef(deref(value), 0);
-				} }, { deref: (value: AssertUnwindSafe<{
-					"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+				} }, { deref: (value: AssertUnwindSafeType<{
+					"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 				}["call"]>) => {
 					return value[0];
 				} })
@@ -673,15 +673,15 @@ function unwindSafety(): undefined {
 			]);
 			print(v7);
 			const readFunction: {
-				"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+				"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 			}["call"] = function_[0];
-			const closureField: AssertUnwindSafe<{
-				"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+			const closureField: AssertUnwindSafeType<{
+				"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 			}["call"]> = AssertUnwindSafe.new((input3: number): number => {
 				return U8.add(input3, 6, panicSite9);
 			});
 			const readClosure: {
-				"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+				"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 			}["call"] = closureField[0];
 			let v8!: Arguments;
 			const args11: [number, number, number, number, number] = [
@@ -763,20 +763,20 @@ function unwindSafety(): undefined {
 				}
 			]);
 			print(v8);
-			let changed: AssertUnwindSafe<{
-				"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+			let changed: AssertUnwindSafeType<{
+				"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 			}["call"]> = AssertUnwindSafe.new(plusFour);
 			const changedPlace: Ref<{
-				"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+				"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 			}["call"]> = fieldRef(changed, 0);
 			changedPlace.v = plusFive;
 			const afterDeref: number = changed[0](1);
 			changed[0] = plusFour;
 			let inner!: {
-				"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+				"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 			}["call"];
-			let patternValue: AssertUnwindSafe<{
-				"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+			let patternValue: AssertUnwindSafeType<{
+				"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 			}["call"]> = AssertUnwindSafe.new(plusFive);
 			true && true && (inner = patternValue[0], true);
 			let v9!: Arguments;
@@ -838,7 +838,7 @@ function unwindSafety(): undefined {
 				try {
 					live = false;
 					const make = (marker2: Loud): Remade<{
-						"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+						"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 					}["call"]> => {
 						let owned = true;
 						return Closure.remade(Closure.owning((input4: number): number => {
@@ -863,69 +863,69 @@ function unwindSafety(): undefined {
 								dropGlue0(marker2);
 							}
 						}), (): Remade<{
-							"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+							"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 						}["call"]> => {
 							const made: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue0], Location.stdAt(stdSite2)).clone([marker2]);
 							return make(made[0]);
 						});
 					};
-					let owning: AssertUnwindSafe<Remade<{
-						"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+					let owning: AssertUnwindSafeType<Remade<{
+						"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 					}["call"]>> = AssertUnwindSafe.new(make(marker));
 					{
 						let unwound3 = false;
 						try {
 							let v11!: Arguments;
-							const args17: [number, number] = [callDeref<AssertUnwindSafe<Remade<{
-								"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+							const args17: [number, number] = [callDeref<AssertUnwindSafeType<Remade<{
+								"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 							}["call"]>>, Remade<{
-								"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+								"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 							}["call"]>>(owning, 1, {
-								...{ deref: (value: AssertUnwindSafe<Remade<{
-									"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+								...{ deref: (value: AssertUnwindSafeType<Remade<{
+									"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 								}["call"]>>) => {
 									return value[0];
 								} },
 								Target_drop: (value: Remade<{
-									"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+									"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 								}["call"]>): void => {
 									Closure.drop(value);
 								}
-							}, (value: AssertUnwindSafe<Remade<{
-								"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+							}, (value: AssertUnwindSafeType<Remade<{
+								"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 							}["call"]>>): void => {
 								Closure.drop(value[0]);
 							}, (value: Remade<{
-								"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+								"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 							}["call"]>): void => {
 								Closure.drop(value);
-							}), callDerefMut<AssertUnwindSafe<Remade<{
-								"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+							}), callDerefMut<AssertUnwindSafeType<Remade<{
+								"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 							}["call"]>>, Remade<{
-								"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
-							}["call"]>>(owning, 2, { derefMut: (value: AssertUnwindSafe<Remade<{
-								"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
-							}["call"]>> | Ref<AssertUnwindSafe<Remade<{
-								"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+								"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+							}["call"]>>(owning, 2, { derefMut: (value: AssertUnwindSafeType<Remade<{
+								"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+							}["call"]>> | Ref<AssertUnwindSafeType<Remade<{
+								"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 							}["call"]>>>) => {
 								return fieldRef(deref(value), 0);
 							} }, {
-								...{ deref: (value: AssertUnwindSafe<Remade<{
-									"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+								...{ deref: (value: AssertUnwindSafeType<Remade<{
+									"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 								}["call"]>>) => {
 									return value[0];
 								} },
 								Target_drop: (value: Remade<{
-									"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+									"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 								}["call"]>): void => {
 									Closure.drop(value);
 								}
-							}, (value: AssertUnwindSafe<Remade<{
-								"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+							}, (value: AssertUnwindSafeType<Remade<{
+								"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 							}["call"]>>): void => {
 								Closure.drop(value[0]);
 							}, (value: Remade<{
-								"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+								"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 							}["call"]>): void => {
 								Closure.drop(value);
 							})] satisfies [number, number];
@@ -1076,11 +1076,11 @@ function atomics(): undefined {
 	]);
 	print(v);
 	let v2!: Arguments;
-	const args3: [number, Result<number, number>, Result<number, number>] = [
+	const args3: [number, ResultType<number, number>, ResultType<number, number>] = [
 		Atomic.swap(byte, 10, AtomicOrdering.Release),
 		Atomic.compareExchange(byte, 10, 7, AtomicOrdering.AcqRel, AtomicOrdering.Acquire),
 		Atomic.compareExchangeWeak(byte, 10, 9, AtomicOrdering.Relaxed, AtomicOrdering.Relaxed)
-	] satisfies [number, Result<number, number>, Result<number, number>];
+	] satisfies [number, ResultType<number, number>, ResultType<number, number>];
 	const args4: Argument[] = [
 		Fmt.arg(args3[0], U8.Display.fmt),
 		Fmt.arg(args3[1], Result.Debug(U8.Debug, U8.Debug).fmt),
@@ -1358,17 +1358,17 @@ function atomics(): undefined {
 	print(v5);
 	let updated: AtomicType<number> = Atomic.new(4, I16);
 	let v6!: Arguments;
-	const args11: [Result<number, number>, number, Result<number, number>] = [
-		Atomic.fetchUpdate(updated, AtomicOrdering.SeqCst, AtomicOrdering.Acquire, (value: number): Option<number> => {
+	const args11: [ResultType<number, number>, number, ResultType<number, number>] = [
+		Atomic.fetchUpdate(updated, AtomicOrdering.SeqCst, AtomicOrdering.Acquire, (value: number): OptionType<number> => {
 			return some(I16.add(value, 2, panicSite11));
 		}),
 		Atomic.update(updated, AtomicOrdering.Relaxed, AtomicOrdering.Relaxed, (value2: number): number => {
 			return I16.mul(value2, 2, panicSite12);
 		}),
-		Atomic.tryUpdate(updated, AtomicOrdering.Release, AtomicOrdering.Relaxed, (_: number): Option<number> => {
+		Atomic.tryUpdate(updated, AtomicOrdering.Release, AtomicOrdering.Relaxed, (_: number): OptionType<number> => {
 			return null;
 		})
-	] satisfies [Result<number, number>, number, Result<number, number>];
+	] satisfies [ResultType<number, number>, number, ResultType<number, number>];
 	const args12: Argument[] = [
 		Fmt.arg(args11[0], Result.Debug(I16.Debug, I16.Debug).fmt),
 		Fmt.arg(args11[1], I16.Display.fmt),
@@ -1529,9 +1529,9 @@ function atomics(): undefined {
 	print(v10);
 	return;
 }
-function tryLockKind<T>(error: TryLockError<T>, drop0?: (value: T) => void): string {
+function tryLockKind<T>(error: TryLockErrorType<T>, drop0?: (value: T) => void): string {
 	let matched: boolean = false;
-	let poisoned!: PoisonError<T>;
+	let poisoned!: PoisonErrorType<T>;
 	if (!matched && true && error.tag === "Poisoned" && (poisoned = error[0], true)) {
 		matched = true;
 		const _held: T = PoisonError.getRef(poisoned);
@@ -1544,11 +1544,11 @@ function tryLockKind<T>(error: TryLockError<T>, drop0?: (value: T) => void): str
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
 type Witness = {
-	0: Mutex<number>;
+	0: MutexType<number>;
 };
 export function drop(self: Witness): undefined {
 	let v!: Arguments;
-	const args: [boolean, Mutex<number>] = [Thread.panicking(), self[0]] satisfies [boolean, Mutex<number>];
+	const args: [boolean, MutexType<number>] = [Thread.panicking(), self[0]] satisfies [boolean, MutexType<number>];
 	const args2: Argument[] = [Fmt.arg(args[0], Bool.Display.fmt), Fmt.arg(args[1], Mutex.Debug(I32.Debug).fmt)] satisfies Argument[];
 	v = Fmt.compose([
 		"drop sees ",
@@ -1576,9 +1576,9 @@ export function drop(self: Witness): undefined {
 		debugHex: null
 	}]);
 	print(v);
-	let patternValue: Result<MutexGuard<number>, PoisonError<MutexGuard<number>>> = Mutex.lock(self[0]);
+	let patternValue: ResultType<MutexGuardType<number>, PoisonErrorType<MutexGuardType<number>>> = Mutex.lock(self[0]);
 	let matched: boolean = false;
-	let guard!: MutexGuard<number>;
+	let guard!: MutexGuardType<number>;
 	if (!matched && true && patternValue.ok && (guard = patternValue.value, true)) {
 		{
 			let unwound = false;
@@ -1612,14 +1612,14 @@ export function drop(self: Witness): undefined {
 			}
 		}
 	}
-	let error!: PoisonError<MutexGuard<number>>;
+	let error!: PoisonErrorType<MutexGuardType<number>>;
 	if (!matched && true && !patternValue.ok && (error = patternValue.error, true)) {
 		{
 			let unwound2 = false;
 			try {
 				matched = true;
 				let v3!: Arguments;
-				const args5: [PoisonError<MutexGuard<number>>] = [error] satisfies [PoisonError<MutexGuard<number>>];
+				const args5: [PoisonErrorType<MutexGuardType<number>>] = [error] satisfies [PoisonErrorType<MutexGuardType<number>>];
 				const args6: Argument[] = [Fmt.arg(args5[0], PoisonError.Debug.fmt), Fmt.arg(args5[0], PoisonError.Display.fmt)] satisfies Argument[];
 				v3 = Fmt.compose([
 					"err ",
@@ -1663,9 +1663,9 @@ export function drop(self: Witness): undefined {
 	if (!matched) {
 		panicLiteral("internal error: entered unreachable code: no match arm matched");
 	}
-	let patternValue2: Result<MutexGuard<number>, TryLockError<MutexGuard<number>>> = Mutex.tryLock(self[0]);
+	let patternValue2: ResultType<MutexGuardType<number>, TryLockErrorType<MutexGuardType<number>>> = Mutex.tryLock(self[0]);
 	let matched2: boolean = false;
-	let guard2!: MutexGuard<number>;
+	let guard2!: MutexGuardType<number>;
 	if (!matched2 && true && patternValue2.ok && (guard2 = patternValue2.value, true)) {
 		{
 			let unwound3 = false;
@@ -1699,16 +1699,16 @@ export function drop(self: Witness): undefined {
 			}
 		}
 	}
-	let error2!: TryLockError<MutexGuard<number>>;
+	let error2!: TryLockErrorType<MutexGuardType<number>>;
 	if (!matched2 && true && !patternValue2.ok && (error2 = patternValue2.error, true)) {
 		{
 			let unwound4 = false;
 			try {
 				matched2 = true;
 				let v5!: Arguments;
-				const args9: [string, TryLockError<MutexGuard<number>>] = [tryLockKind<MutexGuard<number>>(error2, (value: MutexGuard<number>): void => {
+				const args9: [string, TryLockErrorType<MutexGuardType<number>>] = [tryLockKind<MutexGuardType<number>>(error2, (value: MutexGuardType<number>): void => {
 					MutexGuard.drop(value);
-				}), error2] satisfies [string, TryLockError<MutexGuard<number>>];
+				}), error2] satisfies [string, TryLockErrorType<MutexGuardType<number>>];
 				const args10: Argument[] = [
 					Fmt.arg(args9[1], TryLockError.Debug.fmt),
 					Fmt.arg(args9[1], TryLockError.Display.fmt),
@@ -1772,7 +1772,7 @@ export function drop(self: Witness): undefined {
 		panicLiteral("internal error: entered unreachable code: no match arm matched");
 	}
 	let v6!: Arguments;
-	const args11: [Mutex<number>] = [self[0]] satisfies [Mutex<number>];
+	const args11: [MutexType<number>] = [self[0]] satisfies [MutexType<number>];
 	const args12: Argument[] = [Fmt.arg(args11[0], Mutex.Debug(I32.Debug).fmt)] satisfies Argument[];
 	v6 = Fmt.compose(["after ", "\n"], args12, [{
 		arg: 0,
@@ -1789,11 +1789,11 @@ export function drop(self: Witness): undefined {
 	return;
 }
 type Locker = {
-	0: Mutex<number>;
+	0: MutexType<number>;
 };
 export function drop_2(self: Locker): undefined {
-	const operand: Result<MutexGuard<number>, PoisonError<MutexGuard<number>>> = Mutex.lock(self[0]);
-	let v!: MutexGuard<number>;
+	const operand: ResultType<MutexGuardType<number>, PoisonErrorType<MutexGuardType<number>>> = Mutex.lock(self[0]);
+	let v!: MutexGuardType<number>;
 	{
 		let unwound = false;
 		try {
@@ -1814,7 +1814,7 @@ export function drop_2(self: Locker): undefined {
 			}
 		}
 	}
-	const guard: MutexGuard<number> = v;
+	const guard: MutexGuardType<number> = v;
 	let live = true;
 	{
 		let unwound2 = false;
@@ -1837,7 +1837,7 @@ export function drop_2(self: Locker): undefined {
 			live = false;
 			MutexGuard.drop(guard);
 			let v3!: Arguments;
-			const args3: [Mutex<number>] = [self[0]] satisfies [Mutex<number>];
+			const args3: [MutexType<number>] = [self[0]] satisfies [MutexType<number>];
 			const args4: Argument[] = [Fmt.arg(args3[0], Mutex.Debug(I32.Debug).fmt)] satisfies Argument[];
 			v3 = Fmt.compose(["locker leaves ", "\n"], args4, [{
 				arg: 0,
@@ -1870,11 +1870,11 @@ export function drop_2(self: Locker): undefined {
 	}
 }
 type Reader = {
-	0: RwLock<number>;
+	0: RwLockType<number>;
 };
 export function drop_3(self: Reader): undefined {
 	let v!: Arguments;
-	const args: [boolean, RwLock<number>] = [Thread.panicking(), self[0]] satisfies [boolean, RwLock<number>];
+	const args: [boolean, RwLockType<number>] = [Thread.panicking(), self[0]] satisfies [boolean, RwLockType<number>];
 	const args2: Argument[] = [Fmt.arg(args[0], Bool.Display.fmt), Fmt.arg(args[1], RwLock.Debug(I32.Debug).fmt)] satisfies Argument[];
 	v = Fmt.compose([
 		"reader sees ",
@@ -1902,9 +1902,9 @@ export function drop_3(self: Reader): undefined {
 		debugHex: null
 	}]);
 	print(v);
-	let patternValue: Result<RwLockWriteGuard<number>, PoisonError<RwLockWriteGuard<number>>> = RwLock.write(self[0]);
+	let patternValue: ResultType<RwLockWriteGuardType<number>, PoisonErrorType<RwLockWriteGuardType<number>>> = RwLock.write(self[0]);
 	let matched: boolean = false;
-	let guard!: RwLockWriteGuard<number>;
+	let guard!: RwLockWriteGuardType<number>;
 	if (!matched && true && patternValue.ok && (guard = patternValue.value, true)) {
 		{
 			let unwound = false;
@@ -1939,14 +1939,14 @@ export function drop_3(self: Reader): undefined {
 			}
 		}
 	}
-	let error!: PoisonError<RwLockWriteGuard<number>>;
+	let error!: PoisonErrorType<RwLockWriteGuardType<number>>;
 	if (!matched && true && !patternValue.ok && (error = patternValue.error, true)) {
 		{
 			let unwound2 = false;
 			try {
 				matched = true;
 				let v3!: Arguments;
-				const args5: [PoisonError<RwLockWriteGuard<number>>] = [error] satisfies [PoisonError<RwLockWriteGuard<number>>];
+				const args5: [PoisonErrorType<RwLockWriteGuardType<number>>] = [error] satisfies [PoisonErrorType<RwLockWriteGuardType<number>>];
 				const args6: Argument[] = [Fmt.arg(args5[0], PoisonError.Debug.fmt), Fmt.arg(args5[0], PoisonError.Display.fmt)] satisfies Argument[];
 				v3 = Fmt.compose([
 					"write err ",
@@ -1991,21 +1991,21 @@ export function drop_3(self: Reader): undefined {
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
 type PanickyDebug = {};
-export function fmt(self: PanickyDebug, _formatter: Formatter): Result<undefined, FmtError> {
+export function fmt(self: PanickyDebug, _formatter: FormatterType): ResultType<undefined, FmtErrorType> {
 	panicArguments(Fmt.compose(["debug panics"], [], []), panicSite14);
 	return Never.unreachable();
 }
 type DebugWitness = {
-	0: Mutex<PanickyDebug>;
+	0: MutexType<PanickyDebug>;
 };
 export function drop_4(self: DebugWitness): undefined {
-	let tmp!: Result<MutexGuard<PanickyDebug>, PoisonError<MutexGuard<PanickyDebug>>> | undefined;
+	let tmp!: ResultType<MutexGuardType<PanickyDebug>, PoisonErrorType<MutexGuardType<PanickyDebug>>> | undefined;
 	{
 		let unwound = false;
 		try {
-			const t: Result<MutexGuard<PanickyDebug>, PoisonError<MutexGuard<PanickyDebug>>> = Mutex.lock(self[0]);
+			const t: ResultType<MutexGuardType<PanickyDebug>, PoisonErrorType<MutexGuardType<PanickyDebug>>> = Mutex.lock(self[0]);
 			tmp = t;
-			let patternValue: Result<MutexGuard<PanickyDebug>, PoisonError<MutexGuard<PanickyDebug>>> = t;
+			let patternValue: ResultType<MutexGuardType<PanickyDebug>, PoisonErrorType<MutexGuardType<PanickyDebug>>> = t;
 			let matched: boolean = false;
 			if (!matched && true && patternValue.ok && true) {
 				matched = true;
@@ -2051,7 +2051,7 @@ function locks(): undefined {
 		debugHex: null
 	}]);
 	print(v);
-	const values: Mutex<number[]> = Mutex.new(Vec.made([1, 2] satisfies number[], {
+	const values: MutexType<number[]> = Mutex.new(Vec.made([1, 2] satisfies number[], {
 		size: 4,
 		align: 4,
 		copy: true,
@@ -2061,7 +2061,7 @@ function locks(): undefined {
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}));
 	let v2!: Arguments;
-	const args3: [Mutex<number[]>] = [values] satisfies [Mutex<number[]>];
+	const args3: [MutexType<number[]>] = [values] satisfies [MutexType<number[]>];
 	const args4: Argument[] = [Fmt.arg(args3[0], Mutex.Debug(Vec.Debug(I32.Debug)).fmt)] satisfies Argument[];
 	v2 = Fmt.compose(["", "\n"], args4, [{
 		arg: 0,
@@ -2075,8 +2075,8 @@ function locks(): undefined {
 		debugHex: null
 	}]);
 	print(v2);
-	const operand: Result<MutexGuard<number[]>, PoisonError<MutexGuard<number[]>>> = Mutex.lock(values);
-	let v3!: MutexGuard<number[]>;
+	const operand: ResultType<MutexGuardType<number[]>, PoisonErrorType<MutexGuardType<number[]>>> = Mutex.lock(values);
+	let v3!: MutexGuardType<number[]>;
 	{
 		let unwound = false;
 		try {
@@ -2097,11 +2097,11 @@ function locks(): undefined {
 			}
 		}
 	}
-	const _guard: MutexGuard<number[]> = v3;
+	const _guard: MutexGuardType<number[]> = v3;
 	{
 		let unwound4 = false;
 		try {
-			let temporary!: Result<MutexGuard<number[]>, TryLockError<MutexGuard<number[]>>>;
+			let temporary!: ResultType<MutexGuardType<number[]>, TryLockErrorType<MutexGuardType<number[]>>>;
 			let live = false;
 			let moved = false;
 			{
@@ -2109,13 +2109,13 @@ function locks(): undefined {
 				try {
 					temporary = Mutex.tryLock(values);
 					live = true;
-					let patternValue: Result<MutexGuard<number[]>, TryLockError<MutexGuard<number[]>>> = temporary;
+					let patternValue: ResultType<MutexGuardType<number[]>, TryLockErrorType<MutexGuardType<number[]>>> = temporary;
 					let matched: boolean = false;
 					if (!matched && true && patternValue.ok && true) {
 						matched = true;
 						print(Fmt.compose(["locked twice\n"], [], []));
 					}
-					let error!: TryLockError<MutexGuard<number[]>>;
+					let error!: TryLockErrorType<MutexGuardType<number[]>>;
 					if (!matched && true && !patternValue.ok && (error = patternValue.error, true)) {
 						{
 							let unwound2 = false;
@@ -2123,13 +2123,13 @@ function locks(): undefined {
 								matched = true;
 								moved = true;
 								let v4!: Arguments;
-								const args5: [string, Mutex<number[]>, TryLockError<MutexGuard<number[]>>] = [
-									tryLockKind<MutexGuard<number[]>>(error, (value: MutexGuard<number[]>): void => {
+								const args5: [string, MutexType<number[]>, TryLockErrorType<MutexGuardType<number[]>>] = [
+									tryLockKind<MutexGuardType<number[]>>(error, (value: MutexGuardType<number[]>): void => {
 										MutexGuard.drop(value);
 									}),
 									values,
 									error
-								] satisfies [string, Mutex<number[]>, TryLockError<MutexGuard<number[]>>];
+								] satisfies [string, MutexType<number[]>, TryLockErrorType<MutexGuardType<number[]>>];
 								const args6: Argument[] = [
 									Fmt.arg(args5[1], Mutex.Debug(Vec.Debug(I32.Debug)).fmt),
 									Fmt.arg(args5[2], TryLockError.Debug.fmt),
@@ -2246,7 +2246,7 @@ function locks(): undefined {
 		}
 	}
 	let v5!: Arguments;
-	const args7: [Result<number[], PoisonError<number[]>>] = [Mutex.intoInner(values)] satisfies [Result<number[], PoisonError<number[]>>];
+	const args7: [ResultType<number[], PoisonErrorType<number[]>>] = [Mutex.intoInner(values)] satisfies [ResultType<number[], PoisonErrorType<number[]>>];
 	const args8: Argument[] = [Fmt.arg(args7[0], Result.Debug(Vec.Debug(I32.Debug), PoisonError.Debug).fmt)] satisfies Argument[];
 	v5 = Fmt.compose(["", "\n"], args8, [{
 		arg: 0,
@@ -2260,9 +2260,9 @@ function locks(): undefined {
 		debugHex: null
 	}]);
 	print(v5);
-	const lock: RwLock<number> = RwLock.new(5);
-	const operand2: Result<RwLockWriteGuard<number>, PoisonError<RwLockWriteGuard<number>>> = RwLock.write(lock);
-	let v6!: RwLockWriteGuard<number>;
+	const lock: RwLockType<number> = RwLock.new(5);
+	const operand2: ResultType<RwLockWriteGuardType<number>, PoisonErrorType<RwLockWriteGuardType<number>>> = RwLock.write(lock);
+	let v6!: RwLockWriteGuardType<number>;
 	{
 		let unwound5 = false;
 		try {
@@ -2283,12 +2283,12 @@ function locks(): undefined {
 			}
 		}
 	}
-	const _writer: RwLockWriteGuard<number> = v6;
+	const _writer: RwLockWriteGuardType<number> = v6;
 	{
 		let unwound6 = false;
 		try {
 			let v7!: Arguments;
-			const args9: [RwLock<number>] = [lock] satisfies [RwLock<number>];
+			const args9: [RwLockType<number>] = [lock] satisfies [RwLockType<number>];
 			const args10: Argument[] = [Fmt.arg(args9[0], RwLock.Debug(I32.Debug).fmt)] satisfies Argument[];
 			v7 = Fmt.compose(["", "\n"], args10, [{
 				arg: 0,
@@ -2314,8 +2314,8 @@ function locks(): undefined {
 			}
 		}
 	}
-	const operand3: Result<RwLockReadGuard<number>, PoisonError<RwLockReadGuard<number>>> = RwLock.read(lock);
-	let v8!: RwLockReadGuard<number>;
+	const operand3: ResultType<RwLockReadGuardType<number>, PoisonErrorType<RwLockReadGuardType<number>>> = RwLock.read(lock);
+	let v8!: RwLockReadGuardType<number>;
 	{
 		let unwound7 = false;
 		try {
@@ -2336,12 +2336,12 @@ function locks(): undefined {
 			}
 		}
 	}
-	const _reader: RwLockReadGuard<number> = v8;
+	const _reader: RwLockReadGuardType<number> = v8;
 	{
 		let unwound8 = false;
 		try {
 			let v9!: Arguments;
-			const args11: [RwLock<number>] = [lock] satisfies [RwLock<number>];
+			const args11: [RwLockType<number>] = [lock] satisfies [RwLockType<number>];
 			const args12: Argument[] = [Fmt.arg(args11[0], RwLock.Debug(I32.Debug).fmt)] satisfies Argument[];
 			v9 = Fmt.compose(["", "\n"], args12, [{
 				arg: 0,
@@ -2368,7 +2368,7 @@ function locks(): undefined {
 		}
 	}
 	let v10!: Arguments;
-	const args13: [RwLock<number>] = [lock] satisfies [RwLock<number>];
+	const args13: [RwLockType<number>] = [lock] satisfies [RwLockType<number>];
 	const args14: Argument[] = [Fmt.arg(args13[0], RwLock.Debug(I32.Debug).fmt)] satisfies Argument[];
 	v10 = Fmt.compose(["", "\n"], args14, [{
 		arg: 0,
@@ -2415,13 +2415,13 @@ export function panicCaseAtomicAcqrelFailure(): undefined {
 	return;
 }
 export function panicCaseMutexPoisonedWhileUnwinding(): undefined {
-	const mutex: Mutex<number> = Mutex.new(4);
+	const mutex: MutexType<number> = Mutex.new(4);
 	const _witness: Witness = { 0: mutex } satisfies Witness;
 	{
 		let unwound3 = false;
 		try {
-			const operand: Result<MutexGuard<number>, PoisonError<MutexGuard<number>>> = Mutex.lock(mutex);
-			let v!: MutexGuard<number>;
+			const operand: ResultType<MutexGuardType<number>, PoisonErrorType<MutexGuardType<number>>> = Mutex.lock(mutex);
+			let v!: MutexGuardType<number>;
 			{
 				let unwound = false;
 				try {
@@ -2442,7 +2442,7 @@ export function panicCaseMutexPoisonedWhileUnwinding(): undefined {
 					}
 				}
 			}
-			const _guard: MutexGuard<number> = v;
+			const _guard: MutexGuardType<number> = v;
 			{
 				let unwound2 = false;
 				try {
@@ -2474,7 +2474,7 @@ export function panicCaseMutexPoisonedWhileUnwinding(): undefined {
 	return Never.unreachable();
 }
 export function panicCaseGuardTakenWhileUnwinding(): undefined {
-	const mutex: Mutex<number> = Mutex.new(1);
+	const mutex: MutexType<number> = Mutex.new(1);
 	const _witness: Witness = { 0: mutex } satisfies Witness;
 	{
 		let unwound2 = false;
@@ -2511,13 +2511,13 @@ export function panicCaseGuardTakenWhileUnwinding(): undefined {
 	return Never.unreachable();
 }
 export function panicCaseRwlockPoisonedByWriter(): undefined {
-	const lock: RwLock<number> = RwLock.new(7);
+	const lock: RwLockType<number> = RwLock.new(7);
 	const _reader: Reader = { 0: lock } satisfies Reader;
 	{
 		let unwound3 = false;
 		try {
-			const operand: Result<RwLockWriteGuard<number>, PoisonError<RwLockWriteGuard<number>>> = RwLock.write(lock);
-			let v!: RwLockWriteGuard<number>;
+			const operand: ResultType<RwLockWriteGuardType<number>, PoisonErrorType<RwLockWriteGuardType<number>>> = RwLock.write(lock);
+			let v!: RwLockWriteGuardType<number>;
 			{
 				let unwound = false;
 				try {
@@ -2538,7 +2538,7 @@ export function panicCaseRwlockPoisonedByWriter(): undefined {
 					}
 				}
 			}
-			const _writer: RwLockWriteGuard<number> = v;
+			const _writer: RwLockWriteGuardType<number> = v;
 			{
 				let unwound2 = false;
 				try {
@@ -2570,13 +2570,13 @@ export function panicCaseRwlockPoisonedByWriter(): undefined {
 	return Never.unreachable();
 }
 export function panicCaseRwlockNeverPoisonedByReader(): undefined {
-	const lock: RwLock<number> = RwLock.new(3);
+	const lock: RwLockType<number> = RwLock.new(3);
 	const _reader: Reader = { 0: lock } satisfies Reader;
 	{
 		let unwound3 = false;
 		try {
-			const operand: Result<RwLockReadGuard<number>, PoisonError<RwLockReadGuard<number>>> = RwLock.read(lock);
-			let v!: RwLockReadGuard<number>;
+			const operand: ResultType<RwLockReadGuardType<number>, PoisonErrorType<RwLockReadGuardType<number>>> = RwLock.read(lock);
+			let v!: RwLockReadGuardType<number>;
 			{
 				let unwound = false;
 				try {
@@ -2597,7 +2597,7 @@ export function panicCaseRwlockNeverPoisonedByReader(): undefined {
 					}
 				}
 			}
-			const _read: RwLockReadGuard<number> = v;
+			const _read: RwLockReadGuardType<number> = v;
 			{
 				let unwound2 = false;
 				try {
@@ -2629,14 +2629,14 @@ export function panicCaseRwlockNeverPoisonedByReader(): undefined {
 	return Never.unreachable();
 }
 export function panicCaseMutexPoisonedByDebug(): undefined {
-	const mutex: Mutex<PanickyDebug> = Mutex.new({} satisfies PanickyDebug);
+	const mutex: MutexType<PanickyDebug> = Mutex.new({} satisfies PanickyDebug);
 	const _witness: DebugWitness = { 0: mutex } satisfies DebugWitness;
 	{
 		let unwound = false;
 		try {
-			let v!: RustString;
+			let v!: RustStringType;
 			let v2!: Arguments;
-			const args: [Mutex<PanickyDebug>] = [mutex] satisfies [Mutex<PanickyDebug>];
+			const args: [MutexType<PanickyDebug>] = [mutex] satisfies [MutexType<PanickyDebug>];
 			const args2: Argument[] = [Fmt.arg(args[0], Mutex.Debug(impl5).fmt)] satisfies Argument[];
 			v2 = Fmt.compose(["", ""], args2, [{
 				arg: 0,
@@ -2650,9 +2650,9 @@ export function panicCaseMutexPoisonedByDebug(): undefined {
 				debugHex: null
 			}]);
 			v = RustString.format(v2);
-			const text: RustString = v;
+			const text: RustStringType = v;
 			let v3!: Arguments;
-			const args3: [RustString] = [text] satisfies [RustString];
+			const args3: [RustStringType] = [text] satisfies [RustStringType];
 			const args4: Argument[] = [Fmt.arg(args3[0], RustString.Display.fmt)] satisfies Argument[];
 			v3 = Fmt.compose(["", "\n"], args4, [{
 				arg: 0,
@@ -2680,7 +2680,7 @@ export function panicCaseMutexPoisonedByDebug(): undefined {
 		}
 	}
 }
-export const impl5 = { fmt: (arg0: PanickyDebug, arg1: Formatter) => {
+export const impl5 = { fmt: (arg0: PanickyDebug, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt(arg0, arg1);
 } };
 Island.registerValue("[crate]:7747", plusFour);

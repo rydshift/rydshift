@@ -7,7 +7,7 @@ import { cloneEach, dropEach, hasElement } from "../../vec/element.ts";
 import { unwinding, withCleanup } from "../../lang/panic.ts";
 import { extend as extendVec, retain as retainVec } from "../../vec/basics.ts";
 import type { Formatter } from "../../fmt/fmt.ts";
-import type { Option } from "../../option/index.ts";
+import type { Option } from "../../option/option.ts";
 import { some, unwrapSome } from "../../option/option.ts";
 import { indexRef, REF_BRAND, type Ref } from "../../lang/ref.ts";
 import type { Location } from "../../lang/location.ts";
@@ -27,7 +27,7 @@ import {
 } from "../../lang/std-locations.ts";
 import { reserveExact as reserveExactVec, reserve as reserveVec, room, tryReserve as tryReserveVec, tryReserveExact as tryReserveExactVec } from "../../vec/room.ts";
 import type { TryReserveError } from "../try-reserve-error/try-reserve-error.ts";
-import type { Result } from "../../result/index.ts";
+import type { Result } from "../../result/result.ts";
 import { bufferOf, capacity, type Count, exactCount, grownByOne, layoutOf, made, moved, reserved, shrunk } from "../../vec/capacity.ts";
 
 export class BinaryHeap<T> implements Iterable<T> {

@@ -1,9 +1,9 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
 import { U8, Str, RustString, Fmt, Dyn, Closure, print, unwinding, Tuple, ref, deref, Discriminant, Location } from "@rydshift/mirror";
-import type { DynBound, Arguments, Argument, Ref, Remade } from "@rydshift/mirror";
+import type { DynType, DynBound, Arguments, Argument, Ref, RustStringType, Remade, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/testground/src/callable_objects.rs", 37, 5);
 const stdSite0 = Location.librarySite("library/core/src/ops/function.rs", 79, 5);
 const panicSite1 = Location.at("tooling/testground/src/callable_objects.rs", 41, 5);
@@ -15,7 +15,7 @@ const panicSite5 = Location.at("tooling/testground/src/callable_objects.rs", 58,
 const stdSite2 = Location.librarySite("library/core/src/clone.rs", 236, 5);
 const stdSite3 = Location.librarySite("library/core/src/ops/function.rs", 250, 5);
 export function name<Self extends {
-	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(self: Self, dictionary2: DynBound<Self, {
 	"name"(arg0: Self): string;
 }, {
@@ -24,12 +24,12 @@ export function name<Self extends {
 	return "named";
 }
 function applied<F extends {
-	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(function_: F, value: number, drop0?: (value: F) => void): number {
 	return function_(value, panicSite0, Location.stdAt(stdSite0));
 }
 function counted<F extends {
-	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(function_: F | Ref<F>, drop0?: (value: F) => void): number {
 	return U8.add(deref(function_)(1, panicSite1, Location.stdAt(stdSite1)), deref(function_)(2, panicSite2, Location.stdAt(stdSite1)), panicSite1);
 }
@@ -37,18 +37,18 @@ export function main(): undefined {
 	const offset: number = 3;
 	const offset2: number = offset;
 	const vt = impl0<{
-		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>();
-	const op: Dyn<{} & {
+	const op: DynType<{} & {
 		readonly Op: {};
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
 		readonly [Dyn.COPY_KEY]?: string;
 		readonly [Dyn.PLACED]?: boolean;
 	}, {
-		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"] | Ref<{
-		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>> = {
 		data: (value: number): number => {
 			return U8.add(value, offset2, panicSite3);
@@ -70,9 +70,9 @@ export function main(): undefined {
 	};
 	let v!: Arguments;
 	const args: [number, number] = [deref(op.data)(4, Location.stdAt(stdSite0), Location.stdAt(stdSite0)), applied<{
-		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>(deref(op.data), 5, (value: {
-		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]): void => {
 		Closure.drop(value);
 	})] satisfies [number, number];
@@ -104,7 +104,7 @@ export function main(): undefined {
 	}]);
 	print(v);
 	const function_: {
-		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"] = deref(op.data);
 	let v2!: Arguments;
 	const args3: [number] = [function_(6, Location.stdAt(stdSite0), Location.stdAt(stdSite0))] satisfies [number];
@@ -122,18 +122,18 @@ export function main(): undefined {
 	}]);
 	print(v2);
 	const vt2 = impl0<{
-		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>();
-	const boxed: Dyn<{} & {
+	const boxed: DynType<{} & {
 		readonly Op: {};
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
 		readonly [Dyn.COPY_KEY]?: string;
 		readonly [Dyn.PLACED]?: boolean;
 	}, {
-		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"] | Ref<{
-		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>> = {
 		data: (value2: number): number => {
 			return U8.mul(value2, 2, panicSite4);
@@ -174,7 +174,7 @@ export function main(): undefined {
 			print(v3);
 			live = false;
 			const boxedFunction: {
-				"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+				"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 			}["call"] = deref(boxed.data);
 			{
 				let unwound3 = false;
@@ -195,9 +195,9 @@ export function main(): undefined {
 					}]);
 					print(v4);
 					const vt3 = impl1<{
-						"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+						"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 					}["call"]>();
-					const named: Dyn<{
+					const named: DynType<{
 						"name"(arg0: unknown): string;
 					} & {
 						readonly Named: {
@@ -208,9 +208,9 @@ export function main(): undefined {
 						readonly [Dyn.COPY_KEY]?: string;
 						readonly [Dyn.PLACED]?: boolean;
 					}, {
-						"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+						"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 					}["call"] | Ref<{
-						"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+						"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 					}["call"]>> = {
 						data: (value3: number): number => {
 							return U8.bitXor(value3, 1);
@@ -231,7 +231,7 @@ export function main(): undefined {
 						}
 					};
 					let v5!: Arguments;
-					const dyn: Dyn<{
+					const dyn: DynType<{
 						"name"(arg0: unknown): string;
 					} & {
 						readonly Named: {
@@ -242,9 +242,9 @@ export function main(): undefined {
 						readonly [Dyn.COPY_KEY]?: string;
 						readonly [Dyn.PLACED]?: boolean;
 					}, {
-						"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+						"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 					}["call"] | Ref<{
-						"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+						"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 					}["call"]>> = deref(named);
 					const args9: [string, number] = [dyn.vtable.name(dyn.data), deref(named.data)(2, Location.stdAt(stdSite0), Location.stdAt(stdSite0))] satisfies [string, number];
 					const args10: Argument[] = [Fmt.arg(args9[0], Str.Display.fmt), Fmt.arg(args9[1], U8.Display.fmt)] satisfies Argument[];
@@ -276,28 +276,28 @@ export function main(): undefined {
 					print(v5);
 					let total: number = 0;
 					let adding: {
-						"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+						"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 					}["call"] = (value4: number): number => {
 						total = U8.add(total, value4, panicSite5);
 						return total;
 					};
 					const vt4 = impl2<{
-						"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+						"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 					}["call"]>();
-					const counter: Dyn<{} & {
+					const counter: DynType<{} & {
 						readonly Counter: {};
 					} & {
 						[Dyn.DROP_GLUE]?(value: unknown): void;
 						readonly [Dyn.COPY_KEY]?: string;
 						readonly [Dyn.PLACED]?: boolean;
 					}, {
-						"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+						"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 					}["call"] | Ref<{
-						"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+						"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 					}["call"]>> = Dyn.lent(ref(() => {
 						return adding;
 					}, (value5: {
-						"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+						"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 					}["call"]) => {
 						adding = value5;
 					}), {
@@ -336,9 +336,9 @@ export function main(): undefined {
 					print(v6);
 					let v7!: Arguments;
 					const args13: [number] = [counted<{
-						"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+						"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 					}["call"]>(deref(counter.data), (value: {
-						"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+						"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 					}["call"]): void => {
 						Closure.drop(value);
 					})] satisfies [number];
@@ -370,14 +370,14 @@ export function main(): undefined {
 						debugHex: null
 					}]);
 					print(v8);
-					const label: RustString = RustString.from("once");
-					const make = (label2: RustString): Remade<{
-						"call"(arg0: number, caller0?: Location, traitCaller?: Location): RustString;
+					const label: RustStringType = RustString.from("once");
+					const make = (label2: RustStringType): Remade<{
+						"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): RustStringType;
 					}["call"]> => {
-						return Closure.remade((value6: number): RustString => {
-							let v9!: RustString;
+						return Closure.remade((value6: number): RustStringType => {
+							let v9!: RustStringType;
 							let v10!: Arguments;
-							const args17: [RustString, number] = [label2, value6] satisfies [RustString, number];
+							const args17: [RustStringType, number] = [label2, value6] satisfies [RustStringType, number];
 							const args18: Argument[] = [Fmt.arg(args17[0], RustString.Display.fmt), Fmt.arg(args17[1], U8.Display.fmt)] satisfies Argument[];
 							v10 = Fmt.compose([
 								"",
@@ -407,25 +407,25 @@ export function main(): undefined {
 							v9 = RustString.format(v10);
 							return v9;
 						}, (): Remade<{
-							"call"(arg0: number, caller0?: Location, traitCaller?: Location): RustString;
+							"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): RustStringType;
 						}["call"]> => {
-							const made: [RustString] = Tuple.Clone<[RustString]>([RustString.Clone], [void 0], Location.stdAt(stdSite2)).clone([label2]);
+							const made: [RustStringType] = Tuple.Clone<[RustStringType]>([RustString.Clone], [void 0], Location.stdAt(stdSite2)).clone([label2]);
 							return make(made[0]);
 						});
 					};
 					const vt5 = impl3<Remade<{
-						"call"(arg0: number, caller0?: Location, traitCaller?: Location): RustString;
+						"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): RustStringType;
 					}["call"]>>();
-					const once: Dyn<{} & {
+					const once: DynType<{} & {
 						readonly Once: {};
 					} & {
 						[Dyn.DROP_GLUE]?(value: unknown): void;
 						readonly [Dyn.COPY_KEY]?: string;
 						readonly [Dyn.PLACED]?: boolean;
 					}, {
-						"call"(arg0: number, caller0?: Location, traitCaller?: Location): RustString;
+						"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): RustStringType;
 					}["call"] | Ref<{
-						"call"(arg0: number, caller0?: Location, traitCaller?: Location): RustString;
+						"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): RustStringType;
 					}["call"]>> = {
 						data: make(label),
 						layout: {
@@ -455,18 +455,18 @@ export function main(): undefined {
 						try {
 							let v11!: Arguments;
 							live2 = false;
-							const once2: Dyn<{} & {
+							const once2: DynType<{} & {
 								readonly Once: {};
 							} & {
 								[Dyn.DROP_GLUE]?(value: unknown): void;
 								readonly [Dyn.COPY_KEY]?: string;
 								readonly [Dyn.PLACED]?: boolean;
 							}, {
-								"call"(arg0: number, caller0?: Location, traitCaller?: Location): RustString;
+								"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): RustStringType;
 							}["call"] | Ref<{
-								"call"(arg0: number, caller0?: Location, traitCaller?: Location): RustString;
+								"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): RustStringType;
 							}["call"]>> = once;
-							let v12!: RustString;
+							let v12!: RustStringType;
 							{
 								let unwound = false;
 								try {
@@ -483,7 +483,7 @@ export function main(): undefined {
 									}
 								}
 							}
-							const args19: [RustString] = [v12] satisfies [RustString];
+							const args19: [RustStringType] = [v12] satisfies [RustStringType];
 							const args20: Argument[] = [Fmt.arg(args19[0], RustString.Display.fmt)] satisfies Argument[];
 							v11 = Fmt.compose(["", "\n"], args20, [{
 								arg: 0,
@@ -498,11 +498,11 @@ export function main(): undefined {
 							}]);
 							print(v11);
 							const vt6 = impl4<{
-								"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+								"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 							}["call"]>(impl0<{
-								"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+								"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 							}["call"]>());
-							const layer: Dyn<{} & {
+							const layer: DynType<{} & {
 								readonly Layer: {};
 								readonly Op: {};
 							} & {
@@ -510,9 +510,9 @@ export function main(): undefined {
 								readonly [Dyn.COPY_KEY]?: string;
 								readonly [Dyn.PLACED]?: boolean;
 							}, {
-								"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+								"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 							}["call"] | Ref<{
-								"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+								"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 							}["call"]>> = {
 								data: (value7: number): number => {
 									return U8.wrappingSub(value7, 1);
@@ -530,16 +530,16 @@ export function main(): undefined {
 									...vt6,
 									Layer: vt6,
 									Op: impl0<{
-										"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+										"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 									}["call"]>(),
 									[Dyn.PLACED]: true
 								}
 							};
 							let v13!: Arguments;
 							const args21: [number, number] = [deref(layer.data)(0, Location.stdAt(stdSite0), Location.stdAt(stdSite0)), applied<{
-								"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+								"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 							}["call"]>(deref(layer.data), 10, (value: {
-								"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+								"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 							}["call"]): void => {
 								Closure.drop(value);
 							})] satisfies [number, number];
@@ -617,35 +617,35 @@ export function main(): undefined {
 	}
 }
 export function impl0<F extends {
-	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(drop0?: (value: F) => void): {} {
 	const record = {};
 	return record;
 }
 export function impl1<F extends {
-	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(drop0?: (value: F) => void): {
 	"name"(arg0: F): string;
 } {
-	const record2 = { name: (arg0: F) => {
+	const record2 = { name: (arg0: F): string => {
 		return name<F>(arg0, record2, drop0);
 	} };
 	return record2;
 }
 export function impl2<F extends {
-	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(drop0?: (value: F) => void): {} {
 	const record3 = {};
 	return record3;
 }
 export function impl3<F extends {
-	"call"(arg0: number, caller0?: Location, traitCaller?: Location): RustString;
+	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): RustStringType;
 }["call"]>(drop0?: (value: F) => void): {} {
 	const record4 = {};
 	return record4;
 }
 export function impl4<F extends {
-	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(supertrait0: {}, drop0?: (value: F) => void): {
 	readonly op: {};
 } {

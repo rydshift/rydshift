@@ -3,7 +3,7 @@ source: tooling/cli/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
 import { I32, U8, Usize, IntegerCrossing, Bool, Str, Fmt, print, Island, Vec, some, ok, err, panicArguments, unwinding, Option, Result, ref, RefRecord, Never, Discriminant, HashMap, HashSet, BTreeMap, BTreeSet, VecDeque, BinaryHeap, Iter, Location, RandomState } from "@rydshift/mirror";
-import type { Arguments, Argument, ArrayIter, RepeatIter, RepeatNIter, MapIter } from "@rydshift/mirror";
+import type { OptionType, ResultType, Arguments, Argument, IterType, HashMapType, HashSetType, BTreeMapType, BTreeSetType, VecDequeType, BinaryHeapType, RandomStateType, ArrayIter, RepeatIter, RepeatNIter, MapIter, LocationType } from "@rydshift/mirror";
 import { Brittle, impl10, impl12, impl13, impl15, impl16, impl18, impl19, drop_2 } from "./kit.ts";
 const panicSite0 = Location.at("tooling/testground/src/std_sequences.rs", 16, 9);
 const panicSite1 = Location.at("tooling/testground/src/std_sequences.rs", 72, 59);
@@ -17,7 +17,7 @@ const panicSite8 = Location.at("tooling/testground/src/std_sequences.rs", 269, 6
 function dropGlue0<
 	Value,
 	Parameter1
->(value: Result<Value, Parameter1>, drop0?: (value: Value) => void, drop1?: (value: Parameter1) => void): void {
+>(value: ResultType<Value, Parameter1>, drop0?: (value: Value) => void, drop1?: (value: Parameter1) => void): void {
 	if (value.ok) {
 		{
 			const dropped2 = value.value;
@@ -37,7 +37,7 @@ function dropGlue0<
 function dropGlue1(value: Brittle): void {
 	drop_2(value);
 }
-function dropGlue2(value: Option<Brittle>): void {
+function dropGlue2(value: OptionType<Brittle>): void {
 	if (value !== null) {
 		dropGlue1(value);
 	}
@@ -50,100 +50,100 @@ function dropGlue3(value: Brittle[]): void {
 function dropGlue5(value: [number, Brittle]): void {
 	dropGlue1(value[1]);
 }
-function dropGlue4(value: Option<[number, Brittle]>): void {
+function dropGlue4(value: OptionType<[number, Brittle]>): void {
 	if (value !== null) {
 		dropGlue5(value);
 	}
 }
-function dropGlue7(value: VecDeque<Brittle>): void {
+function dropGlue7(value: VecDequeType<Brittle>): void {
 	Vec.dropEach(value, (element) => {
 		dropGlue1(element);
 	});
 }
-function dropGlue6(value: Option<VecDeque<Brittle>>): void {
+function dropGlue6(value: OptionType<VecDequeType<Brittle>>): void {
 	if (value !== null) {
 		dropGlue7(value);
 	}
 }
-function dropGlue8(value: Result<VecDeque<Brittle>, Brittle>): void {
+function dropGlue8(value: ResultType<VecDequeType<Brittle>, Brittle>): void {
 	if (value.ok) {
 		dropGlue7(value.value);
 	} else {
 		dropGlue1(value.error);
 	}
 }
-function dropGlue10(value: BTreeSet<Brittle>): void {
+function dropGlue10(value: BTreeSetType<Brittle>): void {
 	Vec.dropEach(BTreeSet.dropOrder(value), (element) => {
 		dropGlue1(element);
 	});
 }
-function dropGlue9(value: Result<BTreeSet<Brittle>, Brittle>): void {
+function dropGlue9(value: ResultType<BTreeSetType<Brittle>, Brittle>): void {
 	if (value.ok) {
 		dropGlue10(value.value);
 	} else {
 		dropGlue1(value.error);
 	}
 }
-function dropGlue12(value: HashSet<Brittle, RandomState>): void {
+function dropGlue12(value: HashSetType<Brittle, RandomStateType>): void {
 	for (const entry of value) {
 		dropGlue1(entry);
 	}
 }
-function dropGlue11(value: Result<HashSet<Brittle, RandomState>, Brittle>): void {
+function dropGlue11(value: ResultType<HashSetType<Brittle, RandomStateType>, Brittle>): void {
 	if (value.ok) {
 		dropGlue12(value.value);
 	} else {
 		dropGlue1(value.error);
 	}
 }
-function dropGlue14(value: BinaryHeap<Brittle>): void {
+function dropGlue14(value: BinaryHeapType<Brittle>): void {
 	Vec.dropEach(value, (element) => {
 		dropGlue1(element);
 	});
 }
-function dropGlue13(value: Result<BinaryHeap<Brittle>, Brittle>): void {
+function dropGlue13(value: ResultType<BinaryHeapType<Brittle>, Brittle>): void {
 	if (value.ok) {
 		dropGlue14(value.value);
 	} else {
 		dropGlue1(value.error);
 	}
 }
-function dropGlue16(value: HashMap<number | bigint, Brittle, RandomState>): void {
+function dropGlue16(value: HashMapType<number | bigint, Brittle, RandomStateType>): void {
 	for (const entry of value) {
 		dropGlue1(entry[1]);
 	}
 }
-function dropGlue15(value: Option<HashMap<number | bigint, Brittle, RandomState>>): void {
+function dropGlue15(value: OptionType<HashMapType<number | bigint, Brittle, RandomStateType>>): void {
 	if (value !== null) {
 		dropGlue16(value);
 	}
 }
-function dropGlue17(value: Option<HashSet<Brittle, RandomState>>): void {
+function dropGlue17(value: OptionType<HashSetType<Brittle, RandomStateType>>): void {
 	if (value !== null) {
 		dropGlue12(value);
 	}
 }
-function dropGlue19(value: BTreeMap<number | bigint, Brittle>): void {
+function dropGlue19(value: BTreeMapType<number | bigint, Brittle>): void {
 	Vec.dropEach(BTreeMap.dropOrder(value), (entry) => {
 		dropGlue1(entry[1]);
 	});
 }
-function dropGlue18(value: Option<BTreeMap<number | bigint, Brittle>>): void {
+function dropGlue18(value: OptionType<BTreeMapType<number | bigint, Brittle>>): void {
 	if (value !== null) {
 		dropGlue19(value);
 	}
 }
-function dropGlue20(value: Option<BTreeSet<Brittle>>): void {
+function dropGlue20(value: OptionType<BTreeSetType<Brittle>>): void {
 	if (value !== null) {
 		dropGlue10(value);
 	}
 }
-function dropGlue21(value: Option<BinaryHeap<Brittle>>): void {
+function dropGlue21(value: OptionType<BinaryHeapType<Brittle>>): void {
 	if (value !== null) {
 		dropGlue14(value);
 	}
 }
-function dropGlue22(value: Option<Brittle>[]): void {
+function dropGlue22(value: OptionType<Brittle>[]): void {
 	Vec.dropEach(value, (element) => {
 		dropGlue2(element);
 	});
@@ -156,7 +156,7 @@ export function default_(): PanickingDefault {
 function unwrapDefault<
 	Value,
 	Parameter1
->(result: Result<Value, Parameter1>, dictionary2: {
+>(result: ResultType<Value, Parameter1>, dictionary2: {
 	readonly default: () => Value;
 }, drop0?: (value: Value) => void, drop1?: (value: Parameter1) => void): Value {
 	let live = true;
@@ -164,7 +164,7 @@ function unwrapDefault<
 		let unwound2 = false;
 		try {
 			live = false;
-			const operand: Result<Value, Parameter1> = result;
+			const operand: ResultType<Value, Parameter1> = result;
 			let v!: Value;
 			{
 				let unwound = false;
@@ -217,7 +217,7 @@ function unwrapDefault<
 function quiet(name: string): Brittle {
 	return Brittle.quiet(name);
 }
-function failed(error: Brittle): Result<Brittle, Brittle> {
+function failed(error: Brittle): ResultType<Brittle, Brittle> {
 	let live = true;
 	{
 		let unwound = false;
@@ -241,7 +241,7 @@ function failed(error: Brittle): Result<Brittle, Brittle> {
 		}
 	}
 }
-function succeeded(value: Brittle): Result<Brittle, Brittle> {
+function succeeded(value: Brittle): ResultType<Brittle, Brittle> {
 	let live = true;
 	{
 		let unwound = false;
@@ -266,7 +266,7 @@ function succeeded(value: Brittle): Result<Brittle, Brittle> {
 	}
 }
 function options(): undefined {
-	let replaced: Option<Brittle> = some(quiet("insert old"));
+	let replaced: OptionType<Brittle> = some(quiet("insert old"));
 	let live = true;
 	{
 		let unwound3 = false;
@@ -274,7 +274,7 @@ function options(): undefined {
 			let v!: Arguments;
 			const args: [string] = [Option.insert(ref(() => {
 				return replaced;
-			}, (value: Option<Brittle>) => {
+			}, (value: OptionType<Brittle>) => {
 				replaced = value;
 			}), quiet("insert replacement"), false, dropGlue1).name] satisfies [string];
 			const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
@@ -292,7 +292,7 @@ function options(): undefined {
 			print(v);
 			live = false;
 			dropGlue2(replaced);
-			let occupied: Option<Brittle> = some(quiet("held"));
+			let occupied: OptionType<Brittle> = some(quiet("held"));
 			let live2 = true;
 			{
 				let unwound2 = false;
@@ -300,7 +300,7 @@ function options(): undefined {
 					let v2!: Arguments;
 					const args3: [string] = [Option.getOrInsert(ref(() => {
 						return occupied;
-					}, (value2: Option<Brittle>) => {
+					}, (value2: OptionType<Brittle>) => {
 						occupied = value2;
 					}), quiet("unused"), false, dropGlue1).name] satisfies [string];
 					const args4: Argument[] = [Fmt.arg(args3[0], Str.Display.fmt)] satisfies Argument[];
@@ -318,7 +318,7 @@ function options(): undefined {
 					print(v2);
 					live2 = false;
 					dropGlue2(occupied);
-					let vacant: Option<Brittle> = null;
+					let vacant: OptionType<Brittle> = null;
 					let live3 = true;
 					{
 						let unwound = false;
@@ -326,7 +326,7 @@ function options(): undefined {
 							let v3!: Arguments;
 							const args5: [string] = [Option.getOrInsert(ref(() => {
 								return vacant;
-							}, (value3: Option<Brittle>) => {
+							}, (value3: OptionType<Brittle>) => {
 								vacant = value3;
 							}), quiet("inserted"), false, dropGlue1).name] satisfies [string];
 							const args6: Argument[] = [Fmt.arg(args5[0], Str.Display.fmt)] satisfies Argument[];
@@ -605,7 +605,7 @@ function repeats(): undefined {
 							{
 								let unwound13 = false;
 								try {
-									const first: Option<Brittle> = Iter.next(some2);
+									const first: OptionType<Brittle> = Iter.next(some2);
 									let live8 = true;
 									{
 										let unwound12 = false;
@@ -668,7 +668,7 @@ function repeats(): undefined {
 												debugHex: null
 											}]);
 											print(v4);
-											let tmp!: Option<Brittle> | undefined;
+											let tmp!: OptionType<Brittle> | undefined;
 											{
 												let unwound7 = false;
 												try {
@@ -697,7 +697,7 @@ function repeats(): undefined {
 															}
 														}
 													}
-													const t: Option<Brittle> = Iter.last(Iter.repeatN(held6, s6, impl19, dropGlue1), dropGlue1, panicSite2);
+													const t: OptionType<Brittle> = Iter.last(Iter.repeatN(held6, s6, impl19, dropGlue1), dropGlue1, panicSite2);
 													tmp = t;
 													const args9: [boolean] = [Option.isSome(t)] satisfies [boolean];
 													const args10: Argument[] = [Fmt.arg(args9[0], Bool.Display.fmt)] satisfies Argument[];
@@ -758,12 +758,12 @@ function repeats(): undefined {
 											{
 												let unwound11 = false;
 												try {
-													let tmp2!: Option<Brittle> | undefined;
+													let tmp2!: OptionType<Brittle> | undefined;
 													{
 														let unwound9 = false;
 														try {
 															let v6!: Arguments;
-															const t2: Option<Brittle> = Iter.nth(skipped, IntegerCrossing.narrowHybrid(5), dropGlue1);
+															const t2: OptionType<Brittle> = Iter.nth(skipped, IntegerCrossing.narrowHybrid(5), dropGlue1);
 															tmp2 = t2;
 															const args11: [boolean] = [Option.isSome(t2)] satisfies [boolean];
 															const args12: Argument[] = [Fmt.arg(args11[0], Bool.Display.fmt)] satisfies Argument[];
@@ -991,7 +991,7 @@ function iterators(): undefined {
 	{
 		let unwound7 = false;
 		try {
-			const first: Option<Brittle> = Iter.next(values);
+			const first: OptionType<Brittle> = Iter.next(values);
 			let live4 = true;
 			{
 				let unwound6 = false;
@@ -999,9 +999,9 @@ function iterators(): undefined {
 					live3 = false;
 					Iter.drop(values);
 					let v!: Arguments;
-					const args: [Option<string>] = [Option.map(Option.asRef(first), (value: Brittle): string => {
+					const args: [OptionType<string>] = [Option.map(Option.asRef(first), (value: Brittle): string => {
 						return value.name;
-					})] satisfies [Option<string>];
+					})] satisfies [OptionType<string>];
 					const args2: Argument[] = [Fmt.arg(args[0], Option.Debug(Str.Debug).fmt)] satisfies Argument[];
 					v = Fmt.compose(["vec iterator dropped after ", "\n"], args2, [{
 						arg: 0,
@@ -1035,7 +1035,7 @@ function iterators(): undefined {
 						identity: "[identity]",
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 					}, HashMap.WIDE, { value: dropGlue1 }), void 0, { value: dropGlue1 }));
-					let iterator: Iter<Brittle> = HashSet.iter(HashSet.from([quiet("set only element")] satisfies Brittle[], impl12, {
+					let iterator: IterType<Brittle> = HashSet.iter(HashSet.from([quiet("set only element")] satisfies Brittle[], impl12, {
 						...impl15,
 						isEq: true
 					}, {
@@ -1057,7 +1057,7 @@ function iterators(): undefined {
 					{
 						let unwound5 = false;
 						try {
-							const taken: Option<Brittle> = Iter.next(iterator);
+							const taken: OptionType<Brittle> = Iter.next(iterator);
 							let live6 = true;
 							{
 								let unwound4 = false;
@@ -1195,21 +1195,21 @@ function NAMES(): string[] {
 	}
 	return NAMESCell.v;
 }
-function items(stopAt: number | bigint): MapIter<[number | bigint, string], Option<Brittle>> {
+function items(stopAt: number | bigint): MapIter<[number | bigint, string], OptionType<Brittle>> {
 	return Iter.map(IntegerCrossing.iterator(Iter.enumerate(Vec.intoIter<string>(NAMES().slice(), void 0, "positional")), (crossed) => {
 		return IntegerCrossing.pair(crossed, (crossed2) => {
 			return IntegerCrossing.wideHybrid(crossed2);
 		}, IntegerCrossing.same);
 	}), closureOf$[crate]_261264(stopAt));
 }
-function results(stopAt: number | bigint): MapIter<[number | bigint, string], Result<Brittle, Brittle>> {
+function results(stopAt: number | bigint): MapIter<[number | bigint, string], ResultType<Brittle, Brittle>> {
 	return Iter.map(IntegerCrossing.iterator(Iter.enumerate(Vec.intoIter<string>(NAMES().slice(), void 0, "positional")), (crossed) => {
 		return IntegerCrossing.pair(crossed, (crossed2) => {
 			return IntegerCrossing.wideHybrid(crossed2);
 		}, IntegerCrossing.same);
 	}), closureOf$[crate]_261289(stopAt));
 }
-function keyed(stopAt: number | bigint): MapIter<[number | bigint, string], Option<[number | bigint, Brittle]>> {
+function keyed(stopAt: number | bigint): MapIter<[number | bigint, string], OptionType<[number | bigint, Brittle]>> {
 	return Iter.map(IntegerCrossing.iterator(Iter.enumerate(Vec.intoIter<string>(NAMES().slice(), void 0, "positional")), (crossed) => {
 		return IntegerCrossing.pair(crossed, (crossed2) => {
 			return IntegerCrossing.wideHybrid(crossed2);
@@ -1217,7 +1217,7 @@ function keyed(stopAt: number | bigint): MapIter<[number | bigint, string], Opti
 	}), closureOf$[crate]_261318(stopAt));
 }
 function collections(): undefined {
-	const deque: Option<VecDeque<Brittle>> = Iter.collectOptionVecDeque(items(2), {
+	const deque: OptionType<VecDequeType<Brittle>> = Iter.collectOptionVecDeque(items(2), {
 		size: 24,
 		align: 8,
 		niche: {
@@ -1235,7 +1235,7 @@ function collections(): undefined {
 	{
 		let unwound11 = false;
 		try {
-			const heap: Option<BinaryHeap<Brittle>> = Iter.collectOptionBinaryHeap(items(2), impl16, {
+			const heap: OptionType<BinaryHeapType<Brittle>> = Iter.collectOptionBinaryHeap(items(2), impl16, {
 				size: 24,
 				align: 8,
 				niche: {
@@ -1253,7 +1253,7 @@ function collections(): undefined {
 			{
 				let unwound10 = false;
 				try {
-					const treeSet: Option<BTreeSet<Brittle>> = Iter.collectOptionBTreeSet(items(2), impl13, impl16, {
+					const treeSet: OptionType<BTreeSetType<Brittle>> = Iter.collectOptionBTreeSet(items(2), impl13, impl16, {
 						...impl15,
 						isEq: true
 					}, {
@@ -1274,7 +1274,7 @@ function collections(): undefined {
 					{
 						let unwound9 = false;
 						try {
-							const treeMap: Option<BTreeMap<number | bigint, Brittle>> = Iter.collectOptionBTreeMap(keyed(2), Usize.Ord, {
+							const treeMap: OptionType<BTreeMapType<number | bigint, Brittle>> = Iter.collectOptionBTreeMap(keyed(2), Usize.Ord, {
 								...Usize.PartialEq,
 								isEq: true
 							}, {
@@ -1295,7 +1295,7 @@ function collections(): undefined {
 							{
 								let unwound8 = false;
 								try {
-									const hashSet: Option<HashSet<Brittle, RandomState>> = Iter.collectOptionHashSet(items(1), impl12, {
+									const hashSet: OptionType<HashSetType<Brittle, RandomStateType>> = Iter.collectOptionHashSet(items(1), impl12, {
 										...impl15,
 										isEq: true
 									}, RandomState.Default, RandomState.BuildHasher, {
@@ -1316,7 +1316,7 @@ function collections(): undefined {
 									{
 										let unwound7 = false;
 										try {
-											const hashMap: Option<HashMap<number | bigint, Brittle, RandomState>> = Iter.collectOptionHashMap(keyed(1), Usize.Hash, {
+											const hashMap: OptionType<HashMapType<number | bigint, Brittle, RandomStateType>> = Iter.collectOptionHashMap(keyed(1), Usize.Hash, {
 												...Usize.PartialEq,
 												isEq: true
 											}, RandomState.Default, RandomState.BuildHasher, {
@@ -1431,7 +1431,7 @@ function collections(): undefined {
 														}
 													]);
 													print(v);
-													const full: Option<VecDeque<Brittle>> = Iter.collectOptionVecDeque(items(3), {
+													const full: OptionType<VecDequeType<Brittle>> = Iter.collectOptionVecDeque(items(3), {
 														size: 24,
 														align: 8,
 														niche: {
@@ -1467,7 +1467,7 @@ function collections(): undefined {
 															print(v2);
 															live = false;
 															dropGlue6(full);
-															const deque2: Result<VecDeque<Brittle>, Brittle> = Iter.collectResultVecDeque(results(2), {
+															const deque2: ResultType<VecDequeType<Brittle>, Brittle> = Iter.collectResultVecDeque(results(2), {
 																size: 24,
 																align: 8,
 																niche: {
@@ -1503,7 +1503,7 @@ function collections(): undefined {
 																	print(v3);
 																	live2 = false;
 																	dropGlue8(deque2);
-																	const treeSet2: Result<BTreeSet<Brittle>, Brittle> = Iter.collectResultBTreeSet(results(2), impl13, impl16, {
+																	const treeSet2: ResultType<BTreeSetType<Brittle>, Brittle> = Iter.collectResultBTreeSet(results(2), impl13, impl16, {
 																		...impl15,
 																		isEq: true
 																	}, {
@@ -1542,7 +1542,7 @@ function collections(): undefined {
 																			print(v4);
 																			live3 = false;
 																			dropGlue9(treeSet2);
-																			const hashSet2: Result<HashSet<Brittle, RandomState>, Brittle> = Iter.collectResultHashSet(results(1), impl12, {
+																			const hashSet2: ResultType<HashSetType<Brittle, RandomStateType>, Brittle> = Iter.collectResultHashSet(results(1), impl12, {
 																				...impl15,
 																				isEq: true
 																			}, RandomState.Default, RandomState.BuildHasher, {
@@ -1581,7 +1581,7 @@ function collections(): undefined {
 																					print(v5);
 																					live4 = false;
 																					dropGlue11(hashSet2);
-																					const full2: Result<BinaryHeap<Brittle>, Brittle> = Iter.collectResultBinaryHeap(results(3), impl16, {
+																					const full2: ResultType<BinaryHeapType<Brittle>, Brittle> = Iter.collectResultBinaryHeap(results(3), impl16, {
 																						size: 24,
 																						align: 8,
 																						niche: {
@@ -1772,13 +1772,13 @@ export function main(): undefined {
 	return;
 }
 export function panicCaseInsertOldDrop(): undefined {
-	let occupied: Option<Brittle> = some(Brittle.panicking("insert old panics"));
+	let occupied: OptionType<Brittle> = some(Brittle.panicking("insert old panics"));
 	{
 		let unwound = false;
 		try {
 			Option.insert(ref(() => {
 				return occupied;
-			}, (value: Option<Brittle>) => {
+			}, (value: OptionType<Brittle>) => {
 				occupied = value;
 			}), quiet("insert replacement while unwinding"), false, dropGlue1);
 			return;
@@ -1796,13 +1796,13 @@ export function panicCaseInsertOldDrop(): undefined {
 	}
 }
 export function panicCaseGetOrInsertDrop(): undefined {
-	let occupied: Option<Brittle> = some(quiet("held while unwinding"));
+	let occupied: OptionType<Brittle> = some(quiet("held while unwinding"));
 	{
 		let unwound = false;
 		try {
 			Option.getOrInsert(ref(() => {
 				return occupied;
-			}, (value: Option<Brittle>) => {
+			}, (value: OptionType<Brittle>) => {
 				occupied = value;
 			}), Brittle.panicking("unused panics"), false, dropGlue1);
 			return;
@@ -1847,7 +1847,7 @@ export function panicCaseUnwrapDropsError(): undefined {
 	{
 		let unwound2 = false;
 		try {
-			const operand: Result<Brittle, Brittle> = failed(quiet("unwrap error while unwinding"));
+			const operand: ResultType<Brittle, Brittle> = failed(quiet("unwrap error while unwinding"));
 			let v!: Brittle;
 			{
 				let unwound = false;
@@ -1894,7 +1894,7 @@ export function panicCaseExpectDropsError(): undefined {
 	{
 		let unwound2 = false;
 		try {
-			const operand: Result<Brittle, Brittle> = failed(quiet("expect error while unwinding"));
+			const operand: ResultType<Brittle, Brittle> = failed(quiet("expect error while unwinding"));
 			const operand2: string = "expected a value";
 			let v!: Brittle;
 			{
@@ -1942,7 +1942,7 @@ export function panicCaseUnwrapErrDropsValue(): undefined {
 	{
 		let unwound2 = false;
 		try {
-			const operand: Result<Brittle, Brittle> = succeeded(quiet("unwrap err value while unwinding"));
+			const operand: ResultType<Brittle, Brittle> = succeeded(quiet("unwrap err value while unwinding"));
 			let v!: Brittle;
 			{
 				let unwound = false;
@@ -1989,7 +1989,7 @@ export function panicCaseExpectErrDropsValue(): undefined {
 	{
 		let unwound2 = false;
 		try {
-			const operand: Result<Brittle, Brittle> = succeeded(quiet("expect err value while unwinding"));
+			const operand: ResultType<Brittle, Brittle> = succeeded(quiet("expect err value while unwinding"));
 			const operand2: string = "expected an error";
 			let v!: Brittle;
 			{
@@ -2259,7 +2259,7 @@ export function panicCaseVecIteratorRestDrop(): undefined {
 	{
 		let unwound4 = false;
 		try {
-			const _first: Option<Brittle> = Iter.next(values);
+			const _first: OptionType<Brittle> = Iter.next(values);
 			{
 				let unwound3 = false;
 				try {
@@ -2317,8 +2317,8 @@ export function panicCaseMapIteratorRestDrop(): undefined {
 	return;
 }
 export function panicCaseOptionCollectGatheredDrop(): undefined {
-	const held: Option<Brittle> = some(Brittle.panicking("gathered panics"));
-	let s!: Option<Brittle>;
+	const held: OptionType<Brittle> = some(Brittle.panicking("gathered panics"));
+	let s!: OptionType<Brittle>;
 	let live = true;
 	{
 		let unwound = false;
@@ -2341,17 +2341,17 @@ export function panicCaseOptionCollectGatheredDrop(): undefined {
 			}
 		}
 	}
-	const items2: Option<Brittle>[] = [
+	const items2: OptionType<Brittle>[] = [
 		held,
 		s,
 		null
-	] satisfies Option<Brittle>[];
+	] satisfies OptionType<Brittle>[];
 	let live2 = true;
 	{
 		let unwound3 = false;
 		try {
 			live2 = false;
-			const _stopped: Option<VecDeque<Brittle>> = Iter.collectOptionVecDeque(Vec.intoIter<Option<Brittle>>(items2, dropGlue2), {
+			const _stopped: OptionType<VecDequeType<Brittle>> = Iter.collectOptionVecDeque(Vec.intoIter<OptionType<Brittle>>(items2, dropGlue2), {
 				size: 24,
 				align: 8,
 				niche: {
@@ -2400,7 +2400,7 @@ export function panicCaseOptionCollectGatheredDrop(): undefined {
 	}
 }
 export function panicCaseResultCollectIterator(): undefined {
-	const items2: MapIter<string, Result<Brittle, Brittle>> = Iter.map(Vec.intoIter<string>(["gathered before", "panicking item"] satisfies string[], void 0, "positional"), (name: string): Result<Brittle, Brittle> => {
+	const items2: MapIter<string, ResultType<Brittle, Brittle>> = Iter.map(Vec.intoIter<string>(["gathered before", "panicking item"] satisfies string[], void 0, "positional"), (name: string): ResultType<Brittle, Brittle> => {
 		if ({
 			...RefRecord.sharedPartialEq({
 				...Str.PartialEq,
@@ -2417,7 +2417,7 @@ export function panicCaseResultCollectIterator(): undefined {
 		let unwound2 = false;
 		try {
 			live = false;
-			const _stopped: Result<BTreeSet<Brittle>, Brittle> = Iter.collectResultBTreeSet(items2, impl13, impl16, {
+			const _stopped: ResultType<BTreeSetType<Brittle>, Brittle> = Iter.collectResultBTreeSet(items2, impl13, impl16, {
 				...impl15,
 				isEq: true
 			}, {
@@ -2469,7 +2469,7 @@ export function panicCaseResultCollectIterator(): undefined {
 	}
 }
 export function panicCaseRepeatLastIsInfinite(): undefined {
-	const _last: Option<Brittle> = Iter.last(Iter.repeat(quiet("repeated forever"), impl19, dropGlue1), dropGlue1, panicSite8);
+	const _last: OptionType<Brittle> = Iter.last(Iter.repeat(quiet("repeated forever"), impl19, dropGlue1), dropGlue1, panicSite8);
 	{
 		let unwound = false;
 		try {
@@ -2487,14 +2487,14 @@ export function panicCaseRepeatLastIsInfinite(): undefined {
 		}
 	}
 }
-export const impl0 = { default: () => {
+export const impl0 = { default: (): PanickingDefault => {
 	return default_();
 } };
 const closureOf$[crate]_261264 = (stopAt2: number | bigint): {
-	"call"(arg0: [number | bigint, string], caller0?: Location, traitCaller?: Location): Option<Brittle>;
+	"call"(arg0: [number | bigint, string], caller0?: LocationType, traitCaller?: LocationType): OptionType<Brittle>;
 }["call"] => {
 	const stopAt3: number | bigint = stopAt2;
-	return Island.closureMade("[crate]:261264", [stopAt2], (parameter: [number | bigint, string]): Option<Brittle> => {
+	return Island.closureMade("[crate]:261264", [stopAt2], (parameter: [number | bigint, string]): OptionType<Brittle> => {
 		let index!: number | bigint;
 		let name!: string;
 		const patternValue = parameter;
@@ -2515,10 +2515,10 @@ Island.registerClosure("[crate]:261264", Island.of<[number | bigint]>({
 	}
 }), closureOf$[crate]_261264);
 const closureOf$[crate]_261289 = (stopAt2: number | bigint): {
-	"call"(arg0: [number | bigint, string], caller0?: Location, traitCaller?: Location): Result<Brittle, Brittle>;
+	"call"(arg0: [number | bigint, string], caller0?: LocationType, traitCaller?: LocationType): ResultType<Brittle, Brittle>;
 }["call"] => {
 	const stopAt3: number | bigint = stopAt2;
-	return Island.closureMade("[crate]:261289", [stopAt2], (parameter: [number | bigint, string]): Result<Brittle, Brittle> => {
+	return Island.closureMade("[crate]:261289", [stopAt2], (parameter: [number | bigint, string]): ResultType<Brittle, Brittle> => {
 		let index!: number | bigint;
 		let name!: string;
 		const patternValue = parameter;
@@ -2539,10 +2539,10 @@ Island.registerClosure("[crate]:261289", Island.of<[number | bigint]>({
 	}
 }), closureOf$[crate]_261289);
 const closureOf$[crate]_261318 = (stopAt2: number | bigint): {
-	"call"(arg0: [number | bigint, string], caller0?: Location, traitCaller?: Location): Option<[number | bigint, Brittle]>;
+	"call"(arg0: [number | bigint, string], caller0?: LocationType, traitCaller?: LocationType): OptionType<[number | bigint, Brittle]>;
 }["call"] => {
 	const stopAt3: number | bigint = stopAt2;
-	return Island.closureMade("[crate]:261318", [stopAt2], (parameter: [number | bigint, string]): Option<[number | bigint, Brittle]> => {
+	return Island.closureMade("[crate]:261318", [stopAt2], (parameter: [number | bigint, string]): OptionType<[number | bigint, Brittle]> => {
 		let index!: number | bigint;
 		let name!: string;
 		const patternValue = parameter;
@@ -2563,14 +2563,14 @@ Island.registerClosure("[crate]:261318", Island.of<[number | bigint]>({
 	}
 }), closureOf$[crate]_261318);
 const pointed$[crate]_261444: {
-	"call"(arg0: VecDeque<Brittle>, caller0?: Location, traitCaller?: Location): number | bigint;
-}["call"] = (argument0_: VecDeque<Brittle>): number | bigint => {
+	"call"(arg0: VecDequeType<Brittle>, caller0?: LocationType, traitCaller?: LocationType): number | bigint;
+}["call"] = (argument0_: VecDequeType<Brittle>): number | bigint => {
 	return IntegerCrossing.wideHybrid(VecDeque.len(argument0_));
 };
 Island.registerValue("[crate]:261444", pointed$[crate]_261444);
 const pointed$[crate]_261570: {
-	"call"(arg0: BinaryHeap<Brittle>, caller0?: Location, traitCaller?: Location): number | bigint;
-}["call"] = (argument0_2: BinaryHeap<Brittle>): number | bigint => {
+	"call"(arg0: BinaryHeapType<Brittle>, caller0?: LocationType, traitCaller?: LocationType): number | bigint;
+}["call"] = (argument0_2: BinaryHeapType<Brittle>): number | bigint => {
 	return IntegerCrossing.wideHybrid(BinaryHeap.len(argument0_2));
 };
 Island.registerValue("[crate]:261570", pointed$[crate]_261570);

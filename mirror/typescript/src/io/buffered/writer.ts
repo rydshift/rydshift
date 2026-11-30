@@ -13,7 +13,7 @@ import { stdAt } from "../../lang/std-site.ts";
 import { BUF_WRITER_FLUSH_CONSUMED } from "../../lang/std-locations.ts";
 import type { Debug, Display } from "../../lang/traits.ts";
 import { ref, type Ref } from "../../lang/ref.ts";
-import type { Result } from "../../result/index.ts";
+import type { Result } from "../../result/result.ts";
 import { err, ok } from "../../result/result.ts";
 import { BYTE_LAYOUT } from "../../string/bytes.ts";
 import { capacity, made } from "../../vec/capacity.ts";

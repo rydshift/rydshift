@@ -6,13 +6,13 @@ import type {
 } from "./future.ts";
 
 export * as Future from "./namespaces/future.ts";
-export type Future<T> = FutureObject<T>;
+export type FutureType<T> = FutureObject<T>;
 export * as Waker from "./namespaces/waker.ts";
-export type Waker = WakerObject;
+export type WakerType = WakerObject;
 export * as Context from "./namespaces/context.ts";
-export type Context = ContextObject;
+export type ContextType = ContextObject;
 
 export * as Poll from "./namespaces/poll.ts";
-export type Poll<T> = PollObject<T>;
+export type PollType<T> = PollObject<T>;
 
 export type { Coroutine } from "./future.ts";

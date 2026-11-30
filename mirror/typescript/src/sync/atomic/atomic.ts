@@ -4,7 +4,7 @@ import type { Location } from "../../lang/location.ts";
 import type { Debug, Default } from "../../lang/traits.ts";
 import { ref, type Ref } from "../../lang/ref.ts";
 import { err, ok } from "../../result/result.ts";
-import type { Result } from "../../result/index.ts";
+import type { Result } from "../../result/result.ts";
 import type { Integer } from "../../num/integer/spec.ts";
 import type { IntegerNamespace } from "../../num/integer/types.ts";
 import { stdAt } from "../../lang/std-site.ts";

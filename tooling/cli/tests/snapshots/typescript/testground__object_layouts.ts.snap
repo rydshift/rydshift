@@ -3,13 +3,13 @@ source: tooling/cli/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
 import { U8, U16, U32, U64, Usize, Bool, Str, RustString, Fmt, Formatter, Dyn, Closure, print, Io, Island, Vec, some, ok, err, panicArguments, unwinding, Option, Result, Tuple, Unit, ref, FmtError, Discriminant, Unwind, Location, Cow, Hasher, DefaultHasher } from "@rydshift/mirror";
-import type { ErrorVtable, ErrorKind, IoError, Arguments, Argument, Ref, SliceMut, HasherRecord, WriteRecord, IoWriteRecord, SortLayout, PanicHookInfo } from "@rydshift/mirror";
+import type { DynType, ErrorVtable, ErrorKind, IoError, OptionType, ResultType, Arguments, Argument, Ref, FormatterType, SliceMut, FmtErrorType, RustStringType, HasherRecord, WriteRecord, IoWriteRecord, DefaultHasherType, CowType, SortLayout, LocationType, PanicHookInfo } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/testground/src/object_layouts.rs", 56, 51);
 const panicSite1 = Location.at("tooling/testground/src/object_layouts.rs", 109, 46);
 const panicSite2 = Location.at("tooling/testground/src/object_layouts.rs", 115, 47);
 const panicSite3 = Location.at("tooling/testground/src/object_layouts.rs", 116, 49);
 const panicSite4 = Location.at("tooling/testground/src/object_layouts.rs", 134, 11);
-function dropGlue0(value: Result<never, Dyn<{
+function dropGlue0(value: ResultType<never, DynType<{
 	readonly typeId: string;
 } & {
 	readonly Any: {
@@ -28,11 +28,11 @@ type Failure = {
 	0: number;
 	1: number;
 };
-export function fmt(self: Failure, f: Formatter): Result<undefined, FmtError> {
+export function fmt(self: Failure, f: FormatterType): ResultType<undefined, FmtErrorType> {
 	return Fmt.debugTupleFieldsFinish(f, "Failure", [self[0], self[1]], [U32.Debug, U16.Debug]);
 }
-export function fmt2(self: Failure, formatter: Formatter): Result<undefined, FmtError> {
-	const s: Formatter = formatter;
+export function fmt2(self: Failure, formatter: FormatterType): ResultType<undefined, FmtErrorType> {
+	const s: FormatterType = formatter;
 	let v!: Arguments;
 	const args: [number, number] = [self[0], self[1]] satisfies [number, number];
 	const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt), Fmt.arg(args[1], U16.Display.fmt)] satisfies Argument[];
@@ -68,7 +68,7 @@ function measured<T>(value: T, layout0: SortLayout, drop0?: (value: T) => void):
 }
 function formatting(): undefined {
 	const vt = U64.Display;
-	const shown: Dyn<unknown> = {
+	const shown: DynType<unknown> = {
 		data: 7n,
 		layout: {
 			size: 8,
@@ -89,16 +89,16 @@ function formatting(): undefined {
 		let unwound = false;
 		try {
 			let v!: Arguments;
-			const args: [number | bigint, number | bigint, Dyn<unknown>] = [
+			const args: [number | bigint, number | bigint, DynType<unknown>] = [
 				Dyn.layout(shown).size,
 				Dyn.layout(shown).align,
 				shown
-			] satisfies [number | bigint, number | bigint, Dyn<unknown>];
+			] satisfies [number | bigint, number | bigint, DynType<unknown>];
 			const args2: Argument[] = [
 				Fmt.arg(args[0], Usize.Display.fmt),
 				Fmt.arg(args[1], Usize.Display.fmt),
 				Fmt.arg(args[2], (Dyn.Display as {
-					"fmt"(value: unknown, formatter: Formatter): unknown;
+					"fmt"(value: unknown, formatter: FormatterType): unknown;
 				}).fmt)
 			] satisfies Argument[];
 			v = Fmt.compose([
@@ -176,7 +176,7 @@ function formatting(): undefined {
 				Dyn.drop(value);
 			}), listed] satisfies [[number | bigint, number | bigint], unknown];
 			const args4: Argument[] = [Fmt.arg(args3[0], Tuple.Debug<[number | bigint, number | bigint]>([Usize.Debug, Usize.Debug]).fmt), Fmt.arg(args3[1], (Dyn.Debug as {
-				"fmt"(value: unknown, formatter: Formatter): unknown;
+				"fmt"(value: unknown, formatter: FormatterType): unknown;
 			} & {
 				readonly trustedRandomAccess?: boolean | undefined;
 			}).fmt)] satisfies Argument[];
@@ -237,7 +237,7 @@ function formatting(): undefined {
 				Dyn.drop(value);
 			}), hex] satisfies [[number | bigint, number | bigint], unknown];
 			const args6: Argument[] = [Fmt.arg(args5[0], Tuple.Debug<[number | bigint, number | bigint]>([Usize.Debug, Usize.Debug]).fmt), Fmt.arg(args5[1], (Dyn.LowerHex as {
-				"fmt"(value: unknown, formatter: Formatter): unknown;
+				"fmt"(value: unknown, formatter: FormatterType): unknown;
 			}).fmt)] satisfies Argument[];
 			v3 = Fmt.compose([
 				"",
@@ -284,13 +284,13 @@ function comparisonsAndViews(): undefined {
 		...U8.PartialEq,
 		isEq: true
 	};
-	const compared: Dyn<({
-		"eq"(left: unknown, right: number, at?: Location): boolean;
+	const compared: DynType<({
+		"eq"(left: unknown, right: number, at?: LocationType): boolean;
 	} & {
 		readonly isEq?: boolean | undefined;
 	}) & {
 		readonly PartialEq: {
-			"eq"(left: unknown, right: number, at?: Location): boolean;
+			"eq"(left: unknown, right: number, at?: LocationType): boolean;
 		} & {
 			readonly isEq?: boolean | undefined;
 		};
@@ -319,13 +319,13 @@ function comparisonsAndViews(): undefined {
 		let unwound = false;
 		try {
 			let v!: Arguments;
-			const args: [[number | bigint, number | bigint], boolean] = [measured<Dyn<({
-				"eq"(left: unknown, right: number, at?: Location): boolean;
+			const args: [[number | bigint, number | bigint], boolean] = [measured<DynType<({
+				"eq"(left: unknown, right: number, at?: LocationType): boolean;
 			} & {
 				readonly isEq?: boolean | undefined;
 			}) & {
 				readonly PartialEq: {
-					"eq"(left: unknown, right: number, at?: Location): boolean;
+					"eq"(left: unknown, right: number, at?: LocationType): boolean;
 				} & {
 					readonly isEq?: boolean | undefined;
 				};
@@ -341,13 +341,13 @@ function comparisonsAndViews(): undefined {
 				name: "dyn core::cmp::PartialEq<u8>",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-			}, (value: Dyn<({
-				"eq"(left: unknown, right: number, at?: Location): boolean;
+			}, (value: DynType<({
+				"eq"(left: unknown, right: number, at?: LocationType): boolean;
 			} & {
 				readonly isEq?: boolean | undefined;
 			}) & {
 				readonly PartialEq: {
-					"eq"(left: unknown, right: number, at?: Location): boolean;
+					"eq"(left: unknown, right: number, at?: LocationType): boolean;
 				} & {
 					readonly isEq?: boolean | undefined;
 				};
@@ -358,13 +358,13 @@ function comparisonsAndViews(): undefined {
 			}>): void => {
 				Dyn.drop(value);
 			}), {
-				...Dyn.objectPartialEq((value: Dyn<({
-					"eq"(left: unknown, right: number, at?: Location): boolean;
+				...Dyn.objectPartialEq((value: DynType<({
+					"eq"(left: unknown, right: number, at?: LocationType): boolean;
 				} & {
 					readonly isEq?: boolean | undefined;
 				}) & {
 					readonly PartialEq: {
-						"eq"(left: unknown, right: number, at?: Location): boolean;
+						"eq"(left: unknown, right: number, at?: LocationType): boolean;
 					} & {
 						readonly isEq?: boolean | undefined;
 					};
@@ -404,10 +404,10 @@ function comparisonsAndViews(): undefined {
 				debugHex: null
 			}]);
 			print(v);
-			const vt2 = { asRef: (value: RustString) => {
+			const vt2 = { asRef: (value: RustStringType) => {
 				return value.text;
 			} };
-			const text: Dyn<{
+			const text: DynType<{
 				"asRef"(left: unknown): string;
 			} & {
 				readonly AsRef: {
@@ -441,7 +441,7 @@ function comparisonsAndViews(): undefined {
 				}
 			};
 			let v2!: Arguments;
-			const args3: [[number | bigint, number | bigint], string] = [measured<Dyn<{
+			const args3: [[number | bigint, number | bigint], string] = [measured<DynType<{
 				"asRef"(left: unknown): string;
 			} & {
 				readonly AsRef: {
@@ -459,7 +459,7 @@ function comparisonsAndViews(): undefined {
 				name: "dyn core::convert::AsRef<str>",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-			}, (value: Dyn<{
+			}, (value: DynType<{
 				"asRef"(left: unknown): string;
 			} & {
 				readonly AsRef: {
@@ -471,7 +471,7 @@ function comparisonsAndViews(): undefined {
 				readonly [Dyn.PLACED]?: boolean;
 			}>): void => {
 				Dyn.drop(value);
-			}), { asRef: (value: Dyn<{
+			}), { asRef: (value: DynType<{
 				"asRef"(left: unknown): string;
 			} & {
 				readonly AsRef: {
@@ -514,7 +514,7 @@ function comparisonsAndViews(): undefined {
 			const vt3 = { deref: (value: number) => {
 				return value;
 			} };
-			const pointed: Dyn<{
+			const pointed: DynType<{
 				"deref"(left: unknown): number;
 			} & {
 				readonly Deref: {
@@ -548,7 +548,7 @@ function comparisonsAndViews(): undefined {
 				}
 			};
 			let v3!: Arguments;
-			const args5: [[number | bigint, number | bigint], number] = [measured<Dyn<{
+			const args5: [[number | bigint, number | bigint], number] = [measured<DynType<{
 				"deref"(left: unknown): number;
 			} & {
 				readonly Deref: {
@@ -566,7 +566,7 @@ function comparisonsAndViews(): undefined {
 				name: "dyn core::ops::deref::Deref<Target = u8>",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-			}, (value: Dyn<{
+			}, (value: DynType<{
 				"deref"(left: unknown): number;
 			} & {
 				readonly Deref: {
@@ -578,7 +578,7 @@ function comparisonsAndViews(): undefined {
 				readonly [Dyn.PLACED]?: boolean;
 			}>): void => {
 				Dyn.drop(value);
-			}), Dyn.objectDeref((value: Dyn<{
+			}), Dyn.objectDeref((value: DynType<{
 				"deref"(left: unknown): number;
 			} & {
 				readonly Deref: {
@@ -618,14 +618,14 @@ function comparisonsAndViews(): undefined {
 				debugHex: null
 			}]);
 			print(v3);
-			const vt4 = { index: (left: number[], right: number | bigint, at?: Location) => {
+			const vt4 = { index: (left: number[], right: number | bigint, at?: LocationType) => {
 				return Vec.index(left, right, at);
 			} };
-			const indexed: Dyn<{
-				"index"(left: unknown, right: number | bigint, at?: Location): number;
+			const indexed: DynType<{
+				"index"(left: unknown, right: number | bigint, at?: LocationType): number;
 			} & {
 				readonly Index: {
-					"index"(left: unknown, right: number | bigint, at?: Location): number;
+					"index"(left: unknown, right: number | bigint, at?: LocationType): number;
 				};
 			} & {
 				[Dyn.DROP_GLUE]?(value: unknown): void;
@@ -654,11 +654,11 @@ function comparisonsAndViews(): undefined {
 				}
 			};
 			let v4!: Arguments;
-			const args7: [[number | bigint, number | bigint], number] = [measured<Dyn<{
-				"index"(left: unknown, right: number | bigint, at?: Location): number;
+			const args7: [[number | bigint, number | bigint], number] = [measured<DynType<{
+				"index"(left: unknown, right: number | bigint, at?: LocationType): number;
 			} & {
 				readonly Index: {
-					"index"(left: unknown, right: number | bigint, at?: Location): number;
+					"index"(left: unknown, right: number | bigint, at?: LocationType): number;
 				};
 			} & {
 				[Dyn.DROP_GLUE]?(value: unknown): void;
@@ -672,11 +672,11 @@ function comparisonsAndViews(): undefined {
 				name: "dyn core::ops::index::Index<usize, Output = u8>",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-			}, (value: Dyn<{
-				"index"(left: unknown, right: number | bigint, at?: Location): number;
+			}, (value: DynType<{
+				"index"(left: unknown, right: number | bigint, at?: LocationType): number;
 			} & {
 				readonly Index: {
-					"index"(left: unknown, right: number | bigint, at?: Location): number;
+					"index"(left: unknown, right: number | bigint, at?: LocationType): number;
 				};
 			} & {
 				[Dyn.DROP_GLUE]?(value: unknown): void;
@@ -684,11 +684,11 @@ function comparisonsAndViews(): undefined {
 				readonly [Dyn.PLACED]?: boolean;
 			}>): void => {
 				Dyn.drop(value);
-			}), Dyn.objectIndex((value: Dyn<{
-				"index"(left: unknown, right: number | bigint, at?: Location): number;
+			}), Dyn.objectIndex((value: DynType<{
+				"index"(left: unknown, right: number | bigint, at?: LocationType): number;
 			} & {
 				readonly Index: {
-					"index"(left: unknown, right: number | bigint, at?: Location): number;
+					"index"(left: unknown, right: number | bigint, at?: LocationType): number;
 				};
 			} & {
 				[Dyn.DROP_GLUE]?(value: unknown): void;
@@ -739,9 +739,9 @@ function comparisonsAndViews(): undefined {
 	}
 }
 function writersAndHashers(): undefined {
-	let text: RustString = RustString.new();
+	let text: RustStringType = RustString.new();
 	const vt = RustString.FmtWrite;
-	const written: Dyn<{
+	const written: DynType<{
 		readonly FmtWrite: WriteRecord<unknown>;
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
@@ -749,7 +749,7 @@ function writersAndHashers(): undefined {
 		readonly [Dyn.PLACED]?: boolean;
 	}> = Dyn.lent(ref(() => {
 		return text;
-	}, (value: RustString) => {
+	}, (value: RustStringType) => {
 		text = value;
 	}), {
 		size: 24,
@@ -771,7 +771,7 @@ function writersAndHashers(): undefined {
 		[Dyn.PLACED]: true
 	});
 	let v!: Arguments;
-	const args: [[number | bigint, number | bigint], Result<undefined, FmtError>] = [measured<Dyn<{
+	const args: [[number | bigint, number | bigint], ResultType<undefined, FmtErrorType>] = [measured<DynType<{
 		readonly FmtWrite: WriteRecord<unknown>;
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
@@ -785,7 +785,7 @@ function writersAndHashers(): undefined {
 		name: "dyn core::fmt::Write",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	}, (value: Dyn<{
+	}, (value: DynType<{
 		readonly FmtWrite: WriteRecord<unknown>;
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
@@ -794,7 +794,7 @@ function writersAndHashers(): undefined {
 	}>): void => {
 		Dyn.drop(value);
 	}), {
-		writeStr: (writer: Dyn<{
+		writeStr: (writer: DynType<{
 			readonly FmtWrite: WriteRecord<unknown>;
 		} & {
 			[Dyn.DROP_GLUE]?(value: unknown): void;
@@ -803,7 +803,7 @@ function writersAndHashers(): undefined {
 		}>, operand: string) => {
 			return writer.vtable.FmtWrite.writeStr(Dyn.place(writer), operand);
 		},
-		writeChar: (writer: Dyn<{
+		writeChar: (writer: DynType<{
 			readonly FmtWrite: WriteRecord<unknown>;
 		} & {
 			[Dyn.DROP_GLUE]?(value: unknown): void;
@@ -812,7 +812,7 @@ function writersAndHashers(): undefined {
 		}>, operand: string) => {
 			return writer.vtable.FmtWrite.writeChar(Dyn.place(writer), operand);
 		},
-		writeFmt: (writer: Dyn<{
+		writeFmt: (writer: DynType<{
 			readonly FmtWrite: WriteRecord<unknown>;
 		} & {
 			[Dyn.DROP_GLUE]?(value: unknown): void;
@@ -821,7 +821,7 @@ function writersAndHashers(): undefined {
 		}>, operand: Arguments) => {
 			return writer.vtable.FmtWrite.writeFmt(Dyn.place(writer), operand);
 		}
-	}.writeStr(written, "w")] satisfies [[number | bigint, number | bigint], Result<undefined, FmtError>];
+	}.writeStr(written, "w")] satisfies [[number | bigint, number | bigint], ResultType<undefined, FmtErrorType>];
 	const args2: Argument[] = [Fmt.arg(args[0], Tuple.Debug<[number | bigint, number | bigint]>([Usize.Debug, Usize.Debug]).fmt), Fmt.arg(args[1], Result.Debug(Unit.Debug, FmtError.Debug).fmt)] satisfies Argument[];
 	v = Fmt.compose([
 		"",
@@ -859,7 +859,7 @@ function writersAndHashers(): undefined {
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}) satisfies number[];
 	const vt2 = Io.VecWrite;
-	const sink: Dyn<{
+	const sink: DynType<{
 		readonly IoWrite: IoWriteRecord<unknown, number | bigint>;
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
@@ -888,7 +888,7 @@ function writersAndHashers(): undefined {
 		}
 	};
 	let v2!: Arguments;
-	const args3: [[number | bigint, number | bigint], Option<number | bigint>] = [measured<Dyn<{
+	const args3: [[number | bigint, number | bigint], OptionType<number | bigint>] = [measured<DynType<{
 		readonly IoWrite: IoWriteRecord<unknown, number | bigint>;
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
@@ -902,7 +902,7 @@ function writersAndHashers(): undefined {
 		name: "dyn core::io::write::Write",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	}, (value: Dyn<{
+	}, (value: DynType<{
 		readonly IoWrite: IoWriteRecord<unknown, number | bigint>;
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
@@ -911,7 +911,7 @@ function writersAndHashers(): undefined {
 	}>): void => {
 		Dyn.drop(value);
 	}), Result.ok({
-		write: (writer: Dyn<{
+		write: (writer: DynType<{
 			readonly IoWrite: IoWriteRecord<unknown, number | bigint>;
 		} & {
 			[Dyn.DROP_GLUE]?(value: unknown): void;
@@ -920,7 +920,7 @@ function writersAndHashers(): undefined {
 		}>, operand: number[] | SliceMut<number>) => {
 			return writer.vtable.IoWrite.write(Dyn.place(writer), operand);
 		},
-		writeAll: (writer: Dyn<{
+		writeAll: (writer: DynType<{
 			readonly IoWrite: IoWriteRecord<unknown, number | bigint>;
 		} & {
 			[Dyn.DROP_GLUE]?(value: unknown): void;
@@ -929,7 +929,7 @@ function writersAndHashers(): undefined {
 		}>, operand: number[] | SliceMut<number>) => {
 			return writer.vtable.IoWrite.writeAll(Dyn.place(writer), operand);
 		},
-		writeVectored: (writer: Dyn<{
+		writeVectored: (writer: DynType<{
 			readonly IoWrite: IoWriteRecord<unknown, number | bigint>;
 		} & {
 			[Dyn.DROP_GLUE]?(value: unknown): void;
@@ -938,7 +938,7 @@ function writersAndHashers(): undefined {
 		}>, operand: (number[] | SliceMut<number>)[] | SliceMut<number[] | SliceMut<number>>) => {
 			return writer.vtable.IoWrite.writeVectored(Dyn.place(writer), operand);
 		},
-		writeAllVectored: (writer: Dyn<{
+		writeAllVectored: (writer: DynType<{
 			readonly IoWrite: IoWriteRecord<unknown, number | bigint>;
 		} & {
 			[Dyn.DROP_GLUE]?(value: unknown): void;
@@ -947,7 +947,7 @@ function writersAndHashers(): undefined {
 		}>, operand: (number[] | SliceMut<number>)[] | SliceMut<number[] | SliceMut<number>>) => {
 			return writer.vtable.IoWrite.writeAllVectored(Dyn.place(writer), operand);
 		},
-		isWriteVectored: (writer: Dyn<{
+		isWriteVectored: (writer: DynType<{
 			readonly IoWrite: IoWriteRecord<unknown, number | bigint>;
 		} & {
 			[Dyn.DROP_GLUE]?(value: unknown): void;
@@ -956,7 +956,7 @@ function writersAndHashers(): undefined {
 		}>) => {
 			return writer.vtable.IoWrite.isWriteVectored(Dyn.place(writer));
 		},
-		writeFmt: (writer: Dyn<{
+		writeFmt: (writer: DynType<{
 			readonly IoWrite: IoWriteRecord<unknown, number | bigint>;
 		} & {
 			[Dyn.DROP_GLUE]?(value: unknown): void;
@@ -965,7 +965,7 @@ function writersAndHashers(): undefined {
 		}>, operand: Arguments) => {
 			return writer.vtable.IoWrite.writeFmt(Dyn.place(writer), operand);
 		},
-		flush: (writer: Dyn<{
+		flush: (writer: DynType<{
 			readonly IoWrite: IoWriteRecord<unknown, number | bigint>;
 		} & {
 			[Dyn.DROP_GLUE]?(value: unknown): void;
@@ -974,7 +974,7 @@ function writersAndHashers(): undefined {
 		}>) => {
 			return writer.vtable.IoWrite.flush(Dyn.place(writer));
 		}
-	}.write(sink, [1, 2] satisfies number[]))] satisfies [[number | bigint, number | bigint], Option<number | bigint>];
+	}.write(sink, [1, 2] satisfies number[]))] satisfies [[number | bigint, number | bigint], OptionType<number | bigint>];
 	const args4: Argument[] = [Fmt.arg(args3[0], Tuple.Debug<[number | bigint, number | bigint]>([Usize.Debug, Usize.Debug]).fmt), Fmt.arg(args3[1], Option.Debug(Usize.Debug).fmt)] satisfies Argument[];
 	v2 = Fmt.compose([
 		"",
@@ -1002,9 +1002,9 @@ function writersAndHashers(): undefined {
 		debugHex: null
 	}]);
 	print(v2);
-	let plain: DefaultHasher = DefaultHasher.new();
+	let plain: DefaultHasherType = DefaultHasher.new();
 	const vt3 = Hasher.record;
-	const hasher: Dyn<HasherRecord<unknown> & {
+	const hasher: DynType<HasherRecord<unknown> & {
 		readonly Hasher: HasherRecord<unknown>;
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
@@ -1028,7 +1028,7 @@ function writersAndHashers(): undefined {
 	};
 	Hasher.writeU8(Hasher.dynamicHybrid(hasher), 1);
 	let v3!: Arguments;
-	const args5: [[number | bigint, number | bigint]] = [measured<Dyn<HasherRecord<unknown> & {
+	const args5: [[number | bigint, number | bigint]] = [measured<DynType<HasherRecord<unknown> & {
 		readonly Hasher: HasherRecord<unknown>;
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
@@ -1042,7 +1042,7 @@ function writersAndHashers(): undefined {
 		name: "dyn core::hash::Hasher",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	}, (value: Dyn<HasherRecord<unknown> & {
+	}, (value: DynType<HasherRecord<unknown> & {
 		readonly Hasher: HasherRecord<unknown>;
 	} & {
 		[Dyn.DROP_GLUE]?(value: unknown): void;
@@ -1068,7 +1068,7 @@ function writersAndHashers(): undefined {
 }
 function errorsAndAny(): undefined {
 	const vt = impl2;
-	const failure: Dyn<ErrorVtable> = {
+	const failure: DynType<ErrorVtable> = {
 		data: {
 			0: 3,
 			1: 4
@@ -1093,7 +1093,7 @@ function errorsAndAny(): undefined {
 		let unwound3 = false;
 		try {
 			let v!: Arguments;
-			const args: [[number | bigint, number | bigint], Dyn<ErrorVtable>] = [measured<Dyn<ErrorVtable>>(failure, {
+			const args: [[number | bigint, number | bigint], DynType<ErrorVtable>] = [measured<DynType<ErrorVtable>>(failure, {
 				size: 0,
 				align: 1,
 				copy: false,
@@ -1101,11 +1101,11 @@ function errorsAndAny(): undefined {
 				name: "dyn core::error::Error",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-			}, (value: Dyn<ErrorVtable>): void => {
+			}, (value: DynType<ErrorVtable>): void => {
 				Dyn.drop(value);
-			}), failure] satisfies [[number | bigint, number | bigint], Dyn<ErrorVtable>];
+			}), failure] satisfies [[number | bigint, number | bigint], DynType<ErrorVtable>];
 			const args2: Argument[] = [Fmt.arg(args[0], Tuple.Debug<[number | bigint, number | bigint]>([Usize.Debug, Usize.Debug]).fmt), Fmt.arg(args[1], (Dyn.Display as {
-				"fmt"(value: Dyn<ErrorVtable>, formatter: Formatter): unknown;
+				"fmt"(value: DynType<ErrorVtable>, formatter: FormatterType): unknown;
 			}).fmt)] satisfies Argument[];
 			v = Fmt.compose([
 				"",
@@ -1133,7 +1133,7 @@ function errorsAndAny(): undefined {
 				debugHex: null
 			}]);
 			print(v);
-			const text: Dyn<ErrorVtable> = Dyn.textError(RustString.from("text").text, {
+			const text: DynType<ErrorVtable> = Dyn.textError(RustString.from("text").text, {
 				size: 24,
 				align: 8,
 				niche: {
@@ -1152,16 +1152,16 @@ function errorsAndAny(): undefined {
 				let unwound2 = false;
 				try {
 					let v2!: Arguments;
-					const args3: [number | bigint, number | bigint, Dyn<ErrorVtable>] = [
+					const args3: [number | bigint, number | bigint, DynType<ErrorVtable>] = [
 						Dyn.layout(text).size,
 						Dyn.layout(text).align,
 						text
-					] satisfies [number | bigint, number | bigint, Dyn<ErrorVtable>];
+					] satisfies [number | bigint, number | bigint, DynType<ErrorVtable>];
 					const args4: Argument[] = [
 						Fmt.arg(args3[0], Usize.Display.fmt),
 						Fmt.arg(args3[1], Usize.Display.fmt),
 						Fmt.arg(args3[2], (Dyn.Display as {
-							"fmt"(value: Dyn<ErrorVtable>, formatter: Formatter): unknown;
+							"fmt"(value: DynType<ErrorVtable>, formatter: FormatterType): unknown;
 						}).fmt)
 					] satisfies Argument[];
 					v2 = Fmt.compose([
@@ -1206,7 +1206,7 @@ function errorsAndAny(): undefined {
 					]);
 					print(v2);
 					const vt2 = { typeId: "[identity]" };
-					const any_: Dyn<{
+					const any_: DynType<{
 						readonly typeId: string;
 					} & {
 						readonly Any: {
@@ -1237,7 +1237,7 @@ function errorsAndAny(): undefined {
 						let unwound = false;
 						try {
 							let v3!: Arguments;
-							const s: [number | bigint, number | bigint] = measured<Dyn<{
+							const s: [number | bigint, number | bigint] = measured<DynType<{
 								readonly typeId: string;
 							} & {
 								readonly Any: {
@@ -1255,7 +1255,7 @@ function errorsAndAny(): undefined {
 								name: "dyn core::any::Any",
 								identity: "[identity]",
 								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-							}, (value: Dyn<{
+							}, (value: DynType<{
 								readonly typeId: string;
 							} & {
 								readonly Any: {
@@ -1268,7 +1268,7 @@ function errorsAndAny(): undefined {
 							}>): void => {
 								Dyn.drop(value);
 							});
-							const object_: Dyn<{
+							const object_: DynType<{
 								readonly typeId: string;
 							} & {
 								readonly Any: {
@@ -1312,11 +1312,11 @@ function errorsAndAny(): undefined {
 							const vt3 = { addAssign: (left: Ref<number>, right: number): undefined => {
 								left.v = U8.Add.add(left.v, right);
 							} };
-							const added: Dyn<{
-								"addAssign"(left: unknown, right: number, at?: Location): undefined;
+							const added: DynType<{
+								"addAssign"(left: unknown, right: number, at?: LocationType): undefined;
 							} & {
 								readonly AddAssign: {
-									"addAssign"(left: unknown, right: number, at?: Location): undefined;
+									"addAssign"(left: unknown, right: number, at?: LocationType): undefined;
 								};
 							} & {
 								[Dyn.DROP_GLUE]?(value: unknown): void;
@@ -1339,11 +1339,11 @@ function errorsAndAny(): undefined {
 								AddAssign: vt3,
 								[Dyn.PLACED]: true
 							});
-							({ addAssign: (left: Dyn<{
-								"addAssign"(left: unknown, right: number, at?: Location): undefined;
+							({ addAssign: (left: DynType<{
+								"addAssign"(left: unknown, right: number, at?: LocationType): undefined;
 							} & {
 								readonly AddAssign: {
-									"addAssign"(left: unknown, right: number, at?: Location): undefined;
+									"addAssign"(left: unknown, right: number, at?: LocationType): undefined;
 								};
 							} & {
 								[Dyn.DROP_GLUE]?(value: unknown): void;
@@ -1353,11 +1353,11 @@ function errorsAndAny(): undefined {
 								return left.vtable.addAssign(Dyn.place(left), right);
 							} }).addAssign(added, 2);
 							let v4!: Arguments;
-							const args7: [[number | bigint, number | bigint]] = [measured<Dyn<{
-								"addAssign"(left: unknown, right: number, at?: Location): undefined;
+							const args7: [[number | bigint, number | bigint]] = [measured<DynType<{
+								"addAssign"(left: unknown, right: number, at?: LocationType): undefined;
 							} & {
 								readonly AddAssign: {
-									"addAssign"(left: unknown, right: number, at?: Location): undefined;
+									"addAssign"(left: unknown, right: number, at?: LocationType): undefined;
 								};
 							} & {
 								[Dyn.DROP_GLUE]?(value: unknown): void;
@@ -1371,11 +1371,11 @@ function errorsAndAny(): undefined {
 								name: "dyn core::ops::arith::AddAssign<u8>",
 								identity: "[identity]",
 								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-							}, (value: Dyn<{
-								"addAssign"(left: unknown, right: number, at?: Location): undefined;
+							}, (value: DynType<{
+								"addAssign"(left: unknown, right: number, at?: LocationType): undefined;
 							} & {
 								readonly AddAssign: {
-									"addAssign"(left: unknown, right: number, at?: Location): undefined;
+									"addAssign"(left: unknown, right: number, at?: LocationType): undefined;
 								};
 							} & {
 								[Dyn.DROP_GLUE]?(value: unknown): void;
@@ -1450,7 +1450,7 @@ function errorsAndAny(): undefined {
 		}
 	}
 }
-function failing(code: number): Result<number, Failure> {
+function failing(code: number): ResultType<number, Failure> {
 	if (code > 2) {
 		return err({
 			0: code,
@@ -1460,8 +1460,8 @@ function failing(code: number): Result<number, Failure> {
 		return ok(1);
 	}
 }
-function converted(code: number): Result<number, Dyn<ErrorVtable>> {
-	const try_: Result<number, Failure> = failing(code);
+function converted(code: number): ResultType<number, DynType<ErrorVtable>> {
+	const try_: ResultType<number, Failure> = failing(code);
 	const vt = impl2;
 	if (!try_.ok) {
 		return err({ from: (value: Failure) => {
@@ -1489,14 +1489,14 @@ function converted(code: number): Result<number, Dyn<ErrorVtable>> {
 	return ok(value);
 }
 function conversions(): undefined {
-	let converted2!: Dyn<ErrorVtable>;
-	let patternValue: Result<number, Dyn<ErrorVtable>> = converted(5);
+	let converted2!: DynType<ErrorVtable>;
+	let patternValue: ResultType<number, DynType<ErrorVtable>> = converted(5);
 	if (true && !patternValue.ok && (converted2 = patternValue.error, true)) {
 		{
 			let unwound = false;
 			try {
 				let v!: Arguments;
-				const args: [[number | bigint, number | bigint], Dyn<ErrorVtable>] = [measured<Dyn<ErrorVtable>>(converted2, {
+				const args: [[number | bigint, number | bigint], DynType<ErrorVtable>] = [measured<DynType<ErrorVtable>>(converted2, {
 					size: 0,
 					align: 1,
 					copy: false,
@@ -1504,11 +1504,11 @@ function conversions(): undefined {
 					name: "dyn core::error::Error",
 					identity: "[identity]",
 					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-				}, (value: Dyn<ErrorVtable>): void => {
+				}, (value: DynType<ErrorVtable>): void => {
 					Dyn.drop(value);
-				}), converted2] satisfies [[number | bigint, number | bigint], Dyn<ErrorVtable>];
+				}), converted2] satisfies [[number | bigint, number | bigint], DynType<ErrorVtable>];
 				const args2: Argument[] = [Fmt.arg(args[0], Tuple.Debug<[number | bigint, number | bigint]>([Usize.Debug, Usize.Debug]).fmt), Fmt.arg(args[1], (Dyn.Display as {
-					"fmt"(value: Dyn<ErrorVtable>, formatter: Formatter): unknown;
+					"fmt"(value: DynType<ErrorVtable>, formatter: FormatterType): unknown;
 				}).fmt)] satisfies Argument[];
 				v = Fmt.compose([
 					"",
@@ -1550,7 +1550,7 @@ function conversions(): undefined {
 		}
 	}
 	const vt2 = impl2;
-	const into: Dyn<ErrorVtable> = {
+	const into: DynType<ErrorVtable> = {
 		data: {
 			0: 6,
 			1: 7
@@ -1576,16 +1576,16 @@ function conversions(): undefined {
 		let unwound9 = false;
 		try {
 			let v2!: Arguments;
-			const args3: [number | bigint, number | bigint, Dyn<ErrorVtable>] = [
+			const args3: [number | bigint, number | bigint, DynType<ErrorVtable>] = [
 				Dyn.layout(into).size,
 				Dyn.layout(into).align,
 				into
-			] satisfies [number | bigint, number | bigint, Dyn<ErrorVtable>];
+			] satisfies [number | bigint, number | bigint, DynType<ErrorVtable>];
 			const args4: Argument[] = [
 				Fmt.arg(args3[0], Usize.Display.fmt),
 				Fmt.arg(args3[1], Usize.Display.fmt),
 				Fmt.arg(args3[2], (Dyn.Display as {
-					"fmt"(value: Dyn<ErrorVtable>, formatter: Formatter): unknown;
+					"fmt"(value: DynType<ErrorVtable>, formatter: FormatterType): unknown;
 				}).fmt)
 			] satisfies Argument[];
 			v2 = Fmt.compose([
@@ -1630,7 +1630,7 @@ function conversions(): undefined {
 			]);
 			print(v2);
 			const vt3 = impl2;
-			const from: Dyn<ErrorVtable> = {
+			const from: DynType<ErrorVtable> = {
 				data: {
 					0: 1,
 					1: 2
@@ -1655,7 +1655,7 @@ function conversions(): undefined {
 				let unwound8 = false;
 				try {
 					let v3!: Arguments;
-					const args5: [[number | bigint, number | bigint], Dyn<ErrorVtable>] = [measured<Dyn<ErrorVtable>>(from, {
+					const args5: [[number | bigint, number | bigint], DynType<ErrorVtable>] = [measured<DynType<ErrorVtable>>(from, {
 						size: 0,
 						align: 1,
 						copy: false,
@@ -1663,11 +1663,11 @@ function conversions(): undefined {
 						name: "dyn core::error::Error",
 						identity: "[identity]",
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-					}, (value: Dyn<ErrorVtable>): void => {
+					}, (value: DynType<ErrorVtable>): void => {
 						Dyn.drop(value);
-					}), from] satisfies [[number | bigint, number | bigint], Dyn<ErrorVtable>];
+					}), from] satisfies [[number | bigint, number | bigint], DynType<ErrorVtable>];
 					const args6: Argument[] = [Fmt.arg(args5[0], Tuple.Debug<[number | bigint, number | bigint]>([Usize.Debug, Usize.Debug]).fmt), Fmt.arg(args5[1], (Dyn.Display as {
-						"fmt"(value: Dyn<ErrorVtable>, formatter: Formatter): unknown;
+						"fmt"(value: DynType<ErrorVtable>, formatter: FormatterType): unknown;
 					}).fmt)] satisfies Argument[];
 					v3 = Fmt.compose([
 						"",
@@ -1698,7 +1698,7 @@ function conversions(): undefined {
 					Unwind.setHook((_: PanicHookInfo): undefined => {
 						return;
 					});
-					const caught: Result<never, Dyn<{
+					const caught: ResultType<never, DynType<{
 						readonly typeId: string;
 					} & {
 						readonly Any: {
@@ -1793,10 +1793,10 @@ function conversions(): undefined {
 						let unwound7 = false;
 						try {
 							Closure.drop(Unwind.takeHook() satisfies {
-								"call"(arg0: PanicHookInfo, caller0?: Location, traitCaller?: Location): undefined;
+								"call"(arg0: PanicHookInfo, caller0?: LocationType, traitCaller?: LocationType): undefined;
 							}["call"]);
 							moved = true;
-							let payload!: Dyn<{
+							let payload!: DynType<{
 								readonly typeId: string;
 							} & {
 								readonly Any: {
@@ -1813,7 +1813,7 @@ function conversions(): undefined {
 								let unwound6 = false;
 								try {
 									let v4!: Arguments;
-									const s: [number | bigint, number | bigint] = measured<Dyn<{
+									const s: [number | bigint, number | bigint] = measured<DynType<{
 										readonly typeId: string;
 									} & {
 										readonly Any: {
@@ -1831,7 +1831,7 @@ function conversions(): undefined {
 										name: "dyn core::any::Any + core::marker::Send",
 										identity: "[identity]",
 										discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-									}, (value: Dyn<{
+									}, (value: DynType<{
 										readonly typeId: string;
 									} & {
 										readonly Any: {
@@ -1844,7 +1844,7 @@ function conversions(): undefined {
 									}>): void => {
 										Dyn.drop(value);
 									});
-									const object_: Dyn<{
+									const object_: DynType<{
 										readonly typeId: string;
 									} & {
 										readonly Any: {
@@ -1887,7 +1887,7 @@ function conversions(): undefined {
 									Unwind.setHook((_2: PanicHookInfo): undefined => {
 										return;
 									});
-									const literal: Result<never, Dyn<{
+									const literal: ResultType<never, DynType<{
 										readonly typeId: string;
 									} & {
 										readonly Any: {
@@ -1937,7 +1937,7 @@ function conversions(): undefined {
 									{
 										let unwound5 = false;
 										try {
-											const formatted: Result<never, Dyn<{
+											const formatted: ResultType<never, DynType<{
 												readonly typeId: string;
 											} & {
 												readonly Any: {
@@ -1988,10 +1988,10 @@ function conversions(): undefined {
 												let unwound4 = false;
 												try {
 													Closure.drop(Unwind.takeHook() satisfies {
-														"call"(arg0: PanicHookInfo, caller0?: Location, traitCaller?: Location): undefined;
+														"call"(arg0: PanicHookInfo, caller0?: LocationType, traitCaller?: LocationType): undefined;
 													}["call"]);
 													moved2 = true;
-													let literal2!: Dyn<{
+													let literal2!: DynType<{
 														readonly typeId: string;
 													} & {
 														readonly Any: {
@@ -2010,7 +2010,7 @@ function conversions(): undefined {
 															let v5!: Arguments;
 															const s2: number | bigint = Dyn.layout(literal2).size;
 															const s3: number | bigint = Dyn.layout(literal2).align;
-															const object_2: Dyn<{
+															const object_2: DynType<{
 																readonly typeId: string;
 															} & {
 																readonly Any: {
@@ -2022,11 +2022,11 @@ function conversions(): undefined {
 																readonly [Dyn.PLACED]?: boolean;
 															}> = literal2;
 															const identity2 = "[identity]";
-															const args9: [number | bigint, number | bigint, Option<string>] = [
+															const args9: [number | bigint, number | bigint, OptionType<string>] = [
 																s2,
 																s3,
 																Dyn.holds<string>(object_2.data, object_2.vtable, identity2) ? some(object_2.data) : null
-															] satisfies [number | bigint, number | bigint, Option<string>];
+															] satisfies [number | bigint, number | bigint, OptionType<string>];
 															const args10: Argument[] = [
 																Fmt.arg(args9[0], Usize.Display.fmt),
 																Fmt.arg(args9[1], Usize.Display.fmt),
@@ -2074,7 +2074,7 @@ function conversions(): undefined {
 															]);
 															print(v5);
 															moved3 = true;
-															let formatted2!: Dyn<{
+															let formatted2!: DynType<{
 																readonly typeId: string;
 															} & {
 																readonly Any: {
@@ -2091,7 +2091,7 @@ function conversions(): undefined {
 																let unwound2 = false;
 																try {
 																	let v6!: Arguments;
-																	const s4: [number | bigint, number | bigint] = measured<Dyn<{
+																	const s4: [number | bigint, number | bigint] = measured<DynType<{
 																		readonly typeId: string;
 																	} & {
 																		readonly Any: {
@@ -2109,7 +2109,7 @@ function conversions(): undefined {
 																		name: "dyn core::any::Any + core::marker::Send",
 																		identity: "[identity]",
 																		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-																	}, (value: Dyn<{
+																	}, (value: DynType<{
 																		readonly typeId: string;
 																	} & {
 																		readonly Any: {
@@ -2122,7 +2122,7 @@ function conversions(): undefined {
 																	}>): void => {
 																		Dyn.drop(value);
 																	});
-																	const object_3: Dyn<{
+																	const object_3: DynType<{
 																		readonly typeId: string;
 																	} & {
 																		readonly Any: {
@@ -2134,7 +2134,7 @@ function conversions(): undefined {
 																		readonly [Dyn.PLACED]?: boolean;
 																	}> = formatted2;
 																	const identity3 = "[identity]";
-																	const args11: [[number | bigint, number | bigint], Option<RustString>] = [s4, Dyn.holds<RustString>(object_3.data, object_3.vtable, identity3) ? some(object_3.data) : null] satisfies [[number | bigint, number | bigint], Option<RustString>];
+																	const args11: [[number | bigint, number | bigint], OptionType<RustStringType>] = [s4, Dyn.holds<RustStringType>(object_3.data, object_3.vtable, identity3) ? some(object_3.data) : null] satisfies [[number | bigint, number | bigint], OptionType<RustStringType>];
 																	const args12: Argument[] = [Fmt.arg(args11[0], Tuple.Debug<[number | bigint, number | bigint]>([Usize.Debug, Usize.Debug]).fmt), Fmt.arg(args11[1], Option.Debug(RustString.Debug).fmt)] satisfies Argument[];
 																	v6 = Fmt.compose([
 																		"",
@@ -2297,13 +2297,13 @@ function conversions(): undefined {
 	}
 }
 function boxed<E>(error: E, dictionary1: {
-	readonly into: (value: E, at?: Location) => Dyn<ErrorVtable>;
-}, drop0?: (value: E) => void): Dyn<ErrorVtable> {
+	readonly into: (value: E, at?: LocationType) => DynType<ErrorVtable>;
+}, drop0?: (value: E) => void): DynType<ErrorVtable> {
 	let live = true;
 	{
 		let unwound = false;
 		try {
-			let v!: Dyn<ErrorVtable>;
+			let v!: DynType<ErrorVtable>;
 			live = false;
 			v = dictionary1.into(error, panicSite4);
 			return v;
@@ -2328,10 +2328,10 @@ function boxed<E>(error: E, dictionary1: {
 		}
 	}
 }
-function questioned(text: Cow<string, RustString>): Result<number, Dyn<ErrorVtable>> {
-	const try_: Result<number, Cow<string, RustString>> = err(text);
+function questioned(text: CowType<string, RustStringType>): ResultType<number, DynType<ErrorVtable>> {
+	const try_: ResultType<number, CowType<string, RustStringType>> = err(text);
 	if (!try_.ok) {
-		return err({ from: (value: Cow<string, RustString>) => {
+		return err({ from: (value: CowType<string, RustStringType>) => {
 			return Dyn.textError(Cow.intoText(value), {
 				size: 24,
 				align: 8,
@@ -2353,7 +2353,7 @@ function questioned(text: Cow<string, RustString>): Result<number, Dyn<ErrorVtab
 	return ok(value);
 }
 function textErrors(): undefined {
-	const lent: Dyn<ErrorVtable> = Dyn.textError("lent", {
+	const lent: DynType<ErrorVtable> = Dyn.textError("lent", {
 		size: 24,
 		align: 8,
 		niche: {
@@ -2372,7 +2372,7 @@ function textErrors(): undefined {
 		let unwound6 = false;
 		try {
 			let v!: Arguments;
-			const args: [[number | bigint, number | bigint], Dyn<ErrorVtable>] = [measured<Dyn<ErrorVtable>>(lent, {
+			const args: [[number | bigint, number | bigint], DynType<ErrorVtable>] = [measured<DynType<ErrorVtable>>(lent, {
 				size: 0,
 				align: 1,
 				copy: false,
@@ -2380,11 +2380,11 @@ function textErrors(): undefined {
 				name: "dyn core::error::Error",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-			}, (value: Dyn<ErrorVtable>): void => {
+			}, (value: DynType<ErrorVtable>): void => {
 				Dyn.drop(value);
-			}), lent] satisfies [[number | bigint, number | bigint], Dyn<ErrorVtable>];
+			}), lent] satisfies [[number | bigint, number | bigint], DynType<ErrorVtable>];
 			const args2: Argument[] = [Fmt.arg(args[0], Tuple.Debug<[number | bigint, number | bigint]>([Usize.Debug, Usize.Debug]).fmt), Fmt.arg(args[1], (Dyn.Display as {
-				"fmt"(value: Dyn<ErrorVtable>, formatter: Formatter): unknown;
+				"fmt"(value: DynType<ErrorVtable>, formatter: FormatterType): unknown;
 			}).fmt)] satisfies Argument[];
 			v = Fmt.compose([
 				"",
@@ -2412,7 +2412,7 @@ function textErrors(): undefined {
 				debugHex: null
 			}]);
 			print(v);
-			const shared: Dyn<ErrorVtable> = Dyn.textError("shared", {
+			const shared: DynType<ErrorVtable> = Dyn.textError("shared", {
 				size: 24,
 				align: 8,
 				niche: {
@@ -2431,7 +2431,7 @@ function textErrors(): undefined {
 				let unwound5 = false;
 				try {
 					let v2!: Arguments;
-					const args3: [[number | bigint, number | bigint], Dyn<ErrorVtable>] = [measured<Dyn<ErrorVtable>>(shared, {
+					const args3: [[number | bigint, number | bigint], DynType<ErrorVtable>] = [measured<DynType<ErrorVtable>>(shared, {
 						size: 0,
 						align: 1,
 						copy: false,
@@ -2439,11 +2439,11 @@ function textErrors(): undefined {
 						name: "dyn core::error::Error + core::marker::Send + core::marker::Sync",
 						identity: "[identity]",
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-					}, (value: Dyn<ErrorVtable>): void => {
+					}, (value: DynType<ErrorVtable>): void => {
 						Dyn.drop(value);
-					}), shared] satisfies [[number | bigint, number | bigint], Dyn<ErrorVtable>];
+					}), shared] satisfies [[number | bigint, number | bigint], DynType<ErrorVtable>];
 					const args4: Argument[] = [Fmt.arg(args3[0], Tuple.Debug<[number | bigint, number | bigint]>([Usize.Debug, Usize.Debug]).fmt), Fmt.arg(args3[1], (Dyn.Display as {
-						"fmt"(value: Dyn<ErrorVtable>, formatter: Formatter): unknown;
+						"fmt"(value: DynType<ErrorVtable>, formatter: FormatterType): unknown;
 					}).fmt)] satisfies Argument[];
 					v2 = Fmt.compose([
 						"",
@@ -2471,11 +2471,11 @@ function textErrors(): undefined {
 						debugHex: null
 					}]);
 					print(v2);
-					const variant: Cow<string, RustString> = {
+					const variant: CowType<string, RustStringType> = {
 						tag: "Borrowed",
 						0: "borrowed"
 					};
-					const borrowed: Dyn<ErrorVtable> = boxed<Cow<string, RustString>>(variant, { into: (value: Cow<string, RustString>, at?: Location) => {
+					const borrowed: DynType<ErrorVtable> = boxed<CowType<string, RustStringType>>(variant, { into: (value: CowType<string, RustStringType>, at?: LocationType) => {
 						return Dyn.textError(Cow.intoText(value), {
 							size: 24,
 							align: 8,
@@ -2496,7 +2496,7 @@ function textErrors(): undefined {
 						let unwound4 = false;
 						try {
 							let v3!: Arguments;
-							const args5: [[number | bigint, number | bigint], Dyn<ErrorVtable>] = [measured<Dyn<ErrorVtable>>(borrowed, {
+							const args5: [[number | bigint, number | bigint], DynType<ErrorVtable>] = [measured<DynType<ErrorVtable>>(borrowed, {
 								size: 0,
 								align: 1,
 								copy: false,
@@ -2504,11 +2504,11 @@ function textErrors(): undefined {
 								name: "dyn core::error::Error",
 								identity: "[identity]",
 								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-							}, (value: Dyn<ErrorVtable>): void => {
+							}, (value: DynType<ErrorVtable>): void => {
 								Dyn.drop(value);
-							}), borrowed] satisfies [[number | bigint, number | bigint], Dyn<ErrorVtable>];
+							}), borrowed] satisfies [[number | bigint, number | bigint], DynType<ErrorVtable>];
 							const args6: Argument[] = [Fmt.arg(args5[0], Tuple.Debug<[number | bigint, number | bigint]>([Usize.Debug, Usize.Debug]).fmt), Fmt.arg(args5[1], (Dyn.Display as {
-								"fmt"(value: Dyn<ErrorVtable>, formatter: Formatter): unknown;
+								"fmt"(value: DynType<ErrorVtable>, formatter: FormatterType): unknown;
 							}).fmt)] satisfies Argument[];
 							v3 = Fmt.compose([
 								"",
@@ -2536,11 +2536,11 @@ function textErrors(): undefined {
 								debugHex: null
 							}]);
 							print(v3);
-							const variant2: Cow<string, RustString> = {
+							const variant2: CowType<string, RustStringType> = {
 								tag: "Owned",
 								0: RustString.from("owned")
 							};
-							const owned: Dyn<ErrorVtable> = Dyn.textError(Cow.intoText(variant2), {
+							const owned: DynType<ErrorVtable> = Dyn.textError(Cow.intoText(variant2), {
 								size: 24,
 								align: 8,
 								niche: {
@@ -2559,7 +2559,7 @@ function textErrors(): undefined {
 								let unwound3 = false;
 								try {
 									let v4!: Arguments;
-									const args7: [[number | bigint, number | bigint], Dyn<ErrorVtable>] = [measured<Dyn<ErrorVtable>>(owned, {
+									const args7: [[number | bigint, number | bigint], DynType<ErrorVtable>] = [measured<DynType<ErrorVtable>>(owned, {
 										size: 0,
 										align: 1,
 										copy: false,
@@ -2567,11 +2567,11 @@ function textErrors(): undefined {
 										name: "dyn core::error::Error",
 										identity: "[identity]",
 										discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-									}, (value: Dyn<ErrorVtable>): void => {
+									}, (value: DynType<ErrorVtable>): void => {
 										Dyn.drop(value);
-									}), owned] satisfies [[number | bigint, number | bigint], Dyn<ErrorVtable>];
+									}), owned] satisfies [[number | bigint, number | bigint], DynType<ErrorVtable>];
 									const args8: Argument[] = [Fmt.arg(args7[0], Tuple.Debug<[number | bigint, number | bigint]>([Usize.Debug, Usize.Debug]).fmt), Fmt.arg(args7[1], (Dyn.Display as {
-										"fmt"(value: Dyn<ErrorVtable>, formatter: Formatter): unknown;
+										"fmt"(value: DynType<ErrorVtable>, formatter: FormatterType): unknown;
 									}).fmt)] satisfies Argument[];
 									v4 = Fmt.compose([
 										"",
@@ -2599,18 +2599,18 @@ function textErrors(): undefined {
 										debugHex: null
 									}]);
 									print(v4);
-									let questioned2!: Dyn<ErrorVtable>;
-									const variant3: Cow<string, RustString> = {
+									let questioned2!: DynType<ErrorVtable>;
+									const variant3: CowType<string, RustStringType> = {
 										tag: "Borrowed",
 										0: "questioned"
 									};
-									let patternValue: Result<number, Dyn<ErrorVtable>> = questioned(variant3);
+									let patternValue: ResultType<number, DynType<ErrorVtable>> = questioned(variant3);
 									if (true && !patternValue.ok && (questioned2 = patternValue.error, true)) {
 										{
 											let unwound = false;
 											try {
 												let v5!: Arguments;
-												const args9: [[number | bigint, number | bigint], Dyn<ErrorVtable>] = [measured<Dyn<ErrorVtable>>(questioned2, {
+												const args9: [[number | bigint, number | bigint], DynType<ErrorVtable>] = [measured<DynType<ErrorVtable>>(questioned2, {
 													size: 0,
 													align: 1,
 													copy: false,
@@ -2618,11 +2618,11 @@ function textErrors(): undefined {
 													name: "dyn core::error::Error",
 													identity: "[identity]",
 													discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-												}, (value: Dyn<ErrorVtable>): void => {
+												}, (value: DynType<ErrorVtable>): void => {
 													Dyn.drop(value);
-												}), questioned2] satisfies [[number | bigint, number | bigint], Dyn<ErrorVtable>];
+												}), questioned2] satisfies [[number | bigint, number | bigint], DynType<ErrorVtable>];
 												const args10: Argument[] = [Fmt.arg(args9[0], Tuple.Debug<[number | bigint, number | bigint]>([Usize.Debug, Usize.Debug]).fmt), Fmt.arg(args9[1], (Dyn.Display as {
-													"fmt"(value: Dyn<ErrorVtable>, formatter: Formatter): unknown;
+													"fmt"(value: DynType<ErrorVtable>, formatter: FormatterType): unknown;
 												}).fmt)] satisfies Argument[];
 												v5 = Fmt.compose([
 													"",
@@ -2663,7 +2663,7 @@ function textErrors(): undefined {
 											}
 										}
 									}
-									const generic: Dyn<ErrorVtable> = boxed<string>("generic", { into: (value: string, at?: Location) => {
+									const generic: DynType<ErrorVtable> = boxed<string>("generic", { into: (value: string, at?: LocationType) => {
 										return Dyn.textError(value, {
 											size: 24,
 											align: 8,
@@ -2684,7 +2684,7 @@ function textErrors(): undefined {
 										let unwound2 = false;
 										try {
 											let v6!: Arguments;
-											const args11: [[number | bigint, number | bigint], Dyn<ErrorVtable>] = [measured<Dyn<ErrorVtable>>(generic, {
+											const args11: [[number | bigint, number | bigint], DynType<ErrorVtable>] = [measured<DynType<ErrorVtable>>(generic, {
 												size: 0,
 												align: 1,
 												copy: false,
@@ -2692,11 +2692,11 @@ function textErrors(): undefined {
 												name: "dyn core::error::Error",
 												identity: "[identity]",
 												discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-											}, (value: Dyn<ErrorVtable>): void => {
+											}, (value: DynType<ErrorVtable>): void => {
 												Dyn.drop(value);
-											}), generic] satisfies [[number | bigint, number | bigint], Dyn<ErrorVtable>];
+											}), generic] satisfies [[number | bigint, number | bigint], DynType<ErrorVtable>];
 											const args12: Argument[] = [Fmt.arg(args11[0], Tuple.Debug<[number | bigint, number | bigint]>([Usize.Debug, Usize.Debug]).fmt), Fmt.arg(args11[1], (Dyn.Debug as {
-												"fmt"(value: Dyn<ErrorVtable>, formatter: Formatter): unknown;
+												"fmt"(value: DynType<ErrorVtable>, formatter: FormatterType): unknown;
 											} & {
 												readonly trustedRandomAccess?: boolean | undefined;
 											}).fmt)] satisfies Argument[];
@@ -2772,11 +2772,11 @@ function textErrors(): undefined {
 												debugHex: null
 											}]);
 											print(v7);
-											const variant4: Cow<string, RustString> = {
+											const variant4: CowType<string, RustStringType> = {
 												tag: "Borrowed",
 												0: "other"
 											};
-											const other: IoError = Io.other({ from: (value: Cow<string, RustString>) => {
+											const other: IoError = Io.other({ from: (value: CowType<string, RustStringType>) => {
 												return Dyn.textError(Cow.intoText(value), {
 													size: 24,
 													align: 8,
@@ -2893,13 +2893,13 @@ export function main(): undefined {
 	textErrors();
 	return;
 }
-export const impl0 = { fmt: (arg0: Failure, arg1: Formatter) => {
+export const impl0 = { fmt: (arg0: Failure, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt(arg0, arg1);
 } };
-export const impl1 = { fmt: (arg0: Failure, arg1: Formatter) => {
+export const impl1 = { fmt: (arg0: Failure, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt2(arg0, arg1);
 } };
-export const impl2 = { source: (value: Failure) => {
+export const impl2 = { source: (value: Failure): null => {
 	return null;
 } };
 Dyn.textErrorLayout({

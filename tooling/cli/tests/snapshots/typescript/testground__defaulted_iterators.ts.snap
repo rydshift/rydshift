@@ -1,14 +1,14 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
 import { U8, Usize, IntegerCrossing, Bool, Char, Str, RustString, Fmt, print, Vec, unwrapSome, unwinding, Option, Tuple, RefRecord, Iter, IterDebug, Location, OsStr } from "@rydshift/mirror";
-import type { Arguments, Argument, Ref, Formatter, ArrayIter, UncountedIter, RepeatNIter, MapIter, ChainIter, RevIter, FlattenIter, FuseIter } from "@rydshift/mirror";
+import type { OptionType, Arguments, Argument, IterType, Ref, FormatterType, RustStringType, ArrayIter, UncountedIter, RepeatNIter, MapIter, ChainIter, RevIter, FlattenIter, FuseIter, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/testground/src/defaulted_iterators.rs", 31, 40);
 function dropGlue0<
 	I,
 	Associated0
->(value: Option<Associated0>, drop0?: (value: Associated0) => void): void {
+>(value: OptionType<Associated0>, drop0?: (value: Associated0) => void): void {
 	if (value !== null) {
 		{
 			const dropped = unwrapSome(value) as Associated0;
@@ -27,34 +27,34 @@ function stepped<
 	I,
 	Associated0 = unknown
 >(name: string, dictionary1: {
-	readonly next: (iterator: I, caller0?: Location) => Option<Associated0>;
-	readonly sizeHint?: ((iterator: I, caller0?: Location) => [number | bigint, Option<number | bigint>]) | undefined;
-	readonly count?: ((iterator: I, caller0?: Location) => number | bigint) | undefined;
-	readonly last?: ((iterator: I, caller0?: Location) => Option<Associated0>) | undefined;
-	readonly nth?: ((iterator: I, index: number | bigint, caller0?: Location) => Option<Associated0>) | undefined;
+	readonly next: (iterator: I, caller0?: LocationType) => OptionType<Associated0>;
+	readonly sizeHint?: ((iterator: I, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
+	readonly count?: ((iterator: I, caller0?: LocationType) => number | bigint) | undefined;
+	readonly last?: ((iterator: I, caller0?: LocationType) => OptionType<Associated0>) | undefined;
+	readonly nth?: ((iterator: I, index: number | bigint, caller0?: LocationType) => OptionType<Associated0>) | undefined;
 	"fold"?<Folded>(iterator: I, initial: Folded, folder: (accumulated: Folded, value: Associated0) => Folded): Folded;
-	"any"?(iterator: I, value: unknown, caller0?: Location): boolean;
-	"all"?(iterator: I, value: unknown, caller0?: Location): boolean;
-	"find"?(iterator: I, value: unknown, caller0?: Location): Option<Associated0>;
-	"rfind"?(iterator: I, value: unknown, caller0?: Location): Option<Associated0>;
-	"position"?(iterator: I, value: unknown, caller0?: Location): Option<number | bigint>;
-	"rposition"?(iterator: I, value: unknown, caller0?: Location): Option<number | bigint>;
-	"forEach"?(iterator: I, value: unknown, caller0?: Location): undefined;
-	"reduce"?(iterator: I, value: unknown, caller0?: Location): Option<Associated0>;
-	"maxBy"?(iterator: I, value: unknown, caller0?: Location): Option<Associated0>;
-	"minBy"?(iterator: I, value: unknown, caller0?: Location): Option<Associated0>;
-	"nthBack"?(iterator: I, index: number | bigint, caller0?: Location): Option<Associated0>;
-	"findMap"?<Mapped>(iterator: I, value: unknown, caller0?: Location): Option<Mapped>;
+	"any"?(iterator: I, value: unknown, caller0?: LocationType): boolean;
+	"all"?(iterator: I, value: unknown, caller0?: LocationType): boolean;
+	"find"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<Associated0>;
+	"rfind"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<Associated0>;
+	"position"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+	"rposition"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+	"forEach"?(iterator: I, value: unknown, caller0?: LocationType): undefined;
+	"reduce"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<Associated0>;
+	"maxBy"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<Associated0>;
+	"minBy"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<Associated0>;
+	"nthBack"?(iterator: I, index: number | bigint, caller0?: LocationType): OptionType<Associated0>;
+	"findMap"?<Mapped>(iterator: I, value: unknown, caller0?: LocationType): OptionType<Mapped>;
 } & {
 	readonly Item_drop?: ((value: Associated0) => void) | undefined;
 }, dictionary2: {
 	readonly default: () => I;
 }, dictionary3: {
-	"fmt"(value: I, formatter: Formatter): unknown;
+	"fmt"(value: I, formatter: FormatterType): unknown;
 } & {
 	readonly trustedRandomAccess?: boolean | undefined;
 }, dictionary4: {
-	"fmt"(value: Associated0, formatter: Formatter): unknown;
+	"fmt"(value: Associated0, formatter: FormatterType): unknown;
 } & {
 	readonly trustedRandomAccess?: boolean | undefined;
 }, drop0?: (value: I) => void): undefined {
@@ -62,27 +62,27 @@ function stepped<
 	{
 		let unwound2 = false;
 		try {
-			const hint: [number | bigint, Option<number | bigint>] = IntegerCrossing.pair(Iter.sizeHint(Iter.fromRecordHybrid(iterator, dictionary1)), (crossed) => {
+			const hint: [number | bigint, OptionType<number | bigint>] = IntegerCrossing.pair(Iter.sizeHint(Iter.fromRecordHybrid(iterator, dictionary1)), (crossed) => {
 				return IntegerCrossing.wideHybrid(crossed);
 			}, (crossed2) => {
 				return Option.map(crossed2, (crossed3) => {
 					return IntegerCrossing.wideHybrid(crossed3);
 				});
 			});
-			const first: Option<Associated0> = Iter.next(Iter.fromRecordHybrid(iterator, dictionary1));
+			const first: OptionType<Associated0> = Iter.next(Iter.fromRecordHybrid(iterator, dictionary1));
 			{
 				let unwound = false;
 				try {
 					let v!: Arguments;
-					const args: [string, [number | bigint, Option<number | bigint>], Option<Associated0>, I] = [
+					const args: [string, [number | bigint, OptionType<number | bigint>], OptionType<Associated0>, I] = [
 						name,
 						hint,
 						first,
 						iterator
-					] satisfies [string, [number | bigint, Option<number | bigint>], Option<Associated0>, I];
+					] satisfies [string, [number | bigint, OptionType<number | bigint>], OptionType<Associated0>, I];
 					const args2: Argument[] = [
 						Fmt.arg(args[0], Str.Display.fmt),
-						Fmt.arg(args[1], Tuple.Debug<[number | bigint, Option<number | bigint>]>([Usize.Debug, Option.Debug(Usize.Debug)]).fmt),
+						Fmt.arg(args[1], Tuple.Debug<[number | bigint, OptionType<number | bigint>]>([Usize.Debug, Option.Debug(Usize.Debug)]).fmt),
 						Fmt.arg(args[2], Option.Debug(dictionary4).fmt),
 						Fmt.arg(args[3], dictionary3.fmt)
 					] satisfies Argument[];
@@ -173,24 +173,24 @@ function counted<
 	I,
 	Associated0 = unknown
 >(name: string, dictionary1: {
-	readonly next: (iterator: I, caller0?: Location) => Option<Associated0>;
-	readonly sizeHint?: ((iterator: I, caller0?: Location) => [number | bigint, Option<number | bigint>]) | undefined;
-	readonly count?: ((iterator: I, caller0?: Location) => number | bigint) | undefined;
-	readonly last?: ((iterator: I, caller0?: Location) => Option<Associated0>) | undefined;
-	readonly nth?: ((iterator: I, index: number | bigint, caller0?: Location) => Option<Associated0>) | undefined;
+	readonly next: (iterator: I, caller0?: LocationType) => OptionType<Associated0>;
+	readonly sizeHint?: ((iterator: I, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
+	readonly count?: ((iterator: I, caller0?: LocationType) => number | bigint) | undefined;
+	readonly last?: ((iterator: I, caller0?: LocationType) => OptionType<Associated0>) | undefined;
+	readonly nth?: ((iterator: I, index: number | bigint, caller0?: LocationType) => OptionType<Associated0>) | undefined;
 	"fold"?<Folded>(iterator: I, initial: Folded, folder: (accumulated: Folded, value: Associated0) => Folded): Folded;
-	"any"?(iterator: I, value: unknown, caller0?: Location): boolean;
-	"all"?(iterator: I, value: unknown, caller0?: Location): boolean;
-	"find"?(iterator: I, value: unknown, caller0?: Location): Option<Associated0>;
-	"rfind"?(iterator: I, value: unknown, caller0?: Location): Option<Associated0>;
-	"position"?(iterator: I, value: unknown, caller0?: Location): Option<number | bigint>;
-	"rposition"?(iterator: I, value: unknown, caller0?: Location): Option<number | bigint>;
-	"forEach"?(iterator: I, value: unknown, caller0?: Location): undefined;
-	"reduce"?(iterator: I, value: unknown, caller0?: Location): Option<Associated0>;
-	"maxBy"?(iterator: I, value: unknown, caller0?: Location): Option<Associated0>;
-	"minBy"?(iterator: I, value: unknown, caller0?: Location): Option<Associated0>;
-	"nthBack"?(iterator: I, index: number | bigint, caller0?: Location): Option<Associated0>;
-	"findMap"?<Mapped>(iterator: I, value: unknown, caller0?: Location): Option<Mapped>;
+	"any"?(iterator: I, value: unknown, caller0?: LocationType): boolean;
+	"all"?(iterator: I, value: unknown, caller0?: LocationType): boolean;
+	"find"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<Associated0>;
+	"rfind"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<Associated0>;
+	"position"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+	"rposition"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+	"forEach"?(iterator: I, value: unknown, caller0?: LocationType): undefined;
+	"reduce"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<Associated0>;
+	"maxBy"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<Associated0>;
+	"minBy"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<Associated0>;
+	"nthBack"?(iterator: I, index: number | bigint, caller0?: LocationType): OptionType<Associated0>;
+	"findMap"?<Mapped>(iterator: I, value: unknown, caller0?: LocationType): OptionType<Mapped>;
 } & {
 	readonly Item_drop?: ((value: Associated0) => void) | undefined;
 }, dictionary2: {
@@ -345,10 +345,10 @@ export function main(): undefined {
 		trustedRandomAccess: true
 	}, U8.Debug);
 	stepped("cloned", {
-		next: (iterator: MapIter<RustString, RustString>) => {
+		next: (iterator: MapIter<RustStringType, RustStringType>) => {
 			return Iter.next(iterator);
 		},
-		sizeHint: (iterator: MapIter<RustString, RustString>) => {
+		sizeHint: (iterator: MapIter<RustStringType, RustStringType>) => {
 			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed19) => {
 				return IntegerCrossing.wideHybrid(crossed19);
 			}, (crossed20) => {
@@ -357,9 +357,9 @@ export function main(): undefined {
 				});
 			});
 		}
-	}, Iter.defaultCloned<RustString>(Iter.Default<RustString>(), RustString.Clone), {
+	}, Iter.defaultCloned<RustStringType>(Iter.Default<RustStringType>(), RustString.Clone), {
 		...IterDebug.cloned({
-			...IterDebug.sliceIter<RustString>(RustString.Debug),
+			...IterDebug.sliceIter<RustStringType>(RustString.Debug),
 			trustedRandomAccess: true
 		}),
 		trustedRandomAccess: true
@@ -382,10 +382,10 @@ export function main(): undefined {
 		trustedRandomAccess: true
 	}), U8.Debug);
 	stepped("flatten of options", {
-		next: (iterator: FlattenIter<Option<number>, number>) => {
+		next: (iterator: FlattenIter<OptionType<number>, number>) => {
 			return Iter.next(iterator);
 		},
-		sizeHint: (iterator: FlattenIter<Option<number>, number>) => {
+		sizeHint: (iterator: FlattenIter<OptionType<number>, number>) => {
 			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed25) => {
 				return IntegerCrossing.wideHybrid(crossed25);
 			}, (crossed26) => {
@@ -394,15 +394,15 @@ export function main(): undefined {
 				});
 			});
 		}
-	}, Iter.defaultFlattenInto<Option<number>, number>(Iter.Default<Option<number>>(), "keeps", Option.iter, { kind: "atMostOne" }), IterDebug.flatten<Option<number>, number>({
-		...IterDebug.vecIntoIter<Option<number>>(Option.Debug(U8.Debug)),
+	}, Iter.defaultFlattenInto<OptionType<number>, number>(Iter.Default<OptionType<number>>(), "keeps", Option.iter, { kind: "atMostOne" }), IterDebug.flatten<OptionType<number>, number>({
+		...IterDebug.vecIntoIter<OptionType<number>>(Option.Debug(U8.Debug)),
 		trustedRandomAccess: true
 	}, IterDebug.optionIntoIter<number>(U8.Debug)), U8.Debug);
 	stepped("repeat_n", {
-		next: (iterator: RepeatNIter<RustString>) => {
+		next: (iterator: RepeatNIter<RustStringType>) => {
 			return Iter.next(iterator);
 		},
-		sizeHint: (iterator: RepeatNIter<RustString>) => {
+		sizeHint: (iterator: RepeatNIter<RustStringType>) => {
 			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed28) => {
 				return IntegerCrossing.wideHybrid(crossed28);
 			}, (crossed29) => {
@@ -411,7 +411,7 @@ export function main(): undefined {
 				});
 			});
 		}
-	}, Iter.defaultRepeatN<RustString>(), IterDebug.repeatN<RustString>(RustString.Debug), RustString.Debug);
+	}, Iter.defaultRepeatN<RustStringType>(), IterDebug.repeatN<RustStringType>(RustString.Debug), RustString.Debug);
 	stepped("array", {
 		next: (iterator: ArrayIter<number>) => {
 			return Iter.next(iterator);
@@ -590,10 +590,10 @@ export function main(): undefined {
 		}
 	}, Iter.defaultListed<string>(), IterDebug.listed(Char.Debug), Char.Debug);
 	stepped("tree into keys", {
-		next: (iterator: Iter<number>) => {
+		next: (iterator: IterType<number>) => {
 			return Iter.next(iterator);
 		},
-		sizeHint: (iterator: Iter<number>) => {
+		sizeHint: (iterator: IterType<number>) => {
 			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed67) => {
 				return IntegerCrossing.wideHybrid(crossed67);
 			}, (crossed68) => {
@@ -604,10 +604,10 @@ export function main(): undefined {
 		}
 	}, Iter.defaultIntoKeys<number, string>(), IterDebug.halfListed(U8.Debug), U8.Debug);
 	stepped("tree into values", {
-		next: (iterator: Iter<string>) => {
+		next: (iterator: IterType<string>) => {
 			return Iter.next(iterator);
 		},
-		sizeHint: (iterator: Iter<string>) => {
+		sizeHint: (iterator: IterType<string>) => {
 			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed70) => {
 				return IntegerCrossing.wideHybrid(crossed70);
 			}, (crossed71) => {
@@ -646,10 +646,10 @@ export function main(): undefined {
 		}
 	}, Iter.defaultRanged<number>(), IterDebug.setRange(U8.Debug), U8.Debug);
 	stepped("tree set into", {
-		next: (iterator: Iter<number>) => {
+		next: (iterator: IterType<number>) => {
 			return Iter.next(iterator);
 		},
-		sizeHint: (iterator: Iter<number>) => {
+		sizeHint: (iterator: IterType<number>) => {
 			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed79) => {
 				return IntegerCrossing.wideHybrid(crossed79);
 			}, (crossed80) => {
@@ -786,10 +786,10 @@ export function main(): undefined {
 		}
 	}, Iter.defaultListed<Ref<string>>());
 	counted("hash into keys", {
-		next: (iterator: Iter<number>) => {
+		next: (iterator: IterType<number>) => {
 			return Iter.next(iterator);
 		},
-		sizeHint: (iterator: Iter<number>) => {
+		sizeHint: (iterator: IterType<number>) => {
 			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed109) => {
 				return IntegerCrossing.wideHybrid(crossed109);
 			}, (crossed110) => {
@@ -800,10 +800,10 @@ export function main(): undefined {
 		}
 	}, Iter.defaultIntoKeys<number, string>());
 	counted("hash into values", {
-		next: (iterator: Iter<string>) => {
+		next: (iterator: IterType<string>) => {
 			return Iter.next(iterator);
 		},
-		sizeHint: (iterator: Iter<string>) => {
+		sizeHint: (iterator: IterType<string>) => {
 			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed112) => {
 				return IntegerCrossing.wideHybrid(crossed112);
 			}, (crossed113) => {
@@ -828,10 +828,10 @@ export function main(): undefined {
 		}
 	}, Iter.defaultListed<number>());
 	counted("hash set into", {
-		next: (iterator: Iter<number>) => {
+		next: (iterator: IterType<number>) => {
 			return Iter.next(iterator);
 		},
-		sizeHint: (iterator: Iter<number>) => {
+		sizeHint: (iterator: IterType<number>) => {
 			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed118) => {
 				return IntegerCrossing.wideHybrid(crossed118);
 			}, (crossed119) => {

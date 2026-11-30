@@ -4,9 +4,9 @@ import { made } from "../vec/capacity.ts";
 import { drop as dropClosure } from "../lang/closure.ts";
 import { unwinding, withCleanup } from "../lang/panic.ts";
 import type { Ord, PartialOrd } from "../lang/traits.ts";
-import type { Option } from "../option/index.ts";
+import type { Option } from "../option/option.ts";
 import { some, unwrapSome } from "../option/option.ts";
-import type { Ordering } from "../cmp/index.ts";
+import type { Ordering } from "../cmp/cmp.ts";
 import { lessThan, max as ordMax, min as ordMin } from "../cmp/cmp.ts";
 import { stdAt } from "../lang/std-site.ts";
 import {

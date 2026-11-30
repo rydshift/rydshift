@@ -23,35 +23,39 @@ function number(name: string, result: unknown): number {
 	return result;
 }
 
-function unary(name: string): (value: number) => number {
+type Unary = (value: number) => number;
+type Binary = (value: number, other: number) => number;
+type Ternary = (value: number, multiplier: number, addend: number) => number;
+
+function unary(name: string): Unary {
 	const kernel = exported(name);
 	return (value) => number(name, kernel(value));
 }
 
-function binary(name: string): (value: number, other: number) => number {
+function binary(name: string): Binary {
 	const kernel = exported(name);
 	return (value, other) => number(name, kernel(value, other));
 }
 
-function ternary(name: string): (value: number, multiplier: number, addend: number) => number {
+function ternary(name: string): Ternary {
 	const kernel = exported(name);
 	return (value, multiplier, addend) => number(name, kernel(value, multiplier, addend));
 }
 
-export const f64Exp2 = unary("f64_exp2");
-export const f64MulAdd = ternary("f64_mul_add");
-export const f32Acos = unary("f32_acos");
-export const f32Atan = unary("f32_atan");
-export const f32Atan2 = binary("f32_atan2");
-export const f32Sinh = unary("f32_sinh");
-export const f32Cosh = unary("f32_cosh");
-export const f32Tanh = unary("f32_tanh");
-export const f32Asinh = unary("f32_asinh");
-export const f32Atanh = unary("f32_atanh");
-export const f32Exp = unary("f32_exp");
-export const f32ExpM1 = unary("f32_exp_m1");
-export const f32Ln1p = unary("f32_ln_1p");
-export const f32Log = binary("f32_log");
-export const f32Log2 = unary("f32_log2");
-export const f32Log10 = unary("f32_log10");
-export const f32Powf = binary("f32_powf");
+export const f64Exp2: Unary = unary("f64_exp2");
+export const f64MulAdd: Ternary = ternary("f64_mul_add");
+export const f32Acos: Unary = unary("f32_acos");
+export const f32Atan: Unary = unary("f32_atan");
+export const f32Atan2: Binary = binary("f32_atan2");
+export const f32Sinh: Unary = unary("f32_sinh");
+export const f32Cosh: Unary = unary("f32_cosh");
+export const f32Tanh: Unary = unary("f32_tanh");
+export const f32Asinh: Unary = unary("f32_asinh");
+export const f32Atanh: Unary = unary("f32_atanh");
+export const f32Exp: Unary = unary("f32_exp");
+export const f32ExpM1: Unary = unary("f32_exp_m1");
+export const f32Ln1p: Unary = unary("f32_ln_1p");
+export const f32Log: Binary = binary("f32_log");
+export const f32Log2: Unary = unary("f32_log2");
+export const f32Log10: Unary = unary("f32_log10");
+export const f32Powf: Binary = binary("f32_powf");

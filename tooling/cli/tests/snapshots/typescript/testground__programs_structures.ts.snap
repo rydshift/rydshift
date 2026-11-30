@@ -3,7 +3,7 @@ source: tooling/cli/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
 import { I32, I64, Isize, U8, Usize, IntegerCrossing, Bool, Char, Str, RustString, Fmt, Formatter, print, Island, Vec, some, ok, err, unwrapSome, panicArguments, panicLiteral, unwinding, continued, continueUnwinding, Option, Result, RangeInclusive, Range, ref, RefRecord, deref, Rc, Weak, RefCell, BorrowRef, BorrowRefMut, Ordering, Discriminant, HashMap, Iter as MirrorIter, Location, RandomState } from "@rydshift/mirror";
-import type { Arguments, Argument, Ref, ParseIntError, OrderingType, FmtError, Peekable } from "@rydshift/mirror";
+import type { OptionType, ResultType, Arguments, Argument, Ref, RcType, WeakType, RefCellType, BorrowRefType, BorrowRefMutType, ParseIntErrorType, FormatterType, OrderingType, FmtErrorType, HashMapType, RustStringType, RandomStateType, Peekable, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/testground/src/programs_structures.rs", 31, 9);
 const panicSite1 = Location.at("tooling/testground/src/programs_structures.rs", 37, 13);
 const panicSite2 = Location.at("tooling/testground/src/programs_structures.rs", 149, 5);
@@ -55,7 +55,7 @@ function dropGlue1<T>(value: TreeNode<T>, drop0?: (value: T) => void): void {
 		throw continueUnwinding(failure);
 	}
 }
-function dropGlue0<T>(value: Option<TreeNode<T>>, drop0?: (value: T) => void): void {
+function dropGlue0<T>(value: OptionType<TreeNode<T>>, drop0?: (value: T) => void): void {
 	if (value !== null) {
 		dropGlue1(value, drop0);
 	}
@@ -86,7 +86,7 @@ function dropGlue3<T>(value: TreeNode<T>, drop0?: (value: T) => void): void {
 		throw continueUnwinding(failure);
 	}
 }
-function dropGlue2<T>(value: Option<TreeNode<T>>, drop0?: (value: T) => void): void {
+function dropGlue2<T>(value: OptionType<TreeNode<T>>, drop0?: (value: T) => void): void {
 	if (value !== null) {
 		dropGlue3(value, drop0);
 	}
@@ -117,12 +117,12 @@ function dropGlue5<T>(value: TreeNode<T>, drop0?: (value: T) => void): void {
 		throw continueUnwinding(failure);
 	}
 }
-function dropGlue4<T>(value: Option<TreeNode<T>>, drop0?: (value: T) => void): void {
+function dropGlue4<T>(value: OptionType<TreeNode<T>>, drop0?: (value: T) => void): void {
 	if (value !== null) {
 		dropGlue5(value, drop0);
 	}
 }
-function dropGlue10(value: Rc<RefCell<Family>>[]): void {
+function dropGlue10(value: RcType<RefCellType<Family>>[]): void {
 	Vec.dropEach(value, (element) => {
 		dropGlue7(element);
 	});
@@ -143,36 +143,36 @@ function dropGlue9(value: Family): void {
 		throw continueUnwinding(failure);
 	}
 }
-function dropGlue8(value: RefCell<Family>): void {
+function dropGlue8(value: RefCellType<Family>): void {
 	dropGlue9(RefCell.intoInner(value));
 }
-function dropGlue7(value: Rc<RefCell<Family>>): void {
+function dropGlue7(value: RcType<RefCellType<Family>>): void {
 	if (Rc.drop(value)) {
 		dropGlue8(value.value);
 	}
 }
-function dropGlue6(value: Option<Rc<RefCell<Family>>>): void {
+function dropGlue6(value: OptionType<RcType<RefCellType<Family>>>): void {
 	if (value !== null) {
 		dropGlue7(value);
 	}
 }
 type Node = {
 	value: number;
-	next: Option<Node>;
+	next: OptionType<Node>;
 };
 type List = {
-	head: Option<Node>;
+	head: OptionType<Node>;
 	len: number | bigint;
 };
 const List = {
 	push: function(self: List, value: number): undefined {
 		const s: number = value;
 		const place: List = self;
-		const value3: Option<Node> = some({
+		const value3: OptionType<Node> = some({
 			value: s,
 			next: Option.take(ref(() => {
 				return place.head;
-			}, (value2: Option<Node>) => {
+			}, (value2: OptionType<Node>) => {
 				place.head = value2;
 			}))
 		} satisfies Node);
@@ -180,17 +180,17 @@ const List = {
 		self.len = Usize.add(self.len, 1, panicSite0);
 		return;
 	},
-	pop: function(self: List): Option<number> {
+	pop: function(self: List): OptionType<number> {
 		const place: List = self;
 		return Option.map(Option.take(ref(() => {
 			return place.head;
-		}, (value: Option<Node>) => {
+		}, (value: OptionType<Node>) => {
 			place.head = value;
 		})), (node: Node): number => {
 			const place2: Node = node;
-			const value3: Option<Node> = Option.take(ref(() => {
+			const value3: OptionType<Node> = Option.take(ref(() => {
 				return place2.next;
-			}, (value2: Option<Node>) => {
+			}, (value2: OptionType<Node>) => {
 				place2.next = value2;
 			}));
 			self.head = value3;
@@ -200,19 +200,19 @@ const List = {
 	},
 	reverse: function(self: List): undefined {
 		const place: List = self;
-		let current: Option<Node> = Option.take(ref(() => {
+		let current: OptionType<Node> = Option.take(ref(() => {
 			return place.head;
-		}, (value: Option<Node>) => {
+		}, (value: OptionType<Node>) => {
 			place.head = value;
 		}));
-		let reversed: Option<Node> = null;
+		let reversed: OptionType<Node> = null;
 		loop: while (true) {
 			let node!: Node;
 			if (true && current !== null && (node = current, true)) {
 				const place2: Node = node;
 				current = Option.take(ref(() => {
 					return place2.next;
-				}, (value2: Option<Node>) => {
+				}, (value2: OptionType<Node>) => {
 					place2.next = value2;
 				}));
 				node.next = reversed;
@@ -227,35 +227,35 @@ const List = {
 };
 export function default_(): List {
 	return {
-		head: Option.Default<Node>().default() satisfies Option<Node>,
+		head: Option.Default<Node>().default() satisfies OptionType<Node>,
 		len: Usize.Default.default()
 	} satisfies List;
 }
 type Iter = {
-	0: Option<Node>;
+	0: OptionType<Node>;
 };
-export function next(self: Iter): Option<number> {
+export function next(self: Iter): OptionType<number> {
 	return Option.map(self[0], (node: Node): number => {
-		const value: Option<Node> = Option.asDeref(node.next);
+		const value: OptionType<Node> = Option.asDeref(node.next);
 		self[0] = value;
 		return node.value;
 	});
 }
 type IterMut = {
-	0: Option<Node>;
+	0: OptionType<Node>;
 };
-export function next2(self: IterMut): Option<Ref<number>> {
+export function next2(self: IterMut): OptionType<Ref<number>> {
 	const place: IterMut = self;
 	return Option.map(Option.take(ref(() => {
 		return place[0];
-	}, (value: Option<Node>) => {
+	}, (value: OptionType<Node>) => {
 		place[0] = value;
 	})), (node: Node): Ref<number> => {
 		let v!: Ref<number>;
 		const place2: Node = node;
-		const value3: Option<Node> = Option.asMut(ref(() => {
+		const value3: OptionType<Node> = Option.asMut(ref(() => {
 			return place2.next;
-		}, (value2: Option<Node>) => {
+		}, (value2: OptionType<Node>) => {
 			place2.next = value2;
 		}), false);
 		self[0] = value3;
@@ -271,7 +271,7 @@ export function next2(self: IterMut): Option<Ref<number>> {
 type IntoIter = {
 	0: List;
 };
-export function next3(self: IntoIter): Option<number> {
+export function next3(self: IntoIter): OptionType<number> {
 	return List.pop(self[0]);
 }
 export function intoIter(self: List): Iter {
@@ -281,7 +281,7 @@ export function intoIter2(self: List): IterMut {
 	const place: List = self;
 	return { 0: Option.asMut(ref(() => {
 		return place.head;
-	}, (value: Option<Node>) => {
+	}, (value: OptionType<Node>) => {
 		place.head = value;
 	}), false) } satisfies IterMut;
 }
@@ -290,16 +290,16 @@ export function intoIter3(self: List): IntoIter {
 }
 type TreeNode<T> = {
 	value: T;
-	left: Option<TreeNode<T>>;
-	right: Option<TreeNode<T>>;
+	left: OptionType<TreeNode<T>>;
+	right: OptionType<TreeNode<T>>;
 };
-type Link<T> = Option<TreeNode<T>>;
-function insert<T>(link: Ref<Option<TreeNode<T>>>, value: T, dictionary1: {
+type Link<T> = OptionType<TreeNode<T>>;
+function insert<T>(link: Ref<OptionType<TreeNode<T>>>, value: T, dictionary1: {
 	readonly cmp: (left: T, right: T) => OrderingType;
 }, dictionary2: {
-	readonly partialCmp: (left: T, right: T, at?: Location) => Option<OrderingType>;
+	readonly partialCmp: (left: T, right: T, at?: LocationType) => OptionType<OrderingType>;
 }, dictionary3: {
-	readonly eq: (left: T, right: T, at?: Location) => boolean;
+	readonly eq: (left: T, right: T, at?: LocationType) => boolean;
 } & {
 	readonly isEq?: boolean | undefined;
 }, drop0?: (value: T) => void): boolean {
@@ -319,7 +319,7 @@ function insert<T>(link: Ref<Option<TreeNode<T>>>, value: T, dictionary1: {
 						const place: TreeNode<T> = node;
 						link = ref(() => {
 							return place.left;
-						}, (value2: Option<TreeNode<T>>) => {
+						}, (value2: OptionType<TreeNode<T>>) => {
 							place.left = value2;
 						});
 					}
@@ -328,7 +328,7 @@ function insert<T>(link: Ref<Option<TreeNode<T>>>, value: T, dictionary1: {
 						const place2: TreeNode<T> = node;
 						link = ref(() => {
 							return place2.right;
-						}, (value3: Option<TreeNode<T>>) => {
+						}, (value3: OptionType<TreeNode<T>>) => {
 							place2.right = value3;
 						});
 					}
@@ -343,12 +343,12 @@ function insert<T>(link: Ref<Option<TreeNode<T>>>, value: T, dictionary1: {
 				if (!matched && true && link.v === null) {
 					matched = true;
 					live = false;
-					const value4: Option<TreeNode<T>> = some({
+					const value4: OptionType<TreeNode<T>> = some({
 						value,
 						left: null,
 						right: null
 					} satisfies TreeNode<T>);
-					const old: Option<TreeNode<T>> = link.v;
+					const old: OptionType<TreeNode<T>> = link.v;
 					link.v = value4;
 					dropGlue0(old, drop0);
 					return true;
@@ -378,7 +378,7 @@ function insert<T>(link: Ref<Option<TreeNode<T>>>, value: T, dictionary1: {
 		}
 	}
 }
-function walk<T>(node: Option<TreeNode<T>>, values: T[], drop0?: (value: T) => void): number | bigint {
+function walk<T>(node: OptionType<TreeNode<T>>, values: T[], drop0?: (value: T) => void): number | bigint {
 	let node2!: TreeNode<T>;
 	if (!(true && node !== null && (node2 = node, true))) {
 		return 0;
@@ -387,11 +387,11 @@ function walk<T>(node: Option<TreeNode<T>>, values: T[], drop0?: (value: T) => v
 	Vec.push(values, node2.value);
 	return Usize.add(1, Usize.max(left, walk<T>(Option.asDeref(node2.right), values, drop0)), panicSite2);
 }
-function takeMin<T>(link: Ref<Option<TreeNode<T>>>, drop0?: (value: T) => void): Option<T> {
+function takeMin<T>(link: Ref<OptionType<TreeNode<T>>>, drop0?: (value: T) => void): OptionType<T> {
 	if (Option.isSomeAnd(Option.asRef(link.v), (node: TreeNode<T>): boolean => {
 		return Option.isNone(node.left);
 	})) {
-		const try_: Option<TreeNode<T>> = Option.take(link);
+		const try_: OptionType<TreeNode<T>> = Option.take(link);
 		if (try_ === null) {
 			return null;
 		}
@@ -401,12 +401,12 @@ function takeMin<T>(link: Ref<Option<TreeNode<T>>>, drop0?: (value: T) => void):
 			let unwound = false;
 			try {
 				const place: TreeNode<T> = node2;
-				const value2: Option<TreeNode<T>> = Option.take(ref(() => {
+				const value2: OptionType<TreeNode<T>> = Option.take(ref(() => {
 					return place.right;
-				}, (value: Option<TreeNode<T>>) => {
+				}, (value: OptionType<TreeNode<T>>) => {
 					place.right = value;
 				}));
-				const old: Option<TreeNode<T>> = link.v;
+				const old: OptionType<TreeNode<T>> = link.v;
 				link.v = value2;
 				dropGlue2(old, drop0);
 				moved = true;
@@ -446,24 +446,24 @@ function takeMin<T>(link: Ref<Option<TreeNode<T>>>, drop0?: (value: T) => void):
 			}
 		}
 	} else {
-		const try_2: Option<TreeNode<T>> = Option.asMut(link, false);
+		const try_2: OptionType<TreeNode<T>> = Option.asMut(link, false);
 		if (try_2 === null) {
 			return null;
 		}
 		const place2: TreeNode<T> = unwrapSome<TreeNode<T>>(try_2);
 		return takeMin<T>(ref(() => {
 			return place2.left;
-		}, (value3: Option<TreeNode<T>>) => {
+		}, (value3: OptionType<TreeNode<T>>) => {
 			place2.left = value3;
 		}), drop0);
 	}
 }
-function remove<T>(link: Ref<Option<TreeNode<T>>>, value: T, dictionary1: {
+function remove<T>(link: Ref<OptionType<TreeNode<T>>>, value: T, dictionary1: {
 	readonly cmp: (left: T, right: T) => OrderingType;
 }, dictionary2: {
-	readonly partialCmp: (left: T, right: T, at?: Location) => Option<OrderingType>;
+	readonly partialCmp: (left: T, right: T, at?: LocationType) => OptionType<OrderingType>;
 }, dictionary3: {
-	readonly eq: (left: T, right: T, at?: Location) => boolean;
+	readonly eq: (left: T, right: T, at?: LocationType) => boolean;
 } & {
 	readonly isEq?: boolean | undefined;
 }, drop0?: (value: T) => void): boolean {
@@ -478,7 +478,7 @@ function remove<T>(link: Ref<Option<TreeNode<T>>>, value: T, dictionary1: {
 		const place: TreeNode<T> = node;
 		return remove<T>(ref(() => {
 			return place.left;
-		}, (value2: Option<TreeNode<T>>) => {
+		}, (value2: OptionType<TreeNode<T>>) => {
 			place.left = value2;
 		}), value, dictionary1, dictionary2, {
 			...dictionary3,
@@ -490,7 +490,7 @@ function remove<T>(link: Ref<Option<TreeNode<T>>>, value: T, dictionary1: {
 		const place2: TreeNode<T> = node;
 		return remove<T>(ref(() => {
 			return place2.right;
-		}, (value3: Option<TreeNode<T>>) => {
+		}, (value3: OptionType<TreeNode<T>>) => {
 			place2.right = value3;
 		}), value, dictionary1, dictionary2, {
 			...dictionary3,
@@ -505,7 +505,7 @@ function remove<T>(link: Ref<Option<TreeNode<T>>>, value: T, dictionary1: {
 	}
 	let removed!: TreeNode<T>;
 	let live = false;
-	let patternValue2: Option<TreeNode<T>> = Option.take(link);
+	let patternValue2: OptionType<TreeNode<T>> = Option.take(link);
 	if (!(true && patternValue2 !== null && (removed = patternValue2, live = true, true))) {
 		return false;
 	}
@@ -513,12 +513,12 @@ function remove<T>(link: Ref<Option<TreeNode<T>>>, value: T, dictionary1: {
 		let unwound6 = false;
 		try {
 			const place3: TreeNode<T> = removed;
-			const held: Option<TreeNode<T>> = Option.take(ref(() => {
+			const held: OptionType<TreeNode<T>> = Option.take(ref(() => {
 				return place3.left;
-			}, (value4: Option<TreeNode<T>>) => {
+			}, (value4: OptionType<TreeNode<T>>) => {
 				place3.left = value4;
 			}));
-			let s!: Option<TreeNode<T>>;
+			let s!: OptionType<TreeNode<T>>;
 			let live2 = true;
 			{
 				let unwound = false;
@@ -526,7 +526,7 @@ function remove<T>(link: Ref<Option<TreeNode<T>>>, value: T, dictionary1: {
 					const place4: TreeNode<T> = removed;
 					s = Option.take(ref(() => {
 						return place4.right;
-					}, (value5: Option<TreeNode<T>>) => {
+					}, (value5: OptionType<TreeNode<T>>) => {
 						place4.right = value5;
 					}));
 					live2 = false;
@@ -546,9 +546,9 @@ function remove<T>(link: Ref<Option<TreeNode<T>>>, value: T, dictionary1: {
 					}
 				}
 			}
-			let patternValue3: [Option<TreeNode<T>>, Option<TreeNode<T>>] = [held, s] satisfies [Option<TreeNode<T>>, Option<TreeNode<T>>];
+			let patternValue3: [OptionType<TreeNode<T>>, OptionType<TreeNode<T>>] = [held, s] satisfies [OptionType<TreeNode<T>>, OptionType<TreeNode<T>>];
 			let matched2: boolean = false;
-			let right!: Option<TreeNode<T>>;
+			let right!: OptionType<TreeNode<T>>;
 			let live3 = false;
 			if (!matched2 && true && true && patternValue3[0] === null && (right = patternValue3[1], live3 = true, true)) {
 				{
@@ -556,7 +556,7 @@ function remove<T>(link: Ref<Option<TreeNode<T>>>, value: T, dictionary1: {
 					try {
 						matched2 = true;
 						live3 = false;
-						const old: Option<TreeNode<T>> = link.v;
+						const old: OptionType<TreeNode<T>> = link.v;
 						link.v = right;
 						dropGlue4(old, drop0);
 					} catch (thrown2) {
@@ -576,7 +576,7 @@ function remove<T>(link: Ref<Option<TreeNode<T>>>, value: T, dictionary1: {
 					}
 				}
 			}
-			let left!: Option<TreeNode<T>>;
+			let left!: OptionType<TreeNode<T>>;
 			let live4 = false;
 			if (!matched2 && true && (left = patternValue3[0], live4 = true, true) && true && patternValue3[1] === null) {
 				{
@@ -584,7 +584,7 @@ function remove<T>(link: Ref<Option<TreeNode<T>>>, value: T, dictionary1: {
 					try {
 						matched2 = true;
 						live4 = false;
-						const old2: Option<TreeNode<T>> = link.v;
+						const old2: OptionType<TreeNode<T>> = link.v;
 						link.v = left;
 						dropGlue4(old2, drop0);
 					} catch (thrown3) {
@@ -604,9 +604,9 @@ function remove<T>(link: Ref<Option<TreeNode<T>>>, value: T, dictionary1: {
 					}
 				}
 			}
-			let left2!: Option<TreeNode<T>>;
+			let left2!: OptionType<TreeNode<T>>;
 			let live5 = false;
-			let right2!: Option<TreeNode<T>>;
+			let right2!: OptionType<TreeNode<T>>;
 			let live6 = false;
 			if (!matched2 && true && (left2 = patternValue3[0], live5 = true, true) && true && (right2 = patternValue3[1], live6 = true, true) && true && patternValue3[1] !== null && true) {
 				{
@@ -614,19 +614,19 @@ function remove<T>(link: Ref<Option<TreeNode<T>>>, value: T, dictionary1: {
 					try {
 						matched2 = true;
 						live5 = false;
-						const old3: Option<TreeNode<T>> = removed.left;
+						const old3: OptionType<TreeNode<T>> = removed.left;
 						removed.left = left2;
 						dropGlue4(old3, drop0);
 						live6 = false;
-						const old4: Option<TreeNode<T>> = removed.right;
+						const old4: OptionType<TreeNode<T>> = removed.right;
 						removed.right = right2;
 						dropGlue4(old4, drop0);
 						let smallest!: T;
 						let live7 = false;
 						const place5: TreeNode<T> = removed;
-						let patternValue4: Option<T> = takeMin<T>(ref(() => {
+						let patternValue4: OptionType<T> = takeMin<T>(ref(() => {
 							return place5.right;
-						}, (value6: Option<TreeNode<T>>) => {
+						}, (value6: OptionType<TreeNode<T>>) => {
 							place5.right = value6;
 						}), drop0);
 						if (true && patternValue4 !== null && (smallest = unwrapSome<T>(patternValue4), live7 = true, true)) {
@@ -661,8 +661,8 @@ function remove<T>(link: Ref<Option<TreeNode<T>>>, value: T, dictionary1: {
 							}
 						}
 						live = false;
-						const value7: Option<TreeNode<T>> = some(removed);
-						const old6: Option<TreeNode<T>> = link.v;
+						const value7: OptionType<TreeNode<T>> = some(removed);
+						const old6: OptionType<TreeNode<T>> = link.v;
 						link.v = value7;
 						dropGlue4(old6, drop0);
 					} catch (thrown5) {
@@ -734,14 +734,14 @@ function remove<T>(link: Ref<Option<TreeNode<T>>>, value: T, dictionary1: {
 	}
 }
 type Family = {
-	name: RustString;
-	parent: Weak<RefCell<Family>>;
-	children: Rc<RefCell<Family>>[];
+	name: RustStringType;
+	parent: WeakType<RefCellType<Family>>;
+	children: RcType<RefCellType<Family>>[];
 };
-function family(name: string): Rc<RefCell<Family>> {
-	const s: RustString = RustString.from(name);
-	const held: Weak<RefCell<Family>> = Weak.new() satisfies Weak<RefCell<Family>>;
-	let s2!: Rc<RefCell<Family>>[];
+function family(name: string): RcType<RefCellType<Family>> {
+	const s: RustStringType = RustString.from(name);
+	const held: WeakType<RefCellType<Family>> = Weak.new() satisfies WeakType<RefCellType<Family>>;
+	let s2!: RcType<RefCellType<Family>>[];
 	let live = true;
 	{
 		let unwound = false;
@@ -760,7 +760,7 @@ function family(name: string): Rc<RefCell<Family>> {
 				name: "alloc::rcs::rc::Rc<core::cell::RefCell<testground::programs_structures::Family>>",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-			}) satisfies Rc<RefCell<Family>>[];
+			}) satisfies RcType<RefCellType<Family>>[];
 			live = false;
 		} catch (thrown) {
 			unwound = true;
@@ -784,21 +784,21 @@ function family(name: string): Rc<RefCell<Family>> {
 		children: s2
 	} satisfies Family));
 }
-function adopt(parent: Rc<RefCell<Family>>, child: Rc<RefCell<Family>>): undefined {
-	let tmp!: BorrowRefMut<Family> | undefined;
+function adopt(parent: RcType<RefCellType<Family>>, child: RcType<RefCellType<Family>>): undefined {
+	let tmp!: BorrowRefMutType<Family> | undefined;
 	{
 		let unwound2 = false;
 		try {
-			const value: Weak<RefCell<Family>> = Rc.downgrade(parent);
+			const value: WeakType<RefCellType<Family>> = Rc.downgrade(parent);
 			let live = true;
 			{
 				let unwound = false;
 				try {
-					const t: BorrowRefMut<Family> = RefCell.borrowMut(child.value, panicSite3);
+					const t: BorrowRefMutType<Family> = RefCell.borrowMut(child.value, panicSite3);
 					tmp = t;
 					const place: Family = t.v;
 					live = false;
-					const old: Weak<RefCell<Family>> = place.parent;
+					const old: WeakType<RefCellType<Family>> = place.parent;
 					place.parent = value;
 					Weak.drop(old);
 				} catch (thrown) {
@@ -833,13 +833,13 @@ function adopt(parent: Rc<RefCell<Family>>, child: Rc<RefCell<Family>>): undefin
 			}
 		}
 	}
-	let tmp2!: BorrowRefMut<Family> | undefined;
+	let tmp2!: BorrowRefMutType<Family> | undefined;
 	{
 		let unwound3 = false;
 		try {
-			const t2: BorrowRefMut<Family> = RefCell.borrowMut(parent.value, panicSite4);
+			const t2: BorrowRefMutType<Family> = RefCell.borrowMut(parent.value, panicSite4);
 			tmp2 = t2;
-			Vec.push(t2.v.children, Rc.Clone<RefCell<Family>>().clone(child));
+			Vec.push(t2.v.children, Rc.Clone<RefCellType<Family>>().clone(child));
 		} catch (thrown3) {
 			unwound3 = true;
 			unwinding(thrown3, () => {
@@ -858,8 +858,8 @@ function adopt(parent: Rc<RefCell<Family>>, child: Rc<RefCell<Family>>): undefin
 	}
 	return;
 }
-function pathToRoot(start: Rc<RefCell<Family>>): RustString[] {
-	let path: RustString[] = Vec.made(Vec.new(), {
+function pathToRoot(start: RcType<RefCellType<Family>>): RustStringType[] {
+	let path: RustStringType[] = Vec.made(Vec.new(), {
 		size: 24,
 		align: 8,
 		niche: {
@@ -873,25 +873,25 @@ function pathToRoot(start: Rc<RefCell<Family>>): RustString[] {
 		name: "alloc::string::String",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	}) satisfies RustString[];
-	let current: Option<Rc<RefCell<Family>>> = some(Rc.Clone<RefCell<Family>>().clone(start));
+	}) satisfies RustStringType[];
+	let current: OptionType<RcType<RefCellType<Family>>> = some(Rc.Clone<RefCellType<Family>>().clone(start));
 	let moved = false;
 	{
 		let unwound5 = false;
 		try {
 			loop: while (true) {
-				let node!: Rc<RefCell<Family>>;
+				let node!: RcType<RefCellType<Family>>;
 				if (true && current !== null && (node = current, true)) {
 					{
 						let unwound4 = false;
 						try {
 							moved = true;
-							let tmp!: BorrowRef<Family> | undefined;
+							let tmp!: BorrowRefType<Family> | undefined;
 							{
 								let unwound = false;
 								try {
-									const s: RustString[] = path;
-									const t: BorrowRef<Family> = RefCell.borrow(node.value, panicSite5);
+									const s: RustStringType[] = path;
+									const t: BorrowRefType<Family> = RefCell.borrow(node.value, panicSite5);
 									tmp = t;
 									Vec.push(s, RustString.Clone.clone(t.v.name));
 								} catch (thrown) {
@@ -910,13 +910,13 @@ function pathToRoot(start: Rc<RefCell<Family>>): RustString[] {
 									}
 								}
 							}
-							let tmp2!: BorrowRef<Family> | undefined;
+							let tmp2!: BorrowRefType<Family> | undefined;
 							{
 								let unwound3 = false;
 								try {
-									const t2: BorrowRef<Family> = RefCell.borrow(node.value, panicSite6);
+									const t2: BorrowRefType<Family> = RefCell.borrow(node.value, panicSite6);
 									tmp2 = t2;
-									const old: Option<Rc<RefCell<Family>>> = current;
+									const old: OptionType<RcType<RefCellType<Family>>> = current;
 									current = Weak.upgrade(t2.v.parent);
 									{
 										let unwound2 = false;
@@ -1083,7 +1083,7 @@ function structures(): undefined {
 	}]);
 	print(v2);
 	let v3!: Arguments;
-	const args5: [Option<number>, number | bigint] = [List.pop(list), list.len] satisfies [Option<number>, number | bigint];
+	const args5: [OptionType<number>, number | bigint] = [List.pop(list), list.len] satisfies [OptionType<number>, number | bigint];
 	const args6: Argument[] = [Fmt.arg(args5[0], Option.Debug(I32.Debug).fmt), Fmt.arg(args5[1], Usize.Display.fmt)] satisfies Argument[];
 	v3 = Fmt.compose([
 		"",
@@ -1136,7 +1136,7 @@ function structures(): undefined {
 		debugHex: null
 	}]);
 	print(v4);
-	let tree: Option<TreeNode<number>> = null;
+	let tree: OptionType<TreeNode<number>> = null;
 	const inserted: boolean[] = Vec.map([
 		8,
 		3,
@@ -1151,7 +1151,7 @@ function structures(): undefined {
 	] satisfies number[], (value4: number): boolean => {
 		return insert<number>(ref(() => {
 			return tree;
-		}, (value5: Option<TreeNode<number>>) => {
+		}, (value5: OptionType<TreeNode<number>>) => {
 			tree = value5;
 		}), value4, I32.Ord, I32.PartialOrd, {
 			...I32.PartialEq,
@@ -1236,7 +1236,7 @@ function structures(): undefined {
 		const value6: number = item3;
 		const removed: boolean = remove<number>(ref(() => {
 			return tree;
-		}, (value7: Option<TreeNode<number>>) => {
+		}, (value7: OptionType<TreeNode<number>>) => {
 			tree = value7;
 		}), value6, I32.Ord, I32.PartialOrd, {
 			...I32.PartialEq,
@@ -1311,26 +1311,26 @@ function structures(): undefined {
 		]);
 		print(v6);
 	}
-	const root: Rc<RefCell<Family>> = family("root");
+	const root: RcType<RefCellType<Family>> = family("root");
 	{
 		let unwound10 = false;
 		try {
-			const left: Rc<RefCell<Family>> = family("left");
+			const left: RcType<RefCellType<Family>> = family("left");
 			let live = true;
 			{
 				let unwound9 = false;
 				try {
-					const leaf: Rc<RefCell<Family>> = family("leaf");
+					const leaf: RcType<RefCellType<Family>> = family("leaf");
 					{
 						let unwound8 = false;
 						try {
 							adopt(root, left);
-							let tmp!: Rc<RefCell<Family>> | undefined;
+							let tmp!: RcType<RefCellType<Family>> | undefined;
 							{
 								let unwound = false;
 								try {
-									const s: Rc<RefCell<Family>> = root;
-									const t: Rc<RefCell<Family>> = family("right");
+									const s: RcType<RefCellType<Family>> = root;
+									const t: RcType<RefCellType<Family>> = family("right");
 									tmp = t;
 									adopt(s, t);
 								} catch (thrown) {
@@ -1351,29 +1351,29 @@ function structures(): undefined {
 							}
 							adopt(left, leaf);
 							let v7!: number | bigint;
-							let tmp2!: BorrowRef<Family> | undefined;
+							let tmp2!: BorrowRefType<Family> | undefined;
 							{
 								let unwound5 = false;
 								try {
-									const t2: BorrowRef<Family> = RefCell.borrow(left.value, panicSite8);
+									const t2: BorrowRefType<Family> = RefCell.borrow(left.value, panicSite8);
 									tmp2 = t2;
-									const held: Option<Rc<RefCell<Family>>> = Weak.upgrade(t2.v.parent);
+									const held: OptionType<RcType<RefCellType<Family>>> = Weak.upgrade(t2.v.parent);
 									let s2!: {
-										"call"(arg0: Rc<RefCell<Family>>, caller0?: Location, traitCaller?: Location): number | bigint;
+										"call"(arg0: RcType<RefCellType<Family>>, caller0?: LocationType, traitCaller?: LocationType): number | bigint;
 									}["call"];
 									let live2 = true;
 									{
 										let unwound4 = false;
 										try {
-											s2 = (parent: Rc<RefCell<Family>>): number | bigint => {
+											s2 = (parent: RcType<RefCellType<Family>>): number | bigint => {
 												{
 													let unwound3 = false;
 													try {
-														let tmp3!: BorrowRef<Family> | undefined;
+														let tmp3!: BorrowRefType<Family> | undefined;
 														{
 															let unwound2 = false;
 															try {
-																const t3: BorrowRef<Family> = RefCell.borrow(parent.value, panicSite9);
+																const t3: BorrowRefType<Family> = RefCell.borrow(parent.value, panicSite9);
 																tmp3 = t3;
 																return Usize.saturatingSub(IntegerCrossing.wideHybrid(Vec.len(t3.v.children)), 1);
 															} catch (thrown2) {
@@ -1441,14 +1441,14 @@ function structures(): undefined {
 							}
 							const siblings: number | bigint = v7;
 							let v8!: Arguments;
-							const args13: [RustString[], number | bigint, number | bigint, number | bigint, number | bigint, number | bigint] = [
+							const args13: [RustStringType[], number | bigint, number | bigint, number | bigint, number | bigint, number | bigint] = [
 								pathToRoot(leaf),
 								IntegerCrossing.wideHybrid(Rc.strongCount(root)),
 								IntegerCrossing.wideHybrid(Rc.weakCount(root)),
 								IntegerCrossing.wideHybrid(Rc.strongCount(left)),
 								IntegerCrossing.wideHybrid(Rc.weakCount(left)),
 								siblings
-							] satisfies [RustString[], number | bigint, number | bigint, number | bigint, number | bigint, number | bigint];
+							] satisfies [RustStringType[], number | bigint, number | bigint, number | bigint, number | bigint, number | bigint];
 							const args14: Argument[] = [
 								Fmt.arg(args13[0], Vec.Debug(RustString.Debug).fmt),
 								Fmt.arg(args13[5], Usize.Display.fmt),
@@ -1534,14 +1534,14 @@ function structures(): undefined {
 								}
 							]);
 							print(v8);
-							let tmp4!: BorrowRefMut<Family> | undefined;
-							let tmp5!: Rc<RefCell<Family>> | undefined;
+							let tmp4!: BorrowRefMutType<Family> | undefined;
+							let tmp5!: RcType<RefCellType<Family>> | undefined;
 							{
 								let unwound6 = false;
 								try {
-									const t4: BorrowRefMut<Family> = RefCell.borrowMut(root.value, panicSite10);
+									const t4: BorrowRefMutType<Family> = RefCell.borrowMut(root.value, panicSite10);
 									tmp4 = t4;
-									const t5: Rc<RefCell<Family>> = Vec.remove(t4.v.children, IntegerCrossing.narrowHybrid(0), panicSite11);
+									const t5: RcType<RefCellType<Family>> = Vec.remove(t4.v.children, IntegerCrossing.narrowHybrid(0), panicSite11);
 									tmp5 = t5;
 								} catch (thrown6) {
 									unwound6 = true;
@@ -1591,17 +1591,17 @@ function structures(): undefined {
 							}
 							live = false;
 							dropGlue7(left);
-							let tmp6!: BorrowRef<Family> | undefined;
-							let tmp7!: Option<Rc<RefCell<Family>>> | undefined;
+							let tmp6!: BorrowRefType<Family> | undefined;
+							let tmp7!: OptionType<RcType<RefCellType<Family>>> | undefined;
 							{
 								let unwound7 = false;
 								try {
 									let v9!: Arguments;
-									const t6: BorrowRef<Family> = RefCell.borrow(leaf.value, panicSite12);
+									const t6: BorrowRefType<Family> = RefCell.borrow(leaf.value, panicSite12);
 									tmp6 = t6;
-									const t7: Option<Rc<RefCell<Family>>> = Weak.upgrade(t6.v.parent);
+									const t7: OptionType<RcType<RefCellType<Family>>> = Weak.upgrade(t6.v.parent);
 									tmp7 = t7;
-									const args15: [boolean, RustString[]] = [Option.isSome(t7), pathToRoot(leaf)] satisfies [boolean, RustString[]];
+									const args15: [boolean, RustStringType[]] = [Option.isSome(t7), pathToRoot(leaf)] satisfies [boolean, RustStringType[]];
 									const args16: Argument[] = [Fmt.arg(args15[0], Bool.Display.fmt), Fmt.arg(args15[1], Vec.Debug(RustString.Debug).fmt)] satisfies Argument[];
 									v9 = Fmt.compose([
 										"",
@@ -1722,7 +1722,7 @@ type Token = {
 	0: bigint;
 } | {
 	readonly tag: "Name";
-	0: RustString;
+	0: RustStringType;
 } | {
 	readonly tag: "Plus";
 } | {
@@ -1746,7 +1746,7 @@ export function clone(self: Token): Token {
 			0: I64.Clone.clone(__self0)
 		} satisfies Token) as Token;
 	}
-	let __self0_2!: RustString;
+	let __self0_2!: RustStringType;
 	if (!matched && true && self.tag === "Name" && (__self0_2 = self[0], true)) {
 		matched = true;
 		return ({
@@ -1780,14 +1780,14 @@ export function clone(self: Token): Token {
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-export function fmt(self: Token, f: Formatter): Result<undefined, FmtError> {
+export function fmt(self: Token, f: FormatterType): ResultType<undefined, FmtErrorType> {
 	let matched: boolean = false;
 	let __self0!: bigint;
 	if (!matched && true && self.tag === "Number" && (__self0 = self[0], true)) {
 		matched = true;
 		return Fmt.debugTupleFieldsFinish(f, "Number", [__self0], [I64.Debug]);
 	}
-	let __self0_2!: RustString;
+	let __self0_2!: RustStringType;
 	if (!matched && true && self.tag === "Name" && (__self0_2 = self[0], true)) {
 		matched = true;
 		return Fmt.debugTupleFieldsFinish(f, "Name", [__self0_2], [RustString.Debug]);
@@ -1826,8 +1826,8 @@ export function eq(self: Token, other: Token): boolean {
 	let v!: boolean;
 	let __self0!: bigint;
 	let __arg10!: bigint;
-	let __self0_2!: RustString;
-	let __arg10_2!: RustString;
+	let __self0_2!: RustStringType;
+	let __arg10_2!: RustStringType;
 	if (b) {
 		let patternValue: [Token, Token] = [self, other] satisfies [Token, Token];
 		let matched: boolean = false;
@@ -1878,9 +1878,9 @@ type ParseError = {
 	readonly tag: "DivisionByZero";
 } | {
 	readonly tag: "Unknown";
-	0: RustString;
+	0: RustStringType;
 };
-export function fmt2(self: ParseError, f: Formatter): Result<undefined, FmtError> {
+export function fmt2(self: ParseError, f: FormatterType): ResultType<undefined, FmtErrorType> {
 	let matched: boolean = false;
 	let __self0!: string;
 	let __self1!: number | bigint;
@@ -1906,7 +1906,7 @@ export function fmt2(self: ParseError, f: Formatter): Result<undefined, FmtError
 		matched = true;
 		return Formatter.writeStr(f, "DivisionByZero");
 	}
-	let __self0_4!: RustString;
+	let __self0_4!: RustStringType;
 	if (!matched && true && self.tag === "Unknown" && (__self0_4 = self[0], true)) {
 		matched = true;
 		return Fmt.debugTupleFieldsFinish(f, "Unknown", [__self0_4], [RustString.Debug]);
@@ -1927,8 +1927,8 @@ export function eq2(self: ParseError, other: ParseError): boolean {
 	let __arg10_2!: Token;
 	let __self0_3!: Token;
 	let __arg10_3!: Token;
-	let __self0_4!: RustString;
-	let __arg10_4!: RustString;
+	let __self0_4!: RustStringType;
+	let __arg10_4!: RustStringType;
 	if (b) {
 		let patternValue: [ParseError, ParseError] = [self, other] satisfies [ParseError, ParseError];
 		let matched: boolean = false;
@@ -1989,13 +1989,13 @@ export function eq2(self: ParseError, other: ParseError): boolean {
 	}
 	return b;
 }
-export function fmt3(self: ParseError, formatter: Formatter): Result<undefined, FmtError> {
+export function fmt3(self: ParseError, formatter: FormatterType): ResultType<undefined, FmtErrorType> {
 	let matched: boolean = false;
 	let character!: string;
 	let position!: number | bigint;
 	if (!matched && true && self.tag === "Character" && (character = self.character, true) && (position = self.position, true)) {
 		matched = true;
-		const s: Formatter = formatter;
+		const s: FormatterType = formatter;
 		let v!: Arguments;
 		const args: [string, number | bigint] = [character, position] satisfies [string, number | bigint];
 		const args2: Argument[] = [Fmt.arg(args[0], RustString.unspecialized(Char.Display).fmt), Fmt.arg(args[1], RustString.unspecialized(Usize.Display).fmt)] satisfies Argument[];
@@ -2033,7 +2033,7 @@ export function fmt3(self: ParseError, formatter: Formatter): Result<undefined, 
 	let token!: Token;
 	if (!matched && true && self.tag === "Unexpected" && (token = self[0], true)) {
 		matched = true;
-		const s2: Formatter = formatter;
+		const s2: FormatterType = formatter;
 		let v2!: Arguments;
 		const args3: [Token] = [token] satisfies [Token];
 		const args4: Argument[] = [Fmt.arg(args3[0], impl9.fmt)] satisfies Argument[];
@@ -2053,7 +2053,7 @@ export function fmt3(self: ParseError, formatter: Formatter): Result<undefined, 
 	let token2!: Token;
 	if (!matched && true && self.tag === "Trailing" && (token2 = self[0], true)) {
 		matched = true;
-		const s3: Formatter = formatter;
+		const s3: FormatterType = formatter;
 		let v3!: Arguments;
 		const args5: [Token] = [token2] satisfies [Token];
 		const args6: Argument[] = [Fmt.arg(args5[0], impl9.fmt)] satisfies Argument[];
@@ -2074,12 +2074,12 @@ export function fmt3(self: ParseError, formatter: Formatter): Result<undefined, 
 		matched = true;
 		return Formatter.writeFmt(formatter, Fmt.compose(["division by zero"], [], []));
 	}
-	let name!: RustString;
+	let name!: RustStringType;
 	if (!matched && true && self.tag === "Unknown" && (name = self[0], true)) {
 		matched = true;
-		const s4: Formatter = formatter;
+		const s4: FormatterType = formatter;
 		let v4!: Arguments;
-		const args7: [RustString] = [name] satisfies [RustString];
+		const args7: [RustStringType] = [name] satisfies [RustStringType];
 		const args8: Argument[] = [Fmt.arg(args7[0], RustString.unspecialized(RustString.Display).fmt)] satisfies Argument[];
 		v4 = Fmt.compose(["unknown variable ", ""], args8, [{
 			arg: 0,
@@ -2096,7 +2096,7 @@ export function fmt3(self: ParseError, formatter: Formatter): Result<undefined, 
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-function lex(source: string): Result<Token[], ParseError> {
+function lex(source: string): ResultType<Token[], ParseError> {
 	const characters: string[] = MirrorIter.collectVec(Str.chars(source), void 0, {
 		size: 4,
 		align: 4,
@@ -2163,7 +2163,7 @@ function lex(source: string): Result<Token[], ParseError> {
 	let position: number | bigint = 0;
 	loop: while (true) {
 		let character!: string;
-		let patternValue: Option<string> = Vec.get(characters, IntegerCrossing.narrowHybrid(position));
+		let patternValue: OptionType<string> = Vec.get(characters, IntegerCrossing.narrowHybrid(position));
 		if (true && patternValue !== null && (character = patternValue, true)) {
 			const start: number | bigint = position;
 			position = Usize.add(position, 1, panicSite13);
@@ -2182,8 +2182,8 @@ function lex(source: string): Result<Token[], ParseError> {
 						break loop2;
 					}
 				}
-				const digits: RustString = RustString.collectChars(Vec.iter(Vec.indexRange(characters, IntegerCrossing.narrowRangeHybrid(Range.new<number | bigint>(start, position)), panicSite15)));
-				const try_: Result<bigint, ParseError> = Result.mapErr(I64.fromStr(digits.text), (_: ParseIntError): ParseError => {
+				const digits: RustStringType = RustString.collectChars(Vec.iter(Vec.indexRange(characters, IntegerCrossing.narrowRangeHybrid(Range.new<number | bigint>(start, position)), panicSite15)));
+				const try_: ResultType<bigint, ParseError> = Result.mapErr(I64.fromStr(digits.text), (_: ParseIntErrorType): ParseError => {
 					return ({
 						tag: "Unexpected",
 						0: ({
@@ -2270,7 +2270,7 @@ type Expr = {
 	0: bigint;
 } | {
 	readonly tag: "Variable";
-	0: RustString;
+	0: RustStringType;
 } | {
 	readonly tag: "Negate";
 	0: Expr;
@@ -2280,14 +2280,14 @@ type Expr = {
 	operator: Token;
 	right: Expr;
 };
-export function fmt4(self: Expr, f: Formatter): Result<undefined, FmtError> {
+export function fmt4(self: Expr, f: FormatterType): ResultType<undefined, FmtErrorType> {
 	let matched: boolean = false;
 	let __self0!: bigint;
 	if (!matched && true && self.tag === "Number" && (__self0 = self[0], true)) {
 		matched = true;
 		return Fmt.debugTupleFieldsFinish(f, "Number", [__self0], [I64.Debug]);
 	}
-	let __self0_2!: RustString;
+	let __self0_2!: RustStringType;
 	if (!matched && true && self.tag === "Variable" && (__self0_2 = self[0], true)) {
 		matched = true;
 		return Fmt.debugTupleFieldsFinish(f, "Variable", [__self0_2], [RustString.Debug]);
@@ -2323,16 +2323,16 @@ type Parser = {
 };
 const Parser = {
 	binary: function(self: Parser, operators: Token[], next4: {
-		"call"(arg0: Parser, caller0?: Location, traitCaller?: Location): Result<Expr, ParseError>;
-	}["call"]): Result<Expr, ParseError> {
-		const try_: Result<Expr, ParseError> = next4(self);
+		"call"(arg0: Parser, caller0?: LocationType, traitCaller?: LocationType): ResultType<Expr, ParseError>;
+	}["call"]): ResultType<Expr, ParseError> {
+		const try_: ResultType<Expr, ParseError> = next4(self);
 		if (!try_.ok) {
 			return err(try_.error);
 		}
 		let left: Expr = try_.value;
 		loop: while (true) {
 			let operator!: Token;
-			let patternValue: Option<Token> = MirrorIter.nextIf(self.tokens, (token: Token): boolean => {
+			let patternValue: OptionType<Token> = MirrorIter.nextIf(self.tokens, (token: Token): boolean => {
 				return Vec.contains(operators, token, {
 					...impl11,
 					isEq: false
@@ -2341,7 +2341,7 @@ const Parser = {
 			if (true && patternValue !== null && (operator = patternValue, true)) {
 				const s: Expr = left;
 				const s2: Token = operator;
-				const try_2: Result<Expr, ParseError> = next4(self);
+				const try_2: ResultType<Expr, ParseError> = next4(self);
 				if (!try_2.ok) {
 					return err(try_2.error);
 				}
@@ -2357,18 +2357,18 @@ const Parser = {
 		}
 		return ok(left);
 	},
-	expression: function(self: Parser): Result<Expr, ParseError> {
+	expression: function(self: Parser): ResultType<Expr, ParseError> {
 		return Parser.binary(self, [({ tag: "Plus" } satisfies Token) as Token, ({ tag: "Minus" } satisfies Token) as Token] satisfies Token[], Parser.term);
 	},
-	term: function(self: Parser): Result<Expr, ParseError> {
+	term: function(self: Parser): ResultType<Expr, ParseError> {
 		return Parser.binary(self, [({ tag: "Star" } satisfies Token) as Token, ({ tag: "Slash" } satisfies Token) as Token] satisfies Token[], Parser.unary);
 	},
-	unary: function(self: Parser): Result<Expr, ParseError> {
-		let patternValue: Option<Token> = MirrorIter.next(self.tokens);
+	unary: function(self: Parser): ResultType<Expr, ParseError> {
+		let patternValue: OptionType<Token> = MirrorIter.next(self.tokens);
 		let matched: boolean = false;
 		if (!matched && true && patternValue !== null && true && patternValue.tag === "Minus") {
 			matched = true;
-			const try_: Result<Expr, ParseError> = Parser.unary(self);
+			const try_: ResultType<Expr, ParseError> = Parser.unary(self);
 			if (!try_.ok) {
 				return err(try_.error);
 			}
@@ -2385,7 +2385,7 @@ const Parser = {
 				0: value
 			} satisfies Expr) as Expr);
 		}
-		let name!: RustString;
+		let name!: RustStringType;
 		if (!matched && true && patternValue !== null && true && patternValue.tag === "Name" && (name = patternValue[0], true)) {
 			matched = true;
 			return ok(({
@@ -2395,12 +2395,12 @@ const Parser = {
 		}
 		if (!matched && true && patternValue !== null && true && patternValue.tag === "Open") {
 			matched = true;
-			const try_2: Result<Expr, ParseError> = Parser.expression(self);
+			const try_2: ResultType<Expr, ParseError> = Parser.expression(self);
 			if (!try_2.ok) {
 				return err(try_2.error);
 			}
 			const expression: Expr = try_2.value;
-			let patternValue2: Option<Token> = MirrorIter.next(self.tokens);
+			let patternValue2: OptionType<Token> = MirrorIter.next(self.tokens);
 			let matched2: boolean = false;
 			if (!matched2 && true && patternValue2 !== null && true && patternValue2.tag === "Close") {
 				matched2 = true;
@@ -2435,23 +2435,23 @@ const Parser = {
 		return panicLiteral("internal error: entered unreachable code: no match arm matched");
 	}
 };
-function evaluate(expression: Expr, environment: HashMap<string, bigint, RandomState>): Result<bigint, ParseError> {
+function evaluate(expression: Expr, environment: HashMapType<string, bigint, RandomStateType>): ResultType<bigint, ParseError> {
 	let matched: boolean = false;
 	let value!: bigint;
 	if (!matched && true && expression.tag === "Number" && (value = expression[0], true)) {
 		matched = true;
 		return ok(value);
 	}
-	let name!: RustString;
+	let name!: RustStringType;
 	if (!matched && true && expression.tag === "Variable" && (name = expression[0], true)) {
 		matched = true;
-		const s: Option<bigint> = Option.copied(HashMap.getBorrowed(environment, name.text, { borrow: (value: string) => {
+		const s: OptionType<bigint> = Option.copied(HashMap.getBorrowed(environment, name.text, { borrow: (value: string) => {
 			return value;
 		} }, Str.Hash, {
 			...Str.PartialEq,
 			isEq: true
 		}, RandomState.BuildHasher));
-		const name2: RustString = name;
+		const name2: RustStringType = name;
 		return Option.okOrElse(s, (): ParseError => {
 			return ({
 				tag: "Unknown",
@@ -2462,7 +2462,7 @@ function evaluate(expression: Expr, environment: HashMap<string, bigint, RandomS
 	let inner!: Expr;
 	if (!matched && true && expression.tag === "Negate" && (inner = expression[0], true)) {
 		matched = true;
-		const try_: Result<bigint, ParseError> = evaluate(inner, environment);
+		const try_: ResultType<bigint, ParseError> = evaluate(inner, environment);
 		if (!try_.ok) {
 			return err(try_.error);
 		}
@@ -2475,12 +2475,12 @@ function evaluate(expression: Expr, environment: HashMap<string, bigint, RandomS
 		matched = true;
 		let left2!: bigint;
 		let right2!: bigint;
-		const try_2: Result<bigint, ParseError> = evaluate(left, environment);
+		const try_2: ResultType<bigint, ParseError> = evaluate(left, environment);
 		if (!try_2.ok) {
 			return err(try_2.error);
 		}
 		const s2: bigint = try_2.value;
-		const try_3: Result<bigint, ParseError> = evaluate(right, environment);
+		const try_3: ResultType<bigint, ParseError> = evaluate(right, environment);
 		if (!try_3.ok) {
 			return err(try_3.error);
 		}
@@ -2517,19 +2517,19 @@ function evaluate(expression: Expr, environment: HashMap<string, bigint, RandomS
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-function calculate(source: string, environment: HashMap<string, bigint, RandomState>): Result<bigint, ParseError> {
-	const try_: Result<Token[], ParseError> = lex(source);
+function calculate(source: string, environment: HashMapType<string, bigint, RandomStateType>): ResultType<bigint, ParseError> {
+	const try_: ResultType<Token[], ParseError> = lex(source);
 	if (!try_.ok) {
 		return err(try_.error);
 	}
 	let parser: Parser = { tokens: MirrorIter.peekable(Vec.intoIter<Token>(try_.value)) } satisfies Parser;
-	const try_2: Result<Expr, ParseError> = Parser.expression(parser);
+	const try_2: ResultType<Expr, ParseError> = Parser.expression(parser);
 	if (!try_2.ok) {
 		return err(try_2.error);
 	}
 	const expression: Expr = try_2.value;
 	let token!: Token;
-	let patternValue: Option<Token> = MirrorIter.next(parser.tokens);
+	let patternValue: OptionType<Token> = MirrorIter.next(parser.tokens);
 	if (true && patternValue !== null && (token = patternValue, true)) {
 		return err(({
 			tag: "Trailing",
@@ -2539,7 +2539,7 @@ function calculate(source: string, environment: HashMap<string, bigint, RandomSt
 	return evaluate(expression, environment);
 }
 function tokenizer(): undefined {
-	const environment: HashMap<string, bigint, RandomState> = HashMap.from([
+	const environment: HashMapType<string, bigint, RandomStateType> = HashMap.from([
 		["apples", 12n] satisfies [string, bigint],
 		["boxes", 4n] satisfies [string, bigint],
 		["tax", 3n] satisfies [string, bigint]
@@ -2578,9 +2578,9 @@ function tokenizer(): undefined {
 	] satisfies string[]) {
 		const source: string = item;
 		let v!: Arguments;
-		const args: [Result<bigint, RustString>, string] = [Result.mapErr(calculate(source, environment), (error: ParseError): RustString => {
+		const args: [ResultType<bigint, RustStringType>, string] = [Result.mapErr(calculate(source, environment), (error: ParseError): RustStringType => {
 			return RustString.toString(error, impl15);
-		}), source] satisfies [Result<bigint, RustString>, string];
+		}), source] satisfies [ResultType<bigint, RustStringType>, string];
 		const args2: Argument[] = [Fmt.arg(args[1], Str.Debug.fmt), Fmt.arg(args[0], Result.Debug(I64.Debug, RustString.Debug).fmt)] satisfies Argument[];
 		v = Fmt.compose([
 			"",
@@ -2618,7 +2618,7 @@ export function main(): undefined {
 }
 export function panicCaseParseError(): undefined {
 	let error!: ParseError;
-	let patternValue: Result<bigint, ParseError> = calculate("(1 + 2", HashMap.new(Str.Hash, {
+	let patternValue: ResultType<bigint, ParseError> = calculate("(1 + 2", HashMap.new(Str.Hash, {
 		...RefRecord.sharedPartialEq({
 			...Str.PartialEq,
 			isEq: true
@@ -2638,7 +2638,7 @@ export function panicCaseParseError(): undefined {
 		name: "(&str, i64)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	}, HashMap.WIDE) satisfies HashMap<string, bigint, RandomState>);
+	}, HashMap.WIDE) satisfies HashMapType<string, bigint, RandomStateType>);
 	if (true && !patternValue.ok && (error = patternValue.error, true)) {
 		let v!: Arguments;
 		const args: [ParseError] = [error] satisfies [ParseError];
@@ -2657,64 +2657,64 @@ export function panicCaseParseError(): undefined {
 		panicArguments(v, panicSite24);
 	}
 }
-export const impl0 = { default: () => {
+export const impl0 = { default: (): List => {
 	return default_();
 } };
-export const impl2 = { next: (arg0: Iter | Ref<Iter>) => {
+export const impl2 = { next: (arg0: Iter | Ref<Iter>): OptionType<number> => {
 	return next(deref(arg0));
 } };
-export const impl3 = { next: (arg0: IterMut | Ref<IterMut>) => {
+export const impl3 = { next: (arg0: IterMut | Ref<IterMut>): OptionType<Ref<number>> => {
 	return next2(deref(arg0));
 } };
-export const impl4 = { next: (arg0: IntoIter | Ref<IntoIter>) => {
+export const impl4 = { next: (arg0: IntoIter | Ref<IntoIter>): OptionType<number> => {
 	return next3(deref(arg0));
 } };
 export const impl5 = {
-	intoIter: (arg0: List) => {
+	intoIter: (arg0: List): Iter => {
 		return intoIter(arg0);
 	},
 	intoIter_0: impl2
 };
 export const impl6 = {
-	intoIter: (arg0: List) => {
+	intoIter: (arg0: List): IterMut => {
 		return intoIter2(arg0);
 	},
 	intoIter_0: impl3
 };
 export const impl7 = {
-	intoIter: (arg0: List) => {
+	intoIter: (arg0: List): IntoIter => {
 		return intoIter3(arg0);
 	},
 	intoIter_0: impl4
 };
-export const impl8 = { clone: (arg0: Token, _at?: Location) => {
+export const impl8 = { clone: (arg0: Token, _at?: LocationType): Token => {
 	return clone(arg0);
 } };
-export const impl9 = { fmt: (arg0: Token, arg1: Formatter) => {
+export const impl9 = { fmt: (arg0: Token, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt(arg0, arg1);
 } };
-export const impl11 = { eq: (arg0: Token, arg1: Token, _at?: Location) => {
+export const impl11 = { eq: (arg0: Token, arg1: Token, _at?: LocationType): boolean => {
 	return eq(arg0, arg1);
 } };
-export const impl12 = { fmt: (arg0: ParseError, arg1: Formatter) => {
+export const impl12 = { fmt: (arg0: ParseError, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt2(arg0, arg1);
 } };
-export const impl14 = { eq: (arg0: ParseError, arg1: ParseError, _at?: Location) => {
+export const impl14 = { eq: (arg0: ParseError, arg1: ParseError, _at?: LocationType): boolean => {
 	return eq2(arg0, arg1);
 } };
-export const impl15 = { fmt: (arg0: ParseError, arg1: Formatter) => {
+export const impl15 = { fmt: (arg0: ParseError, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt3(arg0, arg1);
 } };
-export const impl16 = { source: (value: ParseError) => {
+export const impl16 = { source: (value: ParseError): null => {
 	return null;
 } };
-export const impl17 = { fmt: (arg0: Expr, arg1: Formatter) => {
+export const impl17 = { fmt: (arg0: Expr, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt4(arg0, arg1);
 } };
 Island.registerValue("[crate]:6702", Parser.term);
 Island.registerValue("[crate]:6703", Parser.unary);
 const pointed$[crate]_233174: {
-	"call"(arg0: string, caller0?: Location, traitCaller?: Location): boolean;
+	"call"(arg0: string, caller0?: LocationType, traitCaller?: LocationType): boolean;
 }["call"] = (argument0_: string): boolean => {
 	return Char.isAsciiDigit(argument0_);
 };

@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { bool, char, f32, f64, i128, i16, i32, i64, i8, u128, u16, u32, u64, u8 } from "../src/island/codec.ts";
 import { array, finish, of, option, ownedVec, readVariant, Reader, result, rustString, string as ownedString, text, unit, vec, type Wire, writeVariant, Writer, written } from "../src/island/wire.ts";
-import type { Option } from "../src/option/index.ts";
+import type { OptionType } from "../src/option/index.ts";
 import { Some, some } from "../src/option/option.ts";
 import { err, ok } from "../src/result/result.ts";
 import { RustString } from "../src/string/rust-string.ts";
@@ -94,8 +94,8 @@ describe("the program's half of the byte codec", () => {
 		crosses("triple", "array_u16_3", array(u16, 3), [1, 2, 3]);
 		crosses("some", "option_u32", option(u32), 7);
 		crosses("none", "option_u32", option(u32), null);
-		crosses<Option<Option<boolean>>>("some_none", "option_option_bool", option(option(bool)), new Some(null));
-		crosses<Option<Option<boolean>>>("some_some", "option_option_bool", option(option(bool)), true);
+		crosses<OptionType<OptionType<boolean>>>("some_none", "option_option_bool", option(option(bool)), new Some(null));
+		crosses<OptionType<OptionType<boolean>>>("some_some", "option_option_bool", option(option(bool)), true);
 		crosses("ok", "result_u8_text", result(u8, ownedString), ok(9));
 		crosses("err", "result_u8_text", result(u8, ownedString), err("no"));
 		crosses("unit", "unit", unit, undefined);
@@ -146,7 +146,7 @@ describe("the program's half of the byte codec", () => {
 	it("wraps an option whose payload could be taken for none", () => {
 		const nested = option(option(u8));
 		expect(decoded(nested, "00")).toBe(null);
-		expect(decoded(nested, "0100")).toStrictEqual(some<Option<number>>(null));
+		expect(decoded(nested, "0100")).toStrictEqual(some<OptionType<number>>(null));
 		expect(decoded(nested, "010107")).toBe(7);
 	});
 

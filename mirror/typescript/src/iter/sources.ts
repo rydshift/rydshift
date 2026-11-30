@@ -23,10 +23,10 @@ import {
 } from "../lang/std-locations.ts";
 import { narrow } from "../num/integer/crossing.ts";
 import type { Clone, Default } from "../lang/traits.ts";
-import type { Dyn } from "../lang/index.ts";
-import type { Option } from "../option/index.ts";
+import type { Dyn } from "../lang/dyn.ts";
+import type { Option } from "../option/option.ts";
 import { some, unwrapSome } from "../option/option.ts";
-import type { Result } from "../result/index.ts";
+import type { Result } from "../result/result.ts";
 import { ArrayIter, BoxedIter, isPresent, proceed, type ControlFlow, type ErasedIteratorRecord, type FoldCodecs, FromFnIter, UncountedIter, Iter, IterableIter, RecordIter, RepeatIter, RepeatNIter, SpliceIter, SuccessorsIter, type Access, type IteratorRecord } from "./iter.ts";
 
 /**

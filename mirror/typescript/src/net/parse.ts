@@ -1,7 +1,7 @@
 // Address text, read as Rust's `core::net::parser` reads it: byte by byte, each reading undone
 // where it fails, and the whole text read or an `AddrParseError` of what it was read as.
 
-import type { Result } from "../result/index.ts";
+import type { Result } from "../result/result.ts";
 import type { Slice } from "../vec/indexing.ts";
 import { arrayOf } from "../vec/indexing.ts";
 import type { IpAddr } from "./ip.ts";

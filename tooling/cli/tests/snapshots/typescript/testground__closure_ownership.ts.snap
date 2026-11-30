@@ -1,9 +1,9 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
 import { I32, U32, Usize, IntegerCrossing, Bool, Str, RustString, Fmt, Closure, print, panicArguments, panicLiteral, unwinding, continued, continueUnwinding, Tuple, ref, deref, Location, Future, Waker, Context } from "@rydshift/mirror";
-import type { Arguments, Argument, Ref, Poll, Remade } from "@rydshift/mirror";
+import type { Arguments, Argument, Ref, RustStringType, FutureType, ContextType, PollType, Remade, LocationType } from "@rydshift/mirror";
 import { impl0 as impl0_2, drop, PANIC_ON, impl28, drop_3 } from "./kit.ts";
 import type { Loud, Cloned } from "./kit.ts";
 const stdSite0 = Location.librarySite("library/core/src/clone.rs", 236, 5);
@@ -124,7 +124,7 @@ function parts(): undefined {
 		try {
 			moved = true;
 			const make = (handed2: Loud): Remade<{
-				"call"(caller0?: Location, traitCaller?: Location): Loud;
+				"call"(caller0?: LocationType, traitCaller?: LocationType): Loud;
 			}["call"]> => {
 				let owned = true;
 				return Closure.remade(Closure.owning((): Loud => {
@@ -135,14 +135,14 @@ function parts(): undefined {
 						dropGlue0(handed2);
 					}
 				}), (): Remade<{
-					"call"(caller0?: Location, traitCaller?: Location): Loud;
+					"call"(caller0?: LocationType, traitCaller?: LocationType): Loud;
 				}["call"]> => {
 					const made: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue0], Location.stdAt(stdSite0)).clone([handed2]);
 					return make(made[0]);
 				});
 			};
 			const first: Remade<{
-				"call"(caller0?: Location, traitCaller?: Location): Loud;
+				"call"(caller0?: LocationType, traitCaller?: LocationType): Loud;
 			}["call"]> = make(handed.first);
 			let live = true;
 			{
@@ -155,7 +155,7 @@ function parts(): undefined {
 							let v!: Arguments;
 							live = false;
 							const once: Remade<{
-								"call"(caller0?: Location, traitCaller?: Location): Loud;
+								"call"(caller0?: LocationType, traitCaller?: LocationType): Loud;
 							}["call"]> = first;
 							let v2!: Loud;
 							{
@@ -213,7 +213,7 @@ function parts(): undefined {
 						try {
 							moved2 = true;
 							const make2 = (kept2: Loud): Remade<{
-								"call"(caller0?: Location, traitCaller?: Location): number | bigint;
+								"call"(caller0?: LocationType, traitCaller?: LocationType): number | bigint;
 							}["call"]> => {
 								let owned2 = true;
 								return Closure.remade(Closure.owning((): number | bigint => {
@@ -224,14 +224,14 @@ function parts(): undefined {
 										dropGlue0(kept2);
 									}
 								}), (): Remade<{
-									"call"(caller0?: Location, traitCaller?: Location): number | bigint;
+									"call"(caller0?: LocationType, traitCaller?: LocationType): number | bigint;
 								}["call"]> => {
 									const made2: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue0], Location.stdAt(stdSite0)).clone([kept2]);
 									return make2(made2[0]);
 								});
 							};
 							const keep: Remade<{
-								"call"(caller0?: Location, traitCaller?: Location): number | bigint;
+								"call"(caller0?: LocationType, traitCaller?: LocationType): number | bigint;
 							}["call"]> = make2(kept.first);
 							{
 								let unwound12 = false;
@@ -295,7 +295,7 @@ function parts(): undefined {
 										try {
 											moved3 = true;
 											const make3 = (consumed2: Loud): Remade<{
-												"call"(caller0?: Location, traitCaller?: Location): undefined;
+												"call"(caller0?: LocationType, traitCaller?: LocationType): undefined;
 											}["call"]> => {
 												let owned3 = true;
 												return Closure.remade(Closure.owning((): undefined => {
@@ -307,14 +307,14 @@ function parts(): undefined {
 														dropGlue0(consumed2);
 													}
 												}), (): Remade<{
-													"call"(caller0?: Location, traitCaller?: Location): undefined;
+													"call"(caller0?: LocationType, traitCaller?: LocationType): undefined;
 												}["call"]> => {
 													const made3: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue0], Location.stdAt(stdSite0)).clone([consumed2]);
 													return make3(made3[0]);
 												});
 											};
 											const consume: Remade<{
-												"call"(caller0?: Location, traitCaller?: Location): undefined;
+												"call"(caller0?: LocationType, traitCaller?: LocationType): undefined;
 											}["call"]> = make3(consumed.first);
 											let live2 = true;
 											{
@@ -322,7 +322,7 @@ function parts(): undefined {
 												try {
 													live2 = false;
 													const once2: Remade<{
-														"call"(caller0?: Location, traitCaller?: Location): undefined;
+														"call"(caller0?: LocationType, traitCaller?: LocationType): undefined;
 													}["call"]> = consume;
 													{
 														let unwound3 = false;
@@ -362,7 +362,7 @@ function parts(): undefined {
 														try {
 															moved4 = true;
 															const make4 = (early2: Loud): Remade<{
-																"call"(caller0?: Location, traitCaller?: Location): number | bigint;
+																"call"(caller0?: LocationType, traitCaller?: LocationType): number | bigint;
 															}["call"]> => {
 																let owned4 = true;
 																return Closure.remade(Closure.owning((): number | bigint => {
@@ -373,14 +373,14 @@ function parts(): undefined {
 																		dropGlue0(early2);
 																	}
 																}), (): Remade<{
-																	"call"(caller0?: Location, traitCaller?: Location): number | bigint;
+																	"call"(caller0?: LocationType, traitCaller?: LocationType): number | bigint;
 																}["call"]> => {
 																	const made4: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue0], Location.stdAt(stdSite0)).clone([early2]);
 																	return make4(made4[0]);
 																});
 															};
 															const holder: Remade<{
-																"call"(caller0?: Location, traitCaller?: Location): number | bigint;
+																"call"(caller0?: LocationType, traitCaller?: LocationType): number | bigint;
 															}["call"]> = make4(early.second);
 															let live3 = true;
 															{
@@ -388,7 +388,7 @@ function parts(): undefined {
 																try {
 																	live3 = false;
 																	const closure: Remade<{
-																		"call"(caller0?: Location, traitCaller?: Location): number | bigint;
+																		"call"(caller0?: LocationType, traitCaller?: LocationType): number | bigint;
 																	}["call"]> = holder;
 																	Closure.drop(closure);
 																	let v5!: undefined;
@@ -431,7 +431,7 @@ function parts(): undefined {
 																		try {
 																			moved5 = true;
 																			const make5 = (both2: Loud): Remade<{
-																				"call"(caller0?: Location, traitCaller?: Location): string;
+																				"call"(caller0?: LocationType, traitCaller?: LocationType): string;
 																			}["call"]> => {
 																				let owned5 = true;
 																				return Closure.remade(Closure.owning((): string => {
@@ -442,21 +442,21 @@ function parts(): undefined {
 																						dropGlue0(both2);
 																					}
 																				}), (): Remade<{
-																					"call"(caller0?: Location, traitCaller?: Location): string;
+																					"call"(caller0?: LocationType, traitCaller?: LocationType): string;
 																				}["call"]> => {
 																					const made5: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue0], Location.stdAt(stdSite0)).clone([both2]);
 																					return make5(made5[0]);
 																				});
 																			};
 																			const left: Remade<{
-																				"call"(caller0?: Location, traitCaller?: Location): string;
+																				"call"(caller0?: LocationType, traitCaller?: LocationType): string;
 																			}["call"]> = make5(both.first);
 																			{
 																				let unwound6 = false;
 																				try {
 																					moved6 = true;
 																					const make6 = (both3: Loud): Remade<{
-																						"call"(caller0?: Location, traitCaller?: Location): string;
+																						"call"(caller0?: LocationType, traitCaller?: LocationType): string;
 																					}["call"]> => {
 																						let owned6 = true;
 																						return Closure.remade(Closure.owning((): string => {
@@ -467,14 +467,14 @@ function parts(): undefined {
 																								dropGlue0(both3);
 																							}
 																						}), (): Remade<{
-																							"call"(caller0?: Location, traitCaller?: Location): string;
+																							"call"(caller0?: LocationType, traitCaller?: LocationType): string;
 																						}["call"]> => {
 																							const made6: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue0], Location.stdAt(stdSite0)).clone([both3]);
 																							return make6(made6[0]);
 																						});
 																					};
 																					const right: Remade<{
-																						"call"(caller0?: Location, traitCaller?: Location): string;
+																						"call"(caller0?: LocationType, traitCaller?: LocationType): string;
 																					}["call"]> = make6(both.second);
 																					{
 																						let unwound5 = false;
@@ -712,11 +712,11 @@ function total(values: [Cloned, Cloned, Cloned]): number {
 	return U32.add(U32.add(values[0][0], values[1][0], panicSite1), values[2][0], panicSite1);
 }
 function twice<F extends {
-	"call"(caller0?: Location, traitCaller?: Location): number;
+	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(call: F, dictionary2: {
-	readonly clone: (value: F, at?: Location) => F;
+	readonly clone: (value: F, at?: LocationType) => F;
 } & {
-	"cloneFrom"?(target: F | Ref<F>, source: F, at?: Location): undefined;
+	"cloneFrom"?(target: F | Ref<F>, source: F, at?: LocationType): undefined;
 }, drop0?: (value: F) => void): [number, number, number] {
 	{
 		let unwound2 = false;
@@ -777,23 +777,23 @@ function twice<F extends {
 	}
 }
 function duplicate<F>(call: F, dictionary1: {
-	readonly clone: (value: F, at?: Location) => F;
+	readonly clone: (value: F, at?: LocationType) => F;
 } & {
-	"cloneFrom"?(target: F | Ref<F>, source: F, at?: Location): undefined;
+	"cloneFrom"?(target: F | Ref<F>, source: F, at?: LocationType): undefined;
 }, drop0?: (value: F) => void): F {
 	return dictionary1.clone(call, panicSite6);
 }
 function clones(): undefined {
 	let count: number = 0;
-	const tag: RustString = RustString.from("n");
-	const make = (count2: number, tag2: RustString): Remade<{
-		"call"(caller0?: Location, traitCaller?: Location): RustString;
+	const tag: RustStringType = RustString.from("n");
+	const make = (count2: number, tag2: RustStringType): Remade<{
+		"call"(caller0?: LocationType, traitCaller?: LocationType): RustStringType;
 	}["call"]> => {
-		return Closure.remade((): RustString => {
+		return Closure.remade((): RustStringType => {
 			count2 = U32.add(count2, 1, panicSite7);
-			let v!: RustString;
+			let v!: RustStringType;
 			let v2!: Arguments;
-			const args: [RustString, number] = [tag2, count2] satisfies [RustString, number];
+			const args: [RustStringType, number] = [tag2, count2] satisfies [RustStringType, number];
 			const args2: Argument[] = [Fmt.arg(args[0], RustString.Display.fmt), Fmt.arg(args[1], U32.Display.fmt)] satisfies Argument[];
 			v2 = Fmt.compose([
 				"",
@@ -823,54 +823,54 @@ function clones(): undefined {
 			v = RustString.format(v2);
 			return v;
 		}, (): Remade<{
-			"call"(caller0?: Location, traitCaller?: Location): RustString;
+			"call"(caller0?: LocationType, traitCaller?: LocationType): RustStringType;
 		}["call"]> => {
-			const made: [number, RustString] = Tuple.Clone<[number, RustString]>([U32.Clone, RustString.Clone], [void 0, void 0], Location.stdAt(stdSite0)).clone([count2, tag2]);
+			const made: [number, RustStringType] = Tuple.Clone<[number, RustStringType]>([U32.Clone, RustString.Clone], [void 0, void 0], Location.stdAt(stdSite0)).clone([count2, tag2]);
 			return make(made[0], made[1]);
 		});
 	};
 	let counter: Remade<{
-		"call"(caller0?: Location, traitCaller?: Location): RustString;
+		"call"(caller0?: LocationType, traitCaller?: LocationType): RustStringType;
 	}["call"]> = make(count, tag);
 	ref(() => {
 		return counter;
 	}, (value: Remade<{
-		"call"(caller0?: Location, traitCaller?: Location): RustString;
+		"call"(caller0?: LocationType, traitCaller?: LocationType): RustStringType;
 	}["call"]>) => {
 		counter = value;
 	}).v();
 	let copy: Remade<{
-		"call"(caller0?: Location, traitCaller?: Location): RustString;
+		"call"(caller0?: LocationType, traitCaller?: LocationType): RustStringType;
 	}["call"]> = duplicate<Remade<{
-		"call"(caller0?: Location, traitCaller?: Location): RustString;
+		"call"(caller0?: LocationType, traitCaller?: LocationType): RustStringType;
 	}["call"]>>(counter, Closure.cloneRemade<{
-		"call"(caller0?: Location, traitCaller?: Location): RustString;
+		"call"(caller0?: LocationType, traitCaller?: LocationType): RustStringType;
 	}["call"]>());
 	let v3!: Arguments;
-	const args3: [RustString, RustString, RustString, number] = [
+	const args3: [RustStringType, RustStringType, RustStringType, number] = [
 		ref(() => {
 			return counter;
 		}, (value2: Remade<{
-			"call"(caller0?: Location, traitCaller?: Location): RustString;
+			"call"(caller0?: LocationType, traitCaller?: LocationType): RustStringType;
 		}["call"]>) => {
 			counter = value2;
 		}).v(),
 		ref(() => {
 			return copy;
 		}, (value3: Remade<{
-			"call"(caller0?: Location, traitCaller?: Location): RustString;
+			"call"(caller0?: LocationType, traitCaller?: LocationType): RustStringType;
 		}["call"]>) => {
 			copy = value3;
 		}).v(),
 		ref(() => {
 			return copy;
 		}, (value4: Remade<{
-			"call"(caller0?: Location, traitCaller?: Location): RustString;
+			"call"(caller0?: LocationType, traitCaller?: LocationType): RustStringType;
 		}["call"]>) => {
 			copy = value4;
 		}).v(),
 		count
-	] satisfies [RustString, RustString, RustString, number];
+	] satisfies [RustStringType, RustStringType, RustStringType, number];
 	const args4: Argument[] = [
 		Fmt.arg(args3[0], RustString.Display.fmt),
 		Fmt.arg(args3[1], RustString.Display.fmt),
@@ -932,22 +932,22 @@ function clones(): undefined {
 	print(v3);
 	let v4!: Arguments;
 	const make2 = (count3: number): Remade<{
-		"call"(caller0?: Location, traitCaller?: Location): number;
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]> => {
 		return Closure.remade((): number => {
 			count3 = U32.add(count3, 10, panicSite8);
 			return count3;
 		}, (): Remade<{
-			"call"(caller0?: Location, traitCaller?: Location): number;
+			"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 		}["call"]> => {
 			const made2: [number] = Tuple.Clone<[number]>([U32.Clone], [void 0], Location.stdAt(stdSite0)).clone([count3]);
 			return make2(made2[0]);
 		});
 	};
 	const args5: [[number, number, number]] = [twice<Remade<{
-		"call"(caller0?: Location, traitCaller?: Location): number;
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>>(make2(count), Closure.cloneRemade<{
-		"call"(caller0?: Location, traitCaller?: Location): number;
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>())] satisfies [[number, number, number]];
 	const args6: Argument[] = [Fmt.arg(args5[0], Tuple.Debug<[number, number, number]>([
 		U32.Debug,
@@ -966,14 +966,14 @@ function clones(): undefined {
 		debugHex: null
 	}]);
 	print(v4);
-	const label: RustString = RustString.from("label");
-	const make3 = (label2: RustString): Remade<{
-		"call"(caller0?: Location, traitCaller?: Location): RustString;
+	const label: RustStringType = RustString.from("label");
+	const make3 = (label2: RustStringType): Remade<{
+		"call"(caller0?: LocationType, traitCaller?: LocationType): RustStringType;
 	}["call"]> => {
-		return Closure.remade((): RustString => {
-			let v5!: RustString;
+		return Closure.remade((): RustStringType => {
+			let v5!: RustStringType;
 			let v6!: Arguments;
-			const args7: [number | bigint, RustString] = [IntegerCrossing.wideHybrid(RustString.len(label2)), label2] satisfies [number | bigint, RustString];
+			const args7: [number | bigint, RustStringType] = [IntegerCrossing.wideHybrid(RustString.len(label2)), label2] satisfies [number | bigint, RustStringType];
 			const args8: Argument[] = [Fmt.arg(args7[1], RustString.Display.fmt), Fmt.arg(args7[0], Usize.Display.fmt)] satisfies Argument[];
 			v6 = Fmt.compose([
 				"",
@@ -1003,21 +1003,21 @@ function clones(): undefined {
 			v5 = RustString.format(v6);
 			return v5;
 		}, (): Remade<{
-			"call"(caller0?: Location, traitCaller?: Location): RustString;
+			"call"(caller0?: LocationType, traitCaller?: LocationType): RustStringType;
 		}["call"]> => {
-			const made3: [RustString] = Tuple.Clone<[RustString]>([RustString.Clone], [void 0], Location.stdAt(stdSite0)).clone([label2]);
+			const made3: [RustStringType] = Tuple.Clone<[RustStringType]>([RustString.Clone], [void 0], Location.stdAt(stdSite0)).clone([label2]);
 			return make3(made3[0]);
 		});
 	};
 	const labelled: Remade<{
-		"call"(caller0?: Location, traitCaller?: Location): RustString;
+		"call"(caller0?: LocationType, traitCaller?: LocationType): RustStringType;
 	}["call"]> = make3(label);
 	let v7!: Arguments;
-	const args9: [RustString, RustString] = [labelled(), duplicate<Remade<{
-		"call"(caller0?: Location, traitCaller?: Location): RustString;
+	const args9: [RustStringType, RustStringType] = [labelled(), duplicate<Remade<{
+		"call"(caller0?: LocationType, traitCaller?: LocationType): RustStringType;
 	}["call"]>>(labelled, Closure.cloneRemade<{
-		"call"(caller0?: Location, traitCaller?: Location): RustString;
-	}["call"]>())()] satisfies [RustString, RustString];
+		"call"(caller0?: LocationType, traitCaller?: LocationType): RustStringType;
+	}["call"]>())()] satisfies [RustStringType, RustStringType];
 	const args10: Argument[] = [Fmt.arg(args9[0], RustString.Display.fmt), Fmt.arg(args9[1], RustString.Display.fmt)] satisfies Argument[];
 	v7 = Fmt.compose([
 		"",
@@ -1052,7 +1052,7 @@ function clones(): undefined {
 		try {
 			live = false;
 			const make4 = (owned2: Cloned): Remade<{
-				"call"(caller0?: Location, traitCaller?: Location): number;
+				"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 			}["call"]> => {
 				let owned3 = true;
 				return Closure.remade(Closure.owning((): number => {
@@ -1063,27 +1063,27 @@ function clones(): undefined {
 						dropGlue2(owned2);
 					}
 				}), (): Remade<{
-					"call"(caller0?: Location, traitCaller?: Location): number;
+					"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 				}["call"]> => {
 					const made4: [Cloned] = Tuple.Clone<[Cloned]>([impl28], [dropGlue2], Location.stdAt(stdSite0)).clone([owned2]);
 					return make4(made4[0]);
 				});
 			};
 			const held: Remade<{
-				"call"(caller0?: Location, traitCaller?: Location): number;
+				"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 			}["call"]> = make4(owned);
 			let live2 = true;
 			{
 				let unwound9 = false;
 				try {
 					const copy2: Remade<{
-						"call"(caller0?: Location, traitCaller?: Location): number;
+						"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 					}["call"]> = duplicate<Remade<{
-						"call"(caller0?: Location, traitCaller?: Location): number;
+						"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 					}["call"]>>(held, Closure.cloneRemade<{
-						"call"(caller0?: Location, traitCaller?: Location): number;
+						"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 					}["call"]>(), (value: Remade<{
-						"call"(caller0?: Location, traitCaller?: Location): number;
+						"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 					}["call"]>): void => {
 						Closure.drop(value);
 					});
@@ -1122,7 +1122,7 @@ function clones(): undefined {
 							print(v8);
 							live2 = false;
 							const closure: Remade<{
-								"call"(caller0?: Location, traitCaller?: Location): number;
+								"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 							}["call"]> = held;
 							Closure.drop(closure);
 							let v9!: undefined;
@@ -1145,7 +1145,7 @@ function clones(): undefined {
 							print(Fmt.compose(["first dropped\n"], [], []));
 							live3 = false;
 							const closure2: Remade<{
-								"call"(caller0?: Location, traitCaller?: Location): number;
+								"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 							}["call"]> = copy2;
 							Closure.drop(closure2);
 							let v10!: undefined;
@@ -1226,7 +1226,7 @@ function clones(): undefined {
 								try {
 									live6 = false;
 									const make5 = (values2: [Cloned, Cloned, Cloned]): Remade<{
-										"call"(caller0?: Location, traitCaller?: Location): number;
+										"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 									}["call"]> => {
 										let owned5 = true;
 										return Closure.remade(Closure.owning((): number => {
@@ -1236,7 +1236,7 @@ function clones(): undefined {
 												dropGlue3(values2);
 											}
 										}), (): Remade<{
-											"call"(caller0?: Location, traitCaller?: Location): number;
+											"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 										}["call"]> => {
 											const made5: [[Cloned, Cloned, Cloned]] = Tuple.Clone<[[Cloned, Cloned, Cloned]]>([Tuple.Clone<[Cloned, Cloned, Cloned]>([
 												impl28,
@@ -1251,15 +1251,15 @@ function clones(): undefined {
 										});
 									};
 									const tupled: Remade<{
-										"call"(caller0?: Location, traitCaller?: Location): number;
+										"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 									}["call"]> = make5(values);
 									{
 										let unwound6 = false;
 										try {
 											const copy3: Remade<{
-												"call"(caller0?: Location, traitCaller?: Location): number;
+												"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 											}["call"]> = Closure.cloneRemade<{
-												"call"(caller0?: Location, traitCaller?: Location): number;
+												"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 											}["call"]>().clone(tupled);
 											{
 												let unwound5 = false;
@@ -1295,15 +1295,15 @@ function clones(): undefined {
 													print(v11);
 													const shared: number = 5;
 													const reads: {
-														"call"(caller0?: Location, traitCaller?: Location): number;
+														"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 													}["call"] = (): number => {
 														return I32.add(shared, 1, panicSite9);
 													};
 													let v12!: Arguments;
 													const args15: [number, number] = [reads(), duplicate<{
-														"call"(caller0?: Location, traitCaller?: Location): number;
+														"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 													}["call"]>(reads, Closure.cloneShared<{
-														"call"(caller0?: Location, traitCaller?: Location): number;
+														"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 													}["call"]>())()] satisfies [number, number];
 													const args16: Argument[] = [Fmt.arg(args15[0], I32.Display.fmt), Fmt.arg(args15[1], I32.Display.fmt)] satisfies Argument[];
 													v12 = Fmt.compose([
@@ -1425,9 +1425,9 @@ function clones(): undefined {
 type Yield = {
 	0: boolean;
 };
-export function poll(self: Yield, context: Context): Poll<undefined> {
+export function poll(self: Yield, context: ContextType): PollType<undefined> {
 	if (self[0]) {
-		const variant: Poll<undefined> = {
+		const variant: PollType<undefined> = {
 			tag: "Ready",
 			0: void 0
 		};
@@ -1437,7 +1437,7 @@ export function poll(self: Yield, context: Context): Poll<undefined> {
 	Waker.wake(deref(deref(context).waker));
 	return { tag: "Pending" };
 }
-function awaited(__arg0: [Loud, Loud], last: Loud): Future<string> {
+function awaited(__arg0: [Loud, Loud], last: Loud): FutureType<string> {
 	let live = true;
 	let live2 = true;
 	{
@@ -1452,7 +1452,7 @@ function awaited(__arg0: [Loud, Loud], last: Loud): Future<string> {
 					const last2: Loud = last;
 					let owned = true;
 					let owned2 = true;
-					return Future.fromCoroutine(function* (_taskContext: Context): Generator<undefined, string, Context> {
+					return Future.fromCoroutine(function* (_taskContext: ContextType): Generator<undefined, string, ContextType> {
 						{
 							let unwound4 = false;
 							try {
@@ -1508,7 +1508,7 @@ function awaited(__arg0: [Loud, Loud], last: Loud): Future<string> {
 														let __awaitee!: Yield;
 														if (!matched && (__awaitee = patternValue2, true)) {
 															matched = true;
-															let polled!: Poll<undefined>;
+															let polled!: PollType<undefined>;
 															while (true) {
 																polled = poll(__awaitee, _taskContext);
 																if (polled.tag !== "Pending") {
@@ -1670,7 +1670,7 @@ function awaited(__arg0: [Loud, Loud], last: Loud): Future<string> {
 		}
 	}
 }
-function structured(__arg0: Pair): Future<string> {
+function structured(__arg0: Pair): FutureType<string> {
 	let live = true;
 	{
 		let unwound4 = false;
@@ -1678,7 +1678,7 @@ function structured(__arg0: Pair): Future<string> {
 			live = false;
 			const __arg0_2: Pair = __arg0;
 			let owned = true;
-			return Future.fromCoroutine(function* (_taskContext: Context): Generator<undefined, string, Context> {
+			return Future.fromCoroutine(function* (_taskContext: ContextType): Generator<undefined, string, ContextType> {
 				{
 					let unwound3 = false;
 					try {
@@ -1700,7 +1700,7 @@ function structured(__arg0: Pair): Future<string> {
 										let __awaitee!: Yield;
 										if (!matched && (__awaitee = patternValue2, true)) {
 											matched = true;
-											let polled!: Poll<undefined>;
+											let polled!: PollType<undefined>;
 											while (true) {
 												polled = poll(__awaitee, _taskContext);
 												if (polled.tag !== "Pending") {
@@ -1786,8 +1786,8 @@ function structured(__arg0: Pair): Future<string> {
 		}
 	}
 }
-export function mainFuture(): Future<undefined> {
-	return Future.fromCoroutine(function* (_taskContext: Context): Generator<undefined, undefined, Context> {
+export function mainFuture(): FutureType<undefined> {
+	return Future.fromCoroutine(function* (_taskContext: ContextType): Generator<undefined, undefined, ContextType> {
 		parts();
 		clones();
 		let v!: Arguments;
@@ -1840,21 +1840,21 @@ export function mainFuture(): Future<undefined> {
 				}
 			}
 		}
-		let patternValue: Future<string> = awaited(held2, s2);
+		let patternValue: FutureType<string> = awaited(held2, s2);
 		let matched: boolean = false;
-		let __awaitee!: Future<string>;
+		let __awaitee!: FutureType<string>;
 		if (!matched && (__awaitee = patternValue, true)) {
 			{
 				let unwound3 = false;
 				try {
 					matched = true;
-					let polled!: Poll<string>;
+					let polled!: PollType<string>;
 					while (true) {
-						polled = { poll: (value: Future<string> | Ref<Future<string>>, right: Context, at?: Location) => {
+						polled = { poll: (value: FutureType<string> | Ref<FutureType<string>>, right: ContextType, at?: LocationType) => {
 							return Future.Future.poll(value, deref(right), at);
 						} }.poll(ref(() => {
 							return __awaitee;
-						}, (value: Future<string>) => {
+						}, (value: FutureType<string>) => {
 							__awaitee = value;
 						}), _taskContext, panicSite10);
 						if (polled.tag !== "Pending") {
@@ -1895,21 +1895,21 @@ export function mainFuture(): Future<undefined> {
 		print(v);
 		let v3!: Arguments;
 		let v4!: string;
-		let patternValue2: Future<string> = structured(pair("structured first", "structured second"));
+		let patternValue2: FutureType<string> = structured(pair("structured first", "structured second"));
 		let matched2: boolean = false;
-		let __awaitee2!: Future<string>;
+		let __awaitee2!: FutureType<string>;
 		if (!matched2 && (__awaitee2 = patternValue2, true)) {
 			{
 				let unwound4 = false;
 				try {
 					matched2 = true;
-					let polled2!: Poll<string>;
+					let polled2!: PollType<string>;
 					while (true) {
-						polled2 = { poll: (value: Future<string> | Ref<Future<string>>, right: Context, at?: Location) => {
+						polled2 = { poll: (value: FutureType<string> | Ref<FutureType<string>>, right: ContextType, at?: LocationType) => {
 							return Future.Future.poll(value, deref(right), at);
 						} }.poll(ref(() => {
 							return __awaitee2;
-						}, (value2: Future<string>) => {
+						}, (value2: FutureType<string>) => {
 							__awaitee2 = value2;
 						}), _taskContext, panicSite11);
 						if (polled2.tag !== "Pending") {
@@ -2046,16 +2046,16 @@ export function mainFuture(): Future<undefined> {
 				}
 			}
 		}
-		let future: Future<string> = awaited(held6, s6);
+		let future: FutureType<string> = awaited(held6, s6);
 		let live7 = true;
 		{
 			let unwound9 = false;
 			try {
-				const polled3: Poll<string> = { poll: (value: Future<string> | Ref<Future<string>>, right: Context, at?: Location) => {
+				const polled3: PollType<string> = { poll: (value: FutureType<string> | Ref<FutureType<string>>, right: ContextType, at?: LocationType) => {
 					return Future.Future.poll(value, deref(right), at);
 				} }.poll(ref(() => {
 					return future;
-				}, (value3: Future<string>) => {
+				}, (value3: FutureType<string>) => {
 					future = value3;
 				}), Context.fromWaker(Waker.noop()), panicSite12);
 				let v5!: Arguments;
@@ -2106,7 +2106,7 @@ export function panicCasePartUnwinds(): undefined {
 		try {
 			moved = true;
 			const make = (unwound2: Loud): Remade<{
-				"call"(caller0?: Location, traitCaller?: Location): undefined;
+				"call"(caller0?: LocationType, traitCaller?: LocationType): undefined;
 			}["call"]> => {
 				let owned = true;
 				return Closure.remade(Closure.owning((): undefined => {
@@ -2119,14 +2119,14 @@ export function panicCasePartUnwinds(): undefined {
 						dropGlue0(unwound2);
 					}
 				}), (): Remade<{
-					"call"(caller0?: Location, traitCaller?: Location): undefined;
+					"call"(caller0?: LocationType, traitCaller?: LocationType): undefined;
 				}["call"]> => {
 					const made: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue0], Location.stdAt(stdSite0)).clone([unwound2]);
 					return make(made[0]);
 				});
 			};
 			const fail: Remade<{
-				"call"(caller0?: Location, traitCaller?: Location): undefined;
+				"call"(caller0?: LocationType, traitCaller?: LocationType): undefined;
 			}["call"]> = make(unwound.first);
 			{
 				let unwound3 = false;
@@ -2238,7 +2238,7 @@ export function panicCaseClonePanics(): undefined {
 			live4 = false;
 			live5 = false;
 			const make = (first2: Cloned, second2: Cloned, third2: Cloned): Remade<{
-				"call"(caller0?: Location, traitCaller?: Location): number;
+				"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 			}["call"]> => {
 				let owned = true;
 				let owned2 = true;
@@ -2261,7 +2261,7 @@ export function panicCaseClonePanics(): undefined {
 						dropGlue2(third2);
 					}
 				}), (): Remade<{
-					"call"(caller0?: Location, traitCaller?: Location): number;
+					"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 				}["call"]> => {
 					const made: [Cloned, Cloned, Cloned] = Tuple.Clone<[Cloned, Cloned, Cloned]>([
 						impl28,
@@ -2280,20 +2280,20 @@ export function panicCaseClonePanics(): undefined {
 				});
 			};
 			const held3: Remade<{
-				"call"(caller0?: Location, traitCaller?: Location): number;
+				"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 			}["call"]> = make(first, second, third);
 			{
 				let unwound4 = false;
 				try {
 					PANIC_ON().v = 3;
 					const _copy: Remade<{
-						"call"(caller0?: Location, traitCaller?: Location): number;
+						"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 					}["call"]> = duplicate<Remade<{
-						"call"(caller0?: Location, traitCaller?: Location): number;
+						"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 					}["call"]>>(held3, Closure.cloneRemade<{
-						"call"(caller0?: Location, traitCaller?: Location): number;
+						"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 					}["call"]>(), (value: Remade<{
-						"call"(caller0?: Location, traitCaller?: Location): number;
+						"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 					}["call"]>): void => {
 						Closure.drop(value);
 					});
@@ -2448,7 +2448,7 @@ export function panicCaseTupleClonePanics(): undefined {
 		try {
 			live3 = false;
 			const make = (values2: [Cloned, Cloned, Cloned]): Remade<{
-				"call"(caller0?: Location, traitCaller?: Location): number;
+				"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 			}["call"]> => {
 				let owned = true;
 				return Closure.remade(Closure.owning((): number => {
@@ -2458,7 +2458,7 @@ export function panicCaseTupleClonePanics(): undefined {
 						dropGlue3(values2);
 					}
 				}), (): Remade<{
-					"call"(caller0?: Location, traitCaller?: Location): number;
+					"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 				}["call"]> => {
 					const made: [[Cloned, Cloned, Cloned]] = Tuple.Clone<[[Cloned, Cloned, Cloned]]>([Tuple.Clone<[Cloned, Cloned, Cloned]>([
 						impl28,
@@ -2473,16 +2473,16 @@ export function panicCaseTupleClonePanics(): undefined {
 				});
 			};
 			const tupled: Remade<{
-				"call"(caller0?: Location, traitCaller?: Location): number;
+				"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 			}["call"]> = make(values);
 			{
 				let unwound4 = false;
 				try {
 					PANIC_ON().v = 3;
 					const _copy: Remade<{
-						"call"(caller0?: Location, traitCaller?: Location): number;
+						"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 					}["call"]> = Closure.cloneRemade<{
-						"call"(caller0?: Location, traitCaller?: Location): number;
+						"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 					}["call"]>().clone(tupled);
 					{
 						let unwound3 = false;
@@ -2529,6 +2529,6 @@ export function panicCaseTupleClonePanics(): undefined {
 		}
 	}
 }
-export const impl0 = { poll: (arg0: Yield | Ref<Yield>, arg1: Context) => {
+export const impl0 = { poll: (arg0: Yield | Ref<Yield>, arg1: ContextType): PollType<undefined> => {
 	return poll(deref(arg0), arg1);
 } };

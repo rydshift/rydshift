@@ -3,7 +3,7 @@ source: tooling/cli/tests/generated.rs
 ---
 import "./testground_islands.std-locations.ts";
 import { I64, U8, U32, IntegerCrossing, F64, Bool, Str, Fmt, Dyn, format, print, Island, Vec, Mem, Cmp, some, panicLiteral, unwinding, continued, continueUnwinding, Option, Result, RangeInclusive, deref, ParseIntError, Discriminant, Iter, Location } from "@rydshift/mirror";
-import type { DynBound, Arguments, Argument, Formatter, SliceMut, FmtError, Handle } from "@rydshift/mirror";
+import type { DynType, DynBound, OptionType, ResultType, Arguments, Argument, ParseIntErrorType, FormatterType, SliceMut, FmtErrorType, Handle, LocationType } from "@rydshift/mirror";
 import { Meter } from "./held_in_island/inner.ts";
 import { impl1 } from "./held_in_island/inner/deeper.ts";
 import { island } from "./testground_islands.island.ts";
@@ -13,7 +13,7 @@ const panicSite2 = Location.at("tooling/testground/islands/src/held_in_island.rs
 function dropGlue0(value: Cell): void {
 	Island.release(island, "rydshift:lib:testground_islands:drop:300", value);
 }
-function dropGlue1(value: Result<Cell, ParseIntError>): void {
+function dropGlue1(value: ResultType<Cell, ParseIntErrorType>): void {
 	if (value.ok) {
 		dropGlue0(value.value);
 	} else {}
@@ -23,7 +23,7 @@ function dropGlue2(value: Cell[]): void {
 		dropGlue0(element);
 	});
 }
-function dropGlue3(value: Option<Cell>): void {
+function dropGlue3(value: OptionType<Cell>): void {
 	if (value !== null) {
 		dropGlue0(value);
 	}
@@ -101,7 +101,7 @@ export const Cell = {
 	}
 };
 type Address = Handle;
-export function fmt(self: Cell, formatter: Formatter): Result<undefined, FmtError> {
+export function fmt(self: Cell, formatter: FormatterType): ResultType<undefined, FmtErrorType> {
 	const call = Island.begin();
 	Island.handle.encode(call, self);
 	Island.formatter.encode(call, formatter);
@@ -112,7 +112,7 @@ export function fmt(self: Cell, formatter: Formatter): Result<undefined, FmtErro
 	Island.finish(answer);
 	return value;
 }
-export function fmt2(self: Cell, formatter: Formatter): Result<undefined, FmtError> {
+export function fmt2(self: Cell, formatter: FormatterType): ResultType<undefined, FmtErrorType> {
 	const call = Island.begin();
 	Island.handle.encode(call, self);
 	Island.formatter.encode(call, formatter);
@@ -172,23 +172,23 @@ export function larger(left: Cell, right: Cell): Cell {
 		}
 	}
 }
-export function parse(label: string, text: string): Result<Cell, string> {
-	const s: Result<bigint, ParseIntError> = I64.fromStr(text);
+export function parse(label: string, text: string): ResultType<Cell, string> {
+	const s: ResultType<bigint, ParseIntErrorType> = I64.fromStr(text);
 	const label2: string = label;
-	const held: Result<Cell, ParseIntError> = Result.map(s, (value: bigint): Cell => {
+	const held: ResultType<Cell, ParseIntErrorType> = Result.map(s, (value: bigint): Cell => {
 		return Cell.make(label2, value);
 	});
 	let s2!: {
-		"call"(arg0: ParseIntError, caller0?: Location, traitCaller?: Location): string;
+		"call"(arg0: ParseIntErrorType, caller0?: LocationType, traitCaller?: LocationType): string;
 	}["call"];
 	let live = true;
 	{
 		let unwound = false;
 		try {
-			s2 = (error: ParseIntError): string => {
+			s2 = (error: ParseIntErrorType): string => {
 				let v!: string;
 				let v2!: Arguments;
-				const args: [string, ParseIntError] = [text, error] satisfies [string, ParseIntError];
+				const args: [string, ParseIntErrorType] = [text, error] satisfies [string, ParseIntErrorType];
 				const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt), Fmt.arg(args[1], ParseIntError.Display.fmt)] satisfies Argument[];
 				v2 = Fmt.compose([
 					"`",
@@ -237,7 +237,7 @@ export function parse(label: string, text: string): Result<Cell, string> {
 	}
 	return Result.mapErr(held, s2);
 }
-export function holding(label: string, value: bigint): Option<Cell> {
+export function holding(label: string, value: bigint): OptionType<Cell> {
 	const s: boolean = value !== 0n;
 	const label2: string = label;
 	return Option.boolThen(s, (): Cell => {
@@ -289,7 +289,7 @@ export function replace(slot: Cell, with_: Cell): undefined {
 		}
 	}
 }
-export function largest(cells: Cell[] | SliceMut<Cell>): Option<Cell> {
+export function largest(cells: Cell[] | SliceMut<Cell>): OptionType<Cell> {
 	return Iter.maxByKey(Vec.iter(cells), (cell2: Cell): bigint => {
 		return Cell.get(cell2);
 	}, I64.Ord, I64.PartialOrd);
@@ -444,7 +444,7 @@ function handles(): undefined {
 				try {
 					Vec.push(cells, Cell.make("pushed", 5n));
 					let v4!: Arguments;
-					const args5: [bigint, Option<string>] = [total(cells), Option.map(largest(cells), Cell.label)] satisfies [bigint, Option<string>];
+					const args5: [bigint, OptionType<string>] = [total(cells), Option.map(largest(cells), Cell.label)] satisfies [bigint, OptionType<string>];
 					const args6: Argument[] = [Fmt.arg(args5[0], I64.Display.fmt), Fmt.arg(args5[1], Option.Debug(Str.Debug).fmt)] satisfies Argument[];
 					v4 = Fmt.compose([
 						"total ",
@@ -575,7 +575,7 @@ function handles(): undefined {
 										let text!: string;
 										const patternValue = item2;
 										true && (label = patternValue[0], true) && (text = patternValue[1], true);
-										let patternValue2: Result<Cell, string> = parse(label, text);
+										let patternValue2: ResultType<Cell, string> = parse(label, text);
 										let matched: boolean = false;
 										let cell3!: Cell;
 										if (!matched && true && patternValue2.ok && (cell3 = patternValue2.value, true)) {
@@ -636,14 +636,14 @@ function handles(): undefined {
 									}
 									loop2: for (const item3 of [0n, 4n] satisfies bigint[]) {
 										const value: bigint = item3;
-										let tmp!: Option<Cell> | undefined;
+										let tmp!: OptionType<Cell> | undefined;
 										{
 											let unwound4 = false;
 											try {
 												let v9!: Arguments;
-												const t: Option<Cell> = holding("held", value);
+												const t: OptionType<Cell> = holding("held", value);
 												tmp = t;
-												const args15: [Option<Cell>] = [t] satisfies [Option<Cell>];
+												const args15: [OptionType<Cell>] = [t] satisfies [OptionType<Cell>];
 												const args16: Argument[] = [Fmt.arg(args15[0], Option.Debug(impl5).fmt)] satisfies Argument[];
 												v9 = Fmt.compose(["", "\n"], args16, [{
 													arg: 0,
@@ -879,7 +879,7 @@ function handles(): undefined {
 																		let unwound10 = false;
 																		try {
 																			let v13!: Arguments;
-																			const args23: [Option<Cell>, Cell[]] = [some(shown), several] satisfies [Option<Cell>, Cell[]];
+																			const args23: [OptionType<Cell>, Cell[]] = [some(shown), several] satisfies [OptionType<Cell>, Cell[]];
 																			const args24: Argument[] = [Fmt.arg(args23[1], Vec.Debug(impl5).fmt), Fmt.arg(args23[0], Option.Debug(impl5).fmt)] satisfies Argument[];
 																			v13 = Fmt.compose([
 																				"",
@@ -1363,7 +1363,7 @@ export function clone2(self: Counter): Counter {
 		step: U8.Clone.clone(self.step)
 	} satisfies Counter;
 }
-export function fmt3(self: Counter, f: Formatter): Result<undefined, FmtError> {
+export function fmt3(self: Counter, f: FormatterType): ResultType<undefined, FmtErrorType> {
 	return Fmt.debugStructFieldsFinish(f, "Counter", ["count", "step"], [self.count, self.step], [U32.Debug, U8.Debug]);
 }
 export function described<Self>(self: Self, dictionary1: DynBound<Self, {
@@ -1740,7 +1740,7 @@ function methods(): undefined {
 	]);
 	print(v3);
 	const vt = impl15;
-	const s: Dyn<{
+	const s: DynType<{
 		"area"(arg0: unknown): number;
 		"name"(arg0: unknown): string;
 		"sides"(): number;
@@ -1773,7 +1773,7 @@ function methods(): undefined {
 		}
 	};
 	const vt2 = impl16;
-	const shapes: Dyn<{
+	const shapes: DynType<{
 		"area"(arg0: unknown): number;
 		"name"(arg0: unknown): string;
 		"sides"(): number;
@@ -1804,7 +1804,7 @@ function methods(): undefined {
 			...vt2,
 			Shape: vt2
 		}
-	}] satisfies Dyn<{
+	}] satisfies DynType<{
 		"area"(arg0: unknown): number;
 		"name"(arg0: unknown): string;
 		"sides"(): number;
@@ -1822,7 +1822,7 @@ function methods(): undefined {
 		readonly [Dyn.PLACED]?: boolean;
 	}>[];
 	loop: for (const item of shapes.slice()) {
-		const shape: Dyn<{
+		const shape: DynType<{
 			"area"(arg0: unknown): number;
 			"name"(arg0: unknown): string;
 			"sides"(): number;
@@ -1840,7 +1840,7 @@ function methods(): undefined {
 			readonly [Dyn.PLACED]?: boolean;
 		}> = item;
 		let v4!: Arguments;
-		const dyn: Dyn<{
+		const dyn: DynType<{
 			"area"(arg0: unknown): number;
 			"name"(arg0: unknown): string;
 			"sides"(): number;
@@ -1858,7 +1858,7 @@ function methods(): undefined {
 			readonly [Dyn.PLACED]?: boolean;
 		}> = deref(shape);
 		const s2: string = dyn.vtable.name(dyn.data);
-		const dyn2: Dyn<{
+		const dyn2: DynType<{
 			"area"(arg0: unknown): number;
 			"name"(arg0: unknown): string;
 			"sides"(): number;
@@ -1957,49 +1957,49 @@ export function panicCaseOverflowInAMethod(): undefined {
 	Counter.advanced(Counter.startingAt(4294967295), 1);
 	return;
 }
-export const impl5 = { fmt: (arg0: Cell, arg1: Formatter) => {
+export const impl5 = { fmt: (arg0: Cell, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt(arg0, arg1);
 } };
-export const impl6 = { fmt: (arg0: Cell, arg1: Formatter) => {
+export const impl6 = { fmt: (arg0: Cell, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt2(arg0, arg1);
 } };
-export const impl7 = { clone: (arg0: Text, _at?: Location) => {
+export const impl7 = { clone: (arg0: Text, _at?: LocationType): Text => {
 	return clone(arg0);
 } };
-export const impl9 = { eq: (arg0: Text, arg1: Text, _at?: Location) => {
+export const impl9 = { eq: (arg0: Text, arg1: Text, _at?: LocationType): boolean => {
 	return eq(arg0, arg1);
 } };
-export const impl12 = { clone: (arg0: Counter, _at?: Location) => {
+export const impl12 = { clone: (arg0: Counter, _at?: LocationType): Counter => {
 	return clone2(arg0);
 } };
-export const impl13 = { fmt: (arg0: Counter, arg1: Formatter) => {
+export const impl13 = { fmt: (arg0: Counter, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt3(arg0, arg1);
 } };
 export const impl15 = {
-	area: (arg0: Square) => {
+	area: (arg0: Square): number => {
 		return area(arg0);
 	},
-	name: (arg0: Square) => {
+	name: (arg0: Square): string => {
 		return name(arg0);
 	},
-	sides: () => {
+	sides: (): number => {
 		return sides();
 	},
-	described: (arg0: Square) => {
+	described: (arg0: Square): string => {
 		return described<Square>(arg0, impl15);
 	}
 };
 export const impl16 = {
-	area: (arg0: Circle) => {
+	area: (arg0: Circle): number => {
 		return area2(arg0);
 	},
-	name: (arg0: Circle) => {
+	name: (arg0: Circle): string => {
 		return name2(arg0);
 	},
-	sides: () => {
+	sides: (): number => {
 		return sides2();
 	},
-	described: (arg0: Circle) => {
+	described: (arg0: Circle): string => {
 		return described<Circle>(arg0, impl16);
 	}
 };

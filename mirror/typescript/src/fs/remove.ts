@@ -7,7 +7,7 @@
 
 import { fromRawOsError, type IoError } from "../io/error.ts";
 import type { OsBytes } from "../path/os-str.ts";
-import type { Result } from "../result/index.ts";
+import type { Result } from "../result/result.ts";
 import { err } from "../result/result.ts";
 import { removeFile, symlinkMetadata } from "./functions.ts";
 import { DIR_OPTIONS, entryName, HOST_OS, type HostDirent, type HostFileSystem, type HostPath, hostPath, withPath } from "./host.ts";

@@ -8,7 +8,7 @@ import { drop as dropClosure } from "../lang/closure.ts";
 import { stdAt } from "../lang/std-site.ts";
 import { CHUNK_BY_CLONE } from "../lang/std-locations.ts";
 import type { Clone, Debug } from "../lang/traits.ts";
-import type { Option } from "../option/index.ts";
+import type { Option } from "../option/option.ts";
 import { some } from "../option/option.ts";
 import { arrayOf, checked, type Slice, sliceMut } from "./indexing.ts";
 import { Debug as DebugSlice } from "./records.ts";
@@ -20,8 +20,8 @@ export class ChunkBy<T, Piece extends Slice<T>> extends Iter<Piece> {
     /** Whether its runs are windows changed in place, which names its type `ChunkByMut`. */
     readonly mutable: boolean,
     readonly piece: (start: number, end: number) => Piece,
-    public start = 0,
-    public end = arrayOf(values).length,
+    public start: number = 0,
+    public end: number = arrayOf(values).length,
   ) {
     super();
   }

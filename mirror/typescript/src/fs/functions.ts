@@ -10,7 +10,7 @@ import type { RustString } from "../string/rust-string.ts";
 import { components, componentBytes, parent } from "../path/components.ts";
 import { isAbsolute, isEmpty, pushPath, stripPrefix } from "../path/path.ts";
 import { newOsString, type OsBytes, ofText, toOsString } from "../path/os-str.ts";
-import type { Result } from "../result/index.ts";
+import type { Result } from "../result/result.ts";
 import { err, ok } from "../result/result.ts";
 import { reservedExactly } from "../vec/capacity.ts";
 import type { Slice } from "../vec/indexing.ts";
@@ -87,9 +87,12 @@ function twoPaths(from: OsBytes, to: OsBytes, call: (fs: HostFileSystem, from: H
 	});
 }
 
-export const rename = (from: OsBytes, to: OsBytes) => twoPaths(from, to, (fs, source, target) => fs.renameSync(source, target));
-export const hardLink = (original: OsBytes, link: OsBytes) => twoPaths(original, link, (fs, source, target) => fs.linkSync(source, target));
-export const softLink = (original: OsBytes, link: OsBytes) => twoPaths(original, link, (fs, source, target) => fs.symlinkSync(source, target));
+export const rename = (from: OsBytes, to: OsBytes): Result<undefined, IoError> =>
+	twoPaths(from, to, (fs, source, target) => fs.renameSync(source, target));
+export const hardLink = (original: OsBytes, link: OsBytes): Result<undefined, IoError> =>
+	twoPaths(original, link, (fs, source, target) => fs.linkSync(source, target));
+export const softLink = (original: OsBytes, link: OsBytes): Result<undefined, IoError> =>
+	twoPaths(original, link, (fs, source, target) => fs.symlinkSync(source, target));
 export const symlink = softLink;
 
 /** `rename_noreplace` where the system has neither `renamex_np` nor `renameat2`, as Node names

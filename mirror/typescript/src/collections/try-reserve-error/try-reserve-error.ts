@@ -6,7 +6,7 @@ import { debugStruct, fieldDebugStruct, finishDebugStruct } from "../../fmt/buil
 import { pad, writeStrFormatter } from "../../fmt/fmt.ts";
 import type { Clone, Debug, Display, PartialEq } from "../../lang/traits.ts";
 import { err, ok } from "../../result/result.ts";
-import type { Result } from "../../result/index.ts";
+import type { Result } from "../../result/result.ts";
 
 export class TryReserveError {
 	readonly kind = "CapacityOverflow";

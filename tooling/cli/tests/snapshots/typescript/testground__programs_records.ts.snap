@@ -1,9 +1,9 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
 import { I32, Isize, U8, U64, U128, IntegerCrossing, Bool, Str, RustString, Fmt, Formatter, Dyn, print, Vec, some, ok, err, panicArguments, panicLiteral, Option, Result, RefRecord, Discriminant, HashMap, BTreeMap, Location, RandomState } from "@rydshift/mirror";
-import type { Arguments, Argument, SliceMut, FmtError } from "@rydshift/mirror";
+import type { OptionType, ResultType, Arguments, Argument, FormatterType, SliceMut, FmtErrorType, HashMapType, BTreeMapType, RustStringType, RandomStateType, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/testground/src/programs_records.rs", 19, 15);
 const panicSite1 = Location.at("tooling/testground/src/programs_records.rs", 185, 33);
 const panicSite2 = Location.at("tooling/testground/src/programs_records.rs", 185, 10);
@@ -15,7 +15,7 @@ export function clone(self: Cents): Cents {
 	const copy: Cents = self;
 	return { 0: copy[0] } satisfies Cents;
 }
-export function fmt(self: Cents, f: Formatter): Result<undefined, FmtError> {
+export function fmt(self: Cents, f: FormatterType): ResultType<undefined, FmtErrorType> {
 	return Fmt.debugTupleFieldsFinish(f, "Cents", [self[0]], [U64.Debug]);
 }
 export function default_(): Cents {
@@ -31,8 +31,8 @@ type Tier = "Free" | "Premium" | "Business" | "Admin";
 export function clone2(self: Tier): Tier {
 	return self;
 }
-export function fmt2(self: Tier, f: Formatter): Result<undefined, FmtError> {
-	const s: Formatter = f;
+export function fmt2(self: Tier, f: FormatterType): ResultType<undefined, FmtErrorType> {
+	const s: FormatterType = f;
 	let v!: string;
 	let matched: boolean = false;
 	if (!matched && self === "Free") {
@@ -81,7 +81,7 @@ const Preferences = {
 		return;
 	}
 };
-export function fmt3(self: Preferences, f: Formatter): Result<undefined, FmtError> {
+export function fmt3(self: Preferences, f: FormatterType): ResultType<undefined, FmtErrorType> {
 	return Fmt.debugStructFieldsFinish(f, "Preferences", [
 		"email",
 		"marketing",
@@ -98,15 +98,15 @@ export function fmt3(self: Preferences, f: Formatter): Result<undefined, FmtErro
 }
 type Account = {
 	id: bigint;
-	name: RustString;
-	phone: Option<RustString>;
+	name: RustStringType;
+	phone: OptionType<RustStringType>;
 	tier: Tier;
 	balance: Cents;
 	preferences: Preferences;
-	settings: BTreeMap<RustString, RustString>;
+	settings: BTreeMapType<RustStringType, RustStringType>;
 };
 const Account = {
-	register: function(id: bigint, name: string, email: string): Result<Account, AppError> {
+	register: function(id: bigint, name: string, email: string): ResultType<Account, AppError> {
 		if (!(Str.contains(email, "@") && Str.contains(email, ".com"))) {
 			return err(({
 				tag: "Invalid",
@@ -127,7 +127,7 @@ const Account = {
 			tier: ("Free" satisfies Tier) as Tier,
 			balance: impl4.default(),
 			preferences: Preferences.make(),
-			settings: BTreeMap.from([[RustString.from("theme"), RustString.from("dark")] satisfies [RustString, RustString]] satisfies [RustString, RustString][], RustString.Ord, {
+			settings: BTreeMap.from([[RustString.from("theme"), RustString.from("dark")] satisfies [RustStringType, RustStringType]] satisfies [RustStringType, RustStringType][], RustString.Ord, {
 				...RustString.PartialEq,
 				isEq: true
 			}, {
@@ -188,20 +188,20 @@ const Account = {
 		const multiplier: number = v;
 		return I32.cast(base * multiplier, "f64");
 	},
-	update: function(self: Account, name: Option<RustString>, phone: Option<RustString>): undefined {
-		let name2!: RustString;
+	update: function(self: Account, name: OptionType<RustStringType>, phone: OptionType<RustStringType>): undefined {
+		let name2!: RustStringType;
 		if (true && name !== null && (name2 = name, true)) {
 			self.name = name2;
 		}
-		let phone2!: RustString;
+		let phone2!: RustStringType;
 		if (true && phone !== null && (phone2 = phone, true)) {
-			const value: Option<RustString> = some(phone2);
+			const value: OptionType<RustStringType> = some(phone2);
 			self.phone = value;
 			return;
 		}
 	}
 };
-export function fmt4(self: Account, f: Formatter): Result<undefined, FmtError> {
+export function fmt4(self: Account, f: FormatterType): ResultType<undefined, FmtErrorType> {
 	const names: string[] = [
 		"id",
 		"name",
@@ -417,25 +417,25 @@ type AppError = {
 	readonly tag: "NotFound";
 } | {
 	readonly tag: "Invalid";
-	0: RustString;
+	0: RustStringType;
 } | {
 	readonly tag: "Io";
 	code: number;
-	reason: RustString;
+	reason: RustStringType;
 };
-export function fmt5(self: AppError, f: Formatter): Result<undefined, FmtError> {
+export function fmt5(self: AppError, f: FormatterType): ResultType<undefined, FmtErrorType> {
 	let matched: boolean = false;
 	if (!matched && true && self.tag === "NotFound") {
 		matched = true;
 		return Formatter.writeStr(f, "NotFound");
 	}
-	let __self0!: RustString;
+	let __self0!: RustStringType;
 	if (!matched && true && self.tag === "Invalid" && (__self0 = self[0], true)) {
 		matched = true;
 		return Fmt.debugTupleFieldsFinish(f, "Invalid", [__self0], [RustString.Debug]);
 	}
 	let __self0_2!: number;
-	let __self1!: RustString;
+	let __self1!: RustStringType;
 	if (!matched && true && self.tag === "Io" && (__self0_2 = self.code, true) && (__self1 = self.reason, true)) {
 		matched = true;
 		return Fmt.debugStructFieldsFinish(f, "Io", ["code", "reason"], [__self0_2, __self1], [I32.Debug, RustString.Debug]);
@@ -448,12 +448,12 @@ export function eq2(self: AppError, other: AppError): boolean {
 	const enum_2: AppError = other;
 	let b: boolean = s === (enum_2.tag === "NotFound" ? 0 : enum_2.tag === "Invalid" ? 1 : 2);
 	let v!: boolean;
-	let __self0!: RustString;
-	let __arg10!: RustString;
+	let __self0!: RustStringType;
+	let __arg10!: RustStringType;
 	let __self0_2!: number;
-	let __self1!: RustString;
+	let __self1!: RustStringType;
 	let __arg10_2!: number;
-	let __arg11!: RustString;
+	let __arg11!: RustStringType;
 	if (b) {
 		let patternValue: [AppError, AppError] = [self, other] satisfies [AppError, AppError];
 		let matched: boolean = false;
@@ -494,18 +494,18 @@ export function eq2(self: AppError, other: AppError): boolean {
 	}
 	return b;
 }
-export function fmt6(self: AppError, formatter: Formatter): Result<undefined, FmtError> {
+export function fmt6(self: AppError, formatter: FormatterType): ResultType<undefined, FmtErrorType> {
 	let matched: boolean = false;
 	if (!matched && true && self.tag === "NotFound") {
 		matched = true;
 		return Formatter.writeFmt(formatter, Fmt.compose(["NotFound"], [], []));
 	}
-	let text!: RustString;
+	let text!: RustStringType;
 	if (!matched && true && self.tag === "Invalid" && (text = self[0], true)) {
 		matched = true;
-		const s: Formatter = formatter;
+		const s: FormatterType = formatter;
 		let v!: Arguments;
-		const args: [RustString] = [text] satisfies [RustString];
+		const args: [RustStringType] = [text] satisfies [RustStringType];
 		const args2: Argument[] = [Fmt.arg(args[0], RustString.unspecialized(RustString.Display).fmt)] satisfies Argument[];
 		v = Fmt.compose(["Invalid(", ")"], args2, [{
 			arg: 0,
@@ -521,12 +521,12 @@ export function fmt6(self: AppError, formatter: Formatter): Result<undefined, Fm
 		return Formatter.writeFmt(s, v);
 	}
 	let code!: number;
-	let reason!: RustString;
+	let reason!: RustStringType;
 	if (!matched && true && self.tag === "Io" && (code = self.code, true) && (reason = self.reason, true)) {
 		matched = true;
-		const s2: Formatter = formatter;
+		const s2: FormatterType = formatter;
 		let v2!: Arguments;
-		const args3: [number, RustString] = [code, reason] satisfies [number, RustString];
+		const args3: [number, RustStringType] = [code, reason] satisfies [number, RustStringType];
 		const args4: Argument[] = [Fmt.arg(args3[0], RustString.unspecialized(I32.Display).fmt), Fmt.arg(args3[1], RustString.unspecialized(RustString.Display).fmt)] satisfies Argument[];
 		v2 = Fmt.compose([
 			"Io(",
@@ -559,11 +559,11 @@ export function fmt6(self: AppError, formatter: Formatter): Result<undefined, Fm
 }
 type Method = {
 	readonly tag: "Card";
-	number_: RustString;
-	holder: RustString;
+	number_: RustStringType;
+	holder: RustStringType;
 } | {
 	readonly tag: "Wallet";
-	0: RustString;
+	0: RustStringType;
 };
 type Event = {
 	readonly tag: "Registered";
@@ -579,16 +579,16 @@ type Event = {
 } | {
 	readonly tag: "Alert";
 	id: bigint;
-	message: RustString;
+	message: RustStringType;
 };
-function describe(event: Event): RustString {
+function describe(event: Event): RustStringType {
 	let matched: boolean = false;
 	let account!: Account;
 	if (!matched && true && event.tag === "Registered" && (account = event.account, true)) {
 		matched = true;
-		let v!: RustString;
+		let v!: RustStringType;
 		let v2!: Arguments;
-		const args: [RustString] = [account.name] satisfies [RustString];
+		const args: [RustStringType] = [account.name] satisfies [RustStringType];
 		const args2: Argument[] = [Fmt.arg(args[0], RustString.Display.fmt)] satisfies Argument[];
 		v2 = Fmt.compose(["registered ", ""], args2, [{
 			arg: 0,
@@ -630,7 +630,7 @@ function describe(event: Event): RustString {
 			v3 = panicLiteral("internal error: entered unreachable code: no match arm matched");
 		}
 		const kind: string = v3;
-		let v4!: RustString;
+		let v4!: RustStringType;
 		let v5!: Arguments;
 		const args3: [bigint, string] = [id, kind] satisfies [bigint, string];
 		const args4: Argument[] = [Fmt.arg(args3[0], U128.Display.fmt), Fmt.arg(args3[1], Str.Display.fmt)] satisfies Argument[];
@@ -663,20 +663,20 @@ function describe(event: Event): RustString {
 		return v4;
 	}
 	let amount!: Cents;
-	let number_!: RustString;
-	let holder!: RustString;
+	let number_!: RustStringType;
+	let holder!: RustStringType;
 	if (!matched && true && event.tag === "Paid" && (amount = function(): Cents {
 		const copy2: Cents = event.amount;
 		return { 0: copy2[0] } satisfies Cents;
 	}(), true) && true && event.method.tag === "Card" && (number_ = event.method.number_, true) && (holder = event.method.holder, true)) {
 		matched = true;
-		let v6!: RustString;
+		let v6!: RustStringType;
 		let v7!: Arguments;
-		const args5: [bigint, RustString, RustString] = [
+		const args5: [bigint, RustStringType, RustStringType] = [
 			amount[0],
 			number_,
 			holder
-		] satisfies [bigint, RustString, RustString];
+		] satisfies [bigint, RustStringType, RustStringType];
 		const args6: Argument[] = [
 			Fmt.arg(args5[0], U64.Display.fmt),
 			Fmt.arg(args5[1], RustString.Display.fmt),
@@ -726,15 +726,15 @@ function describe(event: Event): RustString {
 		return v6;
 	}
 	let amount2!: Cents;
-	let wallet!: RustString;
+	let wallet!: RustStringType;
 	if (!matched && true && event.tag === "Paid" && (amount2 = function(): Cents {
 		const copy4: Cents = event.amount;
 		return { 0: copy4[0] } satisfies Cents;
 	}(), true) && true && event.method.tag === "Wallet" && (wallet = event.method[0], true)) {
 		matched = true;
-		let v8!: RustString;
+		let v8!: RustStringType;
 		let v9!: Arguments;
-		const args7: [bigint, RustString] = [amount2[0], wallet] satisfies [bigint, RustString];
+		const args7: [bigint, RustStringType] = [amount2[0], wallet] satisfies [bigint, RustStringType];
 		const args8: Argument[] = [Fmt.arg(args7[0], U64.Display.fmt), Fmt.arg(args7[1], RustString.Display.fmt)] satisfies Argument[];
 		v9 = Fmt.compose([
 			"wallet ",
@@ -765,11 +765,11 @@ function describe(event: Event): RustString {
 		return v8;
 	}
 	let id2!: bigint;
-	let message!: RustString;
+	let message!: RustStringType;
 	if (!matched && true && event.tag === "Alert" && (id2 = event.id, true) && (message = event.message, true)) {
 		if (RustString.isEmpty(message)) {
 			matched = true;
-			let v10!: RustString;
+			let v10!: RustStringType;
 			let v11!: Arguments;
 			const args9: [bigint] = [id2] satisfies [bigint];
 			const args10: Argument[] = [Fmt.arg(args9[0], U128.Display.fmt)] satisfies Argument[];
@@ -789,12 +789,12 @@ function describe(event: Event): RustString {
 		}
 	}
 	let id3!: bigint;
-	let message2!: RustString;
+	let message2!: RustStringType;
 	if (!matched && true && event.tag === "Alert" && (id3 = event.id, true) && (message2 = event.message, true)) {
 		matched = true;
-		let v12!: RustString;
+		let v12!: RustStringType;
 		let v13!: Arguments;
-		const args11: [bigint, RustString] = [id3, message2] satisfies [bigint, RustString];
+		const args11: [bigint, RustStringType] = [id3, message2] satisfies [bigint, RustStringType];
 		const args12: Argument[] = [Fmt.arg(args11[0], U128.Display.fmt), Fmt.arg(args11[1], RustString.Display.fmt)] satisfies Argument[];
 		v13 = Fmt.compose([
 			"alert ",
@@ -826,7 +826,7 @@ function describe(event: Event): RustString {
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-function lookup(accounts: HashMap<bigint, Account, RandomState>, id: bigint): Result<Account, AppError> {
+function lookup(accounts: HashMapType<bigint, Account, RandomStateType>, id: bigint): ResultType<Account, AppError> {
 	return Option.okOr(HashMap.getBorrowed(accounts, id, { borrow: (value: bigint) => {
 		return value;
 	} }, U128.Hash, {
@@ -856,13 +856,13 @@ function records(): undefined {
 	const value: Cents = add({ 0: copy[0] } satisfies Cents, { 0: 2500n } satisfies Cents);
 	account.balance = value;
 	let v2!: Arguments;
-	const args3: [number, Option<AppError>, Result<RustString, AppError>] = [
+	const args3: [number, OptionType<AppError>, ResultType<RustStringType, AppError>] = [
 		Account.points(account, 199.99),
 		Result.err(Account.register(1n, "ab", "a@b.com")),
-		Result.map(Account.register(1n, "abc", "invalid"), (account2: Account): RustString => {
+		Result.map(Account.register(1n, "abc", "invalid"), (account2: Account): RustStringType => {
 			return account2.name;
 		})
-	] satisfies [number, Option<AppError>, Result<RustString, AppError>];
+	] satisfies [number, OptionType<AppError>, ResultType<RustStringType, AppError>];
 	const args4: Argument[] = [
 		Fmt.arg(args3[0], I32.Display.fmt),
 		Fmt.arg(args3[1], Option.Debug(impl15).fmt),
@@ -1004,9 +1004,9 @@ function records(): undefined {
 		print(v4);
 	}
 	let v5!: Arguments;
-	const args9: [Option<RustString>, Account] = [BTreeMap.getBorrowed(account.settings, "theme", { borrow: (value: RustString) => {
+	const args9: [OptionType<RustStringType>, Account] = [BTreeMap.getBorrowed(account.settings, "theme", { borrow: (value: RustStringType) => {
 		return value.text;
-	} }, Str.Ord), account] satisfies [Option<RustString>, Account];
+	} }, Str.Ord), account] satisfies [OptionType<RustStringType>, Account];
 	const args10: Argument[] = [Fmt.arg(args9[1], impl14.fmt), Fmt.arg(args9[0], Option.Debug(RustString.Debug).fmt)] satisfies Argument[];
 	v5 = Fmt.compose([
 		"",
@@ -1073,7 +1073,7 @@ function records(): undefined {
 		} satisfies Event) as Event
 	] satisfies Event[];
 	let v6!: Arguments;
-	const args11: [RustString[]] = [Vec.map(events, describe)] satisfies [RustString[]];
+	const args11: [RustStringType[]] = [Vec.map(events, describe)] satisfies [RustStringType[]];
 	const args12: Argument[] = [Fmt.arg(args11[0], Vec.Debug(RustString.Debug).fmt)] satisfies Argument[];
 	v6 = Fmt.compose(["", "\n"], args12, [{
 		arg: 0,
@@ -1087,7 +1087,7 @@ function records(): undefined {
 		debugHex: null
 	}]);
 	print(v6);
-	let accounts: HashMap<bigint, Account, RandomState> = HashMap.new(U128.Hash, {
+	let accounts: HashMapType<bigint, Account, RandomStateType> = HashMap.new(U128.Hash, {
 		...U128.PartialEq,
 		isEq: true
 	}, {
@@ -1104,18 +1104,18 @@ function records(): undefined {
 		name: "(u128, testground::programs_records::Account)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	}, HashMap.WIDE) satisfies HashMap<bigint, Account, RandomState>;
+	}, HashMap.WIDE) satisfies HashMapType<bigint, Account, RandomStateType>;
 	let registered!: Account;
-	let patternValue: Result<Account, AppError> = Account.register(9n, "grace", "grace@example.com");
+	let patternValue: ResultType<Account, AppError> = Account.register(9n, "grace", "grace@example.com");
 	if (true && patternValue.ok && (registered = patternValue.value, true)) {
 		HashMap.insert(accounts, registered.id, registered);
 	}
 	let v7!: Arguments;
-	const args13: [Result<RustString, AppError>, Result<RustString, AppError>] = [Result.map(lookup(accounts, 9n), (account3: Account): RustString => {
+	const args13: [ResultType<RustStringType, AppError>, ResultType<RustStringType, AppError>] = [Result.map(lookup(accounts, 9n), (account3: Account): RustStringType => {
 		return account3.name;
-	}), Result.map(lookup(accounts, 8n), (account4: Account): RustString => {
+	}), Result.map(lookup(accounts, 8n), (account4: Account): RustStringType => {
 		return account4.name;
-	})] satisfies [Result<RustString, AppError>, Result<RustString, AppError>];
+	})] satisfies [ResultType<RustStringType, AppError>, ResultType<RustStringType, AppError>];
 	const args14: Argument[] = [Fmt.arg(args13[0], Result.Debug(RustString.Debug, impl15).fmt), Fmt.arg(args13[1], Result.Debug(RustString.Debug, impl15).fmt)] satisfies Argument[];
 	v7 = Fmt.compose([
 		"",
@@ -1149,49 +1149,49 @@ export function main(): undefined {
 	records();
 	return;
 }
-export const impl1 = { clone: (arg0: Cents, _at?: Location) => {
+export const impl1 = { clone: (arg0: Cents, _at?: LocationType): Cents => {
 	return clone(arg0);
 } };
 export const impl2 = { clone: (value: Cents): Cents => {
 	const copy: Cents = value;
 	return { 0: copy[0] } satisfies Cents;
 } };
-export const impl3 = { fmt: (arg0: Cents, arg1: Formatter) => {
+export const impl3 = { fmt: (arg0: Cents, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt(arg0, arg1);
 } };
-export const impl4 = { default: () => {
+export const impl4 = { default: (): Cents => {
 	return default_();
 } };
-export const impl6 = { eq: (arg0: Cents, arg1: Cents, _at?: Location) => {
+export const impl6 = { eq: (arg0: Cents, arg1: Cents, _at?: LocationType): boolean => {
 	return eq(arg0, arg1);
 } };
-export const impl7 = { add: (arg0: Cents, arg1: Cents) => {
+export const impl7 = { add: (arg0: Cents, arg1: Cents): Cents => {
 	return add(arg0, arg1);
 } };
-export const impl9 = { clone: (arg0: Tier, _at?: Location) => {
+export const impl9 = { clone: (arg0: Tier, _at?: LocationType): Tier => {
 	return clone2(arg0);
 } };
 export const impl10 = { clone: (value: Tier): Tier => {
 	return value;
 } };
-export const impl11 = { fmt: (arg0: Tier, arg1: Formatter) => {
+export const impl11 = { fmt: (arg0: Tier, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt2(arg0, arg1);
 } };
-export const impl12 = { fmt: (arg0: Preferences, arg1: Formatter) => {
+export const impl12 = { fmt: (arg0: Preferences, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt3(arg0, arg1);
 } };
-export const impl14 = { fmt: (arg0: Account, arg1: Formatter) => {
+export const impl14 = { fmt: (arg0: Account, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt4(arg0, arg1);
 } };
-export const impl15 = { fmt: (arg0: AppError, arg1: Formatter) => {
+export const impl15 = { fmt: (arg0: AppError, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt5(arg0, arg1);
 } };
-export const impl17 = { eq: (arg0: AppError, arg1: AppError, _at?: Location) => {
+export const impl17 = { eq: (arg0: AppError, arg1: AppError, _at?: LocationType): boolean => {
 	return eq2(arg0, arg1);
 } };
-export const impl18 = { fmt: (arg0: AppError, arg1: Formatter) => {
+export const impl18 = { fmt: (arg0: AppError, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt6(arg0, arg1);
 } };
-export const impl19 = { source: (value: AppError) => {
+export const impl19 = { source: (value: AppError): null => {
 	return null;
 } };

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { some, unwrapSome } from "../src/option/option.ts";
 import type { Ord, PartialEq, PartialOrd } from "../src/lang/traits.ts";
-import type { Result } from "../src/result/index.ts";
+import type { ResultType } from "../src/result/index.ts";
 import { BTreeSet, iter as iterBTreeSet, len as lenBTreeSet } from "../src/collections/btree-set/btree-set.ts";
 import { I8, F64 } from "../src/index.ts";
 import { cloneFromFn } from "../src/iter/clone.ts";
@@ -341,7 +341,7 @@ describe("Iter consumers", () => {
     ).toBe(true);
     expect(visited).toBe(2);
     expect(collectOption(of([some(1), null, some(3)]))).toBeNull();
-    const results: Result<number, string>[] = [{ ok: true, value: 1 }, {
+    const results: ResultType<number, string>[] = [{ ok: true, value: 1 }, {
       ok: false,
       error: "stop",
     }, { ok: true, value: 3 }];
@@ -369,7 +369,7 @@ describe("Iter consumers", () => {
     // The items after the first `None` are never taken, so an overflow there is never reached.
     expect(sumOptions(of([some(1), null, some(127)]), I8)).toBe(null);
     expect(() => sumOptions(of([some(127), some(1), null]), I8)).toThrow("attempt to add with overflow");
-    const results: Result<number, string>[] = [{ ok: true, value: 4 }, { ok: false, error: "first" }, { ok: false, error: "second" }];
+    const results: ResultType<number, string>[] = [{ ok: true, value: 4 }, { ok: false, error: "first" }, { ok: false, error: "second" }];
     expect(sumResults(of(results), I8)).toEqual({ ok: false, error: "first" });
     expect(productResults(of(results.slice(0, 1)), I8)).toEqual({ ok: true, value: 4 });
     let taken = 0;

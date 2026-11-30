@@ -2,7 +2,7 @@
 // `Display` and its `Debug` alike; compares as Rust's derives and impls do, a version-four
 // address before a version-six one; and hashes the bytes a little-endian target hashes.
 
-import type { Ordering } from "../cmp/index.ts";
+import type { Ordering } from "../cmp/cmp.ts";
 import { debugTuple, fieldDebugTuple, finishDebugTuple } from "../fmt/builders.ts";
 import { pad, writeStrFormatter } from "../fmt/fmt.ts";
 import { type Hasher, writeIsize, writeU128, writeU16, writeU32 } from "../hash/hash.ts";

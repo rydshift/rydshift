@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { callable, heldBy, heldRecord } from "../src/lang/closure.ts";
 import { ref } from "../src/lang/ref.ts";
 import { err, ok } from "../src/result/result.ts";
-import type { Result } from "../src/result/index.ts";
+import type { ResultType } from "../src/result/index.ts";
 
 interface Counter {
   readonly count: number;
@@ -14,10 +14,10 @@ describe("the record of another trait of a value the program holds as a function
   const record = {
     count: (counter: Counter): number => counter.count,
     fresh: (): Counter => ({ count: 1 }),
-    parsed: (text: string): Result<Counter, string> => (text === "" ? err("empty") : ok({ count: text.length })),
+    parsed: (text: string): ResultType<Counter, string> => (text === "" ? err("empty") : ok({ count: text.length })),
     some: (wanted: boolean): Counter | null => (wanted ? { count: 2 } : null),
     pairs: (): [Counter, number][] => [[{ count: 4 }, 4], [{ count: 5 }, 5]],
-    failed: (): Result<number, Counter> => err({ count: 6 }),
+    failed: (): ResultType<number, Counter> => err({ count: 6 }),
     total: (counters: Counter[]): number => counters.reduce((sum, counter) => sum + counter.count, 0),
   };
   const held = heldRecord(record, (value: unknown) => {

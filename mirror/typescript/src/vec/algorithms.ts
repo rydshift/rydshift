@@ -1,5 +1,5 @@
 import type { Clone, Ord, PartialEq } from "../lang/traits.ts";
-import type { Ordering } from "../cmp/index.ts";
+import type { Ordering } from "../cmp/cmp.ts";
 import { LITERAL, panic, unwinding } from "../lang/panic.ts";
 import type { Location } from "../lang/location.ts";
 import { stdAt } from "../lang/std-site.ts";

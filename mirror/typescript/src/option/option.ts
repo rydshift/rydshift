@@ -13,7 +13,7 @@ import type {
 	PartialEq,
 	PartialOrd,
 } from "../lang/traits.ts";
-import type { Ordering } from "../cmp/index.ts";
+import type { Ordering } from "../cmp/cmp.ts";
 import { stdAt } from "../lang/std-site.ts";
 import {
 	OPTION_CLONED_VALUE,
@@ -22,10 +22,13 @@ import {
 	OPTION_PARTIAL_CMP_VALUE,
 } from "../lang/std-locations.ts";
 import { type ArrayIter, Iter } from "../iter/iter.ts";
-import type { Option } from "./index.ts";
 import { empty, of, once } from "../iter/sources.ts";
 import { writeStrFormatter } from "../fmt/fmt.ts";
 import { debugTuple as debugTupleFormatter, fieldDebugTuple, finishDebugTuple } from "../fmt/builders.ts";
+
+export type Option<T> =
+	| (T extends null | undefined | Some<unknown> ? Some<T> : T)
+	| null;
 
 export type Payload<O> = O extends Some<infer T> ? T : Exclude<O, null>;
 /** `T` as a payload read out of an option. A bare `null` argument infers `T` as `null`, and has no payload. */

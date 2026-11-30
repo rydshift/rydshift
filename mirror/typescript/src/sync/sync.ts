@@ -1,4 +1,5 @@
 import {
+	type FmtResult,
 	type Formatter,
 	placeholder,
 } from "../fmt/fmt.ts";
@@ -11,11 +12,13 @@ import {
 import { panic, panicking, withCleanup } from "../lang/panic.ts";
 import { type Ref, REF_BRAND } from "../lang/ref.ts";
 import { err, ok } from "../result/result.ts";
-import type { Result } from "../result/index.ts";
+import type { Result } from "../result/result.ts";
 import type { Debug, Display } from "../lang/traits.ts";
 import { DebugBool } from "../bool/bool.ts";
 import { DebugStr, DisplayStr } from "../str/records.ts";
-import type { TryLockError } from "./index.ts";
+
+/** `std::sync::TryLockError<T>`, shaped like any other Rust enum with a payload. */
+export type TryLockError<T> = { readonly tag: "Poisoned"; readonly 0: PoisonError<T> } | { readonly tag: "WouldBlock" };
 
 /** `sync::PoisonError<T>`: what a lock a panic poisoned gives, holding what it would have. */
 export class PoisonError<T> {
@@ -62,12 +65,12 @@ export const DisplayPoisonError: Display<PoisonError<unknown>> = {
 
 /** Rust's writes the variant's name as a `str`'s `Debug` does. */
 export const DebugTryLockError = {
-	fmt: (value: TryLockError<unknown>, formatter: Formatter) =>
+	fmt: (value: TryLockError<unknown>, formatter: Formatter): FmtResult =>
 		DebugStr.fmt(value.tag === "WouldBlock" ? "WouldBlock" : "Poisoned(..)", formatter),
 } satisfies Debug<TryLockError<unknown>>;
 
 export const DisplayTryLockError = {
-	fmt: (value: TryLockError<unknown>, formatter: Formatter) =>
+	fmt: (value: TryLockError<unknown>, formatter: Formatter): FmtResult =>
 		DisplayStr.fmt(value.tag === "WouldBlock" ? "try_lock failed because the operation would block" : POISONED, formatter),
 } satisfies Display<TryLockError<unknown>>;
 

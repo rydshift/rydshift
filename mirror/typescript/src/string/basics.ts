@@ -1,6 +1,6 @@
 import type { Location } from "../lang/location.ts";
 import type { Iter } from "../iter/iter.ts";
-import type { Option } from "../option/index.ts";
+import type { Option } from "../option/option.ts";
 import type { RangeBounds } from "../ops/range.ts";
 import {
 	drain as drainPrimitive,

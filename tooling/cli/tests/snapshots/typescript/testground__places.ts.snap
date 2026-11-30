@@ -1,9 +1,9 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
 import { I32, U8, U32, IntegerCrossing, Bool, Atomic, AtomicOrdering, Str, RustString, Fmt, Closure, print, Vec, Mem, unwrapSome, panicLiteral, unwinding, continued, continueUnwinding, Tuple, Range, ref, RefRecord, Rc, Cell, RefCell, Mutex, RwLock, RwLockReadGuard, PoisonError, Discriminant, BinaryHeap, PeekMut, Location, Future } from "@rydshift/mirror";
-import type { Option, Result, Arguments, Argument, Ref, Formatter, SliceMut, FmtError, Context, AtomicType, Remade } from "@rydshift/mirror";
+import type { OptionType, ResultType, Arguments, Argument, Ref, RcType, CellType, RefCellType, MutexType, RwLockType, RwLockReadGuardType, PoisonErrorType, FormatterType, SliceMut, FmtErrorType, BinaryHeapType, PeekMutType, RustStringType, FutureType, ContextType, AtomicType, Remade, LocationType } from "@rydshift/mirror";
 import { drop } from "./kit.ts";
 import type { Loud } from "./kit.ts";
 const panicSite0 = Location.at("tooling/testground/src/places.rs", 30, 5);
@@ -25,13 +25,13 @@ const panicSite15 = Location.at("tooling/testground/src/places.rs", 236, 10);
 const panicSite16 = Location.at("tooling/testground/src/places.rs", 242, 19);
 const stdSite0 = Location.librarySite("library/core/src/clone.rs", 236, 5);
 const panicSite17 = Location.at("tooling/testground/src/places.rs", 246, 25);
-function dropGlue0(value: Rc<RustString>): void {
+function dropGlue0(value: RcType<RustStringType>): void {
 	Rc.drop(value);
 }
-function dropGlue1(value: PoisonError<RwLockReadGuard<RustString>>): void {
+function dropGlue1(value: PoisonErrorType<RwLockReadGuardType<RustStringType>>): void {
 	RwLockReadGuard.drop(PoisonError.intoInner(value));
 }
-function dropGlue2(value: Option<PeekMut<number>>): void {
+function dropGlue2(value: OptionType<PeekMutType<number>>): void {
 	if (value !== null) {
 		PeekMut.drop(value);
 	}
@@ -40,7 +40,7 @@ function dropGlue3(value: Loud): void {
 	drop(value);
 }
 type Record = {
-	name: RustString;
+	name: RustStringType;
 	score: number;
 };
 export function clone(self: Record): Record {
@@ -49,7 +49,7 @@ export function clone(self: Record): Record {
 		score: I32.Clone.clone(self.score)
 	} satisfies Record;
 }
-export function fmt(self: Record, f: Formatter): Result<undefined, FmtError> {
+export function fmt(self: Record, f: FormatterType): ResultType<undefined, FmtErrorType> {
 	return Fmt.debugStructFieldsFinish(f, "Record", ["name", "score"], [self.name, self.score], [RustString.Debug, I32.Debug]);
 }
 export function default_(): Record {
@@ -75,7 +75,7 @@ export function clone2(self: Point): Point {
 		vertical: copy.vertical
 	} satisfies Point;
 }
-export function fmt2(self: Point, f: Formatter): Result<undefined, FmtError> {
+export function fmt2(self: Point, f: FormatterType): ResultType<undefined, FmtErrorType> {
 	return Fmt.debugStructFieldsFinish(f, "Point", ["horizontal", "vertical"], [self.horizontal, self.vertical], [I32.Debug, I32.Debug]);
 }
 export function default_2(): Point {
@@ -134,13 +134,13 @@ function consume(record: Record): Record {
 	record.score = I32.add(record.score, 1, panicSite2);
 	return record;
 }
-function assign(target: Record, text: Ref<RustString>, values2: number[], boxed: Ref<number>, replacement: number): undefined {
+function assign(target: Record, text: Ref<RustStringType>, values2: number[], boxed: Ref<number>, replacement: number): undefined {
 	const value: Record = {
 		name: RustString.from("new"),
 		score: 9
 	} satisfies Record;
 	Mem.replaceObject(target, value);
-	const value2: RustString = RustString.from("set");
+	const value2: RustStringType = RustString.from("set");
 	text.v = value2;
 	const value3: number[] = Vec.made([4, 5] satisfies number[], {
 		size: 4,
@@ -155,14 +155,14 @@ function assign(target: Record, text: Ref<RustString>, values2: number[], boxed:
 	boxed.v = replacement;
 	return;
 }
-function append(text: Ref<RustString>, suffix: string): undefined {
-	const string_: Ref<RustString> = text;
+function append(text: Ref<RustStringType>, suffix: string): undefined {
+	const string_: Ref<RustStringType> = text;
 	string_.v = RustString.pushStr(string_.v, suffix);
-	const string_2: Ref<RustString> = text;
+	const string_2: Ref<RustStringType> = text;
 	string_2.v = RustString.push(string_2.v, "!");
-	const string_3: Ref<RustString> = text;
+	const string_3: Ref<RustStringType> = text;
 	string_3.v = RustString.insert(string_3.v, IntegerCrossing.narrowHybrid(0), "[", panicSite3);
-	const target: Ref<RustString> = text;
+	const target: Ref<RustStringType> = text;
 	target.v = RustString.pushStr(target.v, "]");
 	return;
 }
@@ -425,7 +425,7 @@ function swaps(): undefined {
 		}
 	]);
 	print(v3);
-	let texts: RustString[] = Vec.made([RustString.from("left"), RustString.from("right")] satisfies RustString[], {
+	let texts: RustStringType[] = Vec.made([RustString.from("left"), RustString.from("right")] satisfies RustStringType[], {
 		size: 24,
 		align: 8,
 		niche: {
@@ -440,58 +440,58 @@ function swaps(): undefined {
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
-	let left!: RustString[] | SliceMut<RustString>;
-	let right!: RustString[] | SliceMut<RustString>;
+	let left!: RustStringType[] | SliceMut<RustStringType>;
+	let right!: RustStringType[] | SliceMut<RustStringType>;
 	const patternValue = Vec.splitAtMut(texts, IntegerCrossing.narrowHybrid(1), panicSite5);
 	true && (left = patternValue[0], true) && (right = patternValue[1], true);
 	Mem.swap(Vec.indexMut(left, IntegerCrossing.narrowHybrid(0), panicSite6), Vec.indexMut(right, IntegerCrossing.narrowHybrid(0), panicSite7));
-	const element: RustString = Mem.replace(Vec.indexMut(texts, 1, panicSite8), RustString.new());
+	const element: RustStringType = Mem.replace(Vec.indexMut(texts, 1, panicSite8), RustString.new());
 	Vec.push(texts, element);
-	let text: RustString = RustString.from("before");
-	const was: RustString = Mem.replace(ref(() => {
+	let text: RustStringType = RustString.from("before");
+	const was: RustStringType = Mem.replace(ref(() => {
 		return text;
-	}, (value5: RustString) => {
+	}, (value5: RustStringType) => {
 		text = value5;
 	}), RustString.from("after"));
-	const suffix: RustString = RustString.from("…");
-	const target: Ref<RustString> = ref(() => {
+	const suffix: RustStringType = RustString.from("…");
+	const target: Ref<RustStringType> = ref(() => {
 		return text;
-	}, (value6: RustString) => {
+	}, (value6: RustStringType) => {
 		text = value6;
 	});
 	target.v = RustString.pushStr(target.v, suffix.text);
-	let locals: [RustString, RustString] = [RustString.from("l"), RustString.from("r")] satisfies [RustString, RustString];
-	const place4: [RustString, RustString] = locals;
-	const s2: Ref<RustString> = ref(() => {
+	let locals: [RustStringType, RustStringType] = [RustString.from("l"), RustString.from("r")] satisfies [RustStringType, RustStringType];
+	const place4: [RustStringType, RustStringType] = locals;
+	const s2: Ref<RustStringType> = ref(() => {
 		return place4[0];
-	}, (value7: RustString) => {
+	}, (value7: RustStringType) => {
 		place4[0] = value7;
 	});
-	const place5: [RustString, RustString] = locals;
+	const place5: [RustStringType, RustStringType] = locals;
 	Mem.swap(s2, ref(() => {
 		return place5[1];
-	}, (value8: RustString) => {
+	}, (value8: RustStringType) => {
 		place5[1] = value8;
 	}));
-	const place6: [RustString, RustString] = locals;
-	const takenText: RustString = Mem.replace(ref(() => {
+	const place6: [RustStringType, RustStringType] = locals;
+	const takenText: RustStringType = Mem.replace(ref(() => {
 		return place6[0];
-	}, (value9: RustString) => {
+	}, (value9: RustStringType) => {
 		place6[0] = value9;
 	}), RustString.new());
 	let v4!: Arguments;
-	const args7: [RustString[], RustString, RustString, [RustString, RustString], RustString] = [
+	const args7: [RustStringType[], RustStringType, RustStringType, [RustStringType, RustStringType], RustStringType] = [
 		texts,
 		was,
 		text,
 		locals,
 		takenText
-	] satisfies [RustString[], RustString, RustString, [RustString, RustString], RustString];
+	] satisfies [RustStringType[], RustStringType, RustStringType, [RustStringType, RustStringType], RustStringType];
 	const args8: Argument[] = [
 		Fmt.arg(args7[0], Vec.Debug(RustString.Debug).fmt),
 		Fmt.arg(args7[1], RustString.Display.fmt),
 		Fmt.arg(args7[2], RustString.Display.fmt),
-		Fmt.arg(args7[3], Tuple.Debug<[RustString, RustString]>([RustString.Debug, RustString.Debug]).fmt),
+		Fmt.arg(args7[3], Tuple.Debug<[RustStringType, RustStringType]>([RustString.Debug, RustString.Debug]).fmt),
 		Fmt.arg(args7[4], RustString.Debug.fmt)
 	] satisfies Argument[];
 	v4 = Fmt.compose([
@@ -601,7 +601,7 @@ function throughReferences(): undefined {
 		name: RustString.from("old"),
 		score: 1
 	} satisfies Record;
-	let text: RustString = RustString.from("unset");
+	let text: RustStringType = RustString.from("unset");
 	let values2: number[] = Vec.made([1] satisfies number[], {
 		size: 4,
 		align: 4,
@@ -614,7 +614,7 @@ function throughReferences(): undefined {
 	let boxed: number = 0;
 	assign(record, ref(() => {
 		return text;
-	}, (value: RustString) => {
+	}, (value: RustStringType) => {
 		text = value;
 	}), values2, ref(() => {
 		return boxed;
@@ -622,12 +622,12 @@ function throughReferences(): undefined {
 		boxed = value2;
 	}), 6);
 	let v!: Arguments;
-	const args: [Record, RustString, number[], number] = [
+	const args: [Record, RustStringType, number[], number] = [
 		record,
 		text,
 		values2,
 		boxed
-	] satisfies [Record, RustString, number[], number];
+	] satisfies [Record, RustStringType, number[], number];
 	const args2: Argument[] = [
 		Fmt.arg(args[0], impl1.fmt),
 		Fmt.arg(args[1], RustString.Display.fmt),
@@ -689,14 +689,14 @@ function throughReferences(): undefined {
 	print(v);
 	loop: for (const item of ["", "é"] satisfies string[]) {
 		const seed: string = item;
-		let built: RustString = RustString.from(seed);
+		let built: RustStringType = RustString.from(seed);
 		append(ref(() => {
 			return built;
-		}, (value3: RustString) => {
+		}, (value3: RustStringType) => {
 			built = value3;
 		}), " plus");
 		let v2!: Arguments;
-		const args3: [RustString] = [built] satisfies [RustString];
+		const args3: [RustStringType] = [built] satisfies [RustStringType];
 		const args4: Argument[] = [Fmt.arg(args3[0], RustString.Debug.fmt)] satisfies Argument[];
 		v2 = Fmt.compose(["built ", "\n"], args4, [{
 			arg: 0,
@@ -711,20 +711,20 @@ function throughReferences(): undefined {
 		}]);
 		print(v2);
 	}
-	let cell2: Cell<RustString> = Cell.new(RustString.from("old cell"));
-	const cellRef: Ref<Cell<RustString>> = ref(() => {
+	let cell2: CellType<RustStringType> = Cell.new(RustString.from("old cell"));
+	const cellRef: Ref<CellType<RustStringType>> = ref(() => {
 		return cell2;
-	}, (value4: Cell<RustString>) => {
+	}, (value4: CellType<RustStringType>) => {
 		cell2 = value4;
 	});
-	const value5: Cell<RustString> = Cell.new(RustString.from("new cell"));
+	const value5: CellType<RustStringType> = Cell.new(RustString.from("new cell"));
 	cellRef.v = value5;
-	let refCell: RefCell<RustString> = RefCell.new(RustString.from("old ref cell"));
-	const refCellRef: RefCell<RustString> = refCell;
-	const value6: RefCell<RustString> = RefCell.new(RustString.from("new ref cell"));
+	let refCell: RefCellType<RustStringType> = RefCell.new(RustString.from("old ref cell"));
+	const refCellRef: RefCellType<RustStringType> = refCell;
+	const value6: RefCellType<RustStringType> = RefCell.new(RustString.from("new ref cell"));
 	Mem.replaceObject(refCellRef, value6);
 	let v3!: Arguments;
-	const args5: [RustString, RustString] = [Cell.intoInner(cell2), RefCell.intoInner(refCell)] satisfies [RustString, RustString];
+	const args5: [RustStringType, RustStringType] = [Cell.intoInner(cell2), RefCell.intoInner(refCell)] satisfies [RustStringType, RustStringType];
 	const args6: Argument[] = [Fmt.arg(args5[0], RustString.Display.fmt), Fmt.arg(args5[1], RustString.Display.fmt)] satisfies Argument[];
 	v3 = Fmt.compose([
 		"",
@@ -752,22 +752,22 @@ function throughReferences(): undefined {
 		debugHex: null
 	}]);
 	print(v3);
-	const oldRc: Rc<RustString> = Rc.new(RustString.from("old rc"));
+	const oldRc: RcType<RustStringType> = Rc.new(RustString.from("old rc"));
 	let live = true;
 	{
 		let unwound10 = false;
 		try {
-			const retained: Rc<RustString> = Rc.Clone<RustString>().clone(oldRc);
+			const retained: RcType<RustStringType> = Rc.Clone<RustStringType>().clone(oldRc);
 			{
 				let unwound9 = false;
 				try {
 					live = false;
-					let rc: Rc<RustString> = oldRc;
+					let rc: RcType<RustStringType> = oldRc;
 					{
 						let unwound8 = false;
 						try {
-							const rcRef: Rc<RustString> = rc;
-							const value7: Rc<RustString> = Rc.new(RustString.from("new rc"));
+							const rcRef: RcType<RustStringType> = rc;
+							const value7: RcType<RustStringType> = Rc.new(RustString.from("new rc"));
 							{
 								let unwound = false;
 								try {
@@ -785,7 +785,7 @@ function throughReferences(): undefined {
 								}
 							}
 							let v4!: Arguments;
-							const args7: [Rc<RustString>, Rc<RustString>] = [retained, rc] satisfies [Rc<RustString>, Rc<RustString>];
+							const args7: [RcType<RustStringType>, RcType<RustStringType>] = [retained, rc] satisfies [RcType<RustStringType>, RcType<RustStringType>];
 							const args8: Argument[] = [Fmt.arg(args7[0], Rc.Display(RustString.Display).fmt), Fmt.arg(args7[1], Rc.Display(RustString.Display).fmt)] satisfies Argument[];
 							v4 = Fmt.compose([
 								"",
@@ -813,17 +813,17 @@ function throughReferences(): undefined {
 								debugHex: null
 							}]);
 							print(v4);
-							let mutex: Mutex<RustString> = Mutex.new(RustString.from("old mutex"));
-							const mutexRef: Mutex<RustString> = mutex;
-							const value8: Mutex<RustString> = Mutex.new(RustString.from("new mutex"));
+							let mutex: MutexType<RustStringType> = Mutex.new(RustString.from("old mutex"));
+							const mutexRef: MutexType<RustStringType> = mutex;
+							const value8: MutexType<RustStringType> = Mutex.new(RustString.from("new mutex"));
 							Mem.replaceObject(mutexRef, value8);
-							let patternValue: Result<RustString, PoisonError<RustString>> = Mutex.intoInner(mutex);
+							let patternValue: ResultType<RustStringType, PoisonErrorType<RustStringType>> = Mutex.intoInner(mutex);
 							let matched: boolean = false;
-							let value9!: RustString;
+							let value9!: RustStringType;
 							if (!matched && true && patternValue.ok && (value9 = patternValue.value, true)) {
 								matched = true;
 								let v5!: Arguments;
-								const args9: [RustString] = [value9] satisfies [RustString];
+								const args9: [RustStringType] = [value9] satisfies [RustStringType];
 								const args10: Argument[] = [Fmt.arg(args9[0], RustString.Display.fmt)] satisfies Argument[];
 								v5 = Fmt.compose(["", "\n"], args10, [{
 									arg: 0,
@@ -838,11 +838,11 @@ function throughReferences(): undefined {
 								}]);
 								print(v5);
 							}
-							let poisoned!: PoisonError<RustString>;
+							let poisoned!: PoisonErrorType<RustStringType>;
 							if (!matched && true && !patternValue.ok && (poisoned = patternValue.error, true)) {
 								matched = true;
 								let v6!: Arguments;
-								const args11: [RustString] = [PoisonError.intoInner(poisoned)] satisfies [RustString];
+								const args11: [RustStringType] = [PoisonError.intoInner(poisoned)] satisfies [RustStringType];
 								const args12: Argument[] = [Fmt.arg(args11[0], RustString.Display.fmt)] satisfies Argument[];
 								v6 = Fmt.compose(["", "\n"], args12, [{
 									arg: 0,
@@ -860,20 +860,20 @@ function throughReferences(): undefined {
 							if (!matched) {
 								panicLiteral("internal error: entered unreachable code: no match arm matched");
 							}
-							let lock: RwLock<RustString> = RwLock.new(RustString.from("old lock"));
-							const lockRef: RwLock<RustString> = lock;
-							const value10: RwLock<RustString> = RwLock.new(RustString.from("new lock"));
+							let lock: RwLockType<RustStringType> = RwLock.new(RustString.from("old lock"));
+							const lockRef: RwLockType<RustStringType> = lock;
+							const value10: RwLockType<RustStringType> = RwLock.new(RustString.from("new lock"));
 							Mem.replaceObject(lockRef, value10);
-							let patternValue2: Result<RwLockReadGuard<RustString>, PoisonError<RwLockReadGuard<RustString>>> = RwLock.read(lock);
+							let patternValue2: ResultType<RwLockReadGuardType<RustStringType>, PoisonErrorType<RwLockReadGuardType<RustStringType>>> = RwLock.read(lock);
 							let matched2: boolean = false;
-							let value11!: RwLockReadGuard<RustString>;
+							let value11!: RwLockReadGuardType<RustStringType>;
 							if (!matched2 && true && patternValue2.ok && (value11 = patternValue2.value, true)) {
 								{
 									let unwound2 = false;
 									try {
 										matched2 = true;
 										let v7!: Arguments;
-										const args13: [RustString] = [value11.v] satisfies [RustString];
+										const args13: [RustStringType] = [value11.v] satisfies [RustStringType];
 										const args14: Argument[] = [Fmt.arg(args13[0], RustString.Display.fmt)] satisfies Argument[];
 										v7 = Fmt.compose(["", "\n"], args14, [{
 											arg: 0,
@@ -900,22 +900,22 @@ function throughReferences(): undefined {
 									}
 								}
 							}
-							let poisoned2!: PoisonError<RwLockReadGuard<RustString>>;
+							let poisoned2!: PoisonErrorType<RwLockReadGuardType<RustStringType>>;
 							let live2 = false;
 							if (!matched2 && true && !patternValue2.ok && (poisoned2 = patternValue2.error, live2 = true, true)) {
 								{
 									let unwound4 = false;
 									try {
 										matched2 = true;
-										let tmp!: RwLockReadGuard<RustString> | undefined;
+										let tmp!: RwLockReadGuardType<RustStringType> | undefined;
 										{
 											let unwound3 = false;
 											try {
 												let v8!: Arguments;
 												live2 = false;
-												const t: RwLockReadGuard<RustString> = PoisonError.intoInner(poisoned2);
+												const t: RwLockReadGuardType<RustStringType> = PoisonError.intoInner(poisoned2);
 												tmp = t;
-												const args15: [RustString] = [t.v] satisfies [RustString];
+												const args15: [RustStringType] = [t.v] satisfies [RustStringType];
 												const args16: Argument[] = [Fmt.arg(args15[0], RustString.Display.fmt)] satisfies Argument[];
 												v8 = Fmt.compose(["", "\n"], args16, [{
 													arg: 0,
@@ -984,7 +984,7 @@ function throughReferences(): undefined {
 								debugHex: null
 							}]);
 							print(v9);
-							let firstHeap: BinaryHeap<number> = BinaryHeap.from([1, 3] satisfies number[], I32.PartialOrd, {
+							let firstHeap: BinaryHeapType<number> = BinaryHeap.from([1, 3] satisfies number[], I32.PartialOrd, {
 								size: 4,
 								align: 4,
 								copy: true,
@@ -993,7 +993,7 @@ function throughReferences(): undefined {
 								identity: "[identity]",
 								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 							});
-							let secondHeap: BinaryHeap<number> = BinaryHeap.from([2, 4] satisfies number[], I32.PartialOrd, {
+							let secondHeap: BinaryHeapType<number> = BinaryHeap.from([2, 4] satisfies number[], I32.PartialOrd, {
 								size: 4,
 								align: 4,
 								copy: true,
@@ -1002,11 +1002,11 @@ function throughReferences(): undefined {
 								identity: "[identity]",
 								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 							});
-							let first!: PeekMut<number>;
-							let second!: PeekMut<number>;
+							let first!: PeekMutType<number>;
+							let second!: PeekMutType<number>;
 							let live3 = false;
-							const held: Option<PeekMut<number>> = BinaryHeap.peekMut(firstHeap);
-							let s!: Option<PeekMut<number>>;
+							const held: OptionType<PeekMutType<number>> = BinaryHeap.peekMut(firstHeap);
+							let s!: OptionType<PeekMutType<number>>;
 							let live4 = true;
 							{
 								let unwound5 = false;
@@ -1029,12 +1029,12 @@ function throughReferences(): undefined {
 									}
 								}
 							}
-							let patternValue3: [Option<PeekMut<number>>, Option<PeekMut<number>>] = [held, s] satisfies [Option<PeekMut<number>>, Option<PeekMut<number>>];
-							if (true && true && patternValue3[0] !== null && (first = unwrapSome<PeekMut<number>>(patternValue3[0]), true) && true && patternValue3[1] !== null && (second = unwrapSome<PeekMut<number>>(patternValue3[1]), live3 = true, true)) {
+							let patternValue3: [OptionType<PeekMutType<number>>, OptionType<PeekMutType<number>>] = [held, s] satisfies [OptionType<PeekMutType<number>>, OptionType<PeekMutType<number>>];
+							if (true && true && patternValue3[0] !== null && (first = unwrapSome<PeekMutType<number>>(patternValue3[0]), true) && true && patternValue3[1] !== null && (second = unwrapSome<PeekMutType<number>>(patternValue3[1]), live3 = true, true)) {
 								{
 									let unwound7 = false;
 									try {
-										const firstRef: PeekMut<number> = first;
+										const firstRef: PeekMutType<number> = first;
 										live3 = false;
 										{
 											let unwound6 = false;
@@ -1125,15 +1125,15 @@ function throughReferences(): undefined {
 								debugHex: null
 							}]);
 							print(v10);
-							let future: Future<number> = numbered(1);
-							const futureRef: Ref<Future<number>> = ref(() => {
+							let future: FutureType<number> = numbered(1);
+							const futureRef: Ref<FutureType<number>> = ref(() => {
 								return future;
-							}, (value13: Future<number>) => {
+							}, (value13: FutureType<number>) => {
 								future = value13;
 							});
-							const value14: Future<number> = numbered(2);
+							const value14: FutureType<number> = numbered(2);
 							futureRef.v = value14;
-							const _future: Future<number> = future;
+							const _future: FutureType<number> = future;
 							return;
 						} catch (thrown8) {
 							unwound8 = true;
@@ -1176,9 +1176,9 @@ function throughReferences(): undefined {
 		}
 	}
 }
-function numbered(value: number): Future<number> {
+function numbered(value: number): FutureType<number> {
 	const value2: number = value;
-	return Future.fromCoroutine(function* (_taskContext: Context): Generator<undefined, number, Context> {
+	return Future.fromCoroutine(function* (_taskContext: ContextType): Generator<undefined, number, ContextType> {
 		const value3: number = value2;
 		return value3;
 	});
@@ -1501,39 +1501,39 @@ function values(): undefined {
 		}
 	]);
 	print(v6);
-	let text: RustString = RustString.new();
-	const string_: Ref<RustString> = ref(() => {
+	let text: RustStringType = RustString.new();
+	const string_: Ref<RustStringType> = ref(() => {
 		return text;
-	}, (value3: RustString) => {
+	}, (value3: RustStringType) => {
 		text = value3;
 	});
 	string_.v = RustString.push(string_.v, "a");
-	const string_2: Ref<RustString> = ref(() => {
+	const string_2: Ref<RustStringType> = ref(() => {
 		return text;
-	}, (value4: RustString) => {
+	}, (value4: RustStringType) => {
 		text = value4;
 	});
 	string_2.v = RustString.pushStr(string_2.v, "bc");
-	const string_3: Ref<RustString> = ref(() => {
+	const string_3: Ref<RustStringType> = ref(() => {
 		return text;
-	}, (value5: RustString) => {
+	}, (value5: RustStringType) => {
 		text = value5;
 	});
 	string_3.v = RustString.insert(string_3.v, IntegerCrossing.narrowHybrid(1), "-", panicSite14);
-	const string_4: Ref<RustString> = ref(() => {
+	const string_4: Ref<RustStringType> = ref(() => {
 		return text;
-	}, (value6: RustString) => {
+	}, (value6: RustStringType) => {
 		text = value6;
 	});
 	string_4.v = RustString.truncate(string_4.v, IntegerCrossing.narrowCountHybrid(3), panicSite15);
-	const target: Ref<RustString> = ref(() => {
+	const target: Ref<RustStringType> = ref(() => {
 		return text;
-	}, (value7: RustString) => {
+	}, (value7: RustStringType) => {
 		text = value7;
 	});
 	target.v = RustString.pushStr(target.v, "!");
 	let v7!: Arguments;
-	const args13: [RustString] = [text] satisfies [RustString];
+	const args13: [RustStringType] = [text] satisfies [RustStringType];
 	const args14: Argument[] = [Fmt.arg(args13[0], RustString.Debug.fmt)] satisfies Argument[];
 	v7 = Fmt.compose(["text ", "\n"], args14, [{
 		arg: 0,
@@ -1547,14 +1547,14 @@ function values(): undefined {
 		debugHex: null
 	}]);
 	print(v7);
-	const string_5: Ref<RustString> = ref(() => {
+	const string_5: Ref<RustStringType> = ref(() => {
 		return text;
-	}, (value8: RustString) => {
+	}, (value8: RustStringType) => {
 		text = value8;
 	});
 	string_5.v = RustString.clear(string_5.v);
 	let v8!: Arguments;
-	const args15: [RustString] = [text] satisfies [RustString];
+	const args15: [RustStringType] = [text] satisfies [RustStringType];
 	const args16: Argument[] = [Fmt.arg(args15[0], RustString.Debug.fmt)] satisfies Argument[];
 	v8 = Fmt.compose(["cleared ", "\n"], args16, [{
 		arg: 0,
@@ -1570,26 +1570,26 @@ function values(): undefined {
 	print(v8);
 	let referenced: number = 2;
 	const make = (): Remade<{
-		"call"(caller0?: Location, traitCaller?: Location): number;
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]> => {
 		return Closure.remade((): number => {
 			return I32.mul(referenced, 2, panicSite16);
 		}, (): Remade<{
-			"call"(caller0?: Location, traitCaller?: Location): number;
+			"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 		}["call"]> => {
 			const made: [] = Tuple.Clone<[]>([], [], Location.stdAt(stdSite0)).clone([]);
 			return make();
 		});
 	};
 	const read: Remade<{
-		"call"(caller0?: Location, traitCaller?: Location): number;
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]> = make();
 	const first: number = read();
 	referenced = 4;
 	const copied: number = referenced;
 	const copied2: number = copied;
 	const moved: {
-		"call"(caller0?: Location, traitCaller?: Location): number;
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"] = (): number => {
 		return I32.add(copied2, 1, panicSite17);
 	};
@@ -1680,19 +1680,19 @@ export function main(): undefined {
 		}
 	}
 }
-export const impl0 = { clone: (arg0: Record, _at?: Location) => {
+export const impl0 = { clone: (arg0: Record, _at?: LocationType): Record => {
 	return clone(arg0);
 } };
-export const impl1 = { fmt: (arg0: Record, arg1: Formatter) => {
+export const impl1 = { fmt: (arg0: Record, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt(arg0, arg1);
 } };
-export const impl2 = { default: () => {
+export const impl2 = { default: (): Record => {
 	return default_();
 } };
-export const impl4 = { eq: (arg0: Record, arg1: Record, _at?: Location) => {
+export const impl4 = { eq: (arg0: Record, arg1: Record, _at?: LocationType): boolean => {
 	return eq(arg0, arg1);
 } };
-export const impl6 = { clone: (arg0: Point, _at?: Location) => {
+export const impl6 = { clone: (arg0: Point, _at?: LocationType): Point => {
 	return clone2(arg0);
 } };
 export const impl7 = { clone: (value: Point): Point => {
@@ -1702,9 +1702,9 @@ export const impl7 = { clone: (value: Point): Point => {
 		vertical: copy.vertical
 	} satisfies Point;
 } };
-export const impl8 = { fmt: (arg0: Point, arg1: Formatter) => {
+export const impl8 = { fmt: (arg0: Point, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt2(arg0, arg1);
 } };
-export const impl9 = { default: () => {
+export const impl9 = { default: (): Point => {
 	return default_2();
 } };
