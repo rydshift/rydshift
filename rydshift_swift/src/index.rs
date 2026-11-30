@@ -347,6 +347,11 @@ impl<'ir> CrateIndex<'ir> {
         })
     }
 
+    /// Each impl of the crate's or of a crate it links.
+    pub(crate) fn impls(&self) -> impl Iterator<Item = &'ir Impl> + '_ {
+        self.impls.values().copied()
+    }
+
     /// The impls of `trait_id` of the crate and the crates it links.
     pub(crate) fn impls_of(&self, trait_id: TraitId) -> impl Iterator<Item = &'ir Impl> + '_ {
         self.impls.values().copied().filter(move |implementation| {

@@ -145,7 +145,6 @@ pub(super) fn resolve_impl(resolver: &Resolver<'_>, impl_id: LocalDefId) -> Opti
         .instantiate_identity()
         .skip_normalization();
     let self_ty = resolver.resolve_type(rust_self_ty, tcx.def_span(impl_id));
-    let boxed_conformer = resolver.boxed_conformer(impl_id);
     let trait_ref = match tcx.impl_opt_trait_ref(impl_id) {
         Some(trait_ref) => Some(resolver.resolve_trait_ref(
             trait_ref.instantiate_identity().skip_normalization(),
@@ -284,7 +283,6 @@ pub(super) fn resolve_impl(resolver: &Resolver<'_>, impl_id: LocalDefId) -> Opti
         symbol: resolver.symbol_of(impl_id.to_def_id())?,
         trait_ref,
         self_ty,
-        boxed_conformer,
         generics,
         functions,
         associated_types,

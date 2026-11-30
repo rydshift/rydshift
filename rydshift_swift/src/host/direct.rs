@@ -6,7 +6,10 @@
 
 use rydshift_ir::body::Body;
 use rydshift_ir::call::{ConstArgument, TraitId};
-use rydshift_ir::host::swift::conformance::SwiftConformance;
+use rydshift_ir::generics::GenericParamId;
+use rydshift_ir::host::HostType;
+use rydshift_ir::host::swift::SwiftHostType;
+use rydshift_ir::host::swift::conformance::{RequirementAccess, SwiftConformance};
 use rydshift_ir::item::{Code, Impl};
 use rydshift_ir::std_item::StdTrait;
 use rydshift_ir::symbol::SpanId;
@@ -16,10 +19,19 @@ use super::requirement::Conformer;
 use super::requirement::apple;
 use crate::SwiftCodegen;
 use crate::body::Lowering;
+use crate::drops::Glue;
+use crate::generics::type_params;
 use crate::items::Placed;
-use crate::runtime::thrown::panics;
+use crate::runtime::Runtime;
+use crate::runtime::thrown::{panic_type, panics};
 use crate::swift::{Declaration, Expression, Param, Relation, Statement, Type as SwiftType};
 use crate::types::parameter;
+
+/// The member of a box that is the value it conforms for.
+const VALUE: &str = "value";
+
+/// The member of a generic impl's box that drops its value.
+pub(super) const DROPPING: &str = "dropping";
 
 impl<'ir> SwiftCodegen<'ir> {
     /// Whether `implementation` needs the nominal conformer instead of a Swift extension.
@@ -51,7 +63,40 @@ impl<'ir> SwiftCodegen<'ir> {
                     TraitId::Std(_) | TraitId::User(_) => false,
                 }
         });
-        implementation.boxed_conformer || !own || boxed_for_bound
+        !own || boxed_for_bound || self.conformer_drops(implementation)
+    }
+
+    /// Whether dropping a value of the type of `implementation` runs anything of Rust's, which
+    /// Swift's copies do not: not what it holds that a `Copy` bound, or a bound by a protocol a
+    /// type conforms to itself, already holds to dropping nothing.
+    fn conformer_drops(&self, implementation: &'ir Impl) -> bool {
+        // Any other parameter may hold what drops, as a future does.
+        let held = implementation.self_ty.with_parameters(&|parameter| {
+            Some(if self.dropless(implementation, parameter) {
+                Type::Unit
+            } else {
+                Type::Host(Box::new(HostType::Swift(SwiftHostType::Pending {
+                    output: Type::Unit,
+                })))
+            })
+        });
+        self.glue(&held) == Glue::Runs
+    }
+
+    /// Whether a bound of `implementation` holds its type parameter `parameter` to dropping
+    /// nothing.
+    fn dropless(&self, implementation: &Impl, parameter: &GenericParamId) -> bool {
+        implementation.generics.bounds.iter().any(|bound| {
+            matches!(&bound.self_ty, Type::Parameter(bounded) if bounded == parameter)
+                && (bound.trait_id == TraitId::Std(StdTrait::Copy)
+                    || self.direct_protocol(bound.trait_id).is_some())
+        })
+    }
+
+    /// Whether the box of `implementation` is handed what drops its value: a generic impl's, whose
+    /// type arguments alone say what that runs.
+    pub(super) fn box_handed_drop(&self, implementation: &Impl) -> bool {
+        type_params(&implementation.generics).any(|param| !self.dropless(implementation, &param.id))
     }
 
     /// The extension that makes the type of `implementation`, an impl of a trait that stands for
@@ -75,18 +120,30 @@ impl<'ir> SwiftCodegen<'ir> {
             self.error(place, "rydshift: a trait impl the crate does not have");
             return None;
         };
-        let witness_arguments = witnesses
+        let mut witness_arguments: Vec<SwiftType> = witnesses
             .generics
             .iter()
+            .filter(|generic| boxed || generic.conforms.is_none())
             .map(|generic| SwiftType::named(&generic.name, &[]))
             .collect();
+        // An extension is handed no witness: each of its impl's is of a `Copy` type, which Swift
+        // copies.
+        if !boxed {
+            for bound in &implementation.generics.bounds {
+                if self.witnessed(bound) {
+                    witness_arguments.push(
+                        Runtime::Copied.ty(vec![self.swift_type(&bound.self_ty, Some(place))?]),
+                    );
+                }
+            }
+        }
         let conformer = Conformer {
             witness: SwiftType::Named {
                 path: witness_path,
                 arguments: witness_arguments,
             },
             value: if boxed {
-                Expression::SelfValue.member("value")
+                Expression::SelfValue.member(VALUE)
             } else {
                 Expression::SelfValue
             },
@@ -101,6 +158,13 @@ impl<'ir> SwiftCodegen<'ir> {
                 );
                 return None;
             };
+            if boxed && requirement.access == RequirementAccess::Initializer {
+                self.error(
+                    place,
+                    "rydshift: the platform makes this conformer itself, and holds one that drops a value of Rust's, or is of one type at some of its arguments, in a box Rust makes",
+                );
+                return None;
+            }
             // An island's method has no body here: its member calls the witness's binding.
             let empty;
             let (body, param_types): (&Body, Vec<&Type>) = match &function.code {
@@ -134,33 +198,58 @@ impl<'ir> SwiftCodegen<'ir> {
                 },
                 Some(place),
             )?;
-            let mut boxed_members = vec![
-                Declaration::Stored {
-                    name: "value".to_owned(),
-                    ty: value.clone(),
-                },
-                Declaration::Initializer {
-                    params: vec![Param {
+            let mut stored = vec![(VALUE, None, value.clone())];
+            let drops = if self.box_handed_drop(implementation) {
+                stored.push((
+                    DROPPING,
+                    Some(DROPPING.to_owned()),
+                    SwiftType::Function {
+                        params: vec![value],
+                        throws: Some(Box::new(panic_type())),
+                        output: Box::new(SwiftType::unit()),
+                    },
+                ));
+                vec![Statement::Expression(
+                    Expression::SelfValue
+                        .member(DROPPING)
+                        .call(vec![Expression::SelfValue.member(VALUE)])
+                        .tried(),
+                )]
+            } else {
+                self.drop_value(
+                    &implementation.self_ty,
+                    Expression::SelfValue.member(VALUE),
+                    place,
+                )?
+            };
+            let mut boxed_members: Vec<Declaration> = stored
+                .iter()
+                .map(|(name, _, ty)| Declaration::Stored {
+                    name: (*name).to_owned(),
+                    ty: ty.clone(),
+                })
+                .collect();
+            let mut made: Vec<Statement> = stored
+                .iter()
+                .map(|(name, _, _)| Statement::Assign {
+                    target: Expression::SelfValue.member(name),
+                    value: Expression::name(name),
+                })
+                .collect();
+            made.push(Statement::Expression(Expression::SuperInit));
+            boxed_members.push(Declaration::Initializer {
+                params: stored
+                    .into_iter()
+                    .map(|(name, label, ty)| Param {
                         escaping: true,
-                        label: None,
-                        name: "value".to_owned(),
-                        ty: value,
+                        label,
+                        name: name.to_owned(),
+                        ty,
                         inout: false,
-                    }],
-                    body: vec![
-                        Statement::Assign {
-                            target: Expression::SelfValue.member("value"),
-                            value: Expression::name("value"),
-                        },
-                        Statement::Expression(Expression::SuperInit),
-                    ],
-                },
-            ];
-            let drops = self.drop_value(
-                &implementation.self_ty,
-                Expression::SelfValue.member("value"),
-                place,
-            )?;
+                    })
+                    .collect(),
+                body: made,
+            });
             if !drops.is_empty() {
                 boxed_members.push(Declaration::Deinit(vec![Statement::Expression(
                     apple("Boundary")

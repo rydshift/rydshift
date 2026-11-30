@@ -173,6 +173,111 @@ impl View for Dropping {
     }
 }
 
+/// A view of text it owns, which conforms itself: nothing of it is dropped but storage.
+pub struct Named {
+    platform: Platform,
+    name: String,
+}
+
+impl View for Named {
+    fn body(&self, main: MainThread) -> impl View {
+        let _ = main;
+        Text::with_verbatim(self.platform, &self.name)
+    }
+}
+
+/// A view that holds a closure, which its box drops with it.
+pub struct Counted {
+    platform: Platform,
+    count: Box<dyn Fn() -> usize>,
+}
+
+impl View for Counted {
+    fn body(&self, main: MainThread) -> impl View {
+        let _ = main;
+        Text::with_verbatim(self.platform, &format!("Counted: {}", (self.count)()))
+    }
+}
+
+/// A view of any value, whose box is handed the drop of the one it holds.
+pub struct Holding<T> {
+    platform: Platform,
+    held: Option<T>,
+}
+
+impl<T> View for Holding<T> {
+    fn body(&self, main: MainThread) -> impl View {
+        let _ = main;
+        Text::with_verbatim(
+            self.platform,
+            if self.held.is_some() { "held" } else { "none" },
+        )
+    }
+}
+
+/// Every way a view of the crate's is content: in a tuple, an optional and a tuple within one, as
+/// the whole of it, and through generic code.
+pub struct Nested {
+    platform: Platform,
+}
+
+impl View for Nested {
+    fn body(&self, main: MainThread) -> impl View {
+        let _ = main;
+        let shown = framed(
+            self.platform,
+            Dropping {
+                platform: self.platform,
+            },
+        );
+        let content = (
+            Named {
+                platform: self.platform,
+                name: String::from("named"),
+            },
+            Counted {
+                platform: self.platform,
+                count: Box::new(|| 3),
+            },
+            Specialized {
+                platform: self.platform,
+                value: 5_u32,
+            },
+            (
+                Holding {
+                    platform: self.platform,
+                    held: Some(Dropping {
+                        platform: self.platform,
+                    }),
+                },
+                Some(Dropping {
+                    platform: self.platform,
+                }),
+            ),
+            SharedCount {
+                platform: self.platform,
+                count: Cell::new(1),
+            },
+            shown,
+        );
+        stacked(self.platform, content)
+    }
+}
+
+/// A view whose body is another of the crate's, which a box conforms for.
+pub struct Given {
+    platform: Platform,
+}
+
+impl View for Given {
+    fn body(&self, main: MainThread) -> impl View {
+        let _ = main;
+        Dropping {
+            platform: self.platform,
+        }
+    }
+}
+
 /// A switch and a field SwiftUI keeps the state of, each shown beside it.
 pub struct Settings {
     platform: Platform,
@@ -379,6 +484,22 @@ pub fn main() {
     let dropping = Dropping { platform };
     let _dropping = dropping.padding_f64(platform, 1.0);
     println!("boxed the dropping view");
+    let nested = Nested { platform };
+    let _nested = nested.body(main);
+    println!("made the nested views");
+    let given = Given { platform };
+    let _given = given.body(main).padding_f64(platform, 1.0);
+    println!("made the given view");
+    let pair = (
+        Named {
+            platform,
+            name: String::from("paired"),
+        },
+        Dropping { platform },
+    )
+        .padding_f64(platform, 1.0);
+    println!("made the pair of views");
+    let _ = pair;
     let settings = Settings {
         platform,
         on: State::with_initial_value(platform, false),

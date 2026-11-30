@@ -10,7 +10,7 @@ mod held;
 
 use super::{Glue, drop_each};
 use crate::SwiftCodegen;
-use crate::swift::{Expression, Statement};
+use crate::swift::{Expression, Literal, Statement};
 use crate::types::runtime_future_output;
 use held::Held;
 
@@ -222,7 +222,7 @@ impl SwiftCodegen<'_> {
                     Some(held) if self.has_glue(held, span)? => {
                         self.dropping_closure(held, span)?
                     }
-                    Some(_) | None => Expression::Name("nil".to_owned()),
+                    Some(_) | None => Expression::Literal(Literal::Nil),
                 };
                 vec![Statement::Expression(
                     value.member("drop").call(vec![dropping]).tried(),

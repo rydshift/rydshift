@@ -38,7 +38,7 @@ impl<'tcx> Resolver<'tcx> {
         &self,
         def_id: DefId,
         index: usize,
-    ) -> Option<(DefId, rydshift_ir::symbol::SymbolId)> {
+    ) -> Option<rydshift_ir::symbol::SymbolId> {
         let tcx = self.tcx;
         let declared = tcx
             .instantiate_bound_regions_with_erased(
@@ -63,7 +63,7 @@ impl<'tcx> Resolver<'tcx> {
                     Some((_, ConformanceKind::Direct))
                 );
                 direct
-                    .then(|| self.symbol_of(clause.def_id()).map(|symbol| (clause.def_id(), symbol)))
+                    .then(|| self.symbol_of(clause.def_id()))
                     .flatten()
             })
     }

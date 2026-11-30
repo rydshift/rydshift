@@ -55,9 +55,12 @@ pub enum RequirementAccess {
 
 /// What a protocol's result builder makes of the values Rust holds content in, which conform to
 /// the protocol only so made: a tuple is SwiftUI's `TupleView` of it and `()` its `EmptyView`, and
-/// an optional is Swift's own.
+/// an optional is Swift's own. A value of the crate's that does not conform itself is the box that
+/// conforms for it.
 #[derive(serde::Serialize, serde::Deserialize, Clone, PartialEq, Eq, Hash, Debug)]
 pub struct BuilderTypes {
+    /// The protocol, which what is built conforms to.
+    pub protocol: SwiftPath,
     pub tuple: SwiftPath,
     pub empty: SwiftPath,
 }

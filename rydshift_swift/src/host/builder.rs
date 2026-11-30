@@ -1,6 +1,6 @@
 //! Content a protocol's result builder takes, as Rust holds it: a tuple is the builder's tuple
-//! view of what it holds and `()` its empty view, an optional Swift's own of what it holds, and any
-//! other value itself. Content is made by Rust in its order and handed over made, so no builder
+//! view of what it holds and `()` its empty view, an optional Swift's own of what it holds, a value
+//! of the crate's that does not conform itself the box that does, and any other value itself. Content is made by Rust in its order and handed over made, so no builder
 //! reorders or skips what Rust evaluates: a builder's argument is a closure that gives it.
 
 use rydshift_ir::host::swift::conformance::BuilderTypes;
@@ -8,9 +8,10 @@ use rydshift_ir::std_item::StdType;
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
+use super::conforming::Conforming;
 use crate::SwiftCodegen;
 use crate::body::Lowering;
-use crate::swift::{Expression, Statement, Type as SwiftType};
+use crate::swift::{Expression, Literal, Statement, Type as SwiftType};
 
 impl SwiftCodegen<'_> {
     /// The Swift type of content of the Rust type `ty`, as `builder` makes it.
@@ -53,34 +54,50 @@ impl SwiftCodegen<'_> {
             | Type::Slice(_)
             | Type::Function { .. }
             | Type::TraitObject(_)
-            | Type::Adt(..)
             | Type::Std(..)
             | Type::Host(_) => self.swift_type(ty, span)?,
+            Type::Adt(..) => match self.conformer(&builder.protocol, ty, span)? {
+                Conforming::Itself => self.swift_type(ty, span)?,
+                Conforming::Box(_, boxed) => boxed,
+            },
         })
     }
 }
 
-/// Whether content of `ty` is other than itself to a builder.
-fn reshaped(ty: &Type) -> bool {
-    match ty {
-        Type::Unit | Type::Tuple(_) => true,
-        Type::Std(StdType::Option, arguments) => arguments.first().is_some_and(reshaped),
-        Type::Never
-        | Type::Bool
-        | Type::Char
-        | Type::Str
-        | Type::Int(_)
-        | Type::Float(_)
-        | Type::Parameter(_)
-        | Type::Projection { .. }
-        | Type::Reference { .. }
-        | Type::Array { .. }
-        | Type::Slice(_)
-        | Type::Function { .. }
-        | Type::TraitObject(_)
-        | Type::Adt(..)
-        | Type::Std(..)
-        | Type::Host(_) => false,
+impl SwiftCodegen<'_> {
+    /// Whether content of `ty` is other than itself to `builder`.
+    pub(crate) fn reshaped(
+        &self,
+        ty: &Type,
+        builder: &BuilderTypes,
+        span: Option<SpanId>,
+    ) -> Option<bool> {
+        Some(match ty {
+            Type::Unit | Type::Tuple(_) => true,
+            Type::Std(StdType::Option, arguments) => match arguments.first() {
+                Some(held) => self.reshaped(held, builder, span)?,
+                None => false,
+            },
+            Type::Adt(..) => match self.conformer(&builder.protocol, ty, span)? {
+                Conforming::Itself => false,
+                Conforming::Box(_, _) => true,
+            },
+            Type::Never
+            | Type::Bool
+            | Type::Char
+            | Type::Str
+            | Type::Int(_)
+            | Type::Float(_)
+            | Type::Parameter(_)
+            | Type::Projection { .. }
+            | Type::Reference { .. }
+            | Type::Array { .. }
+            | Type::Slice(_)
+            | Type::Function { .. }
+            | Type::TraitObject(_)
+            | Type::Std(..)
+            | Type::Host(_) => false,
+        })
     }
 }
 
@@ -94,7 +111,7 @@ impl Lowering<'_, '_> {
         span: SpanId,
         out: &mut Vec<Statement>,
     ) -> Option<Expression> {
-        if !reshaped(ty) {
+        if !self.module.reshaped(ty, builder, Some(span))? {
             return Some(value);
         }
         let held = if self.settled(&value) {
@@ -138,7 +155,7 @@ impl Lowering<'_, '_> {
                 });
                 out.push(Statement::Assign {
                     target: Expression::name(&name),
-                    value: Expression::name("nil"),
+                    value: Expression::Literal(Literal::Nil),
                 });
                 out.push(Statement::IfCase {
                     case: "some".to_owned(),
@@ -161,9 +178,14 @@ impl Lowering<'_, '_> {
             | Type::Slice(_)
             | Type::Function { .. }
             | Type::TraitObject(_)
-            | Type::Adt(..)
             | Type::Std(..)
             | Type::Host(_) => held,
+            Type::Adt(..) => match self.module.conformer(&builder.protocol, ty, Some(span))? {
+                Conforming::Itself => held,
+                Conforming::Box(implementation, boxed) => {
+                    self.boxed_conformer(implementation, boxed, held, ty, span)?
+                }
+            },
         })
     }
 }

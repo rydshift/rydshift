@@ -287,7 +287,9 @@ pub enum Conversion {
     /// The representation is Swift's own: a handle, `bool`, an integer or a float as wide as
     /// Swift's type of it.
     Same,
-    /// A concrete Rust value moved into the reference box of its direct Swift protocol impl.
+    /// A value where Swift takes any that conforms to the protocol the trait stands for: one of
+    /// the crate's as itself or in the box that conforms for it, and content the protocol's
+    /// builders make, as they make it.
     Conformer { trait_id: SymbolId },
     /// A Rust `char` as Swift's `Character`, containing exactly one Unicode scalar.
     Char,

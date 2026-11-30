@@ -4,12 +4,13 @@
 use rustc_hir::def_id::DefId;
 use rustc_middle::ty::{AliasTyKind, Ty, TyKind};
 use rustc_span::Span;
-use rydshift_ir::host::swift::SwiftPath;
 use rydshift_ir::host::swift::conformance::ConformanceKind;
+use rydshift_ir::host::swift::{SwiftHostType, SwiftPath};
 use rydshift_ir::std_item::StdTrait;
 
 use crate::resolve::Resolver;
 use crate::resolve::paths::std_path;
+use crate::resolve::selection::reveal_opaque;
 
 impl<'tcx> Resolver<'tcx> {
     /// The protocols of Swift's that bound the opaque type `opaque`, where it is bounded by those
@@ -40,6 +41,23 @@ impl<'tcx> Resolver<'tcx> {
             }
         }
         (protocols, others)
+    }
+
+    /// The type Rust made of what `ty`, an opaque type of the platform's protocols, hides: `None`
+    /// where that is only the platform's to know, or is another item's to choose.
+    pub(in crate::resolve) fn made_behind(&self, ty: Ty<'tcx>) -> Option<Ty<'tcx>> {
+        let made = self.revealed_type(ty);
+        let hidden = match made.kind() {
+            TyKind::Alias(..) => true,
+            _ => matches!(self.apple_type_of(made), Some(SwiftHostType::Opaque { .. })),
+        };
+        (!hidden).then_some(made)
+    }
+
+    /// `ty`, with each `impl Trait` it names as the type it hides: of what a method of a trait
+    /// gives, the impl's.
+    pub(in crate::resolve) fn revealed_type(&self, ty: Ty<'tcx>) -> Ty<'tcx> {
+        self.normalized(reveal_opaque(self.tcx, self.normalized(ty)))
     }
 
     /// Accepts Rust-only bounds beside Swift protocol bounds. Rust proves those bounds at every

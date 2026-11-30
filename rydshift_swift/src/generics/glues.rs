@@ -18,7 +18,7 @@ impl SwiftCodegen<'_> {
     /// The type parameters of `params` whose values generic code of them may drop, which it is
     /// handed a glue type for: not those it takes as function types, which drop
     /// what they hold themselves or are refused glue, nor those `bounds` hold to a protocol a type
-    /// conforms to itself, which no type with glue conforms to.
+    /// conforms to itself, which a value with glue conforms to as the box that drops it.
     pub(crate) fn dropped_params<'param, 'bound>(
         &self,
         params: impl Iterator<Item = &'param GenericParam>,

@@ -29,8 +29,12 @@ impl<'tcx> Resolver<'tcx> {
     /// The IR type of `ty`. `span` is where an unsupported type is reported.
     #[track_caller]
     pub fn resolve_type(&self, ty: Ty<'tcx>, span: Span) -> Type {
-        // What only the platform knows stays opaque: Swift names it by its protocols.
+        // What only the platform knows stays opaque: Swift names it by its protocols. What Rust
+        // made is the type it made.
         if let Some(protocols) = self.platform_alias(ty) {
+            if let Some(made) = self.made_behind(ty) {
+                return self.resolve_type(made, span);
+            }
             return Type::Host(Box::new(HostType::Swift(SwiftHostType::Opaque {
                 protocols,
             })));

@@ -218,10 +218,11 @@ protocol of its own, and generic code is bounded by the protocol itself, handed 
 (`extension Boxed: SwiftUI.View where V: SwiftUI.View`), handed no witness of a trait of Rust's
 but `Copy`'s, which copies as Swift does: its witness is the runtime's `Copied`, which is a `Copy`
 type's `Clone` too, as Rust's standard library copies where it clones one. A specialized impl or
-one under a Rust-only bound uses a nominal conformer nested in its witness. So does a value with
-drop glue or shared interior mutation: Swift copies the reference, its final release runs Rust
-drop once, and every copy reaches the same Rust value. A type parameter bounded by the protocol
-is held to that where it conforms itself. The platform's own conformances, which native code
+one under a Rust-only bound uses a nominal conformer nested in its witness. So does a value
+whose drop runs something of Rust's, a `Drop` impl or a `Box<dyn Fn>` it holds: Swift copies the
+reference, and its final release runs Rust's drop once, which a generic impl's box is handed where
+it is made. A value that only holds text, a vector or a cell conforms itself, since every copy
+reaches the same storage. The platform's own conformances, which native code
 needs to type-check, are not translated.
 
 A structure of the platform's may be generic (`VStack<Content>`): the struct that stands for it
@@ -230,7 +231,9 @@ result builder takes is Rust's own: a protocol's attribute names what its builde
 and of `()` (`tuple = "SwiftUI.TupleView", empty = "SwiftUI.EmptyView"`), and where a value
 crosses to the platform as content, a binding's argument the attribute names (`builder =
 "content"`) or what a requirement of the protocol gives, a tuple is the builder's tuple of what
-it holds, `()` its empty view and an optional Swift's optional of what it holds. The argument is a
+it holds, `()` its empty view and an optional Swift's optional of what it holds, and a value a nominal conformer stands for is its box
+(`host/conforming.rs`), which the type alone names, so an impl under a bound by a trait of Rust's
+is an error there and not where a binding is handed the value with its proof. The argument is a
 closure that gives the content Rust made, in Rust's order, so no builder reorders or skips what
 Rust evaluates. A type argument of a structure's at a parameter the protocol bounds is spelled
 the same way (`VStack<(Text, Text)>` is `VStack<TupleView<(Text, Text)>>`). Rust holds content
@@ -246,8 +249,11 @@ that gives `Self`: the extension's `init()` sets `self` to what the impl's funct
 through `Boundary`, as SwiftUI makes an app as it launches.
 
 Where content crosses into the crate's own generic code, an argument of a function at a
-parameter a protocol with builders holds, a tuple is made the builder's tuple view as a binding's
-content is, since Swift sees no tuple of views as a view.
+parameter a protocol with builders holds, it is made as a binding's content is
+(`calls/content.rs`), since Swift sees neither a tuple of views nor a boxed value as a view. The
+function may hold such a parameter only as a parameter of exactly it or within a structure of the
+platform's: a borrow, a collection or a type of the crate's of it, or giving it back, is an error
+where the content is other than itself.
 
 SwiftUI tells views apart by their identity, which keeps what it holds of each, its state, as
 views are put before it or taken away. `rydshift::apple::keyed::Keyed` is a `ForEach` of views,
@@ -259,7 +265,8 @@ apart the branches of an `if` of Swift's.
 
 What a binding gives as `impl View` is a type only SwiftUI knows: a struct with `opaque =
 "SwiftUI.View"` (`SomeView`), which the binding gives natively and which every opaque type of the
-platform's reveals, is Swift's `some SwiftUI.View`. A function that gives one gives `some View`
+platform's reveals, is Swift's `some SwiftUI.View`. An `impl View` that hides any other type, a
+stack or a view of the crate's, is that type to every caller. A function that gives one gives `some View`
 and a local bound to one is inferred. Only the declaration that gives an opaque type can spell
 it, so a closure bound by a `let` that takes or gives one is a local function of Swift's, generic
 over each it takes, and a value of one declared before it is made is an error at the binding (`tooling/fixtures/fail/swiftui_opaque_types.rs`). Rust-only bounds beside its Swift protocols

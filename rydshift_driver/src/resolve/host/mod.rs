@@ -115,7 +115,7 @@ impl<'tcx> Resolver<'tcx> {
 
 impl<'tcx> Resolver<'tcx> {
     /// `ty` with its aliases normalized where they can be.
-    fn normalized(&self, ty: Ty<'tcx>) -> Ty<'tcx> {
+    pub(in crate::resolve) fn normalized(&self, ty: Ty<'tcx>) -> Ty<'tcx> {
         self.tcx
             .try_normalize_erasing_regions(self.typing_env(), Unnormalized::new_wip(ty))
             .unwrap_or(ty)

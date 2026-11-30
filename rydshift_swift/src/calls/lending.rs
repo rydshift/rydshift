@@ -1,9 +1,7 @@
-//! How a call of the crate's function hands its arguments: an object of the runtime's lent where
-//! the callee takes a `&mut` of a type parameter, and content a protocol's builder makes.
+//! An object of the runtime's a call of the crate's function lends where the callee takes a `&mut`
+//! of a type parameter.
 
 use rydshift_ir::expression::Expression;
-use rydshift_ir::generics::TraitRef;
-use rydshift_ir::host::swift::conformance::BuilderTypes;
 use rydshift_ir::item::{Code, Function};
 use rydshift_ir::std_item::StdType;
 use rydshift_ir::symbol::SpanId;
@@ -162,42 +160,6 @@ impl<'ir> Lowering<'ir, '_> {
             ),
         }]));
         SwiftExpression::InOut(Box::new(SwiftExpression::Name(temporary)))
-    }
-
-    /// `values`, the arguments of a call of `function`, each made as a protocol's builder makes
-    /// content where the parameter it is handed as is of a type parameter that protocol holds:
-    /// Swift sees no tuple of views as a view, and its builder's tuple view is one. Every argument
-    /// is held first, so each is evaluated in Rust's order.
-    pub(super) fn built_arguments(
-        &mut self,
-        values: &mut [SwiftExpression],
-        arguments: &'ir [Expression],
-        function: &'ir Function,
-        bounds: &[&TraitRef],
-        span: SpanId,
-        out: &mut Vec<Statement>,
-    ) -> Option<()> {
-        let Code::Body { params, .. } = &function.code else {
-            return Some(());
-        };
-        let builders: Vec<Option<&BuilderTypes>> = params
-            .iter()
-            .map(|param| self.module.builder_holding(bounds, &param.ty))
-            .collect();
-        if builders.iter().all(Option::is_none) {
-            return Some(());
-        }
-        for value in values.iter_mut() {
-            if !self.settled(value) {
-                *value = self.spill(value.clone(), out);
-            }
-        }
-        for ((value, argument), builder) in values.iter_mut().zip(arguments).zip(builders) {
-            if let Some(builder) = builder {
-                *value = self.built_value(value.clone(), &argument.ty, builder, span, out)?;
-            }
-        }
-        Some(())
     }
 }
 

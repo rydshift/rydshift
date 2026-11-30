@@ -99,6 +99,7 @@ impl<'ir> Lowering<'ir, '_> {
                         proofs,
                         Handing::Call(&location),
                         span,
+                        out,
                     )?;
                     // A structure written through `&mut` is the place the reference reaches.
                     receiver = Some(match &argument.ty {
@@ -167,6 +168,7 @@ impl<'ir> Lowering<'ir, '_> {
                         proofs,
                         Handing::Call(&location),
                         span,
+                        out,
                     )?;
                     let value = if self.settled(&value) {
                         value

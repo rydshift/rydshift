@@ -258,8 +258,6 @@ pub struct Impl {
     pub symbol: SymbolId,
     pub trait_ref: Option<TraitRef>,
     pub self_ty: Type,
-    /// Whether a direct Swift protocol conformance moves its value into a shared reference box.
-    pub boxed_conformer: bool,
     pub generics: Generics,
     pub functions: Vec<Function>,
     pub associated_types: Vec<AssociatedTypeValue>,

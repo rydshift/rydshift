@@ -17,7 +17,6 @@ use super::conversion::Gives;
 use crate::resolve::body::BodyResolver;
 use crate::resolve::calls::{CallOperands, CallSite};
 use crate::resolve::host::attribute::{AppleBinding, AppleOperation};
-use crate::resolve::selection::{SelectedImpl, select_impl};
 
 impl<'tcx> BodyResolver<'_, 'tcx> {
     /// The body of the Apple binding `def_id`: its operation over `params`, for where the
@@ -90,32 +89,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
         ) else {
             return self.unsupported_value(site);
         };
-        let direct: Vec<_> = call
-            .operands
-            .iter()
-            .filter_map(|operand| match operand {
-                Operand::Receiver(Conversion::Conformer { trait_id })
-                | Operand::Argument {
-                    conversion: Conversion::Conformer { trait_id },
-                    ..
-                } => Some(*trait_id),
-                Operand::Token
-                | Operand::Conformer
-                | Operand::Receiver(_)
-                | Operand::Argument { .. } => None,
-            })
-            .collect();
-        let direct_proofs = self
-            .resolver
-            .elaborated_trait_refs(def_id, generic_args, span)
-            .into_iter()
-            .filter(|trait_ref| {
-                self.resolver
-                    .symbol_of(trait_ref.def_id)
-                    .is_some_and(|symbol| direct.contains(&symbol))
-            })
-            .map(|trait_ref| self.selected_proof(trait_ref, span))
-            .collect();
+        let proofs = self.conformer_proofs(&call, def_id, generic_args, span);
         Expression {
             kind: ExpressionKind::Call {
                 call: Call {
@@ -123,7 +97,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                     type_arguments: generic_args.types().map(|ty| self.ty(ty, span)).collect(),
                     selected_self_ty: None,
                     const_arguments: Vec::new(),
-                    proofs: direct_proofs,
+                    proofs,
                     layouts: None,
                     // A value the platform cannot hold panics where the binding is called.
                     caller: Some(self.caller(site.fn_span)),
@@ -265,10 +239,9 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             receiver_class = self.apple_type(receiver_ty);
             // A binding on any value that conforms to a protocol of Swift's itself, a SwiftUI
             // view's modifier, is on what conforms, which crosses as Swift's own value.
-            if let Some((trait_def, trait_id)) = resolver.conforms_directly(def_id, index) {
+            if let Some(trait_id) = resolver.conforms_directly(def_id, index) {
                 if let Some(slot) = operands.get_mut(index) {
-                    *slot =
-                        Operand::Receiver(self.conformer_conversion(*input, trait_def, trait_id));
+                    *slot = Operand::Receiver(self.conformer_conversion(*input, trait_id));
                 }
             } else {
                 let receives_value = matches!(
@@ -319,11 +292,11 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                 }
                 continue;
             }
-            if let Some((trait_def, trait_id)) = resolver.conforms_directly(def_id, *index) {
+            if let Some(trait_id) = resolver.conforms_directly(def_id, *index) {
                 if let Some(slot) = operands.get_mut(*index) {
                     *slot = Operand::Argument {
                         label,
-                        conversion: self.conformer_conversion(input, trait_def, trait_id),
+                        conversion: self.conformer_conversion(input, trait_id),
                     };
                 }
                 continue;
@@ -460,26 +433,6 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             module: binding.module,
             completion: binding.completion,
         })
-    }
-
-    fn conformer_conversion(
-        &self,
-        ty: Ty<'tcx>,
-        trait_def: DefId,
-        trait_id: rydshift_ir::symbol::SymbolId,
-    ) -> Conversion {
-        let ty = self.resolver.normalized(ty.peel_refs());
-        let trait_ref = rustc_middle::ty::TraitRef::new(self.resolver.tcx, trait_def, [ty]);
-        let boxed = matches!(
-            select_impl(self.resolver.tcx, self.typing_env, trait_ref),
-            Some(SelectedImpl::Impl { impl_id, .. })
-                if impl_id.as_local().is_some_and(|local| self.resolver.boxed_conformer(local))
-        );
-        if boxed {
-            Conversion::Conformer { trait_id }
-        } else {
-            Conversion::Same
-        }
     }
 
     fn unfitting<T>(&self, span: Span) -> Option<T> {

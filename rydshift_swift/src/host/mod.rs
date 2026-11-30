@@ -7,6 +7,7 @@ mod available;
 mod builder;
 mod call;
 mod callback;
+mod conforming;
 mod conversion;
 pub(crate) mod direct;
 pub(crate) mod future;

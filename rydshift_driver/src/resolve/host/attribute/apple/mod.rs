@@ -137,9 +137,11 @@ impl Resolver<'_> {
         };
         let builder = match (tuple, empty, kind) {
             (None, None, _) => None,
-            (Some(tuple), Some(empty), ConformanceKind::Direct) => {
-                Some(BuilderTypes { tuple, empty })
-            }
+            (Some(tuple), Some(empty), ConformanceKind::Direct) => Some(BuilderTypes {
+                protocol: protocol.clone(),
+                tuple,
+                empty,
+            }),
             (Some(_), None, _)
             | (None, Some(_), _)
             | (Some(_), Some(_), ConformanceKind::Adapter) => {

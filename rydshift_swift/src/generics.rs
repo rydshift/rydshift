@@ -113,7 +113,7 @@ impl Witnesses {
     }
 }
 
-impl SwiftCodegen<'_> {
+impl<'ir> SwiftCodegen<'ir> {
     /// Whether generic code is handed a witness of `bound`: one that names a type parameter, as
     /// `T: Neg`, `&'a T: Neg` and `u8: From<T>` do, while a bound naming none is proved where it
     /// is written, and not by a marker, a trait a closure meets, or one that stands for a
@@ -136,21 +136,28 @@ impl SwiftCodegen<'_> {
 
     /// What the builder makes of content of `ty`, a type parameter one of `bounds` holds to a
     /// protocol with a builder.
-    pub(crate) fn builder_holding(&self, bounds: &[&TraitRef], ty: &Type) -> Option<&BuilderTypes> {
+    pub(crate) fn builder_holding(
+        &self,
+        bounds: &[&TraitRef],
+        ty: &Type,
+    ) -> Option<&'ir BuilderTypes> {
         if !matches!(ty, Type::Parameter(_)) {
             return None;
         }
         bounds
             .iter()
             .filter(|bound| bound.self_ty == *ty)
-            .find_map(|bound| {
-                let TraitId::User(symbol) = bound.trait_id else {
-                    return None;
-                };
-                match self.context.index.trait_item(symbol)?.host.as_ref()? {
-                    HostProtocol::Swift(conformance) => conformance.builder.as_ref(),
-                }
-            })
+            .find_map(|bound| self.builder_of(bound.trait_id))
+    }
+
+    /// The builder of the protocol of Swift's `trait_id` stands for, where it has one.
+    pub(crate) fn builder_of(&self, trait_id: TraitId) -> Option<&'ir BuilderTypes> {
+        let TraitId::User(symbol) = trait_id else {
+            return None;
+        };
+        match self.context.index.trait_item(symbol)?.host.as_ref()? {
+            HostProtocol::Swift(conformance) => conformance.builder.as_ref(),
+        }
     }
 
     /// The protocol of Swift's `trait_id` stands for, where a type conforms to it itself.

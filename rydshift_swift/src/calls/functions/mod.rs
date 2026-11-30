@@ -12,11 +12,12 @@ pub(super) mod trait_methods;
 
 use rydshift_ir::call::{Call, ConstArgument, Proof, TraitId};
 use rydshift_ir::expression::Expression;
-use rydshift_ir::generics::{GenericParamKind, TraitRef};
+use rydshift_ir::generics::GenericParamKind;
 use rydshift_ir::item::Function;
 use rydshift_ir::symbol::{SpanId, SymbolId};
 use rydshift_ir::types::Type;
 
+use super::content::Called;
 use crate::body::Lowering;
 use crate::generics::callables::owning_params;
 use crate::generics::handed::Callee;
@@ -216,12 +217,12 @@ impl<'ir> Lowering<'ir, '_> {
         let mut passed_arguments =
             self.passed_arguments(&passed, &generic_slices, arguments, span, out)?;
         let values = &mut passed_arguments.values;
-        let bounds: Vec<&TraitRef> = parent
-            .into_iter()
-            .flat_map(|generics| &generics.bounds)
-            .chain(&function.generics.bounds)
-            .collect();
-        self.built_arguments(values, arguments, function, &bounds, span, out)?;
+        let called = Called {
+            function,
+            parent,
+            type_arguments: &call.type_arguments,
+        };
+        self.built_arguments(values, arguments, &called, span, out)?;
         self.lent_objects(values, arguments, function, span, out)?;
         let signature = Callee {
             parent,
