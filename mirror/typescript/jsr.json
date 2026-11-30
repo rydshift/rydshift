@@ -1,0 +1,14 @@
+{
+	"name": "@rydshift/mirror",
+	"version": "0.2.0",
+	"license": "MIT",
+	"exports": {
+		".": "./src/index.ts",
+		"./kernels": "./src/kernels/index.ts",
+		"./held": "./src/browser/held.ts"
+	},
+	"publish": {
+		"include": ["README.md", "jsr.json", "src"],
+		"exclude": ["!src/kernels/bytes.ts"]
+	}
+}

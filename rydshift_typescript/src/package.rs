@@ -8,8 +8,9 @@ use serde::Serialize;
 
 use crate::runtime::RUNTIME_MODULE;
 
-/// The versions of the runtime a package of this back end's output runs on.
-const RUNTIME_VERSIONS: &str = "^0.2.0";
+/// The versions of the runtime a package of this back end's output runs on: the runtime is
+/// released at the version the back end is.
+const RUNTIME_VERSIONS: &str = concat!("^", env!("CARGO_PKG_VERSION"));
 
 /// `jsr.json`.
 #[derive(Serialize)]
@@ -88,24 +89,6 @@ mod tests {
         assert_eq!(
             manifest["imports"]["@rydshift/mirror"],
             format!("npm:@rydshift/mirror@{RUNTIME_VERSIONS}")
-        );
-        Ok(())
-    }
-
-    /// The versions are those of the runtime in the repository.
-    #[test]
-    fn the_runtime_a_package_runs_on_is_the_repository_s() -> Result<(), String> {
-        let path = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
-            .join("../mirror/typescript/package.json");
-        let text = std::fs::read_to_string(&path)
-            .map_err(|error| format!("cannot read {}: {error}", path.display()))?;
-        let manifest: serde_json::Value =
-            serde_json::from_str(&text).map_err(|error| error.to_string())?;
-        let version = manifest["version"].as_str().ok_or("no version")?;
-        let minor = |text: &str| text.rsplit_once('.').map(|(minor, _)| minor.to_owned());
-        assert_eq!(
-            minor(RUNTIME_VERSIONS.trim_start_matches('^')),
-            minor(version)
         );
         Ok(())
     }

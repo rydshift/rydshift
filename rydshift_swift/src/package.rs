@@ -15,6 +15,10 @@ use crate::paths::{ABORTING_RUNTIME, RUNTIME_FILE, package_module};
 /// The registry identity of the runtime in which a panic unwinds.
 const RUNTIME: &str = "rydshift.mirror";
 
+/// The oldest version of the runtime a package of this back end's output runs on: the runtime is
+/// released at the version the back end is.
+const RUNTIME_VERSION: &str = env!("CARGO_PKG_VERSION");
+
 /// What describes `package` to SwiftPM.
 pub(crate) fn package(package: &Package<'_>) -> Result<Described, String> {
     let module = package_module(package.name);
@@ -79,7 +83,7 @@ pub(crate) fn package(package: &Package<'_>) -> Result<Described, String> {
                  .library(name: {module:?}, type: .static, targets: [{module:?}]),\n\
              ],\n\
              dependencies: [\n\
-                 .package(id: \"{runtime}\", from: \"0.1.0\"),\n\
+                 .package(id: \"{runtime}\", from: \"{RUNTIME_VERSION}\"),\n\
              ],\n\
              targets: [\n\
                  .target(\n\
@@ -113,7 +117,7 @@ mod tests {
 
     use rydshift_ir::backend::Package;
 
-    use super::package;
+    use super::{RUNTIME_VERSION, package};
 
     fn manifest(files: &[PathBuf]) -> String {
         let described = package(&Package {
@@ -129,10 +133,12 @@ mod tests {
     #[test]
     fn a_library_depends_on_the_runtime_its_program_links() {
         let unwinding = manifest(&[PathBuf::from("lib.swift")]);
-        assert!(unwinding.contains(".package(id: \"rydshift.mirror\", from: \"0.1.0\")"));
+        let from =
+            |identity: &str| format!(".package(id: \"{identity}\", from: \"{RUNTIME_VERSION}\")");
+        assert!(unwinding.contains(&from("rydshift.mirror")));
         assert!(!unwinding.contains("rydshift.mirror-aborting"));
         let aborting = manifest(&[PathBuf::from("lib.swift"), PathBuf::from("runtime.txt")]);
-        assert!(aborting.contains(".package(id: \"rydshift.mirror-aborting\", from: \"0.1.0\")"));
+        assert!(aborting.contains(&from("rydshift.mirror-aborting")));
         assert!(
             aborting.contains(
                 ".product(name: \"RydshiftMirror\", package: \"rydshift.mirror-aborting\")"

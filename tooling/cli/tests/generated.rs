@@ -97,6 +97,12 @@ fn generated_code_matches_its_snapshots() -> Result<(), String> {
             "${1}-[crate]",
         );
         settings.add_filter(r"\b([a-z0-9_]+_\d+_\d+_\d+)_[0-9a-f]{16}\b", "${1}_[crate]");
+        // The platforms crate's version is the release's, and no change of the code is a bump's.
+        settings.add_filter(r"\brydshift_\d+_\d+_\d+_", "rydshift_[version]_");
+        settings.add_filter(
+            r"\bdeps/rydshift-\d+\.\d+\.\d+-",
+            "deps/rydshift-[version]-",
+        );
         settings.add_filter(r#""[0-9a-f]{32}""#, r#""[identity]""#);
         for (name, file) in files(&kept(root, back_end))? {
             let code = std::fs::read_to_string(&file)

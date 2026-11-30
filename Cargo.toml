@@ -58,7 +58,7 @@ exclude = [
 ]
 
 [workspace.package]
-version = "0.1.0"
+version = "0.2.0"
 edition = "2024"
 license = "MIT"
 repository = "https://github.com/rymskip/rydshift"
@@ -69,8 +69,8 @@ categories = ["compilers", "development-tools"]
 # The published crates, each at the one version it is released with: a back end and the driver
 # must be built against one `rydshift_ir`.
 [workspace.dependencies]
-rydshift_ir = { path = "rydshift_ir", version = "=0.1.0" }
-rydshift_island = { path = "rydshift_island", version = "=0.1.0", default-features = false }
+rydshift_ir = { path = "rydshift_ir", version = "=0.2.0" }
+rydshift_island = { path = "rydshift_island", version = "=0.2.0", default-features = false }
 
 # What the compiler, its tooling and the platforms crate are held to. A fixture is a
 # program whose panics, indexing and unwrapping are what it tests, and the kernel and island

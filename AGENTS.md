@@ -97,6 +97,8 @@ pixi run test:deques-swift # the Swift runtime's deque layouts, against Rust's
 pixi run test:unit     # Rust unit tests, and the gates on the tree (500 lines, diagnostics, unwinding)
 pixi run test:snapshots # the generated code of each module that passed parity, against its snapshot
 pixi run test:generator # the bindings generators' rules
+pixi run check:publish # what is published, packed: the crates, the npm package and the JSR package
+pixi run bump <version> # the one version of everything published
 ./target/debug/test-runner --resume | [-v] [--no-run] [--jobs <count>] [--backend <name>] [--variant <plain|published|strategy>] [--failed | [--suite <package>] [MODULE | fail/<reject fixture> | project/<project> ...]]
 ```
 

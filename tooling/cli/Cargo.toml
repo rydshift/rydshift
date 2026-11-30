@@ -1,7 +1,7 @@
 [package]
 name = "cli"
-version = "0.1.0"
-edition = "2024"
+version.workspace = true
+edition.workspace = true
 publish = false
 description = "The conformance runner, verify, the fixture probe and the generators of rydshift"
 
@@ -47,6 +47,10 @@ rydshift_ir = { path = "../../rydshift_ir" }
 [[bin]]
 name = "fixture-probe"
 path = "src/fixture_probe.rs"
+
+[[bin]]
+name = "bump"
+path = "src/bump.rs"
 
 [[bin]]
 name = "generate-aborting"
