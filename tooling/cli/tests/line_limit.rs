@@ -1,11 +1,11 @@
-//! No source file is over 500 lines: a file that would pass it becomes a directory module
-//! with one concern per file.
+//! No source file or document is over 500 lines: a file that would pass it becomes a directory
+//! module with one concern per file, and a document a directory of them.
 
 use std::path::Path;
 use std::process::Command;
 
 const LIMIT: usize = 500;
-const SOURCES: [&str; 6] = ["rs", "ts", "js", "mjs", "svelte", "swift"];
+const SOURCES: [&str; 7] = ["rs", "ts", "js", "mjs", "svelte", "swift", "md"];
 /// A fixture is one program and stays one file.
 const FIXTURES: &str = "tooling/fixtures/";
 /// A class is not split: the iterator and the adapters that extend it.

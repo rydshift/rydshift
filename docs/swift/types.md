@@ -1,0 +1,99 @@
+# Types, references and slices
+
+## Structs and enums
+
+A struct is a Swift struct, and an enum a Swift enum whose variants' fields are reached through its
+accessors (`_Variant_field`, and `_variant` and `_discriminant` of a value, `items/adts.rs`).
+Resolved standard types keep every generic argument rustc supplied; a `Pin`, integer wrapper or
+`ManuallyDrop` without its value type is therefore an internal IR error.
+
+A type whose fields name projections of its parameters is generic at each (`_Projected<index>`,
+`items/projected.rs`), as a drop glue enum is, its `_drop` handed the glue of each; an impl of no
+trait extends the type, constrained by same-type requirements where it selects concrete arguments,
+and sees each projection as that parameter, equal to its witness's where a bound proves it, and a
+trait impl's witness is generic at each its bounds do not prove, and at its glue, which a proof
+reads from the type it proves the trait of. An impl of no trait extends its type.
+
+## References and places
+
+A shared reference is the value it refers to, and a `&mut` of a place the runtime's `MutRef`, which
+reads and writes the place through closures that capture its variable (`body/references.rs`).
+
+A `&mut T` parameter whose borrow ends with the call (`Lending::Passed`) is Swift's `inout T`: one
+decision per member (`items/inout.rs`'s `member_place`), a trait's requirement deciding for its
+default and every impl, so a protocol and its witnesses agree. A body that uses the parameter only
+as `*p`, or hands `&mut *p` straight to another `inout`, names the place itself (`body/lending.rs`);
+one that captures it in a closure or an async body, keeps it, or borrows a part of it out makes a
+`MutRef` over a copy, which a `defer` writes back as the function ends, unwinding included.
+
+A local `let r = &mut place` likewise names `place` directly while every use of `r` is through `*r`
+or forwarded immediately to another `inout`; storing, returning or otherwise using the reference
+keeps it a `MutRef`; a direct `let ref mut r = place` takes the same place-binding path as a
+destructuring pattern. Forwarding a local reference to a runtime object, including one whose
+reference layer is already erased in the expression type, hands the class reference itself as the
+`inout` place; this includes a trait-object iterator.
+
+`mem::swap`, `replace` and `take` hand such value places to the runtime as Swift `inout`. A slice
+hands its mutable view `inout`; a runtime object hands its class reference `inout`, so mutation
+still reaches the same object, and a body that names such a parameter through a reference names the
+object or the window itself, which is what a `&mut` of one is written as; and a type parameter,
+projection, function value or existential hands its Swift value `inout`. An `inout` function value
+is nonescaping, as Swift requires; an ordinary function parameter remains escaping because Rust may
+retain it. A user-trait impl takes the requirement's place type when both the requirement and
+implementation pass that parameter in place, so associated-type specialization cannot change the
+protocol signature.
+
+A caller hands an object or a view from a fresh variable, which nothing rebinds, and an impl of a
+trait of the standard library's takes one as it is, as the runtime's protocol does. A trait object's
+`&mut self` the call only passes is the place of the value its box or reference holds
+(`Receiver::Passed`). Where two arguments of one call are places of one root Swift checks
+dynamically, each after the first goes through a temporary written back in a `do { defer }`, so
+their accesses do not overlap. A box's `AsMut` and `BorrowMut` witnesses lend a `MutRef` over the
+value held by the box, both for a direct call and when generic code is handed the witness. A
+mutable-view witness that receives a runtime object is handed `MutRef.of(object)`, a place whose
+write is intentionally ignored, because mutation reaches the same object. An impl of a standard
+trait takes the object as it is, since its runtime protocol does. A non-settled place is first held
+in a mutable variable, since Swift only accepts a variable as an `inout` argument. A mutable runtime
+object erased behind `dyn Hasher` or `dyn io::Write` is viewed through a `MutRef`, as those object
+protocols require. `Box::write` consumes the uninitialized box representation and makes a box at the
+initialized output type; the array intrinsic feeding a vector keeps its array representation. Values
+stored by a box or vector retain an owning callable as their representation; only vector methods
+that invoke a callback adapt and clean it up.
+
+## Slices
+
+A shared borrow of a slice is a Swift `ArraySlice` of what it borrows, which counts from where it
+begins, so the runtime's `Slices` reads it by position and slices it at a range as Rust's `Index`
+checks one (`calls/indexing.rs`); a mutable one is the runtime's `MutSlice`, a window of the vector,
+the deque, the boxed slice, the array place or the slice it borrows, which it reads and writes in
+place (`slice/MutSlice.swift`, `body/references.rs`); its `Default` is an empty mutable slice, so
+`mem::take` rebinds the reference without changing what it viewed.
+
+A sort is handed the slice as the elements it views, sorted by the runtime's `Sorts` by the layout
+of what they are (`calls/sorts.rs`); a slice pattern tests its length and reads its elements by
+position, its rest a slice of the same kind (`patterns/slices.rs`). A mutable slice of a vector,
+array, or boxed slice keeps its owning storage in the runtime's `MutSlice`; writes through a boxed
+view are written back to the box (`body/references.rs`, `slice/MutSlice.swift`). A boxed array
+unsized to a boxed slice keeps the same elements in an `ArraySlice`, whose box glue drops every
+element in order. An array behind any other pointers and cells unsized to a slice keeps each: an
+`Rc` or a `Weak` its allocation's counts, a box moves, and a `Cell` or a `RefCell` of the slice is
+one whose elements and borrows are those of the cell of the array (`Cell.sliced`, `RefCell.sliced`,
+`body/coercions/slices.rs`). A `Mutex` or `RwLock` slice view likewise shares the array lock's
+monitor, holder and poison state. The remaining direct-slice borrow and non-vector, non-array
+mutable-slice branches cannot follow the resolver's accepted borrow and coercion forms and are
+internal diagnostics.
+
+A `&mut` of an object that can transfer its complete state is the object itself, as are a pin of
+one, a `Context`, and a `dyn Future`, which nothing is assigned to; other runtime objects, including
+cells, counted pointers, synchronization objects, atomics and futures, use a `MutRef`, so assignment
+replaces the place without changing aliases of its old state. A requirement of a runtime protocol
+takes such an object itself and hands the impl's `inout` method a variable of it
+(`items/standard.rs`). A `&mut` of a value that is not changed in place is formatted, compared and
+hashed by its value's impls, through the runtime's `MutRef`'s witnesses. A slice's `partition_point`
+uses Rust's exact binary-search probe sequence. Resolved slice `to_vec`, vector `Extend`, and vector
+`drain` calls retain their slice or vector receiver shape after autodereferencing; another receiver
+is an internal IR error. Text searches accept every sealed standard-library pattern shape, including
+character arrays and slices and shared or mutable borrows of predicates; text indexing lowers
+through the indexing path rather than its standard-call fallback. Every formatting impl of a mutable
+reference forwards through `MutRef` to the referred value, including integer radix and
+floating-point exponent formatting.

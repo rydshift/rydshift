@@ -1,0 +1,149 @@
+# Trait objects
+
+## Objects of the crate's traits
+
+A `dyn Trait` of the crate's is an existential of the `Object_<Trait>` protocol beside its witness
+protocol (`items/objects/`). `Dyn_<Trait>` contains witness-generic `Boxed`, `Placed` and `Lent`
+conformers, which hold the value and its drop glue and call the impl witness directly, without a
+closure per method; a boxed function pointer uses the same conformer. The object protocol refines
+each crate supertrait's object protocol, so Swift performs an upcast itself; its requirements
+include formatting and `Any` where those are direct or transitive supertraits. `Dyn_<Trait>` also
+declares a `Witness_<path>` of each crate supertrait, direct or transitive. Each conforms to the
+supertrait's protocol with the object as its `Value`, and calls the supertrait's methods on the
+object as the object protocol inherits them. Generic code bound by a supertrait is handed that
+witness (`items/objects/declaration/supertraits.rs`).
+
+## Objects of the standard library's traits
+
+An object of one of the standard library's traits is the runtime's (`DynDebug`, `DynDisplay`, the
+other six formatting objects, `DynError`, `DynHasher`, `DynAuto`, `items/objects/standard.rs`, a
+`dyn Any` the runtime's `DynAny`, which an `Any` supertrait is held as and downcasts by the identity
+of its type (rustc's `TypeId` hash, a caseless enum of the module per type, `witnesses/names.rs`;
+`&'static str`'s and `String`'s, the payloads the runtime makes, are handed the runtime in the
+program's standard-library table), `items/objects/any.rs`, each with the drop glue of a value it
+owns, and a `dyn Iterator` the runtime's `Iter` of its items, whether boxed, borrowed mutably or
+shared, or held by an `Rc` alone or in a `RefCell`, whose allocation and borrow flag remain shared).
+Calling `Any::type_id` on another standard trait object dispatches statically and identifies that
+object type rather than its concrete value. One held in the last field of a struct of the crate's,
+or a struct nested there, makes the struct again around it, behind a box, a reference or an `Rc`
+(`items/objects/levels.rs`, `fields.rs`, and `iterators.rs` for a `dyn Iterator`); behind a `&mut`
+the struct is a `MutRef` that makes it again each time it is read and writes its other fields back
+to the value it was made of. An operator's object (`dyn Neg<Output = i32>`) is a `DynAuto`, whose
+impl of its operator generic code is handed is the runtime's `HoldingObject` one at `DynAuto`, never
+called, as Rust applies no operator to an unsized value (`ops/HoldingOperators.swift`). `Any` of a
+`dyn Any` is the runtime's `DynAny.Vtable`, and of an object whose trait has `Any` as a supertrait
+its namespace's `AnyVtable`, each generic at the identity of the object's type, which the vtable
+proof carries last: `TypeId::of` of it gives that, and `type_id` of a value, which generic code asks
+of the witness (`AnyWitness.typeId(of:)`), the identity of the value the object was made of.
+
+## Receivers and associated types
+
+A `self: Box<Self>` method is handed the box it was made of. A pin is what it pins, so a method
+taking `Pin<&mut Self>`, `Pin<&Self>` or `Pin<Box<Self>>` is held as one taking the pointer it pins.
+A mutable projection of a `Pin<Box<T>>` is a `MutRef` over the box's value, so writes keep the box
+as their place.
+
+An object of a trait with associated types names each by the name the trait's protocol gives it,
+which the object's own witness declares; a type parameter of the trait is a primary associated type
+of the object protocol too, before them, so `dyn Convert<u64>` is `any
+Object_Convert<Swift.UInt64>`.
+
+A `self: Rc<Self>` or `self: Arc<Self>` method is a requirement generic at the object's `Rc`, which
+the call hands first and consumes, and of which the conformer hands the impl an `Rc` of the value
+sharing its counts (`Rc.handedOn`, `lang/Unsized.swift`).
+
+## Supertraits
+
+A concrete value converted to `Box<dyn Error>` carries the `Error` proof the standard conversion
+requires; text takes the standard library's dedicated error path. Calls of `Error::source` through
+`Box` and `Arc` use the held error's witness, including when a box holds a concrete error or an
+`Arc` holds an erased one.
+
+Upcasting a user trait object to its `Debug` or `Display` supertrait makes the corresponding runtime
+object from the vtable's formatting entry and retains the owned object's drop entry.
+
+An `Error` supertrait makes `Display` and `Debug` the object's own formatting, reached through the
+impl's `Error` witness, and adds `Error_source` to the object protocol; the object's namespace
+declares its `Error` witness, which generic code bound by `Error` and the object's own witness are
+handed, and an upcast to `dyn Error` makes the runtime's `DynError` of the object. Upcasting a `dyn
+Error` to either formatting supertrait does the same from the runtime error object's `Debug` or
+`Display` witness. An upcast held by an `Rc` makes the supertrait object through the same allocation
+and counts, retaining the source object's drop entry where the supertrait is a formatting object.
+
+An `Iterator` supertrait adds its fixed `Item` and borrowed and owning iterator views to the object
+protocol. Direct iterator calls and upcasts use those views and the impl's inherited iterator
+witness. The namespace of an object whose trait has `Iterator` as a supertrait, directly or through
+supertraits of the crate's, declares an `IteratorView` of it, and the runtime's `IteratingObject` of
+that view is the object's `Iterator`: generic code bound by `Iterator`, or by the trait, steps the
+value the object was made of in place through the view's held iterator, and takes it by value
+through the owning one (`declaration/iterator.rs`, `iter/IteratingObject.swift`). An `Item` the
+trait itself binds (`trait Stream: Iterator<Item = u32>`) is no generic of the object's witness,
+which names the bound type in its place.
+
+A supertrait of the standard library's the runtime has an object of (the formatting traits but
+`Display` and `Debug`, `PartialEq`, the views, `Deref`, `DerefMut`, `ToString`, `fmt::Write`,
+`io::Write`, `io::Read`, `io::BufRead`, `io::Seek` and `Hasher`) is a requirement of the object
+protocol that gives that runtime object of the value, made by the impl of the supertrait the value's
+impl stands on, and the namespace declares a `View_<Trait>_<Bound>` of it. The runtime's `Viewed…`
+witness of a view hands every call to the runtime object's impl, so a call through the object,
+formatting by the supertrait and generic code bound by it reach the value's own impl, and an upcast
+to the supertrait's object is that object (`items/objects/viewed.rs`, `lang/ObjectViews.swift`,
+`io/ObjectViewedWriters.swift`). A dereference's object names its `Target` as an `Iterator`'s names
+its `Item`. An object of `Termination` handed to generic code takes the runtime's never-called impl
+(`process/HoldingTermination.swift`), as Rust never reports an unsized value, and so does one of
+`IntoIterator` (`iter/HoldingIntoIterator.swift`), and one of `SliceIndex`, generic at what it
+indexes and reaches, each borrowed and lent, as generic code bound by it names them, as Rust indexes
+by no unsized index (`slice/HoldingSliceIndex.swift`).
+
+Each `HoldingObject` impl is generic at the object it is of (`lang/HoldingObject.swift`). A
+supertrait of those traits, or of the operators, is held (`Inherited::Held`,
+`items/objects/holding.rs`): the object's witness names that `HoldingObject` impl at the object as
+the supertrait's bound, generic code bound by the supertrait is handed it, each type the trait
+leaves open is the object's, and an upcast to the supertrait's object is a `DynAuto` that drops the
+value as the source object does. An `IntoIterator` supertrait's witness is generic at the impl of
+`Iterator` of what it makes (`ObjectHeldIterator_<Trait>_<Bound>`), which the vtable proof carries
+after those of its own trait's associated types.
+
+A `PartialOrd` supertrait's object compares for equality by the value's impl of the `PartialEq` it
+stands on, which no impl of the trait names: each conformer is generic at it (`ObjectImpliedEq_…`),
+and the object is made with the impl the object's proof carries. A `DoubleEndedIterator` or
+`ExactSizeIterator` supertrait is an iterator supertrait whose item its `Iterator` names: the
+conformer's iterator steps the value from the back, or asks its length, by those impls
+(`BorrowedBack`, `BorrowedExact`, `BorrowedBackExact`, which needs the conformer to say both stand
+on one `Iterator`), of the first trait with iterator supertraits the object's trait reaches
+(`iterator_source`, which both the conformer's iterator and that requirement follow), and generic
+code bound by them takes the runtime's `BackIteratingObject` and `ExactIteratingObject` of the
+iterator view. An object of the standard library's, or one a trait of the crate's views the value
+as, is the object of a supertrait of its trait by its runtime type's own upcast (`upcastRead`,
+`upcastDeref`, `upcastBorrow`, `upcastPartialEq`, `upcastIndex`, `lang/StandardUpcasts.swift`). A
+`dyn BuildHasher` is the runtime's `DynBuildHasher` of the hasher it makes, whose impl is generic at
+that hasher's impl, which the vtable proof carries.
+
+A supertrait of the function traits is the function the value is, the `Owning` a `dyn Fn…` is, which
+each conformer keeps from where the object is made (handed the vtable shim's locations where it
+tracks its caller) and the object protocol gives (`items/objects/callables.rs`): a call of the
+object, its upcast to the function's object, which the driver makes a `TraitObjectUpcast`, and a
+borrow of it handed where generic code takes a function are that `Owning`.
+
+## The object's witness
+
+The object's witness is generic at the impl of each bound its trait declares on an associated type
+(`ObjectAssociatedBound<index>_<position>`, `shape/bounds.rs`), which the vtable proof carries in
+the order the trait declares them, at the types the object fixes; the witness of a supertrait whose
+associated types are bound is not declared, as only an object of that trait is handed what it is
+generic at. Associated types fixed by the object are primary associated types of its protocol,
+including the fixed type parameters and associated types of a user supertrait; one declared with
+`where Self: Sized` is absent from the object as Rust requires, and its `Witness` is the impl
+generic code is handed. A method requiring `Self: Sized` is absent from the object's vtable, while
+its full trait witness supplies an unreachable implementation so generic code using the object-safe
+part of the bound can still accept the object.
+
+An `Rc`, a `Weak`, a `Ref` or a `RefMut` of one, or of a `Cell`, a `RefCell`, a `Mutex` or an
+`RwLock` of one, and a box of such a cell or lock (`Rc<dyn T>`, `Box<Mutex<dyn T>>`), is the
+runtime's `unsized`, which shares the counts of the allocation it was made of and the borrows of its
+cell or the state and poison flag of its lock (`lang/Unsized.swift`); a `ManuallyDrop` is the value
+it holds, made an object that drops nothing. A handed `PartialEq` witness also says whether `Eq`
+holds, preserving `Rc`'s identity specialization. A `Debug` witness similarly preserves a generic
+iterator's trusted random-access specialization. A borrowed callable keeps its pointee's callable
+signature when adapted for a library call. A callable represented by the runtime's owning object
+supplies its drop glue when a generic value holds it.

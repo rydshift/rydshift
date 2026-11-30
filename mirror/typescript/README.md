@@ -14,4 +14,4 @@ npm install @rydshift/mirror
 - `@rydshift/mirror/held` keeps the messages that reach a worker before its program listens.
 
 How it is laid out is in
-[docs/typescript.md](https://github.com/rymskip/rydshift/blob/nightly/docs/typescript.md).
+[docs/typescript](https://github.com/rymskip/rydshift/blob/nightly/docs/typescript/runtime.md).

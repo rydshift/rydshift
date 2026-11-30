@@ -13,7 +13,7 @@ the generated code calls the back end's runtime library. Anything that cannot be
 translated exactly is an error at its span, never an approximation.
 
 The design and the translation decisions are in
-[docs/whitepaper.md](docs/whitepaper.md).
+[docs/whitepaper](docs/whitepaper/README.md).
 
 > **Status: experimental.** Every construct the test suite covers matches native
 > Rust output byte for byte, and anything the compiler cannot translate exactly is
@@ -133,8 +133,8 @@ generic code receives as dictionaries.
 | Islands | WebAssembly, `wasm64-wasip1` | native static libraries the program links |
 | Platform | `rydshift::web`, the browser's API from its WebIDL | `rydshift::apple`: Foundation, AppKit, UIKit and SwiftUI on macOS, iOS and Mac Catalyst |
 
-How each lowers Rust is in [docs/typescript.md](docs/typescript.md) and
-[docs/swift.md](docs/swift.md); their runtimes in the same and
+How each lowers Rust is in [docs/typescript](docs/typescript/README.md) and
+[docs/swift](docs/swift/README.md); their runtimes in the same and
 [docs/swift-runtime.md](docs/swift-runtime.md); the platforms in
 [docs/platforms.md](docs/platforms.md) and [docs/apple.md](docs/apple.md).
 

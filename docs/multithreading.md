@@ -18,7 +18,7 @@ with messages both ways through a codec, as explicit as a worker is in JavaScrip
 
 ## WebAssembly with threads
 
-Threads are islands (`whitepaper.md` §5.16). Anything of `std::thread` but a thread's own
+Threads are islands (`whitepaper/catalog-library.md` §5.16). Anything of `std::thread` but a thread's own
 statics, `yield_now` and `panicking`, and anything of the channels of `std::sync::mpsc`,
 `Condvar` and `Barrier`, which only block on one thread, is a need of its own, so a function that spawns, joins,
 sleeps or asks which thread it is on is set aside, as is a type that holds a `JoinHandle`. An

@@ -1,0 +1,136 @@
+# What the back end generates
+
+## The plugin
+
+The TypeScript back end, and its plugin, `rydshift-typescript` (`main.rs`). The only code that
+touches oxc or knows what `@rydshift/mirror` exports (`runtime/`). `island/wasm.rs` reads what a
+built WebAssembly island declares, and `island/check.rs` checks it. `calls/` generates std calls by
+family, `drops/` drop glue and live flags, `js/` the oxc AST builders, `host/` the platform's
+operations and the conversions around them (`callback.rs`: a closure the platform calls).
+`conformance/` answers the conformance runner (`rydshift-typescript conformance <command>`): how its
+output is laid out and named, which strategies a suite is built with again, the runtime's build, the
+type-check, a run of an entry under Deno through `conformance/driver.ts`, and whether a build with
+islands generated the same files.
+
+## Temporaries and drops
+
+Temporary holders are attached to rustc's temporary scopes, block remainders, or the body that owns
+an otherwise outermost holder. Their generated `try`/`finally` blocks drop in reverse construction
+order. An earlier call operand that must wait while a later operand constructs a longer-lived
+temporary is dropped first if that later operand unwinds, before the temporary's own scope drops it.
+Standard-library operations that can discard an owned value are handed its generated glue; a
+replacement holds the new value once the old value's destructor has run, or panicked.
+
+A closure that owns a value with a destructor, handed by value to a standard function that keeps no
+hold of it (it is in neither the output nor another argument, nor handed to a thread or the panic
+hook), is dropped once the call returns or as it panics (`format/released.rs`); a function that
+calls it once by value drops it as that call ends in the runtime, as `cmp::max_by` and
+`Ordering::then_with` do.
+
+## Records
+
+The standard `Deref` and `DerefMut` records for a mutable reference preserve its reference object
+when the pointee is value-like: `Deref` reads it, while `DerefMut` lends it. For an object pointee,
+both use the object directly (`calls/places.rs`). A callable type parameter is value-like here:
+`&mut F` remains a reference object so assigning through it replaces the callable in its Rust place,
+and calling through it reads the current callable from that object.
+
+Standard `Index` and `IndexMut` records similarly preserve mutable range views for sequences and
+UTF-8 text, including writes through a generic `&mut str` range and in-place ASCII case conversion.
+A `String` held as an object lends that range through a text reference which replaces the object's
+fields in place. Map records carry the selected borrowed-key hashing, equality, and ordering
+records.
+
+A `SliceIndex` record, built where the index's type is known, has `get`, `getMut`, `index` and
+`indexMut` members, each of which makes the call that index would make if written out. Generic code
+indexes a slice, a vector or text by a type parameter through that record: `get` and `get_mut`,
+`Index` and `IndexMut`, and the `Index` records it hands on (`calls/records/slice_index.rs`). When
+string capacities are observable, a tree range borrowed as `str` converts both bounds to the stored
+`RustString` form and compares them with the stored key's records.
+
+`Option::as_deref` dispatches custom and generic payloads through their selected `Deref` record.
+Standard erased wrappers, including `Pin` and `ManuallyDrop`, keep the represented value, while a
+non-text `Cow` maps its present variant through `Cow.deref`; an `Rc` or an `Arc` maps to the value
+it shares, and an option of a reference to a pointer to that pointer.
+
+A call of a function of the crate writes out its type arguments, those of the associated types the
+callee declares a type parameter for among them, each as the call's argument and result types show
+it (`expressions/calls/type_arguments.rs`); a call that cannot show one leaves them all to
+inference. An impl's record resolves what the impls of its trait's bounds fix their associated types
+at from their proofs, and the standard records of `Deref`, `Index` and `BuildHasherDefault` carry
+the glue of the associated type they fix. A record's member of a bound of an associated type generic
+over parameters of its own, that declares bounds of them, is a function of their records, which a
+use hands from its proof (`calls/records/own.rs`). Slice joining and concatenation similarly
+dispatch generic parts through their selected `Borrow<str>` or `Borrow<[T]>` record before calling
+the text or vector runtime operation. `AsRef<[T]>` of a vector's `IntoIter` and `Drain` and of a
+slice's `Iter` and `IterMut`, each an `ArrayIter`, is the elements it has left (`iter/viewed.ts`).
+The impl of every type by its `Into`, `TryFrom` and the `TryInto` that stands on it, is `Ok` of that
+`into`, as a record and as a direct call of a value no cast converts
+(`calls/records/conversions.rs`). Joining slices distinguishes a single-element separator from a
+slice separator, whose elements are cloned into the result in order. `ControlFlow` uses the runtime
+`Result` shape, with `Continue` as success and `Break` as failure, including its variant-specific
+drop behavior and `?` branching.
+
+Borrowed hash and tree set operators dispatch through their standard trait records and return owned
+sets, matching the corresponding lazy set operation followed by cloning and collection.
+
+The records of `Pin` clone and format its pointer, while comparison and hashing use that pointer's
+selected `Deref` record, and its default is the pointer's. Array default records carry the fixed
+length and drop partially made values if an element's default throws; `[T; 0]` and a box of a `str`
+or a slice, whose impls ask no default of what they hold, are empty. A mutable slice or string
+likewise defaults to its empty view. Slice iterators, mutable slice iterators, vector owning
+iterators and `Empty` use one record that makes an empty `ArrayIter`.
+
+A record of `Extend` hands the collection the iterator its bound makes; `()`'s takes each item by a
+`for_each` and keeps none. Its `extendReserve` is the collection's own where Rust's writes one (a
+vector's, a deque's and a heap's `reserve`, the hash tables' half of it once they hold entries, a
+string's of characters), and the runtime's `extendOne` and `extendReserve` (`iter/extended.ts`) call
+the record's or Rust's defaults: `extend` of the one item, and nothing. A call of either, on any
+type, is a call of its impl's record. Text records accept boxed and borrowed-or-owned text, and
+extend the string's place as it grows; tuple records are Rust's `default_extend`: each field
+reserves for the hint, then a `for_each` hands each field its part by its `extend_one`, a panic
+dropping the parts after it. An `extend` of a standard collection by references to what it holds
+wraps the iterator in the adapter Rust's impl steps it through (`referenced_items`), cloning by the
+`Clone` the driver nests in the impl's proof. Formatting arguments and panic locations expose their
+standard copy, clone and formatting records; a waker its clone, which shares its data, and its
+`Debug`, which writes the addresses of its data and vtable as `fmt::Pointer` does (`fmt/pointer.ts`,
+`lang/address.ts`), and a context its `Debug`.
+
+## Places
+
+Generated drop glue for an ADT reads stored generic layouts and bound records through distinct
+symbols. It takes const arguments as values alongside the value being dropped and hands them to the
+`Drop` impl before bound records and type-parameter glue, so two instantiations such as `Buffer<3>`
+and `Buffer<64>` run their destructor with distinct constants.
+
+`Pin<Box<T>>` is held as the boxed value. Its mutable projection is emitted as a reference with a
+getter and setter for a value-like pointee, so assigning through `Pin::as_mut` writes the original
+local; an object pointee, including a trait object, is projected directly in place. An escaping
+mutable reference is either a `Ref<T>` place or an object kept in place. Generic `mem::replace` and
+`mem::swap` distinguish those at runtime; object replacement transfers own property descriptors to a
+fresh old value and installs the replacement's descriptors on the stable object, so erased
+iterators, futures, formatters, builders, guards and task objects need no type-specific downcast. An
+object returned through a generic mutable reference remains that object when handed to these
+operations, including an object such as `PeekMut` that also acts as a reference to what it guards.
+An associated type fixed to a slice is resolved before that representation choice, so its mutable
+reference is an array-or-slice view instead of a reference to an owned array.
+
+## Patterns and callables
+
+Web bindings represent a Rust `char` as a JavaScript string and validate that a platform result
+contains exactly one Unicode scalar. `std::hint::spin_loop` emits no JavaScript operation, matching
+the hint's lack of semantic effect while leaving scheduling to the JavaScript host. Patterns of
+tagged standard enums, including both variants of `TryLockError`, compare the runtime object's `tag`
+and read its numeric payload where the variant holds one. A mutable reference to a function value
+uses the runtime reference object, so replacing a function pointer writes the caller's place.
+Function-pointer equality and `ptr::fn_addr_eq` compare the stable synthetic addresses used by
+pointer-to-integer casts, and so does generic code's `PartialEq` of one (`Mem.FunctionPartialEq`).
+Shared function references remain the function value itself. When a callable reference is handed
+through another callable bound, the call reads the referenced function and instantiates the
+receiving bound with that function's signature, while keeping the original place borrowed rather
+than transferring its drop glue.
+
+Pattern bindings whose declared type is a mutable reference keep a writable reference to the matched
+place, including whole `ref mut` bindings represented by a shared pattern read. Callable types
+accept the optional caller locations that calls through `Fn` traits may append; closures without
+`#[track_caller]` ignore them as JavaScript ignores extra arguments.
