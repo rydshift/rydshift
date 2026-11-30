@@ -32,7 +32,7 @@ verify = "cargo run --quiet -p cli --bin verify --"
 "generate:browser" = "deno run -A tooling/browser/generate.ts"
 "generate:apple" = "deno run -A tooling/apple/generate.ts"
 "generate:erased-iterators" = "cargo run --quiet -p cli --bin erased-iterators -- $PIXI_PROJECT_ROOT"
-"generate:aborting" = "swift run --package-path tooling/aborting --scratch-path target/swift/aborting -c release Aborting $PIXI_PROJECT_ROOT && cargo run --quiet -p cli --bin aborting-sources -- $PIXI_PROJECT_ROOT"
+"generate:aborting" = "cargo run --quiet -p cli --bin generate-aborting -- $PIXI_PROJECT_ROOT"
 # The Apple testground: each app's crate translated and its Xcode project generated, then the app
 # driven through its interface by XCUITest: the AppKit app on the Mac, the UIKit app on the iOS
 # Simulator and Mac Catalyst.

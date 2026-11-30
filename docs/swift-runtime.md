@@ -305,6 +305,7 @@ path in what no longer throws is forced, which only `Future.poll` is, as a poll 
 `try` or a `throw` in an `#if` clause neither platform compiles is refused. The tests are the
 runtime's but each that observes a panic, by catching one, expecting a throw or an exit, or
 panicking on purpose, itself or through what it names (`pixi run test:mirror-swift-aborting`).
-The sources are checked in; `sources.hash` records the code, comments and blank lines aside,
-they were written from (`tooling/cli/src/swift_source.rs`), and `tooling/cli/tests/aborting.rs`
-fails where it is stale.
+The sources are checked in. The runtime and its tests are each written on their own, and only
+where stale: `runtime.hash` and `tests.hash` record the code, comments and blank lines aside, of
+what each was written from and of what was written (`tooling/cli/src/swift_source.rs`), and
+`tooling/cli/tests/aborting.rs` fails where either is stale.

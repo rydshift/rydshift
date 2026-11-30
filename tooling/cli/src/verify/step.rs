@@ -140,7 +140,8 @@ impl Step {
                 Fixes::Check => passes(command("cargo", &["fmt", "--all", "--", "--check"])),
             },
             // The aborting runtime is written from the runtime, as the formatted code from
-            // the code: a run that may change the tree writes it, and the unit step checks it.
+            // the code: a run that may change the tree writes what of it is stale, and the unit
+            // step checks it.
             Step::Build => {
                 passes(pixi("build"))
                     && passes(pixi("build:mirror"))

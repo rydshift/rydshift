@@ -1,40 +1,87 @@
-//! What of Swift source a generated runtime is written from: its code without its comments,
-//! blank lines or the spaces that end a line, and the hash of it that says whether what was
-//! generated from it is current. A comment edit changes nothing generated code does, so it never
-//! makes it stale. The generator's side records the hash and the gate checks it, both through
-//! this module.
+//! What the aborting runtime is written from, and whether it is current: the code of Swift source
+//! without its comments, blank lines or the spaces that end a line, and the hash of it. A comment
+//! edit changes nothing generated code does, so it never makes it stale. The generator's side
+//! records the hash and the gate checks it, both through this module.
 
-use std::path::Path;
+use std::io::ErrorKind;
+use std::path::{Path, PathBuf};
 
-/// The modules and tests of `mirror/swift` the aborting runtime is written from, and the
-/// rewriter's own sources, which decide what it writes.
-pub const INPUTS: [&str; 4] = [
-    "mirror/swift/Sources/RydshiftMirror",
-    "mirror/swift/Sources/RydshiftApple",
-    "mirror/swift/Tests/RydshiftMirrorTests",
-    "tooling/aborting/Sources",
-];
+/// What the generator writes on its own, as the tests are no part of what a program links.
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub enum Part {
+    /// The modules a program links.
+    Runtime,
+    /// The runtime's tests, as the aborting runtime runs them.
+    Tests,
+}
 
-/// Where the hash of the inputs the aborting runtime was written from is kept.
-pub const RECORD: &str = "mirror/swift-aborting/sources.hash";
+impl Part {
+    /// Every part, in the order they are written: the tests are settled against the runtime.
+    pub const ALL: [Part; 2] = [Part::Runtime, Part::Tests];
 
-/// The hash of every Swift file under each of `INPUTS` below `root`, by its path and its code.
-pub fn inputs_hash(root: &Path) -> Result<String, String> {
-    let mut hash = Fnv::new();
-    for input in INPUTS {
-        let directory = root.join(input);
-        let mut files = Vec::new();
-        swift_files(&directory, &directory, &mut files)?;
-        files.sort();
-        for file in files {
-            let text = std::fs::read_to_string(directory.join(&file))
-                .map_err(|error| format!("cannot read {input}/{file}: {error}"))?;
-            hash.write(input.as_bytes());
-            hash.write(file.as_bytes());
-            hash.write(normalized(&text).as_bytes());
+    /// The name the rewriter takes it by.
+    pub const fn name(self) -> &'static str {
+        match self {
+            Part::Runtime => "runtime",
+            Part::Tests => "tests",
         }
     }
-    Ok(format!("{:016x}\n", hash.0))
+
+    /// The directories it is written from, the rewriter's own sources among them, and those it
+    /// is written to: what a run stopped partway left, or a hand changed, is not current.
+    const fn directories(self) -> &'static [&'static str] {
+        match self {
+            Part::Runtime => &[
+                "tooling/aborting/Sources",
+                "mirror/swift/Sources/RydshiftMirror",
+                "mirror/swift/Sources/RydshiftApple",
+                "mirror/swift-aborting/Sources/RydshiftMirror",
+                "mirror/swift-aborting/Sources/RydshiftApple",
+            ],
+            Part::Tests => &[
+                "tooling/aborting/Sources",
+                "mirror/swift-aborting/Sources/RydshiftMirror",
+                "mirror/swift/Tests/RydshiftMirrorTests",
+                "mirror/swift-aborting/Tests/RydshiftMirrorTests",
+            ],
+        }
+    }
+
+    /// Where the hash of it, as it was last written, is kept.
+    pub fn record(self, root: &Path) -> PathBuf {
+        root.join(format!("mirror/swift-aborting/{}.hash", self.name()))
+    }
+
+    /// Whether it is as it was last written, from what it was written from.
+    pub fn is_current(self, root: &Path) -> Result<bool, String> {
+        let record = self.record(root);
+        match std::fs::read_to_string(&record) {
+            Ok(recorded) => Ok(recorded == self.hash(root)?),
+            Err(error) if error.kind() == ErrorKind::NotFound => Ok(false),
+            Err(error) => Err(format!("cannot read {}: {error}", record.display())),
+        }
+    }
+
+    /// The hash of every Swift file of its directories below `root`, by its path and its code.
+    pub fn hash(self, root: &Path) -> Result<String, String> {
+        let mut hash = Fnv::new();
+        for name in self.directories() {
+            let directory = root.join(name);
+            let mut files = Vec::new();
+            if directory.exists() {
+                swift_files(&directory, &directory, &mut files)?;
+            }
+            files.sort();
+            for file in files {
+                let text = std::fs::read_to_string(directory.join(&file))
+                    .map_err(|error| format!("cannot read {name}/{file}: {error}"))?;
+                hash.write(name.as_bytes());
+                hash.write(file.as_bytes());
+                hash.write(normalized(&text).as_bytes());
+            }
+        }
+        Ok(format!("{:016x}\n", hash.0))
+    }
 }
 
 /// The Swift files under `directory`, as paths relative to `base`.

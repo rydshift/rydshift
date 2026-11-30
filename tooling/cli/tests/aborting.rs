@@ -6,16 +6,44 @@ use std::path::Path;
 #[path = "../src/swift_source.rs"]
 mod swift_source;
 
+use swift_source::Part;
+
 #[test]
 fn the_aborting_runtime_is_written_from_the_runtime_as_it_is() {
     let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
-    let recorded = std::fs::read_to_string(root.join(swift_source::RECORD))
-        .expect("the aborting runtime records what it was written from");
-    let current = swift_source::inputs_hash(&root).expect("the runtime's sources are read");
-    assert_eq!(
-        recorded, current,
-        "the aborting runtime is stale: run `pixi run generate:aborting`"
+    let stale: Vec<&str> = Part::ALL
+        .into_iter()
+        .filter(|part| !part.is_current(&root).expect("the sources are read"))
+        .map(Part::name)
+        .collect();
+    assert!(
+        stale.is_empty(),
+        "stale in the aborting runtime, which `pixi run generate:aborting` writes: {}",
+        stale.join(", ")
     );
+}
+
+/// A test edit leaves the runtime current, and a runtime edit leaves neither.
+#[test]
+fn an_edit_makes_stale_what_is_written_from_it() {
+    let scratch = Path::new(env!("CARGO_TARGET_TMPDIR")).join("aborting");
+    let source = scratch.join("mirror/swift/Sources/RydshiftMirror");
+    let written = scratch.join("mirror/swift-aborting/Sources/RydshiftMirror");
+    let tests = scratch.join("mirror/swift/Tests/RydshiftMirrorTests");
+    for directory in [&source, &written, &tests] {
+        std::fs::create_dir_all(directory).expect("a directory is made");
+        std::fs::write(directory.join("Code.swift"), "let a = 1\n").expect("a file is written");
+    }
+    let hashes = || Part::ALL.map(|part| part.hash(&scratch).expect("the sources are read"));
+    let [runtime, test] = hashes();
+    std::fs::write(tests.join("Code.swift"), "let a = 2\n").expect("a test is edited");
+    let [runtime_after, test_after] = hashes();
+    assert_eq!(runtime, runtime_after);
+    assert_ne!(test, test_after);
+    std::fs::write(written.join("Code.swift"), "let a = 3\n").expect("the runtime is edited");
+    let [runtime_last, test_last] = hashes();
+    assert_ne!(runtime_after, runtime_last);
+    assert_ne!(test_after, test_last);
 }
 
 #[test]
