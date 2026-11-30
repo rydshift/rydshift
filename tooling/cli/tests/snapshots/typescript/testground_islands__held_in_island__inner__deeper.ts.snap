@@ -16,7 +16,7 @@ export function area(self: Meter): number {
 			return { reading: Island.i64.decode(reader) };
 		}
 	}).encode(call, self);
-	const answer = Island.send(island, "rydshift:lib:testground_islands:island:298", call);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:380", call);
 	const value2 = Island.f64.decode(answer);
 	Island.finish(answer);
 	return value2;

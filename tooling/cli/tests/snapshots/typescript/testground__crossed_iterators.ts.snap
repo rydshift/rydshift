@@ -1,5 +1,5 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
 import { I32, U8, Usize, IntegerCrossing, Bool, Str, RustString, Fmt, Formatter, Closure, print, Island, Vec, some, ok, err, unwrapSome, unwinding, Option, Result, Tuple, Range, deref, TypeId, Discriminant, Iter, IterDebug, Layouts, Location } from "@rydshift/mirror";
@@ -155,7 +155,7 @@ function dropGlue9<F>(value: Option<F>, drop0?: (value: F) => void): void {
 export function offset(base: number, by: number): {
 	"call"(caller0?: Location, traitCaller?: Location): number;
 }["call"] {
-	return closureOf$[crate]_71867(base, by);
+	return closureOf$[crate]_71878(base, by);
 }
 type Named<F> = {
 	0: string;
@@ -4848,16 +4848,16 @@ export function impl5<F extends {
 	};
 	return record6;
 }
-const closureOf$[crate]_71867 = (base2: number, by2: number): {
+const closureOf$[crate]_71878 = (base2: number, by2: number): {
 	"call"(caller0?: Location, traitCaller?: Location): number;
 }["call"] => {
 	const base3: number = base2;
 	const by3: number = by2;
-	return Island.closureMade("[crate]:71867", [base2, by2], (): number => {
+	return Island.closureMade("[crate]:71878", [base2, by2], (): number => {
 		return I32.add(base3, by3, panicSite0);
 	});
 };
-Island.registerClosure("[crate]:71867", Island.of<[number, number]>({
+Island.registerClosure("[crate]:71878", Island.of<[number, number]>({
 	encode: (writer, value) => {
 		Island.i32.encode(writer, value[0]);
 		Island.i32.encode(writer, value[1]);
@@ -4865,4 +4865,4 @@ Island.registerClosure("[crate]:71867", Island.of<[number, number]>({
 	decode: (reader) => {
 		return [Island.i32.decode(reader), Island.i32.decode(reader)];
 	}
-}), closureOf$[crate]_71867);
+}), closureOf$[crate]_71878);

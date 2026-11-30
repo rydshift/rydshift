@@ -1,10 +1,10 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import RydshiftMirror
 import Foundation
 import RydshiftApple
-import rydshift_0_1_0
+import rydshift_0_1_0_[crate]
 
 extension crate {
     public enum cases {
@@ -22,15 +22,17 @@ extension crate {
                 do {
                     var value_3: RydshiftMirror.Arguments
                     let value_4 = locale
-                    let args: (rydshift_0_1_0.crate.apple.foundation.LocaleWeekday, RydshiftMirror.Str) = (RydshiftApple.Bridge.cased(value_4.firstDayOfWeek, [Foundation.Locale.Weekday.sunday, Foundation.Locale.Weekday.monday, Foundation.Locale.Weekday.tuesday, Foundation.Locale.Weekday.wednesday, Foundation.Locale.Weekday.thursday, Foundation.Locale.Weekday.friday, Foundation.Locale.Weekday.saturday], [rydshift_0_1_0.crate.apple.foundation.LocaleWeekday.Sunday, rydshift_0_1_0.crate.apple.foundation.LocaleWeekday.Monday, rydshift_0_1_0.crate.apple.foundation.LocaleWeekday.Tuesday, rydshift_0_1_0.crate.apple.foundation.LocaleWeekday.Wednesday, rydshift_0_1_0.crate.apple.foundation.LocaleWeekday.Thursday, rydshift_0_1_0.crate.apple.foundation.LocaleWeekday.Friday, rydshift_0_1_0.crate.apple.foundation.LocaleWeekday.Saturday], of: "Foundation.Locale.Weekday"), identifier)
+                    let args: (rydshift_0_1_0_[crate].crate.apple.foundation.LocaleWeekday, RydshiftMirror.Str) = (RydshiftApple.Bridge.cased(value_4.firstDayOfWeek, [Foundation.Locale.Weekday.sunday, Foundation.Locale.Weekday.monday, Foundation.Locale.Weekday.tuesday, Foundation.Locale.Weekday.wednesday, Foundation.Locale.Weekday.thursday, Foundation.Locale.Weekday.friday, Foundation.Locale.Weekday.saturday], [rydshift_0_1_0_[crate].crate.apple.foundation.LocaleWeekday.Sunday, rydshift_0_1_0_[crate].crate.apple.foundation.LocaleWeekday.Monday, rydshift_0_1_0_[crate].crate.apple.foundation.LocaleWeekday.Tuesday, rydshift_0_1_0_[crate].crate.apple.foundation.LocaleWeekday.Wednesday, rydshift_0_1_0_[crate].crate.apple.foundation.LocaleWeekday.Thursday, rydshift_0_1_0_[crate].crate.apple.foundation.LocaleWeekday.Friday, rydshift_0_1_0_[crate].crate.apple.foundation.LocaleWeekday.Saturday], of: "Foundation.Locale.Weekday"), identifier)
                     let value_5: RydshiftMirror.Str = args.1
-                    let value_7 = RydshiftMirror.Argument({ (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    let called_closure_0: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                         return try RydshiftMirror.Str.Display.fmt(value_5, formatter)
-                    })
-                    let value_6: rydshift_0_1_0.crate.apple.foundation.LocaleWeekday = args.0
-                    let args_1: Swift.Array<RydshiftMirror.Argument> = [value_7, RydshiftMirror.Argument({ (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
-                        return try rydshift_0_1_0.crate.apple.foundation.impl297.fmt(value_6, formatter_1)
-                    })]
+                    }
+                    let value_7: RydshiftMirror.Argument = RydshiftMirror.Argument(called_closure_0)
+                    let value_6: rydshift_0_1_0_[crate].crate.apple.foundation.LocaleWeekday = args.0
+                    let called_closure_1: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                        return try rydshift_0_1_0_[crate].crate.apple.foundation.impl297.fmt(value_6, formatter_1)
+                    }
+                    let args_1: Swift.Array<RydshiftMirror.Argument> = [value_7, RydshiftMirror.Argument(called_closure_1)]
                     value_3 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
                     try RydshiftMirror.Io.print(value_3)
                 }
@@ -48,13 +50,15 @@ extension crate {
                     let value_14 = url
                     let args_2: (Swift.Bool, crate.bound.UrlDirectoryHint) = (value_14.hasDirectoryPath, hint)
                     let value_15: crate.bound.UrlDirectoryHint = args_2.1
-                    let value_17 = RydshiftMirror.Argument({ (formatter_2: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    let called_closure_2: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_2: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                         return try crate.bound.impl45.fmt(value_15, formatter_2)
-                    })
+                    }
+                    let value_17: RydshiftMirror.Argument = RydshiftMirror.Argument(called_closure_2)
                     let value_16: Swift.Bool = args_2.0
-                    let args_3: Swift.Array<RydshiftMirror.Argument> = [value_17, RydshiftMirror.Argument({ (formatter_3: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    let called_closure_3: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_3: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                         return try RydshiftMirror.Boolean.Display.fmt(value_16, formatter_3)
-                    })]
+                    }
+                    let args_3: Swift.Array<RydshiftMirror.Argument> = [value_17, RydshiftMirror.Argument(called_closure_3)]
                     value_13 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_3)
                     try RydshiftMirror.Io.print(value_13)
                 }

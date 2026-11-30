@@ -1,5 +1,5 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "../testground.std-locations.ts";
 import { I32, U8, IntegerCrossing, Fmt, Dyn, print, Island, Vec, some, unwinding, Option, Tuple, deref, Discriminant, Iter, Location } from "@rydshift/mirror";
@@ -442,7 +442,7 @@ function loud(value: number, nested: Option<number>): {
 	{
 		let unwound = false;
 		try {
-			return closureOf$[crate]_73614(nested, held[0]);
+			return closureOf$[crate]_73625(nested, held[0]);
 		} catch (thrown) {
 			unwound = true;
 			unwinding(thrown, () => {
@@ -616,12 +616,12 @@ export function impl3<F extends {
 	} };
 	return record3;
 }
-const closureOf$[crate]_73614 = (nested2: Option<number>, held2: number): {
+const closureOf$[crate]_73625 = (nested2: Option<number>, held2: number): {
 	"call"(caller0?: Location, traitCaller?: Location): number;
 }["call"] => {
 	const nested3: Option<number> = nested2;
 	const held3: number = held2;
-	return Island.closureMade("[crate]:73614", [nested2, held2], (): number => {
+	return Island.closureMade("[crate]:73625", [nested2, held2], (): number => {
 		let base!: number;
 		if (true && nested3 !== null && (base = nested3, true)) {
 			let called!: number;
@@ -721,7 +721,7 @@ const closureOf$[crate]_73614 = (nested2: Option<number>, held2: number): {
 		return held3;
 	});
 };
-Island.registerClosure("[crate]:73614", Island.of<[Option<number>, number]>({
+Island.registerClosure("[crate]:73625", Island.of<[Option<number>, number]>({
 	encode: (writer, value2) => {
 		Island.option(Island.i32).encode(writer, value2[0]);
 		Island.i32.encode(writer, value2[1]);
@@ -729,4 +729,4 @@ Island.registerClosure("[crate]:73614", Island.of<[Option<number>, number]>({
 	decode: (reader) => {
 		return [Island.option(Island.i32).decode(reader), Island.i32.decode(reader)];
 	}
-}), closureOf$[crate]_73614);
+}), closureOf$[crate]_73625);

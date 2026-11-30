@@ -1,12 +1,12 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./testground_islands.std-locations.ts";
 import { U8, U16, U32, U64, IntegerCrossing, F32, F64, Atomic, AtomicOrdering, Str, Fmt, Closure, format, print, Island, Vec, unwinding, Option, Tuple, Range, Discriminant, Iter, Location } from "@rydshift/mirror";
 import { Kernels } from "@rydshift/mirror/kernels";
 import type { Arguments, Argument, Formatter, SliceMut, AtomicType, ArrayIter, MapIter, StepByIter, Remade } from "@rydshift/mirror";
-import { tally, checksum, update, label } from "./deps/fixtures_islands_dependency-0.1.0-[crate]/index.ts";
 import { IslandValue } from "./deps/fixtures_islands_handle_dependency-0.1.0-[crate]/index.ts";
+import { tally, checksum, update, label } from "./deps/fixtures_islands_dependency-0.1.0-[crate]/index.ts";
 import type { Parcel } from "./deps/fixtures_islands_dependency-0.1.0-[crate]/index.ts";
 import { island } from "./testground_islands.island.ts";
 const panicSite0 = Location.at("tooling/testground/islands/src/island_crates.rs", 112, 10);

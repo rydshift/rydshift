@@ -514,7 +514,7 @@ export function main(): undefined {
 	return;
 }
 export function panicCaseLazyCellPoisoned(): undefined {
-	const lazy: LazyCell<number> = LazyCell.new(pointed$[crate]_85220);
+	const lazy: LazyCell<number> = LazyCell.new(pointed$[crate]_167610);
 	const first: Result<number, Dyn<{
 		readonly typeId: string;
 	} & {
@@ -631,9 +631,9 @@ export function panicCaseOnceCellReentrantInit(): undefined {
 	print(v);
 	return;
 }
-const pointed$[crate]_85220: {
+const pointed$[crate]_167610: {
 	"call"(caller0?: Location, traitCaller?: Location): number;
 }["call"] = (): never => {
 	panicArguments(Fmt.compose(["no value"], [], []), panicSite0);
 };
-Island.registerValue("[crate]:85220", pointed$[crate]_85220);
+Island.registerValue("[crate]:167610", pointed$[crate]_167610);

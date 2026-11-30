@@ -1,5 +1,5 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
 import { U8, Usize, IntegerCrossing, Str, Fmt, Dyn, print, Island, Vec, some, unwinding, Tuple, RangeInclusive, Range, RangeFrom, ref, deref, asRef, RangeFull, Discriminant, RangeTo, RangeToInclusive, Iter, Location } from "@rydshift/mirror";
@@ -796,7 +796,7 @@ export function main(): undefined {
 							identity: "[identity]",
 							discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 						},
-						vtable: { [Dyn.COPY_KEY]: "[crate]:133228" }
+						vtable: { [Dyn.COPY_KEY]: "[crate]:133239" }
 					});
 					{
 						let unwound8 = false;
@@ -1020,10 +1020,10 @@ export function main(): undefined {
 		}
 	}
 }
-Island.registerObject("[crate]:133228", Island.rangeFrom(Island.usize, (start) => {
+Island.registerObject("[crate]:133239", Island.rangeFrom(Island.usize, (start) => {
 	return RangeFrom.new<number | bigint>(start, Usize.MAX);
 }), () => {
-	return { [Dyn.COPY_KEY]: "[crate]:133228" };
+	return { [Dyn.COPY_KEY]: "[crate]:133239" };
 }, {
 	size: 8,
 	align: 8,

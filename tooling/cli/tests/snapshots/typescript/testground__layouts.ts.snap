@@ -1,5 +1,5 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
 import { Isize, U8, U16, U32, U64, Usize, IntegerCrossing, Bool, Str, Fmt, Formatter, Dyn, print, Island, Vec, some, unwrapSome, panicLiteral, unwinding, continued, continueUnwinding, Option, Tuple, RangeFrom, RefRecord, deref, Cell, TypeId, Ordering, Discriminant, Iter, Layouts, Location } from "@rydshift/mirror";
@@ -2859,7 +2859,7 @@ export function main(): undefined {
 	print(v2);
 	let numbers: bigint[] = keys<bigint, {
 		"call"(arg0: number, caller0?: Location, traitCaller?: Location): bigint;
-	}["call"]>(pointed$[crate]_166868, {
+	}["call"]>(pointed$[crate]_166879, {
 		size: 8,
 		align: 8,
 		copy: true,
@@ -3508,9 +3508,9 @@ export function impl39<
 	};
 	return record13;
 }
-const pointed$[crate]_166868: {
+const pointed$[crate]_166879: {
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): bigint;
 }["call"] = (argument0_: number): bigint => {
 	return U64.cast(argument0_, "u32");
 };
-Island.registerValue("[crate]:166868", pointed$[crate]_166868);
+Island.registerValue("[crate]:166879", pointed$[crate]_166879);

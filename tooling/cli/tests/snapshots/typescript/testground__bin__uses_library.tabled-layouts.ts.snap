@@ -1,9 +1,35 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./uses_library.std-locations.ts";
 import { Isize, U8, Island, Discriminant, Layouts } from "@rydshift/mirror";
 Layouts.setTabled([
+	[
+		"[identity]",
+		["[identity]", "[identity]"],
+		{
+			size: 2,
+			align: 2,
+			copy: true,
+			freeze: true,
+			name: "u16",
+			identity: "[identity]",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}
+	],
+	[
+		"[identity]",
+		["[identity]", "[identity]"],
+		{
+			size: 3,
+			align: 1,
+			copy: true,
+			freeze: true,
+			name: "[u8; 3]",
+			identity: "[identity]",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}
+	],
 	[
 		"[identity]",
 		["[identity]", "[identity]"],
@@ -39,32 +65,6 @@ Layouts.setTabled([
 			copy: true,
 			freeze: true,
 			name: "(u64, u64)",
-			identity: "[identity]",
-			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-		}
-	],
-	[
-		"[identity]",
-		["[identity]", "[identity]"],
-		{
-			size: 2,
-			align: 2,
-			copy: true,
-			freeze: true,
-			name: "u16",
-			identity: "[identity]",
-			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-		}
-	],
-	[
-		"[identity]",
-		["[identity]", "[identity]"],
-		{
-			size: 3,
-			align: 1,
-			copy: true,
-			freeze: true,
-			name: "[u8; 3]",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		}

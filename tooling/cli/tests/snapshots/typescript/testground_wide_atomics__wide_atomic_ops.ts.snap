@@ -1,5 +1,5 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./testground_wide_atomics.std-locations.ts";
 import { I64, U32, Island } from "@rydshift/mirror";
@@ -16,7 +16,7 @@ type AtomicPair<T> = {
 type Unsigned = {};
 type Signed = {};
 export function main(): undefined {
-	Island.call(island, "rydshift:lib:testground_wide_atomics:island:12");
+	Island.call(island, "rydshift:lib:testground_wide_atomics:island:16");
 }
 export const impl0 = {
 	held_0: U32.Clone,

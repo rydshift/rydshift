@@ -146,7 +146,7 @@ extension crate {
             let closure: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                 return try crate.panic_sites.tracked_leaf(RydshiftMirror.Location(file: "tooling/testground/src/panic_sites.rs", line: (19 as Swift.UInt32), column: (1 as Swift.UInt32)))
             }
-            let called: RydshiftMirror.FnPointer<() throws(RydshiftMirror.Panic) -> ()> = RydshiftMirror.FnPointer(RydshiftMirror.FnAddresses.address("function Function(SymbolId { krate: CrateKey(1743228593190514389), index: 2358 })", []), closure)
+            let called: RydshiftMirror.FnPointer<() throws(RydshiftMirror.Panic) -> ()> = RydshiftMirror.FnPointer(RydshiftMirror.FnAddresses.address("function Function(SymbolId { krate: CrateKey(2883143925700350654), index: 5555 })", []), closure)
             do {
                 let value = called.function
                 try value()
@@ -1058,7 +1058,7 @@ extension crate {
             }
 
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 597438939853069416, high: 15476528573519732600)
+                return RydshiftMirror.TypeId(low: 16706115824491945826, high: 17775996763214827442)
             }
         }
 

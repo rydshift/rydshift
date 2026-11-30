@@ -1,5 +1,5 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "../testground.std-locations.ts";
 import { I32, U8, U32, Usize, IntegerCrossing, Fmt, Dyn, Closure, print, Island, Vec, unwrapSome, unwinding, continued, continueUnwinding, Option, Tuple, Range, deref, Discriminant, RangeTo, Iter, Layouts, Location, Browser } from "@rydshift/mirror";
@@ -1215,7 +1215,7 @@ function appliedTo<
 							{
 								let unwound10 = false;
 								try {
-									s5 = (Island.instanceValue("[crate]:73933:" + Browser.instanceKey([Layouts.identityOf(layout0), Layouts.identityOf(layout1)], []), () => {
+									s5 = (Island.instanceValue("[crate]:73944:" + Browser.instanceKey([Layouts.identityOf(layout0), Layouts.identityOf(layout1)], []), () => {
 										return (argument0: I): number | bigint => {
 											return countedItems(argument0, dictionary2, drop0);
 										};
@@ -2024,7 +2024,7 @@ export function impl3<F extends {
 		readonly [Dyn.PLACED]?: boolean;
 	}>;
 }, layout0: SortLayout, layout1: SortLayout, drop0?: (value: I) => void, drop1?: (value: F) => void): unknown {
-	return [(Island.instanceValue("[crate]:73933:" + Browser.instanceKey([Layouts.identityOf(layout0), Layouts.identityOf(layout1)], []), () => {
+	return [(Island.instanceValue("[crate]:73944:" + Browser.instanceKey([Layouts.identityOf(layout0), Layouts.identityOf(layout1)], []), () => {
 		return (argument0: I): number | bigint => {
 			return countedItems(argument0, dictionary2, drop0);
 		};
@@ -2125,7 +2125,7 @@ Island.registerMaker("values:[crate]:2196", function<
 		readonly [Dyn.PLACED]?: boolean;
 	}>;
 }, layout0: SortLayout, layout1: SortLayout, drop0?: (value: I) => void, drop1?: (value: F) => void): unknown {
-	return [(Island.instanceValue("[crate]:73933:" + Browser.instanceKey([Layouts.identityOf(layout0), Layouts.identityOf(layout1)], []), () => {
+	return [(Island.instanceValue("[crate]:73944:" + Browser.instanceKey([Layouts.identityOf(layout0), Layouts.identityOf(layout1)], []), () => {
 		return (argument0: I): number | bigint => {
 			return countedItems(argument0, dictionary2, drop0);
 		};

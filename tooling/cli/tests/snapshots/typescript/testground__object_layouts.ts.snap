@@ -1,5 +1,5 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
 import { U8, U16, U32, U64, Usize, Bool, Str, RustString, Fmt, Formatter, Dyn, Closure, print, Io, Island, Vec, some, ok, err, panicArguments, unwinding, Option, Result, Tuple, Unit, ref, FmtError, Discriminant, Unwind, Location, Cow, Hasher, DefaultHasher } from "@rydshift/mirror";
@@ -1569,7 +1569,7 @@ function conversions(): undefined {
 			Error: vt2,
 			Debug: impl0,
 			Display: impl1,
-			[Dyn.COPY_KEY]: "[crate]:187988"
+			[Dyn.COPY_KEY]: "[crate]:187999"
 		}
 	};
 	{
@@ -2917,7 +2917,7 @@ Dyn.textErrorLayout({
 	identity: "[identity]",
 	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 });
-Island.registerObject("[crate]:187988", Island.of<Failure>({
+Island.registerObject("[crate]:187999", Island.of<Failure>({
 	encode: (writer, value) => {
 		Island.u32.encode(writer, value[0]);
 		Island.u16.encode(writer, value[1]);
@@ -2935,7 +2935,7 @@ Island.registerObject("[crate]:187988", Island.of<Failure>({
 		Error: vt,
 		Debug: impl0,
 		Display: impl1,
-		[Dyn.COPY_KEY]: "[crate]:187988"
+		[Dyn.COPY_KEY]: "[crate]:187999"
 	};
 }, {
 	size: 8,

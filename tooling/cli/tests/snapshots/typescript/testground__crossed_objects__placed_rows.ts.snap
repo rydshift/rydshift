@@ -1,5 +1,5 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "../testground.std-locations.ts";
 import { U8, Usize, IntegerCrossing, Fmt, Dyn, print, Island, Vec, unwrapSome, panicLiteral, unwinding, Range, deref, Discriminant, VecDeque, Iter, Location } from "@rydshift/mirror";
@@ -34,7 +34,7 @@ function dropGlue1<F>(value: F[][], drop0?: (value: F) => void): void {
 function step(by: number): {
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
 }["call"] {
-	return closureOf$[crate]_80459(by);
+	return closureOf$[crate]_80470(by);
 }
 type Plain = {
 	0: number;
@@ -862,19 +862,19 @@ export function impl0<F extends {
 	};
 	return record;
 }
-const closureOf$[crate]_80459 = (by2: number): {
+const closureOf$[crate]_80470 = (by2: number): {
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
 }["call"] => {
 	const by3: number = by2;
-	return Island.closureMade("[crate]:80459", [by2], (value: number): number => {
+	return Island.closureMade("[crate]:80470", [by2], (value: number): number => {
 		return U8.wrappingAdd(value, by3);
 	});
 };
-Island.registerClosure("[crate]:80459", Island.of<[number]>({
+Island.registerClosure("[crate]:80470", Island.of<[number]>({
 	encode: (writer, value2) => {
 		Island.u8.encode(writer, value2[0]);
 	},
 	decode: (reader) => {
 		return [Island.u8.decode(reader)];
 	}
-}), closureOf$[crate]_80459);
+}), closureOf$[crate]_80470);

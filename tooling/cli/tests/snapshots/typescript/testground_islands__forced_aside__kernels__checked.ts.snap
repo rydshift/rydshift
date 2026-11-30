@@ -9,7 +9,7 @@ export function at(values: number[] | SliceMut<number>, index: number): number {
 	const call = Island.begin();
 	Island.vec(Island.u32).encode(call, values);
 	Island.u32.encode(call, index);
-	const answer = Island.send(island, "rydshift:lib:testground_islands:island:217", call);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:277", call);
 	const value = Island.u32.decode(answer);
 	Island.finish(answer);
 	return value;

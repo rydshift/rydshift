@@ -1,5 +1,5 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
 import { I32, U8, U16, U32, Usize, IntegerCrossing, Bool, Str, RustString, Fmt, Formatter, Dyn, Closure, print, Island, Vec, Cmp, some, unwrapSome, panicLiteral, unwinding, continued, continueUnwinding, Option, Result, Tuple, ref, deref, Discriminant, Iter, Layouts, Location, Browser } from "@rydshift/mirror";
@@ -691,7 +691,7 @@ export function shape2<
 	};
 	readonly Output_drop?: ((value: Associated0) => void) | undefined;
 }, layout0: SortLayout, drop0?: (value: T) => void): [number | bigint, Option<Associated0>] {
-	return [N, Option.map(Vec.first(self), (Island.instanceValue("[crate]:32430:" + Browser.instanceKey([Layouts.identityOf(layout0)], [N]), () => {
+	return [N, Option.map(Vec.first(self), (Island.instanceValue("[crate]:32439:" + Browser.instanceKey([Layouts.identityOf(layout0)], [N]), () => {
 		return (argument0: T): Associated0 => {
 			return dictionary1.shape(argument0, Location.stdAt(stdSite0));
 		};
@@ -1013,7 +1013,7 @@ function total<
 		{
 			let unwound2 = false;
 			try {
-				s2 = (Island.instanceValue("[crate]:32582:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+				s2 = (Island.instanceValue("[crate]:32591:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
 					return (argument0_2: number): number => {
 						return U32.cast(argument0_2, "u8");
 					};
@@ -1051,7 +1051,7 @@ function total<
 		{
 			let unwound = false;
 			try {
-				s = (Island.instanceValue("[crate]:32582:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+				s = (Island.instanceValue("[crate]:32591:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
 					return (argument0_: number): number => {
 						return U32.cast(argument0_, "u8");
 					};
@@ -3387,7 +3387,7 @@ export function main(): undefined {
 							print(v14);
 							const taken: {
 								"call"(arg0: Plain, caller0?: Location, traitCaller?: Location): number;
-							}["call"] = pointed$[crate]_33620;
+							}["call"] = pointed$[crate]_33629;
 							const increased: Increased = { 0: 7 } satisfies Increased;
 							let v15!: Arguments;
 							const args29: [number, number, number, number] = [
@@ -4120,36 +4120,7 @@ export function impl29<
 	};
 	readonly Output_drop?: ((value: Associated0) => void) | undefined;
 }, layout0: SortLayout, drop0?: (value: T) => void): unknown {
-	return [(Island.instanceValue("[crate]:32430:" + Browser.instanceKey([Layouts.identityOf(layout0)], [N]), () => {
-		return (argument0: T): Associated0 => {
-			return dictionary1.shape(argument0, Location.stdAt(stdSite0));
-		};
-	}) as unknown) as {
-		"call"(arg0: T, caller0?: Location, traitCaller?: Location): Associated0;
-	}["call"]];
-})(void 0 as never, 2, impl13, {
-	size: 1,
-	align: 1,
-	copy: true,
-	freeze: true,
-	name: "u8",
-	identity: "[identity]",
-	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-});
-(function<
-	T,
-	Associated0 = unknown
->(self: T[], N: number | bigint, dictionary1: {
-	"shape"(arg0: T, caller0?: Location): Associated0;
-	"described"(arg0: T, caller0?: Location): RustString;
-	readonly output_0: {
-		"fmt"(value: Associated0, formatter: Formatter): unknown;
-	} & {
-		readonly trustedRandomAccess?: boolean | undefined;
-	};
-	readonly Output_drop?: ((value: Associated0) => void) | undefined;
-}, layout0: SortLayout, drop0?: (value: T) => void): unknown {
-	return [(Island.instanceValue("[crate]:32430:" + Browser.instanceKey([Layouts.identityOf(layout0)], [N]), () => {
+	return [(Island.instanceValue("[crate]:32439:" + Browser.instanceKey([Layouts.identityOf(layout0)], [N]), () => {
 		return (argument0: T): Associated0 => {
 			return dictionary1.shape(argument0, Location.stdAt(stdSite0));
 		};
@@ -4178,7 +4149,7 @@ export function impl29<
 	};
 	readonly Output_drop?: ((value: Associated0) => void) | undefined;
 }, layout0: SortLayout, drop0?: (value: T) => void): unknown {
-	return [(Island.instanceValue("[crate]:32430:" + Browser.instanceKey([Layouts.identityOf(layout0)], [N]), () => {
+	return [(Island.instanceValue("[crate]:32439:" + Browser.instanceKey([Layouts.identityOf(layout0)], [N]), () => {
 		return (argument0: T): Associated0 => {
 			return dictionary1.shape(argument0, Location.stdAt(stdSite0));
 		};
@@ -4186,6 +4157,35 @@ export function impl29<
 		"call"(arg0: T, caller0?: Location, traitCaller?: Location): Associated0;
 	}["call"]];
 })(void 0 as never, 3, impl13, {
+	size: 1,
+	align: 1,
+	copy: true,
+	freeze: true,
+	name: "u8",
+	identity: "[identity]",
+	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+});
+(function<
+	T,
+	Associated0 = unknown
+>(self: T[], N: number | bigint, dictionary1: {
+	"shape"(arg0: T, caller0?: Location): Associated0;
+	"described"(arg0: T, caller0?: Location): RustString;
+	readonly output_0: {
+		"fmt"(value: Associated0, formatter: Formatter): unknown;
+	} & {
+		readonly trustedRandomAccess?: boolean | undefined;
+	};
+	readonly Output_drop?: ((value: Associated0) => void) | undefined;
+}, layout0: SortLayout, drop0?: (value: T) => void): unknown {
+	return [(Island.instanceValue("[crate]:32439:" + Browser.instanceKey([Layouts.identityOf(layout0)], [N]), () => {
+		return (argument0: T): Associated0 => {
+			return dictionary1.shape(argument0, Location.stdAt(stdSite0));
+		};
+	}) as unknown) as {
+		"call"(arg0: T, caller0?: Location, traitCaller?: Location): Associated0;
+	}["call"]];
+})(void 0 as never, 2, impl13, {
 	size: 1,
 	align: 1,
 	copy: true,
@@ -4207,7 +4207,7 @@ Island.registerMaker("values:[crate]:1146", function<
 	};
 	readonly Output_drop?: ((value: Associated0) => void) | undefined;
 }, layout0: SortLayout, drop0?: (value: T) => void): unknown {
-	return [(Island.instanceValue("[crate]:32430:" + Browser.instanceKey([Layouts.identityOf(layout0)], [N]), () => {
+	return [(Island.instanceValue("[crate]:32439:" + Browser.instanceKey([Layouts.identityOf(layout0)], [N]), () => {
 		return (argument0: T): Associated0 => {
 			return dictionary1.shape(argument0, Location.stdAt(stdSite0));
 		};
@@ -4244,7 +4244,7 @@ Island.registerMaker("values:[crate]:1146", function<
 	};
 	readonly Bytes_drop?: ((value: Associated0) => void) | undefined;
 }, layout0: SortLayout, drop0?: (value: S) => void): unknown {
-	return [(Island.instanceValue("[crate]:32582:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+	return [(Island.instanceValue("[crate]:32591:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
 		return (argument0_: number): number => {
 			return U32.cast(argument0_, "u8");
 		};
@@ -4295,7 +4295,7 @@ Island.registerMaker("values:[crate]:1161", function<
 	};
 	readonly Bytes_drop?: ((value: Associated0) => void) | undefined;
 }, layout0: SortLayout, drop0?: (value: S) => void): unknown {
-	return [(Island.instanceValue("[crate]:32582:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+	return [(Island.instanceValue("[crate]:32591:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
 		return (argument0_: number): number => {
 			return U32.cast(argument0_, "u8");
 		};
@@ -4303,9 +4303,9 @@ Island.registerMaker("values:[crate]:1161", function<
 		"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
 	}["call"]];
 } as never);
-const pointed$[crate]_33620: {
+const pointed$[crate]_33629: {
 	"call"(arg0: Plain, caller0?: Location, traitCaller?: Location): number;
 }["call"] = (argument0: Plain): number => {
 	return impl26.scaled(argument0, 4);
 };
-Island.registerValue("[crate]:33620", pointed$[crate]_33620);
+Island.registerValue("[crate]:33629", pointed$[crate]_33629);

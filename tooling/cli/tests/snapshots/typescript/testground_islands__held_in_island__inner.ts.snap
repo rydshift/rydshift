@@ -18,7 +18,7 @@ export const Meter = {
 				return { reading: Island.i64.decode(reader) };
 			}
 		}).encode(call, self);
-		const answer = Island.send(island, "rydshift:lib:testground_islands:island:294", call);
+		const answer = Island.send(island, "rydshift:lib:testground_islands:island:376", call);
 		const value2 = Island.i64.decode(answer);
 		Island.finish(answer);
 		return value2;
@@ -33,7 +33,7 @@ export const Meter = {
 				return { reading: Island.i64.decode(reader) };
 			}
 		}).encode(call, self);
-		const answer = Island.send(island, "rydshift:lib:testground_islands:island:296", call);
+		const answer = Island.send(island, "rydshift:lib:testground_islands:island:378", call);
 		const value2 = Island.i64.decode(answer);
 		Island.finish(answer);
 		return value2;

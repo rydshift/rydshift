@@ -41,40 +41,40 @@ export function drop(self: Guard): undefined {
 	return;
 }
 function checked(value: number): number {
-	return Island.u32.lift(Island.call(island, "rydshift:lib:testground_islands:island:304", Island.u32.lower(value)));
+	return Island.u32.lift(Island.call(island, "rydshift:lib:testground_islands:island:425", Island.u32.lower(value)));
 }
 function incremented(value: number): number {
-	return Island.u8.lift(Island.call(island, "rydshift:lib:testground_islands:island:305", Island.u8.lower(value)));
+	return Island.u8.lift(Island.call(island, "rydshift:lib:testground_islands:island:426", Island.u8.lower(value)));
 }
 function divided(dividend: number, divisor: number): number {
-	return Island.i32.lift(Island.call(island, "rydshift:lib:testground_islands:island:306", Island.i32.lower(dividend), Island.i32.lower(divisor)));
+	return Island.i32.lift(Island.call(island, "rydshift:lib:testground_islands:island:427", Island.i32.lower(dividend), Island.i32.lower(divisor)));
 }
 function indexed(index: number): number {
-	return Island.u8.lift(Island.call(island, "rydshift:lib:testground_islands:island:307", Island.u32.lower(index)));
+	return Island.u8.lift(Island.call(island, "rydshift:lib:testground_islands:island:428", Island.u32.lower(index)));
 }
 function unwrapped(present: boolean): number {
-	return Island.u32.lift(Island.call(island, "rydshift:lib:testground_islands:island:308", Island.bool.lower(present)));
+	return Island.u32.lift(Island.call(island, "rydshift:lib:testground_islands:island:429", Island.bool.lower(present)));
 }
 function parsed(valid: boolean): number {
-	return Island.u32.lift(Island.call(island, "rydshift:lib:testground_islands:island:309", Island.bool.lower(valid)));
+	return Island.u32.lift(Island.call(island, "rydshift:lib:testground_islands:island:430", Island.bool.lower(valid)));
 }
 function guarded(value: number): number {
-	return Island.u32.lift(Island.call(island, "rydshift:lib:testground_islands:island:310", Island.u32.lower(value)));
+	return Island.u32.lift(Island.call(island, "rydshift:lib:testground_islands:island:431", Island.u32.lower(value)));
 }
 function plain(panics: boolean): undefined {
-	Island.call(island, "rydshift:lib:testground_islands:island:311", Island.bool.lower(panics));
+	Island.call(island, "rydshift:lib:testground_islands:island:432", Island.bool.lower(panics));
 }
 function withAPayload(panics: boolean): undefined {
-	Island.call(island, "rydshift:lib:testground_islands:island:312", Island.bool.lower(panics));
+	Island.call(island, "rydshift:lib:testground_islands:island:433", Island.bool.lower(panics));
 }
 function withText(panics: boolean): undefined {
-	Island.call(island, "rydshift:lib:testground_islands:island:313", Island.bool.lower(panics));
+	Island.call(island, "rydshift:lib:testground_islands:island:434", Island.bool.lower(panics));
 }
 function halfALine(value: number): number {
-	return Island.u32.lift(Island.call(island, "rydshift:lib:testground_islands:island:314", Island.u32.lower(value)));
+	return Island.u32.lift(Island.call(island, "rydshift:lib:testground_islands:island:435", Island.u32.lower(value)));
 }
 function caught(value: number): number {
-	return Island.u32.lift(Island.call(island, "rydshift:lib:testground_islands:island:315", Island.u32.lower(value)));
+	return Island.u32.lift(Island.call(island, "rydshift:lib:testground_islands:island:436", Island.u32.lower(value)));
 }
 function fromAMacro(): number {
 	return U32.cast({

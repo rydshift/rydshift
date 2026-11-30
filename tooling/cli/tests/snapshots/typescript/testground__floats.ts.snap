@@ -1,5 +1,5 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
 import { I64, U8, U16, U32, U64, F32, F64, Bool, Char, Str, RustString, Fmt, print, Island, Vec, ok, panicLiteral, Result, Unit, Range, deref, ParseFloatError, Ordering, FmtError, Discriminant, Location } from "@rydshift/mirror";
@@ -143,7 +143,7 @@ function bits(): undefined {
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
-	Vec.sortBy(values, pointed$[crate]_99571, {
+	Vec.sortBy(values, pointed$[crate]_99582, {
 		size: 8,
 		align: 8,
 		copy: true,
@@ -3334,9 +3334,9 @@ export const impl1 = {
 		return Fmt.defaultWriteFmt(impl1, writer, argumentsValue);
 	}
 };
-const pointed$[crate]_99571: {
+const pointed$[crate]_99582: {
 	"call"(arg0: number, arg1: number, caller0?: Location, traitCaller?: Location): OrderingType;
 }["call"] = (argument0_: number, argument1_: number): OrderingType => {
 	return F64.totalCmp(argument0_, argument1_);
 };
-Island.registerValue("[crate]:99571", pointed$[crate]_99571);
+Island.registerValue("[crate]:99582", pointed$[crate]_99582);

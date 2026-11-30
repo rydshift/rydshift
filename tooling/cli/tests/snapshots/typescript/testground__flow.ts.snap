@@ -1,5 +1,5 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
 import { I32, U8, Bool, Str, Fmt, print, Process, Island, Vec, panicLiteral, Tuple, Range, Discriminant, Iter, Location } from "@rydshift/mirror";
@@ -744,7 +744,7 @@ export function main(): undefined {
 	const direct: number = Process.id();
 	const id: {
 		"call"(caller0?: Location, traitCaller?: Location): number;
-	}["call"] = pointed$[crate]_104282;
+	}["call"] = pointed$[crate]_104293;
 	const indirect: number = Process.id();
 	let v14!: Arguments;
 	const args17: [boolean, boolean, boolean] = [
@@ -800,9 +800,9 @@ export function main(): undefined {
 	print(v14);
 	return;
 }
-const pointed$[crate]_104282: {
+const pointed$[crate]_104293: {
 	"call"(caller0?: Location, traitCaller?: Location): number;
 }["call"] = (): number => {
 	return Process.id();
 };
-Island.registerValue("[crate]:104282", pointed$[crate]_104282);
+Island.registerValue("[crate]:104293", pointed$[crate]_104293);

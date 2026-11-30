@@ -5742,7 +5742,7 @@ extension crate {
 
         public static func values() throws(RydshiftMirror.Panic) -> () {
             let called_closure_0: () throws(RydshiftMirror.Panic) -> Swift.Int32 = crate.integers.pointed_value
-            let function: RydshiftMirror.FnPointer<() throws(RydshiftMirror.Panic) -> Swift.Int32> = RydshiftMirror.FnPointer(RydshiftMirror.FnAddresses.address("item SymbolId { krate: CrateKey(1743228593190514389), index: 1325 }", []), called_closure_0)
+            let function: RydshiftMirror.FnPointer<() throws(RydshiftMirror.Panic) -> Swift.Int32> = RydshiftMirror.FnPointer(RydshiftMirror.FnAddresses.address("item SymbolId { krate: CrateKey(2883143925700350654), index: 4061 }", []), called_closure_0)
             let same: RydshiftMirror.FnPointer<() throws(RydshiftMirror.Panic) -> Swift.Int32> = function
             let value: (Swift.UInt, Swift.UInt) = (Swift.UInt(truncatingIfNeeded: function.address), Swift.UInt(truncatingIfNeeded: function.address))
             let first_address: Swift.UInt = value.0
@@ -5768,7 +5768,7 @@ extension crate {
                 let closure: (Swift.Int32) throws(RydshiftMirror.Panic) -> Swift.Int32 = { (argument: Swift.Int32) throws(RydshiftMirror.Panic) -> Swift.Int32 in
                     return try crate.integers.kept(argument, RydshiftMirror.NoGlue<Swift.Int32>.self)
                 }
-                let args_2: RydshiftMirror.Tuple1<(Swift.Bool, Swift.Bool, Swift.Bool)> = RydshiftMirror.Tuple1(try crate.integers.generic_address(RydshiftMirror.FnPointer(RydshiftMirror.FnAddresses.address("function Function(SymbolId { krate: CrateKey(1743228593190514389), index: 1327 })", [Swift.Int32.self]), closure), RydshiftMirror.NoGlue<Swift.Int32>.self))
+                let args_2: RydshiftMirror.Tuple1<(Swift.Bool, Swift.Bool, Swift.Bool)> = RydshiftMirror.Tuple1(try crate.integers.generic_address(RydshiftMirror.FnPointer(RydshiftMirror.FnAddresses.address("function Function(SymbolId { krate: CrateKey(2883143925700350654), index: 4063 })", [Swift.Int32.self]), closure), RydshiftMirror.NoGlue<Swift.Int32>.self))
                 let value_6: (Swift.Bool, Swift.Bool, Swift.Bool) = args_2._0
                 let called_closure_3: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_2: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try RydshiftMirror.TupleDebug<RydshiftMirror.Boolean.Debug, RydshiftMirror.Boolean.Debug, RydshiftMirror.Boolean.Debug>.fmt(value_6, formatter_2)

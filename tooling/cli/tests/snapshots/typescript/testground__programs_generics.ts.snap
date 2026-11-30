@@ -944,10 +944,10 @@ function longest(first: string, second: string): string {
 	}
 }
 function evenStrings(values: RustString[]): FilterIter<RustString> {
-	return Iter.filter(Vec.intoIter<RustString>(values), closureOf$[crate]_120623());
+	return Iter.filter(Vec.intoIter<RustString>(values), closureOf$[crate]_222221());
 }
 function evenNumbers(values: number[]): FilterIter<number> {
-	return Iter.filter(Vec.intoIter<number>(values, void 0, "positional"), closureOf$[crate]_120643());
+	return Iter.filter(Vec.intoIter<number>(values, void 0, "positional"), closureOf$[crate]_222241());
 }
 type Tracker = {
 	label: string;
@@ -2635,29 +2635,29 @@ export function impl15<T>(dictionary0: {
 	} };
 	return record11;
 }
-const closureOf$[crate]_120623 = (): {
+const closureOf$[crate]_222221 = (): {
 	"call"(arg0: RustString, caller0?: Location, traitCaller?: Location): boolean;
 }["call"] => {
-	return Island.closureMade("[crate]:120623", [], (value: RustString): boolean => {
+	return Island.closureMade("[crate]:222221", [], (value: RustString): boolean => {
 		return Usize.rem(IntegerCrossing.wideHybrid(RustString.len(RustString.toString(value, RustString.Display))), 2, panicSite5) === 0;
 	});
 };
-Island.registerClosure("[crate]:120623", Island.of<[]>({
+Island.registerClosure("[crate]:222221", Island.of<[]>({
 	encode: (writer, value2) => {},
 	decode: (reader) => {
 		return [];
 	}
-}), closureOf$[crate]_120623);
-const closureOf$[crate]_120643 = (): {
+}), closureOf$[crate]_222221);
+const closureOf$[crate]_222241 = (): {
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): boolean;
 }["call"] => {
-	return Island.closureMade("[crate]:120643", [], (value: number): boolean => {
+	return Island.closureMade("[crate]:222241", [], (value: number): boolean => {
 		return Usize.rem(IntegerCrossing.wideHybrid(RustString.len(RustString.toString(value, I32.Display))), 2, panicSite6) === 0;
 	});
 };
-Island.registerClosure("[crate]:120643", Island.of<[]>({
+Island.registerClosure("[crate]:222241", Island.of<[]>({
 	encode: (writer, value2) => {},
 	decode: (reader) => {
 		return [];
 	}
-}), closureOf$[crate]_120643);
+}), closureOf$[crate]_222241);

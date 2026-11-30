@@ -1,5 +1,5 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
 import { U8, U32, IntegerCrossing, Bool, Str, Fmt, Dyn, print, Island, some, panicArguments, panicLiteral, unwinding, RefRecord, deref, Ordering, Discriminant, Reverse, Iter, Location } from "@rydshift/mirror";
@@ -365,7 +365,7 @@ export function drop_4(self: Tick): undefined {
 	return;
 }
 export function ticks(range: Range<number>): Tick[] {
-	return Iter.collectVec(Iter.map(range, pointed$[crate]_163150), dropGlue0, {
+	return Iter.collectVec(Iter.map(range, pointed$[crate]_163161), dropGlue0, {
 		size: 1,
 		align: 1,
 		copy: false,
@@ -676,9 +676,9 @@ export const impl33 = { cmp: (arg0: Tick, arg1: Tick) => {
 export const impl38 = { get: (arg0: Loud, caller0?: Location) => {
 	return get(arg0);
 } };
-const pointed$[crate]_163150: {
+const pointed$[crate]_163161: {
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): Tick;
 }["call"] = (argument0: number) => {
 	return { 0: argument0 };
 };
-Island.registerValue("[crate]:163150", pointed$[crate]_163150);
+Island.registerValue("[crate]:163161", pointed$[crate]_163161);

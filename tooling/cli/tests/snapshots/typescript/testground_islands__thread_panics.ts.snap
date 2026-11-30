@@ -56,7 +56,7 @@ export function drop(self: Noisy): undefined {
 function joinedMessage(code: number): string {
 	const call = Island.begin();
 	Island.u32.encode(call, code);
-	const answer = Island.send(island, "rydshift:lib:testground_islands:island:405", call);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:562", call);
 	const value = Island.string.decode(answer);
 	Island.finish(answer);
 	return value;
@@ -64,7 +64,7 @@ function joinedMessage(code: number): string {
 function poisoned(value: number): [boolean, number] {
 	const call = Island.begin();
 	Island.u32.encode(call, value);
-	const answer = Island.send(island, "rydshift:lib:testground_islands:island:406", call);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:563", call);
 	const value2 = Island.of<[boolean, number]>({
 		encode: (writer, value3) => {
 			Island.bool.encode(writer, value3[0]);
@@ -78,10 +78,10 @@ function poisoned(value: number): [boolean, number] {
 	return value2;
 }
 function scopePanics(): number {
-	return Island.u32.lift(Island.call(island, "rydshift:lib:testground_islands:island:407"));
+	return Island.u32.lift(Island.call(island, "rydshift:lib:testground_islands:island:564"));
 }
 function unwrapped(): number {
-	return Island.u32.lift(Island.call(island, "rydshift:lib:testground_islands:island:408"));
+	return Island.u32.lift(Island.call(island, "rydshift:lib:testground_islands:island:565"));
 }
 function caughtPayloads(): [boolean, number, boolean] {
 	const caught: Result<number, Dyn<{
@@ -842,7 +842,7 @@ function resumed(): Option<number> {
 }
 function threadPayloads(): [number, boolean] {
 	const call = Island.begin();
-	const answer = Island.send(island, "rydshift:lib:testground_islands:island:411", call);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:568", call);
 	const value = Island.of<[number, boolean]>({
 		encode: (writer, value2) => {
 			Island.u32.encode(writer, value2[0]);
@@ -877,7 +877,7 @@ export function drop_2(self: Capture): undefined {
 	return;
 }
 function waited(): undefined {
-	Island.call(island, "rydshift:lib:testground_islands:island:415");
+	Island.call(island, "rydshift:lib:testground_islands:island:572");
 }
 export function main(): undefined {
 	let v!: Arguments;
@@ -1051,8 +1051,8 @@ export function panicCaseUncaught(): undefined {
 	return Never.unreachable();
 }
 export function panicCaseCondvarWaitWhileDropsClosure(): undefined {
-	Island.call(island, "rydshift:lib:testground_islands:island:420");
+	Island.call(island, "rydshift:lib:testground_islands:island:577");
 }
 export function panicCaseCondvarWaitTimeoutWhileDropsClosure(): undefined {
-	Island.call(island, "rydshift:lib:testground_islands:island:421");
+	Island.call(island, "rydshift:lib:testground_islands:island:578");
 }

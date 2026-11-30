@@ -1,12 +1,12 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import RydshiftMirror
 import AppKit
 import Foundation
 import ObjectiveC
 import RydshiftApple
-import rydshift_0_1_0
+import rydshift_0_1_0_[crate]
 
 extension crate {
     public enum actions {
@@ -31,9 +31,10 @@ extension crate {
                     var value: RydshiftMirror.Arguments
                     let args: RydshiftMirror.Tuple1<RydshiftMirror.Str> = RydshiftMirror.Tuple1(this._0)
                     let value_1: RydshiftMirror.Str = args._0
-                    let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    let called_closure_0: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                         return try RydshiftMirror.Str.Display.fmt(value_1, formatter)
-                    })]
+                    }
+                    let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_0)]
                     value = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("drop "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
                     try RydshiftMirror.Io.print(value)
                 }
@@ -52,111 +53,135 @@ extension crate {
             }
             let main: RydshiftApple.MainThread = value!
             _ = main
-            _ = AppKit.NSApplication.shared
-            _ = main
-            let button: AppKit.NSButton = AppKit.NSButton()
-            do {
-                let value_1 = button
-                let value_2 = RydshiftMirror.Str("Count")
-                let value_3 = RydshiftApple.Bridge.platformText(value_2)
-                value_1.title = value_3
-            }
-            let held: crate.actions.Noisy = crate.actions.Noisy(RydshiftMirror.Str("action"))
-            var live_held: Swift.Bool = true
+            let _application: AppKit.NSApplication = AppKit.NSApplication.shared
+            var live__application: Swift.Bool = true
             do throws(RydshiftMirror.Panic) {
-                let clicks: Swift.Int32 = (0 as Swift.Int32)
-                let value_4 = button
-                let value_9 = (value_4 as AppKit.NSControl)
-                let value_10 = main
-                var clicks_1: Swift.Int32 = clicks
-                live_held = false
-                let held_1: crate.actions.Noisy = held
-                var owned_held_1: Swift.Bool = true
-                let action: rydshift_0_1_0.crate.apple.actions.appkit.Action = try rydshift_0_1_0.crate.apple.actions.appkit.on_action(value_9, value_10, RydshiftMirror.Owning({ () throws(RydshiftMirror.Panic) -> () in
-                    clicks_1 = try RydshiftMirror.Integer<Swift.Int32>.add(clicks_1, (1 as Swift.Int32), at: RydshiftMirror.Location(file: "fixtures/appkit/src/actions.rs", line: (35 as Swift.UInt32), column: (13 as Swift.UInt32)))
-                    do {
-                        var value_5: RydshiftMirror.Arguments
-                        let args: (RydshiftMirror.Str, Swift.Int32) = (try crate.actions.name(held_1), clicks_1)
-                        let value_6: RydshiftMirror.Str = args.0
-                        let value_8 = RydshiftMirror.Argument({ (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
-                            return try RydshiftMirror.Str.Display.fmt(value_6, formatter)
-                        })
-                        let value_7: Swift.Int32 = args.1
-                        let args_1: Swift.Array<RydshiftMirror.Argument> = [value_8, RydshiftMirror.Argument({ (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
-                            return try RydshiftMirror.Integer<Swift.Int32>.Display.fmt(value_7, formatter_1)
-                        })]
-                        value_5 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
-                        try RydshiftMirror.Io.print(value_5)
-                    }
-                    return
-                }, drop: { () throws(RydshiftMirror.Panic) -> () in
-                    if RydshiftMirror.Live.holds(owned_held_1) {
-                        owned_held_1 = false
-                        try crate.actions.Noisy._drop(held_1)
-                    }
-                }))
-                var live_action: Swift.Bool = true
-                do throws(RydshiftMirror.Panic) {
-                    do {
-                        let value_11 = button
-                        let value_12 = (value_11 as AppKit.NSControl)
-                        let value_13 = Swift.Optional<ObjectiveC.NSObject>.none
-                        value_12.performClick(value_13)
-                    }
-                    do {
-                        let value_14 = button
-                        let value_15 = (value_14 as AppKit.NSControl)
-                        let value_16 = Swift.Optional<ObjectiveC.NSObject>.none
-                        value_15.performClick(value_16)
-                    }
-                    do {
-                        var value_17: RydshiftMirror.Arguments
-                        let value_18 = button
-                        let temporary: RydshiftMirror.RustString = RydshiftApple.Bridge.rustText(value_18.title)
-                        let args_2: RydshiftMirror.Tuple1<RydshiftMirror.RustString> = RydshiftMirror.Tuple1(temporary)
-                        let value_19: RydshiftMirror.RustString = args_2._0
-                        let args_3: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_2: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
-                            return try RydshiftMirror.RustString.Display.fmt(value_19, formatter_2)
-                        })]
-                        value_17 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_3)
-                        try RydshiftMirror.Io.print(value_17)
-                    }
-                    do {
-                        live_action = false
-                        let value_20: rydshift_0_1_0.crate.apple.actions.appkit.Action = action
-                        try rydshift_0_1_0.crate.apple.actions.appkit.Action._drop(value_20)
-                    }
-                    do {
-                        let value_21 = button
-                        let value_22 = (value_21 as AppKit.NSControl)
-                        let value_23 = Swift.Optional<ObjectiveC.NSObject>.none
-                        value_22.performClick(value_23)
-                    }
-                    try RydshiftMirror.Io.print(RydshiftMirror.Arguments(text: RydshiftMirror.Str("done\n")))
-                    if RydshiftMirror.Live.holds(live_action) {
-                        live_action = false
-                        try rydshift_0_1_0.crate.apple.actions.appkit.Action._drop(action)
-                    }
-                    if RydshiftMirror.Live.holds(live_held) {
-                        live_held = false
-                        try crate.actions.Noisy._drop(held)
-                    }
-                    return
-                } catch let panic {
-                    RydshiftMirror.Panics.unwinding(panic, { () throws(RydshiftMirror.Panic) -> () in
-                        if RydshiftMirror.Live.holds(live_action) {
-                            try rydshift_0_1_0.crate.apple.actions.appkit.Action._drop(action)
-                        }
-                    })
-                    throw panic
+                _ = main
+                let button: AppKit.NSButton = AppKit.NSButton()
+                do {
+                    let value_1 = button
+                    let value_2 = RydshiftMirror.Str("Count")
+                    let value_3 = RydshiftApple.Bridge.platformText(value_2)
+                    value_1.title = value_3
                 }
-            } catch let panic_1 {
-                RydshiftMirror.Panics.unwinding(panic_1, { () throws(RydshiftMirror.Panic) -> () in
-                    if RydshiftMirror.Live.holds(live_held) {
-                        try crate.actions.Noisy._drop(held)
+                let held: crate.actions.Noisy = crate.actions.Noisy(RydshiftMirror.Str("action"))
+                var live_held: Swift.Bool = true
+                do throws(RydshiftMirror.Panic) {
+                    let clicks: Swift.Int32 = (0 as Swift.Int32)
+                    let value_4 = button
+                    let value_10: AppKit.NSControl = (value_4 as AppKit.NSControl)
+                    let value_11: RydshiftApple.MainThread = main
+                    var clicks_1: Swift.Int32 = clicks
+                    live_held = false
+                    let held_1: crate.actions.Noisy = held
+                    var owned_held_1: Swift.Bool = true
+                    let value_9 = { () throws(RydshiftMirror.Panic) -> () in
+                        clicks_1 = try RydshiftMirror.Integer<Swift.Int32>.add(clicks_1, (1 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/fixtures/appkit/src/actions.rs", line: (35 as Swift.UInt32), column: (13 as Swift.UInt32)))
+                        do {
+                            var value_5: RydshiftMirror.Arguments
+                            let args: (RydshiftMirror.Str, Swift.Int32) = (try crate.actions.name(held_1), clicks_1)
+                            let value_6: RydshiftMirror.Str = args.0
+                            let called_closure_0: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                                return try RydshiftMirror.Str.Display.fmt(value_6, formatter)
+                            }
+                            let value_8: RydshiftMirror.Argument = RydshiftMirror.Argument(called_closure_0)
+                            let value_7: Swift.Int32 = args.1
+                            let called_closure_1: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                                return try RydshiftMirror.Integer<Swift.Int32>.Display.fmt(value_7, formatter_1)
+                            }
+                            let args_1: Swift.Array<RydshiftMirror.Argument> = [value_8, RydshiftMirror.Argument(called_closure_1)]
+                            value_5 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
+                            try RydshiftMirror.Io.print(value_5)
+                        }
+                        return
                     }
-                })
-                throw panic_1
+                    let called_closure_0: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                        if RydshiftMirror.Live.holds(owned_held_1) {
+                            owned_held_1 = false
+                            try crate.actions.Noisy._drop(held_1)
+                        }
+                    }
+                    let action: rydshift_0_1_0_[crate].crate.apple.actions.appkit.Action = try rydshift_0_1_0_[crate].crate.apple.actions.appkit.on_action(value_10, value_11, RydshiftMirror.Owning(value_9, drop: called_closure_0))
+                    var live_action: Swift.Bool = true
+                    do throws(RydshiftMirror.Panic) {
+                        do {
+                            let value_12 = button
+                            let value_13 = (value_12 as AppKit.NSControl)
+                            let value_14 = Swift.Optional<ObjectiveC.NSObject>.none
+                            value_13.performClick(value_14)
+                        }
+                        do {
+                            let value_15 = button
+                            let value_16 = (value_15 as AppKit.NSControl)
+                            let value_17 = Swift.Optional<ObjectiveC.NSObject>.none
+                            value_16.performClick(value_17)
+                        }
+                        do {
+                            var value_18: RydshiftMirror.Arguments
+                            let value_19 = button
+                            let temporary: RydshiftMirror.RustString = RydshiftApple.Bridge.rustText(value_19.title)
+                            let args_2: RydshiftMirror.Tuple1<RydshiftMirror.RustString> = RydshiftMirror.Tuple1(temporary)
+                            let value_20: RydshiftMirror.RustString = args_2._0
+                            let called_closure_1: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_2: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                                return try RydshiftMirror.RustString.Display.fmt(value_20, formatter_2)
+                            }
+                            let args_3: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_1)]
+                            value_18 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_3)
+                            try RydshiftMirror.Io.print(value_18)
+                        }
+                        do {
+                            live_action = false
+                            let value_21: rydshift_0_1_0_[crate].crate.apple.actions.appkit.Action = action
+                            try rydshift_0_1_0_[crate].crate.apple.actions.appkit.Action._drop(value_21)
+                        }
+                        do {
+                            let value_22 = button
+                            let value_23 = (value_22 as AppKit.NSControl)
+                            let value_24 = Swift.Optional<ObjectiveC.NSObject>.none
+                            value_23.performClick(value_24)
+                        }
+                        try RydshiftMirror.Io.print(RydshiftMirror.Arguments(text: RydshiftMirror.Str("done\n")))
+                        if RydshiftMirror.Live.holds(live_action) {
+                            live_action = false
+                            try rydshift_0_1_0_[crate].crate.apple.actions.appkit.Action._drop(action)
+                        }
+                        if RydshiftMirror.Live.holds(live_held) {
+                            live_held = false
+                            try crate.actions.Noisy._drop(held)
+                        }
+                        if RydshiftMirror.Live.holds(live__application) {
+                            live__application = false
+                            Swift.withExtendedLifetime(_application, { () -> () in
+                            })
+                        }
+                        return
+                    } catch let panic {
+                        let called_closure_2: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                            if RydshiftMirror.Live.holds(live_action) {
+                                try rydshift_0_1_0_[crate].crate.apple.actions.appkit.Action._drop(action)
+                            }
+                        }
+                        RydshiftMirror.Panics.unwinding(panic, called_closure_2)
+                        throw panic
+                    }
+                } catch let panic_1 {
+                    let called_closure_3: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                        if RydshiftMirror.Live.holds(live_held) {
+                            try crate.actions.Noisy._drop(held)
+                        }
+                    }
+                    RydshiftMirror.Panics.unwinding(panic_1, called_closure_3)
+                    throw panic_1
+                }
+            } catch let panic_2 {
+                let called_closure_4: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                    if RydshiftMirror.Live.holds(live__application) {
+                        Swift.withExtendedLifetime(_application, { () -> () in
+                        })
+                    }
+                }
+                RydshiftMirror.Panics.unwinding(panic_2, called_closure_4)
+                throw panic_2
             }
         }
     }

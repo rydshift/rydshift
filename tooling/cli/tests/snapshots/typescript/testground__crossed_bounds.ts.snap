@@ -1,5 +1,5 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
 import { I32, U8, RustString, Fmt, Dyn, Closure, print, Island, Vec, unwinding, Tuple, deref, Discriminant, Iter, Layouts, Location } from "@rydshift/mirror";
@@ -30,12 +30,12 @@ function dropGlue0<F>(value: Holder<F>, drop0?: (value: F) => void): void {
 function offset(base: number, by: number): {
 	"call"(caller0?: Location, traitCaller?: Location): number;
 }["call"] {
-	return closureOf$[crate]_71286(base, by);
+	return closureOf$[crate]_71297(base, by);
 }
 function summing(values: number[]): Remade<{
 	"call"(caller0?: Location, traitCaller?: Location): number;
 }["call"]> {
-	return closureOf$[crate]_71293(values);
+	return closureOf$[crate]_71304(values);
 }
 function seven(): number {
 	return 7;
@@ -3374,16 +3374,16 @@ export function impl0<F extends {
 }
 Island.registerValue("[crate]:2015", seven);
 Island.registerValue("[crate]:2016", nine);
-const closureOf$[crate]_71286 = (base2: number, by2: number): {
+const closureOf$[crate]_71297 = (base2: number, by2: number): {
 	"call"(caller0?: Location, traitCaller?: Location): number;
 }["call"] => {
 	const base3: number = base2;
 	const by3: number = by2;
-	return Island.closureMade("[crate]:71286", [base2, by2], (): number => {
+	return Island.closureMade("[crate]:71297", [base2, by2], (): number => {
 		return I32.add(base3, by3, panicSite0);
 	});
 };
-Island.registerClosure("[crate]:71286", Island.of<[number, number]>({
+Island.registerClosure("[crate]:71297", Island.of<[number, number]>({
 	encode: (writer, value) => {
 		Island.i32.encode(writer, value[0]);
 		Island.i32.encode(writer, value[1]);
@@ -3391,8 +3391,8 @@ Island.registerClosure("[crate]:71286", Island.of<[number, number]>({
 	decode: (reader) => {
 		return [Island.i32.decode(reader), Island.i32.decode(reader)];
 	}
-}), closureOf$[crate]_71286);
-const closureOf$[crate]_71293 = (values2: number[]): Remade<{
+}), closureOf$[crate]_71297);
+const closureOf$[crate]_71304 = (values2: number[]): Remade<{
 	"call"(caller0?: Location, traitCaller?: Location): number;
 }["call"]> => {
 	const make = (values3: number[]): Remade<{
@@ -3404,16 +3404,16 @@ const closureOf$[crate]_71293 = (values2: number[]): Remade<{
 			"call"(caller0?: Location, traitCaller?: Location): number;
 		}["call"]> => {
 			const made2: [number[]] = Tuple.Clone<[number[]]>([Vec.Clone(I32.Clone, void 0, Location.stdAt(stdSite0))], [void 0], Location.stdAt(stdSite1)).clone([values3]);
-			return closureOf$[crate]_71293(made2[0]);
+			return closureOf$[crate]_71304(made2[0]);
 		});
 	};
-	return Island.closureMade("[crate]:71293", [values2], make(values2));
+	return Island.closureMade("[crate]:71304", [values2], make(values2));
 };
-Island.registerClosure("[crate]:71293", Island.of<[number[]]>({
+Island.registerClosure("[crate]:71304", Island.of<[number[]]>({
 	encode: (writer, value) => {
 		Island.ownedVec(Island.i32).encode(writer, value[0]);
 	},
 	decode: (reader) => {
 		return [Island.ownedVec(Island.i32).decode(reader)];
 	}
-}), closureOf$[crate]_71293);
+}), closureOf$[crate]_71304);

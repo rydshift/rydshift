@@ -1,5 +1,5 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import RydshiftMirror
 import Foundation
@@ -89,9 +89,10 @@ extension crate {
                     var value_5: Swift.Optional<RydshiftMirror.Arguments> = nil
                     let args: RydshiftMirror.Tuple1<Swift.Bool> = RydshiftMirror.Tuple1(slept.isOk)
                     let value_6: Swift.Bool = args._0
-                    let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    let called_closure_0: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                         return try RydshiftMirror.Boolean.Display.fmt(value_6, formatter)
-                    })]
+                    }
+                    let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_0)]
                     value_5 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("slept "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
                     try RydshiftMirror.Io.print(value_5!)
                 }
@@ -123,15 +124,18 @@ extension crate {
                     let context: RydshiftMirror.Context = RydshiftMirror.Context(fromWaker: RydshiftMirror.Waker.noop)
                     do {
                         var value_9: Swift.Optional<RydshiftMirror.Arguments> = nil
-                        let args_2: RydshiftMirror.Tuple1<Swift.Bool> = RydshiftMirror.Tuple1((try RydshiftMirror.MutRef(get: { () -> RydshiftMirror.Future<RydshiftMirror.RustResult<(), any Swift.Error>> in
+                        let called_closure_1: () -> RydshiftMirror.Future<RydshiftMirror.RustResult<(), any Swift.Error>> = { () -> RydshiftMirror.Future<RydshiftMirror.RustResult<(), any Swift.Error>> in
                             return started
-                        }, set: { (written: RydshiftMirror.Future<RydshiftMirror.RustResult<(), any Swift.Error>>) -> () in
+                        }
+                        let called_closure_2: (RydshiftMirror.Future<RydshiftMirror.RustResult<(), any Swift.Error>>) -> () = { (written: RydshiftMirror.Future<RydshiftMirror.RustResult<(), any Swift.Error>>) -> () in
                             started = written
-                        }).value.poll(context, at: RydshiftMirror.Location(file: "fixtures/apple/src/tasks.rs", line: (26 as Swift.UInt32), column: (26 as Swift.UInt32)))).isPending)
+                        }
+                        let args_2: RydshiftMirror.Tuple1<Swift.Bool> = RydshiftMirror.Tuple1((try RydshiftMirror.MutRef(get: called_closure_1, set: called_closure_2).value.poll(context, at: RydshiftMirror.Location(file: "tooling/fixtures/apple/src/tasks.rs", line: (26 as Swift.UInt32), column: (26 as Swift.UInt32)))).isPending)
                         let value_10: Swift.Bool = args_2._0
-                        let args_3: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument({ (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                        let called_closure_3: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                             return try RydshiftMirror.Boolean.Display.fmt(value_10, formatter_1)
-                        })]
+                        }
+                        let args_3: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_3)]
                         value_9 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("pending "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_3)
                         try RydshiftMirror.Io.print(value_9!)
                     }
@@ -142,11 +146,12 @@ extension crate {
                     }
                     return RydshiftMirror.StepEnd<()>.ready(())
                 } catch let panic_1 {
-                    throw RydshiftMirror.Panics.unwound(panic_1, { () throws(RydshiftMirror.Panic) -> () in
+                    let called_closure_4: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                         if RydshiftMirror.Live.holds(live_pinned) {
                             try pinned.drop()
                         }
-                    })
+                    }
+                    throw RydshiftMirror.Panics.unwound(panic_1, called_closure_4)
                 }
             }
 
@@ -171,7 +176,7 @@ extension crate {
             @MainActor private func iteration() throws(RydshiftMirror.Panic) -> RydshiftMirror.StepEnd<()> {
                 do {
                     var value_2: Swift.Optional<RydshiftMirror.Poll<RydshiftMirror.RustResult<(), any Swift.Error>>> = nil
-                    value_2 = try self.__awaitee!.value.poll(self._task_context!, at: RydshiftMirror.Location(file: "fixtures/apple/src/tasks.rs", line: (16 as Swift.UInt32), column: (35 as Swift.UInt32)))
+                    value_2 = try self.__awaitee!.value.poll(self._task_context!, at: RydshiftMirror.Location(file: "tooling/fixtures/apple/src/tasks.rs", line: (16 as Swift.UInt32), column: (35 as Swift.UInt32)))
                     let value_3: RydshiftMirror.Poll<RydshiftMirror.RustResult<(), any Swift.Error>> = value_2!
                     block_1: do {
                         block_2: do {
@@ -249,9 +254,10 @@ extension crate {
                                 Swift.fatalError("an async machine resumed from an unknown state")
                         }
                     } catch let panic_2 {
-                        throw RydshiftMirror.Panics.unwound(panic_2, { () throws(RydshiftMirror.Panic) -> () in
+                        let called_closure_0: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                             try machine.drop_owned()
-                        })
+                        }
+                        throw RydshiftMirror.Panics.unwound(panic_2, called_closure_0)
                     }
                     if case .ready(let value_11) = ended_6! {
                         try machine.drop_owned()

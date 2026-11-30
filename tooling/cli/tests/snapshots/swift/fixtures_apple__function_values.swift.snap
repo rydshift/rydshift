@@ -1,0 +1,51 @@
+---
+source: tooling/cli/tests/generated.rs
+---
+import RydshiftMirror
+import Swift
+
+extension crate {
+    public enum function_values {
+        public struct Number {
+            public var _0: Swift.UInt8
+
+            public init(_ _0: Swift.UInt8) {
+                self._0 = _0
+            }
+        }
+
+        @MainActor public enum impl0 {
+            public typealias Value = crate.function_values.Number
+        }
+
+        public static func identity<T>(_ value: T) throws(RydshiftMirror.Panic) -> T where T: Swift.Sendable {
+            return value
+        }
+
+        public static func apply(_ function: RydshiftMirror.FnPointer<(crate.function_values.Number) throws(RydshiftMirror.Panic) -> crate.function_values.Number>, _ value: crate.function_values.Number) throws(RydshiftMirror.Panic) -> crate.function_values.Number {
+            let value_1 = function.function
+            return try value_1(value)
+        }
+
+        public static func main() throws(RydshiftMirror.Panic) -> () {
+            do {
+                var value: RydshiftMirror.Arguments
+                let closure: (crate.function_values.Number) throws(RydshiftMirror.Panic) -> crate.function_values.Number = { (argument: crate.function_values.Number) throws(RydshiftMirror.Panic) -> crate.function_values.Number in
+                    return try crate.function_values.identity(argument)
+                }
+                let args: RydshiftMirror.Tuple1<Swift.UInt8> = RydshiftMirror.Tuple1((try crate.function_values.apply(RydshiftMirror.FnPointer(RydshiftMirror.FnAddresses.address("function Function(SymbolId { krate: CrateKey(15123068273675447641), index: 142 })", [crate.function_values.Number.self]), closure), crate.function_values.Number((7 as Swift.UInt8))))._0)
+                let value_1: Swift.UInt8 = args._0
+                let called_closure_0: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Integer<Swift.UInt8>.Display.fmt(value_1, formatter)
+                }
+                let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_0)]
+                value = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
+                try RydshiftMirror.Io.print(value)
+            }
+            return
+        }
+    }
+}
+
+@MainActor extension crate.function_values.Number: Swift.Sendable {
+}

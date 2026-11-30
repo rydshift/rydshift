@@ -1,0 +1,47 @@
+---
+source: tooling/cli/tests/generated.rs
+---
+import RydshiftMirror
+import Foundation
+import RydshiftApple
+
+extension crate {
+    public enum chars {
+        public static func bridged_character(_ platform: RydshiftApple.Platform, _ value: Swift.Unicode.Scalar) throws(RydshiftMirror.Panic) -> Swift.Unicode.Scalar {
+            _ = platform
+            let value_1 = value
+            let value_2 = RydshiftApple.Bridge.platformChar(value_1)
+            return RydshiftApple.Bridge.rustChar(RydshiftApple.bridgedCharacter(value_2))
+        }
+
+        public static func main() throws(RydshiftMirror.Panic) -> () {
+            let value: Swift.Optional<RydshiftApple.Platform> = RydshiftApple.Platform.detect()
+            if !(value != nil) {
+                return
+            }
+            let platform: RydshiftApple.Platform = value!
+            do {
+                var value_1: RydshiftMirror.Arguments
+                _ = platform
+                let value_2 = RydshiftApple.Bridge.platformChar(("A" as Swift.Unicode.Scalar))
+                let value_4: Swift.Unicode.Scalar = RydshiftApple.Bridge.rustChar(RydshiftApple.bridgedCharacter(value_2))
+                _ = platform
+                let value_3 = RydshiftApple.Bridge.platformChar(("\u{1f600}" as Swift.Unicode.Scalar))
+                let args: (Swift.Unicode.Scalar, Swift.Unicode.Scalar) = (value_4, RydshiftApple.Bridge.rustChar(RydshiftApple.bridgedCharacter(value_3)))
+                let value_5: Swift.Unicode.Scalar = args.0
+                let called_closure_0: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Char.Display.fmt(value_5, formatter)
+                }
+                let value_7: RydshiftMirror.Argument = RydshiftMirror.Argument(called_closure_0)
+                let value_6: Swift.Unicode.Scalar = args.1
+                let called_closure_1: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Char.Display.fmt(value_6, formatter_1)
+                }
+                let args_1: Swift.Array<RydshiftMirror.Argument> = [value_7, RydshiftMirror.Argument(called_closure_1)]
+                value_1 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
+                try RydshiftMirror.Io.print(value_1)
+            }
+            return
+        }
+    }
+}

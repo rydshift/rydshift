@@ -9,7 +9,7 @@ export function dot(left: number[] | SliceMut<number>, right: number[] | SliceMu
 	const call = Island.begin();
 	Island.vec(Island.f64).encode(call, left);
 	Island.vec(Island.f64).encode(call, right);
-	const answer = Island.send(island, "rydshift:lib:testground_islands:island:215", call);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:275", call);
 	const value = Island.f64.decode(answer);
 	Island.finish(answer);
 	return value;
@@ -18,7 +18,7 @@ export function scale(values: number[] | SliceMut<number>, by: number): undefine
 	const call = Island.begin();
 	Island.vec(Island.f64).encode(call, Vec.toVec(values));
 	Island.f64.encode(call, by);
-	const answer = Island.sendChanging(island, "rydshift:lib:testground_islands:island:216", call, (changed) => {
+	const answer = Island.sendChanging(island, "rydshift:lib:testground_islands:island:276", call, (changed) => {
 		Vec.copyFromSlice(values, Island.vec(Island.f64).decode(changed));
 	});
 	Island.finish(answer);

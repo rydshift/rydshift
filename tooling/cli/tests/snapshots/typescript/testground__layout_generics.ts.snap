@@ -1,5 +1,5 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
 import { U8, U16, U32, U64, Usize, IntegerCrossing, Bool, RustString, Fmt, Dyn, print, Island, Vec, some, unwrapSome, panicArguments, unwinding, continued, continueUnwinding, Option, Result, Tuple, Unit, Range, RefRecord, TypeId, Ordering, Discriminant, HashMap, HashSet, BTreeSet, Unwind, Iter, Layouts, Location, Hasher, DefaultHasher, RandomState } from "@rydshift/mirror";
@@ -2351,7 +2351,7 @@ function ranks(): undefined {
 		"call"(arg0: Plain, arg1: {
 			"call"(arg0: number, caller0?: Location, traitCaller?: Location): Logged;
 		}["call"], caller0?: Location, traitCaller?: Location): [Logged, number][];
-	}["call"] = pointed$[crate]_164216;
+	}["call"] = pointed$[crate]_164227;
 	let v6!: Arguments;
 	const args11: [[Logged, number][]] = [taken(plain, bySix)] satisfies [[Logged, number][]];
 	const args12: Argument[] = [Fmt.arg(args11[0], Vec.Debug(Tuple.Debug<[Logged, number]>([impl5, U32.Debug])).fmt)] satisfies Argument[];
@@ -4094,7 +4094,7 @@ export function impl18<T>(layout0: SortLayout, drop0?: (value: T) => void): {
 	return record8;
 }
 Island.registerValue("[crate]:4571", bySix);
-const pointed$[crate]_164216: {
+const pointed$[crate]_164227: {
 	"call"(arg0: Plain, arg1: {
 		"call"(arg0: number, caller0?: Location, traitCaller?: Location): Logged;
 	}["call"], caller0?: Location, traitCaller?: Location): [Logged, number][];
@@ -4114,4 +4114,4 @@ const pointed$[crate]_164216: {
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 };
-Island.registerValue("[crate]:164216", pointed$[crate]_164216);
+Island.registerValue("[crate]:164227", pointed$[crate]_164227);

@@ -1,0 +1,197 @@
+---
+source: tooling/cli/tests/generated.rs
+---
+import RydshiftMirror
+import Foundation
+import ObjectiveC
+import RydshiftApple
+
+extension crate {
+    public enum host_protocols {
+        public protocol Parent {
+            associatedtype Value
+
+            static func _shim_number(_ param0: Value) throws(RydshiftMirror.Panic) -> Swift.UInt32
+
+            static func number(_ param0: Value, _ caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.UInt32
+        }
+
+        public protocol Object_Parent: RydshiftMirror.DynamicLayout {
+            func Parent_number() throws(RydshiftMirror.Panic) -> Swift.UInt32
+
+            func drop() throws(RydshiftMirror.Panic) -> ()
+
+            func rustLayout() -> RydshiftMirror.RustLayout
+        }
+
+        public enum Dyn_Parent {
+            public struct Boxed<ObjectImplWitness: crate.host_protocols.Parent>: Object_Parent {
+                public var value: RydshiftMirror.Box<ObjectImplWitness.Value>
+
+                public var glue: () throws(RydshiftMirror.Panic) -> ()
+
+                public var layout: RydshiftMirror.RustLayout
+
+                public init(_ value: RydshiftMirror.Box<ObjectImplWitness.Value>, _ rustLayout: RydshiftMirror.RustLayout, _ glue: @escaping () throws(RydshiftMirror.Panic) -> ()) {
+                    self.value = value
+                    self.layout = rustLayout
+                    self.glue = glue
+                }
+
+                public func Parent_number() throws(RydshiftMirror.Panic) -> Swift.UInt32 {
+                    return try ObjectImplWitness._shim_number(self.value.value)
+                }
+
+                public func drop() throws(RydshiftMirror.Panic) -> () {
+                    try self.glue()
+                }
+
+                public func rustLayout() -> RydshiftMirror.RustLayout {
+                    return self.layout
+                }
+            }
+
+            public struct Placed<ObjectImplWitness: crate.host_protocols.Parent>: Object_Parent {
+                public var value: RydshiftMirror.MutRef<ObjectImplWitness.Value>
+
+                public var glue: () throws(RydshiftMirror.Panic) -> ()
+
+                public var layout: RydshiftMirror.RustLayout
+
+                public init(_ value: RydshiftMirror.MutRef<ObjectImplWitness.Value>, _ rustLayout: RydshiftMirror.RustLayout, _ glue: @escaping () throws(RydshiftMirror.Panic) -> ()) {
+                    self.value = value
+                    self.layout = rustLayout
+                    self.glue = glue
+                }
+
+                public func Parent_number() throws(RydshiftMirror.Panic) -> Swift.UInt32 {
+                    return try ObjectImplWitness._shim_number(self.value.value)
+                }
+
+                public func drop() throws(RydshiftMirror.Panic) -> () {
+                    try self.glue()
+                }
+
+                public func rustLayout() -> RydshiftMirror.RustLayout {
+                    return self.layout
+                }
+            }
+
+            public struct Lent<ObjectImplWitness: crate.host_protocols.Parent>: Object_Parent {
+                public var value: ObjectImplWitness.Value
+
+                public var glue: () throws(RydshiftMirror.Panic) -> ()
+
+                public var layout: RydshiftMirror.RustLayout
+
+                public init(_ value: ObjectImplWitness.Value, _ rustLayout: RydshiftMirror.RustLayout, _ glue: @escaping () throws(RydshiftMirror.Panic) -> ()) {
+                    self.value = value
+                    self.layout = rustLayout
+                    self.glue = glue
+                }
+
+                public func Parent_number() throws(RydshiftMirror.Panic) -> Swift.UInt32 {
+                    return try ObjectImplWitness._shim_number(self.value)
+                }
+
+                public func drop() throws(RydshiftMirror.Panic) -> () {
+                    try self.glue()
+                }
+
+                public func rustLayout() -> RydshiftMirror.RustLayout {
+                    return self.layout
+                }
+            }
+
+            public enum Witness: crate.host_protocols.Parent {
+                public typealias Value = any crate.host_protocols.Object_Parent
+
+                public static func number(_ param0: any crate.host_protocols.Object_Parent, _ caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.UInt32 {
+                    return try Self.number(param0)
+                }
+
+                public static func _shim_number(_ param0: any crate.host_protocols.Object_Parent) throws(RydshiftMirror.Panic) -> Swift.UInt32 {
+                    return try Self.number(param0)
+                }
+
+                public static func number(_ param0: any crate.host_protocols.Object_Parent) throws(RydshiftMirror.Panic) -> Swift.UInt32 {
+                    return try param0.Parent_number()
+                }
+            }
+        }
+
+        public protocol GenericAdapter {
+            associatedtype Value
+
+            associatedtype T
+
+            associatedtype Bound1: crate.host_protocols.Parent where Bound1.Value == Value
+
+            static func _adapt(_ value: Value) -> any Foundation.URLSessionDelegate
+        }
+
+        public struct Value {
+            public var _0: Swift.UInt32
+
+            public init(_ _0: Swift.UInt32) {
+                self._0 = _0
+            }
+        }
+
+        public enum impl0: crate.host_protocols.Parent {
+            public typealias Value = crate.host_protocols.Value
+
+            public static func number(_ this: crate.host_protocols.Value, _ caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.UInt32 {
+                return try Self.number(this)
+            }
+
+            public static func _shim_number(_ this: crate.host_protocols.Value) throws(RydshiftMirror.Panic) -> Swift.UInt32 {
+                return try Self.number(this)
+            }
+
+            public static func number(_ this: crate.host_protocols.Value) throws(RydshiftMirror.Panic) -> Swift.UInt32 {
+                return this._0
+            }
+        }
+
+        @MainActor public enum impl1: @MainActor crate.host_protocols.GenericAdapter {
+            public typealias Value = crate.host_protocols.Value
+
+            public typealias T = Swift.UInt8
+
+            public typealias Bound1 = crate.host_protocols.impl0
+
+            @MainActor public final class Adapter: ObjectiveC.NSObject, Foundation.URLSessionDelegate {
+                public var value: crate.host_protocols.Value
+
+                public init(_ value: crate.host_protocols.Value) {
+                    self.value = value
+                    super.init()
+                }
+            }
+
+            public static func _adapt(_ value: Value) -> any Foundation.URLSessionDelegate {
+                return Adapter(value)
+            }
+        }
+
+        public static func number<T, Witness1: crate.host_protocols.GenericAdapter, DropT: RydshiftMirror.DropGlue>(_ value: T, _ witness1: Witness1.Type, _ dropT: DropT.Type) throws(RydshiftMirror.Panic) -> Swift.UInt32 where Witness1.Value == T, Witness1.T == Swift.UInt8, DropT.Value == T {
+            return try Witness1.Bound1.number(value, RydshiftMirror.Location(file: "tooling/fixtures/apple/src/host_protocols.rs", line: (22 as Swift.UInt32), column: (11 as Swift.UInt32)))
+        }
+
+        @MainActor public static func main() throws(RydshiftMirror.Panic) -> () {
+            do {
+                var value: RydshiftMirror.Arguments
+                let args: RydshiftMirror.Tuple1<Swift.UInt32> = RydshiftMirror.Tuple1(try crate.host_protocols.number(crate.host_protocols.Value((7 as Swift.UInt32)), crate.host_protocols.impl1.self, RydshiftMirror.NoGlue<crate.host_protocols.Value>.self))
+                let value_1: Swift.UInt32 = args._0
+                let called_closure_0: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Integer<Swift.UInt32>.Display.fmt(value_1, formatter)
+                }
+                let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_0)]
+                value = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
+                try RydshiftMirror.Io.print(value)
+            }
+            return
+        }
+    }
+}

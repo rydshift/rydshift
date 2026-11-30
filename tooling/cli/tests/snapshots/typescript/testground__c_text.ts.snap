@@ -1251,7 +1251,7 @@ function madeOfText(): undefined {
 		debugHex: null
 	}]);
 	print(v12);
-	const nonZero: number[] = Iter.collectVec(Iter.filterMap(Vec.intoIter<number>([110, 122] satisfies number[], void 0, "positional"), pointed$[crate]_12176), void 0, {
+	const nonZero: number[] = Iter.collectVec(Iter.filterMap(Vec.intoIter<number>([110, 122] satisfies number[], void 0, "positional"), pointed$[crate]_40391), void 0, {
 		size: 1,
 		align: 1,
 		niche: {
@@ -4442,7 +4442,7 @@ function indexedAndStepped(): undefined {
 		97,
 		112,
 		0
-	])), pointed$[crate]_15098));
+	])), pointed$[crate]_43313));
 	let v12!: Arguments;
 	const args21: [RustString, RustString] = [stepped<CStrBytes>(CStr.bytes(CStr.literal([
 		115,
@@ -4633,17 +4633,17 @@ export function panicCaseNotNulTerminated(): undefined {
 	print(v);
 	return;
 }
-const pointed$[crate]_12176: {
+const pointed$[crate]_40391: {
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): Option<number>;
 }["call"] = (argument0_: number): Option<number> => {
 	return ((value: number): Option<number> => {
 		return value === 0 ? null : value;
 	})(argument0_);
 };
-Island.registerValue("[crate]:12176", pointed$[crate]_12176);
-const pointed$[crate]_15098: {
+Island.registerValue("[crate]:40391", pointed$[crate]_40391);
+const pointed$[crate]_43313: {
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): string;
 }["call"] = (argument0_: number): string => {
 	return Char.fromU8(argument0_);
 };
-Island.registerValue("[crate]:15098", pointed$[crate]_15098);
+Island.registerValue("[crate]:43313", pointed$[crate]_43313);

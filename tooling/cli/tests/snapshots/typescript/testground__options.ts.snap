@@ -1329,7 +1329,7 @@ function owned(): undefined {
 				return RustString.toUppercase(text.text);
 			}),
 			Option.andThen(Option.Clone(RustString.Clone).clone(value), (text2: RustString): Option<RustString> => {
-				return Option.map(Str.stripPrefix(text2.text, "r"), pointed$[crate]_104626);
+				return Option.map(Str.stripPrefix(text2.text, "r"), pointed$[crate]_195090);
 			}),
 			Option.filter(Option.Clone(RustString.Clone).clone(value), (text3: RustString): boolean => {
 				return IntegerCrossing.wideHybrid(RustString.len(text3)) === 4;
@@ -2300,9 +2300,9 @@ export const impl0 = { deref: (arg0: Wrapped) => {
 export const impl1 = { derefMut: (arg0: Wrapped | Ref<Wrapped>) => {
 	return derefMut(mirrorDeref(arg0));
 } };
-const pointed$[crate]_104626: {
+const pointed$[crate]_195090: {
 	"call"(arg0: string, caller0?: Location, traitCaller?: Location): RustString;
 }["call"] = (argument0_: string): RustString => {
 	return RustString.from(argument0_);
 };
-Island.registerValue("[crate]:104626", pointed$[crate]_104626);
+Island.registerValue("[crate]:195090", pointed$[crate]_195090);

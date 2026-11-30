@@ -1,5 +1,5 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import RydshiftMirror
 
@@ -626,7 +626,7 @@ extension crate {
                 let closure: (Swift.Int32) throws(RydshiftMirror.Panic) -> Swift.Int32 = { (value_41: Swift.Int32) throws(RydshiftMirror.Panic) -> Swift.Int32 in
                     return try RydshiftMirror.Integer<Swift.Int32>.add(value_41, (1 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/testground/src/callables.rs", line: (98 as Swift.UInt32), column: (26 as Swift.UInt32)))
                 }
-                let value_43: RydshiftMirror.FnPointer<(Swift.Int32) throws(RydshiftMirror.Panic) -> Swift.Int32> = RydshiftMirror.FnPointer(RydshiftMirror.FnAddresses.address("closure SpanId { krate: CrateKey(1743228593190514389), index: 46627 }", []), closure)
+                let value_43: RydshiftMirror.FnPointer<(Swift.Int32) throws(RydshiftMirror.Panic) -> Swift.Int32> = RydshiftMirror.FnPointer(RydshiftMirror.FnAddresses.address("closure SpanId { krate: CrateKey(2883143925700350654), index: 46636 }", []), closure)
                 let closure_1: (Swift.Int32) throws(RydshiftMirror.Panic) -> Swift.Int32 = { (value_42: Swift.Int32) throws(RydshiftMirror.Panic) -> Swift.Int32 in
                     return try RydshiftMirror.Integer<Swift.Int32>.add(value_42, (2 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/testground/src/callables.rs", line: (98 as Swift.UInt32), column: (45 as Swift.UInt32)))
                 }
@@ -643,7 +643,7 @@ extension crate {
                     let crossed_1: RydshiftMirror.Owning<Swift.Int32, RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32> = value_46
                     return crossed_1
                 }
-                let value_49: Swift.Int32 = try crate.callables.sum_all([value_43, RydshiftMirror.FnPointer(RydshiftMirror.FnAddresses.address("closure SpanId { krate: CrateKey(1743228593190514389), index: 46634 }", []), closure_1)].map(called_closure_20), (10 as Swift.Int32))
+                let value_49: Swift.Int32 = try crate.callables.sum_all([value_43, RydshiftMirror.FnPointer(RydshiftMirror.FnAddresses.address("closure SpanId { krate: CrateKey(2883143925700350654), index: 46643 }", []), closure_1)].map(called_closure_20), (10 as Swift.Int32))
                 let value_47: (Swift.Int32) throws(RydshiftMirror.Panic) -> Swift.Int32 = add
                 let called_closure_21: (@escaping (Swift.Int32) throws(RydshiftMirror.Panic) -> Swift.Int32) -> RydshiftMirror.Owning<Swift.Int32, RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32> = { (crossing_2: @escaping (Swift.Int32) throws(RydshiftMirror.Panic) -> Swift.Int32) -> RydshiftMirror.Owning<Swift.Int32, RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32> in
                     let value_48 = RydshiftMirror.Owning(crossing_2, drop: nil)
@@ -2505,7 +2505,7 @@ extension crate {
             }
 
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 13875698934855440617, high: 14813637973100014008)
+                return RydshiftMirror.TypeId(low: 11012041719278722801, high: 13918794145779805729)
             }
         }
 
@@ -2527,7 +2527,7 @@ extension crate {
             }
 
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 15611829854489864067, high: 16946526293455948299)
+                return RydshiftMirror.TypeId(low: 15482855214389159365, high: 12774663517011483208)
             }
         }
 
@@ -2549,7 +2549,7 @@ extension crate {
             }
 
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 8852380038028183756, high: 4102592930935673649)
+                return RydshiftMirror.TypeId(low: 7899864520630713564, high: 15404124777943214280)
             }
         }
 
@@ -2571,7 +2571,7 @@ extension crate {
             }
 
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 14081056336203185971, high: 4649888396027922328)
+                return RydshiftMirror.TypeId(low: 1141373334704413818, high: 14126697243641033992)
             }
         }
 
@@ -2593,7 +2593,7 @@ extension crate {
             }
 
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 13809229226039402246, high: 1966276657078045340)
+                return RydshiftMirror.TypeId(low: 13333998878409069492, high: 618697119437259038)
             }
         }
 
@@ -2615,7 +2615,7 @@ extension crate {
             }
 
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 597668588864619380, high: 2509467916492077894)
+                return RydshiftMirror.TypeId(low: 16264910955332631427, high: 11851651253777316759)
             }
         }
 

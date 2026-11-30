@@ -1,5 +1,5 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import RydshiftMirror
 import Foundation
@@ -23,7 +23,7 @@ extension crate.counts {
             public static func substring_to(_ this: Foundation.NSString, _ index: Swift.UInt) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
                 let value = this
                 let value_1 = index
-                let value_2 = try RydshiftApple.Bridge.platformCount(value_1, at: RydshiftMirror.Location(file: "fixtures/apple/src/counts.rs", line: (32 as Swift.UInt32), column: (9 as Swift.UInt32)))
+                let value_2 = try RydshiftApple.Bridge.platformCount(value_1, at: RydshiftMirror.Location(file: "tooling/fixtures/apple/src/counts.rs", line: (32 as Swift.UInt32), column: (9 as Swift.UInt32)))
                 return RydshiftApple.Bridge.rustText(value.substring(to: value_2))
             }
         }

@@ -1,5 +1,5 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
 import { I32, U8, U32, U64, Usize, IntegerCrossing, F64, Char, Str, RustString, Fmt, Closure, print, Island, Vec, some, unwrapSome, unwinding, Option, Result, Tuple, RangeInclusive, Range, ref, RefRecord, deref, ParseIntError, Ordering, Discriminant, HashMap, BTreeMap, VecDeque, BinaryHeap, Reverse, Iter, Layouts, Location, RandomState } from "@rydshift/mirror";
@@ -138,7 +138,7 @@ function tokenize(expression: string): RustString[] {
 			}
 			let token: RustString = RustString.fromChar(character);
 			loop2: while (true) {
-				if (Char.isAsciiDigit(character) && Option.isSomeAnd(Iter.peek(characters), pointed$[crate]_226234)) {
+				if (Char.isAsciiDigit(character) && Option.isSomeAnd(Iter.peek(characters), pointed$[crate]_226245)) {
 					const extended: Ref<RustString> = ref(() => {
 						return token;
 					}, (value: RustString) => {
@@ -2765,9 +2765,9 @@ export const impl5 = { clone: (arg0: Countdown, _at?: Location) => {
 export const impl6 = { next: (arg0: Countdown | Ref<Countdown>) => {
 	return next2(deref(arg0));
 } };
-const pointed$[crate]_226234: {
+const pointed$[crate]_226245: {
 	"call"(arg0: string, caller0?: Location, traitCaller?: Location): boolean;
 }["call"] = (argument0_: string): boolean => {
 	return Char.isAsciiDigit(argument0_);
 };
-Island.registerValue("[crate]:226234", pointed$[crate]_226234);
+Island.registerValue("[crate]:226245", pointed$[crate]_226245);

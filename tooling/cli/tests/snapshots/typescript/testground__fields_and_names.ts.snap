@@ -1,5 +1,5 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
 import { I32, U8, Usize, IntegerCrossing, Bool, Char, Str, RustString, Fmt, Formatter, print, Island, Vec, some, ok, err, unwrapSome, panicLiteral, unwinding, continued, continueUnwinding, Option, Result, Tuple, Range as MirrorRange, deref, Ordering, Discriminant, Iter, Layouts, Location, Browser } from "@rydshift/mirror";
@@ -914,7 +914,7 @@ function chained<
 							{
 								let unwound2 = false;
 								try {
-									s = (Island.instanceValue("[crate]:95755:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+									s = (Island.instanceValue("[crate]:95766:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
 										return (argument0_: Chain<I, Associated0>): Chain<I, Associated0> => {
 											let live3 = true;
 											{
@@ -2606,7 +2606,7 @@ export const impl11 = { eq: (arg0: Range, arg1: Range, _at?: Location) => {
 } & {
 	readonly Item_drop?: ((value: Associated0) => void) | undefined;
 }, layout0: SortLayout, drop0?: (value: I) => void): unknown {
-	return [(Island.instanceValue("[crate]:95755:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+	return [(Island.instanceValue("[crate]:95766:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
 		return (argument0_: Chain<I, Associated0>): Chain<I, Associated0> => {
 			let live = true;
 			{
@@ -2687,7 +2687,7 @@ Island.registerMaker("values:[crate]:2996", function<
 } & {
 	readonly Item_drop?: ((value: Associated0) => void) | undefined;
 }, layout0: SortLayout, drop0?: (value: I) => void): unknown {
-	return [(Island.instanceValue("[crate]:95755:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+	return [(Island.instanceValue("[crate]:95766:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
 		return (argument0_: Chain<I, Associated0>): Chain<I, Associated0> => {
 			let live = true;
 			{

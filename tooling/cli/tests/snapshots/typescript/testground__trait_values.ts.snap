@@ -2,30 +2,30 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
-import { I32, I64, Isize, U8, U16, U32, Usize, F64, Char, Str, RustString, Fmt, Formatter, Dyn, Closure, print, Island, Vec, some, panicArguments, unwinding, Option, Tuple, ref, RefRecord, deref, Discriminant, Layouts, Location, Waker, Cow } from "@rydshift/mirror";
+import { I32, I64, Isize, U8, U16, U32, Usize, F64, Bool, Char, Str, RustString, Fmt, Formatter, Dyn, Closure, print, Island, Vec, some, panicArguments, unwinding, Option, Tuple, ref, RefRecord, deref, Discriminant, Layouts, Location, Waker, Cow } from "@rydshift/mirror";
 import type { DynBound, Result, Arguments, Argument, Ref, FmtError, SortLayout, Remade } from "@rydshift/mirror";
 import { Loud, impl0 as impl0_2, drop as drop_2 } from "./kit.ts";
-const panicSite0 = Location.at("tooling/testground/src/trait_values.rs", 86, 9);
-const panicSite1 = Location.at("tooling/testground/src/trait_values.rs", 109, 9);
+const panicSite0 = Location.at("tooling/testground/src/trait_values.rs", 103, 9);
+const panicSite1 = Location.at("tooling/testground/src/trait_values.rs", 126, 9);
 const stdSite0 = Location.librarySite("library/core/src/ops/function.rs", 79, 5);
-const panicSite2 = Location.at("tooling/testground/src/trait_values.rs", 120, 9);
-const panicSite3 = Location.at("tooling/testground/src/trait_values.rs", 127, 5);
-const panicSite4 = Location.at("tooling/testground/src/trait_values.rs", 131, 5);
+const panicSite2 = Location.at("tooling/testground/src/trait_values.rs", 137, 9);
+const panicSite3 = Location.at("tooling/testground/src/trait_values.rs", 144, 5);
+const panicSite4 = Location.at("tooling/testground/src/trait_values.rs", 148, 5);
 const stdSite1 = Location.librarySite("library/core/src/ops/function.rs", 166, 5);
-const panicSite5 = Location.at("tooling/testground/src/trait_values.rs", 131, 14);
-const panicSite6 = Location.at("tooling/testground/src/trait_values.rs", 139, 41);
-const panicSite7 = Location.at("tooling/testground/src/trait_values.rs", 146, 13);
+const panicSite5 = Location.at("tooling/testground/src/trait_values.rs", 148, 14);
+const panicSite6 = Location.at("tooling/testground/src/trait_values.rs", 156, 41);
+const panicSite7 = Location.at("tooling/testground/src/trait_values.rs", 163, 13);
 const stdSite2 = Location.librarySite("library/core/src/clone.rs", 236, 5);
-const panicSite8 = Location.at("tooling/testground/src/trait_values.rs", 153, 23);
-const panicSite9 = Location.at("tooling/testground/src/trait_values.rs", 155, 13);
-const panicSite10 = Location.at("tooling/testground/src/trait_values.rs", 162, 13);
-const panicSite11 = Location.at("tooling/testground/src/trait_values.rs", 170, 11);
-const panicSite12 = Location.at("tooling/testground/src/trait_values.rs", 209, 9);
-const panicSite13 = Location.at("tooling/testground/src/trait_values.rs", 214, 9);
-const panicSite14 = Location.at("tooling/testground/src/trait_values.rs", 219, 9);
-const panicSite15 = Location.at("tooling/testground/src/trait_values.rs", 226, 5);
-const panicSite16 = Location.at("tooling/testground/src/trait_values.rs", 241, 13);
-const panicSite17 = Location.at("tooling/testground/src/trait_values.rs", 251, 24);
+const panicSite8 = Location.at("tooling/testground/src/trait_values.rs", 170, 23);
+const panicSite9 = Location.at("tooling/testground/src/trait_values.rs", 172, 13);
+const panicSite10 = Location.at("tooling/testground/src/trait_values.rs", 179, 13);
+const panicSite11 = Location.at("tooling/testground/src/trait_values.rs", 187, 11);
+const panicSite12 = Location.at("tooling/testground/src/trait_values.rs", 226, 9);
+const panicSite13 = Location.at("tooling/testground/src/trait_values.rs", 231, 9);
+const panicSite14 = Location.at("tooling/testground/src/trait_values.rs", 236, 9);
+const panicSite15 = Location.at("tooling/testground/src/trait_values.rs", 243, 5);
+const panicSite16 = Location.at("tooling/testground/src/trait_values.rs", 258, 13);
+const panicSite17 = Location.at("tooling/testground/src/trait_values.rs", 268, 24);
 function dropGlue0<T>(value: T[], drop0?: (value: T) => void): void {
 	Vec.dropEach(value, (element) => {
 		if (drop0 !== void 0) {
@@ -70,6 +70,37 @@ export function fmt2<T>(self: Tagged<T>, f: Formatter, dictionary1: {
 	return Fmt.debugStructFieldsFinish(f, "Tagged", ["id", "marker"], [self.id, self.marker], [U8.Debug, { fmt: (value: undefined, formatter: Formatter) => {
 		return Formatter.writeStr(formatter, "PhantomData<" + layout0.name + ">");
 	} }]);
+}
+type Local = {
+	id: number;
+	local: undefined;
+};
+export function clone3(self: Local): Local {
+	return {
+		id: U8.Clone.clone(self.id),
+		local: { clone: (value: unknown) => {
+			return void 0;
+		} }.clone(self.local)
+	} satisfies Local;
+}
+export function fmt3(self: Local, f: Formatter): Result<undefined, FmtError> {
+	return Fmt.debugStructFieldsFinish(f, "Local", ["id", "local"], [self.id, self.local], [U8.Debug, { fmt: (value: undefined, formatter: Formatter) => {
+		return Formatter.writeStr(formatter, "PhantomData<" + "*const ()" + ">");
+	} }]);
+}
+export function eq(self: Local, other: Local): boolean {
+	return self.id === other.id && {
+		...{ eq: (left: unknown, right: unknown) => {
+			return true;
+		} },
+		isEq: true
+	}.eq(self.local, other.local);
+}
+function kept(id: number): Local {
+	return {
+		id,
+		local: void 0
+	} satisfies Local;
 }
 function marked<T>(marker: undefined, layout0: SortLayout, drop0?: (value: T) => void): RustString {
 	let v!: RustString;
@@ -536,6 +567,60 @@ function phantoms(): undefined {
 		}
 	]);
 	print(v7);
+	const local: Local = kept(4);
+	local.local;
+	let v8!: Arguments;
+	const args15: [number, boolean, Local] = [
+		local.id,
+		eq(impl7.clone(local), kept(5)),
+		local
+	] satisfies [number, boolean, Local];
+	const args16: Argument[] = [
+		Fmt.arg(args15[2], impl8.fmt),
+		Fmt.arg(args15[0], U8.Display.fmt),
+		Fmt.arg(args15[1], Bool.Display.fmt)
+	] satisfies Argument[];
+	v8 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		"\n"
+	], args16, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v8);
 	return;
 }
 export function next(value2: number): number {
@@ -664,7 +749,7 @@ function protocols(): undefined {
 			"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
 		}["call"]>((value2: number): number => {
 			return I32.add(value2, 2, panicSite6);
-		}, impl9<{
+		}, impl13<{
 			"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
 		}["call"]>())
 	] satisfies [number, number, number];
@@ -755,7 +840,7 @@ function protocols(): undefined {
 			};
 			const args5: [number] = [apply<undefined, Remade<{
 				"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
-			}["call"]>>(make(held), impl9<Remade<{
+			}["call"]>>(make(held), impl13<Remade<{
 				"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
 			}["call"]>>((value: Remade<{
 				"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
@@ -782,7 +867,7 @@ function protocols(): undefined {
 			let count: number = 0;
 			let v4!: Arguments;
 			const args7: [number, number, number] = [
-				addThree<undefined, number>(1, 2, 3, I32.Add, I32.Clone, I32.Clone, I32.Debug, impl10(I32.Add, I32.Clone, I32.Clone, I32.Debug)),
+				addThree<undefined, number>(1, 2, 3, I32.Add, I32.Clone, I32.Clone, I32.Debug, impl14(I32.Add, I32.Clone, I32.Clone, I32.Debug)),
 				apply2<{
 					"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
 				}["call"]>((value4: number): number => {
@@ -1094,7 +1179,7 @@ function runtimeValues(): undefined {
 	showArguments(Fmt.compose(["value 7"], [], []));
 	showLocation(panicSite15);
 	Waker.wake(deref(cloned<Waker>(Waker.noop(), Waker.Clone)));
-	const vt = impl12;
+	const vt = impl16;
 	let boxed: Dyn<{
 		"step"(arg0: unknown): number;
 		"peek"(arg0: unknown): number;
@@ -1196,7 +1281,7 @@ function runtimeValues(): undefined {
 				try {
 					const t: Counter = { 0: 7 } satisfies Counter;
 					tmp = t;
-					const vt2 = impl12;
+					const vt2 = impl16;
 					const shared: Dyn<{
 						"step"(arg0: unknown): number;
 						"peek"(arg0: unknown): number;
@@ -1548,7 +1633,7 @@ export function OUTPUT2(): number | bigint {
 	return OUTPUT2Cell.v;
 }
 function ownedAndSelected(): undefined {
-	const local: Owned = made<Borrowed, Owned>({ 0: 4 } satisfies Borrowed, impl14);
+	const local: Owned = made<Borrowed, Owned>({ 0: 4 } satisfies Borrowed, impl18);
 	let v!: Arguments;
 	const args: [string, number, number] = [
 		borrowed<string, RustString>(RustString.from("owned"), {
@@ -1560,7 +1645,7 @@ function ownedAndSelected(): undefined {
 			} }
 		}),
 		local[0][0],
-		borrowed<Borrowed, Owned>(local, impl14)[0]
+		borrowed<Borrowed, Owned>(local, impl18)[0]
 	] satisfies [string, number, number];
 	const args2: Argument[] = [
 		Fmt.arg(args[0], Str.Display.fmt),
@@ -2075,7 +2160,7 @@ export function panicCaseLocalBorrow(): undefined {
 		0: { 0: { 0: 0 } satisfies Borrowed } satisfies Owned
 	};
 	const cow: Cow<Borrowed, Owned> = variant;
-	Cow.deref(cow, impl14);
+	Cow.deref(cow, impl18);
 	return;
 }
 export const impl1 = { clone: (arg0: Marker, _at?: Location) => {
@@ -2137,13 +2222,22 @@ export function impl6<T>(dictionary1: {
 	} };
 	return record3;
 }
-export const impl7 = { next: (arg0: number) => {
+export const impl7 = { clone: (arg0: Local, _at?: Location) => {
+	return clone3(arg0);
+} };
+export const impl8 = { fmt: (arg0: Local, arg1: Formatter) => {
+	return fmt3(arg0, arg1);
+} };
+export const impl10 = { eq: (arg0: Local, arg1: Local, _at?: Location) => {
+	return eq(arg0, arg1);
+} };
+export const impl11 = { next: (arg0: number) => {
 	return next(arg0);
 } };
-export const impl8 = { value: () => {
+export const impl12 = { value: () => {
 	return value();
 } };
-export function impl9<Function extends {
+export function impl13<Function extends {
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
 }["call"]>(drop0?: (value: Function) => void): {
 	"apply"(arg0: Function): number;
@@ -2153,7 +2247,7 @@ export function impl9<Function extends {
 	} };
 	return record4;
 }
-export function impl10<T>(dictionary0: {
+export function impl14<T>(dictionary0: {
 	readonly add: (left: T, right: T, at?: Location) => T;
 } & {
 	readonly Output_drop?: ((value: T) => void) | undefined;
@@ -2177,7 +2271,7 @@ export function impl10<T>(dictionary0: {
 	} };
 	return record5;
 }
-export const impl12 = {
+export const impl16 = {
 	step: (arg0: Counter | Ref<Counter>) => {
 		return step(deref(arg0));
 	},
@@ -2188,13 +2282,13 @@ export const impl12 = {
 		return finish(arg0);
 	}
 };
-export const impl13 = { borrow: (arg0: Owned) => {
+export const impl17 = { borrow: (arg0: Owned) => {
 	return borrow(arg0);
 } };
-export const impl14 = {
+export const impl18 = {
 	toOwned: (arg0: Borrowed) => {
 		return toOwned(arg0);
 	},
-	owned_0: impl13
+	owned_0: impl17
 };
-Island.registerValue("[crate]:3766", Selected.incremented);
+Island.registerValue("[crate]:8103", Selected.incremented);

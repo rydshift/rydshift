@@ -1,5 +1,5 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
 import { Isize, U8, Usize, IntegerCrossing, Bool, Char, Str, RustString, Fmt, print, Island, Vec, some, ok, panicLiteral, unwinding, Option, Result, Tuple, Unit, Range, ref, Rc, Cell, RefCell, BorrowRef, Mutex, MutexGuard, PoisonError, Never, TryFromSliceError, RangeFull, Discriminant, HashMap, HashSet, BTreeMap, BTreeSet, VecDeque, BinaryHeap, Iter, Location, Cow } from "@rydshift/mirror";
@@ -1546,7 +1546,7 @@ function triedByInto(): undefined {
 	}), void 0, "positional"), Location.stdAt(stdSite2)));
 	let v!: Arguments;
 	const args: [Result<number, never>, Result<RustString, never>, Result<number[], never>, Result<string, never>] = [
-		Result.map(iterator, pointed$[crate]_28827),
+		Result.map(iterator, pointed$[crate]_28836),
 		text,
 		itself,
 		boxedText
@@ -2872,9 +2872,9 @@ export function main(): undefined {
 	boundViews();
 	return;
 }
-const pointed$[crate]_28827: {
+const pointed$[crate]_28836: {
 	"call"(arg0: ArrayIter<number>, caller0?: Location, traitCaller?: Location): number;
 }["call"] = (argument0_: ArrayIter<number>): number => {
 	return Iter.sum(argument0_, U8);
 };
-Island.registerValue("[crate]:28827", pointed$[crate]_28827);
+Island.registerValue("[crate]:28836", pointed$[crate]_28836);

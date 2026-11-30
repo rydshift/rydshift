@@ -1,5 +1,5 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import RydshiftMirror
 
@@ -1166,7 +1166,7 @@ extension crate.crossed_iterators {
                         let closure: (I) throws(RydshiftMirror.Panic) -> Swift.UInt = { (argument_1: I) throws(RydshiftMirror.Panic) -> Swift.UInt in
                             return try crate.crossed_iterators.nested.counted_items(argument_1, Witness2.self, DropI.self, RydshiftMirror.OwningGlue<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>.self)
                         }
-                        let result_4: (Swift.UInt, Swift.UInt, Swift.Int32) = (try Witness3.applied(operand_10!, RydshiftMirror.FnPointer(RydshiftMirror.FnAddresses.address("function Function(SymbolId { krate: CrateKey(1743228593190514389), index: 2195 })", [I.self]), closure)), each, total)
+                        let result_4: (Swift.UInt, Swift.UInt, Swift.Int32) = (try Witness3.applied(operand_10!, RydshiftMirror.FnPointer(RydshiftMirror.FnAddresses.address("function Function(SymbolId { krate: CrateKey(2883143925700350654), index: 2195 })", [I.self]), closure)), each, total)
                         if RydshiftMirror.Live.holds(live_mapped) {
                             live_mapped = false
                             try DropI.drop(mapped)
@@ -2457,7 +2457,7 @@ extension crate.crossed_iterators {
             }
 
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 14964904511656993405, high: 2198130216411247907)
+                return RydshiftMirror.TypeId(low: 6338425899882490975, high: 7613116299698267559)
             }
         }
 
@@ -2479,7 +2479,7 @@ extension crate.crossed_iterators {
             }
 
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 13998123956535400305, high: 10157062299060177879)
+                return RydshiftMirror.TypeId(low: 9645459879671100064, high: 3940771982524047004)
             }
         }
     }

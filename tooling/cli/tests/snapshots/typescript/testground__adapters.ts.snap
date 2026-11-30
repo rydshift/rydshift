@@ -1,5 +1,5 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
 import { I32, Isize, U8, U32, U64, Usize, IntegerCrossing, Bool, Char, Str, RustString, Fmt, print, Island, Vec, Cmp, some, ok, err, panicLiteral, unwinding, Option, Result, Tuple, RangeInclusive, Range, RangeFrom, RefRecord, deref, Ordering, Discriminant, HashMap, Iter, Location, RandomState } from "@rydshift/mirror";
@@ -2845,7 +2845,7 @@ function held(threshold: number): Held<{
 		name: "u32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	}), void 0, "positional"), closureOf$[crate]_11157(threshold)) } satisfies Held<{
+	}), void 0, "positional"), closureOf$[crate]_11166(threshold)) } satisfies Held<{
 		"call"(arg0: number, caller0?: Location, traitCaller?: Location): boolean;
 	}["call"]>;
 }
@@ -2920,19 +2920,19 @@ export const impl10 = {
 export const impl11 = { cmp: (arg0: Key, arg1: Key) => {
 	return cmp(arg0, arg1);
 } };
-const closureOf$[crate]_11157 = (threshold2: number): {
+const closureOf$[crate]_11166 = (threshold2: number): {
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): boolean;
 }["call"] => {
 	const threshold3: number = threshold2;
-	return Island.closureMade("[crate]:11157", [threshold2], (value: number): boolean => {
+	return Island.closureMade("[crate]:11166", [threshold2], (value: number): boolean => {
 		return value > threshold3;
 	});
 };
-Island.registerClosure("[crate]:11157", Island.of<[number]>({
+Island.registerClosure("[crate]:11166", Island.of<[number]>({
 	encode: (writer, value2) => {
 		Island.u32.encode(writer, value2[0]);
 	},
 	decode: (reader) => {
 		return [Island.u32.decode(reader)];
 	}
-}), closureOf$[crate]_11157);
+}), closureOf$[crate]_11166);

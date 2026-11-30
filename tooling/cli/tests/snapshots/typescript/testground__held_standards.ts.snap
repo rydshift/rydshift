@@ -1,5 +1,5 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
 import { I32, U8, Usize, IntegerCrossing, RustString, Fmt, Dyn, Closure, print, Island, Vec, Mem, ok, err, unwrapSome, panicLiteral, unwinding, continued, continueUnwinding, Option, Result, Tuple, Range, deref, Rc, Weak, Cell, RefCell, OnceCell, BorrowRef, BorrowRefMut, Mutex, MutexGuard, RwLock, RwLockReadGuard, PoisonError, Discriminant, HashMap, BTreeMap, LinkedList, Reverse, AssertUnwindSafe, RangeTo, Iter, Layouts, Location, RandomState } from "@rydshift/mirror";
@@ -227,7 +227,7 @@ export function drop(self: Noisy): undefined {
 function offset(base: number, by: number): {
 	"call"(caller0?: Location, traitCaller?: Location): number;
 }["call"] {
-	return closureOf$[crate]_128935(base, by);
+	return closureOf$[crate]_128946(base, by);
 }
 function noisy(label: number): {
 	"call"(caller0?: Location, traitCaller?: Location): number;
@@ -236,7 +236,7 @@ function noisy(label: number): {
 	{
 		let unwound = false;
 		try {
-			return closureOf$[crate]_128945(held[0]);
+			return closureOf$[crate]_128956(held[0]);
 		} catch (thrown) {
 			unwound = true;
 			unwinding(thrown, () => {
@@ -2583,16 +2583,16 @@ export function main(): undefined {
 	print(Fmt.compose(["end\n"], [], []));
 	return;
 }
-const closureOf$[crate]_128935 = (base2: number, by2: number): {
+const closureOf$[crate]_128946 = (base2: number, by2: number): {
 	"call"(caller0?: Location, traitCaller?: Location): number;
 }["call"] => {
 	const base3: number = base2;
 	const by3: number = by2;
-	return Island.closureMade("[crate]:128935", [base2, by2], (): number => {
+	return Island.closureMade("[crate]:128946", [base2, by2], (): number => {
 		return I32.add(base3, by3, panicSite0);
 	});
 };
-Island.registerClosure("[crate]:128935", Island.of<[number, number]>({
+Island.registerClosure("[crate]:128946", Island.of<[number, number]>({
 	encode: (writer, value) => {
 		Island.i32.encode(writer, value[0]);
 		Island.i32.encode(writer, value[1]);
@@ -2600,20 +2600,20 @@ Island.registerClosure("[crate]:128935", Island.of<[number, number]>({
 	decode: (reader) => {
 		return [Island.i32.decode(reader), Island.i32.decode(reader)];
 	}
-}), closureOf$[crate]_128935);
-const closureOf$[crate]_128945 = (held2: number): {
+}), closureOf$[crate]_128946);
+const closureOf$[crate]_128956 = (held2: number): {
 	"call"(caller0?: Location, traitCaller?: Location): number;
 }["call"] => {
 	const held3: number = held2;
-	return Island.closureMade("[crate]:128945", [held2], (): number => {
+	return Island.closureMade("[crate]:128956", [held2], (): number => {
 		return held3;
 	});
 };
-Island.registerClosure("[crate]:128945", Island.of<[number]>({
+Island.registerClosure("[crate]:128956", Island.of<[number]>({
 	encode: (writer, value) => {
 		Island.i32.encode(writer, value[0]);
 	},
 	decode: (reader) => {
 		return [Island.i32.decode(reader)];
 	}
-}), closureOf$[crate]_128945);
+}), closureOf$[crate]_128956);
