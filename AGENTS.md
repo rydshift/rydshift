@@ -99,6 +99,7 @@ pixi run test:snapshots # the generated code of each module that passed parity, 
 pixi run test:generator # the bindings generators' rules
 pixi run check:publish # what is published, packed: the crates, the JSR package and the npm package
 pixi run bump <version> # the one version of everything published
+pixi run publish       # everything published: publish:jsr, publish:npm, publish:swift, publish:crates
 pixi run release:swift # each Swift runtime as a tagged commit of its own repository; --push pushes it
 ./target/debug/test-runner --resume | [-v] [--no-run] [--jobs <count>] [--backend <name>] [--variant <plain|published|strategy>] [--failed | [--suite <package>] [MODULE | fail/<reject fixture> | project/<project> ...]]
 ```

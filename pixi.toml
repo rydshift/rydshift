@@ -24,6 +24,12 @@ test = { cmd = "./target/debug/test-runner", depends-on = ["build", "build:kerne
 verify = "cargo run --quiet -p cli --bin verify --"
 bump = "cargo run --quiet -p cli --bin bump -- $PIXI_PROJECT_ROOT"
 "release:swift" = "cargo run --quiet -p cli --bin release-swift -- $PIXI_PROJECT_ROOT"
+# Everything published, the crates last: their registry limits how many new ones a time takes.
+publish = { depends-on = ["publish:jsr", "publish:npm", "publish:swift", "publish:crates"] }
+"publish:jsr" = { cmd = "deno publish", cwd = "mirror/typescript", depends-on = ["build:kernels"] }
+"publish:npm" = "npm publish ./mirror/typescript --access public"
+"publish:swift" = "cargo run --quiet -p cli --bin release-swift -- $PIXI_PROJECT_ROOT --push"
+"publish:crates" = "cargo publish"
 "test:verbose" = { cmd = "./target/debug/test-runner -v", depends-on = ["build", "build:kernels"] }
 "test:mirror" = { cmd = "npm --prefix mirror/typescript test", depends-on = ["build:island-probe", "build:kernels"] }
 "test:mirror-swift" = "swift test --package-path mirror/swift --scratch-path target/swift/mirror"
