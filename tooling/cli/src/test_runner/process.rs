@@ -18,6 +18,9 @@ pub(super) const TOOL_TIMEOUT: Duration = Duration::from_secs(300);
 /// A build of a package runs cargo once for the analysis and once more for each island, each
 /// optimized, while the suite's other builds share the machine.
 pub(super) const BUILD_TIMEOUT: Duration = Duration::from_secs(900);
+/// A back end's preparation builds each runtime it has, optimized and from nothing where the
+/// target directory is empty.
+pub(super) const PREPARE_TIMEOUT: Duration = Duration::from_secs(2700);
 /// A back end's check compiles the whole output of a suite, optimized, and then each binary
 /// and the program that runs its entries, as a variant's check compiles its own beside it.
 pub(super) const CHECK_TIMEOUT: Duration = Duration::from_secs(2700);

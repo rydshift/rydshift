@@ -11,8 +11,8 @@ use super::binaries::list_binaries;
 use super::fixture_modules::fixture_modules;
 use super::landed::{Targets, landing_package};
 use super::process::{
-    BUILD_TIMEOUT, BackEnd, ProcessOutput, RUN_TIMEOUT, process_failure, remove_directory,
-    require_success, run_command, text,
+    BUILD_TIMEOUT, BackEnd, PREPARE_TIMEOUT, ProcessOutput, RUN_TIMEOUT, process_failure,
+    remove_directory, require_success, run_command, text,
 };
 use super::projects::PROJECTS;
 use super::published::Variant;
@@ -186,11 +186,10 @@ pub(super) fn select_modules(config: &Config, suite: &Suite, entries: &Entries) 
         .collect()
 }
 
-/// Readies what the back end's output runs on: its runtime, and its own support files. It
-/// builds the runtime, optimized, so it has as long as a build.
+/// Readies what the back end's output runs on: its runtimes, and its own support files.
 pub(super) fn prepare(back_end: &BackEnd, root: &Path, verbose: bool) -> Result<(), RunnerError> {
     let command = back_end.conformance("prepare", root);
-    let output = run_command(command, root, BUILD_TIMEOUT, verbose)?;
+    let output = run_command(command, root, PREPARE_TIMEOUT, verbose)?;
     require_success(&format!("the preparation of `{}`", back_end.name), output)
 }
 
