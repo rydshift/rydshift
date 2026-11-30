@@ -27,6 +27,20 @@ struct Tagged<T> {
     marker: PhantomData<T>,
 }
 
+/// A value kept on the thread that made it by a marker of a raw pointer, which holds none.
+#[derive(Clone, Debug, PartialEq)]
+struct Local {
+    id: u8,
+    local: PhantomData<*const ()>,
+}
+
+fn kept(id: u8) -> Local {
+    Local {
+        id,
+        local: PhantomData,
+    }
+}
+
 fn marked<T>(marker: PhantomData<T>) -> String {
     format!("{marker:?}")
 }
@@ -75,6 +89,9 @@ fn phantoms() {
         },
         nested::<u16>()
     );
+    let local = kept(4);
+    let _ = local.local;
+    println!("{local:?} {} {}", local.id, local.clone() == kept(5));
 }
 
 trait Generic<Value> {

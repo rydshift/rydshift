@@ -188,7 +188,7 @@ impl Crates<'_> {
                 // Every item a session reaches of a dependency resolved there: one that did
                 // not is a failure, and the item that reaches it failed with it.
                 return Err(format!(
-                    "rydshift: an item of `{}` the build reaches is not in its IR; this is a bug in rydshift",
+                    "rydshift: an item of `{}` the build reaches is not in its IR; this is a bug in rydshift: {symbol:?}",
                     indexed.library.name
                 ));
             };

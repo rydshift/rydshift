@@ -9,6 +9,7 @@ use rydshift_ir::types::StdAssociatedType;
 use rydshift_ir::types::Type;
 
 use super::super::Resolver;
+use super::super::classify::scan::has_needs;
 use super::super::paths::{is_cow, is_erased_runtime_type, is_transparent_wrapper, std_path};
 use super::super::selection::{reveal_opaque, std_trait_def};
 
@@ -243,7 +244,15 @@ impl<'tcx> Resolver<'tcx> {
                 let mut arguments: Vec<_> = args
                     .types()
                     .take(arity)
-                    .map(|argument| self.resolve_type(argument, span))
+                    .map(|argument| {
+                        // A `PhantomData` holds nothing of the type it names, whose name and
+                        // identity are rustc's, so one no back end may express names no type.
+                        if std_type == StdType::PhantomData && has_needs(self.tcx, argument) {
+                            Type::Never
+                        } else {
+                            self.resolve_type(argument, span)
+                        }
+                    })
                     .collect();
                 // The result-shaped representation orders Continue before Break.
                 if std_type == StdType::ControlFlow {

@@ -6,7 +6,7 @@ use rustc_hir::def_id::{DefId, LocalDefId};
 use rustc_middle::thir::visit::{Visitor, walk_expr, walk_pat};
 use rustc_middle::thir::{Expr, ExprKind, Pat, PatKind, Thir};
 use rustc_middle::ty::{Instance, InstanceKind, Ty, TyCtxt, TyKind, TypingEnv};
-use rustc_span::Span;
+use rustc_span::{DUMMY_SP, Span};
 use rydshift_ir::need::Need;
 
 use crate::resolve::host::has_host_attribute;
@@ -16,10 +16,19 @@ use crate::resolve::selection::revealed;
 /// The needs of having a value of type `ty`: what the type is made of, through its type
 /// arguments, but not through the fields of the structs, enums and unions it names. Those are
 /// the needs of their own declarations, and what reads or builds those fields reaches the
-/// type's representation.
+/// type's representation. A `PhantomData` holds no value of the type it names, so it needs
+/// nothing of it.
 pub(super) fn type_needs(tcx: TyCtxt<'_>, ty: Ty<'_>, span: Span, sites: &mut Vec<(Need, Span)>) {
-    for part in ty.walk().filter_map(|argument| argument.as_type()) {
+    let mut parts = ty.walk();
+    while let Some(argument) = parts.next() {
+        let Some(part) = argument.as_type() else {
+            continue;
+        };
         let need = match part.kind() {
+            TyKind::Adt(adt, _) if adt.is_phantom_data() => {
+                parts.skip_current_subtree();
+                continue;
+            }
             TyKind::RawPtr(..) => Need::RawPointer,
             // A vector the processor works on whole, whoever declared it.
             TyKind::Adt(..) if part.is_simd() => Need::Simd,
@@ -36,6 +45,13 @@ pub(super) fn type_needs(tcx: TyCtxt<'_>, ty: Ty<'_>, span: Span, sites: &mut Ve
             sites.push((need, span));
         }
     }
+}
+
+/// Whether having a value of type `ty` needs anything a back end may not express.
+pub(in crate::resolve) fn has_needs(tcx: TyCtxt<'_>, ty: Ty<'_>) -> bool {
+    let mut sites = Vec::new();
+    type_needs(tcx, ty, DUMMY_SP, &mut sites);
+    !sites.is_empty()
 }
 
 /// The standard functions that read which variant a value is, which is its representation.

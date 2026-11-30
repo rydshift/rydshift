@@ -299,15 +299,6 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
         let mut delivered = None;
         for (index, label) in arguments.iter().zip(labels) {
             let input = inputs.get(*index).copied()?;
-            if let Some((trait_def, trait_id)) = resolver.conforms_directly(def_id, *index) {
-                if let Some(slot) = operands.get_mut(*index) {
-                    *slot = Operand::Argument {
-                        label,
-                        conversion: self.conformer_conversion(input, trait_def, trait_id),
-                    };
-                }
-                continue;
-            }
             // Content a result builder takes is handed as a closure of it, once Rust made it.
             if let Some(label) = label
                 .as_ref()
@@ -324,6 +315,15 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                     *slot = Operand::Argument {
                         label: Some(label.clone()),
                         conversion: Conversion::Built(built),
+                    };
+                }
+                continue;
+            }
+            if let Some((trait_def, trait_id)) = resolver.conforms_directly(def_id, *index) {
+                if let Some(slot) = operands.get_mut(*index) {
+                    *slot = Operand::Argument {
+                        label,
+                        conversion: self.conformer_conversion(input, trait_def, trait_id),
                     };
                 }
                 continue;

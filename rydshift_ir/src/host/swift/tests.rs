@@ -1,4 +1,5 @@
 use super::availability::{Availability, Since, Version};
+use super::is_identifier;
 
 #[test]
 fn an_availability_is_read_as_an_attribute_writes_it() {
@@ -33,4 +34,14 @@ fn a_proof_covers_what_it_proves_and_older() {
     assert!(!proof.covers(catalyst));
     assert!(proof.covers(Availability::ALWAYS));
     assert!(!Availability::ALWAYS.covers(older));
+}
+
+#[test]
+fn an_identifier_is_of_any_script_s_letters() {
+    for name in ["_name1", "māori", "ålandIslands"] {
+        assert!(is_identifier(name), "{name}");
+    }
+    for text in ["ordered-same", "1name", ""] {
+        assert!(!is_identifier(text), "{text}");
+    }
 }

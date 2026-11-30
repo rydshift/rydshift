@@ -320,14 +320,6 @@ impl Resolver<'_> {
     /// The failure of a linked crate `symbol` is one of the items of.
     fn linked_failure(&self, symbol: SymbolId) -> Option<&Failure> {
         let index = self.linked_failures.get(&symbol)?;
-        // A platform adapter trait is intentionally absent as translated Rust: the host protocol
-        // and a local impl of its requirements are its translation.
-        let host_items: Vec<DefId> = self.host_items.borrow().keys().copied().collect();
-        if host_items.into_iter().any(|def_id| {
-            self.symbol_of(def_id) == Some(symbol) && self.adapter_of(def_id).is_some()
-        }) {
-            return None;
-        }
         self.linked_failure_list.get(*index)
     }
 

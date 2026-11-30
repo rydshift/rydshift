@@ -78,6 +78,20 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                 field: std_field,
             });
         }
+        if self.resolver.is_host_type(adt.did()) {
+            // The platform's values have no fields of Rust's. A type that stands for one that has
+            // no value natively is never read, as a `match` of it with no arms says.
+            return if base_ty.is_privately_uninhabited(self.resolver.tcx, self.typing_env) {
+                Ok(ExpressionKind::Match {
+                    scrutinee: Box::new(base),
+                    arms: Vec::new(),
+                })
+            } else {
+                Err(FieldFailure::Unsupported(
+                    "a field of a type of the platform's",
+                ))
+            };
+        }
         if self.resolver.reject_linked_fields(adt.did(), span) {
             return Err(FieldFailure::Reported);
         }

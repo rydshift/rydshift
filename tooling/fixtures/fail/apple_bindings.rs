@@ -32,6 +32,17 @@ pub struct Undo {
     local: PhantomData<*const ()>,
 }
 
+/// The platform's, with a field of Rust's, which none of its values has.
+#[cfg_attr(rydshift, rydshift_tool::apple(class = "Foundation.NSString"))]
+pub struct Tagged {
+    tag: u8,
+}
+
+pub fn tag(tagged: &Tagged) -> u8 {
+    tagged.tag
+    //~^ ERROR rydshift: a field of a type of the platform's is not supported
+}
+
 /// Of the main actor, and `Send`.
 #[cfg_attr(rydshift, rydshift_tool::apple(class = "Foundation.UndoManager", main_actor))]
 pub struct Shared {

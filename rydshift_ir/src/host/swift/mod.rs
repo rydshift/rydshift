@@ -97,13 +97,14 @@ impl SwiftPath {
     }
 }
 
-/// Whether `text` is a Swift identifier of the names a framework declares.
+/// Whether `text` is a Swift identifier of the names a framework declares, whose letters are any
+/// script's.
 pub fn is_identifier(text: &str) -> bool {
     let mut characters = text.chars();
     characters
         .next()
-        .is_some_and(|first| first == '_' || first.is_ascii_alphabetic())
-        && characters.all(|rest| rest == '_' || rest.is_ascii_alphanumeric())
+        .is_some_and(|first| first == '_' || first.is_alphabetic())
+        && characters.all(|rest| rest == '_' || rest.is_alphanumeric())
 }
 
 /// Where code runs: on the main actor, as most of AppKit, UIKit and SwiftUI must, or on any
