@@ -11,6 +11,7 @@ use std::process::ExitStatus;
 
 use super::arguments::RunnerError;
 use super::compare::Outcome;
+use super::fixtures::declared_modules;
 use super::process::ProcessOutput;
 use super::suites::Suite;
 
@@ -19,7 +20,7 @@ pub(super) fn directory(root: &Path, suite: &Suite) -> PathBuf {
     root.join(suite.directory).join("expected")
 }
 
-/// Each module's entries, as the suite's `expected/` names them.
+/// Each module's entries, as the suite's `expected/` names them: at least one of every module.
 pub(super) fn entries(
     root: &Path,
     suite: &Suite,
@@ -55,6 +56,15 @@ pub(super) fn entries(
     }
     for names in entries.values_mut() {
         names.sort();
+    }
+    for module in declared_modules(root, suite)?.into_keys() {
+        if !entries.contains_key(&module) {
+            return Err(RunnerError::Message(format!(
+                "{}::{module} has no entry in {}: what nothing is expected of is never run",
+                suite.package,
+                directory.display()
+            )));
+        }
     }
     Ok(entries)
 }
