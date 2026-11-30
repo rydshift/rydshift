@@ -22,7 +22,7 @@ use super::selection::select_impl;
 
 mod consts;
 mod iterator_items;
-mod projected;
+pub(super) mod projected;
 mod std_adt;
 
 impl<'tcx> Resolver<'tcx> {

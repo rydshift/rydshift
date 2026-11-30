@@ -415,6 +415,15 @@ impl App for Launched {
     }
 }
 
+/// An app made by its initializer, whichever app it is.
+fn launched_by<A: App>(main: MainThread) -> A {
+    A::new(main)
+}
+
+fn launching<A: App>() -> fn(MainThread) -> A {
+    A::new
+}
+
 pub fn main() {
     let (Some(platform), Some(main)) = (Platform::detect(), MainThread::detect()) else {
         return;
@@ -535,4 +544,9 @@ pub fn main() {
     let launched = Launched::new(main);
     let _scene = launched.body(main);
     println!("made the app's scene");
+    let bounded = launched_by::<Launched>(main);
+    let _scene = bounded.body(main);
+    let made = launching::<Launched>()(main);
+    let _scene = made.body(main);
+    println!("made the app through its bound");
 }

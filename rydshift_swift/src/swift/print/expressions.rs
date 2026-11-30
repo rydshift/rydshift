@@ -76,7 +76,7 @@ impl Printer {
                     .collect();
                 format!("[{}]", elements.join(", "))
             }
-            Expression::TypeName(ty) => type_text(ty),
+            Expression::TypeName(ty) => type_text(&ty.inferred()),
             Expression::Implicit(member) => format!(".{}", identifier(member)),
             Expression::SelfValue => "self".to_owned(),
             Expression::SuperInit => "super.init()".to_owned(),
@@ -116,7 +116,7 @@ impl Printer {
             Expression::Metatype(ty @ (Type::Function { .. } | Type::Existential(_))) => {
                 format!("({}).self", type_text(ty))
             }
-            Expression::Metatype(ty) => format!("{}.self", type_text(ty)),
+            Expression::Metatype(ty) => format!("{}.self", type_text(&ty.inferred())),
             Expression::Forced(value) => format!("{}!", self.expression(value, Position::Operand)),
             Expression::InOut(place) => format!("&{}", self.expression(place, Position::Operand)),
             Expression::Typed { literal, ty } => {

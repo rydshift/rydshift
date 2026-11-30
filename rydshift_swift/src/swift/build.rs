@@ -22,6 +22,40 @@ impl Type {
         }
     }
 
+    /// This type as an expression names it, each opaque type in it left to Swift to infer: from the
+    /// value the type is of, where one is handed beside it.
+    pub fn inferred(&self) -> Type {
+        let each = |types: &[Type]| types.iter().map(Type::inferred).collect();
+        match self {
+            Type::Opaque(_) => Type::named("_", &[]),
+            Type::Named { path, arguments } => Type::Named {
+                path: path.clone(),
+                arguments: each(arguments),
+            },
+            Type::Tuple(parts) => Type::Tuple(each(parts)),
+            Type::Metatype(base) => Type::Metatype(Box::new(base.inferred())),
+            Type::Function {
+                params,
+                throws,
+                output,
+            } => Type::Function {
+                params: each(params),
+                throws: throws.clone(),
+                output: Box::new(output.inferred()),
+            },
+            Type::Member {
+                base,
+                name,
+                arguments,
+            } => Type::Member {
+                base: Box::new(base.inferred()),
+                name: name.clone(),
+                arguments: each(arguments),
+            },
+            Type::Conforming | Type::Any | Type::Existential(_) => self.clone(),
+        }
+    }
+
     /// This type with each generic parameter named first of a pair in `names` named second.
     pub fn renamed(&self, names: &[(String, String)]) -> Type {
         let each = |types: &[Type]| types.iter().map(|ty| ty.renamed(names)).collect();

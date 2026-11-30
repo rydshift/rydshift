@@ -26,6 +26,10 @@ impl NsWindowDelegate for Keeper {
     }
 }
 
+fn closes<D: NsWindowDelegate>(main: MainThread, delegate: &D, window: NsWindow) -> bool {
+    delegate.window_should_close(main, window)
+}
+
 pub fn main() {
     let Some(main) = MainThread::detect() else {
         return;
@@ -48,6 +52,7 @@ pub fn main() {
     window.set_title("Notes");
     let direct = Keeper("direct");
     println!("{}", direct.window_should_close(main, window.clone()));
+    println!("{}", closes(main, &direct, window.clone()));
     {
         let delegate = AnyNsWindowDelegate::new(main, Keeper("keeper"));
         window.set_delegate(Some(&delegate));

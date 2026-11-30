@@ -84,6 +84,12 @@ impl SwiftCodegen<'_> {
         associated: &AssociatedTypeId,
         span: SpanId,
     ) -> Option<Type> {
+        if *associated == AssociatedTypeId::Std(StdAssociatedType::Content) {
+            return Some(Type::Projection {
+                trait_ref: Box::new(trait_ref.clone()),
+                associated: associated.clone(),
+            });
+        }
         let Some(inherited) = self.context.index.implementation(symbol) else {
             self.error(span, "rydshift: a trait impl the crate does not have");
             return None;
@@ -272,6 +278,8 @@ fn declares_standard(trait_id: TraitId, associated: StdAssociatedType) -> bool {
         StdAssociatedType::Item => {
             matches!(standard, StdTrait::Iterator | StdTrait::IntoIterator)
         }
+        // What conforms for a value is no associated type of a trait of the library's.
+        StdAssociatedType::Content => false,
         StdAssociatedType::IntoIter => standard == StdTrait::IntoIterator,
         StdAssociatedType::Target => standard == StdTrait::Deref,
         StdAssociatedType::Output => matches!(

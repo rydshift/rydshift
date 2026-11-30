@@ -137,11 +137,9 @@ impl Resolver<'_> {
         };
         let builder = match (tuple, empty, kind) {
             (None, None, _) => None,
-            (Some(tuple), Some(empty), ConformanceKind::Direct) => Some(BuilderTypes {
-                protocol: protocol.clone(),
-                tuple,
-                empty,
-            }),
+            (Some(tuple), Some(empty), ConformanceKind::Direct) => {
+                Some(BuilderTypes { tuple, empty })
+            }
             (Some(_), None, _)
             | (None, Some(_), _)
             | (Some(_), Some(_), ConformanceKind::Adapter) => {
@@ -313,7 +311,7 @@ impl Resolver<'_> {
                 path,
                 availability,
                 arguments: Vec::new(),
-                built: Vec::new(),
+                conforming: Vec::new(),
             }),
             StructKind::Token => AppleItem::Type(SwiftHostType::Available(availability)),
             StructKind::Raw(platform) => AppleItem::Raw {

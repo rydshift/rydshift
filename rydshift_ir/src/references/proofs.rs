@@ -22,6 +22,7 @@ pub(super) fn proof_symbols(proof: &Proof, symbols: &mut dyn References) {
         }
         ProofSource::Standard
         | ProofSource::Builtin
+        | ProofSource::Platform
         | ProofSource::EnclosingBound { .. }
         | ProofSource::Vtable { .. }
         | ProofSource::TypeName(_)

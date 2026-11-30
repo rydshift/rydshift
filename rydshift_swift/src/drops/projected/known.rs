@@ -88,7 +88,8 @@ impl SwiftCodegen<'_> {
                     | Type::Host(_) => None,
                 }
             }
-            StdAssociatedType::Target
+            StdAssociatedType::Content
+            | StdAssociatedType::Target
             | StdAssociatedType::Err
             | StdAssociatedType::Error
             | StdAssociatedType::Residual

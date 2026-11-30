@@ -34,10 +34,17 @@ pub(super) fn resolve_adt(resolver: &Resolver<'_>, def_id: LocalDefId) -> Option
         Representation::Opaque(_) => None,
     };
     let span = tcx.def_span(def_id);
+    let definition = tcx.adt_def(def_id);
     let projections = resolver
-        .adt_projections(tcx.adt_def(def_id))
+        .adt_projections(definition)
         .iter()
         .map(|projection| resolver.resolve_type(*projection, span))
+        .chain(
+            resolver
+                .adt_contents(definition)
+                .iter()
+                .filter_map(|(trait_def, ty)| resolver.content(*trait_def, *ty, span)),
+        )
         .collect();
     Some(Adt {
         symbol: resolver.symbol_of(def_id.to_def_id())?,

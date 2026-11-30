@@ -87,7 +87,8 @@ impl<'ir> SwiftCodegen<'ir> {
     pub(crate) fn associated_name(&self, id: &AssociatedTypeId) -> Option<String> {
         match id {
             AssociatedTypeId::Std(
-                associated @ (StdAssociatedType::Item
+                associated @ (StdAssociatedType::Content
+                | StdAssociatedType::Item
                 | StdAssociatedType::Output
                 | StdAssociatedType::Residual
                 | StdAssociatedType::TryType

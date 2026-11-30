@@ -6,6 +6,7 @@ use rydshift_ir::item::Trait;
 use super::{HeldGlue, VALUE};
 use crate::SwiftCodegen;
 use crate::generics::callables::{ErasedOf, erased};
+use crate::host::witnesses_method;
 use crate::runtime::Runtime;
 use crate::runtime::thrown::panics;
 use crate::swift::{
@@ -13,12 +14,12 @@ use crate::swift::{
 };
 use crate::witnesses::associated::associated_drop;
 
-/// Whether a default of `trait_item` may drop a value of its `Self`.
+/// Whether a default of `trait_item` its witnesses have may drop a value of its `Self`.
 pub(crate) fn drops_self(trait_item: &Trait) -> bool {
     trait_item
         .methods
         .iter()
-        .any(|method| method.default.is_some())
+        .any(|method| method.default.is_some() && witnesses_method(trait_item, method))
 }
 
 /// Whether a default of `trait_item` may drop a value of one of the trait's type parameters.

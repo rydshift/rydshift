@@ -1,6 +1,5 @@
 //! A protocol of Swift's that a trait stands for, and the adapters that make values of the crate's
-//! conform to it. The trait's protocol has only what makes an adapter of a value; each impl's
-//! witness has its adapter, a final class of Objective-C's that holds the value and has a method
+//! conform to it. The trait's protocol has what makes an adapter of a value; each impl's witness has its adapter, a final class of Objective-C's that holds the value and has a method
 //! for each requirement the impl writes and none other, since the platform asks an object which it
 //! responds to. Each method is an entry into the program, through the runtime's `Boundary`, and
 //! calls the impl's. The value is dropped when the platform and Rust let go of the adapter, on the
@@ -48,16 +47,13 @@ fn held() -> Expression {
 }
 
 impl<'ir> SwiftCodegen<'ir> {
-    /// The protocol of the trait `name`, which stands for `adapter`'s: its associated members and
-    /// what makes an adapter of its value.
-    pub(crate) fn adapter_protocol(
+    /// What makes an adapter of a value, in the protocol of the trait that stands for `adapter`'s.
+    pub(crate) fn adapter_requirement(
         &self,
-        name: String,
         adapter: &SwiftConformance,
         span: SpanId,
-        mut members: Vec<Declaration>,
     ) -> Option<Declaration> {
-        members.push(Declaration::Function(SwiftFunction {
+        Some(Declaration::Function(SwiftFunction {
             name: ADAPT.to_owned(),
             is_static: true,
             generics: Vec::new(),
@@ -66,14 +62,7 @@ impl<'ir> SwiftCodegen<'ir> {
             output: self.existential(&adapter.protocol, span)?,
             requirements: Vec::new(),
             body: None,
-        }));
-        Some(Declaration::Protocol {
-            name,
-            primary_associated: Vec::new(),
-            conforms: Vec::new(),
-            requirements: Vec::new(),
-            members,
-        })
+        }))
     }
 
     /// `any` of the protocol at `path`.
@@ -107,7 +96,7 @@ impl<'ir> SwiftCodegen<'ir> {
         let conformer = Conformer {
             witness: self.impl_witness(implementation, &type_arguments, &[], place)?,
             value: held(),
-            builder: None,
+            boxed: false,
         };
         let mut members = vec![
             Declaration::Stored {

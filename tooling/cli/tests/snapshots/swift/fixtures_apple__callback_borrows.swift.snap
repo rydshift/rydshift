@@ -1,0 +1,163 @@
+---
+source: tooling/cli/tests/generated.rs
+---
+import RydshiftMirror
+import Dispatch
+import Foundation
+import ObjectiveC
+import RydshiftApple
+
+extension crate {
+    public enum callback_borrows {
+        public enum Absent {
+            public var _variant: Swift.Int {
+                get {
+                    RydshiftMirror.Panics.unmatched()
+                }
+            }
+
+            public var _discriminant: Swift.Int {
+                get {
+                    RydshiftMirror.Panics.unmatched()
+                }
+            }
+        }
+
+        public enum impl0 {
+            public static func observe(_ this: Foundation.NotificationCenter, _ name: Swift.Optional<Foundation.Notification.Name>, _ object: Swift.Optional<Foundation.NSObject>, _ queue: Swift.Optional<Foundation.OperationQueue>, _ block: RydshiftMirror.Owning<Foundation.Notification, ()>) throws(RydshiftMirror.Panic) -> any ObjectiveC.NSObjectProtocol {
+                var live_block: Swift.Bool = true
+                do throws(RydshiftMirror.Panic) {
+                    live_block = false
+                    let value: Foundation.NotificationCenter = this
+                    let value_1: Swift.Optional<Foundation.Notification.Name> = name
+                    let value_2: Swift.Optional<Foundation.NSObject> = object
+                    let value_3: Swift.Optional<Foundation.OperationQueue> = queue
+                    live_block = false
+                    let value_4 = block
+                    let callback = RydshiftApple.Callback(value_4, kind: .exclusive)
+                    let bound = RydshiftApple.MainBound(callback)
+                    let result: any ObjectiveC.NSObjectProtocol = value.addObserver(forName: value_1, object: value_2, queue: value_3, using: { (handed: Foundation.Notification) -> () in
+                        let bound_argument = RydshiftApple.MainBound(handed)
+                        RydshiftApple.Boundary.hop({ () throws(RydshiftMirror.Panic) -> () in
+                            try bound.value.call(bound_argument.value)
+                        })
+                    })
+                    if RydshiftMirror.Live.holds(live_block) {
+                        live_block = false
+                        try block.drop()
+                    }
+                    return result
+                } catch let panic {
+                    let called_closure_0: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                        if RydshiftMirror.Live.holds(live_block) {
+                            try block.drop()
+                        }
+                    }
+                    RydshiftMirror.Panics.unwinding(panic, called_closure_0)
+                    throw panic
+                }
+            }
+        }
+
+        public enum impl1 {
+            public static func set_readability_handler(_ this: Foundation.FileHandle, _ block: RydshiftMirror.Owning<Foundation.FileHandle, ()>) throws(RydshiftMirror.Panic) -> () {
+                var live_block: Swift.Bool = true
+                do throws(RydshiftMirror.Panic) {
+                    live_block = false
+                    let value: Foundation.FileHandle = this
+                    live_block = false
+                    let value_1 = block
+                    let callback = RydshiftApple.Callback(value_1, kind: .exclusive)
+                    let bound = RydshiftApple.MainBound(callback)
+                    value.readabilityHandler = { (handed: Foundation.FileHandle) -> () in
+                        let bound_argument = RydshiftApple.MainBound(handed)
+                        RydshiftApple.Boundary.hop({ () throws(RydshiftMirror.Panic) -> () in
+                            try bound.value.call(bound_argument.value)
+                        })
+                    }
+                    if RydshiftMirror.Live.holds(live_block) {
+                        live_block = false
+                        try block.drop()
+                    }
+                    return
+                } catch let panic {
+                    let called_closure_0: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                        if RydshiftMirror.Live.holds(live_block) {
+                            try block.drop()
+                        }
+                    }
+                    RydshiftMirror.Panics.unwinding(panic, called_closure_0)
+                    throw panic
+                }
+            }
+        }
+
+        public enum impl2 {
+            public static func sync_bool(_ this: Dispatch.DispatchQueue, _ block: RydshiftMirror.Owning<Swift.Bool>) throws(RydshiftMirror.Panic) -> Swift.Bool {
+                var live_block: Swift.Bool = true
+                do throws(RydshiftMirror.Panic) {
+                    live_block = false
+                    let value: Dispatch.DispatchQueue = this
+                    live_block = false
+                    let value_1 = block
+                    let callback = RydshiftApple.Callback(value_1, kind: .exclusive)
+                    let bound = RydshiftApple.MainBound(callback)
+                    let result: Swift.Bool = value.sync(execute: { () -> Swift.Bool in
+                        return RydshiftApple.Boundary.hopReturning({ () throws(RydshiftMirror.Panic) -> Swift.Bool in
+                            let given: Swift.Bool = try bound.value.call()
+                            return given
+                        })
+                    })
+                    if RydshiftMirror.Live.holds(live_block) {
+                        live_block = false
+                        try block.drop()
+                    }
+                    return result
+                } catch let panic {
+                    let called_closure_0: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                        if RydshiftMirror.Live.holds(live_block) {
+                            try block.drop()
+                        }
+                    }
+                    RydshiftMirror.Panics.unwinding(panic, called_closure_0)
+                    throw panic
+                }
+            }
+        }
+
+        public static func main() throws(RydshiftMirror.Panic) -> () {
+            let value: RydshiftMirror.RustString = RydshiftMirror.RustString(RydshiftMirror.Str("borrowed"))
+            var count: Swift.Int32 = (0 as Swift.Int32)
+            let callback: (RydshiftMirror.Str) throws(RydshiftMirror.Panic) -> () = { (borrowed: RydshiftMirror.Str) throws(RydshiftMirror.Panic) -> () in
+                count = try RydshiftMirror.Integer<Swift.Int32>.add(count, (1 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/fixtures/apple/src/callback_borrows.rs", line: (103 as Swift.UInt32), column: (9 as Swift.UInt32)))
+                do {
+                    var value_1: RydshiftMirror.Arguments
+                    let args: (Swift.UInt, RydshiftMirror.Str, Swift.Int32) = (borrowed.len, borrowed, count)
+                    let value_2: RydshiftMirror.Str = args.1
+                    let called_closure_0: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                        return try RydshiftMirror.Str.Display.fmt(value_2, formatter)
+                    }
+                    let value_4: RydshiftMirror.Argument = RydshiftMirror.Argument(called_closure_0)
+                    let value_3: Swift.UInt = args.0
+                    let called_closure_1: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                        return try RydshiftMirror.Integer<Swift.UInt>.Display.fmt(value_3, formatter_1)
+                    }
+                    let value_6: RydshiftMirror.Argument = RydshiftMirror.Argument(called_closure_1)
+                    let value_5: Swift.Int32 = args.2
+                    let called_closure_2: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_2: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                        return try RydshiftMirror.Integer<Swift.Int32>.Display.fmt(value_5, formatter_2)
+                    }
+                    let args_1: Swift.Array<RydshiftMirror.Argument> = [value_4, value_6, RydshiftMirror.Argument(called_closure_2)]
+                    value_1 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (2 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
+                    try RydshiftMirror.Io.print(value_1)
+                }
+                return
+            }
+            do {
+                let value_7 = callback
+                try value_7(value.str)
+            }
+            return
+        }
+    }
+}

@@ -191,6 +191,7 @@ impl<'a> TsCodegen<'_, 'a> {
             | ProofSource::HandedTypeName(_)
             | ProofSource::TypeIdentity(_)
             | ProofSource::HandedTypeIdentity(_)
+            | ProofSource::Platform
             | ProofSource::OpaqueZip => Some(self.std_dictionary_type(&proof.trait_ref)),
         };
         self.push(js.let_decl(&record_name, record_type, Some(record), true));
@@ -237,6 +238,7 @@ impl<'a> TsCodegen<'_, 'a> {
             | ProofSource::TypeName(_)
             | ProofSource::HandedTypeName(_)
             | ProofSource::TypeIdentity(_)
+            | ProofSource::Platform
             | ProofSource::OpaqueZip
             | ProofSource::HandedTypeIdentity(_) => {
                 let custom_name = self.temp("cloneFrom");

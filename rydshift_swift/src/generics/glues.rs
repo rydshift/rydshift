@@ -17,8 +17,7 @@ use crate::swift::{Expression, Type as SwiftType};
 impl SwiftCodegen<'_> {
     /// The type parameters of `params` whose values generic code of them may drop, which it is
     /// handed a glue type for: not those it takes as function types, which drop
-    /// what they hold themselves or are refused glue, nor those `bounds` hold to a protocol a type
-    /// conforms to itself, which a value with glue conforms to as the box that drops it.
+    /// what they hold themselves or are refused glue.
     pub(crate) fn dropped_params<'param, 'bound>(
         &self,
         params: impl Iterator<Item = &'param GenericParam>,
@@ -48,23 +47,12 @@ impl SwiftCodegen<'_> {
         param: &GenericParam,
         bounds: impl Iterator<Item = &'bound TraitRef> + Clone,
     ) -> bool {
-        self.holds_droppable(param, bounds.clone()) && !erased_by(param, bounds)
+        Self::holds_droppable(param) && !erased_by(param, bounds)
     }
 
     /// Whether a value of `param`, held to `bounds`, may have glue that generic code runs.
-    fn holds_droppable<'bound>(
-        &self,
-        param: &GenericParam,
-        mut bounds: impl Iterator<Item = &'bound TraitRef>,
-    ) -> bool {
-        let conforming = bounds.any(|bound| {
-            bound.self_ty == Type::Parameter(param.id.clone())
-                && self.direct_protocol(bound.trait_id).is_some()
-        });
-        matches!(param.kind, GenericParamKind::Type)
-            && param.may_need_drop
-            && !param.id.is_self
-            && !conforming
+    fn holds_droppable(param: &GenericParam) -> bool {
+        matches!(param.kind, GenericParamKind::Type) && param.may_need_drop && !param.id.is_self
     }
 
     /// The glue types a call hands generic code, one for each of `params` whose values it may

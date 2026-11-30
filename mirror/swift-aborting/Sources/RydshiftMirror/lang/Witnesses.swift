@@ -179,7 +179,7 @@ public enum EqPartialEq<Held: PartialEqWitness>: PartialEqWitness {
 }
 
 /// What a value of `T` is, cloned by Swift's own copy: a primitive, which holds nothing that
-/// is shared.
+/// is shared, or a `Copy` type a protocol of Swift's bounds.
 public enum Copied<T>: CloneWitness {
     public typealias Value = T
 

@@ -8,7 +8,6 @@ mod chars;
 mod chosen;
 mod clone;
 mod collections;
-mod content;
 mod deques;
 mod discarded;
 mod dropped;

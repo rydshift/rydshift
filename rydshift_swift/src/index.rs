@@ -1,10 +1,12 @@
 //! What a crate's items are, by their ids: what code that names one needs of it.
 
+mod contents;
+
 use std::cell::RefCell;
 use std::collections::{BTreeMap, BTreeSet};
 
 use rydshift_ir::adt::Adt;
-use rydshift_ir::call::TraitId;
+use rydshift_ir::call::{Proof, TraitId};
 use rydshift_ir::generics::GenericParamKind;
 use rydshift_ir::item::{Function, Impl, Item, Trait, TraitMethod};
 use rydshift_ir::std_item::StdTrait;
@@ -14,6 +16,7 @@ use rydshift_ir::{Crate, Module};
 
 use crate::items::projected::instantiates;
 use crate::paths;
+use contents::Contents;
 
 /// What a function is a member of in Swift.
 #[derive(Clone, Copy)]
@@ -43,6 +46,7 @@ pub(crate) struct CrateIndex<'ir> {
     /// Each method a trait of the crate declares, by its symbol.
     trait_methods: BTreeMap<SymbolId, &'ir TraitMethod>,
     traits: BTreeMap<SymbolId, &'ir Trait>,
+    contents: Contents,
     /// The name of each item of a module whose name an earlier item of the same module already
     /// has: two declared in the bodies of different functions are one namespace's in Swift.
     renamed: BTreeMap<SymbolId, String>,
@@ -240,6 +244,7 @@ impl<'ir> CrateIndex<'ir> {
                 .flat_map(|module| renamed_items(krate, module))
                 .chain(renamed_const_specialized_members(krate))
                 .collect(),
+            contents: contents::contents(krate, &traits),
             adts,
             owners,
             functions,
@@ -345,6 +350,12 @@ impl<'ir> CrateIndex<'ir> {
                 .is_some_and(|trait_ref| trait_ref.trait_id == trait_id)
                 && implementation.self_ty == *ty
         })
+    }
+
+    /// The proof that `ty` implements `trait_id`, which stands for a protocol a type conforms to
+    /// itself, among those the crate's calls and impls hand on.
+    pub(crate) fn content(&self, trait_id: SymbolId, ty: &Type) -> Option<&Proof> {
+        self.contents.get(&(trait_id, ty.clone()))
     }
 
     /// Each impl of the crate's or of a crate it links.

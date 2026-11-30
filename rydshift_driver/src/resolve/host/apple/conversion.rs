@@ -250,14 +250,7 @@ impl<'tcx> Resolver<'tcx> {
         };
         let mut arguments = Vec::new();
         for input in *inputs {
-            let conversion = self.swift_conversion(input, span)?;
-            arguments.push(
-                if delivery == Delivery::Hopped && self.is_apple_class(input) {
-                    Conversion::MainBound(Box::new(conversion))
-                } else {
-                    conversion
-                },
-            );
+            arguments.push(self.swift_conversion(input, span)?);
         }
         let output = self.normalized(output);
         let output = match gives {
@@ -270,17 +263,6 @@ impl<'tcx> Resolver<'tcx> {
             arguments,
             output: Box::new(output),
         }))
-    }
-
-    /// Whether `ty` is an Apple class, a handle no other thread may be handed.
-    fn is_apple_class(&self, ty: Ty<'tcx>) -> bool {
-        matches!(
-            self.normalized(ty).kind(),
-            TyKind::Adt(adt, _) if matches!(
-                self.host_item(adt.did()),
-                Some(HostItem::Apple(AppleItem::Type(SwiftHostType::Class { .. })))
-            )
-        )
     }
 }
 

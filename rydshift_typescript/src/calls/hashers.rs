@@ -101,6 +101,7 @@ impl<'a> TsCodegen<'_, 'a> {
             | ProofSource::TypeName(_)
             | ProofSource::HandedTypeName(_)
             | ProofSource::TypeIdentity(_)
+            | ProofSource::Platform
             | ProofSource::OpaqueZip
             | ProofSource::HandedTypeIdentity(_) => Some(hasher),
         }
@@ -229,6 +230,7 @@ impl<'a> TsCodegen<'_, 'a> {
             | ProofSource::HandedTypeName(_)
             | ProofSource::TypeIdentity(_)
             | ProofSource::HandedTypeIdentity(_)
+            | ProofSource::Platform
             | ProofSource::OpaqueZip => None,
         }
     }

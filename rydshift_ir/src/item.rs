@@ -260,6 +260,9 @@ pub struct Impl {
     pub self_ty: Type,
     pub generics: Generics,
     pub functions: Vec<Function>,
+    /// Of an impl by which a type conforms to a protocol of Swift's itself, the proof that what
+    /// each function gives conforms to what its requirement says it does.
+    pub given: Vec<Proof>,
     pub associated_types: Vec<AssociatedTypeValue>,
     pub associated_constants: Vec<Constant>,
     /// Parts of `Self` that a `Copy` impl copies through a bound. Empty for every other impl.

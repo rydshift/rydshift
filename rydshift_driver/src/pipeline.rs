@@ -29,8 +29,7 @@ use rydshift_ir::link::{
     Failure, ItemKey, ItemPath, Library, LibraryRef, PackageId, PortableNeed, PortableTemplate,
     PortableType,
 };
-use rydshift_ir::reach::{UnitIndex, reach_from};
-use rydshift_ir::references::item_symbols;
+use rydshift_ir::reach::{UnitIndex, item_uses, reach_from};
 use rydshift_ir::symbol::{CrateKey, Location, SpanId, SymbolId};
 use rydshift_ir::translation::Translation;
 use rydshift_ir::{Crate, CrateKind, Linked, LinkedLocations, Origin};
@@ -412,10 +411,12 @@ pub struct Generated {
 
 /// What the crate's items use of the dependencies it links.
 fn dependency_roots(krate: &Crate) -> BTreeSet<SymbolId> {
-    let mut used = BTreeSet::new();
-    for item in krate.modules.iter().flat_map(|module| &module.items) {
-        item_symbols(item, &mut used);
-    }
+    let mut used: BTreeSet<SymbolId> = krate
+        .modules
+        .iter()
+        .flat_map(|module| &module.items)
+        .flat_map(item_uses)
+        .collect();
     used.retain(|symbol| {
         krate
             .linked_crate(symbol.krate)

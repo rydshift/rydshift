@@ -33,10 +33,6 @@ impl<'ir> SwiftCodegen<'ir> {
         let fixed = |ty: &Type| fixing(ty, shape.symbol, &shape.associated, opened);
         let mut members = Vec::new();
         for bound in self.object_associated_bounds(shape)? {
-            // A bound by a protocol of Swift's is one the type itself conforms to.
-            if self.direct_protocol(bound.bound.trait_id).is_some() {
-                continue;
-            }
             let associated = shape.associated.get(bound.associated)?;
             let mut witness_path = associated.witness_path.clone();
             let named = witness_path.pop()?;

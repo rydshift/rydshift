@@ -23,7 +23,7 @@ pub enum ConformanceKind {
     /// method for each requirement the impl writes, as an Objective-C protocol asks.
     Adapter,
     /// The type itself, as a Swift protocol asks: Swift holds and copies values of it as it
-    /// likes, and generic code is bounded by the protocol, handed no witness of it.
+    /// likes, and the witness generic code is handed says what conforms for a value.
     Direct,
 }
 
@@ -39,6 +39,9 @@ pub struct SwiftRequirement {
     /// One for each parameter of the method, in its order: the conformer first.
     pub operands: Vec<Operand>,
     pub output: Conversion,
+    /// The trait that stands for the protocol what it gives conforms to itself, where it gives an
+    /// `impl` of one.
+    pub conforming: Option<SymbolId>,
 }
 
 /// What a requirement is to the protocol.
@@ -55,12 +58,9 @@ pub enum RequirementAccess {
 
 /// What a protocol's result builder makes of the values Rust holds content in, which conform to
 /// the protocol only so made: a tuple is SwiftUI's `TupleView` of it and `()` its `EmptyView`, and
-/// an optional is Swift's own. A value of the crate's that does not conform itself is the box that
-/// conforms for it.
+/// an optional is Swift's own.
 #[derive(serde::Serialize, serde::Deserialize, Clone, PartialEq, Eq, Hash, Debug)]
 pub struct BuilderTypes {
-    /// The protocol, which what is built conforms to.
-    pub protocol: SwiftPath,
     pub tuple: SwiftPath,
     pub empty: SwiftPath,
 }

@@ -252,6 +252,7 @@ impl Proof {
             other @ (ProofSource::Local(_)
             | ProofSource::Standard
             | ProofSource::Builtin
+            | ProofSource::Platform
             | ProofSource::EnclosingBound { .. }
             | ProofSource::Vtable { .. }
             | ProofSource::TypeName(_)
@@ -343,6 +344,9 @@ pub enum ProofSource {
     Local(SymbolId),
     Standard,
     Builtin,
+    /// The platform's own conformance of one of its types to a protocol of Swift's, or its
+    /// builder's of a tuple, `()` or an optional, whose parts' proofs are nested.
+    Platform,
     EnclosingBound {
         index: usize,
         supertraits: Vec<TraitId>,

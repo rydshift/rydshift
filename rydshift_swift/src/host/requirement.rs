@@ -2,17 +2,19 @@
 //! of Swift's: an entry into the program, through the runtime's `Boundary`, that calls the impl's
 //! method, what the platform hands coming to Rust and what Rust gives going back.
 
-use rydshift_ir::host::HostType;
 use rydshift_ir::host::swift::conformance::{
-    BuilderTypes, RequirementAccess, SwiftConformance, SwiftRequirement,
+    RequirementAccess, SwiftConformance, SwiftRequirement,
 };
 use rydshift_ir::host::swift::{Operand, SwiftHostType};
-use rydshift_ir::item::Function;
+use rydshift_ir::host::{HostProtocol, HostType};
+use rydshift_ir::item::{Function, Trait, TraitMethod};
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
 use super::APPLE;
+use super::content::{Making, made_by};
 use super::conversion::Handing;
+use super::direct::makes;
 use crate::SwiftCodegen;
 use crate::body::Lowering;
 use crate::runtime::thrown::panics;
@@ -20,12 +22,27 @@ use crate::swift::{
     Declaration, Expression, Function as SwiftFunction, Param, Statement, Type as SwiftType,
 };
 
-/// What meets a protocol's requirements: the witness of the impl whose methods are called, the
-/// value they are called on, and what the protocol's builder makes of content, where it has one.
-pub(super) struct Conformer<'a> {
+/// What meets a protocol's requirements: the witness of the impl whose methods are called, and the
+/// value they are called on.
+pub(super) struct Conformer {
     pub(super) witness: SwiftType,
     pub(super) value: Expression,
-    pub(super) builder: Option<&'a BuilderTypes>,
+    /// Whether what conforms is the impl's box, which holds the value.
+    pub(super) boxed: bool,
+}
+
+/// Whether the witnesses of `trait_item`, which stands for a protocol of Swift's, have its method
+/// `method`: each requirement but one that gives what conforms to such a protocol itself, whose
+/// type only what conforms says, and no operation an extension of the protocol adds.
+pub(crate) fn witnesses_method(trait_item: &Trait, method: &TraitMethod) -> bool {
+    match &trait_item.host {
+        None => true,
+        Some(HostProtocol::Swift(conformance)) => {
+            conformance.requirements.iter().any(|requirement| {
+                requirement.method == method.symbol && requirement.conforming.is_none()
+            })
+        }
+    }
 }
 
 /// `RydshiftApple.name` as a value.
@@ -59,7 +76,7 @@ impl<'ir> Lowering<'ir, '_> {
         function: &'ir Function,
         param_types: &[&'ir Type],
         requirement: &'ir SwiftRequirement,
-        conformer: &Conformer<'_>,
+        conformer: &Conformer,
         span: SpanId,
     ) -> Option<Declaration> {
         let Some(name) = self
@@ -98,11 +115,7 @@ impl<'ir> Lowering<'ir, '_> {
                     });
                     self.rust_value(conversion, Expression::Name(name), param_type, span)?
                 }
-                Operand::Receiver(_) => {
-                    self.module
-                        .error(span, "rydshift: a requirement is handed no receiver");
-                    return None;
-                }
+                Operand::Receiver(_) => return self.no_receiver(span),
             });
         }
         let given = self.fresh("given");
@@ -116,18 +129,21 @@ impl<'ir> Lowering<'ir, '_> {
                     .tried(),
             ),
         }];
-        // What the impl gives is content as the protocol's builder makes it, where it has one.
-        let (output, returned) = match conformer.builder {
-            Some(builder) => (
+        // What a property gives is content of the protocol its declaration says it conforms to,
+        // and what an initializer makes is what conforms for it.
+        let (output, returned) = match requirement.conforming {
+            Some(trait_id) => (
                 self.module
-                    .built_type(&function.output, builder, Some(span))?,
-                self.built_value(
+                    .content_type(trait_id, &function.output, Some(span))?,
+                self.content_value(trait_id, Expression::Name(given), &function.output, span)?,
+            ),
+            None if makes(requirement.access) && conformer.boxed => (
+                SwiftType::Conforming,
+                made_by(
+                    conformer.witness.clone(),
+                    Making::Moved,
                     Expression::Name(given),
-                    &function.output,
-                    builder,
-                    span,
-                    &mut body,
-                )?,
+                ),
             ),
             None => (
                 self.platform_type(&requirement.output, &function.output, span)?,
@@ -198,6 +214,12 @@ impl<'ir> Lowering<'ir, '_> {
             _ => return self.no_token(span),
         };
         Some(apple(proof).call(Vec::new()))
+    }
+
+    pub(super) fn no_receiver<T>(&self, span: SpanId) -> Option<T> {
+        self.module
+            .error(span, "rydshift: a requirement is handed no receiver");
+        None
     }
 
     fn no_token<T>(&self, span: SpanId) -> Option<T> {

@@ -77,6 +77,23 @@ impl<'ir> Lowering<'ir, '_> {
             );
             return None;
         };
+        // What conforms to a protocol of Swift's itself is asked of what conforms, where no witness
+        // gives it.
+        if let Some((trait_id, conformance)) = self.module.asked_of_content(proof, declared) {
+            let values = self.operands(arguments.iter(), out)?;
+            let values = values
+                .into_iter()
+                .zip(arguments.iter().map(|argument| &argument.ty))
+                .collect();
+            return self.conformer_requirement(
+                (trait_id, conformance),
+                method,
+                values,
+                call.caller,
+                span,
+                out,
+            );
+        }
         // A trait object's vtable is the closures the object holds; a method bound of its own is
         // called on the object's witness, handed the witnesses of its bounds as through a bound.
         let vtable = matches!(proof.source, ProofSource::Vtable { .. });

@@ -19,13 +19,12 @@ use rydshift_ir::generics::{
     GenericArgument, GenericParam, GenericParamId, GenericParamKind, Generics, TraitRef,
 };
 use rydshift_ir::host::HostProtocol;
-use rydshift_ir::host::swift::SwiftPath;
-use rydshift_ir::host::swift::conformance::{BuilderTypes, ConformanceKind};
+use rydshift_ir::host::swift::conformance::{ConformanceKind, SwiftConformance};
 use rydshift_ir::item::Trait;
 use rydshift_ir::std_item::StdTrait;
 use rydshift_ir::std_item::fmt::FmtTrait;
 use rydshift_ir::std_item::traits::ViewTrait;
-use rydshift_ir::symbol::SpanId;
+use rydshift_ir::symbol::{SpanId, SymbolId};
 use rydshift_ir::types::Type;
 
 use self::callables::callable;
@@ -116,12 +115,10 @@ impl Witnesses {
 impl<'ir> SwiftCodegen<'ir> {
     /// Whether generic code is handed a witness of `bound`: one that names a type parameter, as
     /// `T: Neg`, `&'a T: Neg` and `u8: From<T>` do, while a bound naming none is proved where it
-    /// is written, and not by a marker, a trait a closure meets, or one that stands for a
-    /// protocol Swift's own types conform to, which bounds Swift's generic code as itself.
+    /// is written, and not by a marker or a trait a closure meets.
     pub(crate) fn witnessed(&self, bound: &TraitRef) -> bool {
         (bound.mentions_parameters() || self.witnessing_declared.get())
             && runtime_bound(bound.trait_id)
-            && self.direct_protocol(bound.trait_id).is_none()
     }
 
     /// Whether the driver hands a proof slot for `bound`, including callable bounds that emit no
@@ -130,44 +127,19 @@ impl<'ir> SwiftCodegen<'ir> {
         bound.mentions_parameters()
             && match bound.trait_id {
                 TraitId::Std(trait_id) => !trait_id.is_marker(),
-                TraitId::User(_) => self.direct_protocol(bound.trait_id).is_none(),
+                TraitId::User(_) => true,
             }
     }
 
-    /// What the builder makes of content of `ty`, a type parameter one of `bounds` holds to a
-    /// protocol with a builder.
-    pub(crate) fn builder_holding(
+    /// The protocol of Swift's the trait `trait_id` stands for that a type conforms to itself, with
+    /// what its builders make, where it is one.
+    pub(crate) fn direct_conformance_of(
         &self,
-        bounds: &[&TraitRef],
-        ty: &Type,
-    ) -> Option<&'ir BuilderTypes> {
-        if !matches!(ty, Type::Parameter(_)) {
-            return None;
-        }
-        bounds
-            .iter()
-            .filter(|bound| bound.self_ty == *ty)
-            .find_map(|bound| self.builder_of(bound.trait_id))
-    }
-
-    /// The builder of the protocol of Swift's `trait_id` stands for, where it has one.
-    pub(crate) fn builder_of(&self, trait_id: TraitId) -> Option<&'ir BuilderTypes> {
-        let TraitId::User(symbol) = trait_id else {
-            return None;
-        };
-        match self.context.index.trait_item(symbol)?.host.as_ref()? {
-            HostProtocol::Swift(conformance) => conformance.builder.as_ref(),
-        }
-    }
-
-    /// The protocol of Swift's `trait_id` stands for, where a type conforms to it itself.
-    pub(crate) fn direct_protocol(&self, trait_id: TraitId) -> Option<&SwiftPath> {
-        let TraitId::User(symbol) = trait_id else {
-            return None;
-        };
-        match self.context.index.trait_item(symbol)?.host.as_ref()? {
+        trait_id: SymbolId,
+    ) -> Option<&'ir SwiftConformance> {
+        match self.context.index.trait_item(trait_id)?.host.as_ref()? {
             HostProtocol::Swift(conformance) => match conformance.kind {
-                ConformanceKind::Direct => Some(&conformance.protocol),
+                ConformanceKind::Direct => Some(conformance),
                 ConformanceKind::Adapter => None,
             },
         }
@@ -299,15 +271,6 @@ impl<'ir> SwiftCodegen<'ir> {
         witnesses: &mut Witnesses,
     ) -> Option<()> {
         for (position, bound) in generics.bounds.iter().enumerate() {
-            // A bound by a protocol of Swift's is Swift's own, and no witness is handed for it.
-            if let Some(protocol) = self.direct_protocol(bound.trait_id) {
-                witnesses.requirements.push(Requirement {
-                    left: self.swift_type(&bound.self_ty, Some(span))?,
-                    relation: Relation::Conforms,
-                    right: self.framework_type(protocol, Some(span))?,
-                });
-                continue;
-            }
             witnesses
                 .requirements
                 .extend(self.atomic_requirements(bound, span)?);
@@ -334,7 +297,6 @@ impl<'ir> SwiftCodegen<'ir> {
                     other.trait_id == *supertrait
                         && other.self_ty == bound.self_ty
                         && other.arguments == bound.arguments
-                        && self.direct_protocol(other.trait_id).is_none()
                         && self.witnessed(other)
                 }) else {
                     continue;

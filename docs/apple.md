@@ -170,8 +170,8 @@ type of it. A shared borrow is of the converted callback parameter and lasts for
 - `main`: later, where it was handed from, a closure that escapes and is not `Sendable`. Only a
   binding of the main actor hands one, so that is the main thread.
 - `hopped`: later, on whatever thread the platform likes, a `Sendable` closure. Each call hops to
-  the main thread before Rust runs, in the order the platform made them. A class argument is
-  retained without access while it crosses and is opened only on the main thread. The closure
+  the main thread before Rust runs, in the order the platform made them. What it is handed is not
+  touched while it crosses, and is made Rust's only on the main thread. The closure
   returns from the main thread synchronously when Swift's callback gives a value.
 
 A call is an entry into the program (`RydshiftApple`'s `Boundary`): a panic there has no Rust frame
@@ -203,27 +203,36 @@ handle (`protocol = "AppKit.NSWindowDelegate"`). A requirement takes `&self`, si
 may call the adapter again while a method runs, then its proofs, then the arguments its name
 labels. When Rust calls a requirement an impl leaves out, ordinary trait dispatch runs the
 requirement's Rust default body. The adapter still omits that requirement, so the platform uses
-its own default. Each impl has a nominal adapter class nested in its witness, including a generic
+its own default. The trait's protocol has the requirements the program calls and no other, each a
+part of the trait reached on its own (`rydshift_ir/src/reach.rs`), since each names types of the
+platform's that may be newer than the oldest version a build runs on. Each impl has a nominal adapter class nested in its witness, including a generic
 impl whose adapter carries its type and witness parameters. An adapter is the main actor's, and
 so is the impl's witness.
 
 ### Swift's protocols, and what only the platform knows
 
 A protocol of Swift's own, SwiftUI's `View`, is a trait with `protocol = "SwiftUI.View"`, which a
-type conforms to itself, as Swift's types do. The Swift back end writes an extension of the type
-that conforms to the protocol, with a member for each requirement the impl writes, a property
-where the requirement says `property` (`requirement = "body", property`); the trait has no
-protocol of its own, and generic code is bounded by the protocol itself, handed no witness of it
-(`func framed<V>(..) where V: SwiftUI.View`). A generic type conforms where what bounds it holds
-(`extension Boxed: SwiftUI.View where V: SwiftUI.View`), handed no witness of a trait of Rust's
-but `Copy`'s, which copies as Swift does: its witness is the runtime's `Copied`, which is a `Copy`
-type's `Clone` too, as Rust's standard library copies where it clones one. A specialized impl or
-one under a Rust-only bound uses a nominal conformer nested in its witness. So does a value
-whose drop runs something of Rust's, a `Drop` impl or a `Box<dyn Fn>` it holds: Swift copies the
-reference, and its final release runs Rust's drop once, which a generic impl's box is handed where
-it is made. A value that only holds text, a vector or a cell conforms itself, since every copy
-reaches the same storage. The platform's own conformances, which native code
-needs to type-check, are not translated.
+type conforms to itself, as Swift's types do. Generic code over it is handed a witness of it as of
+any trait (`func framed<V, Witness1: View>(..) where Witness1.Value == V`), and holds Rust's value:
+the witness's `Content` is what conforms to the protocol for one, which `content` makes of a value
+where it crosses to the platform, and `lent` of one its owner keeps (`host/content/`). So generic
+code may hold, collect, lend, give back and drop a view as any value. A witness of a type Swift
+alone names is inferred from the value beside it (`View_Itself<_>`).
+
+What conforms for a value of the crate's is the value, where the back end writes an extension of its
+type that conforms, with a member for each requirement the impl writes, a property where the
+requirement says `property` (`requirement = "body", property`). An extension names a type at its
+own parameters alone and copies as Swift does, so an impl of a type at some of its arguments, one
+whose witness is handed another impl, a constant or a glue, and one of a type whose drop runs
+something of Rust's has a box in its witness instead (`host/direct.rs`): a struct, since SwiftUI
+takes no class as a view, that holds the value and a `Release`, which drops it once the platform
+lets go of the last copy. Where the protocol is SwiftUI's, the boxed type is a `DynamicProperty`, by
+which SwiftUI finds the state it holds. A value that holds text, a vector or a cell conforms itself,
+since every copy reaches the same storage. Each method of such an impl runs where its own code says,
+and its witness on any thread; the extension is the main actor's where a requirement of the
+protocol is. The platform's own conformances,
+which native code needs to type-check, are not translated: a proof by one is
+`ProofSource::Platform`, and its witness is declared beside the trait's protocol.
 
 A structure of the platform's may be generic (`VStack<Content>`): the struct that stands for it
 is generic at its parameters, in their order, and Swift's type is at the same arguments. Content a
@@ -231,12 +240,9 @@ result builder takes is Rust's own: a protocol's attribute names what its builde
 and of `()` (`tuple = "SwiftUI.TupleView", empty = "SwiftUI.EmptyView"`), and where a value
 crosses to the platform as content, a binding's argument the attribute names (`builder =
 "content"`) or what a requirement of the protocol gives, a tuple is the builder's tuple of what
-it holds, `()` its empty view and an optional Swift's optional of what it holds, and a value a nominal conformer stands for is its box
-(`host/conforming.rs`), which the type alone names, so an impl under a bound by a trait of Rust's
-is an error there and not where a binding is handed the value with its proof. The argument is a
+it holds, `()` its empty view and an optional Swift's optional of what it holds. The argument is a
 closure that gives the content Rust made, in Rust's order, so no builder reorders or skips what
-Rust evaluates. A type argument of a structure's at a parameter the protocol bounds is spelled
-the same way (`VStack<(Text, Text)>` is `VStack<TupleView<(Text, Text)>>`). Rust holds content
+Rust evaluates. So `VStack<(Text, Text)>` is `VStack<TupleView<(Text, Text)>>`. Rust holds content
 as tuples everywhere else, and the bindings' conformances of tuples, `()` and options, which
 native code needs, are the builder's and not translated.
 
@@ -248,12 +254,12 @@ app). A requirement named `init()` is an initializer, the trait's function of th
 that gives `Self`: the extension's `init()` sets `self` to what the impl's function makes,
 through `Boundary`, as SwiftUI makes an app as it launches.
 
-Where content crosses into the crate's own generic code, an argument of a function at a
-parameter a protocol with builders holds, it is made as a binding's content is
-(`calls/content.rs`), since Swift sees neither a tuple of views nor a boxed value as a view. The
-function may hold such a parameter only as a parameter of exactly it or within a structure of the
-platform's: a borrow, a collection or a type of the crate's of it, or giving it back, is an error
-where the content is other than itself.
+A structure's argument at a parameter such a protocol bounds is what conforms for it: of a type
+parameter a projection of its bound, `StdAssociatedType::Content`, which no Rust names, and of any
+other type what the proofs the crate's calls and requirements hand on say (`index/contents.rs`).
+Generic code calls a requirement on the witness, as any trait's method, which for a type of the
+platform's calls the platform's own, and one that gives what conforms to such a protocol too
+(`body`) on the value's content, since only the platform names its type.
 
 SwiftUI tells views apart by their identity, which keeps what it holds of each, its state, as
 views are put before it or taken away. `rydshift::apple::keyed::Keyed` is a `ForEach` of views,
@@ -409,10 +415,18 @@ app, which runs on all three (`pixi run apple:test:swiftui:macos`, `apple:test:s
 translates the app's crate, generates its project and runs its UI tests. Each app has a project
 of its own: Xcode resolves one graph of packages for a project, and the two translations are
 packages of the same modules. The UIKit app is translated for iOS and for Catalyst, the SwiftUI
-app for the Mac too, and one package serves them only where the translations are the same. Xcode builds it with the toolchain `.swift-version` pins (`-toolchain`),
-which swiftly installs where Xcode finds toolchains, in the session's environment without pixi's,
-whose compiler variables Xcode would read as build settings, and resolves its packages with the package
-manager of its own Swift, so the runtime's manifest is of a version that one reads.
+app for the Mac too, and one package serves them only where the translations are the same. Xcode
+builds it with the toolchain `.swift-version` pins, which swiftly installs where Xcode finds
+toolchains and Xcode knows by its identifier alone (`-toolchain`), in the session's environment
+without pixi's, whose compiler variables Xcode would read as build settings, and resolves its
+packages with the package manager of its own Swift, so the runtime's manifest is of a version that
+one reads. swift.org's toolchain has no libraries of Mac Catalyst's, so a Catalyst app is compiled
+by its `swiftc` (`SWIFT_EXEC`) and linked by Xcode's `clang` against the SDK's.
+
+A UI test of the SwiftUI app launches it with no window restored, since the Mac opens none where
+the launch before left one of a scene this one does not have. The case it shows, of views of the
+crate's nested in each other, is named by `TESTGROUND_CASE` in its environment, and each case is a
+launch of its own, so one SwiftUI cannot draw fails its own test alone.
 
 - **macOS**: `-destination 'platform=macOS'`. A UI test drives the Mac only in Automation Mode,
   which asks for a password each time unless it was enabled once with

@@ -3,14 +3,15 @@
 use std::collections::{BTreeMap, BTreeSet};
 
 use crate::Module;
-use crate::item::Item;
+use crate::item::{Item, Trait};
 use crate::references::shapes::type_symbols;
-use crate::references::{expression_symbols, function_symbols, item_symbols};
+use crate::references::{References, expression_symbols, function_symbols, item_symbols};
 use crate::symbol::SymbolId;
 
-/// A part of an item that is reached, generated and failed on its own: a free item, or a
-/// function or an associated constant of an inherent impl, which the impl's other members do
-/// not need. A trait impl is one, since its record needs every member.
+/// A part of an item that is reached, generated and failed on its own: a free item, a function or
+/// an associated constant of an inherent impl, which the impl's other members do not need, or a
+/// method of a trait that stands for a protocol of the platform's, which its other methods do not
+/// need. A trait impl is one, since its record needs every member.
 pub struct ReachUnit {
     pub symbol: SymbolId,
     /// The symbols declared in it, each of which names it.
@@ -20,53 +21,116 @@ pub struct ReachUnit {
     pub uses: BTreeSet<SymbolId>,
 }
 
+/// What a part of an item needs: what it names, and the methods of traits it calls.
+#[derive(Default)]
+struct Uses(BTreeSet<SymbolId>);
+
+impl References for Uses {
+    fn symbol(&mut self, symbol: SymbolId) {
+        self.0.insert(symbol);
+    }
+
+    fn trait_method(&mut self, method: SymbolId) {
+        self.0.insert(method);
+    }
+}
+
+impl Uses {
+    /// What a member of the item `symbol` needs beside what it names.
+    fn of_member(symbol: SymbolId) -> Uses {
+        Uses(BTreeSet::from([symbol]))
+    }
+}
+
+/// What `item` needs.
+pub fn item_uses(item: &Item) -> BTreeSet<SymbolId> {
+    let mut uses = Uses::default();
+    item_symbols(item, &mut uses);
+    uses.0
+}
+
+/// The units of `trait_item`, which stands for a protocol of the platform's: the trait, and each
+/// of its methods, which names types of the platform's nothing else of the trait needs.
+fn host_trait_units(trait_item: &Trait) -> Vec<ReachUnit> {
+    let mut own = Uses::default();
+    for supertrait in &trait_item.supertraits {
+        type_symbols(&supertrait.self_ty, &mut own);
+        for argument in supertrait.types() {
+            type_symbols(argument, &mut own);
+        }
+    }
+    let mut units = vec![ReachUnit {
+        symbol: trait_item.symbol,
+        declared: vec![trait_item.symbol],
+        uses: own.0,
+    }];
+    for method in &trait_item.methods {
+        let mut uses = Uses::of_member(trait_item.symbol);
+        for ty in method.params.iter().chain([&method.output]) {
+            type_symbols(ty, &mut uses);
+        }
+        if let Some(default) = &method.default {
+            function_symbols(default, &mut uses);
+        }
+        units.push(ReachUnit {
+            symbol: method.symbol,
+            declared: vec![method.symbol],
+            uses: uses.0,
+        });
+    }
+    units
+}
+
 /// The units `item` is reached and failed by.
 pub fn reach_units(item: &Item) -> Vec<ReachUnit> {
-    let Item::Impl(implementation) = item else {
-        let mut uses = BTreeSet::new();
-        item_symbols(item, &mut uses);
-        if let Item::Adt(adt) = item {
-            uses.extend(adt.destructor);
-        }
-        return vec![ReachUnit {
-            symbol: item.symbol(),
-            declared: item.declared_symbols(),
-            uses,
-        }];
-    };
-    if implementation.trait_ref.is_some() {
-        let mut uses = BTreeSet::new();
-        item_symbols(item, &mut uses);
-        return vec![ReachUnit {
-            symbol: item.symbol(),
-            declared: item.declared_symbols(),
-            uses,
-        }];
+    if let Item::Trait(trait_item) = item
+        && trait_item.host.is_some()
+    {
+        return host_trait_units(trait_item);
     }
-    let mut own = BTreeSet::new();
+    let implementation = match item {
+        Item::Impl(implementation) if implementation.trait_ref.is_none() => implementation,
+        Item::Impl(_)
+        | Item::Trait(_)
+        | Item::Adt(_)
+        | Item::TypeAlias(_)
+        | Item::Constant(_)
+        | Item::Function(_) => {
+            let mut uses = item_uses(item);
+            if let Item::Adt(adt) = item {
+                uses.extend(adt.destructor);
+            }
+            return vec![ReachUnit {
+                symbol: item.symbol(),
+                declared: item.declared_symbols(),
+                uses,
+            }];
+        }
+    };
+    let mut own = Uses::default();
     type_symbols(&implementation.self_ty, &mut own);
     let mut units = vec![ReachUnit {
         symbol: implementation.symbol,
         declared: vec![implementation.symbol],
-        uses: own,
+        uses: own.0,
     }];
     for function in &implementation.functions {
-        let mut uses = BTreeSet::from([implementation.symbol]);
+        let mut uses = Uses::of_member(implementation.symbol);
         function_symbols(function, &mut uses);
         units.push(ReachUnit {
             symbol: function.symbol,
             declared: vec![function.symbol],
-            uses,
+            uses: uses.0,
         });
     }
     for constant in &implementation.associated_constants {
-        let mut uses = BTreeSet::from([implementation.symbol]);
+        let mut uses = Uses::of_member(implementation.symbol);
         type_symbols(&constant.ty, &mut uses);
         expression_symbols(&constant.body.value, &mut uses);
         units.push(ReachUnit {
             symbol: constant.symbol,
             declared: vec![constant.symbol],
-            uses,
+            uses: uses.0,
         });
     }
     units

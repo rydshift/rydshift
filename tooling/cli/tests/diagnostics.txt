@@ -655,6 +655,12 @@ internal: rydshift: a method of an entry called on no entry
 internal: rydshift: a requirement is handed no receiver
 internal: rydshift: a binding's operation outside its call
 internal: rydshift: a static method of a protocol called of no conformer
+internal: rydshift: a static method of a protocol called without the proof of its conformer
+internal: rydshift: a call of a requirement its protocol does not have
+internal: rydshift: content of a trait that stands for no protocol a type conforms to itself
+internal: rydshift: content of a type its protocol has no builder of
+internal: rydshift: content whose conformance nothing proves; this is a bug in rydshift: {ty:?}
+internal: rydshift: the platform's own impl of a trait of the standard library's
 internal: rydshift: a `break` or `continue` of an async body that leaves no construct it is in
 internal: rydshift: a call of a future's function without its operands
 internal: rydshift: a statement of an async body suspends that holds no suspension
@@ -1025,7 +1031,6 @@ internal: rydshift: a `Pin` impl without the proof of its bound
 internal: rydshift: a borrowed collection query without its key
 internal: rydshift: a borrowed collection query without its trait record
 internal: rydshift: a borrowed tree query without its key
-internal: rydshift: a boxed direct conformer without the proof of its impl
 internal: rydshift: a compared `Pin` without its pinned type
 internal: rydshift: a copied struct with no variant
 internal: rydshift: a copied type the crate does not declare
@@ -1034,7 +1039,6 @@ internal: rydshift: a deque's `Index` impl without its element
 internal: rydshift: a derived Copy impl without its field's proof
 internal: rydshift: a destructor's const argument has no kind
 internal: rydshift: a destructor's impl of a const parameter its type does not take
-internal: rydshift: a direct protocol conformer converted outside a binding operand
 internal: rydshift: a direct protocol conformer was given as a binding output
 internal: rydshift: a function-object coercion reached Swift lowering outside its box, reference, shared pointer or pinned-box representation
 internal: rydshift: a future-object coercion outside a box, shared pointer or reference

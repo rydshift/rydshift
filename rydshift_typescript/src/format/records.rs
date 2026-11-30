@@ -152,6 +152,7 @@ impl<'a> TsCodegen<'_, 'a> {
                     | ProofSource::AssociatedTypeBound { .. }
                     | ProofSource::Vtable { .. }
                     | ProofSource::TypeIdentity(_)
+                    | ProofSource::Platform
                     | ProofSource::OpaqueZip
                     | ProofSource::HandedTypeIdentity(_) => None,
                 };

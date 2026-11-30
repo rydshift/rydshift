@@ -7,7 +7,7 @@ use rydshift_ir::call::TraitId;
 use rydshift_ir::host::HostType;
 use rydshift_ir::host::swift::SwiftHostType;
 use rydshift_ir::symbol::SpanId;
-use rydshift_ir::types::{AssociatedTypeId, Captures, Type};
+use rydshift_ir::types::{AssociatedTypeId, Captures, StdAssociatedType, Type};
 
 use crate::SwiftCodegen;
 use crate::drops::glues::drop_glue_parameter;
@@ -95,6 +95,12 @@ impl SwiftCodegen<'_> {
             | Type::Float(_)
             | Type::Reference { .. }
             | Type::Slice(_) => Glue::Nothing,
+            // What conforms for a value names an argument of a structure of the platform's, which
+            // holds none of Rust's.
+            Type::Projection {
+                associated: AssociatedTypeId::Std(StdAssociatedType::Content),
+                ..
+            } => Glue::Nothing,
             // What a bound by the standard library gives is dropped by the function generic code
             // is handed for it, or by the witness of the bound.
             Type::Projection {

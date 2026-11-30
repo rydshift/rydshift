@@ -4,8 +4,7 @@
 use std::collections::BTreeSet;
 
 use crate::body::{Block, Body, Statement};
-use crate::call::TraitId;
-use crate::call::{Call, CallItem};
+use crate::call::{Call, CallItem, TraitId, TraitMethodId};
 use crate::coercion::CoercionKind;
 use crate::expression::{ClosureKind, Expression, ExpressionKind, MatchArm};
 use crate::item::{Code, Item};
@@ -25,6 +24,9 @@ pub trait References {
     fn symbol(&mut self, symbol: SymbolId);
 
     fn call(&mut self, _call: &Call) {}
+
+    /// `method`, of a trait, is called of whichever impl a proof selects, or made a value.
+    fn trait_method(&mut self, _method: SymbolId) {}
 
     /// `call` names a function as a value, of what it is called at.
     fn function_value(&mut self, _call: &Call) {}
@@ -118,7 +120,11 @@ pub fn item_symbols(item: &Item, symbols: &mut dyn References) {
                     proof_symbols(proof, symbols);
                 }
             }
-            for proof in &implementation.copy_parts {
+            for proof in implementation
+                .copy_parts
+                .iter()
+                .chain(&implementation.given)
+            {
                 proof_symbols(proof, symbols);
             }
         }
@@ -181,7 +187,10 @@ pub fn expression_symbols(expression: &Expression, symbols: &mut dyn References)
     type_symbols(&expression.ty, symbols);
     match &expression.kind {
         ExpressionKind::Literal(_) | ExpressionKind::Local(_) => {}
-        ExpressionKind::TraitFunction { proof, own, .. } => {
+        ExpressionKind::TraitFunction {
+            method, proof, own, ..
+        } => {
+            symbols.trait_method(*method);
             symbols.made_value();
             symbols.value_made(expression);
             proof_symbols(proof, symbols);
@@ -473,6 +482,10 @@ fn call_item_symbols(item: &CallItem, symbols: &mut dyn References) {
             }
             crate::host::HostCall::Swift(_) => {}
         },
+        CallItem::TraitMethod {
+            method: TraitMethodId::User(method),
+            ..
+        } => symbols.trait_method(*method),
         CallItem::TraitMethod { .. } | CallItem::Std(_) => {}
     }
 }

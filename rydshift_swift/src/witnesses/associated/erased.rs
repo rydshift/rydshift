@@ -309,7 +309,7 @@ impl SwiftCodegen<'_> {
         let mut arguments = vec![self.witness_type(source, span)?];
         arguments.extend(self.erased_arguments(&own_arguments, span)?);
         for (place, bound) in generics.bounds.iter().enumerate() {
-            if self.direct_protocol(bound.trait_id).is_some() || !self.witnessed(bound) {
+            if !self.witnessed(bound) {
                 continue;
             }
             let Some(Some(proof)) = own.get(place) else {

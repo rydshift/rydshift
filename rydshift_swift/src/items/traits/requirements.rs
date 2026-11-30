@@ -21,7 +21,7 @@ impl<'ir> SwiftCodegen<'ir> {
     /// method numbers them, then handed the drop of each of its own type parameters whose values
     /// it may drop and of what its own bounds give, so an impl's method and the default both meet
     /// it.
-    pub(in crate::items) fn requirement(
+    pub(crate) fn requirement(
         &self,
         method: &TraitMethod,
         trait_item: &Trait,

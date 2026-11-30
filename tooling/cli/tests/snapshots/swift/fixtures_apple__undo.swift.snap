@@ -22,7 +22,7 @@ extension crate {
             let closure: () throws(RydshiftMirror.Panic) -> Swift.UInt32 = { () throws(RydshiftMirror.Panic) -> Swift.UInt32 in
                 return try crate.undo.undoes()
             }
-            return RydshiftMirror.FnPointer(RydshiftMirror.FnAddresses.address("item SymbolId { krate: CrateKey(15123068273675447641), index: 177 }", []), closure)
+            return RydshiftMirror.FnPointer(RydshiftMirror.FnAddresses.address("item SymbolId { krate: CrateKey(15123068273675447641), index: 193 }", []), closure)
         })
 
         public struct SendableUndo {

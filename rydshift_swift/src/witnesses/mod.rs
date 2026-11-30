@@ -373,6 +373,7 @@ impl SwiftCodegen<'_> {
                 }
                 self.standard_witness(witnessed, &proof.trait_ref.self_ty, proof, span)
             }
+            ProofSource::Platform => self.platform_witness(proof, span),
             ProofSource::EnclosingBound { index, supertraits } => {
                 self.enclosing_witness(*index, supertraits, span)
             }

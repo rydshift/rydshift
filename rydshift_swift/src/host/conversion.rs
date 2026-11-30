@@ -79,15 +79,8 @@ impl<'ir> Lowering<'ir, '_> {
     ) -> Option<Expression> {
         Some(match conversion {
             Conversion::Same | Conversion::Unit => value,
-            Conversion::Conformer { .. } => {
-                self.module.error(
-                    span,
-                    "rydshift: a direct protocol conformer converted outside a binding operand",
-                );
-                return None;
-            }
-            Conversion::MainBound(inner) => {
-                return self.platform_value(inner, value, ty, handing, span);
+            Conversion::Conformer { trait_id } => {
+                return self.content_value(*trait_id, value, ty, span);
             }
             Conversion::Char => bridge("platformChar", unlabelled(vec![value])),
             Conversion::Count => match handing {
@@ -211,7 +204,7 @@ impl<'ir> Lowering<'ir, '_> {
                     .error(span, "rydshift: what a binding throws is handed to nothing");
                 return None;
             }
-            Conversion::Callback { .. } | Conversion::Built(_) => {
+            Conversion::Callback { .. } | Conversion::Built { .. } => {
                 self.module.error(
                     span,
                     "rydshift: a closure is handed to the platform only as a binding's argument",
@@ -238,9 +231,6 @@ impl<'ir> Lowering<'ir, '_> {
                     "rydshift: a direct protocol conformer was given as a binding output",
                 );
                 return None;
-            }
-            Conversion::MainBound(inner) => {
-                return self.rust_value(inner, value, ty, span);
             }
             Conversion::Char => bridge("rustChar", unlabelled(vec![value])),
             Conversion::Count => bridge("rustCount", unlabelled(vec![value])),
@@ -342,7 +332,7 @@ impl<'ir> Lowering<'ir, '_> {
                 );
                 return None;
             }
-            Conversion::Callback { .. } | Conversion::Built(_) => {
+            Conversion::Callback { .. } | Conversion::Built { .. } => {
                 self.module
                     .error(span, "rydshift: the platform gives a binding no closure");
                 return None;

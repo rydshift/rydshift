@@ -17,10 +17,11 @@ impl<'ir> Lowering<'ir, '_> {
         span: SpanId,
     ) -> Option<SwiftType> {
         Some(match conversion {
-            Conversion::Same | Conversion::Conformer { .. } => {
-                self.ty(ty.peel_references(), span)?
+            Conversion::Same => self.ty(ty.peel_references(), span)?,
+            Conversion::Conformer { trait_id } => {
+                self.module
+                    .content_type(*trait_id, ty.peel_references(), Some(span))?
             }
-            Conversion::MainBound(inner) => self.platform_type(inner, ty, span)?,
             Conversion::Char => SwiftType::named("Swift", &["Character"]),
             Conversion::Unit => SwiftType::unit(),
             Conversion::Count => SwiftType::named("Swift", &["Int"]),
@@ -58,10 +59,10 @@ impl<'ir> Lowering<'ir, '_> {
                     .map(|(part, part_type)| self.platform_type(part, part_type, span))
                     .collect::<Option<_>>()?,
             ),
-            Conversion::Built(builder) => SwiftType::Function {
+            Conversion::Built { trait_id } => SwiftType::Function {
                 params: Vec::new(),
                 throws: None,
-                output: Box::new(self.module.built_type(ty, builder, Some(span))?),
+                output: Box::new(self.module.content_type(*trait_id, ty, Some(span))?),
             },
             Conversion::Callback {
                 arguments, output, ..

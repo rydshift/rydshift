@@ -10,7 +10,6 @@ use rustc_middle::ty::{GenericArgs, GenericArgsRef, TraitRef as RustTraitRef, Ty
 use rustc_span::Span;
 use rydshift_ir::call::{EqCapability, Proof, ProofSource, TraitId, TrustedCapability};
 use rydshift_ir::generics::TraitRef;
-use rydshift_ir::host::swift::conformance::ConformanceKind;
 use rydshift_ir::std_item::StdTrait;
 
 impl<'r, 'tcx> BodyResolver<'r, 'tcx> {
@@ -126,6 +125,18 @@ impl<'tcx> Resolver<'tcx> {
         ProofCx::of(self, typing_env, owner).declared_proofs(trait_refs, declared, span)
     }
 
+    /// The proof of `trait_ref`, as `owner`, a body or an item, sees it.
+    pub(in crate::resolve) fn proof_in(
+        &self,
+        owner: DefId,
+        trait_ref: RustTraitRef<'tcx>,
+        span: Span,
+    ) -> Proof {
+        let _declaration = self.declaring(owner);
+        ProofCx::of(self, TypingEnv::post_analysis(self.tcx, owner), owner)
+            .selected_proof(trait_ref, span)
+    }
+
     /// The proof that `self_ty` implements `trait_id`, where `owner`, a body or an item, sees it,
     /// if it does.
     pub(in crate::resolve) fn try_prove_in(
@@ -227,14 +238,6 @@ impl<'tcx> ProofCx<'_, 'tcx> {
             .filter(|(trait_ref, _)| {
                 resolver.is_user(trait_ref.def_id)
                     || StdTrait::parse(&std_path(tcx, trait_ref.def_id)).is_some()
-            })
-            // A bound by a protocol Swift's own types conform to bounds Swift's generic code as
-            // itself, and nothing is handed for it.
-            .filter(|(trait_ref, _)| {
-                !matches!(
-                    resolver.conformance_of(trait_ref.def_id),
-                    Some((_, ConformanceKind::Direct))
-                )
             })
             .filter(|(trait_ref, _)| {
                 let Some(trait_ref) = resolver.resolve_trait_ref(*trait_ref, span) else {

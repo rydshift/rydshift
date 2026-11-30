@@ -143,7 +143,7 @@ impl SwiftCodegen<'_> {
     /// What a witness adds to `declared`, its method that meets a requirement `requirement` and
     /// tracks as `caller` says: for a method only some impl tracks, the requirement it does not
     /// declare itself and the entry a trait object calls.
-    pub(super) fn caller_members(
+    pub(crate) fn caller_members(
         &self,
         declared: &Declaration,
         requirement: RequirementCaller,

@@ -49,6 +49,7 @@ impl<'tcx> ProofCx<'_, 'tcx> {
                 | ProofSource::TypeName(_)
                 | ProofSource::HandedTypeName(_)
                 | ProofSource::TypeIdentity(_)
+                | ProofSource::Platform
                 | ProofSource::OpaqueZip
                 | ProofSource::HandedTypeIdentity(_) => {}
             }

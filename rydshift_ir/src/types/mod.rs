@@ -229,6 +229,9 @@ pub enum Captures {
 
 #[derive(serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum StdAssociatedType {
+    /// What conforms to the protocol of Swift's a trait stands for, of a type that implements the
+    /// trait: no associated type of Rust's.
+    Content,
     Err,
     Error,
     /// `BuildHasher::Hasher`: the hasher a state makes.
@@ -262,6 +265,7 @@ impl StdAssociatedType {
 
     pub fn as_str(self) -> &'static str {
         match self {
+            Self::Content => "Content",
             Self::Err => "Err",
             Self::Error => "Error",
             Self::Hasher => "Hasher",

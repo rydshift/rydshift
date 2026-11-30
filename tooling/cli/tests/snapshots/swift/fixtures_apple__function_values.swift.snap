@@ -2,10 +2,36 @@
 source: tooling/cli/tests/generated.rs
 ---
 import RydshiftMirror
+import Foundation
+import RydshiftApple
 import Swift
 
 extension crate {
     public enum function_values {
+        public protocol Sendable {
+            associatedtype Value
+
+            associatedtype Content: Swift.Sendable
+
+            static func content(_ value: Value) -> Content
+
+            static func lent(_ value: Value) -> Content
+        }
+
+        public enum Sendable_Itself<Held: Swift.Sendable>: crate.function_values.Sendable {
+            public typealias Value = Held
+
+            public typealias Content = Held
+
+            public static func content(_ value: Held) -> Held {
+                return value
+            }
+
+            public static func lent(_ value: Held) -> Held {
+                return value
+            }
+        }
+
         public struct Number {
             public var _0: Swift.UInt8
 
@@ -14,12 +40,39 @@ extension crate {
             }
         }
 
-        @MainActor public enum impl0 {
+        public enum impl0: crate.function_values.Sendable {
             public typealias Value = crate.function_values.Number
+
+            public typealias Content = crate.function_values.Number
+
+            public static func content(_ value: crate.function_values.Number) -> crate.function_values.Number {
+                return value
+            }
+
+            public static func lent(_ value: crate.function_values.Number) -> crate.function_values.Number {
+                return value
+            }
         }
 
-        public static func identity<T>(_ value: T) throws(RydshiftMirror.Panic) -> T where T: Swift.Sendable {
-            return value
+        public static func identity<T, Witness1: crate.function_values.Sendable, DropT: RydshiftMirror.DropGlue>(_ value: T, _ witness1: Witness1.Type, _ dropT: DropT.Type) throws(RydshiftMirror.Panic) -> T where Witness1.Value == T, DropT.Value == T {
+            var live_value: Swift.Bool = true
+            do throws(RydshiftMirror.Panic) {
+                live_value = false
+                let result: T = value
+                if RydshiftMirror.Live.holds(live_value) {
+                    live_value = false
+                    try DropT.drop(value)
+                }
+                return result
+            } catch let panic {
+                let called_closure_0: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                    if RydshiftMirror.Live.holds(live_value) {
+                        try DropT.drop(value)
+                    }
+                }
+                RydshiftMirror.Panics.unwinding(panic, called_closure_0)
+                throw panic
+            }
         }
 
         public static func apply(_ function: RydshiftMirror.FnPointer<(crate.function_values.Number) throws(RydshiftMirror.Panic) -> crate.function_values.Number>, _ value: crate.function_values.Number) throws(RydshiftMirror.Panic) -> crate.function_values.Number {
@@ -31,9 +84,9 @@ extension crate {
             do {
                 var value: RydshiftMirror.Arguments
                 let closure: (crate.function_values.Number) throws(RydshiftMirror.Panic) -> crate.function_values.Number = { (argument: crate.function_values.Number) throws(RydshiftMirror.Panic) -> crate.function_values.Number in
-                    return try crate.function_values.identity(argument)
+                    return try crate.function_values.identity(argument, crate.function_values.impl0.self, RydshiftMirror.NoGlue<crate.function_values.Number>.self)
                 }
-                let args: RydshiftMirror.Tuple1<Swift.UInt8> = RydshiftMirror.Tuple1((try crate.function_values.apply(RydshiftMirror.FnPointer(RydshiftMirror.FnAddresses.address("function Function(SymbolId { krate: CrateKey(15123068273675447641), index: 142 })", [crate.function_values.Number.self]), closure), crate.function_values.Number((7 as Swift.UInt8))))._0)
+                let args: RydshiftMirror.Tuple1<Swift.UInt8> = RydshiftMirror.Tuple1((try crate.function_values.apply(RydshiftMirror.FnPointer(RydshiftMirror.FnAddresses.address("function Function(SymbolId { krate: CrateKey(15123068273675447641), index: 150 })", [crate.function_values.Number.self]), closure), crate.function_values.Number((7 as Swift.UInt8))))._0)
                 let value_1: Swift.UInt8 = args._0
                 let called_closure_0: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try RydshiftMirror.Integer<Swift.UInt8>.Display.fmt(value_1, formatter)
@@ -47,5 +100,5 @@ extension crate {
     }
 }
 
-@MainActor extension crate.function_values.Number: Swift.Sendable {
+extension crate.function_values.Number: Swift.Sendable {
 }

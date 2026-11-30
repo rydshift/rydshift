@@ -348,6 +348,7 @@ impl Lowering<'_, '_> {
             | ProofSource::HandedTypeIdentity(_)
             | ProofSource::TypeName(_)
             | ProofSource::HandedTypeName(_)
+            | ProofSource::Platform
             | ProofSource::OpaqueZip => false,
         };
         if !blanket || self.module.callable_signature(made.concrete).is_none() {

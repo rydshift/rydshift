@@ -3,10 +3,8 @@
 //! representation. Other glue is a caseless enum of the module, generic at every type
 //! parameter and projection its value names.
 
-use std::cell::RefCell;
-
 use rydshift_ir::call::TraitId;
-use rydshift_ir::generics::{GenericParam, GenericParamId, ParamOwner, Placeholder};
+use rydshift_ir::generics::{GenericParam, GenericParamId};
 use rydshift_ir::item::{Function, Impl};
 use rydshift_ir::std_item::StdTrait;
 use rydshift_ir::symbol::SpanId;
@@ -27,6 +25,9 @@ use crate::types::parameter;
 
 mod associated;
 pub(crate) mod defaults;
+mod shape;
+
+pub(crate) use shape::{glue_shape, projected_parameter};
 
 pub(crate) use defaults::{drops_self, drops_trait_parameter};
 
@@ -57,47 +58,6 @@ pub(crate) const VALUE: &str = "Value";
 /// The enum that drops a value of the `index`th type whose glue a module hands on.
 fn drop_glue_enum(index: usize) -> String {
     format!("drop_glue_{index}")
-}
-
-/// The type parameter a module's enum of drop glue is generic at for the projection at `index`
-/// among those the type it drops holds: past every parameter an item declares, told apart by name.
-/// `ty` as the module's enum that drops it is written of: each projection a parameter of its own,
-/// which only the code that names the enum can name; the projections, in that order; and each
-/// parameter, of either kind, once, in the order the type names them.
-pub(crate) fn glue_shape(ty: &Type) -> (Type, Vec<Type>, Vec<GenericParamId>) {
-    let projected = RefCell::new(Vec::new());
-    let shape = ty.replaced(&|part| {
-        let Type::Projection { .. } = part else {
-            return None;
-        };
-        let mut projections = projected.borrow_mut();
-        let position = projections
-            .iter()
-            .position(|known| known == part)
-            .unwrap_or_else(|| {
-                projections.push(part.clone());
-                projections.len().saturating_sub(1)
-            });
-        Some(Type::Parameter(projected_parameter(position)))
-    });
-    let mut named = Vec::new();
-    shape.collect_parameters(&mut named);
-    let mut parameters = Vec::new();
-    for param in named {
-        if !parameters.contains(&param) {
-            parameters.push(param);
-        }
-    }
-    (shape, projected.into_inner(), parameters)
-}
-
-pub(crate) fn projected_parameter(index: usize) -> GenericParamId {
-    GenericParamId {
-        index: u32::MAX,
-        name: format!("Projected{index}"),
-        is_self: false,
-        owner: ParamOwner::Placeholder(Placeholder::GlueProjection),
-    }
 }
 
 /// The name of the type parameter of a witness that is the glue of its type parameter `param`.
@@ -135,7 +95,8 @@ pub(crate) fn drop_glue_generic(param: &GenericParamId) -> (Generic, Requirement
 impl SwiftCodegen<'_> {
     /// Whether the witness of `implementation` is named at its type parameters and the witnesses
     /// of its bounds alone: a destructor's, which its type's drop names and hands functions, and
-    /// one of a trait that stands for a protocol of Swift's, which the platform's code names.
+    /// one of a trait whose adapters conform to a protocol of Swift's, which the platform's code
+    /// names.
     pub(crate) fn named_plainly(&self, implementation: &Impl) -> bool {
         match implementation
             .trait_ref
@@ -143,11 +104,14 @@ impl SwiftCodegen<'_> {
             .map(|trait_ref| trait_ref.trait_id)
         {
             Some(TraitId::Std(std_trait)) => std_trait == StdTrait::Drop,
-            Some(TraitId::User(symbol)) => self
-                .context
-                .index
-                .trait_item(symbol)
-                .is_some_and(|trait_item| trait_item.host.is_some()),
+            Some(TraitId::User(symbol)) => {
+                self.context
+                    .index
+                    .trait_item(symbol)
+                    .is_some_and(|trait_item| {
+                        trait_item.host.is_some() && self.direct_conformance_of(symbol).is_none()
+                    })
+            }
             None => true,
         }
     }
@@ -432,7 +396,7 @@ impl SwiftCodegen<'_> {
         self.held_glues.replace(outer);
         let body = body?;
         let mut generics = Vec::new();
-        let mut requirements = Vec::new();
+        let mut requirements = self.content_requirements(ty, parameter, span)?;
         for param in parameters {
             generics.push(Generic {
                 name: parameter(param),

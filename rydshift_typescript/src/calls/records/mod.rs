@@ -230,6 +230,7 @@ impl<'a> TsCodegen<'_, 'a> {
             | ProofSource::TypeName(_)
             | ProofSource::HandedTypeName(_)
             | ProofSource::TypeIdentity(_)
+            | ProofSource::Platform
             | ProofSource::OpaqueZip
             | ProofSource::HandedTypeIdentity(_) => {}
         }

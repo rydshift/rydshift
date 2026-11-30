@@ -149,7 +149,10 @@ impl<'a> TsCodegen<'_, 'a> {
                 let handed = self.site_layouts(Some(site), span).into_iter().next()?;
                 Some(self.layout_identity(handed))
             }
-            ProofSource::Standard | ProofSource::Builtin | ProofSource::OpaqueZip => {
+            ProofSource::Standard
+            | ProofSource::Builtin
+            | ProofSource::Platform
+            | ProofSource::OpaqueZip => {
                 self.error(span, "rydshift: an `Any` proof without its type's identity");
                 None
             }

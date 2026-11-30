@@ -77,6 +77,17 @@ pub mod ui {
         fn body(&self, main: MainThread) -> u8;
     }
 
+    #[cfg_attr(rydshift, rydshift_tool::apple(protocol = "Swift.Sendable"))]
+    pub trait Sent<T> {}
+    //~^ ERROR rydshift: a trait that stands for a protocol a type conforms to itself takes no parameter: a type conforms to the protocol once
+
+    #[cfg_attr(rydshift, rydshift_tool::apple(protocol = "Swift.Sendable"))]
+    pub trait ShownSent: Shown {}
+
+    impl Shown for Text {}
+
+    impl ShownSent for Text {}
+    //~^ ERROR rydshift: the platform's own conformance to `ui::ShownSent` proves no supertrait of Rust's
 }
 
 impl View for u32 {

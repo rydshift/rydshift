@@ -25,6 +25,20 @@ impl<'ir> SwiftCodegen<'ir> {
         }
     }
 
+    /// `declaration`, of the requirement `method` of a trait, of the main actor's where the trait
+    /// stands for a protocol a type conforms to itself and the requirement runs there.
+    pub(crate) fn isolated_requirement(
+        &self,
+        method: SymbolId,
+        declaration: Declaration,
+    ) -> Declaration {
+        if self.context.main_actor.requires_main(method) {
+            on_main_actor(declaration)
+        } else {
+            declaration
+        }
+    }
+
     /// `declaration`, of a static or shared constant whose initializer runs on the main actor.
     pub(crate) fn isolated_made(&self, symbol: SymbolId, declaration: Declaration) -> Declaration {
         if self.context.main_actor.made_on_main(symbol) {
@@ -61,13 +75,6 @@ impl<'ir> SwiftCodegen<'ir> {
                 Placed::FileScope(declaration) => Placed::FileScope(on_main_actor(declaration)),
             })
             .collect()
-    }
-
-    /// Accepts marker impls for values bound to the main actor. Swift may send their handles, but
-    /// every operation that touches the value remains isolated to the actor.
-    pub(crate) fn unbound_impl(&self, implementation: &Impl) -> Option<()> {
-        let _ = implementation;
-        Some(())
     }
 
     /// The enums of the glues the module hands on, each of the main actor's where the glue it

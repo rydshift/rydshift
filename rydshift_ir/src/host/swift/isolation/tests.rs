@@ -30,13 +30,34 @@ fn class(isolation: Isolation) -> Type {
     })
 }
 
-fn function(index: usize, itself: bool, named: &[usize]) -> Node<'static> {
+fn node<'ir>(index: usize, kind: NodeKind<'ir>, itself: bool, named: &[usize]) -> Node<'ir> {
     Node {
         symbol: symbol(index),
-        kind: NodeKind::Function { conformance: None },
+        kind,
         itself,
         named: named.iter().copied().map(symbol).collect(),
+        asked: BTreeSet::new(),
     }
+}
+
+fn function(index: usize, itself: bool, named: &[usize]) -> Node<'static> {
+    node(
+        index,
+        NodeKind::Function { conformance: None },
+        itself,
+        named,
+    )
+}
+
+fn method(index: usize, itself: bool, conformance: usize) -> Node<'static> {
+    node(
+        index,
+        NodeKind::Function {
+            conformance: Some(symbol(conformance)),
+        },
+        itself,
+        &[],
+    )
 }
 
 #[test]
@@ -101,30 +122,16 @@ fn whatever_calls_code_of_the_main_actor_runs_there_and_nothing_else_does() {
 #[test]
 fn a_witness_conforms_on_the_main_actor_where_one_of_its_methods_runs_there() {
     let nodes = [
-        Node {
-            symbol: symbol(10),
-            kind: NodeKind::Function {
-                conformance: Some(symbol(12)),
-            },
-            itself: true,
-            named: BTreeSet::new(),
-        },
-        Node {
-            symbol: symbol(11),
-            kind: NodeKind::Function {
-                conformance: Some(symbol(12)),
-            },
-            itself: false,
-            named: BTreeSet::new(),
-        },
-        Node {
-            symbol: symbol(12),
-            kind: NodeKind::Conformance {
+        method(10, true, 12),
+        method(11, false, 12),
+        node(
+            12,
+            NodeKind::Conformance {
                 methods: vec![symbol(10), symbol(11)],
             },
-            itself: false,
-            named: BTreeSet::new(),
-        },
+            false,
+            &[],
+        ),
         // What uses the conformance, through a proof that selects it.
         function(13, false, &[12]),
     ];
@@ -135,42 +142,53 @@ fn a_witness_conforms_on_the_main_actor_where_one_of_its_methods_runs_there() {
 }
 
 #[test]
+fn generic_code_runs_where_a_requirement_it_asks_does() {
+    let asking = |index: usize, asked: usize| Node {
+        asked: BTreeSet::from([symbol(asked)]),
+        ..function(index, false, &[])
+    };
+    let nodes = [
+        function(30, true, &[]),
+        function(31, false, &[]),
+        node(32, NodeKind::Requirement, false, &[30]),
+        node(33, NodeKind::Requirement, false, &[31]),
+        asking(34, 32),
+        asking(35, 33),
+    ];
+    let main = settle(&nodes, BTreeSet::new());
+    assert!(main.requires_main(symbol(32)));
+    assert!(!main.requires_main(symbol(33)));
+    assert!(main.runs_on_main(symbol(34)));
+    assert!(!main.runs_on_main(symbol(35)));
+}
+
+#[test]
 fn glue_runs_where_its_destructor_does_and_a_static_made_there_is_known() {
     let guard = Type::Adt(symbol(20), Vec::new(), Box::default());
     let boxed = Type::Std(StdType::Box, vec![guard]);
     let nodes = [
         function(21, true, &[]),
-        Node {
-            symbol: symbol(20),
-            kind: NodeKind::Glued {
+        node(
+            20,
+            NodeKind::Glued {
                 destructor: Some(symbol(21)),
                 fields: Vec::new(),
             },
-            itself: false,
-            named: BTreeSet::new(),
-        },
-        Node {
-            symbol: symbol(22),
-            kind: NodeKind::Glued {
+            false,
+            &[],
+        ),
+        node(
+            22,
+            NodeKind::Glued {
                 destructor: None,
                 fields: vec![&boxed],
             },
-            itself: false,
-            named: BTreeSet::new(),
-        },
+            false,
+            &[],
+        ),
         // A static that only holds a value whose glue is the main actor's is made anywhere.
-        Node {
-            symbol: symbol(23),
-            kind: NodeKind::Made,
-            itself: false,
-            named: BTreeSet::from([symbol(20)]),
-        },
-        Node {
-            symbol: symbol(24),
-            kind: NodeKind::Made,
-            itself: false,
-            named: BTreeSet::from([symbol(21)]),
-        },
+        node(23, NodeKind::Made, false, &[20]),
+        node(24, NodeKind::Made, false, &[21]),
     ];
     let main = settle(&nodes, BTreeSet::new());
     assert!(main.drops_on_main(symbol(20)));

@@ -177,7 +177,20 @@ impl<'ir> Lowering<'ir, '_> {
         let bound = self.let_statement(pattern, Some(value), otherwise, Some(scope), &mut body);
         let frame = self.close_temporaries(value.span)?;
         let ended = self.frame_drops(&frame)?;
-        let body = if may_throw(&body) && !ended.is_empty() {
+        let unwinds = may_throw(&body) && !ended.is_empty();
+        if unwinds
+            && let Some(Statement::Let { name, ty, value } | Statement::Var { name, ty, value }) =
+                body.last().cloned()
+            && let Some(given) = value
+            && let Some(ty) = ty.filter(SwiftType::holds_opaque)
+        {
+            self.opaque_let((name, ty, given), &frame, &ended, body, out)?;
+            return Some(Bound {
+                locals: bound?,
+                ending: drop_each(ended),
+            });
+        }
+        let body = if unwinds {
             let (declarations, body) = hoisted(body);
             out.extend(declarations);
             body

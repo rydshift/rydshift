@@ -61,6 +61,7 @@ impl<'ir> Lowering<'ir, '_> {
                 | ProofSource::HandedTypeName(_)
                 | ProofSource::TypeIdentity(_)
                 | ProofSource::HandedTypeIdentity(_)
+                | ProofSource::Platform
                 | ProofSource::OpaqueZip,
                 _,
             ) => {
@@ -143,6 +144,7 @@ impl<'ir> Lowering<'ir, '_> {
             | ProofSource::HandedTypeName(_)
             | ProofSource::TypeIdentity(_)
             | ProofSource::HandedTypeIdentity(_)
+            | ProofSource::Platform
             | ProofSource::OpaqueZip => {
                 self.module.error(
                     span,

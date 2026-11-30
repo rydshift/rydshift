@@ -1,41 +1,54 @@
-//! A Rust type that conforms to a protocol of Swift's itself. Its extension declares an ordinary
-//! conformance. A specialized impl, one under Rust-only bounds, or a value that needs reference
-//! identity instead uses a nominal box nested in the impl's witness. Each form calls the impl's
-//! method for every requirement. Generic code is bounded by the Swift protocol, so the trait has
-//! no protocol of its own.
+//! A Rust type that conforms to a protocol of Swift's itself. What conforms for a value is the value,
+//! whose extension declares an ordinary conformance, or, where the impl is of the type at some of
+//! its arguments, is handed anything generic code is handed, or Swift's copies would drop nothing
+//! of what Rust does, a box nested in the impl's witness: a struct, since SwiftUI takes no class,
+//! that holds the value and, where dropping it runs anything, what drops it once the platform lets
+//! go of the last copy. Each calls the impl's method for every requirement.
 
 use rydshift_ir::body::Body;
-use rydshift_ir::call::{ConstArgument, TraitId};
-use rydshift_ir::generics::GenericParamId;
-use rydshift_ir::host::HostType;
-use rydshift_ir::host::swift::SwiftHostType;
+use rydshift_ir::call::ConstArgument;
+use rydshift_ir::host::swift::SwiftPath;
 use rydshift_ir::host::swift::conformance::{RequirementAccess, SwiftConformance};
 use rydshift_ir::item::{Code, Impl};
-use rydshift_ir::std_item::StdTrait;
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
-use super::requirement::Conformer;
-use super::requirement::apple;
+use super::content::{CONTENT, Making, content_function};
+use super::requirement::{Conformer, apple};
 use crate::SwiftCodegen;
 use crate::body::Lowering;
 use crate::drops::Glue;
 use crate::generics::type_params;
 use crate::items::Placed;
-use crate::runtime::Runtime;
-use crate::runtime::thrown::{panic_type, panics};
-use crate::swift::{Declaration, Expression, Param, Relation, Statement, Type as SwiftType};
+use crate::runtime::thrown::panics;
+use crate::swift::{
+    Argument, Declaration, Expression, Generic, Literal, Statement, Type as SwiftType,
+};
 use crate::types::parameter;
+
+/// The box of an impl, in its witness.
+const BOX: &str = "Box";
 
 /// The member of a box that is the value it conforms for.
 const VALUE: &str = "value";
 
-/// The member of a generic impl's box that drops its value.
-pub(super) const DROPPING: &str = "dropping";
+/// The member of a box that drops its value once nothing holds it.
+const RELEASE: &str = "release";
+
+/// The framework whose views hold dynamic properties.
+const SWIFT_UI: &str = "SwiftUI";
+
+/// What an impl of a trait that stands for a protocol of Swift's has of it: what its witness
+/// declares, and what is declared beside it.
+pub(crate) struct DirectConformance {
+    pub(crate) members: Vec<Declaration>,
+    pub(crate) placed: Vec<Placed>,
+}
 
 impl<'ir> SwiftCodegen<'ir> {
-    /// Whether `implementation` needs the nominal conformer instead of a Swift extension.
-    pub(crate) fn boxes_direct_conformer(&self, implementation: &'ir Impl) -> bool {
+    /// Whether what conforms for a value of the type of `implementation`, whose witness is generic
+    /// at `generics`, is its box.
+    fn boxes_direct_conformer(&self, implementation: &'ir Impl, generics: &[Generic]) -> bool {
         // The type itself, for every value of each of its parameters: its type arguments are the
         // impl's own in order, and its const arguments distinct parameters.
         let own = if let Type::Adt(symbol, arguments, constants) = &implementation.self_ty
@@ -50,69 +63,22 @@ impl<'ir> SwiftCodegen<'ir> {
         } else {
             false
         };
-        let copied =
-            |ty: &Type| {
-                implementation.generics.bounds.iter().any(|bound| {
-                    bound.trait_id == TraitId::Std(StdTrait::Copy) && bound.self_ty == *ty
-                })
-            };
-        let boxed_for_bound = implementation.generics.bounds.iter().any(|bound| {
-            self.witnessed(bound)
-                && !match bound.trait_id {
-                    TraitId::Std(StdTrait::Copy | StdTrait::Clone) => copied(&bound.self_ty),
-                    TraitId::Std(_) | TraitId::User(_) => false,
-                }
-        });
-        !own || boxed_for_bound || self.conformer_drops(implementation)
+        // An extension names the type's own parameters alone, and nothing its witness is handed.
+        let handed = generics.len() > type_params(&implementation.generics).count();
+        !own || handed || self.glue(&implementation.self_ty) == Glue::Runs
     }
 
-    /// Whether dropping a value of the type of `implementation` runs anything of Rust's, which
-    /// Swift's copies do not: not what it holds that a `Copy` bound, or a bound by a protocol a
-    /// type conforms to itself, already holds to dropping nothing.
-    fn conformer_drops(&self, implementation: &'ir Impl) -> bool {
-        // Any other parameter may hold what drops, as a future does.
-        let held = implementation.self_ty.with_parameters(&|parameter| {
-            Some(if self.dropless(implementation, parameter) {
-                Type::Unit
-            } else {
-                Type::Host(Box::new(HostType::Swift(SwiftHostType::Pending {
-                    output: Type::Unit,
-                })))
-            })
-        });
-        self.glue(&held) == Glue::Runs
-    }
-
-    /// Whether a bound of `implementation` holds its type parameter `parameter` to dropping
-    /// nothing.
-    fn dropless(&self, implementation: &Impl, parameter: &GenericParamId) -> bool {
-        implementation.generics.bounds.iter().any(|bound| {
-            matches!(&bound.self_ty, Type::Parameter(bounded) if bounded == parameter)
-                && (bound.trait_id == TraitId::Std(StdTrait::Copy)
-                    || self.direct_protocol(bound.trait_id).is_some())
-        })
-    }
-
-    /// Whether the box of `implementation` is handed what drops its value: a generic impl's, whose
-    /// type arguments alone say what that runs.
-    pub(super) fn box_handed_drop(&self, implementation: &Impl) -> bool {
-        type_params(&implementation.generics).any(|param| !self.dropless(implementation, &param.id))
-    }
-
-    /// The extension that makes the type of `implementation`, an impl of a trait that stands for
-    /// `conformance`'s protocol, conform to the protocol.
+    /// What `implementation`, an impl of a trait that stands for `conformance`'s protocol, whose
+    /// witness is generic at `generics`, has of it, where the impl's bounds are in scope.
     pub(crate) fn direct_conformance(
         &self,
         implementation: &'ir Impl,
         conformance: &'ir SwiftConformance,
+        generics: &[Generic],
         place: SpanId,
     ) -> Option<DirectConformance> {
-        // An extension may only declare the conformance of a type at all its own parameters.
-        // Every other conformer uses the nominal box, which can hold any Rust type and witnesses.
-        let mut witnesses = self.type_parameters(&implementation.generics);
-        self.bound_witnesses(&implementation.generics, 0, place, &mut witnesses)?;
-        let boxed = self.boxes_direct_conformer(implementation);
-        let Some(witness_path) = self
+        let boxed = self.boxes_direct_conformer(implementation, generics);
+        let Some(witness) = self
             .context
             .index
             .witness(self.context.krate, implementation.symbol)
@@ -120,35 +86,152 @@ impl<'ir> SwiftCodegen<'ir> {
             self.error(place, "rydshift: a trait impl the crate does not have");
             return None;
         };
-        let mut witness_arguments: Vec<SwiftType> = witnesses
-            .generics
+        let held = self.swift_type(&implementation.self_ty, Some(place))?;
+        let protocol = self.framework_type(&conformance.protocol, Some(place))?;
+        let requirements = self.requirement_members(
+            implementation,
+            conformance,
+            &Conformer {
+                witness: SwiftType::Named {
+                    path: witness.clone(),
+                    arguments: generics
+                        .iter()
+                        .map(|generic| SwiftType::named(&generic.name, &[]))
+                        .collect(),
+                },
+                value: if boxed {
+                    Expression::SelfValue.member(VALUE)
+                } else {
+                    Expression::SelfValue
+                },
+                boxed,
+            },
+            place,
+        )?;
+        // A protocol of the main actor's is conformed to there, and any other wherever it is used.
+        let on_main = conformance
+            .requirements
             .iter()
-            .filter(|generic| boxed || generic.conforms.is_none())
-            .map(|generic| SwiftType::named(&generic.name, &[]))
-            .collect();
-        // An extension is handed no witness: each of its impl's is of a `Copy` type, which Swift
-        // copies.
-        if !boxed {
-            for bound in &implementation.generics.bounds {
-                if self.witnessed(bound) {
-                    witness_arguments.push(
-                        Runtime::Copied.ty(vec![self.swift_type(&bound.self_ty, Some(place))?]),
-                    );
-                }
-            }
-        }
-        let conformer = Conformer {
-            witness: SwiftType::Named {
-                path: witness_path,
-                arguments: witness_arguments,
-            },
-            value: if boxed {
-                Expression::SelfValue.member(VALUE)
+            .any(|requirement| self.context.main_actor.requires_main(requirement.method));
+        let conforming = |path: Vec<String>, protocol: SwiftType, members: Vec<Declaration>| {
+            let extension = Declaration::Conformance {
+                path,
+                protocol,
+                requirements: Vec::new(),
+                members,
+            };
+            Placed::FileScope(if on_main {
+                Declaration::MainActor(Box::new(extension))
             } else {
-                Expression::SelfValue
-            },
-            builder: conformance.builder.as_ref(),
+                extension
+            })
         };
+        if !boxed {
+            let Some(path) = self
+                .context
+                .index
+                .type_path(self.context.krate, &implementation.self_ty)
+            else {
+                self.error(
+                    place,
+                    "rydshift: a conformance of a type the Swift back end cannot name",
+                );
+                return None;
+            };
+            let mut members = vec![Declaration::TypeAlias {
+                name: CONTENT.to_owned(),
+                ty: held.clone(),
+            }];
+            members.extend(Making::ALL.map(|making| {
+                content_function(
+                    making,
+                    held.clone(),
+                    held.clone(),
+                    Some(vec![Statement::Return(Some(Expression::name(VALUE)))]),
+                )
+            }));
+            return Some(DirectConformance {
+                members,
+                placed: vec![conforming(path, protocol, requirements)],
+            });
+        }
+        let drops = self.drop_value(&implementation.self_ty, Expression::name("held"), place)?;
+        let mut stored = vec![Declaration::Stored {
+            name: VALUE.to_owned(),
+            ty: held.clone(),
+        }];
+        if !drops.is_empty() {
+            stored.push(Declaration::Stored {
+                name: RELEASE.to_owned(),
+                ty: SwiftType::Named {
+                    path: vec!["Swift".to_owned(), "Optional".to_owned()],
+                    arguments: vec![SwiftType::named(super::APPLE, &["Release"])],
+                },
+            });
+        }
+        let boxes = SwiftType::named(BOX, &[]);
+        // A value lent is its owner's to drop.
+        let made = |making: Making| {
+            let mut arguments = vec![Argument {
+                label: Some(VALUE.to_owned()),
+                value: Expression::name(VALUE),
+            }];
+            if !drops.is_empty() {
+                arguments.push(Argument {
+                    label: Some(RELEASE.to_owned()),
+                    value: match making {
+                        Making::Moved => apple("Release").call(vec![
+                            Expression::name(VALUE),
+                            Expression::Closure {
+                                params: vec![("held".to_owned(), held.clone())],
+                                throws: Some(panics()),
+                                output: SwiftType::unit(),
+                                body: drops.clone(),
+                            }
+                            .contextual(),
+                        ]),
+                        Making::Lent => Expression::Literal(Literal::Nil),
+                    },
+                });
+            }
+            content_function(
+                making,
+                held.clone(),
+                boxes.clone(),
+                Some(vec![Statement::Return(Some(
+                    Expression::TypeName(boxes.clone()).call_with(arguments),
+                ))]),
+            )
+        };
+        let mut path = witness;
+        path.push(BOX.to_owned());
+        let mut placed = vec![conforming(path, protocol, requirements)];
+        placed.extend(self.dynamic_property(implementation, conformance, place)?);
+        let mut members = vec![
+            Declaration::Struct {
+                name: BOX.to_owned(),
+                generics: Vec::new(),
+                conforms: Vec::new(),
+                requirements: Vec::new(),
+                members: stored,
+            },
+            Declaration::TypeAlias {
+                name: CONTENT.to_owned(),
+                ty: boxes.clone(),
+            },
+        ];
+        members.extend(Making::ALL.map(made));
+        Some(DirectConformance { members, placed })
+    }
+
+    /// The member that meets each requirement `implementation` writes, on `conformer`.
+    fn requirement_members(
+        &self,
+        implementation: &'ir Impl,
+        conformance: &'ir SwiftConformance,
+        conformer: &Conformer,
+        place: SpanId,
+    ) -> Option<Vec<Declaration>> {
         let mut members = Vec::new();
         for function in &implementation.functions {
             let Some(requirement) = self.requirement_of(function, conformance) else {
@@ -158,13 +241,6 @@ impl<'ir> SwiftCodegen<'ir> {
                 );
                 return None;
             };
-            if boxed && requirement.access == RequirementAccess::Initializer {
-                self.error(
-                    place,
-                    "rydshift: the platform makes this conformer itself, and holds one that drops a value of Rust's, or is of one type at some of its arguments, in a box Rust makes",
-                );
-                return None;
-            }
             // An island's method has no body here: its member calls the witness's binding.
             let empty;
             let (body, param_types): (&Body, Vec<&Type>) = match &function.code {
@@ -184,91 +260,36 @@ impl<'ir> SwiftCodegen<'ir> {
                 function,
                 &param_types,
                 requirement,
-                &conformer,
+                conformer,
                 place,
             )?);
         }
-        let protocol = self.framework_type(&conformance.protocol, Some(place))?;
-        if boxed {
-            let value = self.swift_type(&implementation.self_ty, Some(place))?;
-            let object = self.framework_type(
-                &rydshift_ir::host::swift::SwiftPath {
-                    module: "ObjectiveC".to_owned(),
-                    names: vec!["NSObject".to_owned()],
-                },
-                Some(place),
-            )?;
-            let mut stored = vec![(VALUE, None, value.clone())];
-            let drops = if self.box_handed_drop(implementation) {
-                stored.push((
-                    DROPPING,
-                    Some(DROPPING.to_owned()),
-                    SwiftType::Function {
-                        params: vec![value],
-                        throws: Some(Box::new(panic_type())),
-                        output: Box::new(SwiftType::unit()),
-                    },
-                ));
-                vec![Statement::Expression(
-                    Expression::SelfValue
-                        .member(DROPPING)
-                        .call(vec![Expression::SelfValue.member(VALUE)])
-                        .tried(),
-                )]
-            } else {
-                self.drop_value(
-                    &implementation.self_ty,
-                    Expression::SelfValue.member(VALUE),
-                    place,
-                )?
-            };
-            let mut boxed_members: Vec<Declaration> = stored
-                .iter()
-                .map(|(name, _, ty)| Declaration::Stored {
-                    name: (*name).to_owned(),
-                    ty: ty.clone(),
+        Some(members)
+    }
+
+    /// The conformance by which SwiftUI finds the state a boxed value of the type of
+    /// `implementation` holds, which it looks for in a view and in the dynamic properties of one:
+    /// of the first impl that boxes the type, where its protocol is SwiftUI's.
+    fn dynamic_property(
+        &self,
+        implementation: &'ir Impl,
+        conformance: &SwiftConformance,
+        place: SpanId,
+    ) -> Option<Option<Placed>> {
+        let Type::Adt(adt, _, _) = &implementation.self_ty else {
+            return Some(None);
+        };
+        let first = self.context.index.impls().find(|candidate| {
+            matches!(&candidate.self_ty, Type::Adt(symbol, _, _) if symbol == adt)
+                && candidate.trait_ref.as_ref().is_some_and(|trait_ref| {
+                    matches!(trait_ref.trait_id, rydshift_ir::call::TraitId::User(symbol)
+                        if self.direct_conformance_of(symbol).is_some_and(|found| found.protocol.module == SWIFT_UI))
                 })
-                .collect();
-            let mut made: Vec<Statement> = stored
-                .iter()
-                .map(|(name, _, _)| Statement::Assign {
-                    target: Expression::SelfValue.member(name),
-                    value: Expression::name(name),
-                })
-                .collect();
-            made.push(Statement::Expression(Expression::SuperInit));
-            boxed_members.push(Declaration::Initializer {
-                params: stored
-                    .into_iter()
-                    .map(|(name, label, ty)| Param {
-                        escaping: true,
-                        label,
-                        name: name.to_owned(),
-                        ty,
-                        inout: false,
-                    })
-                    .collect(),
-                body: made,
-            });
-            if !drops.is_empty() {
-                boxed_members.push(Declaration::Deinit(vec![Statement::Expression(
-                    apple("Boundary")
-                        .member("entered")
-                        .call(vec![Expression::Closure {
-                            params: Vec::new(),
-                            throws: Some(panics()),
-                            output: SwiftType::unit(),
-                            body: drops,
-                        }]),
-                )]));
-            }
-            boxed_members.extend(members);
-            return Some(DirectConformance::Member(Declaration::Class {
-                name: "Box".to_owned(),
-                superclass: object,
-                conforms: vec![protocol],
-                members: boxed_members,
-            }));
+        });
+        if conformance.protocol.module != SWIFT_UI
+            || first.is_none_or(|first| first.symbol != implementation.symbol)
+        {
+            return Some(None);
         }
         let Some(path) = self
             .context
@@ -281,24 +302,26 @@ impl<'ir> SwiftCodegen<'ir> {
             );
             return None;
         };
-        Some(DirectConformance::Placed(Placed::FileScope(
-            Declaration::Conformance {
-                path,
-                protocol,
-                // What the witnesses' types are is the static members' own: the extension is bounded by
-                // the conformances alone.
-                requirements: witnesses
-                    .requirements
-                    .into_iter()
-                    .filter(|requirement| matches!(requirement.relation, Relation::Conforms))
-                    .collect(),
-                members,
+        let protocol = self.framework_type(
+            &SwiftPath {
+                module: SWIFT_UI.to_owned(),
+                names: vec!["DynamicProperty".to_owned()],
             },
-        )))
+            Some(place),
+        )?;
+        Some(Some(Placed::FileScope(Declaration::Conformance {
+            path,
+            protocol,
+            requirements: Vec::new(),
+            members: Vec::new(),
+        })))
     }
 }
 
-pub(crate) enum DirectConformance {
-    Placed(Placed),
-    Member(Declaration),
+/// Whether the platform makes a value by `access`.
+pub(super) fn makes(access: RequirementAccess) -> bool {
+    match access {
+        RequirementAccess::Initializer => true,
+        RequirementAccess::Method | RequirementAccess::Property => false,
+    }
 }

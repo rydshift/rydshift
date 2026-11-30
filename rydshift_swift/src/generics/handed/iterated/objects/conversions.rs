@@ -75,6 +75,7 @@ impl SwiftCodegen<'_> {
             | ProofSource::HandedTypeName(_)
             | ProofSource::TypeIdentity(_)
             | ProofSource::HandedTypeIdentity(_)
+            | ProofSource::Platform
             | ProofSource::OpaqueZip => None,
         };
         let proved = |at_caller: &Type, at_impl: &dyn Fn(&Impl) -> Option<Type>| match &proving {

@@ -29,7 +29,6 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
     ) -> Expression {
         let tcx = self.resolver.tcx;
         let span = tcx.def_span(def_id);
-        self.resolver.check_platform_opaque(def_id, span);
         let signature = tcx.instantiate_bound_regions_with_erased(
             tcx.fn_sig(def_id)
                 .instantiate_identity()
@@ -89,7 +88,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
         ) else {
             return self.unsupported_value(site);
         };
-        let proofs = self.conformer_proofs(&call, def_id, generic_args, span);
+        let proofs = self.conformer_proofs(def_id, generic_args, span);
         Expression {
             kind: ExpressionKind::Call {
                 call: Call {
@@ -241,7 +240,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             // view's modifier, is on what conforms, which crosses as Swift's own value.
             if let Some(trait_id) = resolver.conforms_directly(def_id, index) {
                 if let Some(slot) = operands.get_mut(index) {
-                    *slot = Operand::Receiver(self.conformer_conversion(*input, trait_id));
+                    *slot = Operand::Receiver(Conversion::Conformer { trait_id });
                 }
             } else {
                 let receives_value = matches!(
@@ -277,7 +276,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                 .as_ref()
                 .filter(|label| binding.builders.contains(label))
             {
-                let Some(built) = resolver.declared_builder(def_id, *index) else {
+                let Some(trait_id) = resolver.conforms_directly(def_id, *index) else {
                     resolver.error(
                         span,
                         format!("rydshift: `builder = \"{label}\"` names an argument of a type parameter a protocol with builders bounds"),
@@ -287,7 +286,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                 if let Some(slot) = operands.get_mut(*index) {
                     *slot = Operand::Argument {
                         label: Some(label.clone()),
-                        conversion: Conversion::Built(built),
+                        conversion: Conversion::Built { trait_id },
                     };
                 }
                 continue;
@@ -296,7 +295,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                 if let Some(slot) = operands.get_mut(*index) {
                     *slot = Operand::Argument {
                         label,
-                        conversion: self.conformer_conversion(input, trait_id),
+                        conversion: Conversion::Conformer { trait_id },
                     };
                 }
                 continue;
@@ -336,12 +335,10 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                     delivered = binding.delivery;
                     callback
                 }
-                None => resolver.swift_conversion(
-                    resolver
-                        .declared_generic(def_id, Some(*index))
-                        .unwrap_or(input),
-                    span,
-                )?,
+                None => match resolver.declared_generic(def_id, Some(*index)) {
+                    Some(declared) => resolver.declared_conversion(def_id, declared, span)?,
+                    None => resolver.swift_conversion(input, span)?,
+                },
             };
             if let Some(slot) = operands.get_mut(*index) {
                 *slot = Operand::Argument { label, conversion };

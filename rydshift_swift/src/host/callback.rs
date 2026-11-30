@@ -72,7 +72,8 @@ impl<'ir> Lowering<'ir, '_> {
                 },
             ])),
         });
-        // What the platform hands the closure, and what Rust is handed of it.
+        // What the platform hands the closure, and what Rust is handed of it: what crosses to the
+        // main thread is not touched before it is there, where Rust's value is made of it.
         let mut handed = Vec::new();
         let mut rust = Vec::new();
         let mut transported = Vec::new();
@@ -80,22 +81,19 @@ impl<'ir> Lowering<'ir, '_> {
             let name = self.fresh("handed");
             handed.push((name.clone(), self.platform_type(conversion, param, span)?));
             let handed_value = Expression::Name(name);
-            if let Conversion::MainBound(inner) = conversion {
-                let bound = self.fresh("bound_argument");
-                transported.push(Statement::Let {
-                    name: bound.clone(),
-                    ty: None,
-                    value: Some(apple("MainBound").call(vec![handed_value])),
-                });
-                rust.push(self.rust_value(
-                    inner,
-                    Expression::name(&bound).member("value"),
-                    param,
-                    span,
-                )?);
-            } else {
-                rust.push(self.rust_value(conversion, handed_value, param, span)?);
-            }
+            let reached = match delivery {
+                Delivery::During | Delivery::Main => handed_value,
+                Delivery::Hopped => {
+                    let bound = self.fresh("bound_argument");
+                    transported.push(Statement::Let {
+                        name: bound.clone(),
+                        ty: None,
+                        value: Some(apple("MainBound").call(vec![handed_value])),
+                    });
+                    Expression::name(&bound).member("value")
+                }
+            };
+            rust.push(self.rust_value(conversion, reached, param, span)?);
         }
         let given_name = self.fresh("given");
         let given_rust = Expression::Name(given_name.clone());
@@ -120,8 +118,7 @@ impl<'ir> Lowering<'ir, '_> {
             | Conversion::Record { .. }
             | Conversion::Tuple(_)
             | Conversion::Throws(_)
-            | Conversion::Built(_)
-            | Conversion::MainBound(_)
+            | Conversion::Built { .. }
             | Conversion::Callback { .. }) => (
                 self.platform_type(conversion, given, span)?,
                 self.platform_value(conversion, given_rust, given, Handing::Entry, span)?,
@@ -129,18 +126,19 @@ impl<'ir> Lowering<'ir, '_> {
         };
         let closure = match delivery {
             Delivery::During | Delivery::Main => {
-                let mut body = transported;
-                body.push(Statement::Let {
-                    name: given_name,
-                    ty: Some(self.ty(given, span)?),
-                    value: Some(
-                        Expression::name(&callback)
-                            .member("call")
-                            .call(rust)
-                            .tried(),
-                    ),
-                });
-                body.push(Statement::Return(Some(given_value)));
+                let body = vec![
+                    Statement::Let {
+                        name: given_name,
+                        ty: Some(self.ty(given, span)?),
+                        value: Some(
+                            Expression::name(&callback)
+                                .member("call")
+                                .call(rust)
+                                .tried(),
+                        ),
+                    },
+                    Statement::Return(Some(given_value)),
+                ];
                 Expression::Closure {
                     params: handed,
                     throws: None,

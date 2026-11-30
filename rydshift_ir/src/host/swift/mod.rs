@@ -137,9 +137,10 @@ pub enum SwiftHostType {
         path: SwiftPath,
         availability: Availability,
         arguments: Vec<Type>,
-        /// For each argument, what a builder makes of it where its parameter is bounded by a
-        /// protocol with builders: `VStack<(A, B)>` is `VStack<TupleView<(A, B)>>`.
-        built: Vec<Option<conformance::BuilderTypes>>,
+        /// For each argument, the trait that stands for the protocol its parameter is bounded by,
+        /// where one is: the argument is then what conforms for it, so `VStack<(A, B)>` is
+        /// `VStack<TupleView<(A, B)>>`.
+        conforming: Vec<Option<SymbolId>>,
     },
     /// What a binding that throws throws: `any Swift.Error`.
     Error,
@@ -287,9 +288,8 @@ pub enum Conversion {
     /// The representation is Swift's own: a handle, `bool`, an integer or a float as wide as
     /// Swift's type of it.
     Same,
-    /// A value where Swift takes any that conforms to the protocol the trait stands for: one of
-    /// the crate's as itself or in the box that conforms for it, and content the protocol's
-    /// builders make, as they make it.
+    /// A value where Swift takes any that conforms to the protocol the trait stands for, as what
+    /// conforms for it.
     Conformer { trait_id: SymbolId },
     /// A Rust `char` as Swift's `Character`, containing exactly one Unicode scalar.
     Char,
@@ -334,15 +334,12 @@ pub enum Conversion {
     Tuple(Vec<Conversion>),
     /// `Result<T, Error>` of a binding that throws: what it gives, or what it threw.
     Throws(Box<Conversion>),
-    /// Content a result builder takes, of a type a protocol with builders bounds: handed as a
-    /// closure that gives it as the builder makes it of Rust's tuples and `()`, once Rust made it.
-    Built(conformance::BuilderTypes),
+    /// Content a result builder takes, of a type the trait that stands for its protocol bounds:
+    /// handed as a closure that gives what conforms for it, once Rust made it.
+    Built { trait_id: SymbolId },
     /// A Rust future, of a type parameter `Future` bounds: handed as the runtime's future of what
     /// it gives, which drops it once it is ready.
     Future,
-    /// A value the platform hands on another thread, retained without access until Rust's main
-    /// thread receives it.
-    MainBound(Box<Conversion>),
     /// A closure the platform calls, `Box<dyn FnMut(A) -> R>`: how each argument comes to Rust
     /// and what it gives goes back, and when the platform calls it.
     Callback {

@@ -62,7 +62,10 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             | AppleOperation::Identity => {}
         }
         if !binding.throws {
-            return resolver.swift_conversion(declared.unwrap_or(output), span);
+            return match declared {
+                Some(declared) => resolver.declared_conversion(def_id, declared, span),
+                None => resolver.swift_conversion(output, span),
+            };
         }
         let Some(value) = self.thrown(output) else {
             resolver.error(

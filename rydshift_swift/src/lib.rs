@@ -423,10 +423,9 @@ impl<'ir> SwiftCodegen<'ir> {
                 .function(function, Member::Module)
                 .map(|function| vec![Placed::Member(function)]),
             Item::Adt(adt) => self.adt(adt).map(|adt| vec![Placed::Member(adt)]),
-            Item::Impl(implementation) => self.unbound_impl(implementation).and_then(|()| {
-                self.implementation(implementation)
-                    .map(|placed| self.isolated_impl(implementation, placed))
-            }),
+            Item::Impl(implementation) => self
+                .implementation(implementation)
+                .map(|placed| self.isolated_impl(implementation, placed)),
             // Rust expands an alias wherever it is named, so every type the crate writes is the
             // one it stands for, and Swift names none.
             Item::TypeAlias(_) => Some(Vec::new()),

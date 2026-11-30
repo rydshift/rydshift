@@ -38,21 +38,29 @@ impl<'tcx> Resolver<'tcx> {
             SwiftHostType::Structure {
                 path, availability, ..
             } => {
-                // What a builder makes of each argument, where its parameter is a protocol's with
-                // builders.
+                // An argument at a parameter such a protocol bounds is what conforms for it.
                 let declared = GenericArgs::identity_for_item(self.tcx, def_id);
-                let built = declared
-                    .types()
-                    .map(|param| match param.kind() {
-                        TyKind::Param(param) => self.param_builder(def_id, *param),
+                let mut arguments = Vec::new();
+                let mut conforming = Vec::new();
+                for (param, argument) in declared.types().zip(args.types()) {
+                    let bounding = match param.kind() {
+                        TyKind::Param(param) => self.param_conformance(def_id, *param),
                         _ => None,
-                    })
-                    .collect();
+                    };
+                    let resolved = self.resolve_type(argument, span);
+                    arguments.push(match (bounding, &resolved) {
+                        (Some(trait_def), Type::Parameter(_) | Type::Projection { .. }) => {
+                            self.content(trait_def, argument, span).unwrap_or(resolved)
+                        }
+                        _ => resolved,
+                    });
+                    conforming.push(bounding.and_then(|trait_def| self.symbol_of(trait_def)));
+                }
                 SwiftHostType::Structure {
                     path,
                     availability,
-                    arguments: args.types().map(|ty| self.resolve_type(ty, span)).collect(),
-                    built,
+                    arguments,
+                    conforming,
                 }
             }
             SwiftHostType::Pending { .. } => {

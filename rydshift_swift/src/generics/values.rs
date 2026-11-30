@@ -256,6 +256,31 @@ impl<'ir> Lowering<'ir, '_> {
             );
             return None;
         };
+        if let Some((trait_id, conformance)) = self.module.asked_of_content(proof, declared) {
+            let mut taken = Vec::new();
+            let mut values = Vec::new();
+            for param in params {
+                let name = self.fresh("argument");
+                values.push((SwiftExpression::Name(name.clone()), param));
+                taken.push((name, self.ty(param, span)?));
+            }
+            let mut body = Vec::new();
+            let given = self.conformer_requirement(
+                (trait_id, conformance),
+                method,
+                values,
+                caller,
+                span,
+                &mut body,
+            )?;
+            body.push(Statement::Return(Some(given)));
+            return Some(SwiftExpression::Closure {
+                params: taken,
+                throws: Some(panics()),
+                output: self.ty(output, span)?,
+                body,
+            });
+        }
         let name = self.symbol_name(method, span)?;
         let definition = match &proof.source {
             ProofSource::Local(implementation) => self
@@ -282,6 +307,7 @@ impl<'ir> Lowering<'ir, '_> {
             | ProofSource::TypeName(_)
             | ProofSource::HandedTypeName(_)
             | ProofSource::TypeIdentity(_)
+            | ProofSource::Platform
             | ProofSource::OpaqueZip
             | ProofSource::HandedTypeIdentity(_) => None,
         };

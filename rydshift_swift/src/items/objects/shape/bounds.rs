@@ -24,8 +24,7 @@ pub(crate) struct AssociatedBound<'ir> {
 }
 
 impl<'ir> SwiftCodegen<'ir> {
-    /// The bounds of the associated types of `shape`'s trait, those a witness names, and, apart,
-    /// each bound by a protocol of Swift's, which the type itself conforms to.
+    /// The bounds of the associated types of `shape`'s trait, those a witness names.
     pub(crate) fn object_associated_bounds(
         &self,
         shape: &ObjectShape<'ir>,
@@ -43,7 +42,7 @@ impl<'ir> SwiftCodegen<'ir> {
             });
             for (position, bound) in declared.bounds.iter().enumerate() {
                 if let Some(associated) = associated
-                    && (self.witnessed(bound) || self.direct_protocol(bound.trait_id).is_some())
+                    && self.witnessed(bound)
                 {
                     bounds.push(AssociatedBound {
                         associated,

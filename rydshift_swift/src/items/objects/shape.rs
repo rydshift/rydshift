@@ -270,7 +270,6 @@ impl<'ir> SwiftCodegen<'ir> {
             .filter(|bound| {
                 (bound.trait_id == TraitId::Std(StdTrait::Sized) && is_self(&bound.self_ty))
                     || self.witnessed(bound)
-                    || self.direct_protocol(bound.trait_id).is_some()
             })
             .collect();
         let of_self = handed.iter().any(|bound| {
@@ -440,8 +439,7 @@ impl<'ir> SwiftCodegen<'ir> {
                                 Inherited::Iterator | Inherited::Standard(_) | Inherited::Held
                             ) && supertrait.trait_ref == *bound
                         })
-                        || (!self.witnessed(bound)
-                            && self.direct_protocol(bound.trait_id).is_none())
+                        || !self.witnessed(bound)
                 });
         let mut methods = Vec::new();
         let mut omitted_methods = Vec::new();

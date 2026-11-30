@@ -2,7 +2,7 @@
 //! order and held, then converted, then the call, then what it gives converted back.
 
 use rydshift_ir::call::Proof;
-use rydshift_ir::expression::{Expression, ExpressionKind};
+use rydshift_ir::expression::Expression;
 use rydshift_ir::host::swift::availability::Since;
 use rydshift_ir::host::swift::{
     Access, Completion, Conversion, Detection, Operand, SwiftCall, SwiftOperation,
@@ -92,14 +92,12 @@ impl<'ir> Lowering<'ir, '_> {
                 Operand::Token => {}
                 Operand::Conformer => conformer = Some(value),
                 Operand::Receiver(conversion) => {
-                    let value = self.platform_operand(
+                    let value = self.platform_value(
                         conversion,
                         value,
                         &argument.ty,
-                        proofs,
                         Handing::Call(&location),
                         span,
-                        out,
                     )?;
                     // A structure written through `&mut` is the place the reference reaches.
                     receiver = Some(match &argument.ty {
@@ -124,9 +122,9 @@ impl<'ir> Lowering<'ir, '_> {
                 // Content a builder takes is handed made, as a closure that gives it.
                 Operand::Argument {
                     label,
-                    conversion: Conversion::Built(builder),
+                    conversion: Conversion::Built { trait_id },
                 } => {
-                    let built = self.built_value(value, &argument.ty, builder, span, out)?;
+                    let built = self.content_value(*trait_id, value, &argument.ty, span)?;
                     let made = if self.settled(&built) {
                         built
                     } else {
@@ -137,7 +135,11 @@ impl<'ir> Lowering<'ir, '_> {
                         value: SwiftExpression::Closure {
                             params: Vec::new(),
                             throws: None,
-                            output: self.module.built_type(&argument.ty, builder, Some(span))?,
+                            output: self.module.content_type(
+                                *trait_id,
+                                &argument.ty,
+                                Some(span),
+                            )?,
                             body: vec![Statement::Return(Some(made))],
                         }
                         .contextual(),
@@ -161,14 +163,12 @@ impl<'ir> Lowering<'ir, '_> {
                     });
                 }
                 Operand::Argument { label, conversion } => {
-                    let value = self.platform_operand(
+                    let value = self.platform_value(
                         conversion,
                         value,
                         &argument.ty,
-                        proofs,
                         Handing::Call(&location),
                         span,
-                        out,
                     )?;
                     let value = if self.settled(&value) {
                         value
@@ -197,25 +197,11 @@ impl<'ir> Lowering<'ir, '_> {
                     .member(name)
                     .call_with(handed),
             ),
-            SwiftOperation::ConformerStatic(name) => {
-                let ExpressionKind::Call { call: invoked, .. } = &expression.kind else {
-                    self.module
-                        .error(span, "rydshift: a binding's operation outside its call");
-                    return None;
-                };
-                let Some(conformer) = invoked.type_arguments.first() else {
-                    self.module.error(
-                        span,
-                        "rydshift: a static method of a protocol called of no conformer",
-                    );
-                    return None;
-                };
-                Lowered::Value(
-                    SwiftExpression::TypeName(self.ty(conformer, span)?)
-                        .member(name)
-                        .call_with(handed),
-                )
-            }
+            SwiftOperation::ConformerStatic(name) => Lowered::Value(
+                SwiftExpression::TypeName(self.conformer_type(expression, proofs, span)?)
+                    .member(name)
+                    .call_with(handed),
+            ),
             SwiftOperation::Function { module, name } => {
                 self.module.framework(module, Some(span))?;
                 Lowered::Value(SwiftExpression::name(module).member(name).call_with(handed))
@@ -442,9 +428,8 @@ impl<'ir> Lowering<'ir, '_> {
             | Conversion::Raw { .. }
             | Conversion::Cases { .. }
             | Conversion::Callback { .. }
-            | Conversion::Built(_)
-            | Conversion::Future
-            | Conversion::MainBound(_) => self.rust_value(output, called, ty, span),
+            | Conversion::Built { .. }
+            | Conversion::Future => self.rust_value(output, called, ty, span),
             // What a record's members or a tuple's parts are read of is the call's value, made
             // once.
             Conversion::Record { .. } | Conversion::Tuple(_) => {

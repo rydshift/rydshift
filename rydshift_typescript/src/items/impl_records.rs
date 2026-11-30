@@ -96,6 +96,7 @@ impl<'a> TsCodegen<'_, 'a> {
                     | ProofSource::HandedTypeName(_)
                     | ProofSource::TypeIdentity(_)
                     | ProofSource::HandedTypeIdentity(_)
+                    | ProofSource::Platform
                     | ProofSource::OpaqueZip => None,
                 })
                 .flat_map(|(proof, bound_impl)| {

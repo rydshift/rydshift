@@ -22,6 +22,13 @@ pub mod ui {
     //~^ ERROR rydshift: a protocol's builders are named both
     pub trait Half {}
 
+    #[cfg_attr(rydshift, rydshift_tool::apple(protocol = "SwiftUI.View", tuple = "SwiftUI.TupleView", empty = "SwiftUI.EmptyView"))]
+    pub trait Made: Sized {
+        #[cfg_attr(rydshift, rydshift_tool::apple(requirement = "init()"))]
+        fn new(platform: Platform) -> Self;
+        //~^ ERROR rydshift: a protocol whose builder makes conformers of tuples requires no initializer, which makes none of a tuple
+    }
+
     #[cfg_attr(rydshift, rydshift_tool::apple(structure = "SwiftUI.Text"))]
     pub struct Text {
         pub absent: Absent,

@@ -62,6 +62,13 @@ impl<'ir> SwiftCodegen<'ir> {
             );
             return None;
         }
+        // What conforms for a type no bound in scope proves is its own impl's.
+        if *associated == AssociatedTypeId::Std(StdAssociatedType::Content)
+            && self.bound_projected_witness(trait_ref).is_none()
+            && let TraitId::User(trait_id) = trait_ref.trait_id
+        {
+            return self.content_type(trait_id, &trait_ref.self_ty, span);
+        }
         // One of a type no bound in scope proves, which a call instantiates, is what the type
         // gives, where that is known.
         if self.bound_projected_witness(trait_ref).is_none()
@@ -158,7 +165,7 @@ impl<'ir> SwiftCodegen<'ir> {
     }
 
     /// The same, where a bound in scope proves `trait_ref`.
-    pub(super) fn bound_projected_witness(&self, trait_ref: &TraitRef) -> Option<SwiftType> {
+    pub(crate) fn bound_projected_witness(&self, trait_ref: &TraitRef) -> Option<SwiftType> {
         // A bound of an associated type of the trait object being declared is the protocol's.
         if let Some((_, witness)) = self
             .object_member_witnesses

@@ -7,6 +7,7 @@ use rydshift_ir::std_item::fmt::FmtTrait;
 use rydshift_ir::symbol::SymbolId;
 
 use super::super::body::BodyResolver;
+use super::super::host::{AppleItem, HostItem};
 use super::super::paths::std_path;
 use super::super::selection::revealed;
 
@@ -32,7 +33,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
         def_id: DefId,
         generic_args: GenericArgsRef<'tcx>,
     ) -> Option<(SymbolId, DefId, GenericArgsRef<'tcx>)> {
-        self.resolver.tcx.trait_of_assoc(def_id)?;
+        let trait_def = self.resolver.tcx.trait_of_assoc(def_id)?;
         let instance = Instance::try_resolve(
             self.resolver.tcx,
             self.typing_env,
@@ -67,6 +68,17 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                         )
                     )
                 })
+        {
+            return None;
+        }
+        // A requirement of a protocol of the platform's is the platform's own of a type that conforms
+        // by the platform's conformance, which the bindings' impl only declares.
+        let self_ty = revealed(self.resolver.tcx, generic_args).types().next();
+        if self_ty.is_some_and(|self_ty| self.resolver.conforms_on_platform(trait_def, self_ty))
+            && !matches!(
+                self.resolver.host_item(target),
+                Some(HostItem::Apple(AppleItem::Binding(_)))
+            )
         {
             return None;
         }

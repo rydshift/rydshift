@@ -15,6 +15,10 @@ use crate::references::{References, function_symbols, item_symbols};
 use crate::symbol::{SymbolId, SymbolTable};
 use crate::types::Type;
 
+mod requirements;
+
+use requirements::{conforms_itself, requirement_nodes};
+
 /// What runs on the main actor, of a crate and the crates it links.
 #[derive(Default, Debug)]
 pub struct MainActorItems {
@@ -28,6 +32,8 @@ pub struct MainActorItems {
     bound: BTreeSet<SymbolId>,
     /// Statics, and constants made once, whose value code of the main actor makes.
     made_on_main: BTreeSet<SymbolId>,
+    /// Requirements of protocols a type conforms to itself, as generic code asks them of one.
+    requirements: BTreeSet<SymbolId>,
 }
 
 impl MainActorItems {
@@ -64,6 +70,12 @@ impl MainActorItems {
         self.made_on_main.contains(&symbol)
     }
 
+    /// Whether the requirement `method`, of a protocol a type conforms to itself, runs on the main
+    /// actor.
+    pub fn requires_main(&self, method: SymbolId) -> bool {
+        self.requirements.contains(&method)
+    }
+
     /// Whether a value of `ty` is bound to the main thread.
     pub fn is_bound(&self, ty: &Type) -> bool {
         holds(ty, Held::Bound, &self.bound)
@@ -92,18 +104,26 @@ impl MainActorItems {
             NodeKind::Function { conformance } => {
                 let main = node.itself
                     || self.names_main(&node.named)
+                    || !self.requirements.is_disjoint(&node.asked)
                     || conformance.is_some_and(|symbol| self.conformances.contains(&symbol));
                 main && self.functions.insert(node.symbol)
             }
             NodeKind::Conformance { methods } => {
                 let main = node.itself
                     || self.names_main(&node.named)
+                    || !self.requirements.is_disjoint(&node.asked)
                     || methods.iter().any(|symbol| self.functions.contains(symbol));
                 main && self.conformances.insert(node.symbol)
             }
             NodeKind::Made => {
-                let main = node.itself || self.calls_main(&node.named);
+                let main = node.itself
+                    || self.calls_main(&node.named)
+                    || !self.requirements.is_disjoint(&node.asked);
                 main && self.made_on_main.insert(node.symbol)
+            }
+            NodeKind::Requirement => {
+                let main = node.itself || self.calls_main(&node.named);
+                main && self.requirements.insert(node.symbol)
             }
             NodeKind::Glued { destructor, fields } => {
                 let main = destructor.is_some_and(|symbol| self.functions.contains(&symbol))
@@ -122,6 +142,8 @@ struct Node<'ir> {
     itself: bool,
     /// The items it names.
     named: BTreeSet<SymbolId>,
+    /// The methods of traits it calls.
+    asked: BTreeSet<SymbolId>,
 }
 
 enum NodeKind<'ir> {
@@ -132,6 +154,8 @@ enum NodeKind<'ir> {
     Conformance { methods: Vec<SymbolId> },
     /// A static, or a constant made once, which Swift makes where it is first read.
     Made,
+    /// A requirement of a protocol a type conforms to itself, which names what meets it.
+    Requirement,
     /// A struct or an enum, whose glue runs its destructor and drops what its fields hold.
     Glued {
         destructor: Option<SymbolId>,
@@ -144,6 +168,7 @@ enum NodeKind<'ir> {
 #[derive(Default)]
 struct Named {
     symbols: BTreeSet<SymbolId>,
+    asked: BTreeSet<SymbolId>,
     calls_main: bool,
 }
 
@@ -159,6 +184,10 @@ impl References for Named {
         {
             self.calls_main = true;
         }
+    }
+
+    fn trait_method(&mut self, method: SymbolId) {
+        self.asked.insert(method);
     }
 }
 
@@ -275,13 +304,16 @@ fn nodes<'ir>(krate: &'ir Crate, bound: &BTreeSet<SymbolId>) -> Vec<Node<'ir>> {
     for item in items(krate) {
         match item {
             Item::Function(function) => nodes.push(function_node(function, None, bound)),
-            Item::Trait(trait_item) => nodes.extend(
-                trait_item
-                    .methods
-                    .iter()
-                    .filter_map(|method| method.default.as_ref())
-                    .map(|default| function_node(default, None, bound)),
-            ),
+            Item::Trait(trait_item) => {
+                nodes.extend(requirement_nodes(krate, trait_item, bound));
+                nodes.extend(
+                    trait_item
+                        .methods
+                        .iter()
+                        .filter_map(|method| method.default.as_ref())
+                        .map(|default| function_node(default, None, bound)),
+                );
+            }
             Item::Impl(implementation) => {
                 impl_nodes(
                     &krate.symbols,
@@ -301,6 +333,7 @@ fn nodes<'ir>(krate: &'ir Crate, bound: &BTreeSet<SymbolId>) -> Vec<Node<'ir>> {
                 },
                 itself: false,
                 named: BTreeSet::new(),
+                asked: BTreeSet::new(),
             }),
             Item::TypeAlias(_) => {}
         }
@@ -330,6 +363,7 @@ fn function_node<'ir>(
         kind: NodeKind::Function { conformance },
         itself: named.calls_main || takes || held(&function.output),
         named: named.symbols,
+        asked: named.asked,
     }
 }
 
@@ -366,13 +400,19 @@ fn impl_nodes<'ir>(
             .find(|trait_item| trait_item.symbol == symbol),
         TraitId::Std(_) => None,
     };
-    let conformance = Some(implementation.symbol);
+    // A type that conforms to a protocol of the platform's itself does by an extension of its own
+    // or of its box, so its witness is no actor's, and each method is where it says it is.
+    let direct = trait_item.is_some_and(conforms_itself);
+    let conformance = (!direct).then_some(implementation.symbol);
     nodes.extend(
         implementation
             .functions
             .iter()
             .map(|function| function_node(function, conformance, bound)),
     );
+    if direct {
+        return;
+    }
     let name = |symbol: SymbolId| symbols.get(symbol).map(|symbol| symbol.name.as_str());
     let written: BTreeSet<&str> = implementation
         .functions
@@ -401,6 +441,7 @@ fn impl_nodes<'ir>(
         kind: NodeKind::Conformance { methods },
         itself: trait_item.is_some_and(|trait_item| trait_item.host.is_some()),
         named: named.symbols,
+        asked: named.asked,
     });
 }
 
@@ -423,6 +464,7 @@ fn constant_node(item: &Item, constant: &Constant, bound: &BTreeSet<SymbolId>) -
         kind,
         itself,
         named: named.symbols,
+        asked: named.asked,
     }
 }
 

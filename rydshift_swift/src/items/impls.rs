@@ -5,7 +5,7 @@
 //! protocol leaves to each impl (`associated.rs`).
 use rydshift_ir::call::TraitId;
 use rydshift_ir::host::HostProtocol;
-use rydshift_ir::host::swift::conformance::{ConformanceKind, SwiftConformance};
+use rydshift_ir::host::swift::conformance::ConformanceKind;
 use rydshift_ir::item::{Impl, RequirementCaller};
 use rydshift_ir::provided::ProvidedMethod;
 use rydshift_ir::std_item::StdTrait;
@@ -19,7 +19,6 @@ use crate::SwiftCodegen;
 use crate::drops::glues::VALUE;
 use crate::generics::callables::{ErasedOf, erased};
 use crate::generics::{Protocol, type_params};
-use crate::host::direct::DirectConformance;
 use crate::items::projected::{projected_drop_parameter, projected_parameter};
 use crate::layouts::LayoutScope;
 use crate::provided::CARRIED;
@@ -123,13 +122,13 @@ impl<'ir> SwiftCodegen<'ir> {
             TraitId::Std(_) => None,
         };
         let conformance = trait_item.and_then(|trait_item| trait_item.host.as_ref());
-        // A generated protocol leaves its associated members to each impl. An adapter trait uses
-        // the same members for its parameters and witnessed supertraits.
-        let declared = trait_item.filter(|trait_item| {
-            trait_item.host.as_ref().is_none_or(|host| {
-                matches!(host, HostProtocol::Swift(conformance) if conformance.kind == ConformanceKind::Adapter)
-            })
-        });
+        // A generated protocol leaves its associated members to each impl. A trait that stands for
+        // a protocol of Swift's uses the same members for its parameters and witnessed supertraits.
+        let declared = trait_item;
+        let direct = match trait_id {
+            TraitId::User(symbol) => self.direct_conformance_of(symbol),
+            TraitId::Std(_) => None,
+        };
         // No trait of the standard library's declares a constant, and the driver refuses one in
         // a trait standing for a protocol of Swift's.
         if declared.is_none()
@@ -142,21 +141,13 @@ impl<'ir> SwiftCodegen<'ir> {
             return None;
         }
         let mut members = Vec::new();
-        // A type that conforms to a protocol of Swift's itself is no witness of the trait.
-        let conforms = match (conformance, self.protocol(trait_id, place)?) {
-            (
-                Some(HostProtocol::Swift(SwiftConformance {
-                    kind: ConformanceKind::Direct,
-                    ..
-                })),
-                _,
-            )
-            | (_, Protocol::Unwitnessed) => Vec::new(),
+        let conforms = match self.protocol(trait_id, place)? {
+            Protocol::Unwitnessed => Vec::new(),
             // An iterator's witness drops what the defaults of `Iterator` pass over.
-            (_, Protocol::Of(_)) if trait_id == TraitId::Std(StdTrait::Iterator) => {
+            Protocol::Of(_) if trait_id == TraitId::Std(StdTrait::Iterator) => {
                 vec![Runtime::IteratorImplWitness.ty(Vec::new())]
             }
-            (_, Protocol::Of(protocol)) => vec![protocol],
+            Protocol::Of(protocol) => vec![protocol],
         };
         // What the witness names of its protocol is written where the impl's bounds are in scope,
         // which the types it names may project through.
@@ -186,6 +177,13 @@ impl<'ir> SwiftCodegen<'ir> {
                     trait_id,
                 },
             )?;
+            // The witness of a type that conforms itself is no actor's, so each method says where
+            // it runs.
+            let declared = if direct.is_some() {
+                self.isolated(function.symbol, declared)
+            } else {
+                declared
+            };
             // A tracked method also has the untracked overload its protocol requires. A method
             // of a trait that only some impl tracks meets both of that protocol's requirements.
             if let Some(requirement) = function.requirement {
@@ -281,18 +279,10 @@ impl<'ir> SwiftCodegen<'ir> {
         // An impl of a trait that stands for a protocol of Swift's has its adapter, or makes its
         // type conform.
         let mut placed = Vec::new();
-        if let Some(HostProtocol::Swift(conformance)) = conformance {
-            match conformance.kind {
-                ConformanceKind::Adapter => {
-                    members.extend(self.adapter_members(implementation, conformance, place)?);
-                }
-                ConformanceKind::Direct => {
-                    match self.direct_conformance(implementation, conformance, place)? {
-                        DirectConformance::Placed(conformance) => placed.push(conformance),
-                        DirectConformance::Member(conformance) => members.push(conformance),
-                    }
-                }
-            }
+        if let Some(HostProtocol::Swift(conformance)) = conformance
+            && conformance.kind == ConformanceKind::Adapter
+        {
+            members.extend(self.adapter_members(implementation, conformance, place)?);
         }
         let mut witnesses = self.impl_scoped(implementation, || {
             self.type_parameters(&implementation.generics)
@@ -320,6 +310,9 @@ impl<'ir> SwiftCodegen<'ir> {
                 name: projected_parameter(index),
                 conforms: None,
             }));
+        witnesses
+            .requirements
+            .extend(self.projected_content_requirements(implementation, place)?);
         for index in 0..projections {
             witnesses.generics.push(Generic {
                 name: projected_drop_parameter(index),
@@ -331,6 +324,13 @@ impl<'ir> SwiftCodegen<'ir> {
                 relation: Relation::Same,
                 right: SwiftType::named(&projected_parameter(index), &[]),
             });
+        }
+        if let Some(conformance) = direct {
+            let made = self.impl_scoped(implementation, || {
+                self.direct_conformance(implementation, conformance, &witnesses.generics, place)
+            })?;
+            members.extend(made.members);
+            placed.extend(made.placed);
         }
         placed.push(Placed::Member(Declaration::Witness {
             name: self

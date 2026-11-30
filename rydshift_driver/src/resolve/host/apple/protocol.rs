@@ -3,14 +3,15 @@
 
 use rustc_hir::def::DefKind;
 use rustc_hir::def_id::{DefId, LocalDefId};
-use rustc_middle::ty::{Ty, TyKind, TypeVisitableExt};
+use rustc_middle::ty::{GenericParamDefKind, Ty, TyKind, TypeVisitableExt};
 use rustc_span::Span;
 use rydshift_ir::host::swift::conformance::{
     BuilderTypes, ConformanceKind, RequirementAccess, SwiftConformance, SwiftRequirement,
 };
 use rydshift_ir::host::swift::{Conversion, Operand, SwiftHostType, SwiftPath};
 use rydshift_ir::host::{HostPlatform, HostProtocol};
-use rydshift_ir::std_item::StdType;
+use rydshift_ir::std_item::{StdTrait, StdType};
+use rydshift_ir::symbol::SymbolId;
 
 use crate::resolve::Resolver;
 use crate::resolve::host::attribute::{AppleItem, HostItem};
@@ -31,60 +32,118 @@ impl<'tcx> Resolver<'tcx> {
         }
     }
 
-    /// Whether the parameter at `index` of the binding `def_id` is declared of a type parameter
-    /// bounded by a trait that stands for a protocol a type conforms to itself: any value that
-    /// conforms, which Swift takes as itself.
-    pub(in crate::resolve) fn conforms_directly(
+    /// The trait that stands for a protocol a type conforms to itself and bounds the type parameter
+    /// `param` of the item `def_id`, where one does.
+    pub(in crate::resolve) fn param_conformance(
         &self,
         def_id: DefId,
-        index: usize,
-    ) -> Option<rydshift_ir::symbol::SymbolId> {
+        param: rustc_middle::ty::ParamTy,
+    ) -> Option<DefId> {
         let tcx = self.tcx;
-        let declared = tcx
-            .instantiate_bound_regions_with_erased(
-                tcx.fn_sig(def_id)
-                    .instantiate_identity()
-                    .skip_normalization(),
-            )
-            .inputs()
-            .get(index)
-            .map(|input| input.peel_refs());
-        let Some(TyKind::Param(param)) = declared.map(|declared| *declared.kind()) else {
-            return None;
-        };
         tcx.param_env(def_id)
             .caller_bounds()
             .filter_map(|clause| clause.as_trait_clause())
             .map(|clause| tcx.instantiate_bound_regions_with_erased(clause))
             .filter(|clause| matches!(clause.self_ty().kind(), TyKind::Param(bounded) if *bounded == param))
-            .find_map(|clause| {
-                let direct = matches!(
-                    self.conformance_of(clause.def_id()),
+            .map(|clause| clause.def_id())
+            .find(|trait_def| {
+                matches!(
+                    self.conformance_of(*trait_def),
                     Some((_, ConformanceKind::Direct))
-                );
-                direct
-                    .then(|| self.symbol_of(clause.def_id()))
-                    .flatten()
+                )
             })
+    }
+
+    /// The trait that bounds the parameter at `index` of the binding `def_id`, declared of a type
+    /// parameter a protocol a type conforms to itself bounds.
+    pub(in crate::resolve) fn conforms_directly(
+        &self,
+        def_id: DefId,
+        index: usize,
+    ) -> Option<SymbolId> {
+        let declared = self
+            .tcx
+            .instantiate_bound_regions_with_erased(
+                self.tcx
+                    .fn_sig(def_id)
+                    .instantiate_identity()
+                    .skip_normalization(),
+            )
+            .inputs()
+            .get(index)
+            .map(|input| input.peel_refs())?;
+        let TyKind::Param(param) = declared.kind() else {
+            return None;
+        };
+        self.symbol_of(self.param_conformance(def_id, *param)?)
+    }
+
+    /// How the binding `def_id` hands the platform what it declares of type `declared`, whose type
+    /// parameters are its own: what conforms for a value of one a protocol bounds, in an optional
+    /// or a sequence too.
+    pub(in crate::resolve) fn declared_conversion(
+        &self,
+        def_id: DefId,
+        declared: Ty<'tcx>,
+        span: Span,
+    ) -> Option<Conversion> {
+        if let TyKind::Param(param) = declared.peel_refs().kind()
+            && let Some(trait_def) = self.param_conformance(def_id, *param)
+        {
+            return Some(Conversion::Conformer {
+                trait_id: self.symbol_of(trait_def)?,
+            });
+        }
+        let held = match declared.peel_refs().kind() {
+            TyKind::Slice(element) => Some((StdType::Vec, *element)),
+            TyKind::Adt(adt, args) if !self.is_user(adt.did()) => {
+                StdType::parse(&std_path(self.tcx, adt.did()))
+                    .filter(|held| matches!(held, StdType::Option | StdType::Vec))
+                    .zip(args.types().next())
+            }
+            _ => None,
+        };
+        match held {
+            Some((holder, held)) if held.has_param() => {
+                let held = Box::new(self.declared_conversion(def_id, held, span)?);
+                Some(if holder == StdType::Option {
+                    Conversion::Optional(held)
+                } else {
+                    Conversion::Sequence(held)
+                })
+            }
+            Some(_) | None => self.swift_conversion(declared, span),
+        }
     }
 
     /// Whether the impl `impl_id` is the platform's own conformance of one of its types to a
     /// protocol of Swift's, which the bindings declare so that native code type-checks: the type
     /// conforms already, and nothing of the impl is translated.
-    pub(in crate::resolve) fn is_platform_conformance(&self, impl_id: LocalDefId) -> bool {
+    pub(in crate::resolve) fn is_platform_conformance(&self, impl_id: DefId) -> bool {
         let tcx = self.tcx;
         let Some(trait_ref) = tcx.impl_opt_trait_ref(impl_id) else {
             return false;
         };
-        let trait_def = trait_ref.skip_binder().def_id;
+        self.conforms_on_platform(
+            trait_ref.skip_binder().def_id,
+            tcx.type_of(impl_id)
+                .instantiate_identity()
+                .skip_normalization(),
+        )
+    }
+
+    /// Whether `self_ty` conforms to the protocol the trait `trait_def` stands for by the
+    /// platform's own conformance.
+    pub(in crate::resolve) fn conforms_on_platform(
+        &self,
+        trait_def: DefId,
+        self_ty: Ty<'tcx>,
+    ) -> bool {
+        let tcx = self.tcx;
         let direct = matches!(
             self.conformance_of(trait_def),
             Some((_, ConformanceKind::Direct))
         );
-        let self_ty = tcx
-            .type_of(impl_id)
-            .instantiate_identity()
-            .skip_normalization();
         // Content a builder makes conform, a tuple, `()` or an optional, conforms as it makes it.
         let built = self.builder_of(trait_def).is_some()
             && match self_ty.kind() {
@@ -106,22 +165,6 @@ impl<'tcx> Resolver<'tcx> {
             HostItem::Apple(AppleItem::Conformance { builder, .. }) => builder,
             HostItem::Apple(_) | HostItem::Web(_) | HostItem::Rejected => None,
         }
-    }
-
-    /// What a builder makes of the type parameter `param` of the item `def_id`, where a protocol
-    /// with builders bounds it.
-    pub(in crate::resolve) fn param_builder(
-        &self,
-        def_id: DefId,
-        param: rustc_middle::ty::ParamTy,
-    ) -> Option<BuilderTypes> {
-        let tcx = self.tcx;
-        tcx.param_env(def_id)
-            .caller_bounds()
-            .filter_map(|clause| clause.as_trait_clause())
-            .map(|clause| tcx.instantiate_bound_regions_with_erased(clause))
-            .filter(|clause| matches!(clause.self_ty().kind(), TyKind::Param(bounded) if *bounded == param))
-            .find_map(|clause| self.builder_of(clause.def_id()))
     }
 
     /// The type the binding `def_id` declares the parameter at `index` of, or with `None` what it
@@ -146,28 +189,6 @@ impl<'tcx> Resolver<'tcx> {
         declared.has_param().then_some(declared)
     }
 
-    /// What a builder makes of the parameter at `index` of the binding `def_id`, where it is
-    /// declared of a type parameter a protocol with builders bounds.
-    pub(in crate::resolve) fn declared_builder(
-        &self,
-        def_id: DefId,
-        index: usize,
-    ) -> Option<BuilderTypes> {
-        let tcx = self.tcx;
-        let declared = *tcx
-            .instantiate_bound_regions_with_erased(
-                tcx.fn_sig(def_id)
-                    .instantiate_identity()
-                    .skip_normalization(),
-            )
-            .inputs()
-            .get(index)?;
-        match declared.kind() {
-            TyKind::Param(param) => self.param_builder(def_id, *param),
-            _ => None,
-        }
-    }
-
     /// The protocol of Swift's the trait `def_id` stands for, where an impl conforms to it
     /// through an adapter.
     pub(in crate::resolve) fn adapter_of(&self, def_id: DefId) -> Option<SwiftPath> {
@@ -187,6 +208,18 @@ impl<'tcx> Resolver<'tcx> {
         let (protocol, kind) = self.conformance_of(def_id.to_def_id())?;
         let span = self.tcx.def_span(def_id);
         if !self.reaches(HostPlatform::Apple, def_id.to_def_id(), span) {
+            return Some(None);
+        }
+        // A type conforms to a protocol of Swift's once, which takes no parameter.
+        let parametric =
+            self.tcx.generics_of(def_id).own_params.iter().any(|param| {
+                param.index != 0 && !matches!(param.kind, GenericParamDefKind::Lifetime)
+            });
+        if kind == ConformanceKind::Direct && parametric {
+            self.error(
+                span,
+                "rydshift: a trait that stands for a protocol a type conforms to itself takes no parameter: a type conforms to the protocol once",
+            );
             return Some(None);
         }
         let mut requirements = Vec::new();
@@ -261,6 +294,16 @@ impl<'tcx> Resolver<'tcx> {
                 );
                 return None;
             }
+            let builds = tcx
+                .trait_of_assoc(method)
+                .is_some_and(|trait_def| self.builder_of(trait_def).is_some());
+            if builds {
+                self.error(
+                    span,
+                    "rydshift: a protocol whose builder makes conformers of tuples requires no initializer, which makes none of a tuple",
+                );
+                return None;
+            }
             if !is_self(signature.output()) || !spelled.labels.is_empty() {
                 self.error(
                     span,
@@ -317,7 +360,6 @@ impl<'tcx> Resolver<'tcx> {
         if labels.next().is_some() {
             return self.unlabelled(span);
         }
-        self.check_platform_opaque(method, span);
         let output = signature.output();
         let conversion = if access == RequirementAccess::Initializer {
             Conversion::Same
@@ -337,6 +379,9 @@ impl<'tcx> Resolver<'tcx> {
             access,
             operands,
             output: conversion,
+            conforming: self
+                .conforming_bound(output)
+                .and_then(|trait_def| self.symbol_of(trait_def)),
         })
     }
 
@@ -359,17 +404,15 @@ impl<'tcx> Resolver<'tcx> {
         }
     }
 
-    /// Whether the impl `impl_id`, of a trait that stands for a protocol of Swift's, can conform
-    /// to it: an adapter is one class, holding a value of one type of the crate's, and a type that
-    /// conforms itself is one Swift copies as it likes, which neither Rust's drop nor its clone
-    /// is part of, and which a change behind a shared reference would leave each copy apart.
+    /// Reports the impl `impl_id` where it is of a trait that stands for a protocol of Swift's and
+    /// cannot conform to it: an adapter is one class, holding a value of one type of the crate's.
     pub(in crate::resolve) fn check_conformance(&self, impl_id: LocalDefId) {
         let tcx = self.tcx;
         let Some(trait_ref) = tcx.impl_opt_trait_ref(impl_id) else {
             return;
         };
         let trait_def = trait_ref.skip_binder().def_id;
-        let Some((protocol, kind)) = self.conformance_of(trait_def) else {
+        let Some((_, kind)) = self.conformance_of(trait_def) else {
             return;
         };
         let span = tcx.def_span(impl_id);
@@ -397,10 +440,26 @@ impl<'tcx> Resolver<'tcx> {
                 }
             }
             ConformanceKind::Direct => {
-                if self.is_platform_conformance(impl_id) {
-                    return;
+                // The platform's own conformance is every type's that conforms, of which Rust
+                // proves nothing more.
+                let proved = tcx
+                    .explicit_super_clauses_of(trait_def)
+                    .skip_binder()
+                    .iter()
+                    .filter_map(|(clause, _)| clause.as_trait_clause())
+                    .map(|clause| clause.skip_binder().def_id())
+                    .any(|supertrait| {
+                        !StdTrait::parse(&std_path(tcx, supertrait))
+                            .is_some_and(StdTrait::is_marker)
+                    });
+                if proved && self.is_platform_conformance(impl_id.to_def_id()) {
+                    self.error(
+                        span,
+                        format!(
+                            "rydshift: the platform's own conformance to `{trait_name}` proves no supertrait of Rust's"
+                        ),
+                    );
                 }
-                let _ = protocol;
             }
         }
     }

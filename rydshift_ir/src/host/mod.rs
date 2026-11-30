@@ -119,12 +119,12 @@ impl HostType {
                 path,
                 availability,
                 arguments,
-                built,
+                conforming,
             }) => Self::Swift(swift::SwiftHostType::Structure {
                 path: path.clone(),
                 availability: *availability,
                 arguments: arguments.iter().map(&mut map).collect(),
-                built: built.clone(),
+                conforming: conforming.clone(),
             }),
             Self::Web(
                 web::WebType::Interface(_) | web::WebType::Value | web::WebType::Function,

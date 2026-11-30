@@ -4,13 +4,54 @@
 
 use std::rc::Rc;
 
+use rustc_hir::def_id::DefId;
 use rustc_middle::ty::{self, AdtDef, EarlyBinder, GenericArgsRef, Ty, TypeVisitableExt};
 use rustc_span::Span;
-use rydshift_ir::types::Type;
+use rydshift_ir::call::TraitId;
+use rydshift_ir::generics::TraitRef;
+use rydshift_ir::types::{AssociatedTypeId, StdAssociatedType, Type};
 
 use super::super::Resolver;
 
+/// What conforms to protocols of the platform's that a type's fields name: each the trait that
+/// stands for the protocol and the type, of the type's own parameters, that implements it.
+pub(in crate::resolve) type Contents<'tcx> = Rc<[(DefId, Ty<'tcx>)]>;
+
 impl<'tcx> Resolver<'tcx> {
+    /// What conforms, for a value of `ty`, to the protocol the trait `trait_def` stands for.
+    pub(in crate::resolve) fn content(
+        &self,
+        trait_def: DefId,
+        ty: Ty<'tcx>,
+        span: Span,
+    ) -> Option<Type> {
+        let trait_id = self.symbol_of(trait_def)?;
+        if ty.has_param() && self.recorded_projections.borrow().is_some() {
+            let mut recorded = self.recorded_contents.borrow_mut();
+            if !recorded.contains(&(trait_def, ty)) {
+                recorded.push((trait_def, ty));
+            }
+        }
+        Some(Type::Projection {
+            trait_ref: Box::new(TraitRef {
+                trait_id: TraitId::User(trait_id),
+                self_ty: self.resolve_type(ty, span),
+                arguments: Vec::new(),
+            }),
+            associated: AssociatedTypeId::Std(StdAssociatedType::Content),
+        })
+    }
+
+    /// What conforms to protocols of the platform's that the fields of `adt` name, in its own
+    /// parameters: those `Adt::projections` lists after the projections Rust names.
+    pub(in crate::resolve) fn adt_contents(&self, adt: AdtDef<'tcx>) -> Contents<'tcx> {
+        self.adt_projections(adt);
+        self.adt_contents
+            .borrow()
+            .get(&adt.did())
+            .map_or_else(|| Rc::from([]), Rc::clone)
+    }
+
     /// Records `ty`, a projection met while a type's fields are resolved to find theirs.
     pub(super) fn record_projection(&self, ty: Ty<'tcx>) {
         if let Some(recorded) = self.recorded_projections.borrow_mut().as_mut()
@@ -35,6 +76,7 @@ impl<'tcx> Resolver<'tcx> {
         let identity = ty::GenericArgs::identity_for_item(tcx, adt.did());
         let _owner = self.enter(adt.did());
         let outer = self.recorded_projections.replace(Some(Vec::new()));
+        let outer_contents = self.recorded_contents.take();
         // Resolving the type reports what its fields cannot be; here they are only searched.
         let loud = self.quiet.replace(true);
         for field in adt.all_fields() {
@@ -49,6 +91,10 @@ impl<'tcx> Resolver<'tcx> {
             .replace(outer)
             .unwrap_or_default()
             .into();
+        let contents = self.recorded_contents.replace(outer_contents);
+        self.adt_contents
+            .borrow_mut()
+            .insert(adt.did(), contents.into());
         self.adt_projections
             .borrow_mut()
             .insert(adt.did(), Rc::clone(&projections));
@@ -90,6 +136,17 @@ impl<'tcx> Resolver<'tcx> {
                 }
                 // No value can be obtained at an associated type whose trait has no impl.
                 Err(_) => arguments.push(Type::Never),
+            }
+        }
+        for (trait_def, conforming) in self.adt_contents(adt).iter() {
+            let instantiated = self.normalized(
+                EarlyBinder::bind(tcx, *conforming)
+                    .instantiate(tcx, args)
+                    .skip_normalization(),
+            );
+            match self.content(*trait_def, instantiated, span) {
+                Some(content) => arguments.push(content),
+                None => return self.unresolved_type(ty, span),
             }
         }
         Type::Adt(

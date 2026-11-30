@@ -60,6 +60,7 @@ use rydshift_ir::symbol::{CrateKey, ModuleId, PanicLocation, SpanId, SymbolId, S
 use rydshift_ir::translation::{Settings, Translation};
 use rydshift_ir::{Linked, Origin};
 use spans::SpanTable;
+use types::projected::Contents;
 
 pub struct Resolver<'tcx> {
     pub tcx: TyCtxt<'tcx>,
@@ -144,6 +145,11 @@ pub struct Resolver<'tcx> {
     adt_projections: RefCell<FxHashMap<DefId, Rc<[Ty<'tcx>]>>>,
     /// The projections met while a type's fields are searched for theirs.
     recorded_projections: RefCell<Option<Vec<Ty<'tcx>>>>,
+    /// What conforms to a protocol of the platform's that each type's fields name, of types of its
+    /// parameters, by the trait that stands for it (`types/projected.rs`).
+    adt_contents: RefCell<FxHashMap<DefId, Contents<'tcx>>>,
+    /// Those met while a type's fields are searched for theirs.
+    recorded_contents: RefCell<Vec<(DefId, Ty<'tcx>)>>,
     /// Whether what cannot be translated goes unreported, while a type's fields are searched
     /// for their projections: resolving the type reports it.
     quiet: Cell<bool>,
@@ -438,6 +444,8 @@ pub fn declare_crate(
         integer_sites: RefCell::default(),
         computed: RefCell::default(),
         adt_projections: RefCell::default(),
+        adt_contents: RefCell::default(),
+        recorded_contents: RefCell::default(),
         recorded_projections: RefCell::default(),
         quiet: Cell::new(false),
         constructing: Cell::new(false),

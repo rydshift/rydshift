@@ -1,0 +1,127 @@
+---
+source: tooling/cli/tests/generated.rs
+---
+import RydshiftMirror
+import Foundation
+import ObjectiveC
+import RydshiftApple
+
+extension crate {
+    public enum protocol_defaults {
+        public protocol Delegate {
+            associatedtype Value
+
+            static func _dropValue(_ param0: Value) throws(RydshiftMirror.Panic) -> ()
+
+            static func defaulted(_ param0: Value) throws(RydshiftMirror.Panic) -> Swift.UInt32
+
+            static func _adapt(_ value: Value) -> any Foundation.URLSessionDelegate
+        }
+
+        public enum Delegate_Glue<Witness: Delegate>: RydshiftMirror.DropGlue {
+            public typealias Value = Witness.Value
+
+            public static func drop(_ value: Witness.Value) throws(RydshiftMirror.Panic) -> () {
+                try Witness._dropValue(value)
+            }
+        }
+
+        public struct Plain {
+            public init() {
+            }
+        }
+
+        @MainActor public enum impl0: @MainActor crate.protocol_defaults.Delegate {
+            public typealias Value = crate.protocol_defaults.Plain
+
+            public static func _dropValue(_ dropped: crate.protocol_defaults.Plain) throws(RydshiftMirror.Panic) -> () {
+            }
+
+            @MainActor public final class Adapter: ObjectiveC.NSObject, Foundation.URLSessionDelegate {
+                public var value: crate.protocol_defaults.Plain
+
+                public init(_ value: crate.protocol_defaults.Plain) {
+                    self.value = value
+                    super.init()
+                }
+            }
+
+            public static func _adapt(_ value: Value) -> any Foundation.URLSessionDelegate {
+                return Adapter(value)
+            }
+        }
+
+        public struct Wrapper<T> {
+            public var _0: T
+
+            public init(_ _0: T) {
+                self._0 = _0
+            }
+
+            public static func _drop<DropT: RydshiftMirror.DropGlue>(_ value: Self, _ dropT: DropT.Type) throws(RydshiftMirror.Panic) -> () where DropT.Value == T {
+                try DropT.drop(value._0)
+            }
+        }
+
+        @MainActor public enum impl1<T>: @MainActor crate.protocol_defaults.Delegate {
+            public typealias Value = crate.protocol_defaults.Wrapper<T>
+
+            public static func _dropValue(_ dropped: crate.protocol_defaults.Wrapper<T>) throws(RydshiftMirror.Panic) -> () {
+            }
+
+            @MainActor public final class Adapter: ObjectiveC.NSObject, Foundation.URLSessionDelegate {
+                public var value: crate.protocol_defaults.Wrapper<T>
+
+                public init(_ value: crate.protocol_defaults.Wrapper<T>) {
+                    self.value = value
+                    super.init()
+                }
+            }
+
+            public static func _adapt(_ value: Value) -> any Foundation.URLSessionDelegate {
+                return Adapter(value)
+            }
+        }
+
+        public static func through<T, Witness1: crate.protocol_defaults.Delegate, DropT: RydshiftMirror.DropGlue>(_ value: T, _ witness1: Witness1.Type, _ dropT: DropT.Type) throws(RydshiftMirror.Panic) -> Swift.UInt32 where Witness1.Value == T, DropT.Value == T {
+            return try Witness1.defaulted(value)
+        }
+
+        @MainActor public static func main() throws(RydshiftMirror.Panic) -> () {
+            let wrapped: crate.protocol_defaults.Wrapper<Swift.UInt32> = crate.protocol_defaults.Wrapper<Swift.UInt32>((11 as Swift.UInt32))
+            do {
+                var value: RydshiftMirror.Arguments
+                let args: (Swift.UInt32, Swift.UInt32, Swift.UInt32, Swift.UInt32) = (try crate.protocol_defaults.impl0.defaulted(crate.protocol_defaults.Plain()), try crate.protocol_defaults.through(crate.protocol_defaults.Plain(), crate.protocol_defaults.impl0.self, RydshiftMirror.NoGlue<crate.protocol_defaults.Plain>.self), try crate.protocol_defaults.impl1<Swift.UInt32>.defaulted(wrapped), try crate.protocol_defaults.through(wrapped, crate.protocol_defaults.impl1<Swift.UInt32>.self, RydshiftMirror.NoGlue<crate.protocol_defaults.Wrapper<Swift.UInt32>>.self))
+                let value_1: Swift.UInt32 = args.0
+                let called_closure_0: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Integer<Swift.UInt32>.Display.fmt(value_1, formatter)
+                }
+                let value_3: RydshiftMirror.Argument = RydshiftMirror.Argument(called_closure_0)
+                let value_2: Swift.UInt32 = args.1
+                let called_closure_1: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Integer<Swift.UInt32>.Display.fmt(value_2, formatter_1)
+                }
+                let value_5: RydshiftMirror.Argument = RydshiftMirror.Argument(called_closure_1)
+                let value_4: Swift.UInt32 = args.2
+                let called_closure_2: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_2: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Integer<Swift.UInt32>.Display.fmt(value_4, formatter_2)
+                }
+                let value_7: RydshiftMirror.Argument = RydshiftMirror.Argument(called_closure_2)
+                let value_6: Swift.UInt32 = args.3
+                let called_closure_3: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_3: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Integer<Swift.UInt32>.Display.fmt(value_6, formatter_3)
+                }
+                let args_1: Swift.Array<RydshiftMirror.Argument> = [value_3, value_5, value_7, RydshiftMirror.Argument(called_closure_3)]
+                value = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (2 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (3 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
+                try RydshiftMirror.Io.print(value)
+            }
+            return
+        }
+    }
+}
+
+extension crate.protocol_defaults.Delegate {
+    public static func defaulted(_ this: Value) throws(RydshiftMirror.Panic) -> Swift.UInt32 {
+        return (7 as Swift.UInt32)
+    }
+}

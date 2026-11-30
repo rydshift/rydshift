@@ -7,6 +7,7 @@
 //! way while it is lowered, in a frame of their own (`operands.rs`).
 
 mod cleanup;
+mod opaque;
 mod values;
 
 use rydshift_ir::expression::{Expression, TemporaryScope};
@@ -17,7 +18,7 @@ use super::{Dest, Lowering};
 use crate::drops::drop_each;
 use crate::runtime::thrown::panic_type;
 use crate::swift::throws::may_throw;
-use crate::swift::{Catch, Expression as SwiftExpression, Literal, Statement};
+use crate::swift::{Catch, Expression as SwiftExpression, Literal, Statement, Type as SwiftType};
 
 use values::optional;
 pub(super) use values::some;
@@ -97,10 +98,19 @@ impl<'ir> Lowering<'ir, '_> {
         span: SpanId,
         value: SwiftExpression,
     ) -> Option<Statement> {
+        let held = self.ty(ty, span)?;
+        // Swift infers what it cannot name from the value.
+        let value = if held.holds_opaque() {
+            SwiftExpression::TypeName(SwiftType::named("Swift", &["Optional"]))
+                .member("some")
+                .call(vec![value])
+        } else {
+            some(value)
+        };
         Some(Statement::Var {
             name: name.to_owned(),
-            ty: Some(optional(self.named_ty(ty, span)?)),
-            value: Some(some(value)),
+            ty: Some(optional(held)),
+            value: Some(value),
         })
     }
 

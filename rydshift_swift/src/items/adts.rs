@@ -80,6 +80,9 @@ impl<'ir> SwiftCodegen<'ir> {
             .chain(projected_parameters(adt))
             .collect();
         let mut requirements = Vec::new();
+        for (name, projection) in projected_parameters(adt).zip(&adt.projections) {
+            requirements.extend(self.content_requirement(&name, projection, span)?);
+        }
         if let Some(place) = span {
             for bound in &adt.generics.bounds {
                 requirements.extend(self.atomic_requirements(bound, place)?);

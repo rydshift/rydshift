@@ -115,6 +115,13 @@ impl<'r, 'tcx> ProofCx<'r, 'tcx> {
             Some(SelectedImpl::Impl { impl_id, .. }) if self.resolver.is_pending_impl(impl_id) => {
                 ProofSource::Builtin
             }
+            // The platform's own conformance is not translated: what its type is says it.
+            Some(SelectedImpl::Impl { impl_id, arguments })
+                if self.resolver.is_platform_conformance(impl_id) =>
+            {
+                nested = self.impl_bound_proofs(impl_id, arguments, span);
+                ProofSource::Platform
+            }
             Some(SelectedImpl::Impl { impl_id, arguments }) if self.resolver.is_user(impl_id) => {
                 type_arguments.extend(arguments.types().map(|ty| self.ty(ty, span)));
                 layouts = Some(self.resolver.layout_site(
@@ -194,6 +201,12 @@ impl<'r, 'tcx> ProofCx<'r, 'tcx> {
                 ProofSource::Vtable {
                     supertraits: self.vtable_supertrait_steps(selected, span),
                 }
+            }
+            // What a requirement gives of a type generic code is handed, only the platform knows.
+            Some(SelectedImpl::Enclosing)
+                if self.resolver.platform_alias(selected.self_ty()).is_some() =>
+            {
+                ProofSource::Platform
             }
             Some(SelectedImpl::Enclosing) => {
                 if let Some(source) = self.associated_type_bound_source(selected, span) {

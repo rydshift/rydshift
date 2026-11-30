@@ -9,13 +9,15 @@
 //! requirement it meets, which each impl that takes it writes, handing it what it gives the trait
 //! and what its record holds (`defaults.rs`). A default drops held values through its witness.
 //! A Rust associated type named `Value` takes a private stable name to avoid the protocol's name.
+//! A trait that stands for a protocol of Swift's is a protocol as any other, with what makes an
+//! adapter, or what conforms, of a value, and of its methods those the program calls.
 
 use std::collections::BTreeSet;
 
 use rydshift_ir::generics::{GenericParamKind, ProjectionEquality, TraitRef};
 use rydshift_ir::host::HostProtocol;
 use rydshift_ir::host::swift::conformance::ConformanceKind;
-use rydshift_ir::item::{AssociatedConstantDeclaration, RequirementCaller, Trait};
+use rydshift_ir::item::{AssociatedConstantDeclaration, RequirementCaller, Trait, TraitMethod};
 use rydshift_ir::symbol::SpanId;
 
 use super::shims::requirement_shim;
@@ -24,6 +26,7 @@ use crate::SwiftCodegen;
 use crate::drops::glues::{VALUE, drops_self, drops_trait_parameter};
 use crate::generics::callables::{ErasedOf, erased};
 use crate::generics::own_bound;
+use crate::host::witnesses_method;
 use crate::swift::{Declaration, Param, Relation, Requirement, Type as SwiftType};
 use crate::witnesses::associated::{
     associated_bound_member, associated_drop, bound_member, copied, supertrait_bounds,
@@ -52,34 +55,40 @@ impl<'ir> SwiftCodegen<'ir> {
             self.error(place, "rydshift: a trait the symbol table does not name");
             return None;
         };
-        // A trait that stands for a protocol of Swift's has what witnesses its parameters and
-        // supertraits beside what makes an adapter, or nothing where types conform themselves.
-        if let Some(HostProtocol::Swift(conformance)) = &trait_item.host {
-            if !trait_item.associated_types.is_empty()
-                || !trait_item.associated_constants.is_empty()
-            {
-                self.error(
-                    place,
-                    "rydshift: a host protocol reached the Swift back end with associated types or constants the resolver rejects",
-                );
-                return None;
-            }
-            return Some(match conformance.kind {
-                ConformanceKind::Adapter => self.trait_scoped(trait_item, own, || {
-                    let members = self.associated_declarations(trait_item, own, place)?;
-                    Some(vec![Placed::Member(self.adapter_protocol(
-                        name,
-                        conformance,
-                        place,
-                        members,
-                    )?)])
-                })?,
-                ConformanceKind::Direct => Vec::new(),
-            });
+        if trait_item.host.is_some()
+            && (!trait_item.associated_types.is_empty()
+                || !trait_item.associated_constants.is_empty())
+        {
+            self.error(
+                place,
+                "rydshift: a host protocol reached the Swift back end with associated types or constants the resolver rejects",
+            );
+            return None;
         }
         self.trait_scoped(trait_item, own, || {
             self.protocol_declarations(trait_item, name, own, place)
         })
+    }
+
+    /// Whether the witnesses of `trait_item` have its method `method`: of a trait that stands for a
+    /// protocol of Swift's, each the program calls of a type its impls are of.
+    pub(crate) fn declares_method(&self, trait_item: &Trait, method: &TraitMethod) -> bool {
+        trait_item.host.is_none()
+            || witnesses_method(trait_item, method) && self.context.items.includes(method.symbol)
+    }
+
+    /// What the protocol of `trait_item` has beside its methods where the trait stands for a
+    /// protocol of Swift's: what makes an adapter, or what conforms, of a value.
+    fn host_members(&self, trait_item: &Trait, place: SpanId) -> Option<Vec<Declaration>> {
+        match &trait_item.host {
+            None => Some(Vec::new()),
+            Some(HostProtocol::Swift(conformance)) => match conformance.kind {
+                ConformanceKind::Adapter => {
+                    Some(vec![self.adapter_requirement(conformance, place)?])
+                }
+                ConformanceKind::Direct => self.content_members(conformance, place),
+            },
+        }
     }
 
     /// What `make` makes where the bounds of `trait_item` are in scope, as they are in its
@@ -123,7 +132,16 @@ impl<'ir> SwiftCodegen<'ir> {
         own: usize,
         place: SpanId,
     ) -> Option<Vec<Placed>> {
-        let members = self.protocol_requirements(trait_item, own, place)?;
+        let mut members = self.protocol_requirements(trait_item, own, place)?;
+        members.extend(self.host_members(trait_item, place)?);
+        let witnesses = match &trait_item.host {
+            Some(HostProtocol::Swift(conformance))
+                if conformance.kind == ConformanceKind::Direct =>
+            {
+                self.platform_witnesses(trait_item, &name, conformance, &members, place)?
+            }
+            Some(HostProtocol::Swift(_)) | None => Vec::new(),
+        };
         let mut defaults = Vec::new();
         for constant in &trait_item.associated_constants {
             if let Some(default) = &constant.default
@@ -134,6 +152,7 @@ impl<'ir> SwiftCodegen<'ir> {
         }
         for method in &trait_item.methods {
             if let Some(default) = &method.default
+                && self.declares_method(trait_item, method)
                 && let Some(function) = self.function(default, Member::TraitDefault(trait_item))
             {
                 defaults.extend(self.caller_members(&function, method.caller, default.caller)?);
@@ -179,6 +198,7 @@ impl<'ir> SwiftCodegen<'ir> {
             members,
         })];
 
+        placed.extend(witnesses);
         placed.extend(glue.map(Placed::Member));
         placed.extend(parameter_glues.into_iter().map(Placed::Member));
         placed.extend(associated_glues.into_iter().map(Placed::Member));
@@ -220,21 +240,25 @@ impl<'ir> SwiftCodegen<'ir> {
             }
         }
         for method in &trait_item.methods {
-            if let Some(requirement) = self.requirement(method, trait_item) {
+            if self.declares_method(trait_item, method)
+                && let Some(requirement) = self.requirement(method, trait_item)
+            {
                 // A trait object calls a method only some impl tracks without a location.
                 if method.caller == RequirementCaller::ImplTracked {
-                    members.extend(requirement_shim(&requirement));
+                    members.extend(
+                        requirement_shim(&requirement)
+                            .map(|shim| self.isolated_requirement(method.symbol, shim)),
+                    );
                 }
-                members.push(requirement);
+                members.push(self.isolated_requirement(method.symbol, requirement));
             }
         }
         Some(members)
     }
 
-    /// The associated types of the protocol of `trait_item`: `Value`, which the trait's bounds by
-    /// protocols of Swift's constrain, each type parameter, each associated type with the
-    /// witnesses of its bounds and the requirement that drops a value of it, and the witness of
-    /// each of the trait's bounds but its own, at `own`.
+    /// The associated types of the protocol of `trait_item`: `Value`, each type parameter, each
+    /// associated type with the witnesses of its bounds and the requirement that drops a value of
+    /// it, and the witness of each of the trait's bounds but its own, at `own`.
     fn associated_declarations(
         &self,
         trait_item: &'ir Trait,
@@ -294,13 +318,7 @@ impl<'ir> SwiftCodegen<'ir> {
             let mut witnesses = Vec::new();
             for (position, bound) in declaration.bounds.iter().enumerate() {
                 requirements.extend(self.atomic_requirements(bound, place)?);
-                if let Some(protocol) = self.direct_protocol(bound.trait_id) {
-                    requirements.push(Requirement {
-                        left: SwiftType::named(&name, &[]),
-                        relation: Relation::Conforms,
-                        right: self.framework_type(protocol, Some(place))?,
-                    });
-                } else if self.witnessed(bound) {
+                if self.witnessed(bound) {
                     let member = associated_bound_member(&name, position);
                     names.push(member.clone());
                     witnesses.push(self.bound_declaration(
@@ -337,13 +355,7 @@ impl<'ir> SwiftCodegen<'ir> {
                 continue;
             }
             value.extend(self.atomic_requirements(bound, place)?);
-            if let Some(protocol) = self.direct_protocol(bound.trait_id) {
-                value.push(Requirement {
-                    left: self.swift_type(&bound.self_ty, Some(place))?,
-                    relation: Relation::Conforms,
-                    right: self.framework_type(protocol, Some(place))?,
-                });
-            } else if self.witnessed(bound) {
+            if self.witnessed(bound) {
                 let member = bound_member(position);
                 names.push(member.clone());
                 let mut declaration = self.bound_declaration(
@@ -362,7 +374,6 @@ impl<'ir> SwiftCodegen<'ir> {
                                     && other.trait_id == *supertrait
                                     && other.self_ty == bound.self_ty
                                     && other.arguments == bound.arguments
-                                    && self.direct_protocol(other.trait_id).is_none()
                                     && self.witnessed(other)
                             },
                         ) else {

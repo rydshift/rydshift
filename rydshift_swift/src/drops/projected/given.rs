@@ -22,6 +22,9 @@ impl SwiftCodegen<'_> {
         associated: StdAssociatedType,
         span: SpanId,
     ) -> Option<Type> {
+        if associated == StdAssociatedType::Content {
+            return Some(projection(&proof.trait_ref, associated));
+        }
         match &proof.source {
             ProofSource::Local(implementation) => {
                 let Some(implementation) = self.context.index.implementation(*implementation)
@@ -62,6 +65,7 @@ impl SwiftCodegen<'_> {
                     StdAssociatedType::IntoIter => Some(made.trait_ref.self_ty.clone()),
                     StdAssociatedType::Item => self.given_type(made, StdAssociatedType::Item, span),
                     StdAssociatedType::Output
+                    | StdAssociatedType::Content
                     | StdAssociatedType::Target
                     | StdAssociatedType::Err
                     | StdAssociatedType::Error
@@ -109,7 +113,8 @@ impl SwiftCodegen<'_> {
                             {
                                 self.known_projection(&projection(&proof.trait_ref, associated))
                             }
-                            StdAssociatedType::Target
+                            StdAssociatedType::Content
+                            | StdAssociatedType::Target
                             | StdAssociatedType::IntoIter
                             | StdAssociatedType::Err
                             | StdAssociatedType::Error
@@ -145,6 +150,7 @@ impl SwiftCodegen<'_> {
             | ProofSource::TypeName(_)
             | ProofSource::HandedTypeName(_)
             | ProofSource::TypeIdentity(_)
+            | ProofSource::Platform
             | ProofSource::OpaqueZip
             | ProofSource::HandedTypeIdentity(_) => {
                 self.error(
@@ -164,6 +170,10 @@ impl SwiftCodegen<'_> {
         associated: &AssociatedTypeId,
         span: SpanId,
     ) -> Option<Type> {
+        // What conforms for a value is the impl's own, where the type is named.
+        if *associated == AssociatedTypeId::Std(StdAssociatedType::Content) {
+            return Some(projection(&proof.trait_ref, StdAssociatedType::Content));
+        }
         let ProofSource::Local(symbol) = proof.source else {
             self.error(
                 span,

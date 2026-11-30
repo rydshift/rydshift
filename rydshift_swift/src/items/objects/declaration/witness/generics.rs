@@ -21,8 +21,7 @@ use crate::swift::{
 
 impl SwiftCodegen<'_> {
     /// What the witnesses of `shape`'s object are generic at: the types its vtable leaves open,
-    /// the glue of each it drops, and the impl of each bound of its associated types, the type
-    /// itself conforming to a protocol of Swift's.
+    /// the glue of each it drops, and the impl of each bound of its associated types.
     pub(in crate::items::objects::declaration) fn object_witness_generics(
         &self,
         shape: &ObjectShape<'_>,
@@ -32,14 +31,6 @@ impl SwiftCodegen<'_> {
         let opened = owner_opened(shape);
         for bound in self.object_associated_bounds(shape)? {
             let (fixed, projections) = self.fixed_object_bound(shape, &opened, &bound);
-            if let Some(protocol) = self.direct_protocol(fixed.trait_id) {
-                requirements.push(Requirement {
-                    left: self.swift_type(&fixed.self_ty, Some(place))?,
-                    relation: Relation::Conforms,
-                    right: self.framework_type(protocol, Some(place))?,
-                });
-                continue;
-            }
             let name = associated_bound_generic(bound.associated, bound.position);
             generics.push(Generic {
                 name: name.clone(),
@@ -116,7 +107,6 @@ impl SwiftCodegen<'_> {
         Some(
             self.object_associated_bounds(shape)?
                 .into_iter()
-                .filter(|bound| self.direct_protocol(bound.bound.trait_id).is_none())
                 .map(|bound| {
                     let (fixed, _) = self.fixed_object_bound(shape, &opened, &bound);
                     let generic = associated_bound_generic(bound.associated, bound.position);

@@ -4,17 +4,16 @@
 
 mod adapter;
 mod available;
-mod builder;
 mod call;
 mod callback;
-mod conforming;
+mod content;
 mod conversion;
 pub(crate) mod direct;
 pub(crate) mod future;
-mod operand;
 mod requirement;
 
 pub(crate) use adapter::ADAPT;
+pub(crate) use requirement::witnesses_method;
 
 use rydshift_ir::host::swift::availability::{Availability, Since, Version};
 use rydshift_ir::host::swift::{SwiftHostType, SwiftPath};
@@ -45,13 +44,13 @@ impl SwiftCodegen<'_> {
                 path,
                 availability,
                 arguments,
-                built,
+                conforming,
             } => {
                 self.present(*availability, &path.written(), span)?;
                 let mut spelled = Vec::new();
                 for (index, argument) in arguments.iter().enumerate() {
-                    spelled.push(match built.get(index).and_then(Option::as_ref) {
-                        Some(builder) => self.built_type(argument, builder, span)?,
+                    spelled.push(match conforming.get(index).copied().flatten() {
+                        Some(trait_id) => self.content_type(trait_id, argument, span)?,
                         None => self.swift_type(argument, span)?,
                     });
                 }
