@@ -27,14 +27,39 @@ async function simulator(): Promise<string> {
 	return iphone.name;
 }
 
+/**
+ * The arguments that build with the toolchain of Swift `version`, which swiftly installs for the user or
+ * for every user. Xcode knows a toolchain by its identifier alone, and builds with its own where it
+ * knows none by a name. swift.org's has no libraries of Mac Catalyst's to link, so an app of its is
+ * compiled by the toolchain and linked by Xcode, against the SDK's.
+ */
+async function toolchain(version: string, catalyst: boolean): Promise<string[]> {
+	const directories = [join(Deno.env.get("HOME") ?? "", "Library/Developer/Toolchains"), "/Library/Developer/Toolchains"];
+	for (const directory of directories) {
+		const found = join(directory, `swift-${version}-RELEASE.xctoolchain`);
+		const read = await new Deno.Command("/usr/bin/plutil", {
+			args: ["-extract", "CFBundleIdentifier", "raw", join(found, "Info.plist")],
+			stdout: "piped",
+			stderr: "null",
+		}).output();
+		if (!read.success) continue;
+		if (catalyst) return [`SWIFT_EXEC=${join(found, "usr/bin/swiftc")}`, "LIBRARY_SEARCH_PATHS=$(SDKROOT)/usr/lib/swift"];
+		return ["-toolchain", new TextDecoder().decode(read.stdout).trim()];
+	}
+	throw new Error(`Swift ${version}, which .swift-version pins, is not installed where Xcode finds toolchains: \`swiftly install ${version}\``);
+}
+
+/** Where xcodebuild runs an app of Mac Catalyst's. */
+const CATALYST = "platform=macOS,variant=Mac Catalyst";
+
 /** Each destination: the app it tests, its project and scheme, and where xcodebuild runs it. */
 const DESTINATIONS: Readonly<Record<string, () => Promise<{ app: string; project: string; scheme: string; destination: string }>>> = {
 	macos: async () => ({ app: "appkit", project: "AppKitTestground", scheme: "AppKitTestground", destination: "platform=macOS" }),
 	ios: async () => ({ app: "uikit", project: "UIKitTestground", scheme: "UIKitTestground", destination: `platform=iOS Simulator,name=${await simulator()}` }),
-	catalyst: async () => ({ app: "uikit", project: "UIKitTestground", scheme: "UIKitTestground", destination: "platform=macOS,variant=Mac Catalyst" }),
+	catalyst: async () => ({ app: "uikit", project: "UIKitTestground", scheme: "UIKitTestground", destination: CATALYST }),
 	"swiftui-macos": async () => ({ app: "swiftui", project: "SwiftUITestground", scheme: "SwiftUITestground", destination: "platform=macOS" }),
 	"swiftui-ios": async () => ({ app: "swiftui", project: "SwiftUITestground", scheme: "SwiftUITestgroundMobile", destination: `platform=iOS Simulator,name=${await simulator()}` }),
-	"swiftui-catalyst": async () => ({ app: "swiftui", project: "SwiftUITestground", scheme: "SwiftUITestgroundMobile", destination: "platform=macOS,variant=Mac Catalyst" }),
+	"swiftui-catalyst": async () => ({ app: "swiftui", project: "SwiftUITestground", scheme: "SwiftUITestgroundMobile", destination: CATALYST }),
 };
 
 const chosen = DESTINATIONS[Deno.args[0] ?? ""];
@@ -43,8 +68,7 @@ const { app, project, scheme, destination } = await chosen();
 const version = (await Deno.readTextFile(join(ROOT_DIR, ".swift-version"))).trim();
 const args = [
 	"test",
-	"-toolchain",
-	`swift-${version}-RELEASE`,
+	...(await toolchain(version, destination === CATALYST)),
 	"-project",
 	join(APPLE_DIR, app, `${project}.xcodeproj`),
 	"-scheme",
