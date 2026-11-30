@@ -4,9 +4,15 @@
 //! before the first or take away, each with a toggle of its own that keeps its state as rows move.
 //! A future it runs while it is shown counts that it waited, and a button spawns a future that
 //! waits, then says so. A label of the platform's own, AppKit's on the Mac and UIKit's elsewhere,
-//! shows the count, which SwiftUI updates it with. The state is SwiftUI's, which keeps it across the bodies it asks Rust for. The app's
-//! `main.swift` calls `launch` on the main thread, and its UI tests find the controls by their
-//! identifiers.
+//! shows the count, which SwiftUI updates it with. The state is SwiftUI's, which keeps it across
+//! the bodies it asks Rust for. Launched with the name of a case (`cases`), the window shows views
+//! of the crate's nested in each other instead, and with `owning-app` the app is one that owns what
+//! Rust drops. The app's `main.swift` calls `launch` on the main thread, and its UI tests find the
+//! controls by their identifiers.
+
+mod cases;
+mod generic;
+mod views;
 
 #[cfg(feature = "appkit")]
 use rydshift::apple::appkit::{NsTextField, NsUserInterfaceItemIdentifier};
@@ -27,10 +33,10 @@ use rydshift::apple::tasked::Tasked;
 #[cfg(feature = "uikit")]
 use rydshift::apple::uikit::UiLabel;
 
+use cases::{Cases, launched_case, launched_with};
+
 #[cfg(not(any(feature = "appkit", feature = "uikit")))]
-compile_error!(
-    "the app hosts a view of AppKit's or UIKit's: `features` in its rydshift.toml"
-);
+compile_error!("the app hosts a view of AppKit's or UIKit's: `features` in its rydshift.toml");
 
 /// A label of AppKit's in SwiftUI's content, showing `count`: SwiftUI hands it to the update each
 /// time the count changes.
@@ -308,9 +314,56 @@ impl View for Testground {
     }
 }
 
+/// The window: the testground, or the case the app is launched with.
+#[derive(Clone)]
+struct Window {
+    platform: Platform,
+    testground: Testground,
+    cases: Cases,
+}
+
+impl View for Window {
+    fn body(&self, main: MainThread) -> impl View {
+        let _ = main;
+        let platform = self.platform;
+        if launched_case().is_some() {
+            Either::first(platform, self.cases.clone())
+        } else {
+            Either::second(platform, self.testground.clone())
+        }
+    }
+}
+
+/// An app that owns a closure, which the platform makes as it launches.
+struct OwningApp {
+    platform: Platform,
+    title: Box<dyn Fn() -> String>,
+}
+
+impl App for OwningApp {
+    fn new(main: MainThread) -> Self {
+        let _ = main;
+        let Some(platform) = Platform::detect() else {
+            panic!("the app launched on no Apple platform");
+        };
+        OwningApp {
+            platform,
+            title: Box::new(|| String::from("Owned")),
+        }
+    }
+
+    fn body(&self, main: MainThread) -> impl Scene {
+        let _ = main;
+        WindowGroup::with_make_content_content(
+            self.platform,
+            label(self.platform, &(self.title)(), "owned"),
+        )
+    }
+}
+
 /// The app, of one window, which the platform makes as it launches.
 struct TestgroundApp {
-    content: Testground,
+    content: Window,
 }
 
 impl App for TestgroundApp {
@@ -320,20 +373,28 @@ impl App for TestgroundApp {
             panic!("the app launched on no Apple platform");
         };
         TestgroundApp {
-            content: Testground {
+            content: Window {
                 platform,
-                count: State::with_initial_value(platform, 0),
-                enabled: State::with_initial_value(platform, false),
-                name: State::with_initial_value(platform, SwiftString::new(platform, "")),
-                rows: Rows {
+                testground: Testground {
                     platform,
-                    first: State::with_initial_value(platform, 0),
-                    last: State::with_initial_value(platform, 3),
+                    count: State::with_initial_value(platform, 0),
+                    enabled: State::with_initial_value(platform, false),
+                    name: State::with_initial_value(platform, SwiftString::new(platform, "")),
+                    rows: Rows {
+                        platform,
+                        first: State::with_initial_value(platform, 0),
+                        last: State::with_initial_value(platform, 3),
+                    },
+                    waits: Waits {
+                        platform,
+                        waited: State::with_initial_value(platform, 0),
+                        spawned: State::with_initial_value(platform, false),
+                    },
                 },
-                waits: Waits {
+                cases: Cases {
                     platform,
-                    waited: State::with_initial_value(platform, 0),
-                    spawned: State::with_initial_value(platform, false),
+                    shown: State::with_initial_value(platform, true),
+                    refreshed: State::with_initial_value(platform, 0),
                 },
             },
         }
@@ -347,5 +408,9 @@ impl App for TestgroundApp {
 
 /// Runs the app until it ends.
 pub fn launch(main: MainThread) {
-    TestgroundApp::main(main);
+    if launched_with("owning-app") {
+        OwningApp::main(main);
+    } else {
+        TestgroundApp::main(main);
+    }
 }

@@ -9,6 +9,7 @@ Apps made from Rust through `rydshift::apple`, each a crate in `<app>/rust/` who
   text is greeted once submitted, its delegate a Rust value.
 - `swiftui/`, on the Mac, iOS and Mac Catalyst: a SwiftUI app whose window counts a button's
   presses, shows a toggle's state and greets what is typed into a field, its state SwiftUI's.
+  Launched with `TESTGROUND_CASE`, it shows one case of views of the crate's nested in each other.
 
 `scripts/transpile.ts <app>` translates the crate to Swift under `<app>/generated/`, a Swift
 package with a module for the crate and one for each crate it uses, and generates the app's Xcode

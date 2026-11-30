@@ -4,13 +4,30 @@ import XCTest
 /// the button counts into a label, the toggle's state is shown beside it, what is typed into the
 /// field is greeted by another label, each row of the list keeps its toggle's state as rows are put
 /// before it and taken away, Rust's futures run, one while the window is shown and one a button
-/// spawns, and a label of the platform's own that SwiftUI hosts follows the count.
+/// spawns, and a label of the platform's own that SwiftUI hosts follows the count. Each case of views
+/// of the crate's nested in each other is shown by a launch of its own.
 final class TestgroundTests: XCTestCase {
     @MainActor
     private func launched() -> XCUIApplication {
-        let app = XCUIApplication()
-        app.launch()
+        let app = launched(in: [:])
         XCTAssertTrue(app.staticTexts["count"].waitForExistence(timeout: 10))
+        return app
+    }
+
+    /// The app launched with the case `name`.
+    @MainActor
+    private func launched(case name: String) -> XCUIApplication {
+        launched(in: ["TESTGROUND_CASE": name])
+    }
+
+    /// The app launched in `environment`. The Mac opens no window where the launch before left one
+    /// of a scene this one does not have, so what it left is not restored.
+    @MainActor
+    private func launched(in environment: [String: String]) -> XCUIApplication {
+        let app = XCUIApplication()
+        app.launchArguments = ["-ApplePersistenceIgnoreState", "YES"]
+        app.launchEnvironment = environment
+        app.launch()
         return app
     }
 
@@ -43,9 +60,13 @@ final class TestgroundTests: XCTestCase {
         #endif
         XCTAssertTrue(control.waitForExistence(timeout: 5))
         let before = control.value as? String
-        press(control)
-        let switched = XCTNSPredicateExpectation(predicate: NSPredicate(format: "value != %@", before ?? ""), object: control)
-        XCTAssertEqual(XCTWaiter().wait(for: [switched], timeout: 5), .completed, "\(identifier) is not switched")
+        let switches = {
+            self.press(control)
+            let switched = XCTNSPredicateExpectation(predicate: NSPredicate(format: "value != %@", before ?? ""), object: control)
+            return XCTWaiter().wait(for: [switched], timeout: 5) == .completed
+        }
+        // A simulator that stalls while it delivers a tap makes it a long press, which no switch takes.
+        XCTAssertTrue(switches() || switches(), "\(identifier) is not switched")
     }
 
     @MainActor
@@ -111,5 +132,120 @@ final class TestgroundTests: XCTestCase {
         shows(hosted, "Hosted: 0")
         press(app.buttons["increment"])
         shows(hosted, "Hosted: 1")
+    }
+
+    /// Asserts that the case `name` shows each text of `texts` in the label of its identifier.
+    @MainActor
+    private func showing(_ name: String, _ texts: KeyValuePairs<String, String>) {
+        let app = launched(case: name)
+        for (identifier, text) in texts {
+            let label = app.staticTexts[identifier]
+            XCTAssertTrue(label.waitForExistence(timeout: 10), "\(identifier) is not shown")
+            shows(label, text)
+        }
+        XCTAssertFalse(app.staticTexts["unseen"].exists)
+    }
+
+    @MainActor
+    func testViewsThatOwnWhatTheyShow() {
+        showing("owning", ["named": "Ada", "listed": "[1, 2]", "computed": "Computed: 3", "celled": "Cell: 4"])
+    }
+
+    @MainActor
+    func testReleasedViewsAreDropped() {
+        let app = launched(case: "released")
+        let dropping = app.staticTexts["dropping"]
+        XCTAssertTrue(dropping.waitForExistence(timeout: 10))
+        shows(app.staticTexts["holding"], "Held")
+        let alive = app.staticTexts["alive"]
+        press(app.buttons["refresh"])
+        shows(alive, "Alive at 1")
+        press(app.buttons["hide"])
+        XCTAssertTrue(dropping.waitForNonExistence(timeout: 5))
+        press(app.buttons["refresh"])
+        press(app.buttons["refresh"])
+        shows(alive, "Dropped at 3")
+    }
+
+    @MainActor
+    func testViewsSpecializedAtTheirArguments() {
+        showing("specializing", ["number": "Number: 5", "words": "Text: five"])
+    }
+
+    @MainActor
+    func testViewsBoundedByTraitsOfRust() {
+        showing("bounded", ["shown-number": "Shown: 6", "shown-words": "Shown: six", "described": "yes c", "counted": "3: 6"])
+    }
+
+    @MainActor
+    func testViewsThatKeepState() {
+        let app = launched(case: "stateful")
+        let first = app.staticTexts["pressed-first"]
+        XCTAssertTrue(first.waitForExistence(timeout: 10))
+        shows(first, "First: 0")
+        press(app.buttons["press-first"])
+        press(app.buttons["press-first"])
+        press(app.buttons["press-second"])
+        shows(first, "First: 2")
+        shows(app.staticTexts["pressed-second"], "Second: 1")
+        shows(app.staticTexts["stacked"], "Dropping")
+    }
+
+    @MainActor
+    func testViewsAroundOtherViews() {
+        showing(
+            "around",
+            [
+                "copied": "Copied", "cloned": "Cloned", "around-named": "Around", "around-dropping": "Dropping",
+                "around-first": "Pair", "around-second": "Dropping", "around-twice": "Dropping",
+            ])
+    }
+
+    @MainActor
+    func testBodiesThatAreViewsOfTheCrate() {
+        showing("bodies", ["given": "Dropping", "paired-first": "First", "paired-second": "Dropping"])
+    }
+
+    @MainActor
+    func testOptionalViews() {
+        showing("optionals", ["present": "Dropping", "some-first": "Some", "some-second": "Dropping"])
+    }
+
+    @MainActor
+    func testGenericCodeThatTakesViews() {
+        showing("taken", ["framed": "Dropping", "framed-first": "Framed", "framed-second": "Dropping", "framed-shown": "Shown: 7"])
+    }
+
+    @MainActor
+    func testGenericCodeThatKeepsViews() {
+        showing(
+            "kept",
+            [
+                "same": "Dropping", "lent": "Dropping", "asked": "Dropping", "first": "Dropping", "kept": "Dropping", "made": "Dropping",
+                "chosen": "Dropping", "same-first": "Same", "same-second": "Dropping",
+            ])
+    }
+
+    @MainActor
+    func testViewsInThePlatformsOwn() {
+        showing("placed", ["row-0": "Dropping", "row-1": "Dropping", "either": "Dropping", "either-direct": "Dropping"])
+    }
+
+    @MainActor
+    func testModifiedViews() {
+        showing(
+            "modified",
+            [
+                "modified-first": "Pair", "modified-second": "Dropping", "modified-some": "Dropping", "modified-given": "Dropping",
+                "hidden": "Dropping", "hidden-direct": "Dropping", "hidden-first": "Hidden", "hidden-second": "Dropping", "plain": "Plain",
+            ])
+    }
+
+    @MainActor
+    func testAnAppThatOwnsWhatRustDrops() {
+        let app = launched(case: "owning-app")
+        let owned = app.staticTexts["owned"]
+        XCTAssertTrue(owned.waitForExistence(timeout: 10))
+        shows(owned, "Owned")
     }
 }
