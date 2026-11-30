@@ -1,5 +1,5 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
 import { I32, I64, Isize, U8, U64, Usize, IntegerCrossing, F64, Bool, Fmt, Formatter, print, Island, Vec, Mem, some, ok, err, panicArguments, panicLiteral, unwinding, Option, Tuple, Range, ref, deref, assignThrough, asRef, Discriminant, VecDeque, BinaryHeap, Reverse, Iter, Location } from "@rydshift/mirror";
@@ -1318,7 +1318,7 @@ function matrices(): undefined {
 		trace<number>(floats, F64.Clone, F64.Clone, F64.Add, F64.Default),
 		Matrix.map<number, number, {
 			"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
-		}["call"]>(floats, pointed$[crate]_225136, F64.Clone, F64.Clone, {
+		}["call"]>(floats, pointed$[crate]_123549, F64.Clone, F64.Clone, {
 			size: 8,
 			align: 8,
 			copy: true,
@@ -1547,9 +1547,9 @@ export function impl13<T>(dictionary1: {
 	} };
 	return record8;
 }
-const pointed$[crate]_225136: {
+const pointed$[crate]_123549: {
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
 }["call"] = (argument0_: number): number => {
 	return F64.round(argument0_);
 };
-Island.registerValue("[crate]:225136", pointed$[crate]_225136);
+Island.registerValue("[crate]:123549", pointed$[crate]_123549);

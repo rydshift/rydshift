@@ -1,5 +1,5 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import RydshiftMirror
 
@@ -10,7 +10,7 @@ extension crate {
                 try RydshiftMirror.Io.print(RydshiftMirror.Arguments(text: RydshiftMirror.Str("made the static\n")))
                 return RydshiftMirror.Vec<Swift.UInt32>(elements: [(1 as Swift.UInt32), (2 as Swift.UInt32), (3 as Swift.UInt32)], growth: RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int)))
             }
-            return RydshiftMirror.LazyCell<RydshiftMirror.Vec<Swift.UInt32>>(RydshiftMirror.CellMaker(RydshiftMirror.FnPointer(RydshiftMirror.FnAddresses.address("closure SpanId { krate: CrateKey(1743228593190514389), index: 166967 }", []), closure).function), kind: .lock)
+            return RydshiftMirror.LazyCell<RydshiftMirror.Vec<Swift.UInt32>>(RydshiftMirror.CellMaker(RydshiftMirror.FnPointer(RydshiftMirror.FnAddresses.address("closure SpanId { krate: CrateKey(1743228593190514389), index: 84588 }", []), closure).function), kind: .lock)
         })
 
         nonisolated(unsafe) public static var SET_ONCE: RydshiftMirror.OnceCell<RydshiftMirror.RustString> = RydshiftMirror.Panics.evaluated({ () throws(RydshiftMirror.Panic) -> RydshiftMirror.OnceCell<RydshiftMirror.RustString> in
@@ -310,7 +310,7 @@ extension crate {
             let closure: () throws(RydshiftMirror.Panic) -> Swift.UInt32 = { () throws(RydshiftMirror.Panic) -> Swift.UInt32 in
                 try RydshiftMirror.Panics.raise(RydshiftMirror.Arguments(text: RydshiftMirror.Str("no value")), at: RydshiftMirror.Location(file: "tooling/testground/src/lazy_values.rs", line: (68 as Swift.UInt32), column: (48 as Swift.UInt32)))
             }
-            let lazy: RydshiftMirror.LazyCell<Swift.UInt32> = RydshiftMirror.LazyCell<Swift.UInt32>(RydshiftMirror.CellMaker(RydshiftMirror.FnPointer(RydshiftMirror.FnAddresses.address("closure SpanId { krate: CrateKey(1743228593190514389), index: 167594 }", []), closure).function), kind: .cell)
+            let lazy: RydshiftMirror.LazyCell<Swift.UInt32> = RydshiftMirror.LazyCell<Swift.UInt32>(RydshiftMirror.CellMaker(RydshiftMirror.FnPointer(RydshiftMirror.FnAddresses.address("closure SpanId { krate: CrateKey(1743228593190514389), index: 85215 }", []), closure).function), kind: .cell)
             let called_closure_0: () throws(RydshiftMirror.Panic) -> Swift.UInt32 = { () throws(RydshiftMirror.Panic) -> Swift.UInt32 in
                 return try lazy.force()
             }

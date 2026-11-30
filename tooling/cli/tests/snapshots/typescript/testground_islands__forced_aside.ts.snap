@@ -1,5 +1,5 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./testground_islands.std-locations.ts";
 import { U8, U32, U64, F64, Fmt, print, Island, Vec, assignInPlace, Discriminant } from "@rydshift/mirror";
@@ -10,7 +10,7 @@ import { island } from "./testground_islands.island.ts";
 export function checksum(bytes: number[] | SliceMut<number>): number {
 	const call = Island.begin();
 	Island.vec(Island.u8).encode(call, bytes);
-	const answer = Island.send(island, "rydshift:lib:testground_islands:island:267", call);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:207", call);
 	const value = Island.u32.decode(answer);
 	Island.finish(answer);
 	return value;
@@ -41,7 +41,7 @@ export const Accumulator = {
 			}
 		}).encode(call, self);
 		Island.u32.encode(call, value);
-		const answer = Island.sendChanging(island, "rydshift:lib:testground_islands:island:271", call, (changed) => {
+		const answer = Island.sendChanging(island, "rydshift:lib:testground_islands:island:211", call, (changed) => {
 			assignInPlace(self, Island.of<Accumulator>({
 				encode: (writer, value2) => {
 					Island.u64.encode(writer, value2.total);

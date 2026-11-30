@@ -1,5 +1,5 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
 import { I32, U8, U32, Usize, IntegerCrossing, Bool, RustString, Fmt, Dyn, print, Island, Vec, panicArguments, unwinding, Option, Result, Unit, RefRecord, OnceCell, OnceLock, LazyCell, LazyLock, Discriminant, AssertUnwindSafe, Unwind, Location } from "@rydshift/mirror";
@@ -514,7 +514,7 @@ export function main(): undefined {
 	return;
 }
 export function panicCaseLazyCellPoisoned(): undefined {
-	const lazy: LazyCell<number> = LazyCell.new(pointed$[crate]_167599);
+	const lazy: LazyCell<number> = LazyCell.new(pointed$[crate]_85220);
 	const first: Result<number, Dyn<{
 		readonly typeId: string;
 	} & {
@@ -631,9 +631,9 @@ export function panicCaseOnceCellReentrantInit(): undefined {
 	print(v);
 	return;
 }
-const pointed$[crate]_167599: {
+const pointed$[crate]_85220: {
 	"call"(caller0?: Location, traitCaller?: Location): number;
 }["call"] = (): never => {
 	panicArguments(Fmt.compose(["no value"], [], []), panicSite0);
 };
-Island.registerValue("[crate]:167599", pointed$[crate]_167599);
+Island.registerValue("[crate]:85220", pointed$[crate]_85220);

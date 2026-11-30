@@ -1,5 +1,5 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
 import { I32, U8, U32, Usize, IntegerCrossing, Bool, Char, Str, RustString, Fmt, print, Island, ToLowercase, Vec, Cmp, panicLiteral, unwinding, Option, Result, Tuple, RangeInclusive, Range, RangeFrom, ref, RefRecord, deref, ParseIntError, Utf8Error, FromUtf8Error, Ordering, RangeFull, Discriminant, RangeTo, Iter, Location, Cow } from "@rydshift/mirror";
@@ -2509,7 +2509,7 @@ function methods(): undefined {
 	}]);
 	print(v8);
 	let v9!: Arguments;
-	const args17: [string, string] = [Str.trimStartMatches("123abc456", pointed$[crate]_274008), Str.trimEndMatches("123abc456", (character2: string): boolean => {
+	const args17: [string, string] = [Str.trimStartMatches("123abc456", pointed$[crate]_156226), Str.trimEndMatches("123abc456", (character2: string): boolean => {
 		return Char.isAsciiDigit(character2);
 	})] satisfies [string, string];
 	const args18: Argument[] = [Fmt.arg(args17[0], Str.Display.fmt), Fmt.arg(args17[1], Str.Display.fmt)] satisfies Argument[];
@@ -4541,9 +4541,9 @@ export function main(): undefined {
 	utf8();
 	return;
 }
-const pointed$[crate]_274008: {
+const pointed$[crate]_156226: {
 	"call"(arg0: string, caller0?: Location, traitCaller?: Location): boolean;
 }["call"] = (argument0_: string): boolean => {
 	return Char.isNumeric(argument0_);
 };
-Island.registerValue("[crate]:274008", pointed$[crate]_274008);
+Island.registerValue("[crate]:156226", pointed$[crate]_156226);

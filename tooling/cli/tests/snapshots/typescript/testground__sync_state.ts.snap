@@ -1,5 +1,5 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
 import { I8, I16, I32, U8, U16, U64, Usize, IntegerCrossing, Bool, Atomic, AtomicOrdering, Str, RustString, Fmt, Dyn, Closure, print, Thread, Island, Vec, some, panicArguments, panicLiteral, unwinding, Option, Result, Tuple, fieldRef, deref, Mutex, MutexGuard, RwLock, RwLockReadGuard, RwLockWriteGuard, PoisonError, TryLockError, Never, Discriminant, AssertUnwindSafe, Unwind, Location, Future, Waker, Context, Poll } from "@rydshift/mirror";
@@ -2683,5 +2683,5 @@ export function panicCaseMutexPoisonedByDebug(): undefined {
 export const impl5 = { fmt: (arg0: PanickyDebug, arg1: Formatter) => {
 	return fmt(arg0, arg1);
 } };
-Island.registerValue("[crate]:7747", plusFour);
-Island.registerValue("[crate]:7748", plusFive);
+Island.registerValue("[crate]:3586", plusFour);
+Island.registerValue("[crate]:3587", plusFive);

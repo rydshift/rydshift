@@ -1,5 +1,5 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import RydshiftMirror
 
@@ -596,27 +596,27 @@ extension crate {
         public protocol Producer {
             associatedtype Value
 
-            associatedtype _Associated4802_Output
+            associatedtype _Associated1801_Output
 
-            static func _drop_Associated4802_Output(_ param0: _Associated4802_Output) throws(RydshiftMirror.Panic) -> ()
+            static func _drop_Associated1801_Output(_ param0: _Associated1801_Output) throws(RydshiftMirror.Panic) -> ()
 
-            static func _shim_produce(_ param0: Value) throws(RydshiftMirror.Panic) -> Self._Associated4802_Output
+            static func _shim_produce(_ param0: Value) throws(RydshiftMirror.Panic) -> Self._Associated1801_Output
 
-            static func produce(_ param0: Value, _ caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Self._Associated4802_Output
+            static func produce(_ param0: Value, _ caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Self._Associated1801_Output
         }
 
-        public enum Producer__Associated4802_Output_Glue<Witness: Producer>: RydshiftMirror.DropGlue {
-            public typealias Value = Witness._Associated4802_Output
+        public enum Producer__Associated1801_Output_Glue<Witness: Producer>: RydshiftMirror.DropGlue {
+            public typealias Value = Witness._Associated1801_Output
 
-            public static func drop(_ value: Witness._Associated4802_Output) throws(RydshiftMirror.Panic) -> () {
-                try Witness._drop_Associated4802_Output(value)
+            public static func drop(_ value: Witness._Associated1801_Output) throws(RydshiftMirror.Panic) -> () {
+                try Witness._drop_Associated1801_Output(value)
             }
         }
 
-        public protocol Object_Producer<_Associated4802_Output>: RydshiftMirror.DynamicLayout {
-            associatedtype _Associated4802_Output
+        public protocol Object_Producer<_Associated1801_Output>: RydshiftMirror.DynamicLayout {
+            associatedtype _Associated1801_Output
 
-            func Producer_produce() throws(RydshiftMirror.Panic) -> _Associated4802_Output
+            func Producer_produce() throws(RydshiftMirror.Panic) -> _Associated1801_Output
 
             func drop() throws(RydshiftMirror.Panic) -> ()
 
@@ -637,9 +637,9 @@ extension crate {
                     self.glue = glue
                 }
 
-                public typealias _Associated4802_Output = ObjectImplWitness._Associated4802_Output
+                public typealias _Associated1801_Output = ObjectImplWitness._Associated1801_Output
 
-                public func Producer_produce() throws(RydshiftMirror.Panic) -> _Associated4802_Output {
+                public func Producer_produce() throws(RydshiftMirror.Panic) -> _Associated1801_Output {
                     return try ObjectImplWitness._shim_produce(self.value.value)
                 }
 
@@ -665,9 +665,9 @@ extension crate {
                     self.glue = glue
                 }
 
-                public typealias _Associated4802_Output = ObjectImplWitness._Associated4802_Output
+                public typealias _Associated1801_Output = ObjectImplWitness._Associated1801_Output
 
-                public func Producer_produce() throws(RydshiftMirror.Panic) -> _Associated4802_Output {
+                public func Producer_produce() throws(RydshiftMirror.Panic) -> _Associated1801_Output {
                     return try ObjectImplWitness._shim_produce(self.value.value)
                 }
 
@@ -693,9 +693,9 @@ extension crate {
                     self.glue = glue
                 }
 
-                public typealias _Associated4802_Output = ObjectImplWitness._Associated4802_Output
+                public typealias _Associated1801_Output = ObjectImplWitness._Associated1801_Output
 
-                public func Producer_produce() throws(RydshiftMirror.Panic) -> _Associated4802_Output {
+                public func Producer_produce() throws(RydshiftMirror.Panic) -> _Associated1801_Output {
                     return try ObjectImplWitness._shim_produce(self.value)
                 }
 
@@ -711,9 +711,9 @@ extension crate {
             public enum Witness<ObjectAssociated0, ObjectAssociatedDrop0: RydshiftMirror.DropGlue>: crate.library.Producer where ObjectAssociatedDrop0.Value == ObjectAssociated0 {
                 public typealias Value = any crate.library.Object_Producer<ObjectAssociated0>
 
-                public typealias _Associated4802_Output = ObjectAssociated0
+                public typealias _Associated1801_Output = ObjectAssociated0
 
-                public static func _drop_Associated4802_Output(_ param0: _Associated4802_Output) throws(RydshiftMirror.Panic) -> () {
+                public static func _drop_Associated1801_Output(_ param0: _Associated1801_Output) throws(RydshiftMirror.Panic) -> () {
                     try ObjectAssociatedDrop0.drop(param0)
                 }
 
@@ -731,16 +731,16 @@ extension crate {
             }
         }
 
-        public static func produce_all<T, Witness1: crate.library.Producer, DropT: RydshiftMirror.DropGlue, Layout0: RydshiftMirror.TableItemsKind, Layout1: RydshiftMirror.TypeLayoutKind>(_ items: Swift.ArraySlice<T>, _ witness1: Witness1.Type, _ layout0: Layout0.Type, _ layout1: Layout1.Type, _ dropT: DropT.Type) throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<Witness1._Associated4802_Output> where Witness1.Value == T, DropT.Value == T {
+        public static func produce_all<T, Witness1: crate.library.Producer, DropT: RydshiftMirror.DropGlue, Layout0: RydshiftMirror.TableItemsKind, Layout1: RydshiftMirror.TypeLayoutKind>(_ items: Swift.ArraySlice<T>, _ witness1: Witness1.Type, _ layout0: Layout0.Type, _ layout1: Layout1.Type, _ dropT: DropT.Type) throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<Witness1._Associated1801_Output> where Witness1.Value == T, DropT.Value == T {
             let value = RydshiftMirror.Elements(items, .coercible)
-            let value_1 = { (argument: T, call_site: RydshiftMirror.Location, caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Witness1._Associated4802_Output in
+            let value_1 = { (argument: T, call_site: RydshiftMirror.Location, caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Witness1._Associated1801_Output in
                 return try Witness1.produce(argument, caller)
             }
-            let called_closure_0: (T) throws(RydshiftMirror.Panic) -> Witness1._Associated4802_Output = { (argument_1: T) throws(RydshiftMirror.Panic) -> Witness1._Associated4802_Output in
+            let called_closure_0: (T) throws(RydshiftMirror.Panic) -> Witness1._Associated1801_Output = { (argument_1: T) throws(RydshiftMirror.Panic) -> Witness1._Associated1801_Output in
                 return try value_1(argument_1, RydshiftMirror.StdLocations.current.iterators.mapClosureCall, RydshiftMirror.StdLocations.current.library.fnMutCallMut)
             }
-            let called_closure_1: (Witness1._Associated4802_Output) throws(RydshiftMirror.Panic) -> () = { (dropped: Witness1._Associated4802_Output) throws(RydshiftMirror.Panic) -> () in
-                try Witness1._drop_Associated4802_Output(dropped)
+            let called_closure_1: (Witness1._Associated1801_Output) throws(RydshiftMirror.Panic) -> () = { (dropped: Witness1._Associated1801_Output) throws(RydshiftMirror.Panic) -> () in
+                try Witness1._drop_Associated1801_Output(dropped)
             }
             return try value.map(called_closure_0).dropping(called_closure_1).collectVec(RydshiftMirror.VecGrowth(Layout0.self))
         }

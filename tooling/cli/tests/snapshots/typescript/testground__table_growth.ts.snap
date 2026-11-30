@@ -1,5 +1,5 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
 import { U8, U32, U64, Usize, IntegerCrossing, Bool, Fmt, Closure, print, Island, Vec, unwinding, continued, continueUnwinding, Option, Tuple, Range, Discriminant, HashMap, HashSet, Iter, Location, RandomState } from "@rydshift/mirror";
@@ -724,7 +724,7 @@ function growth(): undefined {
 			measured<{
 				"call"(caller0?: Location, traitCaller?: Location): undefined;
 			}["call"]>("small entries", (): undefined => {
-				const tiny: HashSet<Tiny, RandomState> = Iter.collectHashSet(Iter.map(Range.new<number>(0, 40), pointed$[crate]_269213), impl4, {
+				const tiny: HashSet<Tiny, RandomState> = Iter.collectHashSet(Iter.map(Range.new<number>(0, 40), pointed$[crate]_152230), impl4, {
 					...impl3,
 					isEq: true
 				}, RandomState.Default, RandomState.BuildHasher, {
@@ -756,7 +756,7 @@ function growth(): undefined {
 			measured<{
 				"call"(caller0?: Location, traitCaller?: Location): undefined;
 			}["call"]>("sets", (): undefined => {
-				const left: HashSet<Tiny, RandomState> = Iter.collectHashSet(Iter.map(Range.new<number>(20, 30), pointed$[crate]_269250), impl4, {
+				const left: HashSet<Tiny, RandomState> = Iter.collectHashSet(Iter.map(Range.new<number>(20, 30), pointed$[crate]_152267), impl4, {
 					...impl3,
 					isEq: true
 				}, RandomState.Default, RandomState.BuildHasher, {
@@ -768,7 +768,7 @@ function growth(): undefined {
 					identity: "[identity]",
 					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 				}, HashMap.WIDE);
-				const right: HashSet<Tiny, RandomState> = Iter.collectHashSet(Iter.map(Range.new<number>(0, 60), pointed$[crate]_269257), impl4, {
+				const right: HashSet<Tiny, RandomState> = Iter.collectHashSet(Iter.map(Range.new<number>(0, 60), pointed$[crate]_152274), impl4, {
 					...impl3,
 					isEq: true
 				}, RandomState.Default, RandomState.BuildHasher, {
@@ -780,7 +780,7 @@ function growth(): undefined {
 					identity: "[identity]",
 					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 				}, HashMap.WIDE);
-				const apart: HashSet<Tiny, RandomState> = Iter.collectHashSet(Iter.map(Range.new<number>(100, 110), pointed$[crate]_269264), impl4, {
+				const apart: HashSet<Tiny, RandomState> = Iter.collectHashSet(Iter.map(Range.new<number>(100, 110), pointed$[crate]_152281), impl4, {
 					...impl3,
 					isEq: true
 				}, RandomState.Default, RandomState.BuildHasher, {
@@ -1533,27 +1533,27 @@ export const impl3 = { eq: (arg0: Tiny, arg1: Tiny, _at?: Location) => {
 export const impl4 = { hash: <H>(arg0: Tiny, arg1: Hasher, drop0?: (value: Hasher) => void): undefined => {
 	return hash(arg0, arg1, drop0);
 } };
-const pointed$[crate]_269213: {
+const pointed$[crate]_152230: {
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): Tiny;
 }["call"] = (argument0: number) => {
 	return { 0: argument0 };
 };
-Island.registerValue("[crate]:269213", pointed$[crate]_269213);
-const pointed$[crate]_269250: {
+Island.registerValue("[crate]:152230", pointed$[crate]_152230);
+const pointed$[crate]_152267: {
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): Tiny;
 }["call"] = (argument0: number) => {
 	return { 0: argument0 };
 };
-Island.registerValue("[crate]:269250", pointed$[crate]_269250);
-const pointed$[crate]_269257: {
+Island.registerValue("[crate]:152267", pointed$[crate]_152267);
+const pointed$[crate]_152274: {
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): Tiny;
 }["call"] = (argument0: number) => {
 	return { 0: argument0 };
 };
-Island.registerValue("[crate]:269257", pointed$[crate]_269257);
-const pointed$[crate]_269264: {
+Island.registerValue("[crate]:152274", pointed$[crate]_152274);
+const pointed$[crate]_152281: {
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): Tiny;
 }["call"] = (argument0: number) => {
 	return { 0: argument0 };
 };
-Island.registerValue("[crate]:269264", pointed$[crate]_269264);
+Island.registerValue("[crate]:152281", pointed$[crate]_152281);

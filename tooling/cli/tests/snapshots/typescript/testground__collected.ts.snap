@@ -1,5 +1,5 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
 import { U8, Usize, IntegerCrossing, Str, Fmt, print, Island, Vec, some, unwrapSome, panicArguments, unwinding, Option, Range, deref, Discriminant, Iter, Location } from "@rydshift/mirror";
@@ -553,7 +553,7 @@ function lengths(names: Loud[]): MapIter<Loud, number | bigint> {
 			{
 				let unwound2 = false;
 				try {
-					s = closureOf$[crate]_60003();
+					s = closureOf$[crate]_27604();
 					live2 = false;
 				} catch (thrown2) {
 					unwound2 = true;
@@ -1922,10 +1922,10 @@ export const impl9 = {
 	IntoIter_drop: dropGlue3,
 	intoIter_0: impl7
 };
-const closureOf$[crate]_60003 = (): {
+const closureOf$[crate]_27604 = (): {
 	"call"(arg0: Loud, caller0?: Location, traitCaller?: Location): number | bigint;
 }["call"] => {
-	return Island.closureMade("[crate]:60003", [], (loud: Loud): number | bigint => {
+	return Island.closureMade("[crate]:27604", [], (loud: Loud): number | bigint => {
 		{
 			let unwound = false;
 			try {
@@ -1944,9 +1944,9 @@ const closureOf$[crate]_60003 = (): {
 		}
 	});
 };
-Island.registerClosure("[crate]:60003", Island.of<[]>({
+Island.registerClosure("[crate]:27604", Island.of<[]>({
 	encode: (writer, value) => {},
 	decode: (reader) => {
 		return [];
 	}
-}), closureOf$[crate]_60003);
+}), closureOf$[crate]_27604);

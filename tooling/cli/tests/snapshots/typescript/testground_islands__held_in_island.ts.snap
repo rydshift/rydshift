@@ -1,5 +1,5 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./testground_islands.std-locations.ts";
 import { I64, U8, U32, IntegerCrossing, F64, Bool, Str, Fmt, Dyn, format, print, Island, Vec, Mem, Cmp, some, panicLiteral, unwinding, continued, continueUnwinding, Option, Result, RangeInclusive, deref, ParseIntError, Discriminant, Iter, Location } from "@rydshift/mirror";
@@ -11,7 +11,7 @@ const panicSite0 = Location.at("tooling/testground/islands/src/held_in_island.rs
 const panicSite1 = Location.at("tooling/testground/islands/src/held_in_island.rs", 180, 25);
 const panicSite2 = Location.at("tooling/testground/islands/src/held_in_island.rs", 202, 31);
 function dropGlue0(value: Cell): void {
-	Island.release(island, "rydshift:lib:testground_islands:drop:300", value);
+	Island.release(island, "rydshift:lib:testground_islands:drop:218", value);
 }
 function dropGlue1(value: Result<Cell, ParseIntError>): void {
 	if (value.ok) {
@@ -45,7 +45,7 @@ function dropGlue4(value: Pair): void {
 	}
 }
 function dropGlue5(value: Text): void {
-	Island.release(island, "rydshift:lib:testground_islands:drop:326", value);
+	Island.release(island, "rydshift:lib:testground_islands:drop:244", value);
 }
 export type Cell = Handle;
 export const Cell = {
@@ -53,7 +53,7 @@ export const Cell = {
 		const call = Island.begin();
 		Island.text.encode(call, label);
 		Island.i64.encode(call, value);
-		const answer = Island.send(island, "rydshift:lib:testground_islands:island:307", call);
+		const answer = Island.send(island, "rydshift:lib:testground_islands:island:225", call);
 		const value2 = Island.handle.decode(answer);
 		Island.finish(answer);
 		return value2;
@@ -61,7 +61,7 @@ export const Cell = {
 	get: function(self: Cell): bigint {
 		const call = Island.begin();
 		Island.handle.encode(call, self);
-		const answer = Island.send(island, "rydshift:lib:testground_islands:island:309", call);
+		const answer = Island.send(island, "rydshift:lib:testground_islands:island:227", call);
 		const value = Island.i64.decode(answer);
 		Island.finish(answer);
 		return value;
@@ -70,13 +70,13 @@ export const Cell = {
 		const call = Island.begin();
 		Island.handle.encode(call, self);
 		Island.i64.encode(call, value);
-		const answer = Island.send(island, "rydshift:lib:testground_islands:island:310", call);
+		const answer = Island.send(island, "rydshift:lib:testground_islands:island:228", call);
 		Island.finish(answer);
 	},
 	label: function(self: Cell): string {
 		const call = Island.begin();
 		Island.handle.encode(call, self);
-		const answer = Island.send(island, "rydshift:lib:testground_islands:island:311", call);
+		const answer = Island.send(island, "rydshift:lib:testground_islands:island:229", call);
 		const value = Island.string.decode(answer);
 		Island.finish(answer);
 		return value;
@@ -105,7 +105,7 @@ export function fmt(self: Cell, formatter: Formatter): Result<undefined, FmtErro
 	const call = Island.begin();
 	Island.handle.encode(call, self);
 	Island.formatter.encode(call, formatter);
-	const answer = Island.sendChanging(island, "rydshift:lib:testground_islands:island:316", call, (changed) => {
+	const answer = Island.sendChanging(island, "rydshift:lib:testground_islands:island:234", call, (changed) => {
 		Island.formatted(formatter, Island.text.decode(changed));
 	});
 	const value = Island.result(Island.unit, Island.fmtError).decode(answer);
@@ -116,7 +116,7 @@ export function fmt2(self: Cell, formatter: Formatter): Result<undefined, FmtErr
 	const call = Island.begin();
 	Island.handle.encode(call, self);
 	Island.formatter.encode(call, formatter);
-	const answer = Island.sendChanging(island, "rydshift:lib:testground_islands:island:318", call, (changed) => {
+	const answer = Island.sendChanging(island, "rydshift:lib:testground_islands:island:236", call, (changed) => {
 		Island.formatted(formatter, Island.text.decode(changed));
 	});
 	const value = Island.result(Island.unit, Island.fmtError).decode(answer);
@@ -303,7 +303,7 @@ export const Text = {
 	of: function(text: string): Text {
 		const call = Island.begin();
 		Island.text.encode(call, text);
-		const answer = Island.send(island, "rydshift:lib:testground_islands:island:333", call);
+		const answer = Island.send(island, "rydshift:lib:testground_islands:island:251", call);
 		const value = Island.handle.decode(answer);
 		Island.finish(answer);
 		return value;
@@ -311,7 +311,7 @@ export const Text = {
 	text: function(self: Text): string {
 		const call = Island.begin();
 		Island.handle.encode(call, self);
-		const answer = Island.send(island, "rydshift:lib:testground_islands:island:334", call);
+		const answer = Island.send(island, "rydshift:lib:testground_islands:island:252", call);
 		const value = Island.string.decode(answer);
 		Island.finish(answer);
 		return value;
@@ -320,7 +320,7 @@ export const Text = {
 export function clone(self: Text): Text {
 	const call = Island.begin();
 	Island.handle.encode(call, self);
-	const answer = Island.send(island, "rydshift:lib:testground_islands:island:328", call);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:246", call);
 	const value = Island.handle.decode(answer);
 	Island.finish(answer);
 	return value;
@@ -329,7 +329,7 @@ export function eq(self: Text, other: Text): boolean {
 	const call = Island.begin();
 	Island.handle.encode(call, self);
 	Island.handle.encode(call, other);
-	const answer = Island.send(island, "rydshift:lib:testground_islands:island:331", call);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:249", call);
 	const value = Island.bool.decode(answer);
 	Island.finish(answer);
 	return value;
@@ -339,7 +339,7 @@ export const Bits = {
 	of: function(float: number): Bits {
 		const call = Island.begin();
 		Island.f32.encode(call, float);
-		const answer = Island.send(island, "rydshift:lib:testground_islands:island:337", call);
+		const answer = Island.send(island, "rydshift:lib:testground_islands:island:255", call);
 		const value = Island.handle.decode(answer);
 		Island.finish(answer);
 		return value;
@@ -347,7 +347,7 @@ export const Bits = {
 	integer: function(self: Bits): number {
 		const call = Island.begin();
 		Island.handle.encode(call, self);
-		const answer = Island.send(island, "rydshift:lib:testground_islands:island:338", call);
+		const answer = Island.send(island, "rydshift:lib:testground_islands:island:256", call);
 		const value = Island.u32.decode(answer);
 		Island.finish(answer);
 		return value;
@@ -1195,7 +1195,7 @@ const Counter = {
 	startingAt: function(count: number): Counter {
 		const call = Island.begin();
 		Island.u32.encode(call, count);
-		const answer = Island.send(island, "rydshift:lib:testground_islands:island:347", call);
+		const answer = Island.send(island, "rydshift:lib:testground_islands:island:265", call);
 		const value = Island.of<Counter>({
 			encode: (writer, value2) => {
 				Island.u32.encode(writer, value2.count);
@@ -1236,7 +1236,7 @@ const Counter = {
 				};
 			}
 		}).encode(call, self);
-		const answer = Island.send(island, "rydshift:lib:testground_islands:island:349", call);
+		const answer = Island.send(island, "rydshift:lib:testground_islands:island:267", call);
 		const value2 = Island.u32.decode(answer);
 		Island.finish(answer);
 		return value2;
@@ -1256,7 +1256,7 @@ const Counter = {
 			}
 		}).encode(call, self);
 		Island.u32.encode(call, times);
-		const answer = Island.send(island, "rydshift:lib:testground_islands:island:350", call);
+		const answer = Island.send(island, "rydshift:lib:testground_islands:island:268", call);
 		const value2 = Island.of<Counter>({
 			encode: (writer2, value3) => {
 				Island.u32.encode(writer2, value3.count);
@@ -1298,7 +1298,7 @@ const Counter = {
 				};
 			}
 		}).encode(call, other);
-		const answer = Island.send(island, "rydshift:lib:testground_islands:island:351", call);
+		const answer = Island.send(island, "rydshift:lib:testground_islands:island:269", call);
 		const value3 = Island.bool.decode(answer);
 		Island.finish(answer);
 		return value3;
@@ -1318,7 +1318,7 @@ const Counter = {
 			}
 		}).encode(call, self);
 		Island.u32.encode(call, type);
-		const answer = Island.send(island, "rydshift:lib:testground_islands:island:352", call);
+		const answer = Island.send(island, "rydshift:lib:testground_islands:island:270", call);
 		const value2 = Island.bool.decode(answer);
 		Island.finish(answer);
 		return value2;
@@ -1425,7 +1425,7 @@ export function area(self: Square): number {
 			return { 0: Island.f64.decode(reader) };
 		}
 	}).encode(call, self);
-	const answer = Island.send(island, "rydshift:lib:testground_islands:island:362", call);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:280", call);
 	const value2 = Island.f64.decode(answer);
 	Island.finish(answer);
 	return value2;
@@ -1434,7 +1434,7 @@ export function name(self: Square): string {
 	return "square";
 }
 export function sides(): number {
-	return Island.u8.lift(Island.call(island, "rydshift:lib:testground_islands:island:364"));
+	return Island.u8.lift(Island.call(island, "rydshift:lib:testground_islands:island:282"));
 }
 export function area2(self: Circle): number {
 	return self.radius * self.radius * 3;
@@ -1449,7 +1449,7 @@ export function name2(self: Circle): string {
 			return { radius: Island.f64.decode(reader) };
 		}
 	}).encode(call, self);
-	const answer = Island.send(island, "rydshift:lib:testground_islands:island:367", call);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:285", call);
 	const value2 = Island.string.decode(answer);
 	Island.finish(answer);
 	return value2;

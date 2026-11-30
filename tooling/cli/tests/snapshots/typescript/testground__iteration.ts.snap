@@ -1,5 +1,5 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
 import { I32, U8, U32, Usize, IntegerCrossing, Bool, Str, RustString, Fmt, Dyn, print, Island, Vec, some, ok, err, proceed, unwrapSome, unwinding, continued, continueUnwinding, Option, Result, Tuple, Range, ref, RefRecord, deref, Rc, RefCell, BorrowRef, BorrowRefMut, Discriminant, BinaryHeap, Iter, IterDebug, Layouts, Location, Cow, Browser } from "@rydshift/mirror";
@@ -266,7 +266,7 @@ function fusedTotal<I>(iterator: I, dictionary1: {
 				{
 					let unwound2 = false;
 					try {
-						s2 = (Island.instanceValue("[crate]:156099:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+						s2 = (Island.instanceValue("[crate]:79855:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
 							return (argument0_2: number): number => {
 								return U32.cast(argument0_2, "u8");
 							};
@@ -305,7 +305,7 @@ function fusedTotal<I>(iterator: I, dictionary1: {
 				{
 					let unwound = false;
 					try {
-						s = (Island.instanceValue("[crate]:156099:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+						s = (Island.instanceValue("[crate]:79855:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
 							return (argument0_: number): number => {
 								return U32.cast(argument0_, "u8");
 							};
@@ -3287,7 +3287,7 @@ export const impl4 = {
 } & {
 	readonly Item_drop?: ((value: number) => void) | undefined;
 }, layout0: SortLayout, drop0?: (value: I) => void): unknown {
-	return [(Island.instanceValue("[crate]:156099:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+	return [(Island.instanceValue("[crate]:79855:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
 		return (argument0_: number): number => {
 			return U32.cast(argument0_, "u8");
 		};
@@ -3338,7 +3338,7 @@ export const impl4 = {
 } & {
 	readonly Item_drop?: ((value: number) => void) | undefined;
 }, layout0: SortLayout, drop0?: (value: I) => void): unknown {
-	return [(Island.instanceValue("[crate]:156099:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+	return [(Island.instanceValue("[crate]:79855:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
 		return (argument0_: number): number => {
 			return U32.cast(argument0_, "u8");
 		};
@@ -3367,7 +3367,7 @@ export const impl4 = {
 	identity: "[identity]",
 	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 });
-Island.registerMaker("values:[crate]:4335", function<I>(iterator: I, dictionary1: {
+Island.registerMaker("values:[crate]:1588", function<I>(iterator: I, dictionary1: {
 	readonly next: (iterator: I, caller0?: Location) => Option<number>;
 	readonly sizeHint?: ((iterator: I, caller0?: Location) => [number | bigint, Option<number | bigint>]) | undefined;
 	readonly count?: ((iterator: I, caller0?: Location) => number | bigint) | undefined;
@@ -3389,7 +3389,7 @@ Island.registerMaker("values:[crate]:4335", function<I>(iterator: I, dictionary1
 } & {
 	readonly Item_drop?: ((value: number) => void) | undefined;
 }, layout0: SortLayout, drop0?: (value: I) => void): unknown {
-	return [(Island.instanceValue("[crate]:156099:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+	return [(Island.instanceValue("[crate]:79855:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
 		return (argument0_: number): number => {
 			return U32.cast(argument0_, "u8");
 		};

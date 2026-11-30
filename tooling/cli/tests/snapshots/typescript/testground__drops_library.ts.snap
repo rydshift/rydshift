@@ -1,5 +1,5 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
 import { I32, U8, Usize, IntegerCrossing, Bool, Str, RustString, Fmt, Closure, print, Island, Vec, Mem, Cmp, some, panicArguments, unwinding, continued, continueUnwinding, Option, Tuple, Range, ref, RefRecord, deref, Rc, Cell, RangeFull, Discriminant, HashMap, HashSet, BTreeMap, BTreeSet, VecDeque, BinaryHeap, Iter, Location } from "@rydshift/mirror";
@@ -960,7 +960,7 @@ function ownedClosures(): undefined {
 														let unwound22 = false;
 														try {
 															s15 = { 0: "max by right" } satisfies Loud;
-															s16 = pointed$[crate]_88214;
+															s16 = pointed$[crate]_41283;
 															live20 = false;
 														} catch (thrown22) {
 															unwound22 = true;
@@ -989,7 +989,7 @@ function ownedClosures(): undefined {
 														let unwound23 = false;
 														try {
 															s17 = { 0: "min by right" } satisfies Loud;
-															s18 = pointed$[crate]_88225;
+															s18 = pointed$[crate]_41294;
 															live21 = false;
 														} catch (thrown23) {
 															unwound23 = true;
@@ -5469,15 +5469,15 @@ export const impl3 = {
 	IntoIter_drop: dropGlue4,
 	intoIter_0: impl1
 };
-const pointed$[crate]_88214: {
+const pointed$[crate]_41283: {
 	"call"(arg0: Loud, arg1: Loud, caller0?: Location, traitCaller?: Location): OrderingType;
 }["call"] = (argument0_: Loud, argument1_: Loud): OrderingType => {
 	return cmp(argument0_, argument1_);
 };
-Island.registerValue("[crate]:88214", pointed$[crate]_88214);
-const pointed$[crate]_88225: {
+Island.registerValue("[crate]:41283", pointed$[crate]_41283);
+const pointed$[crate]_41294: {
 	"call"(arg0: Loud, arg1: Loud, caller0?: Location, traitCaller?: Location): OrderingType;
 }["call"] = (argument0_2: Loud, argument1_2: Loud): OrderingType => {
 	return cmp(argument0_2, argument1_2);
 };
-Island.registerValue("[crate]:88225", pointed$[crate]_88225);
+Island.registerValue("[crate]:41294", pointed$[crate]_41294);

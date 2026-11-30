@@ -1,5 +1,5 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
 import { U8, U32, Usize, IntegerCrossing, Bool, Fmt, print, Island, Vec, Cmp, some, panicArguments, unwinding, Option, ref, RefRecord, deref, Never, Discriminant, Iter, Layouts, Location, Browser } from "@rydshift/mirror";
@@ -365,7 +365,7 @@ function largestBy<I>(items: I, dictionary1: {
 			{
 				let unwound = false;
 				try {
-					s = (Island.instanceValue("[crate]:196290:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+					s = (Island.instanceValue("[crate]:105837:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
 						return (argument0_: number, argument1_: number): OrderingType => {
 							return U32.Ord.cmp(argument0_, argument1_);
 						};
@@ -450,7 +450,7 @@ function smallestBy<I>(items: I, dictionary1: {
 			{
 				let unwound = false;
 				try {
-					s = (Island.instanceValue("[crate]:196300:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+					s = (Island.instanceValue("[crate]:105847:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
 						return (argument0_: number, argument1_: number): OrderingType => {
 							return U32.Ord.cmp(argument0_, argument1_);
 						};
@@ -1350,7 +1350,7 @@ export const impl14 = {
 } & {
 	readonly Item_drop?: ((value: number) => void) | undefined;
 }, layout0: SortLayout, drop0?: (value: I) => void): unknown {
-	return [(Island.instanceValue("[crate]:196290:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+	return [(Island.instanceValue("[crate]:105837:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
 		return (argument0_: number, argument1_: number): OrderingType => {
 			return U32.Ord.cmp(argument0_, argument1_);
 		};
@@ -1372,7 +1372,7 @@ export const impl14 = {
 	identity: "[identity]",
 	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 });
-Island.registerMaker("values:[crate]:5378", function<I>(items: I, dictionary1: {
+Island.registerMaker("values:[crate]:2181", function<I>(items: I, dictionary1: {
 	readonly next: (iterator: I, caller0?: Location) => Option<number>;
 	readonly sizeHint?: ((iterator: I, caller0?: Location) => [number | bigint, Option<number | bigint>]) | undefined;
 	readonly count?: ((iterator: I, caller0?: Location) => number | bigint) | undefined;
@@ -1394,7 +1394,7 @@ Island.registerMaker("values:[crate]:5378", function<I>(items: I, dictionary1: {
 } & {
 	readonly Item_drop?: ((value: number) => void) | undefined;
 }, layout0: SortLayout, drop0?: (value: I) => void): unknown {
-	return [(Island.instanceValue("[crate]:196290:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+	return [(Island.instanceValue("[crate]:105837:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
 		return (argument0_: number, argument1_: number): OrderingType => {
 			return U32.Ord.cmp(argument0_, argument1_);
 		};
@@ -1424,7 +1424,7 @@ Island.registerMaker("values:[crate]:5378", function<I>(items: I, dictionary1: {
 } & {
 	readonly Item_drop?: ((value: number) => void) | undefined;
 }, layout0: SortLayout, drop0?: (value: I) => void): unknown {
-	return [(Island.instanceValue("[crate]:196300:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+	return [(Island.instanceValue("[crate]:105847:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
 		return (argument0_: number, argument1_: number): OrderingType => {
 			return U32.Ord.cmp(argument0_, argument1_);
 		};
@@ -1446,7 +1446,7 @@ Island.registerMaker("values:[crate]:5378", function<I>(items: I, dictionary1: {
 	identity: "[identity]",
 	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 });
-Island.registerMaker("values:[crate]:5379", function<I>(items: I, dictionary1: {
+Island.registerMaker("values:[crate]:2182", function<I>(items: I, dictionary1: {
 	readonly next: (iterator: I, caller0?: Location) => Option<number>;
 	readonly sizeHint?: ((iterator: I, caller0?: Location) => [number | bigint, Option<number | bigint>]) | undefined;
 	readonly count?: ((iterator: I, caller0?: Location) => number | bigint) | undefined;
@@ -1468,7 +1468,7 @@ Island.registerMaker("values:[crate]:5379", function<I>(items: I, dictionary1: {
 } & {
 	readonly Item_drop?: ((value: number) => void) | undefined;
 }, layout0: SortLayout, drop0?: (value: I) => void): unknown {
-	return [(Island.instanceValue("[crate]:196300:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+	return [(Island.instanceValue("[crate]:105847:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
 		return (argument0_: number, argument1_: number): OrderingType => {
 			return U32.Ord.cmp(argument0_, argument1_);
 		};

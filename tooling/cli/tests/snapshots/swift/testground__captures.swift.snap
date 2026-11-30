@@ -1,5 +1,5 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import RydshiftMirror
 
@@ -2243,7 +2243,7 @@ extension crate {
                             let called_closure_28: (Swift.UInt64, Swift.UInt64) throws(RydshiftMirror.Panic) -> Swift.UInt64 = { (value_51: Swift.UInt64, rest: Swift.UInt64) throws(RydshiftMirror.Panic) -> Swift.UInt64 in
                                 return try RydshiftMirror.Integer<Swift.UInt64>.add(value_51, rest, at: RydshiftMirror.Location(file: "tooling/testground/src/captures.rs", line: (402 as Swift.UInt32), column: (37 as Swift.UInt32)))
                             }
-                            let args_10: (Swift.UInt64, Swift.UInt64) = (try crate.captures.call_pointer(RydshiftMirror.FnPointer(RydshiftMirror.FnAddresses.address("item SymbolId { krate: CrateKey(1743228593190514389), index: 1538 }", []), called_closure_27), (6 as Swift.UInt64)), try crate.captures.fold_down((5 as Swift.UInt64), RydshiftMirror.Owning(called_closure_28, drop: nil)))
+                            let args_10: (Swift.UInt64, Swift.UInt64) = (try crate.captures.call_pointer(RydshiftMirror.FnPointer(RydshiftMirror.FnAddresses.address("item SymbolId { krate: CrateKey(1743228593190514389), index: 378 }", []), called_closure_27), (6 as Swift.UInt64)), try crate.captures.fold_down((5 as Swift.UInt64), RydshiftMirror.Owning(called_closure_28, drop: nil)))
                             let value_52: Swift.UInt64 = args_10.0
                             let called_closure_29: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_14: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                                 return try RydshiftMirror.Integer<Swift.UInt64>.Display.fmt(value_52, formatter_14)

@@ -1,5 +1,5 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
 import { U8, U32, U64, Usize, IntegerCrossing, Bool, Str, RustString, Fmt, print, Io, BufReader, BufWriter, LineWriter, IntoInnerError, Island, Vec, ok, err, unwinding, Result, Unit, ref, cell, deref, RangeFull, Discriminant, VecDeque, RangeTo, Iter, Location, Cow } from "@rydshift/mirror";
@@ -946,7 +946,7 @@ function reads(): Result<undefined, IoError> {
 	}]);
 	print(v5);
 	let v6!: Arguments;
-	const args11: [Result<number[], IoError>] = [Result.map(BufReader.BufRead(Io.SliceRead, Io.placedReach).fillBuf(buffered), pointed$[crate]_286312)] satisfies [Result<number[], IoError>];
+	const args11: [Result<number[], IoError>] = [Result.map(BufReader.BufRead(Io.SliceRead, Io.placedReach).fillBuf(buffered), pointed$[crate]_164075)] satisfies [Result<number[], IoError>];
 	const args12: Argument[] = [Fmt.arg(args11[0], Result.Debug(Vec.Debug(U8.Debug), Io.Debug).fmt)] satisfies Argument[];
 	v6 = Fmt.compose(["", "\n"], args12, [{
 		arg: 0,
@@ -1470,7 +1470,7 @@ export const impl1 = {
 		return false;
 	}
 };
-const pointed$[crate]_286312: {
+const pointed$[crate]_164075: {
 	"call"(arg0: number[] | SliceMut<number>, caller0?: Location, traitCaller?: Location): number[];
 }["call"] = (argument0_: number[] | SliceMut<number>): number[] => {
 	return Vec.made(Vec.toVec(argument0_, U8.Clone), {
@@ -1483,4 +1483,4 @@ const pointed$[crate]_286312: {
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 };
-Island.registerValue("[crate]:286312", pointed$[crate]_286312);
+Island.registerValue("[crate]:164075", pointed$[crate]_164075);

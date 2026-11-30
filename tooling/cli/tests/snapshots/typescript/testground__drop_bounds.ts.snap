@@ -1,5 +1,5 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
 import { I32, U8, U32, Usize, IntegerCrossing, F64, Char, Str, RustString, Fmt, Destructor, print, LocalKey, Island, Vec, Mem, some, unwrapSome, panicArguments, panicLiteral, unwinding, continued, continueUnwinding, Option, Unit, Range, ref, fieldRef, RefRecord, Cell, Never, Discriminant, HashMap, Reverse, Iter, Location } from "@rydshift/mirror";
@@ -1438,7 +1438,7 @@ function bounded(): undefined {
 			}
 		}
 	}
-	const guards: Guard<number>[] = Iter.collectVec(Iter.map(Range.new<number>(1, 4), pointed$[crate]_86471), dropGlue14, {
+	const guards: Guard<number>[] = Iter.collectVec(Iter.map(Range.new<number>(1, 4), pointed$[crate]_39540), dropGlue14, {
 		size: 4,
 		align: 4,
 		copy: false,
@@ -2208,8 +2208,8 @@ export function impl6(supertrait0: {
 export const impl8 = { describe: (arg0: number) => {
 	return describe(arg0);
 } };
-Island.registerValue("[crate]:2693", LOCAL());
-const pointed$[crate]_86471: {
+Island.registerValue("[crate]:809", LOCAL());
+const pointed$[crate]_39540: {
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): Guard<number>;
 }["call"] = (argument0: number) => {
 	return {
@@ -2217,4 +2217,4 @@ const pointed$[crate]_86471: {
 		[Destructor.RECORDS]: [U32.Display]
 	};
 };
-Island.registerValue("[crate]:86471", pointed$[crate]_86471);
+Island.registerValue("[crate]:39540", pointed$[crate]_39540);

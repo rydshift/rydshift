@@ -1,5 +1,5 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import RydshiftMirror
 
@@ -388,23 +388,23 @@ extension crate {
         public protocol Associated {
             associatedtype Value
 
-            associatedtype _Associated8044_Value
+            associatedtype _Associated3716_Value
 
-            static func _drop_Associated8044_Value(_ param0: _Associated8044_Value) throws(RydshiftMirror.Panic) -> ()
+            static func _drop_Associated3716_Value(_ param0: _Associated3716_Value) throws(RydshiftMirror.Panic) -> ()
 
-            static func value() throws(RydshiftMirror.Panic) -> Self._Associated8044_Value
+            static func value() throws(RydshiftMirror.Panic) -> Self._Associated3716_Value
         }
 
-        public enum Associated__Associated8044_Value_Glue<Witness: Associated>: RydshiftMirror.DropGlue {
-            public typealias Value = Witness._Associated8044_Value
+        public enum Associated__Associated3716_Value_Glue<Witness: Associated>: RydshiftMirror.DropGlue {
+            public typealias Value = Witness._Associated3716_Value
 
-            public static func drop(_ value: Witness._Associated8044_Value) throws(RydshiftMirror.Panic) -> () {
-                try Witness._drop_Associated8044_Value(value)
+            public static func drop(_ value: Witness._Associated3716_Value) throws(RydshiftMirror.Panic) -> () {
+                try Witness._drop_Associated3716_Value(value)
             }
         }
 
-        public protocol Object_Associated<_Associated8044_Value>: RydshiftMirror.DynamicLayout {
-            associatedtype _Associated8044_Value
+        public protocol Object_Associated<_Associated3716_Value>: RydshiftMirror.DynamicLayout {
+            associatedtype _Associated3716_Value
 
             func drop() throws(RydshiftMirror.Panic) -> ()
 
@@ -425,7 +425,7 @@ extension crate {
                     self.glue = glue
                 }
 
-                public typealias _Associated8044_Value = ObjectImplWitness._Associated8044_Value
+                public typealias _Associated3716_Value = ObjectImplWitness._Associated3716_Value
 
                 public func drop() throws(RydshiftMirror.Panic) -> () {
                     try self.glue()
@@ -449,7 +449,7 @@ extension crate {
                     self.glue = glue
                 }
 
-                public typealias _Associated8044_Value = ObjectImplWitness._Associated8044_Value
+                public typealias _Associated3716_Value = ObjectImplWitness._Associated3716_Value
 
                 public func drop() throws(RydshiftMirror.Panic) -> () {
                     try self.glue()
@@ -473,7 +473,7 @@ extension crate {
                     self.glue = glue
                 }
 
-                public typealias _Associated8044_Value = ObjectImplWitness._Associated8044_Value
+                public typealias _Associated3716_Value = ObjectImplWitness._Associated3716_Value
 
                 public func drop() throws(RydshiftMirror.Panic) -> () {
                     try self.glue()
@@ -487,13 +487,13 @@ extension crate {
             public enum Witness<ObjectAssociated0, ObjectAssociatedDrop0: RydshiftMirror.DropGlue>: crate.trait_values.Associated where ObjectAssociatedDrop0.Value == ObjectAssociated0 {
                 public typealias Value = any crate.trait_values.Object_Associated<ObjectAssociated0>
 
-                public typealias _Associated8044_Value = ObjectAssociated0
+                public typealias _Associated3716_Value = ObjectAssociated0
 
-                public static func _drop_Associated8044_Value(_ param0: _Associated8044_Value) throws(RydshiftMirror.Panic) -> () {
+                public static func _drop_Associated3716_Value(_ param0: _Associated3716_Value) throws(RydshiftMirror.Panic) -> () {
                     try ObjectAssociatedDrop0.drop(param0)
                 }
 
-                public static func value() throws(RydshiftMirror.Panic) -> Self._Associated8044_Value {
+                public static func value() throws(RydshiftMirror.Panic) -> Self._Associated3716_Value {
                     Swift.fatalError("a Self: Sized method called through a trait object's witness")
                 }
             }
@@ -502,9 +502,9 @@ extension crate {
         public enum impl8: crate.trait_values.Associated {
             public typealias Value = ()
 
-            public typealias _Associated8044_Value = Swift.UInt8
+            public typealias _Associated3716_Value = Swift.UInt8
 
-            public static func _drop_Associated8044_Value(_ dropped: Swift.UInt8) throws(RydshiftMirror.Panic) -> () {
+            public static func _drop_Associated3716_Value(_ dropped: Swift.UInt8) throws(RydshiftMirror.Panic) -> () {
             }
 
             public static func value() throws(RydshiftMirror.Panic) -> Swift.UInt8 {
@@ -1666,7 +1666,7 @@ extension crate {
                                         try RydshiftMirror.Io.print(value_29)
                                     }
                                     let called_closure_15: (crate.trait_values.Selected<Swift.UInt8>) throws(RydshiftMirror.Panic) -> Swift.UInt8 = crate.trait_values.Selected<Swift.UInt8>.incremented
-                                    let incremented: RydshiftMirror.FnPointer<(crate.trait_values.Selected<Swift.UInt8>) throws(RydshiftMirror.Panic) -> Swift.UInt8> = RydshiftMirror.FnPointer(RydshiftMirror.FnAddresses.address("item SymbolId { krate: CrateKey(1743228593190514389), index: 8094 }", []), called_closure_15)
+                                    let incremented: RydshiftMirror.FnPointer<(crate.trait_values.Selected<Swift.UInt8>) throws(RydshiftMirror.Panic) -> Swift.UInt8> = RydshiftMirror.FnPointer(RydshiftMirror.FnAddresses.address("item SymbolId { krate: CrateKey(1743228593190514389), index: 3766 }", []), called_closure_15)
                                     do {
                                         var value_34: RydshiftMirror.Arguments
                                         let value_36: Swift.UInt8 = try crate.trait_values.Selected<Swift.UInt8>.incremented(crate.trait_values.Selected<Swift.UInt8>((4 as Swift.UInt8)))
@@ -1698,7 +1698,7 @@ extension crate {
                                     }
                                     do {
                                         var value_45: RydshiftMirror.Arguments
-                                        let args_8: (Swift.UInt, Swift.UInt, Swift.UInt, Swift.UInt) = (try crate.trait_values.ConstSelected._output_ConstImpl8098(), crate.trait_values.ConstSelected._OUTPUT_ConstImpl8098, try crate.trait_values.ConstSelected._output_ConstImpl8101(), crate.trait_values.ConstSelected._OUTPUT_ConstImpl8101)
+                                        let args_8: (Swift.UInt, Swift.UInt, Swift.UInt, Swift.UInt) = (try crate.trait_values.ConstSelected._output_ConstImpl3770(), crate.trait_values.ConstSelected._OUTPUT_ConstImpl3770, try crate.trait_values.ConstSelected._output_ConstImpl3773(), crate.trait_values.ConstSelected._OUTPUT_ConstImpl3773)
                                         let value_46: Swift.UInt = args_8.0
                                         let called_closure_20: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_19: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                                             return try RydshiftMirror.Integer<Swift.UInt>.Display.fmt(value_46, formatter_19)
@@ -2190,21 +2190,21 @@ extension crate.trait_values.Selected where T == Swift.UInt16 {
 }
 
 extension crate.trait_values.ConstSelected {
-    public static func _output_ConstImpl8098() throws(RydshiftMirror.Panic) -> Swift.UInt {
-        return crate.trait_values.ConstSelected._OUTPUT_ConstImpl8098
+    public static func _output_ConstImpl3770() throws(RydshiftMirror.Panic) -> Swift.UInt {
+        return crate.trait_values.ConstSelected._OUTPUT_ConstImpl3770
     }
 
-    nonisolated(unsafe) public static var _OUTPUT_ConstImpl8098: Swift.UInt = RydshiftMirror.Panics.evaluated({ () throws(RydshiftMirror.Panic) -> Swift.UInt in
+    nonisolated(unsafe) public static var _OUTPUT_ConstImpl3770: Swift.UInt = RydshiftMirror.Panics.evaluated({ () throws(RydshiftMirror.Panic) -> Swift.UInt in
         return (10 as Swift.UInt)
     })
 }
 
 extension crate.trait_values.ConstSelected {
-    public static func _output_ConstImpl8101() throws(RydshiftMirror.Panic) -> Swift.UInt {
-        return crate.trait_values.ConstSelected._OUTPUT_ConstImpl8101
+    public static func _output_ConstImpl3773() throws(RydshiftMirror.Panic) -> Swift.UInt {
+        return crate.trait_values.ConstSelected._OUTPUT_ConstImpl3773
     }
 
-    nonisolated(unsafe) public static var _OUTPUT_ConstImpl8101: Swift.UInt = RydshiftMirror.Panics.evaluated({ () throws(RydshiftMirror.Panic) -> Swift.UInt in
+    nonisolated(unsafe) public static var _OUTPUT_ConstImpl3773: Swift.UInt = RydshiftMirror.Panics.evaluated({ () throws(RydshiftMirror.Panic) -> Swift.UInt in
         return (20 as Swift.UInt)
     })
 }

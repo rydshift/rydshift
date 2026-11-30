@@ -1,5 +1,5 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./testground_islands.std-locations.ts";
 import { I32, I64, U8, U16, U32, U64, Usize, IntegerCrossing, F32, F64, Bool, Char, Str, Fmt, print, Island, Vec, some, unwinding, Option, Tuple, Range, Discriminant, RangeTo, Location } from "@rydshift/mirror";
@@ -17,7 +17,7 @@ function dropGlue0(value: Holder): void {
 function sum(bytes2: number[] | SliceMut<number>): bigint {
 	const call = Island.begin();
 	Island.vec(Island.u8).encode(call, bytes2);
-	const answer = Island.send(island, "rydshift:lib:testground_islands:island:51", call);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:0", call);
 	const value = Island.u64.decode(answer);
 	Island.finish(answer);
 	return value;
@@ -25,7 +25,7 @@ function sum(bytes2: number[] | SliceMut<number>): bigint {
 function reversed(bytes2: number[]): number[] {
 	const call = Island.begin();
 	Island.ownedVec(Island.u8).encode(call, bytes2);
-	const answer = Island.send(island, "rydshift:lib:testground_islands:island:52", call);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:1", call);
 	const value = Island.ownedVec(Island.u8).decode(answer);
 	Island.finish(answer);
 	return value;
@@ -34,7 +34,7 @@ function filled(length2: number, seed: number): number[] {
 	const call = Island.begin();
 	Island.u32.encode(call, length2);
 	Island.u8.encode(call, seed);
-	const answer = Island.send(island, "rydshift:lib:testground_islands:island:53", call);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:2", call);
 	const value = Island.ownedVec(Island.u8).decode(answer);
 	Island.finish(answer);
 	return value;
@@ -42,7 +42,7 @@ function filled(length2: number, seed: number): number[] {
 function checksum(bytes2: number[] | SliceMut<number>): bigint {
 	const call = Island.begin();
 	Island.vec(Island.u8).encode(call, bytes2);
-	const answer = Island.send(island, "rydshift:lib:testground_islands:island:54", call);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:3", call);
 	const value = Island.u64.decode(answer);
 	Island.finish(answer);
 	return value;
@@ -50,7 +50,7 @@ function checksum(bytes2: number[] | SliceMut<number>): bigint {
 function doubled(numbers: number[] | SliceMut<number>): number[] {
 	const call = Island.begin();
 	Island.vec(Island.u32).encode(call, numbers);
-	const answer = Island.send(island, "rydshift:lib:testground_islands:island:55", call);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:4", call);
 	const value = Island.ownedVec(Island.u32).decode(answer);
 	Island.finish(answer);
 	return value;
@@ -58,7 +58,7 @@ function doubled(numbers: number[] | SliceMut<number>): number[] {
 function reversedNumbers(numbers: number[]): number[] {
 	const call = Island.begin();
 	Island.ownedVec(Island.u32).encode(call, numbers);
-	const answer = Island.send(island, "rydshift:lib:testground_islands:island:56", call);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:5", call);
 	const value = Island.ownedVec(Island.u32).decode(answer);
 	Island.finish(answer);
 	return value;
@@ -66,7 +66,7 @@ function reversedNumbers(numbers: number[]): number[] {
 function widest(numbers: bigint[]): bigint {
 	const call = Island.begin();
 	Island.ownedVec(Island.i64).encode(call, numbers);
-	const answer = Island.send(island, "rydshift:lib:testground_islands:island:57", call);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:6", call);
 	const value = Island.i64.decode(answer);
 	Island.finish(answer);
 	return value;
@@ -74,7 +74,7 @@ function widest(numbers: bigint[]): bigint {
 function spread(values: bigint[] | SliceMut<bigint>): bigint {
 	const call = Island.begin();
 	Island.vec(Island.i64).encode(call, values);
-	const answer = Island.send(island, "rydshift:lib:testground_islands:island:58", call);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:7", call);
 	const value = Island.i64.decode(answer);
 	Island.finish(answer);
 	return value;
@@ -82,7 +82,7 @@ function spread(values: bigint[] | SliceMut<bigint>): bigint {
 function mean(values: number[] | SliceMut<number>): number {
 	const call = Island.begin();
 	Island.vec(Island.f64).encode(call, values);
-	const answer = Island.send(island, "rydshift:lib:testground_islands:island:59", call);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:8", call);
 	const value = Island.f64.decode(answer);
 	Island.finish(answer);
 	return value;
@@ -90,7 +90,7 @@ function mean(values: number[] | SliceMut<number>): number {
 function halves(numbers: number[]): number[] {
 	const call = Island.begin();
 	Island.ownedVec(Island.f64).encode(call, numbers);
-	const answer = Island.send(island, "rydshift:lib:testground_islands:island:60", call);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:9", call);
 	const value = Island.ownedVec(Island.f64).decode(answer);
 	Island.finish(answer);
 	return value;
@@ -98,7 +98,7 @@ function halves(numbers: number[]): number[] {
 function lengths(words2: string[] | SliceMut<string>): number[] {
 	const call = Island.begin();
 	Island.vec(Island.string).encode(call, words2);
-	const answer = Island.send(island, "rydshift:lib:testground_islands:island:61", call);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:10", call);
 	const value = Island.ownedVec(Island.u32).decode(answer);
 	Island.finish(answer);
 	return value;
@@ -106,7 +106,7 @@ function lengths(words2: string[] | SliceMut<string>): number[] {
 function words(text2: string): string[] {
 	const call = Island.begin();
 	Island.text.encode(call, text2);
-	const answer = Island.send(island, "rydshift:lib:testground_islands:island:62", call);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:11", call);
 	const value = Island.ownedVec(Island.string).decode(answer);
 	Island.finish(answer);
 	return value;
@@ -114,7 +114,7 @@ function words(text2: string): string[] {
 function flattened(rows: number[][]): number[] {
 	const call = Island.begin();
 	Island.ownedVec(Island.ownedVec(Island.u16)).encode(call, rows);
-	const answer = Island.send(island, "rydshift:lib:testground_islands:island:63", call);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:12", call);
 	const value = Island.ownedVec(Island.u16).decode(answer);
 	Island.finish(answer);
 	return value;
@@ -123,7 +123,7 @@ function chunked(numbers: number[] | SliceMut<number>, size: number): number[][]
 	const call = Island.begin();
 	Island.vec(Island.u16).encode(call, numbers);
 	Island.u32.encode(call, size);
-	const answer = Island.send(island, "rydshift:lib:testground_islands:island:64", call);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:13", call);
 	const value = Island.ownedVec(Island.ownedVec(Island.u16)).decode(answer);
 	Island.finish(answer);
 	return value;
@@ -132,7 +132,7 @@ function common(left: number[] | SliceMut<number>, right: number[] | SliceMut<nu
 	const call = Island.begin();
 	Island.vec(Island.u16).encode(call, left);
 	Island.vec(Island.u16).encode(call, right);
-	const answer = Island.send(island, "rydshift:lib:testground_islands:island:65", call);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:14", call);
 	const value = Island.u32.decode(answer);
 	Island.finish(answer);
 	return value;
@@ -140,7 +140,7 @@ function common(left: number[] | SliceMut<number>, right: number[] | SliceMut<nu
 function countTrue(flags: boolean[] | SliceMut<boolean>): number {
 	const call = Island.begin();
 	Island.vec(Island.bool).encode(call, flags);
-	const answer = Island.send(island, "rydshift:lib:testground_islands:island:66", call);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:15", call);
 	const value = Island.u32.decode(answer);
 	Island.finish(answer);
 	return value;
@@ -148,7 +148,7 @@ function countTrue(flags: boolean[] | SliceMut<boolean>): number {
 function letters(text2: string): string[] {
 	const call = Island.begin();
 	Island.text.encode(call, text2);
-	const answer = Island.send(island, "rydshift:lib:testground_islands:island:67", call);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:16", call);
 	const value = Island.ownedVec(Island.char).decode(answer);
 	Island.finish(answer);
 	return value;
@@ -156,7 +156,7 @@ function letters(text2: string): string[] {
 function lastLetter(letters2: string[] | SliceMut<string>): string {
 	const call = Island.begin();
 	Island.vec(Island.char).encode(call, letters2);
-	const answer = Island.send(island, "rydshift:lib:testground_islands:island:68", call);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:17", call);
 	const value = Island.char.decode(answer);
 	Island.finish(answer);
 	return value;
@@ -165,7 +165,7 @@ function ownedBorrow(numbers: number[], text2: string): number {
 	const call = Island.begin();
 	Island.ownedVec(Island.u8).encode(call, numbers);
 	Island.string.encode(call, text2);
-	const answer = Island.send(island, "rydshift:lib:testground_islands:island:69", call);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:18", call);
 	const value = Island.u32.decode(answer);
 	Island.finish(answer);
 	return value;
@@ -173,7 +173,7 @@ function ownedBorrow(numbers: number[], text2: string): number {
 function length(text2: string): number {
 	const call = Island.begin();
 	Island.text.encode(call, text2);
-	const answer = Island.send(island, "rydshift:lib:testground_islands:island:70", call);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:19", call);
 	const value = Island.u32.decode(answer);
 	Island.finish(answer);
 	return value;
@@ -181,7 +181,7 @@ function length(text2: string): number {
 function measured(text2: string): [number, number, number] {
 	const call = Island.begin();
 	Island.text.encode(call, text2);
-	const answer = Island.send(island, "rydshift:lib:testground_islands:island:71", call);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:20", call);
 	const value = Island.of<[number, number, number]>({
 		encode: (writer, value2) => {
 			Island.u32.encode(writer, value2[0]);
@@ -202,7 +202,7 @@ function measured(text2: string): [number, number, number] {
 function shout(text2: string): string {
 	const call = Island.begin();
 	Island.string.encode(call, text2);
-	const answer = Island.send(island, "rydshift:lib:testground_islands:island:72", call);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:21", call);
 	const value = Island.string.decode(answer);
 	Island.finish(answer);
 	return value;
@@ -210,7 +210,7 @@ function shout(text2: string): string {
 function reversedText(text2: string): string {
 	const call = Island.begin();
 	Island.text.encode(call, text2);
-	const answer = Island.send(island, "rydshift:lib:testground_islands:island:73", call);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:22", call);
 	const value = Island.string.decode(answer);
 	Island.finish(answer);
 	return value;
@@ -218,7 +218,7 @@ function reversedText(text2: string): string {
 function firstWord(text2: string): string {
 	const call = Island.begin();
 	Island.text.encode(call, text2);
-	const answer = Island.send(island, "rydshift:lib:testground_islands:island:74", call);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:23", call);
 	const value = Island.text.decode(answer);
 	Island.finish(answer);
 	return value;
@@ -226,7 +226,7 @@ function firstWord(text2: string): string {
 function bytesOf(text2: string): string {
 	const call = Island.begin();
 	Island.text.encode(call, text2);
-	const answer = Island.send(island, "rydshift:lib:testground_islands:island:75", call);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:24", call);
 	const value = Island.string.decode(answer);
 	Island.finish(answer);
 	return value;
@@ -236,7 +236,7 @@ function joined(left: string, separator: string, right: string): string {
 	Island.text.encode(call, left);
 	Island.char.encode(call, separator);
 	Island.string.encode(call, right);
-	const answer = Island.send(island, "rydshift:lib:testground_islands:island:76", call);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:25", call);
 	const value = Island.string.decode(answer);
 	Island.finish(answer);
 	return value;
@@ -245,7 +245,7 @@ function repeated(text2: string, times: number): string {
 	const call = Island.begin();
 	Island.text.encode(call, text2);
 	Island.u32.encode(call, times);
-	const answer = Island.send(island, "rydshift:lib:testground_islands:island:77", call);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:26", call);
 	const value = Island.string.decode(answer);
 	Island.finish(answer);
 	return value;
@@ -254,21 +254,21 @@ function has(text2: string, letter: string): boolean {
 	const call = Island.begin();
 	Island.text.encode(call, text2);
 	Island.char.encode(call, letter);
-	const answer = Island.send(island, "rydshift:lib:testground_islands:island:78", call);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:27", call);
 	const value = Island.bool.decode(answer);
 	Island.finish(answer);
 	return value;
 }
 function greeting(): string {
 	const call = Island.begin();
-	const answer = Island.send(island, "rydshift:lib:testground_islands:island:79", call);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:28", call);
 	const value = Island.string.decode(answer);
 	Island.finish(answer);
 	return value;
 }
 function constant(): string {
 	const call = Island.begin();
-	const answer = Island.send(island, "rydshift:lib:testground_islands:island:80", call);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:29", call);
 	const value = Island.text.decode(answer);
 	Island.finish(answer);
 	return value;
@@ -277,7 +277,7 @@ function longer(left: string, right: string): string {
 	const call = Island.begin();
 	Island.text.encode(call, left);
 	Island.text.encode(call, right);
-	const answer = Island.send(island, "rydshift:lib:testground_islands:island:81", call);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:30", call);
 	const value = Island.text.decode(answer);
 	Island.finish(answer);
 	return value;
@@ -285,7 +285,7 @@ function longer(left: string, right: string): string {
 function splitHalves(text2: string): [string, string] {
 	const call = Island.begin();
 	Island.text.encode(call, text2);
-	const answer = Island.send(island, "rydshift:lib:testground_islands:island:82", call);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:31", call);
 	const value = Island.of<[string, string]>({
 		encode: (writer, value2) => {
 			Island.text.encode(writer, value2[0]);
@@ -301,7 +301,7 @@ function splitHalves(text2: string): [string, string] {
 function firstOf(words2: string[] | SliceMut<string>): Option<string> {
 	const call = Island.begin();
 	Island.vec(Island.string).encode(call, words2);
-	const answer = Island.send(island, "rydshift:lib:testground_islands:island:83", call);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:32", call);
 	const value = Island.option(Island.text).decode(answer);
 	Island.finish(answer);
 	return value;
@@ -319,7 +319,7 @@ function counted(pair: [string, number[] | SliceMut<number>], extra: Option<stri
 	}).encode(call, pair);
 	Island.option(Island.string).encode(call, extra);
 	Island.option(Island.u32).encode(call, count);
-	const answer = Island.send(island, "rydshift:lib:testground_islands:island:84", call);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:33", call);
 	const value2 = Island.of<[number, number, number]>({
 		encode: (writer2, value3) => {
 			Island.u32.encode(writer2, value3[0]);
@@ -340,14 +340,14 @@ function counted(pair: [string, number[] | SliceMut<number>], extra: Option<stri
 function said(text2: string): undefined {
 	const call = Island.begin();
 	Island.text.encode(call, text2);
-	const answer = Island.send(island, "rydshift:lib:testground_islands:island:85", call);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:34", call);
 	Island.finish(answer);
 }
 function labelled(values: number[] | SliceMut<number>, label: string): string {
 	const call = Island.begin();
 	Island.vec(Island.u8).encode(call, values);
 	Island.text.encode(call, label);
-	const answer = Island.send(island, "rydshift:lib:testground_islands:island:86", call);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:35", call);
 	const value = Island.string.decode(answer);
 	Island.finish(answer);
 	return value;
@@ -355,7 +355,7 @@ function labelled(values: number[] | SliceMut<number>, label: string): string {
 function halve(values: number[] | SliceMut<number>): undefined {
 	const call = Island.begin();
 	Island.vec(Island.f32).encode(call, Vec.toVec(values));
-	const answer = Island.sendChanging(island, "rydshift:lib:testground_islands:island:87", call, (changed) => {
+	const answer = Island.sendChanging(island, "rydshift:lib:testground_islands:island:36", call, (changed) => {
 		Vec.copyFromSlice(values, Island.vec(Island.f32).decode(changed));
 	});
 	Island.finish(answer);
@@ -364,7 +364,7 @@ function scale(values: number[] | SliceMut<number>, by: number): undefined {
 	const call = Island.begin();
 	Island.vec(Island.u32).encode(call, Vec.toVec(values));
 	Island.u32.encode(call, by);
-	const answer = Island.sendChanging(island, "rydshift:lib:testground_islands:island:88", call, (changed) => {
+	const answer = Island.sendChanging(island, "rydshift:lib:testground_islands:island:37", call, (changed) => {
 		Vec.copyFromSlice(values, Island.vec(Island.u32).decode(changed));
 	});
 	Island.finish(answer);
@@ -372,7 +372,7 @@ function scale(values: number[] | SliceMut<number>, by: number): undefined {
 function shoutLetters(letters2: string[] | SliceMut<string>): undefined {
 	const call = Island.begin();
 	Island.vec(Island.char).encode(call, Vec.toVec(letters2));
-	const answer = Island.sendChanging(island, "rydshift:lib:testground_islands:island:89", call, (changed) => {
+	const answer = Island.sendChanging(island, "rydshift:lib:testground_islands:island:38", call, (changed) => {
 		Vec.copyFromSlice(letters2, Island.vec(Island.char).decode(changed));
 	});
 	Island.finish(answer);
@@ -380,7 +380,7 @@ function shoutLetters(letters2: string[] | SliceMut<string>): undefined {
 function doubleEach(values: number[] | SliceMut<number>): undefined {
 	const call = Island.begin();
 	Island.vec(Island.u32).encode(call, Vec.toVec(values));
-	const answer = Island.sendChanging(island, "rydshift:lib:testground_islands:island:90", call, (changed) => {
+	const answer = Island.sendChanging(island, "rydshift:lib:testground_islands:island:39", call, (changed) => {
 		Vec.copyFromSlice(values, Island.vec(Island.u32).decode(changed));
 	});
 	Island.finish(answer);

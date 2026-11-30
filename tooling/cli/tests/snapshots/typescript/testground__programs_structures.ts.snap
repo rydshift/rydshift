@@ -1,5 +1,5 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
 import { I32, I64, Isize, U8, Usize, IntegerCrossing, Bool, Char, Str, RustString, Fmt, Formatter, print, Island, Vec, some, ok, err, unwrapSome, panicArguments, panicLiteral, unwinding, continued, continueUnwinding, Option, Result, RangeInclusive, Range, ref, RefRecord, deref, Rc, Weak, RefCell, BorrowRef, BorrowRefMut, Ordering, Discriminant, HashMap, Iter as MirrorIter, Location, RandomState } from "@rydshift/mirror";
@@ -2176,7 +2176,7 @@ function lex(source: string): Result<Token[], ParseError> {
 			if (!matched && true && Char.toU32("0") <= Char.toU32(character) && Char.toU32(character) <= Char.toU32("9")) {
 				matched = true;
 				loop2: while (true) {
-					if (Option.isSomeAnd(Vec.get(characters, IntegerCrossing.narrowHybrid(position)), pointed$[crate]_233151)) {
+					if (Option.isSomeAnd(Vec.get(characters, IntegerCrossing.narrowHybrid(position)), pointed$[crate]_127134)) {
 						position = Usize.add(position, 1, panicSite14);
 					} else {
 						break loop2;
@@ -2711,11 +2711,11 @@ export const impl16 = { source: (value: ParseError) => {
 export const impl17 = { fmt: (arg0: Expr, arg1: Formatter) => {
 	return fmt4(arg0, arg1);
 } };
-Island.registerValue("[crate]:6702", Parser.term);
-Island.registerValue("[crate]:6703", Parser.unary);
-const pointed$[crate]_233151: {
+Island.registerValue("[crate]:2895", Parser.term);
+Island.registerValue("[crate]:2896", Parser.unary);
+const pointed$[crate]_127134: {
 	"call"(arg0: string, caller0?: Location, traitCaller?: Location): boolean;
 }["call"] = (argument0_: string): boolean => {
 	return Char.isAsciiDigit(argument0_);
 };
-Island.registerValue("[crate]:233151", pointed$[crate]_233151);
+Island.registerValue("[crate]:127134", pointed$[crate]_127134);

@@ -1,5 +1,5 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import RydshiftMirror
 import RydshiftIsland_testground_islands
@@ -9,7 +9,7 @@ extension crate {
         public static func checksum(_ bytes: Swift.ArraySlice<Swift.UInt8>) throws(RydshiftMirror.Panic) -> Swift.UInt32 {
             let called_closure_0: () -> Swift.UInt32 = { () -> Swift.UInt32 in
                 let called_closure_0: (Swift.Optional<Swift.UnsafePointer<Swift.UInt8>>, Swift.UInt) -> Swift.UInt32 = { (start: Swift.Optional<Swift.UnsafePointer<Swift.UInt8>>, length: Swift.UInt) -> Swift.UInt32 in
-                    return rydshift_lib_testground_islands_island_267(start, length)
+                    return rydshift_lib_testground_islands_island_207(start, length)
                 }
                 return RydshiftMirror.Island.lendSlice(bytes, called_closure_0)
             }
@@ -122,7 +122,7 @@ extension crate.forced_aside.Accumulator {
             this = try crate.forced_aside.Accumulator._islandCodec().decode(&changed)
         }
         let called_closure_0: () -> () = { () -> () in
-            rydshift_lib_testground_islands_island_271()
+            rydshift_lib_testground_islands_island_211()
         }
         var reader = try RydshiftMirror.Island.sendChanging(RydshiftMirror.IslandEntries(key: "lib:testground_islands", outcome: rydshift_lib_testground_islands_outcome, message: rydshift_lib_testground_islands_message, messageLength: rydshift_lib_testground_islands_message_length, locationFile: rydshift_lib_testground_islands_location_file, locationFileLength: rydshift_lib_testground_islands_location_file_length, locationLine: rydshift_lib_testground_islands_location_line, locationColumn: rydshift_lib_testground_islands_location_column, input: rydshift_lib_testground_islands_input, output: rydshift_lib_testground_islands_output, outputLength: rydshift_lib_testground_islands_output_length, writeOut: rydshift_lib_testground_islands_write_out, flushOut: rydshift_lib_testground_islands_flush_out, nameThread: rydshift_lib_testground_islands_name_thread), writer, called_closure_0, receive)
         let value_1: Swift.UInt64 = try RydshiftMirror.IslandCodecs.u64.decode(&reader)

@@ -1,5 +1,5 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
 import { I8, I32, I64, I128, U8, U32, U64, Usize, IntegerCrossing, Bool, Char, Str, RustString, Fmt, print, Island, Vec, Cmp, panicLiteral, unwinding, continued, continueUnwinding, Option, Tuple, RangeInclusive, Range, RangeFrom, ref, RefRecord, RangeFull, Discriminant, HashMap, BTreeMap, BTreeSet, VecDeque, RangeTo, RangeToInclusive, Iter, Location, Bound, RandomState } from "@rydshift/mirror";
@@ -785,7 +785,7 @@ function valuesAndFields(): undefined {
 		debugHex: null
 	}]);
 	print(v8);
-	const wide: bigint = Iter.sum(Iter.map(RangeInclusive.new<number>(I32.sub(2147483647, 2, panicSite3), 2147483647, I32), pointed$[crate]_238113), I64);
+	const wide: bigint = Iter.sum(Iter.map(RangeInclusive.new<number>(I32.sub(2147483647, 2, panicSite3), 2147483647, I32), pointed$[crate]_130242), I64);
 	let v9!: Arguments;
 	const args17: [bigint[], bigint[], bigint] = [
 		Iter.collectVec(RangeInclusive.new<bigint>(U64.sub(18446744073709551615n, 1n, panicSite4), 18446744073709551615n, U64), void 0, {
@@ -3181,9 +3181,9 @@ export const impl9 = {
 		return endBound3(arg0);
 	}
 };
-const pointed$[crate]_238113: {
+const pointed$[crate]_130242: {
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): bigint;
 }["call"] = (argument0_: number): bigint => {
 	return I64.cast(argument0_, "i32");
 };
-Island.registerValue("[crate]:238113", pointed$[crate]_238113);
+Island.registerValue("[crate]:130242", pointed$[crate]_130242);

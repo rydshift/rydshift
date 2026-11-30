@@ -1,5 +1,5 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
 import { U8, Usize, IntegerCrossing, Bool, Char, Str, RustString, Fmt, Dyn, print, Island, Vec, ok, err, panicLiteral, unwinding, Option, Result, Tuple, RangeFrom, RefRecord, Rc, Utf8Error, Ordering, RangeFull, Discriminant, Iter, IterDebug, Location, Cow, Hasher, DefaultHasher, CStr, NulError, FromVecWithNulError, IntoStringError, FromBytesWithNulError, FromBytesUntilNulError } from "@rydshift/mirror";
@@ -1251,7 +1251,7 @@ function madeOfText(): undefined {
 		debugHex: null
 	}]);
 	print(v12);
-	const nonZero: number[] = Iter.collectVec(Iter.filterMap(Vec.intoIter<number>([110, 122] satisfies number[], void 0, "positional"), pointed$[crate]_40382), void 0, {
+	const nonZero: number[] = Iter.collectVec(Iter.filterMap(Vec.intoIter<number>([110, 122] satisfies number[], void 0, "positional"), pointed$[crate]_12176), void 0, {
 		size: 1,
 		align: 1,
 		niche: {
@@ -4442,7 +4442,7 @@ function indexedAndStepped(): undefined {
 		97,
 		112,
 		0
-	])), pointed$[crate]_43304));
+	])), pointed$[crate]_15098));
 	let v12!: Arguments;
 	const args21: [RustString, RustString] = [stepped<CStrBytes>(CStr.bytes(CStr.literal([
 		115,
@@ -4633,17 +4633,17 @@ export function panicCaseNotNulTerminated(): undefined {
 	print(v);
 	return;
 }
-const pointed$[crate]_40382: {
+const pointed$[crate]_12176: {
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): Option<number>;
 }["call"] = (argument0_: number): Option<number> => {
 	return ((value: number): Option<number> => {
 		return value === 0 ? null : value;
 	})(argument0_);
 };
-Island.registerValue("[crate]:40382", pointed$[crate]_40382);
-const pointed$[crate]_43304: {
+Island.registerValue("[crate]:12176", pointed$[crate]_12176);
+const pointed$[crate]_15098: {
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): string;
 }["call"] = (argument0_: number): string => {
 	return Char.fromU8(argument0_);
 };
-Island.registerValue("[crate]:43304", pointed$[crate]_43304);
+Island.registerValue("[crate]:15098", pointed$[crate]_15098);

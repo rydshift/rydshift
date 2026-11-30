@@ -1,5 +1,5 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "../testground.std-locations.ts";
 import { I32, Isize, U8, U32, U64, U128, Usize, IntegerCrossing, F64, Bool, Str, RustString, Fmt, Formatter, Dyn, print, Island, Vec, Cmp, some, panicLiteral, unwinding, Tuple, RangeFrom, deref, Duration, Ordering, Discriminant, Location } from "@rydshift/mirror";
@@ -631,7 +631,7 @@ export function partialCmp3(self: Priority, other: Priority): Option<OrderingTyp
 function makeAdder(amount: number): {
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
 }["call"] {
-	return closureOf$[crate]_118318(amount);
+	return closureOf$[crate]_52446(amount);
 }
 export function moreBasics(): undefined {
 	let v!: Arguments;
@@ -1783,19 +1783,19 @@ export const impl35 = { partialCmp: (arg0: Priority, arg1: Priority, _at?: Locat
 export const impl32 = { cmp: (arg0: Priority, arg1: Priority) => {
 	return cmp2(arg0, arg1);
 } };
-const closureOf$[crate]_118318 = (amount2: number): {
+const closureOf$[crate]_52446 = (amount2: number): {
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
 }["call"] => {
 	const amount3: number = amount2;
-	return Island.closureMade("[crate]:118318", [amount2], (value2: number): number => {
+	return Island.closureMade("[crate]:52446", [amount2], (value2: number): number => {
 		return I32.add(value2, amount3, panicSite12);
 	});
 };
-Island.registerClosure("[crate]:118318", Island.of<[number]>({
+Island.registerClosure("[crate]:52446", Island.of<[number]>({
 	encode: (writer, value3) => {
 		Island.i32.encode(writer, value3[0]);
 	},
 	decode: (reader) => {
 		return [Island.i32.decode(reader)];
 	}
-}), closureOf$[crate]_118318);
+}), closureOf$[crate]_52446);

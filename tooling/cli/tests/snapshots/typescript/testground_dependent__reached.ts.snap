@@ -1,5 +1,5 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./testground_dependent.std-locations.ts";
 import { I32, U8, U32, U64, Usize, IntegerCrossing, F64, Bool, Char, Str, Fmt, Dyn, Closure, format, print, Island, Vec, Cmp, some, unwrapSome, panicArguments, panicLiteral, unwinding, continued, continueUnwinding, Option, Tuple, Range, RangeFrom, ref, RefRecord, deref, Never, TypeId, Discriminant, BTreeSet, Iter, Layouts, Location, Future } from "@rydshift/mirror";
@@ -1703,7 +1703,7 @@ function forms(): undefined {
 		}),
 		Iter.sum(Iter.map(Iter.fromRecordHybrid({ 0: 4 } satisfies Countdown, { next: (iterator: Countdown) => {
 			return next2(iterator);
-		} }), pointed$[crate]_1117), U32),
+		} }), pointed$[crate]_1004), U32),
 		Iter.last(Iter.fromRecordHybrid({ 0: 2 } satisfies Countdown, { next: (iterator: Countdown) => {
 			return next2(iterator);
 		} }), void 0, panicSite2)
@@ -2706,7 +2706,7 @@ function layouts(): undefined {
 							"fig",
 							"pear",
 							"apple"
-						] satisfies string[], pointed$[crate]_1580), Str.Ord, Str.PartialOrd, {
+						] satisfies string[], pointed$[crate]_1467), Str.Ord, Str.PartialOrd, {
 							...Str.PartialEq,
 							isEq: true
 						}, Str.Clone, Str.Debug, {
@@ -3016,15 +3016,15 @@ export const impl8 = { cmp: (arg0: Shown, arg1: Shown) => {
 export const impl9 = { untrackedName: (arg0: Tracked, caller0?: Location) => {
 	return untrackedName(arg0, caller0 ?? panicSite6);
 } };
-const pointed$[crate]_1117: {
+const pointed$[crate]_1004: {
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
 }["call"] = (argument0_: number): number => {
 	return U32.cast(argument0_, "u8");
 };
-Island.registerValue("[crate]:1117", pointed$[crate]_1117);
-const pointed$[crate]_1580: {
+Island.registerValue("[crate]:1004", pointed$[crate]_1004);
+const pointed$[crate]_1467: {
 	"call"(arg0: string, caller0?: Location, traitCaller?: Location): string;
 }["call"] = (argument0_: string): string => {
 	return argument0_;
 };
-Island.registerValue("[crate]:1580", pointed$[crate]_1580);
+Island.registerValue("[crate]:1467", pointed$[crate]_1467);

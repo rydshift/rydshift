@@ -1,5 +1,5 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
 import { I8, I16, I32, I64, I128, Isize, U8, U16, U32, U64, U128, Usize, IntegerCrossing, F32, F64, Bool, Char, RustString, Fmt, print, Island, Vec, Mem, unwinding, Option, Result, Tuple, ParseIntError, ParseFloatError, Discriminant, Iter, Location } from "@rydshift/mirror";
@@ -13831,7 +13831,7 @@ function values(): undefined {
 	}]);
 	print(v);
 	let v2!: Arguments;
-	const args3: [[boolean, boolean, boolean]] = [genericAddress<number>(pointed$[crate]_145079)] satisfies [[boolean, boolean, boolean]];
+	const args3: [[boolean, boolean, boolean]] = [genericAddress<number>(pointed$[crate]_69262)] satisfies [[boolean, boolean, boolean]];
 	const args4: Argument[] = [Fmt.arg(args3[0], Tuple.Debug<[boolean, boolean, boolean]>([
 		Bool.Debug,
 		Bool.Debug,
@@ -14815,10 +14815,10 @@ export function panicCaseU8Sum(): undefined {
 	print(v);
 	return;
 }
-Island.registerValue("[crate]:4061", pointedValue);
-const pointed$[crate]_145079: {
+Island.registerValue("[crate]:1325", pointedValue);
+const pointed$[crate]_69262: {
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
 }["call"] = (argument0: number): number => {
 	return kept<number>(argument0);
 };
-Island.registerValue("[crate]:145079", pointed$[crate]_145079);
+Island.registerValue("[crate]:69262", pointed$[crate]_69262);

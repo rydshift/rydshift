@@ -1,5 +1,5 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import RydshiftMirror
 
@@ -2961,7 +2961,7 @@ extension crate.programs_structures.Parser {
         let closure: (RydshiftMirror.MutRef<crate.programs_structures.Parser>) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustResult<crate.programs_structures.Expr, crate.programs_structures.ParseError> = { (argument: RydshiftMirror.MutRef<crate.programs_structures.Parser>) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustResult<crate.programs_structures.Expr, crate.programs_structures.ParseError> in
             return try crate.programs_structures.Parser.term(&argument.value)
         }
-        return try crate.programs_structures.Parser.binary(&this, value, RydshiftMirror.FnPointer(RydshiftMirror.FnAddresses.address("item SymbolId { krate: CrateKey(1743228593190514389), index: 6702 }", []), closure))
+        return try crate.programs_structures.Parser.binary(&this, value, RydshiftMirror.FnPointer(RydshiftMirror.FnAddresses.address("item SymbolId { krate: CrateKey(1743228593190514389), index: 2895 }", []), closure))
     }
 
     public static func term(_ this: inout crate.programs_structures.Parser) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustResult<crate.programs_structures.Expr, crate.programs_structures.ParseError> {
@@ -2969,7 +2969,7 @@ extension crate.programs_structures.Parser {
         let closure: (RydshiftMirror.MutRef<crate.programs_structures.Parser>) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustResult<crate.programs_structures.Expr, crate.programs_structures.ParseError> = { (argument: RydshiftMirror.MutRef<crate.programs_structures.Parser>) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustResult<crate.programs_structures.Expr, crate.programs_structures.ParseError> in
             return try crate.programs_structures.Parser.unary(&argument.value)
         }
-        return try crate.programs_structures.Parser.binary(&this, value, RydshiftMirror.FnPointer(RydshiftMirror.FnAddresses.address("item SymbolId { krate: CrateKey(1743228593190514389), index: 6703 }", []), closure))
+        return try crate.programs_structures.Parser.binary(&this, value, RydshiftMirror.FnPointer(RydshiftMirror.FnAddresses.address("item SymbolId { krate: CrateKey(1743228593190514389), index: 2896 }", []), closure))
     }
 
     public static func unary(_ this_place: inout crate.programs_structures.Parser) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustResult<crate.programs_structures.Expr, crate.programs_structures.ParseError> {
