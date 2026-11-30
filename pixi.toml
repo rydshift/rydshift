@@ -23,6 +23,7 @@ test = { cmd = "./target/debug/test-runner", depends-on = ["build", "build:kerne
 # with a stopped or failed run, `--pipeline a,b` runs the steps named, `--check` changes nothing.
 verify = "cargo run --quiet -p cli --bin verify --"
 bump = "cargo run --quiet -p cli --bin bump -- $PIXI_PROJECT_ROOT"
+"release:swift" = "cargo run --quiet -p cli --bin release-swift -- $PIXI_PROJECT_ROOT"
 "test:verbose" = { cmd = "./target/debug/test-runner -v", depends-on = ["build", "build:kernels"] }
 "test:mirror" = { cmd = "npm --prefix mirror/typescript test", depends-on = ["build:island-probe", "build:kernels"] }
 "test:mirror-swift" = "swift test --package-path mirror/swift --scratch-path target/swift/mirror"

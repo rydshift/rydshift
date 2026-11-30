@@ -96,15 +96,16 @@ fn root_file(krate: &Crate) -> PathBuf {
     }
 }
 
-/// Where the island of a crate goes, beside its root file: a static library the Swift program
-/// links. A dependency's island functions are in the program's island, and it has none.
 /// The file, at the root of a program's output, that names the runtime package it links where
 /// it is not the one that unwinds: a program that aborts on a panic links `ABORTING_RUNTIME`.
 pub(crate) const RUNTIME_FILE: &str = "runtime.txt";
 
-/// The registry identity of the runtime of a program that aborts on a panic.
-pub(crate) const ABORTING_RUNTIME: &str = "rydshift.mirror-aborting";
+/// The package of the runtime of a program that aborts on a panic, which is named for its
+/// repository.
+pub(crate) const ABORTING_RUNTIME: &str = "mirror-swift-aborting";
 
+/// Where the island of a crate goes, beside its root file: a static library the Swift program
+/// links. A dependency's island functions are in the program's island, and it has none.
 pub(crate) fn island_file(krate: &Crate) -> PathBuf {
     root_file(krate).with_file_name(format!("{}.island.a", krate.name))
 }

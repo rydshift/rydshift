@@ -20,7 +20,10 @@ code the suites keep. `--pipeline a,b` runs the steps named, and `--fail-fast` s
 `pixi run check:publish` packs every crate that is published, which `verify` has built, lists what
 the runtime's npm package holds and checks its JSR package; it takes a clean tree. `pixi run bump
 <version>` writes the one version of all of them (`tooling/cli/src/versions.rs`), which
-`tooling/cli/tests/versions.rs` holds them to.
+`tooling/cli/tests/versions.rs` holds them to. `pixi run release:swift` copies each Swift runtime,
+as the last commit has it, into a checkout of its repository in the `rydshift` organization on
+GitHub, commits and tags it, and pushes it with `--push`: SwiftPM takes a package from the root of a
+repository.
 
 ## The conformance runner
 

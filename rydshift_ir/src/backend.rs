@@ -229,6 +229,9 @@ pub struct BuiltIsland<'built> {
     pub target: &'built IslandTarget,
 }
 
+/// The registry entry of a packaged library, at the root of its package.
+pub const REGISTRY_ENTRY: &str = "registry.toml";
+
 /// A library packaged to publish.
 pub struct Package<'package> {
     /// Its name in the output language's registry.

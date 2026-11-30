@@ -1,7 +1,6 @@
-//! The one version of everything published: where it is written, and what writes it. What a
-//! generated manifest names is the crates' own, which they are built with.
+//! The one version of everything published, and where it is written. What a generated manifest
+//! names is the crates' own, which they are built with.
 
-use std::collections::BTreeMap;
 use std::fmt;
 use std::path::Path;
 use std::str::FromStr;
@@ -39,12 +38,12 @@ impl FromStr for Version {
 }
 
 /// A place the version is written: after the one `before` of `file`, to the next quote.
-struct Place {
-    file: &'static str,
+pub struct Place {
+    pub file: &'static str,
     before: &'static str,
 }
 
-const PLACES: [Place; 6] = [
+pub const PLACES: [Place; 8] = [
     Place {
         file: "Cargo.toml",
         before: "[workspace.package]\nversion = \"",
@@ -69,11 +68,19 @@ const PLACES: [Place; 6] = [
         file: "mirror/typescript/jsr.json",
         before: "\n\t\"version\": \"",
     },
+    Place {
+        file: "mirror/swift/README.md",
+        before: ".git\", from: \"",
+    },
+    Place {
+        file: "mirror/swift-aborting/README.md",
+        before: ".git\", from: \"",
+    },
 ];
 
 impl Place {
     /// `text` around the version written in it here: what is before it, it, and what is after.
-    fn parts<'text>(
+    pub fn parts<'text>(
         &self,
         text: &'text str,
     ) -> Result<(&'text str, &'text str, &'text str), String> {
@@ -90,7 +97,7 @@ impl Place {
     }
 }
 
-fn read(root: &Path, file: &str) -> Result<String, String> {
+pub fn read(root: &Path, file: &str) -> Result<String, String> {
     std::fs::read_to_string(root.join(file)).map_err(|error| format!("cannot read {file}: {error}"))
 }
 
@@ -104,22 +111,4 @@ pub fn written(root: &Path) -> Result<Vec<(&'static str, Version)>, String> {
             Ok((place.file, version.parse()?))
         })
         .collect()
-}
-
-/// Writes `version` in every place, once each has been read and changed.
-pub fn write(root: &Path, version: Version) -> Result<(), String> {
-    let mut files: BTreeMap<&str, String> = BTreeMap::new();
-    for place in &PLACES {
-        let text = match files.remove(place.file) {
-            Some(text) => text,
-            None => read(root, place.file)?,
-        };
-        let (before, _, after) = place.parts(&text)?;
-        files.insert(place.file, format!("{before}{version}{after}"));
-    }
-    for (file, text) in files {
-        std::fs::write(root.join(file), text)
-            .map_err(|error| format!("cannot write {file}: {error}"))?;
-    }
-    Ok(())
 }

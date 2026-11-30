@@ -6,7 +6,7 @@ use std::collections::BTreeSet;
 use std::path::{Path, PathBuf};
 
 use rydshift_ir::Origin;
-use rydshift_ir::backend::{Codegen, Package};
+use rydshift_ir::backend::{Codegen, Package, REGISTRY_ENTRY};
 use rydshift_ir::decisions::Chosen;
 use rydshift_ir::link::{Failure, ItemPath, read_library};
 use rydshift_ir::symbol::CrateKey;
@@ -95,7 +95,7 @@ pub(super) fn finish(packaged: &Packaged<'_>) -> Result<(), String> {
         interface: &packaged.interface,
         generator: packaged.generator,
     })?;
-    write(&packaged.out.join("registry.toml"), &entry)?;
+    write(&packaged.out.join(REGISTRY_ENTRY), &entry)?;
     print!("{entry}");
     Ok(())
 }

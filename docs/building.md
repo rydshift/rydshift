@@ -48,7 +48,7 @@ author's word (the runtime's `indexUnchecked`, `unwrapUnchecked`, `expectUncheck
 (`abortOnPanic`), the runtime's `panic` reports and aborts where it is, and an island is
 compiled with the same strategy (`driver/island/panics.rs`), its support's hook leaving the
 host the panic's message before it traps. Swift output under an abort links the runtime written
-for one (`mirror/swift-aborting`, registry identity `rydshift.mirror-aborting`), which throws no
+for one (`mirror/swift-aborting`, released as `mirror-swift-aborting`), which throws no
 panic, and so throws none itself; its output names that runtime in `runtime.txt`, which the
 conformance runner builds against and a package `rydshift package` writes depends on. What an item is translated with of the decisions a
 narrower scope can set is `rydshift_ir::decisions::Decided`, which `Decisions` keeps for the

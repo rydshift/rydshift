@@ -39,7 +39,7 @@ of each crate it names (`index.rs`); the conformance check compiles each depende
 library, each after those it imports (`conformance/dependencies.rs`).
 
 A library packaged with `rydshift package` is a SwiftPM package (`package.rs`: a `Package.swift` of
-one static library, on the runtime's package by its registry identity, `rydshift.mirror`, and the
+one static library, on the runtime's package by its repository, `rydshift/mirror-swift`, and the
 runtime's platforms), whose module is named for its registry name (`Rydshift_<name>`, `paths.rs`'s
 `package_module`), which code importing a published crate imports, and which the check compiles from
 each `--package` it is handed.

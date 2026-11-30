@@ -1,19 +1,22 @@
 //! A library packaged for SwiftPM: its manifest, and the module code imports it by. It depends
-//! on the runtime's package by its registry identity, `rydshift.mirror`, as a TypeScript one
-//! does on `@rydshift/mirror`, or, translated for a program that aborts on a panic, on the
-//! runtime written for one, `rydshift.mirror-aborting`, which its output names; and on both
+//! on the runtime's package by its repository, `mirror-swift`, as a TypeScript one does on
+//! `@rydshift/mirror`, or, translated for a program that aborts on a panic, on the runtime
+//! written for one, `mirror-swift-aborting`, which its output names; and on both
 //! of its libraries, since a binding imports `RydshiftApple`, which the runtime has only on Apple's
 //! platforms.
 
 use std::path::{Path, PathBuf};
 
-use rydshift_ir::backend::{Described, OutputFile, Package};
+use rydshift_ir::backend::{Described, OutputFile, Package, REGISTRY_ENTRY};
 use rydshift_ir::host::swift::ApplePlatform;
 
 use crate::paths::{ABORTING_RUNTIME, RUNTIME_FILE, package_module};
 
-/// The registry identity of the runtime in which a panic unwinds.
-const RUNTIME: &str = "rydshift.mirror";
+/// The package of the runtime in which a panic unwinds, which is named for its repository.
+const RUNTIME: &str = "mirror-swift";
+
+/// Where the repositories of the runtimes are.
+const REPOSITORIES: &str = "https://github.com/rydshift";
 
 /// The oldest version of the runtime a package of this back end's output runs on: the runtime is
 /// released at the version the back end is.
@@ -31,16 +34,22 @@ pub(crate) fn package(package: &Package<'_>) -> Result<Described, String> {
     } else {
         RUNTIME
     };
-    let sources = package
-        .files
+    let (compiled, kept): (Vec<&PathBuf>, Vec<&PathBuf>) = package.files.iter().partition(|file| {
+        file.extension()
+            .is_some_and(|extension| extension == "swift")
+    });
+    let sources = compiled
         .iter()
-        .filter(|file| {
-            file.extension()
-                .is_some_and(|extension| extension == "swift")
-        })
         .map(|file| format!("        {},", swift_string(&file.to_string_lossy())))
         .collect::<Vec<_>>()
         .join("\n");
+    // SwiftPM warns of a file of the target it is told nothing of.
+    let excluded = kept
+        .iter()
+        .map(|file| swift_string(&file.to_string_lossy()))
+        .chain([swift_string(REGISTRY_ENTRY)])
+        .collect::<Vec<_>>()
+        .join(", ");
     // It stands on the runtime, so it runs where the runtime's oldest platforms do.
     let platforms = [
         ApplePlatform::Macos,
@@ -83,13 +92,14 @@ pub(crate) fn package(package: &Package<'_>) -> Result<Described, String> {
                  .library(name: {module:?}, type: .static, targets: [{module:?}]),\n\
              ],\n\
              dependencies: [\n\
-                 .package(id: \"{runtime}\", from: \"{RUNTIME_VERSION}\"),\n\
+                 .package(url: \"{REPOSITORIES}/{runtime}.git\", from: \"{RUNTIME_VERSION}\"),\n\
              ],\n\
              targets: [\n\
                  .target(\n\
                      name: {module:?},\n\
                      dependencies: runtime,\n\
                      path: \".\",\n\
+                     exclude: [{excluded}],\n\
                      sources: [\n\
          {sources}\n\
                      ]\n\
@@ -133,17 +143,18 @@ mod tests {
     #[test]
     fn a_library_depends_on_the_runtime_its_program_links() {
         let unwinding = manifest(&[PathBuf::from("lib.swift")]);
-        let from =
-            |identity: &str| format!(".package(id: \"{identity}\", from: \"{RUNTIME_VERSION}\")");
-        assert!(unwinding.contains(&from("rydshift.mirror")));
-        assert!(!unwinding.contains("rydshift.mirror-aborting"));
-        let aborting = manifest(&[PathBuf::from("lib.swift"), PathBuf::from("runtime.txt")]);
-        assert!(aborting.contains(&from("rydshift.mirror-aborting")));
-        assert!(
-            aborting.contains(
-                ".product(name: \"RydshiftMirror\", package: \"rydshift.mirror-aborting\")"
+        let from = |package: &str| {
+            format!(
+                ".package(url: \"https://github.com/rydshift/{package}.git\", from: \"{RUNTIME_VERSION}\")"
             )
+        };
+        assert!(unwinding.contains(&from("mirror-swift")));
+        assert!(!unwinding.contains("mirror-swift-aborting"));
+        let aborting = manifest(&[PathBuf::from("lib.swift"), PathBuf::from("runtime.txt")]);
+        assert!(aborting.contains(&from("mirror-swift-aborting")));
+        assert!(
+            aborting
+                .contains(".product(name: \"RydshiftMirror\", package: \"mirror-swift-aborting\")")
         );
-        assert!(!aborting.contains("runtime.txt"));
     }
 }
