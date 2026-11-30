@@ -46,8 +46,9 @@ pub fn parse_side(input: &str) -> Result<u32, String> {
 compiles to TypeScript (excerpt):
 
 ```typescript
+import "./shapes.std-locations.ts";
 import { U32, F64, Str, Fmt, format, ok, err, panicLiteral, Result, RefRecord, Location } from "@rydshift/mirror";
-import type { ResultType, Arguments, Argument, ParseIntErrorType, FormatterType, FmtErrorType } from "@rydshift/mirror";
+import type { ResultType, Arguments, Argument, ParseIntErrorType, FormatterType, FmtErrorType, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("src/shapes.rs", 18, 8);
 export type Shape = {
 	readonly tag: "Circle";
@@ -130,8 +131,8 @@ generic code receives as dictionaries.
 | Output | one ES module per Rust module | one Swift module per crate, a file per Rust module |
 | Runtime | `@rydshift/mirror` (`mirror/typescript/`) | `RydshiftMirror` and `RydshiftApple`, SwiftPM (`mirror/swift/`), and a runtime for programs that abort on a panic (`mirror/swift-aborting/`) |
 | Checked with | TypeScript 7, `strict`, `noUncheckedIndexedAccess`, `exactOptionalPropertyTypes` | `swiftc` 6.4, with a warning a failure |
-| Islands | WebAssembly, `wasm64-wasip1` | native static libraries the program links |
-| Platform | `rydshift::web`, the browser's API from its WebIDL | `rydshift::apple`: Foundation, AppKit, UIKit and SwiftUI on macOS, iOS and Mac Catalyst |
+| Islands | WebAssembly, `wasm64-wasip1`, or `wasm64-wasip1-threads` where one runs threads | native static libraries the program links |
+| Platform | `rydshift::web`, the browser's API from its WebIDL | `rydshift::apple`: Core Graphics, Foundation, AppKit, UIKit and SwiftUI on macOS, iOS and Mac Catalyst |
 
 How each lowers Rust is in [docs/typescript](docs/typescript/README.md) and
 [docs/swift](docs/swift/README.md); their runtimes in the same and
@@ -142,19 +143,20 @@ How each lowers Rust is in [docs/typescript](docs/typescript/README.md) and
 
 | Rust | TypeScript |
 |---|---|
-| `i8`..`i32`, `u8`..`u32`, `isize`, `usize`, `f32`, `f64` | `number`, with Rust's division, shifts, casts and overflow (panic or wrap, following the crate's `overflow-checks`); `f32` rounds through `Math.fround` |
+| `i8`..`i32`, `u8`..`u32`, `f32`, `f64` | `number`, with Rust's division, shifts, casts and overflow (panic or wrap, following the crate's `overflow-checks`); `f32` rounds through `Math.fround` |
+| `isize`, `usize` | `number` while it is a safe integer and `bigint` past that, with the same overflow rules |
 | `i64`, `u64`, `i128`, `u128` | `bigint`, with the same overflow rules |
 | structs, tuples, arrays, `Vec` | objects and arrays; `Copy` values, including the payloads of enums, `Option` and `Result`, are copied where Rust copies them |
 | enums | string literal unions when fieldless, otherwise objects tagged by `tag` |
 | `Option<T>` | `T \| null`, with a `Some` box only where `T` itself may be `null` (`Option<Option<T>>`, `Option<()>`) |
 | `Result<T, E>` | `{ ok: true, value } \| { ok: false, error }` |
 | `&mut` to a number, string or enum | a `Ref` cell; `&mut` to an object is the object |
-| trait impls | records under the type (`Shape.Display`), passed as dictionaries for generic bounds |
+| trait impls | records of their methods (`impl0`), passed as dictionaries for generic bounds |
 | `&dyn Trait`, `Box<dyn Trait>`, `Rc<RefCell<dyn Trait>>` | a fat pointer `{ data, vtable }`, with supertrait dispatch, upcasting and drop glue |
 | `async` blocks and functions | lazy futures polled by the program, like Rust |
 | `Drop`, `Rc`, `RefCell` guards | drop glue that runs where Rust drops: scope end, the end of a temporary's statement, early return, `break` and `?` |
 | `fn main` of a binary crate | an entry module that runs `main` and exits with Rust's status: 101 after a panic, 1 after printing a returned `Err`, or the `ExitCode` it returns |
-| `panic!`, failed `unwrap`, out-of-bounds indexing | a thrown `RustPanic` with Rust's message |
+| `panic!`, failed `unwrap`, out-of-bounds indexing | a thrown `RustPanic` with Rust's message and location, or an abort under `panic = "abort"` |
 | modules | one TypeScript module per Rust module, with relative imports |
 
 ### How Rust maps to Swift
@@ -177,7 +179,9 @@ cargo rydshift install rydshift_typescript   # a back end: rydshift_typescript o
 
 The launcher installs the nightly the driver is built against, with rustup, and the driver itself
 the first time a build needs them. Generated TypeScript imports the runtime from JSR
-(`deno add jsr:@rydshift/mirror`). Rust that calls the browser or Apple's frameworks depends on the
+(`deno add jsr:@rydshift/mirror`), and generated Swift imports it from
+[mirror-swift](https://github.com/rydshift/mirror-swift), or, for a program that aborts on a panic,
+[mirror-swift-aborting](https://github.com/rydshift/mirror-swift-aborting). Rust that calls the browser or Apple's frameworks depends on the
 `rydshift` crate, with a feature per platform.
 
 ```bash
@@ -188,7 +192,7 @@ cargo rydshift build --backend typescript --out out/
 
 To build this repository:
 
-- [pixi](https://pixi.sh). The pixi environment provides rustup, Deno and a C
+- [pixi](https://pixi.sh). The pixi environment provides rustup, Deno, Node and a C
   toolchain.
 - For the Swift back end, Swift 6.4 or later; `.swift-version` pins it for swiftly.
 - `rust-toolchain.toml` pins the nightly and its `rustc-dev` component; rustup
@@ -222,8 +226,8 @@ For TypeScript a library's root module is `out/index.ts`, its module `a::b` is
 when executed (`deno run -A out/bin/my_tool.ts`). For Swift a library's root module
 is `out/lib.swift`, its module `a::b` is `out/a.b.swift` (a Swift module rejects two
 files of one name), and a binary's root module is `out/bin/<name>.swift`. A
-top-level module whose name a root file takes, followed by any underscores, takes
-one more (`index` is `index_.ts`, `lib` is `lib_.swift`). A binary's code calls
+top-level module whose name a root file or directory takes, followed by any
+underscores, takes one more (`index` is `index_.ts`, `lib` is `lib_.swift`). A binary's code calls
 into the library of its package as Rust does, and imports it from the same
 output.
 

@@ -35,6 +35,11 @@ target whose default is to abort, and a build without it succeeds and aborts on 
 
 ## An island function is exactly the function
 
+A generic set-aside function whose only callers are local items stays inside the island with
+those callers. A monomorphic caller becomes the export, so rustc instantiates the generic code
+inside the island and no generic value crosses the boundary. A generic function reachable from
+outside the crate or directly from a module still cannot be an island function.
+
 The outermost set-aside item is reached
 through an export when it is a function of a module or a method of an impl, not generic,
 not `async`, in a module that is source the export can be written into, and takes and
@@ -46,11 +51,6 @@ there are, in a function all of whose values cross as themselves: the export bor
 program's own elements (`shim.rs`), and what it changes is changed in place, also before a
 panic. A WebAssembly island has a memory of its own, so a slice crosses to it as bytes, and so
 does every value of a function that has any other. Otherwise everything crosses as bytes:
-
-A generic set-aside function whose only callers are local items stays inside the island with
-those callers. A monomorphic caller becomes the export, so rustc instantiates the generic code
-inside the island and no generic value crosses the boundary. A generic function reachable from
-outside the crate or directly from a module still cannot be an island function.
 those, 128-bit integers, `String`, `Vec`, arrays, tuples to eight fields, `Option`, `Result`, `Box`, and
 a struct or an enum of the crate that is not generic, has no destructor and is made of
 the same. A parameter may borrow: `&T`, `&str`, `&[T]`, and those under options and
