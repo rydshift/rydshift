@@ -130,7 +130,7 @@ private func cString(_ bytes: [UInt8]) -> Vec<UInt8> { CStrs.literal(bytes + [0]
     #expect(CStrs.fromCow(.Borrowed(short)).capacity == 2)
 }
 
-@Test func theErrorsOfMakingACStringWriteAsRustDoes() throws {
+@Test(.stdLocations) func theErrorsOfMakingACStringWriteAsRustDoes() throws {
     let nul = NulError(position: 1, bytes: Vec(elements: [0x61, 0]))
     #expect(try written { (formatter: Formatter) in NulError.Debug.fmt(nul, formatter) } == "NulError(1, [97, 0])")
     #expect(

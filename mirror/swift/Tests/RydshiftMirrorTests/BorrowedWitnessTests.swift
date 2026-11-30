@@ -25,7 +25,7 @@ import Testing
         #expect(try Rc<ArraySlice<UInt8>>.Default<Slices<UInt8>.Default>.default().value.isEmpty)
     }
 
-    @Test func textExtendsByEachKindOfItem() throws {
+    @Test(.stdLocations) func textExtendsByEachKindOfItem() throws {
         var text = RustString()
         let place = MutRef(get: { text }, set: { (written: RustString) in text = written })
         let characters = Elements<Unicode.Scalar>(["a", "b"], .sequential)
@@ -45,7 +45,7 @@ import Testing
         #expect(Array(text.str.bytes) == Array("abcdefgh".utf8))
     }
 
-    @Test func tupleExtendDistributesEachItem() throws {
+    @Test(.stdLocations) func tupleExtendDistributesEachItem() throws {
         var pair = (Vec<Int32>(), RustString())
         let place = MutRef(get: { pair }, set: { pair = $0 })
         let items = Elements<(Int32, Unicode.Scalar)>([(1, "a"), (2, "b")], .sequential)

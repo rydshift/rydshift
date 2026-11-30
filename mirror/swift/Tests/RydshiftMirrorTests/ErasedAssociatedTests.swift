@@ -201,7 +201,7 @@ private var long: Any { Span(start: 5, length: 1) }
     #expect(place as? Span == Span(start: 2, length: 4))
 }
 
-@Test func anErasedComparisonComparesByTheImpls() throws {
+@Test(.stdLocations) func anErasedComparisonComparesByTheImpls() throws {
     #expect(try ErasedSpanEq.eq(short, Span(start: 2, length: 9), at: testPanicLocation))
     #expect(try ErasedSpanEq.ne(short, long))
     #expect(ErasedSpanEq.isEq)

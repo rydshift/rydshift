@@ -4,7 +4,7 @@ import Testing
 
 /// A `&mut` of an object written back with the object it read, as `clone_from`'s default does
 /// after an override changed the object in place: the place keeps what it holds.
-@Test func anObjectWrittenBackIntoItsOwnPlaceKeepsItsContents() throws {
+@Test(.stdLocations) func anObjectWrittenBackIntoItsOwnPlaceKeepsItsContents() throws {
     let heap = try BinaryHeap<Int32>.from(
         Elements([3, 1, 4], .sequential), Ordered<Int32>.self, VecGrowth(size: 4, align: 4))
     let place = MutRef(get: { heap }, set: { (written: BinaryHeap<Int32>) in _ = heap.replace(with: written) })

@@ -112,7 +112,7 @@ private func erased(_ marks: [Int32]) -> Vec<Any> {
     #expect(marks(target) == [5])
 }
 
-@Test func aRecastingComparisonComparesThroughTheHandedWitness() throws {
+@Test(.stdLocations) func aRecastingComparisonComparesThroughTheHandedWitness() throws {
     typealias Eq = RecastingPartialEq<TilesEq, Erased, Erased>
     #expect(Eq.isEq)
     #expect(Eq.eq(erased([1]), erased([1]), at: testPanicLocation))

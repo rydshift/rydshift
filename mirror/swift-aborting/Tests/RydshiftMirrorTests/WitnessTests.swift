@@ -113,7 +113,7 @@ enum Counted: PartialOrdWitness {
     #expect(try debugged(Optional(7), Option<Int32>.Debug<Integer<Int32>.Debug>.self) == "Some(7)")
 }
 
-@Test func caseMappingsDebugTheirRemainingCharactersAsRustDoes() throws {
+@Test(.stdLocations) func caseMappingsDebugTheirRemainingCharactersAsRustDoes() throws {
     #expect(
         try debugged(Char.toUppercase("ß"), Char.ToUppercaseDebug.self)
             == "ToUppercase(CaseMappingIter(IntoIter(['S', 'S'])))")
