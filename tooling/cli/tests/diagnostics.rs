@@ -21,8 +21,7 @@ const COMPILER: [&str; 7] = [
 
 #[test]
 fn every_diagnostic_is_expected_by_a_program_or_listed() -> Result<(), String> {
-    let tooling = Path::new(env!("CARGO_MANIFEST_DIR"));
-    let root = tooling.join("..");
+    let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
     let mut messages = BTreeSet::new();
     let mut sources = Vec::new();
     for krate in COMPILER {
@@ -43,8 +42,8 @@ fn every_diagnostic_is_expected_by_a_program_or_listed() -> Result<(), String> {
         let source = std::fs::read_to_string(&file).expect("a reject fixture is readable");
         expected.extend(expectations(&source));
     }
-    let listed_text =
-        std::fs::read_to_string(tooling.join(LISTED)).expect("the list of diagnostics is readable");
+    let listed_text = std::fs::read_to_string(Path::new(env!("CARGO_MANIFEST_DIR")).join(LISTED))
+        .expect("the list of diagnostics is readable");
     let listed: BTreeSet<&str> = listed_text
         .lines()
         .filter_map(|line| {

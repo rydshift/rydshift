@@ -48,7 +48,7 @@ fn probed(metadata: &Value) -> BTreeSet<String> {
             .collect()
     };
     let mut found = BTreeSet::new();
-    let mut waiting: VecDeque<String> = dependencies_of("tooling")
+    let mut waiting: VecDeque<String> = dependencies_of("cli")
         .into_iter()
         .filter(|name| name.starts_with("fixtures") || name.starts_with("testground"))
         .collect();
@@ -81,7 +81,7 @@ fn compiled_by_llvm(config: &str) -> BTreeSet<String> {
 
 #[test]
 fn every_crate_the_probe_runs_unwinds() {
-    let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("..");
+    let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
     let output = Command::new(env!("CARGO"))
         .args(["metadata", "--format-version", "1", "--no-deps"])
         .current_dir(&root)

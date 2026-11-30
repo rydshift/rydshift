@@ -93,13 +93,18 @@ fn head_commit(root: &Path) -> Result<String, String> {
     Ok(String::from_utf8_lossy(&output.stdout).trim().to_owned())
 }
 
-/// The workspace root: the parent of the `tooling` crate this is built from.
+/// The workspace root: two directories above the `cli` crate this is built from.
 fn workspace_root() -> Result<PathBuf, String> {
-    let tooling = Path::new(env!("CARGO_MANIFEST_DIR"));
-    tooling
-        .parent()
+    let cli = Path::new(env!("CARGO_MANIFEST_DIR"));
+    cli.ancestors()
+        .nth(2)
         .map(Path::to_path_buf)
-        .ok_or_else(|| format!("{} has no parent", tooling.display()))
+        .ok_or_else(|| {
+            format!(
+                "{} is not two directories below the workspace root",
+                cli.display()
+            )
+        })
 }
 
 fn verify(options: Options) -> Result<bool, String> {

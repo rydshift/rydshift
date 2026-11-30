@@ -21,7 +21,7 @@ rydshift = { cmd = "RYDSHIFT_DRIVER=$PIXI_PROJECT_ROOT/target/debug/rydshift-dri
 test = { cmd = "./target/debug/test-runner", depends-on = ["build", "build:kernels"] }
 # Every check, as named steps whose progress `.verify/<id>.json` keeps: `--resume [id]` goes on
 # with a stopped or failed run, `--pipeline a,b` runs the steps named, `--check` changes nothing.
-verify = "cargo run --quiet -p tooling --bin verify --"
+verify = "cargo run --quiet -p cli --bin verify --"
 "test:verbose" = { cmd = "./target/debug/test-runner -v", depends-on = ["build", "build:kernels"] }
 "test:mirror" = { cmd = "npm --prefix mirror/typescript test", depends-on = ["build:island-probe", "build:kernels"] }
 "test:mirror-swift" = "swift test --package-path mirror/swift --scratch-path target/swift/mirror"
@@ -31,8 +31,8 @@ verify = "cargo run --quiet -p tooling --bin verify --"
 "generate:exp2-table" = "deno run -A tooling/generate-exp2-table.ts"
 "generate:browser" = "deno run -A tooling/browser/generate.ts"
 "generate:apple" = "deno run -A tooling/apple/generate.ts"
-"generate:erased-iterators" = "cargo run --quiet -p tooling --bin erased-iterators -- $PIXI_PROJECT_ROOT"
-"generate:aborting" = "swift run --package-path tooling/aborting --scratch-path target/swift/aborting -c release Aborting $PIXI_PROJECT_ROOT && cargo run --quiet -p tooling --bin aborting-sources -- $PIXI_PROJECT_ROOT"
+"generate:erased-iterators" = "cargo run --quiet -p cli --bin erased-iterators -- $PIXI_PROJECT_ROOT"
+"generate:aborting" = "swift run --package-path tooling/aborting --scratch-path target/swift/aborting -c release Aborting $PIXI_PROJECT_ROOT && cargo run --quiet -p cli --bin aborting-sources -- $PIXI_PROJECT_ROOT"
 # The Apple testground: each app's crate translated and its Xcode project generated, then the app
 # driven through its interface by XCUITest: the AppKit app on the Mac, the UIKit app on the iOS
 # Simulator and Mac Catalyst.
@@ -96,7 +96,7 @@ verify = "cargo run --quiet -p tooling --bin verify --"
 "test:locations" = { cmd = "deno run -A tooling/oracles/std_oracle/check-locations.ts", depends-on = ["build:compiler", "build:location-oracle"] }
 "test:unit" = { cmd = "cargo test --workspace", depends-on = ["build:compiler"] }
 # The generated code of each fixture module the last run passed, against its insta snapshot.
-"test:snapshots" = "cargo test -p tooling --test generated"
+"test:snapshots" = "cargo test -p cli --test generated"
 # The crates published for stable Rust, checked by the stable toolchain. Cargo reads its
 # configuration from the directory it runs in, and the repository's is nightly's, so it runs
 # from cargo's home.

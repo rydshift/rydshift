@@ -1,6 +1,6 @@
 // Copies the pinned toolchain's own `libm` into `tooling/oracles/libm`: the math Rust computes
 // where it brings its own, which the runtimes port and the native reference of parity computes
-// with. `tooling/tests/libm.rs` holds the copy to the toolchain's. usage: deno run -A
+// with. `tooling/cli/tests/libm.rs` holds the copy to the toolchain's. usage: deno run -A
 // tooling/generate-libm.ts
 /** What builds the crate: its manifest, its build script and its source. */
 const COPIED = ["Cargo.toml", "build.rs", "configure.rs", "LICENSE.txt", "src"];

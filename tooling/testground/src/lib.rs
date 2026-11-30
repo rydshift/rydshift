@@ -1,7 +1,7 @@
-//! The parity suite: every behavior the fixture packages check, each written once in the
-//! smallest code that shows it. Each module's first line names the fixture modules it covers
-//! (`//! Covers: fixtures::drop_scopes, fixtures::drop_moves.`), which `tooling/tests/coverage.rs`
-//! holds to every fixture module.
+//! The parity suite: every behavior the fixture packages check, each written once in the smallest
+//! code that shows it. Each module's first line names the fixture modules it covers (`//! Covers:
+//! fixtures::drop_scopes, fixtures::drop_moves.`), which `tooling/cli/tests/coverage.rs` holds to
+//! every fixture module.
 
 #![feature(
     adt_const_params,

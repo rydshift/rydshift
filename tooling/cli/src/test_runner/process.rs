@@ -38,7 +38,7 @@ pub(super) fn workspace_root() -> Result<PathBuf, RunnerError> {
         let path = PathBuf::from(value);
         if !is_root(&path) {
             return Err(RunnerError::Message(format!(
-                "RYDSHIFT_ROOT={} does not contain rydshift/ and tooling/fixtures/",
+                "RYDSHIFT_ROOT={} does not contain rydshift_driver/ and tooling/fixtures/",
                 path.display()
             )));
         }

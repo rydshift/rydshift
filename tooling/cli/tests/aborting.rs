@@ -8,7 +8,7 @@ mod swift_source;
 
 #[test]
 fn the_aborting_runtime_is_written_from_the_runtime_as_it_is() {
-    let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("..");
+    let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
     let recorded = std::fs::read_to_string(root.join(swift_source::RECORD))
         .expect("the aborting runtime records what it was written from");
     let current = swift_source::inputs_hash(&root).expect("the runtime's sources are read");

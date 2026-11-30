@@ -84,7 +84,7 @@ fn provided(body: &str) -> Vec<(String, String)> {
 
 #[test]
 fn the_provided_methods_are_the_toolchains() -> Result<(), String> {
-    let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("..");
+    let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
     let printed = Command::new("rustc")
         .args(["--print", "sysroot"])
         .current_dir(&root)

@@ -15,7 +15,7 @@ const LIBM: &str = "tooling/oracles/libm/";
 
 #[test]
 fn no_source_file_exceeds_the_line_limit() {
-    let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("..");
+    let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
     let listing = Command::new("git")
         .args(["ls-files", "--cached", "--others", "--exclude-standard"])
         .current_dir(&root)

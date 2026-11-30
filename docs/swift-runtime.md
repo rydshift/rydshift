@@ -14,10 +14,10 @@ impl writes included, and hands a requirement that asks a witness of the iterato
 impl's own of `Iterator` or a recasting witness that reads the impl's iterator as the erased one
 (`ErasedRecasts.swift`). Where the bound leaves the items open, the erased witness's are the
 `Any` that holds the impl's, and it opens the impl's witness read at them: `RecastItems`, which
-the same generator writes (`tooling/src/erased_forwards/`), an `Iterator` whose every requirement
-calls the impl's, each item it gives cast to `Any` and each it is handed cast back, a closure and
-an `Owning` called through one of the impl's items, made again as they are, an iterator of the
-runtime's it gives crossed (`CrossedAdapters.swift`: a crossing of a vector's or a slice's
+the same generator writes (`tooling/cli/src/erased_forwards/`), an `Iterator` whose every
+requirement calls the impl's, each item it gives cast to `Any` and each it is handed cast back, a
+closure and an `Owning` called through one of the impl's items, made again as they are, an iterator
+of the runtime's it gives crossed (`CrossedAdapters.swift`: a crossing of a vector's or a slice's
 `Elements` writes each step and each element written through it into the iterator it crosses, so
 an object made of a `&mut` of that iterator, whose place reads a crossing each time, steps the
 caller's), and each witness the requirement is handed
@@ -306,5 +306,5 @@ path in what no longer throws is forced, which only `Future.poll` is, as a poll 
 runtime's but each that observes a panic, by catching one, expecting a throw or an exit, or
 panicking on purpose, itself or through what it names (`pixi run test:mirror-swift-aborting`).
 The sources are checked in; `sources.hash` records the code, comments and blank lines aside,
-they were written from (`tooling/src/swift_source.rs`), and `tooling/tests/aborting.rs` fails
-where it is stale.
+they were written from (`tooling/cli/src/swift_source.rs`), and `tooling/cli/tests/aborting.rs`
+fails where it is stale.

@@ -38,7 +38,7 @@ members = [
 	"rydshift_kotlin",
 	"rydshift_swift",
 	"rydshift_typescript",
-	"tooling",
+	"tooling/cli",
 	"tooling/testground",
 	"tooling/testground/capacity_binary",
 	"tooling/testground/decided",
@@ -53,8 +53,6 @@ members = [
 ]
 resolver = "3"
 exclude = [
-	"tooling/fixtures/dependency_same_version",
-	"tooling/fixtures/dependency_same_version/local",
 	# The toolchain's own libm, copied as it is: its manifest and lints are its own.
 	"tooling/oracles/libm",
 ]

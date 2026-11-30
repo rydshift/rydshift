@@ -135,8 +135,7 @@ impl Step {
             Step::Typescript => passes(suite(root, "typescript", attempt)),
             Step::Swift => passes(suite(root, "swift", attempt)),
             Step::Snapshots => {
-                let mut snapshots =
-                    command("cargo", &["test", "-p", "tooling", "--test", "generated"]);
+                let mut snapshots = command("cargo", &["test", "-p", "cli", "--test", "generated"]);
                 if fixes == Fixes::Apply {
                     snapshots.env("INSTA_UPDATE", "always");
                 }

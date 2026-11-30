@@ -42,7 +42,7 @@ The compiler, a rustc driver and a pipeline of stages. Its binary is
     `RYDSHIFT_PLUGIN_DIR`, else the one listed under the launcher's home), holds its capabilities to the driver's
     `rydshift_ir` and to rustc's targets, or to a target the driver makes of one of rustc's, and hands every session the plugin and what it can
     do (`RYDSHIFT_CAPABILITIES`); a session asks it to generate. The driver is built of no back
-    end, which `tooling/tests/back_ends.rs` holds it to.
+    end, which `tooling/cli/tests/back_ends.rs` holds it to.
   - `src/pipeline.rs`: the stages as types, each consumed to make the next:
     `Analyzed` (rustc's analysis) → `Classified` (what each item needs) → `Selected`
     (what is translated) → `Resolved` (the IR) → `Generated` (files).

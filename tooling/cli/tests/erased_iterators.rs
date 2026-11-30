@@ -10,7 +10,7 @@ mod erased_forwards;
 
 #[test]
 fn the_erased_iterators_forward_the_runtimes_requirements_as_they_are() {
-    let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("..");
+    let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
     let current = erased_forwards::generate(&root).expect("the runtime's protocols are read");
     for (output, current) in erased_forwards::OUTPUTS.iter().zip(current) {
         let written = std::fs::read_to_string(root.join(output))

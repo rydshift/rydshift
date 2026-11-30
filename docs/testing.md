@@ -6,7 +6,7 @@ The conformance runner, the fixtures, the oracles that hold the runtimes to Rust
 
 `pixi run verify` runs every check the repository holds itself to as named steps, in order:
 `fmt`, `build`, `mirror`, `mirror-swift`, `mirror-swift-aborting`, `typescript`, `swift`,
-`snapshots`, `clippy` and `unit` (`tooling/src/verify/`). It formats the code,
+`snapshots`, `clippy` and `unit` (`tooling/cli/src/verify/`). It formats the code,
 writes the aborting runtime from the runtime and accepts the generated code's snapshots;
 `--check` changes nothing and only reports. Each run keeps its progress in `.verify/<id>.json`,
 saved as each step starts and ends, so a run stopped partway, by a failure
@@ -35,11 +35,11 @@ Each run also keeps the generated code of each module and binary of a suite's pl
 matched the native run, in `target/test-runner/<back end>.generated/<package>/`, laid out as the
 build's output is and without what is built beside it, replacing what it covered as the
 failures' record does, so a targeted run leaves the rest as it was. That
-code is held as insta snapshots (`tooling/tests/generated.rs`, `tooling/tests/snapshots/<back
-end>/`, `pixi run test:snapshots` after a run): a change to it that parity cannot see, an extra
-witness, an allocation or a copy, fails as a diff to review with `cargo insta review`, and what
-fails parity has no snapshot taken. Generated names do not depend on which modules a
-build holds, so a targeted run writes the code a full one does.
+code is held as insta snapshots (`tooling/cli/tests/generated.rs`,
+`tooling/cli/tests/snapshots/<back end>/`, `pixi run test:snapshots` after a run): a change to it
+that parity cannot see, an extra witness, an allocation or a copy, fails as a diff to review with
+`cargo insta review`, and what fails parity has no snapshot taken. Generated names do not depend on
+which modules a build holds, so a targeted run writes the code a full one does.
 
 The runner is the conformance runner: it checks every back end in the tree, or those `--backend`
 names, one after another, and knows nothing of an output language. What it must know of one it
@@ -97,10 +97,10 @@ so with `//@ backend: <name>`, in the file or in any source of the package, and 
 end is held to it.
 
 Every `"rydshift: …"` message in the compiler's source is either expected by a reject fixture
-or listed in `tooling/tests/diagnostics.txt`, as `internal` (a step met what an earlier one never
-hands on) or `environment` (the machine, the toolchain or the build's configuration); the gate in
-`tooling/tests/diagnostics.rs` fails on any other, and on a listed one a fixture expects or the
-compiler no longer has. A new diagnostic a program can reach gets a reject fixture.
+or listed in `tooling/cli/tests/diagnostics.txt`, as `internal` (a step met what an earlier one
+never hands on) or `environment` (the machine, the toolchain or the build's configuration); the gate
+in `tooling/cli/tests/diagnostics.rs` fails on any other, and on a listed one a fixture expects or
+the compiler no longer has. A new diagnostic a program can reach gets a reject fixture.
 
 With no modules named, it also builds each package in `tooling/fixtures/crates/` through its manifest and
 requires the files it writes to be exactly those its `layout/<back end>.txt` lists, one path per
@@ -158,8 +158,8 @@ its own. A run that names no suite, module or `--failed` runs these and nothing 
 (`Config::names_suite`); the fixture packages run when `--suite`, a module name or `--failed`
 names them, for a targeted look at one behavior. The first doc line of each source names the
 fixture modules and binaries it covers (`//! Covers: fixtures::drop_scopes, fixtures::bin::binary_unit.`,
-up to the first name ended by a full stop), and `tooling/tests/coverage.rs` holds every module and
-binary of every fixture package to exactly one such line, platform packages apart. A testground
+up to the first name ended by a full stop), and `tooling/cli/tests/coverage.rs` holds every module
+and binary of every fixture package to exactly one such line, platform packages apart. A testground
 module takes no name of a fixture module, as the runner finds modules by name alone.
 
 `testground` holds what needs no settings of its own, with the runner's strategies (the bigint
@@ -223,7 +223,7 @@ binary, which makes the build analyse its library again knowing it. `strings/`
 (`fixtures_strings`) measures text in UTF-16 code units, which are Rust's bytes wherever it is
 ASCII. A package the probe runs is compiled by LLVM
 (`.cargo/config.toml`), since the dev profile's Cranelift emits no unwind tables; the gate in
-`tooling/tests/unwinding.rs` names one that is not.
+`tooling/cli/tests/unwinding.rs` names one that is not.
 `translation/` (`fixtures_translation`) is built
 natively with overflow checks and translated with `integers = "wrapping"`, which a module
 table, a module attribute and item attributes set back to `checked`: an overflow panics on
@@ -260,8 +260,9 @@ the profile says so.
 
 ## `tooling/`
 
-`test-runner`, the conformance runner, `fixture-probe` (runs fixture entries
-natively), `generate-numeric-modules.ts` (writes the
+A directory of the repository's tools, each its own package or script. `cli/` is the crate of
+`test-runner`, the conformance runner, `verify`, `fixture-probe` (runs fixture entries
+natively) and the generators written in Rust; beside it, `generate-numeric-modules.ts` (writes the
 runtime's numeric modules, from the generators in `numeric-modules/`), `measure/` (bundle
 size and speed of generated code against a build of the runtime, bundled with Vite) and
 `browser/`, the generator of the bindings of `rydshift::web` (`pixi run generate:browser`; its

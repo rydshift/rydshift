@@ -52,7 +52,8 @@ runtime is a SwiftPM package tested with Swift Testing, on the Swift `.swift-ver
   (`docs/testing.md`, `docs/panic-locations.md`).
 - `tooling/island_probe/`: a crate with islands written by hand, which the runtimes' island
   hosting is tested against (`docs/islands.md`).
-- `tooling/`: the conformance runner, the fixture probe, the generators and `measure/`
+- `tooling/cli/`: the crate of the conformance runner, `verify`, the fixture probe and the
+  generators written in Rust; beside it in `tooling/`, the generator scripts and `measure/`
   (`docs/testing.md`, `docs/platforms.md`).
 
 ## Building
@@ -110,7 +111,7 @@ A reject fixture in `tooling/fixtures/fail/` names its diagnostics in comments, 
 `//~ ERROR <text>` (this line), `//~^ ERROR <text>` (one line up per `^`), `//~? ERROR <text>`
 (no location), `HELP` for a help note; `//@ backend: <name>` holds only that back end to it.
 Every `"rydshift: …"` message in the compiler is expected by a reject fixture or listed in
-`tooling/tests/diagnostics.txt` as `internal` or `environment`; a new diagnostic a program can
+`tooling/cli/tests/diagnostics.txt` as `internal` or `environment`; a new diagnostic a program can
 reach gets a reject fixture.
 
 The end-to-end check for TypeScript is the web project, `project/web`: the page of

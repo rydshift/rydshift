@@ -315,8 +315,9 @@ mirror/swift-aborting/ the Swift runtime of a program that aborts on a panic
 rydshift_island/     the Rust every island is compiled with
 rydshift/            the platforms for translated Rust: rydshift::web and
                      rydshift::apple, much of them generated
-tooling/             conformance runner, the native fixture probe, and the
-                     generators of the platforms' bindings
+tooling/cli/         the conformance runner, verify, the native fixture probe and
+                     the generators written in Rust
+tooling/             beside it, the generators of the platforms' bindings
 tooling/fixtures/    the fixture packages, each behavior on its own, and fail/ for
                      rejected programs
 tooling/testground/  the parity suite, and projects built as a user's would be: a page

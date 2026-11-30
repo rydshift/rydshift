@@ -79,13 +79,14 @@ fn files(directory: &Path) -> Result<Vec<(String, PathBuf)>, String> {
 #[test]
 fn generated_code_matches_its_snapshots() -> Result<(), String> {
     let root = Path::new(env!("CARGO_MANIFEST_DIR"))
-        .parent()
-        .ok_or("the tooling package has no parent directory")?;
+        .ancestors()
+        .nth(2)
+        .ok_or("the cli package is not two directories below the workspace root")?;
     let sources = rust_source()?;
     let mut changed = Vec::new();
     for back_end in BACK_ENDS {
         let mut settings = insta::Settings::clone_current();
-        settings.set_snapshot_path(root.join("tooling/tests/snapshots").join(back_end));
+        settings.set_snapshot_path(root.join("tooling/cli/tests/snapshots").join(back_end));
         settings.set_prepend_module_to_snapshot(false);
         settings.set_omit_expression(true);
         // rustc's key of a crate and a type's identity hash the build's target among the rest, so

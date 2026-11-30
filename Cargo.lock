@@ -79,6 +79,44 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "4e7648175b45a9a48536d676f68d918270699102aa8dab5496df06904c914600"
 
 [[package]]
+name = "cli"
+version = "0.1.0"
+dependencies = [
+ "fixtures",
+ "fixtures_bigint",
+ "fixtures_capacity",
+ "fixtures_capacity_binary",
+ "fixtures_decided",
+ "fixtures_deferred_supported",
+ "fixtures_dependency_same_version",
+ "fixtures_dependent",
+ "fixtures_edition2021",
+ "fixtures_islands",
+ "fixtures_numbers",
+ "fixtures_strings",
+ "fixtures_threads",
+ "fixtures_translation",
+ "fixtures_wide_atomics",
+ "fixtures_wrapping",
+ "insta",
+ "reference_math",
+ "rydshift_ir",
+ "rydshift_island",
+ "serde",
+ "serde_json",
+ "testground",
+ "testground_capacity_binary",
+ "testground_computed_consts",
+ "testground_decided",
+ "testground_dependent",
+ "testground_file_locks",
+ "testground_islands",
+ "testground_numbers",
+ "testground_wide_atomics",
+ "testground_wrapping",
+]
+
+[[package]]
 name = "compact_str"
 version = "0.10.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -465,9 +503,6 @@ checksum = "65cd87c9a6d60536580b316ad985726104730a5151c99845f2490428ef91240a"
 [[package]]
 name = "libm"
 version = "0.2.16"
-dependencies = [
- "no-panic",
-]
 
 [[package]]
 name = "linux-raw-sys"
@@ -486,17 +521,6 @@ name = "memchr"
 version = "2.8.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "cf8baf1c55e62ffcace7a9f06f4bd9cd3f0c4beb022d3b367256b91b87513d98"
-
-[[package]]
-name = "no-panic"
-version = "0.1.37"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "fc80370b4544f28ffa317e3c3474ee3ecbfe269196c01ae657d9f837a7d944a1"
-dependencies = [
- "proc-macro2",
- "quote",
- "syn 3.0.9",
-]
 
 [[package]]
 name = "nonmax"
@@ -1270,44 +1294,6 @@ name = "toml_writer"
 version = "1.1.3+spec-1.1.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "06bdbd8cfc056b8d2e2e85f29b56a3bdbecb527cef81eb39e3e7b98af4652770"
-
-[[package]]
-name = "tooling"
-version = "0.1.0"
-dependencies = [
- "fixtures",
- "fixtures_bigint",
- "fixtures_capacity",
- "fixtures_capacity_binary",
- "fixtures_decided",
- "fixtures_deferred_supported",
- "fixtures_dependency_same_version",
- "fixtures_dependent",
- "fixtures_edition2021",
- "fixtures_islands",
- "fixtures_numbers",
- "fixtures_strings",
- "fixtures_threads",
- "fixtures_translation",
- "fixtures_wide_atomics",
- "fixtures_wrapping",
- "insta",
- "reference_math",
- "rydshift_ir",
- "rydshift_island",
- "serde",
- "serde_json",
- "testground",
- "testground_capacity_binary",
- "testground_computed_consts",
- "testground_decided",
- "testground_dependent",
- "testground_file_locks",
- "testground_islands",
- "testground_numbers",
- "testground_wide_atomics",
- "testground_wrapping",
-]
 
 [[package]]
 name = "unicode-id-start"

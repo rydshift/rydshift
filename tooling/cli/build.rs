@@ -237,7 +237,7 @@ fn generate_dispatch(workspace_root: &Path, output_path: &Path) -> io::Result<()
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     let manifest_directory = PathBuf::from(env::var("CARGO_MANIFEST_DIR")?);
-    let workspace_root = manifest_directory.join("..");
+    let workspace_root = manifest_directory.join("../..");
     let output_directory = PathBuf::from(env::var("OUT_DIR")?);
     println!("cargo:rerun-if-changed=src/suites.rs");
     generate_dispatch(

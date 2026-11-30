@@ -42,7 +42,7 @@ fn files_of(root: &Path) -> Result<BTreeMap<PathBuf, Vec<u8>>, String> {
 
 #[test]
 fn the_vendored_libm_is_the_toolchains() -> Result<(), String> {
-    let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("..");
+    let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
     let printed = Command::new("rustc")
         .args(["--print", "sysroot"])
         .current_dir(&root)

@@ -14,7 +14,7 @@ const BACK_ENDS: [&str; 4] = [
 
 #[test]
 fn the_driver_is_built_of_no_back_end() -> Result<(), String> {
-    let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("..");
+    let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
     let cargo = std::env::var_os("CARGO").unwrap_or_else(|| "cargo".into());
     let output = Command::new(cargo)
         .current_dir(&root)

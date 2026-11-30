@@ -17,7 +17,7 @@ const NOT_PACKAGES: [&str; 8] = [
 ];
 
 fn root() -> PathBuf {
-    Path::new(env!("CARGO_MANIFEST_DIR")).join("..")
+    Path::new(env!("CARGO_MANIFEST_DIR")).join("../..")
 }
 
 /// The `name` of the `[package]` of the manifest in `directory`.
