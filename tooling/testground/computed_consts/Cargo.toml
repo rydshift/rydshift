@@ -5,6 +5,8 @@ edition = "2024"
 publish = false
 
 [lib]
+# It has no doc tests, and rustdoc's trait solver does not take `generic_const_exprs`.
+doctest = false
 
 # A case is a program whose panics, indexing, unwrapping and `dbg!` are what it tests.
 [lints.rust]
