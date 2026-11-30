@@ -1775,7 +1775,7 @@ export function spoken4(self: Held2): RustString {
 function allSpoken<T>(items: T[] | SliceMut<T>, dictionary1: {
 	"spoken"(arg0: T): RustString;
 }, layout0: SortLayout, drop0?: (value: T) => void): RustString[] {
-	return Iter.collectVec(Iter.map(Vec.iter(items), (Island.instanceValue("[crate]:278808:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+	return Iter.collectVec(Iter.map(Vec.iter(items), (Island.instanceValue("[crate]:278820:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
 		return (argument0: T): RustString => {
 			return dictionary1.spoken(argument0);
 		};
@@ -3390,7 +3390,7 @@ export const impl20 = { fromStr: (arg0: string) => {
 (function<T>(items: T[] | SliceMut<T>, dictionary1: {
 	"spoken"(arg0: T): RustString;
 }, layout0: SortLayout, drop0?: (value: T) => void): unknown {
-	return [(Island.instanceValue("[crate]:278808:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+	return [(Island.instanceValue("[crate]:278820:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
 		return (argument0: T): RustString => {
 			return dictionary1.spoken(argument0);
 		};
@@ -3409,7 +3409,7 @@ export const impl20 = { fromStr: (arg0: string) => {
 (function<T>(items: T[] | SliceMut<T>, dictionary1: {
 	"spoken"(arg0: T): RustString;
 }, layout0: SortLayout, drop0?: (value: T) => void): unknown {
-	return [(Island.instanceValue("[crate]:278808:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+	return [(Island.instanceValue("[crate]:278820:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
 		return (argument0: T): RustString => {
 			return dictionary1.spoken(argument0);
 		};
@@ -3428,7 +3428,7 @@ export const impl20 = { fromStr: (arg0: string) => {
 Island.registerMaker("values:[crate]:8005", function<T>(items: T[] | SliceMut<T>, dictionary1: {
 	"spoken"(arg0: T): RustString;
 }, layout0: SortLayout, drop0?: (value: T) => void): unknown {
-	return [(Island.instanceValue("[crate]:278808:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+	return [(Island.instanceValue("[crate]:278820:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
 		return (argument0: T): RustString => {
 			return dictionary1.spoken(argument0);
 		};

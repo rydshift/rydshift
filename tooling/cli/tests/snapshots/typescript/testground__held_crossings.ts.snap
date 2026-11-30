@@ -318,7 +318,7 @@ export function drop(self: Noisy): undefined {
 function offset(base: number, by: number): {
 	"call"(caller0?: Location, traitCaller?: Location): number;
 }["call"] {
-	return closureOf$[crate]_124860(base, by);
+	return closureOf$[crate]_124872(base, by);
 }
 function noisy(label: number): {
 	"call"(caller0?: Location, traitCaller?: Location): number;
@@ -327,7 +327,7 @@ function noisy(label: number): {
 	{
 		let unwound = false;
 		try {
-			return closureOf$[crate]_124870(held[0]);
+			return closureOf$[crate]_124882(held[0]);
 		} catch (thrown) {
 			unwound = true;
 			unwinding(thrown, () => {
@@ -1982,7 +1982,7 @@ function applyAll<F extends {
 					{
 						let unwound = false;
 						try {
-							s = (Island.instanceValue("[crate]:125715:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+							s = (Island.instanceValue("[crate]:125727:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
 								return (argument0: Op<F>): number => {
 									return apply<F>(argument0, drop0);
 								};
@@ -2018,7 +2018,7 @@ function applyAll<F extends {
 						let unwound2 = false;
 						try {
 							s2 = -1;
-							s3 = (Island.instanceValue("[crate]:125720:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+							s3 = (Island.instanceValue("[crate]:125732:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
 								return (argument0: Op<F>): number => {
 									return apply<F>(argument0, drop0);
 								};
@@ -3077,13 +3077,13 @@ export function main(): undefined {
 (function<F extends {
 	"call"(caller0?: Location, traitCaller?: Location): number;
 }["call"]>(ops: Op<F>[], maybe: Option<Op<F>>, layout0: SortLayout, drop0?: (value: F) => void): unknown {
-	return [(Island.instanceValue("[crate]:125715:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+	return [(Island.instanceValue("[crate]:125727:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
 		return (argument0: Op<F>): number => {
 			return apply<F>(argument0, drop0);
 		};
 	}) as unknown) as {
 		"call"(arg0: Op<F>, caller0?: Location, traitCaller?: Location): number;
-	}["call"], (Island.instanceValue("[crate]:125720:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+	}["call"], (Island.instanceValue("[crate]:125732:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
 		return (argument0: Op<F>): number => {
 			return apply<F>(argument0, drop0);
 		};
@@ -3102,13 +3102,13 @@ export function main(): undefined {
 Island.registerMaker("values:[crate]:3775", function<F extends {
 	"call"(caller0?: Location, traitCaller?: Location): number;
 }["call"]>(ops: Op<F>[], maybe: Option<Op<F>>, layout0: SortLayout, drop0?: (value: F) => void): unknown {
-	return [(Island.instanceValue("[crate]:125715:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+	return [(Island.instanceValue("[crate]:125727:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
 		return (argument0: Op<F>): number => {
 			return apply<F>(argument0, drop0);
 		};
 	}) as unknown) as {
 		"call"(arg0: Op<F>, caller0?: Location, traitCaller?: Location): number;
-	}["call"], (Island.instanceValue("[crate]:125720:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+	}["call"], (Island.instanceValue("[crate]:125732:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
 		return (argument0: Op<F>): number => {
 			return apply<F>(argument0, drop0);
 		};
@@ -3116,16 +3116,16 @@ Island.registerMaker("values:[crate]:3775", function<F extends {
 		"call"(arg0: Op<F>, caller0?: Location, traitCaller?: Location): number;
 	}["call"]];
 } as never);
-const closureOf$[crate]_124860 = (base2: number, by2: number): {
+const closureOf$[crate]_124872 = (base2: number, by2: number): {
 	"call"(caller0?: Location, traitCaller?: Location): number;
 }["call"] => {
 	const base3: number = base2;
 	const by3: number = by2;
-	return Island.closureMade("[crate]:124860", [base2, by2], (): number => {
+	return Island.closureMade("[crate]:124872", [base2, by2], (): number => {
 		return I32.add(base3, by3, panicSite0);
 	});
 };
-Island.registerClosure("[crate]:124860", Island.of<[number, number]>({
+Island.registerClosure("[crate]:124872", Island.of<[number, number]>({
 	encode: (writer, value) => {
 		Island.i32.encode(writer, value[0]);
 		Island.i32.encode(writer, value[1]);
@@ -3133,20 +3133,20 @@ Island.registerClosure("[crate]:124860", Island.of<[number, number]>({
 	decode: (reader) => {
 		return [Island.i32.decode(reader), Island.i32.decode(reader)];
 	}
-}), closureOf$[crate]_124860);
-const closureOf$[crate]_124870 = (held2: number): {
+}), closureOf$[crate]_124872);
+const closureOf$[crate]_124882 = (held2: number): {
 	"call"(caller0?: Location, traitCaller?: Location): number;
 }["call"] => {
 	const held3: number = held2;
-	return Island.closureMade("[crate]:124870", [held2], (): number => {
+	return Island.closureMade("[crate]:124882", [held2], (): number => {
 		return held3;
 	});
 };
-Island.registerClosure("[crate]:124870", Island.of<[number]>({
+Island.registerClosure("[crate]:124882", Island.of<[number]>({
 	encode: (writer, value) => {
 		Island.u8.encode(writer, value[0]);
 	},
 	decode: (reader) => {
 		return [Island.u8.decode(reader)];
 	}
-}), closureOf$[crate]_124870);
+}), closureOf$[crate]_124882);

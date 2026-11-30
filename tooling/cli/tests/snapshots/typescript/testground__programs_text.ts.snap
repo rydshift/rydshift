@@ -69,7 +69,7 @@ const TextStats = {
 			const rawWord: string = item2;
 			const word: RustString = RustString.collectChars(Iter.flatMap<string, ToLowercase, string>(Str.chars(Str.trimMatches(rawWord, (ch2: string): boolean => {
 				return !Char.isAlphanumeric(ch2);
-			})), pointed$[crate]_233945, "keeps"));
+			})), pointed$[crate]_233957, "keeps"));
 			if (!RustString.isEmpty(word)) {
 				stats.words = Usize.add(stats.words, 1, panicSite6);
 				const place: Ref<number | bigint> = HashMap.orDefault(HashMap.entry(stats.frequencies, word), Usize.Default);
@@ -607,7 +607,7 @@ function initials(name: string): RustString {
 		return !Str.isEmpty(part);
 	}), (part2: string): Option<string> => {
 		return Iter.next(Str.chars(part2));
-	}), pointed$[crate]_234325, "keeps"));
+	}), pointed$[crate]_234337, "keeps"));
 }
 function concordance(text: string): [RustString, (number | bigint)[]][] {
 	let positions: HashMap<RustString, (number | bigint)[], RandomState> = HashMap.new(RustString.Hash, {
@@ -642,7 +642,7 @@ function concordance(text: string): [RustString, (number | bigint)[]][] {
 			const rawWord: string = item3;
 			const word: RustString = RustString.collectChars(Iter.flatMap<string, ToLowercase, string>(Str.chars(Str.trimMatches(rawWord, (ch: string): boolean => {
 				return !Char.isAlphanumeric(ch);
-			})), pointed$[crate]_234366, "keeps"));
+			})), pointed$[crate]_234378, "keeps"));
 			if (!RustString.isEmpty(word)) {
 				const lineNumbers: (number | bigint)[] = HashMap.orDefaultValue(HashMap.entry(positions, word), Vec.Default<number | bigint>({
 					size: 8,
@@ -1095,7 +1095,7 @@ function statistics(): undefined {
 	]);
 	print(v6);
 	let v7!: Arguments;
-	const args13: [string[]] = [Iter.collectVec(Iter.filter(Iter.map(Str.split(Str.trim(" red, green ,, blue "), ",", "char"), pointed$[crate]_234853), (part: string): boolean => {
+	const args13: [string[]] = [Iter.collectVec(Iter.filter(Iter.map(Str.split(Str.trim(" red, green ,, blue "), ",", "char"), pointed$[crate]_234865), (part: string): boolean => {
 		return !Str.isEmpty(part);
 	}), void 0, {
 		size: 16,
@@ -1202,27 +1202,27 @@ export const impl0 = { fmt: (arg0: TextStats, arg1: Formatter) => {
 export const impl1 = { default: () => {
 	return default_();
 } };
-const pointed$[crate]_233945: {
+const pointed$[crate]_233957: {
 	"call"(arg0: string, caller0?: Location, traitCaller?: Location): ToLowercase;
 }["call"] = (argument0_: string): ToLowercase => {
 	return Char.toLowercase(argument0_);
 };
-Island.registerValue("[crate]:233945", pointed$[crate]_233945);
-const pointed$[crate]_234325: {
+Island.registerValue("[crate]:233957", pointed$[crate]_233957);
+const pointed$[crate]_234337: {
 	"call"(arg0: string, caller0?: Location, traitCaller?: Location): ToUppercase;
 }["call"] = (argument0_: string): ToUppercase => {
 	return Char.toUppercase(argument0_);
 };
-Island.registerValue("[crate]:234325", pointed$[crate]_234325);
-const pointed$[crate]_234366: {
+Island.registerValue("[crate]:234337", pointed$[crate]_234337);
+const pointed$[crate]_234378: {
 	"call"(arg0: string, caller0?: Location, traitCaller?: Location): ToLowercase;
 }["call"] = (argument0_: string): ToLowercase => {
 	return Char.toLowercase(argument0_);
 };
-Island.registerValue("[crate]:234366", pointed$[crate]_234366);
-const pointed$[crate]_234853: {
+Island.registerValue("[crate]:234378", pointed$[crate]_234378);
+const pointed$[crate]_234865: {
 	"call"(arg0: string, caller0?: Location, traitCaller?: Location): string;
 }["call"] = (argument0_: string): string => {
 	return Str.trim(argument0_);
 };
-Island.registerValue("[crate]:234853", pointed$[crate]_234853);
+Island.registerValue("[crate]:234865", pointed$[crate]_234865);

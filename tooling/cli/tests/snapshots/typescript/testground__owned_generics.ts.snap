@@ -781,7 +781,7 @@ function callLater<T>(value: T, layout0: SortLayout, drop0?: (value: T) => void)
 			}["call"] => {
 				const value3: T = value2;
 				let owned = true;
-				return Island.closureMade("[crate]:198171:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), [value2], Closure.owning((): undefined => {
+				return Island.closureMade("[crate]:198183:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), [value2], Closure.owning((): undefined => {
 					owned = false;
 					const _held: T = value3;
 					{
@@ -2529,13 +2529,13 @@ export function main(): undefined {
 													print(v11);
 													feed<Quiet>({} satisfies Quiet, impl4);
 													acceptTwice<Quiet, number>({} satisfies Quiet, 1, 2, impl4);
-													apply<Loud>({ 0: "pointer" } satisfies Loud, pointed$[crate]_199001, dropGlue5);
+													apply<Loud>({ 0: "pointer" } satisfies Loud, pointed$[crate]_199013, dropGlue5);
 													applyOnce<Loud, {
 														"call"(arg0: Loud, caller0?: Location, traitCaller?: Location): undefined;
-													}["call"]>({ 0: "once" } satisfies Loud, pointed$[crate]_199006, dropGlue5);
+													}["call"]>({ 0: "once" } satisfies Loud, pointed$[crate]_199018, dropGlue5);
 													const named: {
 														"call"(arg0: Loud, caller0?: Location, traitCaller?: Location): undefined;
-													}["call"] = pointed$[crate]_199008;
+													}["call"] = pointed$[crate]_199020;
 													named({ 0: "named" } satisfies Loud);
 													const s11: unknown = Vec.new() satisfies unknown;
 													const held8: Loud = { 0: "each one" } satisfies Loud;
@@ -2576,8 +2576,8 @@ export function main(): undefined {
 														name: "testground::kit::Loud",
 														identity: "[identity]",
 														discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-													}), dropGlue5), pointed$[crate]_199025);
-													applyTo<Quiet, Loud>({} satisfies Quiet, { 0: "method pointer" } satisfies Loud, pointed$[crate]_199033, void 0, dropGlue5);
+													}), dropGlue5), pointed$[crate]_199037);
+													applyTo<Quiet, Loud>({} satisfies Quiet, { 0: "method pointer" } satisfies Loud, pointed$[crate]_199045, void 0, dropGlue5);
 													const held9: Loud = { 0: "closure" } satisfies Loud;
 													let s13!: {
 														"call"(arg0: Loud, caller0?: Location, traitCaller?: Location): undefined;
@@ -2631,7 +2631,7 @@ export function main(): undefined {
 													applyOnce<Loud, {
 														"call"(arg0: Loud, caller0?: Location, traitCaller?: Location): undefined;
 													}["call"]>(held9, s13, dropGlue5);
-													apply<number>(5, pointed$[crate]_199047);
+													apply<number>(5, pointed$[crate]_199059);
 													let tmp8!: Loud | undefined;
 													{
 														let unwound19 = false;
@@ -3098,7 +3098,7 @@ export const impl9 = {
 	}["call"] => {
 		const value3: T = value2;
 		let owned = true;
-		return Island.closureMade("[crate]:198171:" + Browser.instanceKey(["[identity]"], []), [value2], Closure.owning((): undefined => {
+		return Island.closureMade("[crate]:198183:" + Browser.instanceKey(["[identity]"], []), [value2], Closure.owning((): undefined => {
 			owned = false;
 			const _held: T = value3;
 			{
@@ -3130,7 +3130,7 @@ export const impl9 = {
 			}
 		}));
 	};
-	return Island.registerClosure("[crate]:198171:" + Browser.instanceKey(["[identity]"], []), Island.of<[Loud]>({
+	return Island.registerClosure("[crate]:198183:" + Browser.instanceKey(["[identity]"], []), Island.of<[Loud]>({
 		encode: (writer, value4) => {
 			Island.of<Loud>({
 				encode: (writer2, value5) => {
@@ -3167,13 +3167,13 @@ export const impl9 = {
 	identity: "[identity]",
 	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 }, dropGlue5);
-Island.registerMaker("[crate]:198171", function<T>(value: T, layout0: SortLayout, drop0?: (value: T) => void): unknown {
+Island.registerMaker("[crate]:198183", function<T>(value: T, layout0: SortLayout, drop0?: (value: T) => void): unknown {
 	const closureOf = (value2: T): {
 		"call"(caller0?: Location, traitCaller?: Location): undefined;
 	}["call"] => {
 		const value3: T = value2;
 		let owned = true;
-		return Island.closureMade("[crate]:198171:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), [value2], Closure.owning((): undefined => {
+		return Island.closureMade("[crate]:198183:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), [value2], Closure.owning((): undefined => {
 			owned = false;
 			const _held: T = value3;
 			{
@@ -3205,41 +3205,41 @@ Island.registerMaker("[crate]:198171", function<T>(value: T, layout0: SortLayout
 			}
 		}));
 	};
-	return ["[crate]:198171:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), closureOf];
+	return ["[crate]:198183:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), closureOf];
 } as never);
-const pointed$[crate]_199001: {
+const pointed$[crate]_199013: {
 	"call"(arg0: Loud, caller0?: Location, traitCaller?: Location): undefined;
 }["call"] = (argument0: Loud): undefined => {
 	return consume<Loud>(argument0, dropGlue5);
 };
-Island.registerValue("[crate]:199001", pointed$[crate]_199001);
-const pointed$[crate]_199006: {
+Island.registerValue("[crate]:199013", pointed$[crate]_199013);
+const pointed$[crate]_199018: {
 	"call"(arg0: Loud, caller0?: Location, traitCaller?: Location): undefined;
 }["call"] = (argument0: Loud): undefined => {
 	return consume<Loud>(argument0, dropGlue5);
 };
-Island.registerValue("[crate]:199006", pointed$[crate]_199006);
-const pointed$[crate]_199008: {
+Island.registerValue("[crate]:199018", pointed$[crate]_199018);
+const pointed$[crate]_199020: {
 	"call"(arg0: Loud, caller0?: Location, traitCaller?: Location): undefined;
 }["call"] = (argument0: Loud): undefined => {
 	return consume<Loud>(argument0, dropGlue5);
 };
-Island.registerValue("[crate]:199008", pointed$[crate]_199008);
-const pointed$[crate]_199025: {
+Island.registerValue("[crate]:199020", pointed$[crate]_199020);
+const pointed$[crate]_199037: {
 	"call"(arg0: Loud, caller0?: Location, traitCaller?: Location): undefined;
 }["call"] = (argument0: Loud): undefined => {
 	return consume<Loud>(argument0, dropGlue5);
 };
-Island.registerValue("[crate]:199025", pointed$[crate]_199025);
-const pointed$[crate]_199033: {
+Island.registerValue("[crate]:199037", pointed$[crate]_199037);
+const pointed$[crate]_199045: {
 	"call"(arg0: Quiet, arg1: Loud, caller0?: Location, traitCaller?: Location): undefined;
 }["call"] = (argument0: Quiet, argument1: Loud): undefined => {
 	return impl4.accept(argument0, argument1, dropGlue5);
 };
-Island.registerValue("[crate]:199033", pointed$[crate]_199033);
-const pointed$[crate]_199047: {
+Island.registerValue("[crate]:199045", pointed$[crate]_199045);
+const pointed$[crate]_199059: {
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): undefined;
 }["call"] = (argument0: number): undefined => {
 	return consume<number>(argument0);
 };
-Island.registerValue("[crate]:199047", pointed$[crate]_199047);
+Island.registerValue("[crate]:199059", pointed$[crate]_199059);

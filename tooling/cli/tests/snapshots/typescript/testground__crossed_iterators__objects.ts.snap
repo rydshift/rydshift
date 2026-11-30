@@ -607,7 +607,7 @@ type Token = {
 function reader(token: Token): {
 	"call"(caller0?: Location, traitCaller?: Location): number;
 }["call"] {
-	return closureOf$[crate]_74489(token[0]);
+	return closureOf$[crate]_74501(token[0]);
 }
 export function measure<
 	T,
@@ -6484,19 +6484,19 @@ export function impl16<F extends {
 	};
 	return record17;
 }
-const closureOf$[crate]_74489 = (token2: number): {
+const closureOf$[crate]_74501 = (token2: number): {
 	"call"(caller0?: Location, traitCaller?: Location): number;
 }["call"] => {
 	const token3: number = token2;
-	return Island.closureMade("[crate]:74489", [token2], (): number => {
+	return Island.closureMade("[crate]:74501", [token2], (): number => {
 		return token3;
 	});
 };
-Island.registerClosure("[crate]:74489", Island.of<[number]>({
+Island.registerClosure("[crate]:74501", Island.of<[number]>({
 	encode: (writer, value) => {
 		Island.i32.encode(writer, value[0]);
 	},
 	decode: (reader2) => {
 		return [Island.i32.decode(reader2)];
 	}
-}), closureOf$[crate]_74489);
+}), closureOf$[crate]_74501);

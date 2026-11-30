@@ -283,6 +283,10 @@ impl SwiftCodegen<'_> {
             };
             return copied_variant(variant, value, out);
         }
+        // No value of an enum with no variant is ever copied.
+        if fields.variants.is_empty() {
+            return Some(value);
+        }
         let result = format!("copied{depth}");
         out.push(Statement::Let {
             name: result.clone(),
@@ -299,10 +303,7 @@ impl SwiftCodegen<'_> {
             });
             arms.push(statements);
         }
-        let Some(default) = arms.pop() else {
-            self.error(place, "rydshift: a copied enum with no variant");
-            return None;
-        };
+        let default = arms.pop().unwrap_or_default();
         if arms.is_empty() {
             out.extend(default);
         } else {

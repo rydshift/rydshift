@@ -2176,7 +2176,7 @@ function lex(source: string): Result<Token[], ParseError> {
 			if (!matched && true && Char.toU32("0") <= Char.toU32(character) && Char.toU32(character) <= Char.toU32("9")) {
 				matched = true;
 				loop2: while (true) {
-					if (Option.isSomeAnd(Vec.get(characters, IntegerCrossing.narrowHybrid(position)), pointed$[crate]_233162)) {
+					if (Option.isSomeAnd(Vec.get(characters, IntegerCrossing.narrowHybrid(position)), pointed$[crate]_233174)) {
 						position = Usize.add(position, 1, panicSite14);
 					} else {
 						break loop2;
@@ -2713,9 +2713,9 @@ export const impl17 = { fmt: (arg0: Expr, arg1: Formatter) => {
 } };
 Island.registerValue("[crate]:6702", Parser.term);
 Island.registerValue("[crate]:6703", Parser.unary);
-const pointed$[crate]_233162: {
+const pointed$[crate]_233174: {
 	"call"(arg0: string, caller0?: Location, traitCaller?: Location): boolean;
 }["call"] = (argument0_: string): boolean => {
 	return Char.isAsciiDigit(argument0_);
 };
-Island.registerValue("[crate]:233162", pointed$[crate]_233162);
+Island.registerValue("[crate]:233174", pointed$[crate]_233174);

@@ -16,7 +16,7 @@ const panicSite7 = Location.at("tooling/testground/src/crossed_views.rs", 80, 9)
 function offset(base: number, by: number): {
 	"call"(caller0?: Location, traitCaller?: Location): number;
 }["call"] {
-	return closureOf$[crate]_82616(base, by);
+	return closureOf$[crate]_82628(base, by);
 }
 type Holder<F> = {
 	0: F;
@@ -1106,16 +1106,16 @@ export function impl3<F extends {
 	};
 	return record4;
 }
-const closureOf$[crate]_82616 = (base2: number, by2: number): {
+const closureOf$[crate]_82628 = (base2: number, by2: number): {
 	"call"(caller0?: Location, traitCaller?: Location): number;
 }["call"] => {
 	const base3: number = base2;
 	const by3: number = by2;
-	return Island.closureMade("[crate]:82616", [base2, by2], (): number => {
+	return Island.closureMade("[crate]:82628", [base2, by2], (): number => {
 		return I32.add(base3, by3, panicSite0);
 	});
 };
-Island.registerClosure("[crate]:82616", Island.of<[number, number]>({
+Island.registerClosure("[crate]:82628", Island.of<[number, number]>({
 	encode: (writer, value) => {
 		Island.i32.encode(writer, value[0]);
 		Island.i32.encode(writer, value[1]);
@@ -1123,4 +1123,4 @@ Island.registerClosure("[crate]:82616", Island.of<[number, number]>({
 	decode: (reader) => {
 		return [Island.i32.decode(reader), Island.i32.decode(reader)];
 	}
-}), closureOf$[crate]_82616);
+}), closureOf$[crate]_82628);

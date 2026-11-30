@@ -33,7 +33,7 @@ function dropGlue2<F>(value: F[], drop0?: (value: F) => void): void {
 function step(by: number): {
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
 }["call"] {
-	return closureOf$[crate]_81992(by);
+	return closureOf$[crate]_82004(by);
 }
 type Ranked<F> = {
 	rank: number;
@@ -1112,19 +1112,19 @@ export function impl3<F>(drop0?: (value: F) => void): {
 	} };
 	return record3;
 }
-const closureOf$[crate]_81992 = (by2: number): {
+const closureOf$[crate]_82004 = (by2: number): {
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
 }["call"] => {
 	const by3: number = by2;
-	return Island.closureMade("[crate]:81992", [by2], (value: number): number => {
+	return Island.closureMade("[crate]:82004", [by2], (value: number): number => {
 		return U8.wrappingAdd(value, by3);
 	});
 };
-Island.registerClosure("[crate]:81992", Island.of<[number]>({
+Island.registerClosure("[crate]:82004", Island.of<[number]>({
 	encode: (writer, value2) => {
 		Island.u8.encode(writer, value2[0]);
 	},
 	decode: (reader) => {
 		return [Island.u8.decode(reader)];
 	}
-}), closureOf$[crate]_81992);
+}), closureOf$[crate]_82004);

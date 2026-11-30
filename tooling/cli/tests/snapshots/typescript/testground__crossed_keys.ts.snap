@@ -142,7 +142,7 @@ type Fixed = BuildHasherDefault;
 function offset(base: number, by: number): {
 	"call"(caller0?: Location, traitCaller?: Location): number;
 }["call"] {
-	return closureOf$[crate]_75543(base, by);
+	return closureOf$[crate]_75555(base, by);
 }
 type Keyed<F> = {
 	id: number;
@@ -1495,16 +1495,16 @@ export function impl5<F>(drop0?: (value: F) => void): {
 	} };
 	return record5;
 }
-const closureOf$[crate]_75543 = (base2: number, by2: number): {
+const closureOf$[crate]_75555 = (base2: number, by2: number): {
 	"call"(caller0?: Location, traitCaller?: Location): number;
 }["call"] => {
 	const base3: number = base2;
 	const by3: number = by2;
-	return Island.closureMade("[crate]:75543", [base2, by2], (): number => {
+	return Island.closureMade("[crate]:75555", [base2, by2], (): number => {
 		return I32.add(base3, by3, panicSite0);
 	});
 };
-Island.registerClosure("[crate]:75543", Island.of<[number, number]>({
+Island.registerClosure("[crate]:75555", Island.of<[number, number]>({
 	encode: (writer, value) => {
 		Island.i32.encode(writer, value[0]);
 		Island.i32.encode(writer, value[1]);
@@ -1512,4 +1512,4 @@ Island.registerClosure("[crate]:75543", Island.of<[number, number]>({
 	decode: (reader) => {
 		return [Island.i32.decode(reader), Island.i32.decode(reader)];
 	}
-}), closureOf$[crate]_75543);
+}), closureOf$[crate]_75555);

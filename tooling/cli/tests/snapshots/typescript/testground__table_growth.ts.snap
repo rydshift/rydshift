@@ -724,7 +724,7 @@ function growth(): undefined {
 			measured<{
 				"call"(caller0?: Location, traitCaller?: Location): undefined;
 			}["call"]>("small entries", (): undefined => {
-				const tiny: HashSet<Tiny, RandomState> = Iter.collectHashSet(Iter.map(Range.new<number>(0, 40), pointed$[crate]_269224), impl4, {
+				const tiny: HashSet<Tiny, RandomState> = Iter.collectHashSet(Iter.map(Range.new<number>(0, 40), pointed$[crate]_269236), impl4, {
 					...impl3,
 					isEq: true
 				}, RandomState.Default, RandomState.BuildHasher, {
@@ -756,7 +756,7 @@ function growth(): undefined {
 			measured<{
 				"call"(caller0?: Location, traitCaller?: Location): undefined;
 			}["call"]>("sets", (): undefined => {
-				const left: HashSet<Tiny, RandomState> = Iter.collectHashSet(Iter.map(Range.new<number>(20, 30), pointed$[crate]_269261), impl4, {
+				const left: HashSet<Tiny, RandomState> = Iter.collectHashSet(Iter.map(Range.new<number>(20, 30), pointed$[crate]_269273), impl4, {
 					...impl3,
 					isEq: true
 				}, RandomState.Default, RandomState.BuildHasher, {
@@ -768,7 +768,7 @@ function growth(): undefined {
 					identity: "[identity]",
 					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 				}, HashMap.WIDE);
-				const right: HashSet<Tiny, RandomState> = Iter.collectHashSet(Iter.map(Range.new<number>(0, 60), pointed$[crate]_269268), impl4, {
+				const right: HashSet<Tiny, RandomState> = Iter.collectHashSet(Iter.map(Range.new<number>(0, 60), pointed$[crate]_269280), impl4, {
 					...impl3,
 					isEq: true
 				}, RandomState.Default, RandomState.BuildHasher, {
@@ -780,7 +780,7 @@ function growth(): undefined {
 					identity: "[identity]",
 					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 				}, HashMap.WIDE);
-				const apart: HashSet<Tiny, RandomState> = Iter.collectHashSet(Iter.map(Range.new<number>(100, 110), pointed$[crate]_269275), impl4, {
+				const apart: HashSet<Tiny, RandomState> = Iter.collectHashSet(Iter.map(Range.new<number>(100, 110), pointed$[crate]_269287), impl4, {
 					...impl3,
 					isEq: true
 				}, RandomState.Default, RandomState.BuildHasher, {
@@ -1533,27 +1533,27 @@ export const impl3 = { eq: (arg0: Tiny, arg1: Tiny, _at?: Location) => {
 export const impl4 = { hash: <H>(arg0: Tiny, arg1: Hasher, drop0?: (value: Hasher) => void): undefined => {
 	return hash(arg0, arg1, drop0);
 } };
-const pointed$[crate]_269224: {
+const pointed$[crate]_269236: {
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): Tiny;
 }["call"] = (argument0: number) => {
 	return { 0: argument0 };
 };
-Island.registerValue("[crate]:269224", pointed$[crate]_269224);
-const pointed$[crate]_269261: {
+Island.registerValue("[crate]:269236", pointed$[crate]_269236);
+const pointed$[crate]_269273: {
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): Tiny;
 }["call"] = (argument0: number) => {
 	return { 0: argument0 };
 };
-Island.registerValue("[crate]:269261", pointed$[crate]_269261);
-const pointed$[crate]_269268: {
+Island.registerValue("[crate]:269273", pointed$[crate]_269273);
+const pointed$[crate]_269280: {
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): Tiny;
 }["call"] = (argument0: number) => {
 	return { 0: argument0 };
 };
-Island.registerValue("[crate]:269268", pointed$[crate]_269268);
-const pointed$[crate]_269275: {
+Island.registerValue("[crate]:269280", pointed$[crate]_269280);
+const pointed$[crate]_269287: {
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): Tiny;
 }["call"] = (argument0: number) => {
 	return { 0: argument0 };
 };
-Island.registerValue("[crate]:269275", pointed$[crate]_269275);
+Island.registerValue("[crate]:269287", pointed$[crate]_269287);

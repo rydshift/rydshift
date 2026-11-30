@@ -626,7 +626,7 @@ extension crate {
                 let closure: (Swift.Int32) throws(RydshiftMirror.Panic) -> Swift.Int32 = { (value_41: Swift.Int32) throws(RydshiftMirror.Panic) -> Swift.Int32 in
                     return try RydshiftMirror.Integer<Swift.Int32>.add(value_41, (1 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/testground/src/callables.rs", line: (98 as Swift.UInt32), column: (26 as Swift.UInt32)))
                 }
-                let value_43: RydshiftMirror.FnPointer<(Swift.Int32) throws(RydshiftMirror.Panic) -> Swift.Int32> = RydshiftMirror.FnPointer(RydshiftMirror.FnAddresses.address("closure SpanId { krate: CrateKey(2883143925700350654), index: 46636 }", []), closure)
+                let value_43: RydshiftMirror.FnPointer<(Swift.Int32) throws(RydshiftMirror.Panic) -> Swift.Int32> = RydshiftMirror.FnPointer(RydshiftMirror.FnAddresses.address("closure SpanId { krate: CrateKey(2883143925700350654), index: 46648 }", []), closure)
                 let closure_1: (Swift.Int32) throws(RydshiftMirror.Panic) -> Swift.Int32 = { (value_42: Swift.Int32) throws(RydshiftMirror.Panic) -> Swift.Int32 in
                     return try RydshiftMirror.Integer<Swift.Int32>.add(value_42, (2 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/testground/src/callables.rs", line: (98 as Swift.UInt32), column: (45 as Swift.UInt32)))
                 }
@@ -643,7 +643,7 @@ extension crate {
                     let crossed_1: RydshiftMirror.Owning<Swift.Int32, RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32> = value_46
                     return crossed_1
                 }
-                let value_49: Swift.Int32 = try crate.callables.sum_all([value_43, RydshiftMirror.FnPointer(RydshiftMirror.FnAddresses.address("closure SpanId { krate: CrateKey(2883143925700350654), index: 46643 }", []), closure_1)].map(called_closure_20), (10 as Swift.Int32))
+                let value_49: Swift.Int32 = try crate.callables.sum_all([value_43, RydshiftMirror.FnPointer(RydshiftMirror.FnAddresses.address("closure SpanId { krate: CrateKey(2883143925700350654), index: 46655 }", []), closure_1)].map(called_closure_20), (10 as Swift.Int32))
                 let value_47: (Swift.Int32) throws(RydshiftMirror.Panic) -> Swift.Int32 = add
                 let called_closure_21: (@escaping (Swift.Int32) throws(RydshiftMirror.Panic) -> Swift.Int32) -> RydshiftMirror.Owning<Swift.Int32, RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32> = { (crossing_2: @escaping (Swift.Int32) throws(RydshiftMirror.Panic) -> Swift.Int32) -> RydshiftMirror.Owning<Swift.Int32, RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32> in
                     let value_48 = RydshiftMirror.Owning(crossing_2, drop: nil)

@@ -332,7 +332,7 @@ function errors(): undefined {
 		print(v5);
 	}
 	let v6!: Arguments;
-	const args11: [Option<number[]>] = [Option.map(Env.variableOs(OsStr.ofText(KEY())), pointed$[crate]_92623)] satisfies [Option<number[]>];
+	const args11: [Option<number[]>] = [Option.map(Env.variableOs(OsStr.ofText(KEY())), pointed$[crate]_92635)] satisfies [Option<number[]>];
 	const args12: Argument[] = [Fmt.arg(args11[0], Option.Debug(Vec.Debug(U8.Debug)).fmt)] satisfies Argument[];
 	v6 = Fmt.compose(["", "\n"], args12, [{
 		arg: 0,
@@ -648,9 +648,9 @@ export function panicCaseSetVarValueWithNul(): undefined {
 	Env.setVariable(OsStr.ofText(KEY()), OsStr.ofText("a\0b"));
 	return;
 }
-const pointed$[crate]_92623: {
+const pointed$[crate]_92635: {
 	"call"(arg0: number[], caller0?: Location, traitCaller?: Location): number[];
 }["call"] = (argument0_: number[]): number[] => {
 	return argument0_;
 };
-Island.registerValue("[crate]:92623", pointed$[crate]_92623);
+Island.registerValue("[crate]:92635", pointed$[crate]_92635);

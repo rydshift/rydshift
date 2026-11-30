@@ -34,6 +34,14 @@ struct Local {
     local: PhantomData<*const ()>,
 }
 
+/// A type with no value, which is copied as any other.
+#[derive(Clone, Copy, Debug, PartialEq)]
+enum Never {}
+
+fn never() -> Option<Never> {
+    None
+}
+
 fn kept(id: u8) -> Local {
     Local {
         id,
@@ -92,6 +100,12 @@ fn phantoms() {
     let local = kept(4);
     let _ = local.local;
     println!("{local:?} {} {}", local.id, local.clone() == kept(5));
+}
+
+fn uninhabited() {
+    let none = never();
+    let again = none;
+    println!("{none:?} {again:?} {}", copied(none) == cloned(&again));
 }
 
 trait Generic<Value> {
@@ -382,6 +396,7 @@ fn owned_and_selected() {
 
 pub fn main() {
     phantoms();
+    uninhabited();
     protocols();
     runtime_values();
     owned_and_selected();

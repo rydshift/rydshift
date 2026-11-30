@@ -166,12 +166,12 @@ function dropGlue8<F>(value: Keyed<F>, drop0?: (value: F) => void): void {
 function step(by: number): {
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
 }["call"] {
-	return closureOf$[crate]_76734(by);
+	return closureOf$[crate]_76746(by);
 }
 function offset(base: number, by: number): {
 	"call"(caller0?: Location, traitCaller?: Location): number;
 }["call"] {
-	return closureOf$[crate]_76745(base, by);
+	return closureOf$[crate]_76757(base, by);
 }
 type Machine<F> = {
 	0: number;
@@ -3372,32 +3372,32 @@ export function impl14<F>(drop0?: (value: F) => void): {
 	} };
 	return record14;
 }
-const closureOf$[crate]_76734 = (by2: number): {
+const closureOf$[crate]_76746 = (by2: number): {
 	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
 }["call"] => {
 	const by3: number = by2;
-	return Island.closureMade("[crate]:76734", [by2], (value: number): number => {
+	return Island.closureMade("[crate]:76746", [by2], (value: number): number => {
 		return U8.wrappingAdd(value, by3);
 	});
 };
-Island.registerClosure("[crate]:76734", Island.of<[number]>({
+Island.registerClosure("[crate]:76746", Island.of<[number]>({
 	encode: (writer, value2) => {
 		Island.u8.encode(writer, value2[0]);
 	},
 	decode: (reader) => {
 		return [Island.u8.decode(reader)];
 	}
-}), closureOf$[crate]_76734);
-const closureOf$[crate]_76745 = (base2: number, by2: number): {
+}), closureOf$[crate]_76746);
+const closureOf$[crate]_76757 = (base2: number, by2: number): {
 	"call"(caller0?: Location, traitCaller?: Location): number;
 }["call"] => {
 	const base3: number = base2;
 	const by3: number = by2;
-	return Island.closureMade("[crate]:76745", [base2, by2], (): number => {
+	return Island.closureMade("[crate]:76757", [base2, by2], (): number => {
 		return I32.add(base3, by3, panicSite0);
 	});
 };
-Island.registerClosure("[crate]:76745", Island.of<[number, number]>({
+Island.registerClosure("[crate]:76757", Island.of<[number, number]>({
 	encode: (writer, value) => {
 		Island.i32.encode(writer, value[0]);
 		Island.i32.encode(writer, value[1]);
@@ -3405,4 +3405,4 @@ Island.registerClosure("[crate]:76745", Island.of<[number, number]>({
 	decode: (reader) => {
 		return [Island.i32.decode(reader), Island.i32.decode(reader)];
 	}
-}), closureOf$[crate]_76745);
+}), closureOf$[crate]_76757);
