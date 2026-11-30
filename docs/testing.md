@@ -14,7 +14,8 @@ or by its process ending, resumes with `--resume [id]` (the latest by default): 
 did not pass runs again, a parity suite that was stopped going on where it stopped
 (`test-runner --resume`) and one that failed running what failed (`test-runner --failed`).
 `fmt` and `build` run again too wherever a check is left, so what was fixed since is built
-before it is checked. `--pipeline a,b` runs the steps named, and `--fail-fast` stops at the first that fails.
+before it is checked, and `snapshots` runs again after either suite does, as it compares the
+code the suites keep. `--pipeline a,b` runs the steps named, and `--fail-fast` stops at the first that fails.
 
 ## The conformance runner
 

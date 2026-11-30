@@ -2,7 +2,8 @@
 //! keeps its progress in `.verify/<id>.json`, so a run stopped partway, by a failure or by its
 //! process ending, resumes with the steps that did not pass: a parity suite that was stopped
 //! goes on where it stopped (`test-runner --resume`), and one that failed runs what failed
-//! (`test-runner --failed`).
+//! (`test-runner --failed`). The snapshots run again after a suite does, as they compare the
+//! code it keeps.
 //!
 //! A run formats the code and accepts the snapshots the parity suite keeps, then checks;
 //! `--check` leaves the tree as it is and only reports.
@@ -124,16 +125,10 @@ fn verify(options: Options) -> Result<bool, String> {
         }
     };
     println!("verify run `{}`", record.id);
-    // A resumed run readies the tree again where anything is left to check in it.
-    let unchecked = record
-        .steps
-        .iter()
-        .any(|step| !step.step.readies() && step.outcome != Outcome::Passed);
-    for position in 0..record.steps.len() {
+    for position in record.to_take() {
         let Some((step, earlier)) = record
             .steps
             .get(position)
-            .filter(|step| step.outcome != Outcome::Passed || (unchecked && step.step.readies()))
             .map(|step| (step.step, step.outcome))
         else {
             continue;

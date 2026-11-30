@@ -93,6 +93,31 @@ impl RunRecord {
         })
     }
 
+    /// The positions of the steps a run takes, in order: each that has not passed, the steps that
+    /// ready the tree when anything is left to check in it, and each that checks the output of
+    /// a step taken before it.
+    pub(crate) fn to_take(&self) -> Vec<usize> {
+        let unchecked = self
+            .steps
+            .iter()
+            .any(|step| !step.step.readies() && step.outcome != Outcome::Passed);
+        let mut taken: Vec<Step> = Vec::new();
+        let mut positions = Vec::new();
+        for (position, step) in self.steps.iter().enumerate() {
+            let checks_taken = step
+                .step
+                .checks_output_of()
+                .iter()
+                .any(|checked| taken.contains(checked));
+            if step.outcome != Outcome::Passed || (unchecked && step.step.readies()) || checks_taken
+            {
+                taken.push(step.step);
+                positions.push(position);
+            }
+        }
+        positions
+    }
+
     /// Sets the outcome of the step at `position` and saves the run.
     pub(crate) fn set(
         &mut self,
@@ -139,4 +164,55 @@ fn latest(root: &Path) -> Result<String, String> {
         }
     }
     newest.ok_or_else(|| format!("no runs to resume in {}", directory.display()))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::{Outcome, RunRecord, Step, StepRecord};
+
+    fn run(steps: &[(Step, Outcome)]) -> RunRecord {
+        RunRecord {
+            id: String::from("0"),
+            commit: String::from("0"),
+            steps: steps
+                .iter()
+                .map(|&(step, outcome)| StepRecord { step, outcome })
+                .collect(),
+        }
+    }
+
+    #[test]
+    fn a_rerun_suite_takes_the_snapshots_of_its_code_again() {
+        let record = run(&[
+            (Step::Fmt, Outcome::Passed),
+            (Step::Build, Outcome::Passed),
+            (Step::Typescript, Outcome::Failed),
+            (Step::Snapshots, Outcome::Passed),
+            (Step::Clippy, Outcome::Passed),
+        ]);
+        assert_eq!(record.to_take(), vec![0, 1, 2, 3]);
+    }
+
+    #[test]
+    fn a_run_with_nothing_left_takes_nothing() {
+        let record = run(&[
+            (Step::Fmt, Outcome::Passed),
+            (Step::Build, Outcome::Passed),
+            (Step::Swift, Outcome::Passed),
+            (Step::Snapshots, Outcome::Passed),
+        ]);
+        assert_eq!(record.to_take(), Vec::<usize>::new());
+    }
+
+    #[test]
+    fn a_failed_check_alone_readies_the_tree_and_takes_no_suite() {
+        let record = run(&[
+            (Step::Fmt, Outcome::Passed),
+            (Step::Build, Outcome::Passed),
+            (Step::Typescript, Outcome::Passed),
+            (Step::Snapshots, Outcome::Passed),
+            (Step::Clippy, Outcome::Running),
+        ]);
+        assert_eq!(record.to_take(), vec![0, 1, 4]);
+    }
 }

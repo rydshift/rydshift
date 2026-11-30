@@ -90,6 +90,23 @@ impl Step {
         }
     }
 
+    /// The steps whose output this one checks: a resumed run that takes one of them takes this
+    /// one again, as the snapshots compare the code the suites keep.
+    pub(crate) const fn checks_output_of(self) -> &'static [Step] {
+        match self {
+            Step::Snapshots => &[Step::Typescript, Step::Swift],
+            Step::Fmt
+            | Step::Build
+            | Step::Mirror
+            | Step::MirrorSwift
+            | Step::MirrorSwiftAborting
+            | Step::Typescript
+            | Step::Swift
+            | Step::Clippy
+            | Step::Unit => &[],
+        }
+    }
+
     pub(crate) fn parse(name: &str) -> Option<Step> {
         Step::ALL.into_iter().find(|step| step.name() == name)
     }
