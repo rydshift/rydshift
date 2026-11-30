@@ -2,7 +2,8 @@
 //! on the runtime's package by its registry identity, `rydshift.mirror`, as a TypeScript one
 //! does on `@rydshift/mirror`, or, translated for a program that aborts on a panic, on the
 //! runtime written for one, `rydshift.mirror-aborting`, which its output names; and on both
-//! of its libraries, since a binding imports `RydshiftApple`.
+//! of its libraries, since a binding imports `RydshiftApple`, which the runtime has only on Apple's
+//! platforms.
 
 use std::path::{Path, PathBuf};
 
@@ -59,6 +60,18 @@ pub(crate) fn package(package: &Package<'_>) -> Result<Described, String> {
          \n\
          import PackageDescription\n\
          \n\
+         // Only Apple's platforms build `RydshiftApple`.\n\
+         #if canImport(Darwin)\n\
+         let runtime: [Target.Dependency] = [\n\
+             .product(name: \"RydshiftMirror\", package: \"{runtime}\"),\n\
+             .product(name: \"RydshiftApple\", package: \"{runtime}\"),\n\
+         ]\n\
+         #else\n\
+         let runtime: [Target.Dependency] = [\n\
+             .product(name: \"RydshiftMirror\", package: \"{runtime}\"),\n\
+         ]\n\
+         #endif\n\
+         \n\
          let package = Package(\n\
              name: {module:?},\n\
              platforms: [{platforms}],\n\
@@ -71,10 +84,7 @@ pub(crate) fn package(package: &Package<'_>) -> Result<Described, String> {
              targets: [\n\
                  .target(\n\
                      name: {module:?},\n\
-                     dependencies: [\n\
-                         .product(name: \"RydshiftMirror\", package: \"{runtime}\"),\n\
-                         .product(name: \"RydshiftApple\", package: \"{runtime}\"),\n\
-                     ],\n\
+                     dependencies: runtime,\n\
                      path: \".\",\n\
                      sources: [\n\
          {sources}\n\
@@ -109,6 +119,7 @@ mod tests {
         let described = package(&Package {
             name: "@scope/library",
             version: "0.1.0",
+            license: None,
             files,
         })
         .unwrap_or_else(|error| panic!("the package is described: {error}"));

@@ -150,10 +150,9 @@ pub struct Crate {
     pub key: CrateKey,
     /// The files its panic locations name, in the order they were interned.
     pub source_files: Vec<String>,
-    /// Where the session that compiled the crate reads the standard library's source, below which
-    /// the file of each of the library's own panics the program instantiates is
+    /// Where the file of each of the library's own panics the program instantiates is
     /// (`std_sites::location`): none in a dependency, as the program's crate places them.
-    pub std_source: Option<String>,
+    pub std_source: Option<StdSource>,
     /// The identities of the types a panic's payload is made of, which the crate that builds the
     /// program hands the runtime with its panic locations.
     pub payload_identities: Option<call::PayloadIdentities>,
@@ -304,6 +303,24 @@ pub enum Origin {
     Dependency { directory: String },
     /// A dependency published as a package of the output language, imported by its name.
     Published { specifier: String },
+}
+
+/// Where the standard library's source is, below which the file of each of its panics is.
+#[derive(serde::Serialize, serde::Deserialize, Clone, PartialEq, Eq, Debug)]
+pub enum StdSource {
+    /// Where the session of a program's crate reads it.
+    Program(String),
+    /// As rustc's own build names it: a package's, which a program that places the library's
+    /// panics itself does not read, and which names nothing of the machine that packaged it.
+    Package(String),
+}
+
+impl StdSource {
+    pub fn path(&self) -> &str {
+        match self {
+            StdSource::Program(path) | StdSource::Package(path) => path,
+        }
+    }
 }
 
 /// One Rust module and the items declared directly in it.

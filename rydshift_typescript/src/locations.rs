@@ -32,6 +32,8 @@ pub(crate) enum LocationMember {
     StdAt,
     /// Sets where the program's build read the library's source, which places every site.
     SetStd,
+    /// Sets where a package says the library's source is, for a program that does not.
+    SetStdDefault,
 }
 
 impl LocationMember {
@@ -45,6 +47,7 @@ impl LocationMember {
             Self::CompiledSite => "compiledSite",
             Self::StdAt => "stdAt",
             Self::SetStd => "setStd",
+            Self::SetStdDefault => "setStdDefault",
         }
     }
 }

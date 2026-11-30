@@ -67,11 +67,11 @@ export type TabledLayoutEntry = readonly [string, readonly string[], SortLayout]
 
 const tabledKey = (template: string, atoms: readonly string[]): string => `${template}:${atoms.join(",")}`;
 
-let tabledLayouts: ReadonlyMap<string, SortLayout> = new Map();
+const tabledLayouts = new Map<string, SortLayout>();
 
-/** Sets rustc's layout of each instance generic code is handed from the table, which the program's build tabulates. */
+/** Adds rustc's layout of each instance generic code is handed from the table, which the program's build, and that of each package it imports, tabulates. */
 export function setTabled(entries: readonly TabledLayoutEntry[]): undefined {
-	tabledLayouts = new Map(entries.map(([template, atoms, layout]) => [tabledKey(template, atoms), layout]));
+	for (const [template, atoms, layout] of entries) tabledLayouts.set(tabledKey(template, atoms), layout);
 }
 
 /**

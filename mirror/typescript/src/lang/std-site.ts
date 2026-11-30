@@ -43,6 +43,11 @@ export function setStdPlacement(place: Placement): undefined {
 	placements += 1;
 }
 
+/** Sets how every site is placed where nothing has set it yet. */
+export function setDefaultStdPlacement(place: Placement): undefined {
+	if (placing === undefined) setStdPlacement(place);
+}
+
 /** Where the program places `site`, which a check of the library's reports. */
 export function stdAt(site: StdSite): Location {
 	if (site.placement === placements && site.placed !== undefined) return site.placed;

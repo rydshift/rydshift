@@ -10,17 +10,20 @@ use rustc_attr_ir::LangItem;
 use rustc_hir::def_id::CRATE_DEF_ID;
 use rustc_middle::ty::{Ty, TyCtxt, TypingEnv};
 use rustc_span::{DUMMY_SP, RemapPathScopeComponents};
+use rydshift_ir::StdSource;
 use rydshift_ir::call::{PayloadIdentities, TypeIdentity};
 use rydshift_ir::std_sites::COMMIT;
 
 use super::Resolver;
+use super::deferred::Errors;
 
 /// The file of `core::panicking::panic`, whose name says where the session reads the source.
 const PANICKING: &str = "library/core/src/panicking.rs";
 
-/// Where the session reads the standard library's source, which the file of each of its panics
-/// the program instantiates is below, when the table was written for this rustc.
-pub(super) fn resolve(resolver: &Resolver<'_>) -> Option<String> {
+/// Where the standard library's source is, which the file of each of its panics the program
+/// instantiates is below, when the table was written for this rustc. A crate that keeps what it
+/// cannot translate is a dependency or packaged to publish, and places no program's panics.
+pub(super) fn resolve(resolver: &Resolver<'_>) -> Option<StdSource> {
     let tcx = resolver.tcx;
     let crate_span = tcx.def_span(CRATE_DEF_ID);
     let version = rustc_interface::util::rustc_version_str().unwrap_or_default();
@@ -33,6 +36,9 @@ pub(super) fn resolve(resolver: &Resolver<'_>) -> Option<String> {
         );
         return None;
     }
+    if resolver.errors == Errors::Deferred {
+        return Some(StdSource::Package(format!("/rustc/{COMMIT}/")));
+    }
     let base = source_base(tcx);
     if base.is_none() {
         resolver.error(
@@ -40,7 +46,7 @@ pub(super) fn resolve(resolver: &Resolver<'_>) -> Option<String> {
             "rydshift: the session names no source of the standard library's panic locations",
         );
     }
-    base
+    base.map(StdSource::Program)
 }
 
 /// rustc's identities of `&'static str` and `String`, the types the runtime makes a panic's

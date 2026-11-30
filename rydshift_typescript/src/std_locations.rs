@@ -4,8 +4,8 @@
 
 use std::fmt::Write;
 
-use rydshift_ir::Crate;
 use rydshift_ir::backend::OutputFile;
+use rydshift_ir::{Crate, StdSource};
 
 use super::decisions::TsProgram;
 use super::locations::LocationMember;
@@ -18,8 +18,8 @@ pub(super) fn has_std_locations(krate: &Crate) -> bool {
     krate.std_source.is_some()
 }
 
-/// The module that sets where the program's build read the library's source, where the crate
-/// places the library's panics.
+/// The module that sets where the library's source is, where the crate places the library's
+/// panics: a program's crate places them, and a package's for a program that does not.
 pub(super) fn std_locations_module(
     krate: &Crate,
     program: &TsProgram,
@@ -29,14 +29,15 @@ pub(super) fn std_locations_module(
         return Ok(None);
     };
     let namespace = RuntimeValue::Location.as_str();
-    let source = serde_json::to_string(source)
+    let set = match source {
+        StdSource::Program(_) => LocationMember::SetStd,
+        StdSource::Package(_) => LocationMember::SetStdDefault,
+    };
+    let source = serde_json::to_string(source.path())
         .map_err(|error| format!("cannot write where the library's source is: {error}"))?;
     let runtime = program.runtime.as_deref().unwrap_or(RUNTIME_MODULE);
     let mut imports = namespace.to_owned();
-    let mut code = format!(
-        "{namespace}.{set}({source});\n",
-        set = LocationMember::SetStd.as_str(),
-    );
+    let mut code = format!("{namespace}.{set}({source});\n", set = set.as_str(),);
     if let Some(identities) = composed_identities(krate)? {
         let type_id = RuntimeValue::TypeId.as_str();
         write!(imports, ", {type_id}")
@@ -68,7 +69,7 @@ pub(super) fn std_locations_module(
 /// A member of the runtime's `TypeId` namespace the crate's root sets.
 #[derive(Clone, Copy)]
 enum TypeIdMember {
-    /// Sets the program's table of composed identities.
+    /// Adds the crate's composed identities to the program's table.
     SetComposed,
 }
 

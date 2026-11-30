@@ -25,11 +25,11 @@ export type ComposedIdentityEntry = readonly [string, readonly string[], string]
 
 const composedKey = (template: string, atoms: readonly string[]): string => `${template}:${atoms.join(",")}`;
 
-let composedTable: ReadonlyMap<string, string> = new Map();
+const composedTable = new Map<string, string>();
 
-/** Sets rustc's identity of each instance of a composed type the program reads the identity of, which its build tabulates. */
+/** Adds rustc's identity of each instance of a composed type to the program's, whose build, and that of each package it imports, tabulates its own. */
 export function setComposedIdentities(entries: readonly ComposedIdentityEntry[]): undefined {
-  composedTable = new Map(entries.map(([template, atoms, identity]) => [composedKey(template, atoms), identity]));
+  for (const [template, atoms, identity] of entries) composedTable.set(composedKey(template, atoms), identity);
 }
 
 /**

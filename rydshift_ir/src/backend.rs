@@ -234,6 +234,8 @@ pub struct Package<'package> {
     /// Its name in the output language's registry.
     pub name: &'package str,
     pub version: &'package str,
+    /// The license of its crate, as its manifest says it.
+    pub license: Option<&'package str>,
     /// The files generated for it, relative to the package.
     pub files: &'package [PathBuf],
 }

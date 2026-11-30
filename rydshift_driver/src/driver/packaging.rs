@@ -35,6 +35,7 @@ pub(super) struct Packaged<'build> {
     /// The package's name in the output language's registry.
     pub name: &'build str,
     pub version: &'build str,
+    pub license: Option<&'build str>,
     /// What generated code imports the package by, where the build says.
     pub specifier: Option<&'build str>,
     /// The back end that generated it, which describes it to its registry.
@@ -79,6 +80,7 @@ pub(super) fn finish(packaged: &Packaged<'_>) -> Result<(), String> {
     let described = packaged.back_end.package(&Package {
         name: packaged.name,
         version: packaged.version,
+        license: packaged.license,
         files: &kept.files,
     })?;
     for file in &described.files {

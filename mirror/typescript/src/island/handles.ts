@@ -59,11 +59,11 @@ export function foldCodec(codecs: unknown, index: number): unknown {
 /** An entry of the program's table of codecs: the template, its atoms' identities, and the instance's codec. */
 export type TabledCodecEntry = readonly [string, readonly string[], MessageCodec<unknown>];
 
-let tabledCodecs: ReadonlyMap<string, MessageCodec<unknown>> = new Map();
+const tabledCodecs = new Map<string, MessageCodec<unknown>>();
 
-/** Sets the codec of each instance generic code looks one up of, which the program's build tabulates. */
+/** Adds the codec of each instance generic code looks one up of, which the program's build, and that of each package it imports, tabulates. */
 export function setTabledCodecs(entries: readonly TabledCodecEntry[]): undefined {
-	tabledCodecs = new Map(entries.map(([template, atoms, codec]) => [`${template}:${atoms.join(",")}`, codec]));
+	for (const [template, atoms, codec] of entries) tabledCodecs.set(`${template}:${atoms.join(",")}`, codec);
 }
 
 /**

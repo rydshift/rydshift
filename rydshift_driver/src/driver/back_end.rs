@@ -199,6 +199,7 @@ impl Codegen for Plugin {
         let request = Request::Package(PackageRequest {
             name: package.name.to_owned(),
             version: package.version.to_owned(),
+            license: package.license.map(str::to_owned),
             files: package.files.to_vec(),
         });
         match self.ask(request)? {

@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, it } from "vitest";
+import { describe, expect, it } from "vitest";
 import { composedIdentity, setComposedIdentities } from "../src/lang/type-id.ts";
 import { identified, identityOf, tuple } from "../src/slice/sort/compose.ts";
 
@@ -10,14 +10,17 @@ const PAIR = "00000000000000050000000000000006";
 const layout = (identity: string) => ({ size: 1, align: 1, copy: true, freeze: true, name: "u8", identity });
 
 describe("the identity of a composed type", () => {
-	afterEach(() => {
-		setComposedIdentities([]);
-	});
-
 	it("is the program's table's, keyed by its template and its atoms' identities in order", () => {
 		setComposedIdentities([[TEMPLATE, [BYTE, WORD], PAIR]]);
 		expect(composedIdentity(TEMPLATE, [BYTE, WORD])).toBe(PAIR);
 		expect(() => composedIdentity(TEMPLATE, [WORD, BYTE])).toThrow("did not tabulate");
+	});
+
+	it("is kept where a package the program imports adds its own", () => {
+		setComposedIdentities([[TEMPLATE, [BYTE, WORD], PAIR]]);
+		setComposedIdentities([[TEMPLATE, [WORD, WORD], WORD]]);
+		expect(composedIdentity(TEMPLATE, [BYTE, WORD])).toBe(PAIR);
+		expect(composedIdentity(TEMPLATE, [WORD, WORD])).toBe(WORD);
 	});
 
 	it("is looked up where generic code reads it, and absent of a layout no generic code reads it of", () => {

@@ -133,7 +133,10 @@ program reaches. The program places them: its crate writes a module of its own,
 first, as any of them may be the first one loaded (`rydshift_typescript/src/std_locations.rs`),
 and which sets where its build read the library's source (`Location.setStd`). The runtime reads
 a site as `stdAt(SITE)` (`lang/std-site.ts`), which places it once per placement, and reading
-one before the program set its source throws; Vitest's setup places every site at the tests' own
+one before the program set its source throws. A package's crate (`StdSource::Package`) sets the
+source as rustc's own build names it (`/rustc/<commit>/`, `Location.setStdDefault`), which names
+nothing of the machine that packaged it and which the program's own replaces, whichever loads
+first; Vitest's setup places every site at the tests' own
 location. Generated code declares each site it hands as a constant of its module
 (`Location.librarySite`, `Location.compiledSite`) and reads it with `Location.stdAt`, as a
 dependency is compiled without the program's source. A

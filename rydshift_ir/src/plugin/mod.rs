@@ -22,7 +22,7 @@ use crate::symbol::{CrateKey, SpanId};
 
 /// The version of `rydshift_ir` a back end is built against: the driver runs only one built
 /// against its own.
-pub const IR_VERSION: &str = "0.9.0";
+pub const IR_VERSION: &str = env!("CARGO_PKG_VERSION");
 
 /// Whether the build opted in to islands for what the back end's language cannot express.
 #[derive(Serialize, Deserialize, Clone, Copy, PartialEq, Eq, Debug)]
@@ -80,6 +80,7 @@ pub struct CheckIsland {
 pub struct PackageRequest {
     pub name: String,
     pub version: String,
+    pub license: Option<String>,
     pub files: Vec<PathBuf>,
 }
 
@@ -177,6 +178,7 @@ fn answer(back_end: &dyn Codegen, request: Request) -> Result<Answer, String> {
         Request::Package(package) => Ok(Answer::Packaged(back_end.package(&Package {
             name: &package.name,
             version: &package.version,
+            license: package.license.as_deref(),
             files: &package.files,
         })?)),
     }

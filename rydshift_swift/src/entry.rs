@@ -90,7 +90,7 @@ impl SwiftCodegen<'_> {
     /// entry sets.
     pub(super) fn std_locations_declaration(&self) -> Option<Declaration> {
         // A dependency carries no table: the program's own crate sets the one it runs with.
-        let source = self.context.krate.std_source.as_deref()?;
+        let source = self.context.krate.std_source.as_ref()?.path();
         let mut collections = Vec::new();
         let mut slices = Vec::new();
         let mut iterators = Vec::new();

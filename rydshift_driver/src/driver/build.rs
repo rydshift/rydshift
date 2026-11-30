@@ -32,6 +32,7 @@ struct Metadata {
 struct Package {
     name: String,
     version: String,
+    license: Option<String>,
     manifest_path: PathBuf,
     targets: Vec<Target>,
 }
@@ -370,6 +371,7 @@ pub(super) fn build(
                 crate_name: &library,
                 name,
                 version: &selected.version,
+                license: selected.license.as_deref(),
                 specifier: specifier.as_deref(),
                 back_end: &plugin,
                 links: &links,
