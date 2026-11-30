@@ -2,7 +2,7 @@
 //! addressed by 64 bits, and the WebAssembly unwinder of LLVM's libunwind, which a WASI program
 //! that unwinds links and rustc ships for 32-bit targets alone.
 
-use std::ffi::OsString;
+use std::ffi::{OsStr, OsString};
 use std::path::Path;
 use std::process::Command as Process;
 
@@ -50,6 +50,34 @@ impl NativeTools {
     }
 }
 
+/// What an environment says of the machine's own programs, the flags a C compiler takes and where
+/// its headers and libraries are, which a build for an island's target takes none of.
+const OF_THE_MACHINE: &[&str] = &[
+    "ASMFLAGS",
+    "CCC_OVERRIDE_OPTIONS",
+    "CFLAGS",
+    "CMAKE_BUILD_TYPE",
+    "CMAKE_PREFIX_PATH",
+    "CMAKE_TOOLCHAIN_FILE",
+    "COMPILER_PATH",
+    "CPATH",
+    "CPPFLAGS",
+    "C_INCLUDE_PATH",
+    "LDFLAGS",
+    "LIBRARY_PATH",
+    "MACOSX_DEPLOYMENT_TARGET",
+    "SDKROOT",
+];
+
+/// `program`, which builds for an island's target whatever the environment builds for.
+fn cross(program: impl AsRef<OsStr>) -> Process {
+    let mut process = Process::new(program);
+    for variable in OF_THE_MACHINE {
+        process.env_remove(variable);
+    }
+    process
+}
+
 /// Applies what the fork lacks to its source at `source`.
 pub(super) fn patch(source: &Path, work: &Path) -> Result<(), String> {
     let file = work.join("wasi-libc.patch");
@@ -80,12 +108,12 @@ pub(super) fn build_libc(
     let mut empty = Process::new(&tools.archiver);
     empty.arg("rc").arg(&builtins);
     ran(empty, "LLVM's archiver")?;
-    let define = |name: &str, value: &dyn AsRef<std::ffi::OsStr>| {
+    let define = |name: &str, value: &dyn AsRef<OsStr>| {
         let mut definition = OsString::from(format!("-D{name}="));
         definition.push(value.as_ref());
         definition
     };
-    let mut configure = Process::new("cmake");
+    let mut configure = cross("cmake");
     configure
         .arg("-S")
         .arg(source)
@@ -104,13 +132,13 @@ pub(super) fn build_libc(
         &format!("cmake's configuration of wasi-libc for {triple}"),
     )?;
     let jobs = std::thread::available_parallelism().map_or(1, std::num::NonZero::get);
-    let mut compile = Process::new("cmake");
+    let mut compile = cross("cmake");
     compile
         .arg("--build")
         .arg(build)
         .args(["--parallel", &jobs.to_string()]);
     ran(compile, &format!("cmake's build of wasi-libc for {triple}"))?;
-    let mut install = Process::new("cmake");
+    let mut install = cross("cmake");
     install.arg("--install").arg(build);
     ran(
         install,
@@ -130,7 +158,7 @@ pub(super) fn build_libunwind(
     std::fs::create_dir_all(build)
         .map_err(|error| format!("cannot create {}: {error}", build.display()))?;
     let object = build.join("Unwind-wasm.o");
-    let mut compile = Process::new(&tools.clang);
+    let mut compile = cross(&tools.clang);
     compile
         .arg(format!("--target={triple}"))
         .arg(format!("--sysroot={}", prefix.display()))
@@ -150,4 +178,22 @@ pub(super) fn build_libunwind(
     let mut archive = Process::new(&tools.archiver);
     archive.arg("rc").arg(&library).arg(&object);
     ran(archive, "LLVM's archiver")
+}
+
+#[cfg(test)]
+mod tests {
+    use super::{OF_THE_MACHINE, cross};
+
+    #[test]
+    fn a_build_for_the_target_takes_no_flags_of_the_machine() {
+        let process = cross("cmake");
+        let removed: Vec<_> = process
+            .get_envs()
+            .filter(|(_, value)| value.is_none())
+            .map(|(name, _)| name.to_os_string())
+            .collect();
+        assert_eq!(removed, OF_THE_MACHINE);
+        assert!(removed.contains(&"CFLAGS".into()));
+        assert!(removed.contains(&"LDFLAGS".into()));
+    }
 }
