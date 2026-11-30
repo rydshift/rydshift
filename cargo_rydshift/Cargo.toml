@@ -1,7 +1,13 @@
 [package]
 name = "cargo_rydshift"
-version = "0.1.0"
-edition = "2024"
+version.workspace = true
+edition.workspace = true
+rust-version = "1.100"
+license.workspace = true
+repository.workspace = true
+readme.workspace = true
+keywords.workspace = true
+categories.workspace = true
 description = "`cargo rydshift`: installs and runs the Rydshift driver from a stable toolchain"
 
 [[bin]]
@@ -9,7 +15,7 @@ name = "cargo-rydshift"
 path = "src/main.rs"
 
 [dependencies]
-rydshift_ir = { path = "../rydshift_ir" }
+rydshift_ir = { workspace = true }
 toml = { version = "1.1.8", default-features = false, features = ["display", "parse", "serde"] }
 
 [lints]

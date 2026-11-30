@@ -1,8 +1,17 @@
 [package]
 name = "rydshift_island"
-version = "0.1.0"
-edition = "2024"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+readme.workspace = true
+keywords.workspace = true
+categories.workspace = true
 description = "What a crate with islands stands on; its source is injected into that crate"
+
+# What is compiled takes a nightly; docs.rs documents the sources.
+[package.metadata.docs.rs]
+no-default-features = true
 
 [lib]
 

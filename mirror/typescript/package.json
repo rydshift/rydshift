@@ -1,8 +1,8 @@
 {
 	"name": "@rydshift/mirror",
-	"version": "0.1.6",
+	"version": "0.2.0",
 	"description": "TypeScript runtime helpers for Rydshift transpiled code",
-	"license": "ISC",
+	"license": "MIT",
 	"type": "module",
 	"sideEffects": [
 		"./dist/io/io.js",
@@ -29,7 +29,7 @@
 	],
 	"repository": {
 		"type": "git",
-		"url": "https://github.com/jakoblochinski/rydshift",
+		"url": "git+https://github.com/rymskip/rydshift.git",
 		"directory": "mirror/typescript"
 	},
 	"keywords": [
@@ -40,6 +40,7 @@
 	],
 	"scripts": {
 		"build": "deno run -A npm:typescript@7.0.2/tsc -p .",
+		"prepublishOnly": "rm -rf dist && pixi run build:mirror",
 		"test": "deno run -A npm:typescript@7.0.2/tsc -p tsconfig.test.json && vitest run"
 	},
 	"devDependencies": {

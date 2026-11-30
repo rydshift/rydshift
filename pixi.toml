@@ -97,6 +97,8 @@ verify = "cargo run --quiet -p cli --bin verify --"
 "test:unit" = { cmd = "cargo test --workspace", depends-on = ["build:compiler"] }
 # The generated code of each fixture module the last run passed, against its insta snapshot.
 "test:snapshots" = "cargo test -p cli --test generated"
+# Every crate as it is published, packed, and the runtime's npm package. `verify` builds them.
+"check:publish" = { cmd = "cargo publish --workspace --dry-run --no-verify && npm pack --dry-run ./mirror/typescript", depends-on = ["build:mirror"] }
 # The crates published for stable Rust, checked by the stable toolchain. Cargo reads its
 # configuration from the directory it runs in, and the repository's is nightly's, so it runs
 # from cargo's home.

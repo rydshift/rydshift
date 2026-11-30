@@ -1,7 +1,12 @@
 [package]
 name = "rydshift_driver"
-version = "0.1.0"
-edition = "2024"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+readme.workspace = true
+keywords.workspace = true
+categories.workspace = true
 description = "The Rydshift driver: rustc, resolving each crate to the Rydshift IR"
 
 # A rustc driver: it links the compiler's own crates (`rustc-dev` component).
@@ -13,7 +18,7 @@ name = "rydshift-driver"
 path = "src/main.rs"
 
 [dependencies]
-rydshift_ir = { path = "../rydshift_ir", features = ["exhaustive"] }
+rydshift_ir = { workspace = true, features = ["exhaustive"] }
 serde = { version = "1.0.229", features = ["derive"] }
 serde_json = "1.0.154"
 toml = { version = "1.1.8", default-features = false, features = ["parse", "serde"] }

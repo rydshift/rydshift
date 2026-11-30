@@ -17,6 +17,9 @@ did not pass runs again, a parity suite that was stopped going on where it stopp
 before it is checked, and `snapshots` runs again after either suite does, as it compares the
 code the suites keep. `--pipeline a,b` runs the steps named, and `--fail-fast` stops at the first that fails.
 
+`pixi run check:publish` packs every crate that is published, which `verify` has built, and lists
+what the runtime's npm package holds; it takes a clean tree.
+
 ## The conformance runner
 
 Each run records, per back end, what failed: the module, binary or part of each suite's build

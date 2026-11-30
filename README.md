@@ -168,7 +168,25 @@ How each lowers Rust is in [docs/typescript.md](docs/typescript.md) and
 | `&mut` whose borrow ends with the call | `inout`; otherwise the runtime's `MutRef` |
 | `panic!`, failed `unwrap`, out-of-bounds indexing | a typed `throws(Panic)` with Rust's message and location, or an abort under `panic = "abort"` |
 
+## Installing
+
+```bash
+cargo install --locked cargo_rydshift        # the launcher, on stable Rust
+cargo rydshift install rydshift_typescript   # a back end: rydshift_typescript or rydshift_swift
+```
+
+The launcher installs the nightly the driver is built against, with rustup, and the driver itself
+the first time a build needs them. Generated TypeScript imports the runtime from npm
+(`npm install @rydshift/mirror`). Rust that calls the browser or Apple's frameworks depends on the
+`rydshift` crate, with a feature per platform.
+
+```bash
+cargo rydshift build --backend typescript --out out/
+```
+
 ## Requirements
+
+To build this repository:
 
 - [pixi](https://pixi.sh). The pixi environment provides rustup, Deno and a C
   toolchain.
@@ -185,7 +203,7 @@ How each lowers Rust is in [docs/typescript.md](docs/typescript.md) and
 
 ## Usage
 
-Build:
+In this repository `pixi run rydshift` is `cargo rydshift` built from the tree. Build:
 
 ```bash
 pixi run build
@@ -216,7 +234,7 @@ pixi run rydshift compile --backend typescript src/shapes.rs --out out/
 pixi run rydshift compile --backend swift --bin src/main.rs --out out/
 ```
 
-Package a library for the registry, as an npm package or a SwiftPM package:
+Package a library for the registry, as a JSR package or a SwiftPM package:
 
 ```bash
 pixi run rydshift package --backend typescript --manifest-path path/to/Cargo.toml --name @scope/name --out out/

@@ -1,8 +1,16 @@
 [package]
 name = "rydshift"
-version = "0.1.0"
-edition = "2024"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+readme.workspace = true
+keywords.workspace = true
+categories.workspace = true
 description = "The platforms, for Rust that rydshift translates: the web's API, generated from its WebIDL, and Apple's."
+
+[package.metadata.docs.rs]
+all-features = true
 
 [features]
 apple = []
@@ -14,8 +22,6 @@ swiftui = ["foundation"]
 appkit = ["foundation"]
 uikit = ["foundation"]
 web = []
-
-[dependencies]
 
 [lints]
 workspace = true

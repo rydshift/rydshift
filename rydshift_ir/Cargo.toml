@@ -1,7 +1,13 @@
 [package]
 name = "rydshift_ir"
-version = "0.1.0"
-edition = "2024"
+version.workspace = true
+edition.workspace = true
+rust-version = "1.100"
+license.workspace = true
+repository.workspace = true
+readme.workspace = true
+keywords.workspace = true
+categories.workspace = true
 description = "The Rydshift IR, the contract a back end implements, and island selection"
 
 [features]
@@ -10,7 +16,7 @@ description = "The Rydshift IR, the contract a back end implements, and island s
 exhaustive = []
 
 [dependencies]
-rydshift_island = { path = "../rydshift_island", default-features = false }
+rydshift_island = { workspace = true }
 serde = { version = "1.0.229", features = ["derive"] }
 serde_json = { version = "1.0.154", features = ["unbounded_depth"] }
 
