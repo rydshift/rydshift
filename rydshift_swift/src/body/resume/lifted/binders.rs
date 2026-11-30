@@ -154,9 +154,9 @@ fn expression(value: &Expression, counts: &mut BTreeMap<String, usize>) {
             expression(base, counts);
             expression(index, counts);
         }
-        Expression::Cast { value, .. } | Expression::FunctionValue { value, .. } => {
-            expression(value, counts)
-        }
+        Expression::Cast { value, .. }
+        | Expression::FunctionValue { value, .. }
+        | Expression::Contextual(value) => expression(value, counts),
         Expression::Tuple(parts) | Expression::Array(parts) => {
             for part in parts {
                 expression(part, counts);

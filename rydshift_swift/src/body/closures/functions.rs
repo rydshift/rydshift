@@ -105,7 +105,8 @@ impl<'ir> Lowering<'ir, '_> {
     }
 
     /// A non-generic function as a value, wrapping it where its Swift parameters differ from
-    /// Rust's function value or where it tracks its caller.
+    /// Rust's function value, where it tracks its caller, or where it is the main actor's, whose
+    /// name alone Swift converts to no function type that does not say so.
     pub(super) fn plain_function_value(
         &mut self,
         function: &'ir Function,
@@ -113,7 +114,10 @@ impl<'ir> Lowering<'ir, '_> {
         call: Option<&'ir Call>,
         span: SpanId,
     ) -> Option<SwiftExpression> {
-        if !function.caller.tracks() && !takes_inout(function) {
+        if !function.caller.tracks()
+            && !takes_inout(function)
+            && !self.module.context.main_actor.runs_on_main(function.symbol)
+        {
             let params: Vec<Type> = function
                 .parameter_types()
                 .into_iter()

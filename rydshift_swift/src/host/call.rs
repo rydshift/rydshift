@@ -138,7 +138,8 @@ impl<'ir> Lowering<'ir, '_> {
                             throws: None,
                             output: self.module.built_type(&argument.ty, builder, Some(span))?,
                             body: vec![Statement::Return(Some(made))],
-                        },
+                        }
+                        .contextual(),
                     });
                 }
                 // A future is handed as the runtime's future of it.

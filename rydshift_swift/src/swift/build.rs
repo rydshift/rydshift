@@ -189,6 +189,11 @@ impl Expression {
         }
     }
 
+    /// The closure this is, written where it is handed.
+    pub fn contextual(self) -> Expression {
+        Expression::Contextual(Box::new(self))
+    }
+
     /// `index`, a position or a count, as a Swift `Int`. No platform's `usize` is wider than
     /// 128 bits, so its magnitude always fits.
     pub fn index(index: usize) -> Expression {

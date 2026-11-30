@@ -165,7 +165,8 @@ pub(super) fn machine_step(
                         throws: Some(cancels()),
                         output: poll.clone(),
                         body,
-                    },
+                    }
+                    .contextual(),
                 ])
                 .tried_as(Thrown::Cancellation),
         ))];

@@ -8,7 +8,7 @@
 //! A closure held in a constant may escape, so one that names a parameter that may not, a
 //! nonescaping function, an `inout` or `self`, is left where it is. So is one that takes a tuple,
 //! or gives a function that does, whose constant the compiler crashes on as it writes the thunk
-//! to a pack's elements.
+//! to a pack's elements, and one whose parameter says where it runs (`Expression::Contextual`).
 
 use std::collections::BTreeSet;
 
@@ -284,6 +284,7 @@ fn called_in(
         | Expression::Forced(base)
         | Expression::InOut(base)
         | Expression::Whole(base)
+        | Expression::Contextual(base)
         | Expression::Cast { value: base, .. }
         | Expression::FunctionValue { value: base, .. }
         | Expression::Prefix { operand: base, .. } => called_in(base, rewritten, count, pinned),
@@ -326,6 +327,7 @@ fn names_any(expression: &Expression, pinned: &BTreeSet<String>) -> bool {
         | Expression::Forced(base)
         | Expression::InOut(base)
         | Expression::Whole(base)
+        | Expression::Contextual(base)
         | Expression::Cast { value: base, .. }
         | Expression::FunctionValue { value: base, .. }
         | Expression::Prefix { operand: base, .. } => names(base),

@@ -156,6 +156,7 @@ impl<'ir> Lowering<'ir, '_> {
                             }]),
                     ))],
                 }
+                .contextual()
             }
             // The platform may call it on another thread: what it hands crosses to the main
             // thread, where the closure runs after what the main thread was asked to run before.
@@ -178,7 +179,8 @@ impl<'ir> Lowering<'ir, '_> {
                             throws: Some(panics()),
                             output: SwiftType::unit(),
                             body: vec![Statement::Expression(call)],
-                        }],
+                        }
+                        .contextual()],
                     )));
                 } else {
                     let body = vec![
@@ -190,14 +192,15 @@ impl<'ir> Lowering<'ir, '_> {
                         Statement::Return(Some(given_value)),
                     ];
                     transported.push(Statement::Return(Some(
-                        apple("Boundary")
-                            .member("hopReturning")
-                            .call(vec![Expression::Closure {
+                        apple("Boundary").member("hopReturning").call(vec![
+                            Expression::Closure {
                                 params: Vec::new(),
                                 throws: Some(panics()),
                                 output: platform_output.clone(),
                                 body,
-                            }]),
+                            }
+                            .contextual(),
+                        ]),
                     )));
                 }
                 Expression::Closure {
@@ -206,6 +209,7 @@ impl<'ir> Lowering<'ir, '_> {
                     output: platform_output,
                     body: transported,
                 }
+                .contextual()
             }
         };
         let dropped = (*delivery == Delivery::During).then_some(callback);

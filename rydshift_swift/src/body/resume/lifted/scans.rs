@@ -88,6 +88,7 @@ fn inferred_type(value: &Expression) -> Option<Type> {
             | Expression::Indexed { .. }
             | Expression::Cast { .. }
             | Expression::FunctionValue { .. }
+            | Expression::Contextual(_)
             | Expression::Metatype(_)
             | Expression::Typed { .. }
             | Expression::Closure { .. }
@@ -117,6 +118,7 @@ fn inferred_type(value: &Expression) -> Option<Type> {
         | Expression::Indexed { .. }
         | Expression::Metatype(_)
         | Expression::Closure { .. }
+        | Expression::Contextual(_)
         | Expression::Asynchronous { .. } => None,
     }
 }

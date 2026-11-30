@@ -413,6 +413,9 @@ pub enum Expression {
         output: Type,
         body: Vec<Statement>,
     },
+    /// A closure written where it is handed: where it runs, and whether it may be sent, is its
+    /// parameter's to say, which a constant of the closure's own type would not.
+    Contextual(Box<Expression>),
     /// A closure of no parameters that awaits what it calls: `{ () async throws(T) -> O in .. }`.
     Asynchronous {
         throws: Option<Throws>,

@@ -97,7 +97,9 @@ impl Printer {
                     arguments.join(", ")
                 )
             }
-            Expression::FunctionValue { value, .. } => self.expression(value, position),
+            Expression::FunctionValue { value, .. } | Expression::Contextual(value) => {
+                self.expression(value, position)
+            }
             Expression::Cast { value, ty, cast } => {
                 let operator = match cast {
                     Cast::Up => "as",

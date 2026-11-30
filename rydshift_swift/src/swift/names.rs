@@ -143,9 +143,9 @@ pub fn expression_names(value: &Expression, locals: Locals, visit: &mut impl FnM
                 expression_names(&argument.value, locals, visit);
             }
         }
-        Expression::Cast { value, .. } | Expression::FunctionValue { value, .. } => {
-            expression_names(value, locals, visit)
-        }
+        Expression::Cast { value, .. }
+        | Expression::FunctionValue { value, .. }
+        | Expression::Contextual(value) => expression_names(value, locals, visit),
         Expression::Closure { body, .. } | Expression::Asynchronous { body, .. } => {
             statement_names(body, locals, visit);
         }

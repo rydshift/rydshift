@@ -281,6 +281,7 @@ fn read_of(expression: Expression, names: &BTreeSet<String>) -> Expression {
             value: boxed(value),
             ty,
         },
+        Expression::Contextual(closure) => Expression::Contextual(boxed(closure)),
         Expression::Closure {
             params,
             throws,

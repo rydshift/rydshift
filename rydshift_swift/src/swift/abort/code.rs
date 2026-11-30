@@ -251,6 +251,7 @@ pub(super) fn expression(written: Expression) -> Expression {
             value: boxed(*value),
             ty: ty(target),
         },
+        Expression::Contextual(closure) => Expression::Contextual(boxed(*closure)),
         Expression::Metatype(named) => Expression::Metatype(ty(named)),
         Expression::Typed { literal, ty: read } => Expression::Typed {
             literal,
