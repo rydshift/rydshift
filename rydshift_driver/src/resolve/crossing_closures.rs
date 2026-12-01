@@ -7,7 +7,7 @@
 use rustc_hir::def::DefKind;
 use rustc_hir::def_id::{DefId, LocalDefId};
 use rustc_hir::{OpaqueTyOrigin, RpitContext};
-use rustc_middle::ty::TyKind;
+use rustc_middle::ty::{Ty, TyKind, TypeVisitableExt};
 use rydshift_ir::generics::GenericParamId;
 use rydshift_ir::host::web::workers::{
     ClosureInstances, EnclosingInstance, LinkedClosureInstances, LinkedValueInstances,
@@ -96,6 +96,35 @@ impl Resolver<'_> {
         crossing.sort_by_key(|span| span.index);
         crossing.dedup();
         crossing
+    }
+
+    /// Records that `owner` makes the function `ty` names a value at `span`: where `owner` is
+    /// generic, one that names none of its parameters is the same value at every instance, and
+    /// any other is registered for each.
+    pub(in crate::resolve) fn record_function_value(
+        &self,
+        owner: DefId,
+        ty: Ty<'_>,
+        span: rustc_span::Span,
+    ) {
+        let tcx = self.tcx;
+        let root = tcx.typeck_root_def_id(owner);
+        if ty.has_non_region_param() || !tcx.def_kind(root).is_fn_like() {
+            self.record_valued_owner(owner);
+            return;
+        }
+        if tcx.generics_of(root).requires_monomorphization(tcx) {
+            let span = self.span(span);
+            self.plain_values.borrow_mut().insert(span);
+        }
+    }
+
+    /// Where each function value of generic code that names none of the code's parameters is
+    /// made, in order.
+    pub(in crate::resolve) fn plain_value_spans(&self) -> Vec<SpanId> {
+        let mut spans: Vec<SpanId> = self.plain_values.borrow().iter().copied().collect();
+        spans.sort_by_key(|span| span.index);
+        spans
     }
 
     /// Records that `owner`, where it is generic, makes a function a value.

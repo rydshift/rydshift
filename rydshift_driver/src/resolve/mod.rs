@@ -166,6 +166,8 @@ pub struct Resolver<'tcx> {
     /// The generic functions that make a function, a constructor or a trait's method a value,
     /// which a worker's message may hold as a function pointer.
     valued_owners: RefCell<FxHashSet<LocalDefId>>,
+    /// Where each function value of generic code that names none of its parameters is made.
+    plain_values: RefCell<FxHashSet<SpanId>>,
     /// Whether a worker's message was walked, which only a crate that spawns workers does.
     messages_walked: Cell<bool>,
     /// The closures of linked crates a worker's message may hold, each with a body of the
@@ -453,6 +455,7 @@ pub fn declare_crate(
         crossing_closures: RefCell::default(),
         closure_spans: RefCell::default(),
         valued_owners: RefCell::default(),
+        plain_values: RefCell::default(),
         messages_walked: Cell::new(false),
         linked_crossing: RefCell::default(),
         messages_owner: Cell::new(None),

@@ -15,7 +15,6 @@ use rydshift_ir::symbol::{CallerLocation, LocalId, SpanId, StdPanicSite};
 use rydshift_ir::types::Type;
 
 use super::super::body::Dest;
-use super::super::host::functions::plain_function;
 use super::super::js::Param as JsParam;
 use super::super::names::value_case;
 use super::super::runtime::dynamic::ClosureMethod;
@@ -202,15 +201,10 @@ impl<'a> TsCodegen<'_, 'a> {
                 for flag in flags {
                     self.push(flag);
                 }
-                // A function of the standard library made a value in code of no type parameters
-                // is the module's constant, which it registers, so that a worker's message can
-                // name it.
+                // A function of the standard library that is one value is the module's constant,
+                // which it registers, so that a worker's message can name it.
                 if kind == ClosureKind::StandardFunction {
-                    if self
-                        .item
-                        .get()
-                        .is_some_and(|item| plain_function(self.index, item))
-                    {
+                    if self.makes_one_value(span) {
                         return self.hoisted_pointer(function, ty, span);
                     }
                     if let Some(values) = self.value_instances_here() {

@@ -143,8 +143,9 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                 }
                 _ => {
                     let concrete = self.at_instance(source_ty, arguments);
+                    self.resolver.record_valued_owner(self.owner);
                     WorkerRuns::Function(Box::new(Expression {
-                        kind: self.function_item(value, concrete, span),
+                        kind: self.function_named(value, concrete, span),
                         ty: self.ty(concrete, span),
                         span: self.resolver.span(span),
                     }))

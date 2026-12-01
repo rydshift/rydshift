@@ -95,20 +95,26 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
         self.js.ident(&name)
     }
 
-    /// The function value `make` makes at `span`, which in code of no type parameters is the
-    /// module's constant, registered under the place's key: the same function wherever it is
-    /// evaluated, which a worker's message can name.
+    /// Whether a function value made at `span` is one value wherever it is evaluated: made in
+    /// code of no type parameters, or naming none of the generic code's it is made in.
+    pub(crate) fn makes_one_value(&self, span: SpanId) -> bool {
+        self.krate.plain_values.contains(&span)
+            || self
+                .item
+                .get()
+                .is_some_and(|item| plain_function(self.index, item))
+    }
+
+    /// The function value `make` makes at `span`, which is the module's constant where it is one
+    /// value, registered under the place's key: the same function wherever it is evaluated, which
+    /// a worker's message can name.
     pub(crate) fn hoisted_value(
         &self,
         span: SpanId,
         ty: &Type,
         make: impl FnOnce() -> JsExpression<'a>,
     ) -> JsExpression<'a> {
-        if !self
-            .item
-            .get()
-            .is_some_and(|item| plain_function(self.index, item))
-        {
+        if !self.makes_one_value(span) {
             return match self.value_instances_here() {
                 Some(values) => self.instance_value(values, span, ty, make),
                 None => make(),

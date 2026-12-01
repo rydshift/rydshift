@@ -305,6 +305,10 @@ pub struct Library {
     pub composed_identities: Vec<IdentityEntry>,
     /// The closures of its own a worker's message may hold, by where each is written.
     pub crossing_closures: Vec<SpanId>,
+    /// The function values its generic code makes that name none of that code's parameters, by
+    /// where each is made: each is one value, which the module registers.
+    #[serde(default)]
+    pub plain_values: Vec<SpanId>,
     /// Those of them written in generic functions, with the instances each is registered for.
     #[serde(default)]
     pub closure_instances: Vec<crate::host::web::workers::ClosureInstances>,
@@ -325,6 +329,7 @@ impl Library {
                 spans: self.spans,
                 layouts: self.layouts,
                 crossing_closures: self.crossing_closures,
+                plain_values: self.plain_values,
                 closure_instances: self.closure_instances,
                 value_instances: self.value_instances,
             },
@@ -381,6 +386,7 @@ pub struct LibraryRef<'ir> {
     pub identity_templates: &'ir [PortableTemplate],
     pub composed_identities: &'ir [IdentityEntry],
     pub crossing_closures: &'ir [SpanId],
+    pub plain_values: &'ir [SpanId],
     pub closure_instances: &'ir [crate::host::web::workers::ClosureInstances],
     pub value_instances: &'ir [crate::host::web::workers::ValueInstances],
 }

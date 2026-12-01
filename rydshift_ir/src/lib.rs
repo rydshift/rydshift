@@ -187,6 +187,9 @@ pub struct Crate {
     /// The closures a worker's message may hold, by where each is written: each is made by a
     /// function of what it captured, which the module registers.
     pub crossing_closures: Vec<symbol::SpanId>,
+    /// The function values its generic code makes that name none of that code's parameters, by
+    /// where each is made: each is one value, which the module registers.
+    pub plain_values: Vec<symbol::SpanId>,
     /// Those of them written in generic functions, with the instances each is registered for.
     pub closure_instances: Vec<host::web::workers::ClosureInstances>,
     /// The generic functions that make functions values a worker's message may hold, with the
@@ -287,6 +290,9 @@ pub struct Linked {
     pub layouts: Layouts,
     /// The closures of its own a worker's message may hold, by where each is written.
     pub crossing_closures: Vec<symbol::SpanId>,
+    /// The function values its generic code makes that name none of that code's parameters, by
+    /// where each is made: each is one value, which the module registers.
+    pub plain_values: Vec<symbol::SpanId>,
     /// Those of them written in generic functions, with the instances each is registered for.
     pub closure_instances: Vec<host::web::workers::ClosureInstances>,
     /// The generic functions that make functions values a worker's message may hold, with the

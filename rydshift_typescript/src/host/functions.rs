@@ -40,6 +40,9 @@ struct FunctionValues<'index, 'ir> {
     /// Each closure written in a generic function that the module registers for its instances,
     /// beside the function.
     registered: Vec<(SymbolId, Expression)>,
+    /// The function values of generic code that name none of its parameters, by where each is
+    /// made.
+    plain_values: &'ir [SpanId],
     /// The generic functions that register the values they make, for their instances.
     valued: &'ir [ValueInstances],
     /// Each value a generic function of `valued` makes, beside the function.
@@ -126,7 +129,9 @@ impl References for FunctionValues<'_, '_> {
     }
 
     fn value_made(&mut self, value: &Expression) {
-        if let Some(within) = self.within
+        if self.plain_values.contains(&value.span) {
+            self.registers = true;
+        } else if let Some(within) = self.within
             && !self.plain_function
             && self.valued.iter().any(|values| values.function == within)
         {
@@ -176,6 +181,7 @@ fn function_values<'ir>(
         index,
         crossing: &krate.crossing_closures,
         instanced: &krate.closure_instances,
+        plain_values: &krate.plain_values,
         valued: &krate.value_instances,
         values: Vec::new(),
         found: Vec::new(),

@@ -111,10 +111,19 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
         ty: Ty<'tcx>,
         span: Span,
     ) -> ExpressionKind {
-        // A value made in generic code is registered for each instance of that code.
         if let TyKind::FnDef(..) = ty.kind() {
-            self.resolver.record_valued_owner(self.owner);
+            self.resolver.record_function_value(self.owner, ty, span);
         }
+        self.function_named(id, ty, span)
+    }
+
+    /// The function `ty` names, as `function_item` makes it a value.
+    pub(in crate::resolve) fn function_named(
+        &mut self,
+        id: ExprId,
+        ty: Ty<'tcx>,
+        span: Span,
+    ) -> ExpressionKind {
         match ty.kind() {
             TyKind::FnDef(def_id, arguments) if self.resolver.is_user(*def_id) => {
                 match self.resolver.symbol_of(*def_id) {

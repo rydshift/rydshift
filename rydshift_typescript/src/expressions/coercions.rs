@@ -14,7 +14,6 @@ use rydshift_ir::types::Type;
 
 use super::super::TsCodegen;
 use super::super::calls::records::supertraits::declared;
-use super::super::host::functions::plain_function;
 use super::super::host::worker::spawned;
 use super::super::runtime::RuntimeValue;
 use super::super::runtime::dynamic::{DynDrop, DynField, DynMade};
@@ -169,11 +168,7 @@ impl<'a> TsCodegen<'_, 'a> {
             operand.kind,
             ExpressionKind::Closure { .. } | ExpressionKind::Constructor { .. }
         ) {
-            if self
-                .item
-                .get()
-                .is_some_and(|item| plain_function(self.index, item))
-            {
+            if self.makes_one_value(operand.span) {
                 return self.hoisted_pointer(value, &expression.ty, expression.span);
             }
             // In generic code, the one registered for the instance it runs as.

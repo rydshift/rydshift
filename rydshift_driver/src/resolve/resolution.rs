@@ -148,6 +148,7 @@ pub fn resolve_crate<'tcx>(
     let std_source = super::std_locations::resolve(&resolver);
     let payload_identities = super::std_locations::payload_identities(&resolver);
     let crossing_closures = resolver.crossing_closure_spans();
+    let plain_values = resolver.plain_value_spans();
     let spans = resolver.spans.into_inner();
     let source_files = spans.source_files().to_vec();
     Resolution {
@@ -190,6 +191,7 @@ pub fn resolve_crate<'tcx>(
             symbols: resolver.symbols.into_inner(),
             layouts: settled.layouts,
             crossing_closures,
+            plain_values,
             closure_instances,
             value_instances,
             linked_closure_instances,

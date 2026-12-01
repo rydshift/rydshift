@@ -245,6 +245,7 @@ impl Crates<'_> {
             symbols,
             layouts: parts.linked.layouts,
             crossing_closures: parts.linked.crossing_closures,
+            plain_values: parts.linked.plain_values,
             closure_instances: parts.linked.closure_instances,
             value_instances: parts.linked.value_instances,
             linked_closure_instances: Vec::new(),
