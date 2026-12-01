@@ -8,19 +8,28 @@ use rydshift_ir::item::{Impl, Trait};
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::{AssociatedTypeId, StdAssociatedType, Type as IrType};
 
-use super::dropped_by_witness;
+use super::names::occurrence_suffix;
+use super::supertraits::BoundProjection;
+use super::{UNPROVED_SUPERTRAIT, dropped_by_witness, projection};
 use crate::SwiftCodegen;
 use crate::runtime::Runtime;
 use crate::runtime::thrown::panics;
 use crate::swift::{Declaration, Expression, Function, Generic, Param, Statement, Type};
 use crate::witnesses::associated::{associated_bound_member, associated_drop};
 
-fn value_name(name: &str, position: usize, associated: StdAssociatedType) -> String {
-    format!("{name}Bound{position}{}", associated.as_str())
+/// What names what `projected`, of a bound of the associated type `name`, gives: the bound's
+/// place, and the occurrence where the bound gives the associated type more than once.
+fn value_name(name: &str, projected: &BoundProjection) -> String {
+    format!(
+        "{name}Bound{}{}{}",
+        projected.index,
+        projected.associated.as_str(),
+        occurrence_suffix(projected.occurrence)
+    )
 }
 
-fn glue_name(protocol: &str, name: &str, position: usize, associated: StdAssociatedType) -> String {
-    format!("{protocol}_{}_Glue", value_name(name, position, associated))
+fn glue_name(protocol: &str, name: &str, projected: &BoundProjection) -> String {
+    format!("{protocol}_{}_Glue", value_name(name, projected))
 }
 
 impl SwiftCodegen<'_> {
@@ -109,9 +118,9 @@ impl SwiftCodegen<'_> {
                         continue;
                     };
                     let value = bounded.member(projected.associated.as_str(), Vec::new());
-                    let dropped = value_name(&name, position, projected.associated);
+                    let dropped = value_name(&name, &projected);
                     glues.push(Declaration::Witness {
-                        name: glue_name(protocol, &name, position, projected.associated),
+                        name: glue_name(protocol, &name, &projected),
                         generics: vec![Generic {
                             name: "Witness".to_owned(),
                             conforms: Some(Type::named(protocol, &[])),
@@ -191,7 +200,7 @@ impl SwiftCodegen<'_> {
                         self.proof_through_supertraits(proof, &projected.supertraits, place)?;
                     let ty = self.given_type(selected, projected.associated, place)?;
                     drops.push(self.associated_drop_function(
-                        &value_name(&name, position, projected.associated),
+                        &value_name(&name, &projected),
                         &ty,
                         place,
                     )?);
@@ -201,68 +210,74 @@ impl SwiftCodegen<'_> {
         Some(drops)
     }
 
-    /// The generated glue type for what an associated-type bound proof gives.
+    /// The generated glue type for what an associated-type bound proof gives, the bound at
+    /// `bound_index` or the supertrait of it `steps` reach.
     pub(crate) fn associated_projection_glue_type(
         &self,
         source: &Proof,
         associated: &AssociatedTypeId,
         bound_index: usize,
+        steps: &[SupertraitStep],
         given: StdAssociatedType,
         span: SpanId,
     ) -> Option<Type> {
-        let TraitId::User(symbol) = source.trait_ref.trait_id else {
+        let declaration = self.associated_declaration(source.trait_ref.trait_id, associated);
+        let bound = declaration
+            .and_then(|declaration| Some((declaration, declaration.bounds.get(bound_index)?)));
+        let Some((declaration, bound)) = bound else {
+            self.error(span, UNPROVED_SUPERTRAIT);
             return None;
         };
+        let reached = self.stepped_bound(bound, steps);
         // What the declaration fixes the bound's type at has the glue of that type, and no enum
         // of the protocol's (`associated_projection_glues`, which expands the bound).
-        let fixed = self
-            .context
-            .index
-            .trait_item(symbol)
-            .and_then(|trait_item| {
-                trait_item
-                    .associated_types
-                    .iter()
-                    .find(|declaration| declaration.id == *associated)
-            })
-            .and_then(|declaration| {
-                let bound = declaration.bounds.get(bound_index)?;
-                declaration.projections.iter().find_map(|equality| {
-                    let IrType::Projection {
-                        trait_ref,
-                        associated: projected,
-                    } = &equality.projection
-                    else {
-                        return None;
-                    };
-                    (*projected == AssociatedTypeId::Std(given)
-                        && trait_ref.trait_id == bound.trait_id
-                        && trait_ref.self_ty == bound.self_ty)
-                        .then(|| equality.value.clone())
-                })
-            });
+        let fixed = reached.as_ref().and_then(|reached| {
+            let projected = projection(reached, given);
+            declaration
+                .projections
+                .iter()
+                .find(|equality| equality.projection == projected)
+        });
         if let Some(fixed) = fixed {
-            return self.drop_glue_type(&fixed, span);
+            return self.drop_glue_type(&fixed.value, span);
         }
+        let expanded = self.expanded_bound(bound_index, bound, &declaration.projections);
+        let named = expanded.iter().find(|projected| {
+            projected.associated == given && reached.as_ref() == Some(&projected.trait_ref)
+        });
+        let Some(named) = named else {
+            self.error(span, UNPROVED_SUPERTRAIT);
+            return None;
+        };
         self.declared_glue_type(
             source.trait_ref.trait_id,
             self.witness_type(source, span)?,
             associated,
-            bound_index,
-            given,
+            named,
             span,
         )
     }
 
-    /// The enum beside the protocol of `trait_id` that drops what the bound at `bound_index` of
-    /// its `associated` gives as `given`, of `witness`.
+    /// The supertrait of `bound` that `steps` reach, at the bound's types.
+    fn stepped_bound(&self, bound: &TraitRef, steps: &[SupertraitStep]) -> Option<TraitRef> {
+        let mut reached = bound.clone();
+        for step in steps {
+            (_, reached) = self
+                .instantiated_supertraits(&reached)
+                .into_iter()
+                .find(|(known, _)| known == step)?;
+        }
+        Some(reached)
+    }
+
+    /// The enum beside the protocol of `trait_id` that drops what `projected`, of a bound of its
+    /// `associated`, gives, of `witness`.
     fn declared_glue_type(
         &self,
         trait_id: TraitId,
         witness: Type,
         associated: &AssociatedTypeId,
-        bound_index: usize,
-        given: StdAssociatedType,
+        projected: &BoundProjection,
         span: SpanId,
     ) -> Option<Type> {
         let TraitId::User(symbol) = trait_id else {
@@ -283,7 +298,7 @@ impl SwiftCodegen<'_> {
             self.error(span, "rydshift: a trait the Swift back end cannot name");
             return None;
         };
-        path.push(glue_name(&protocol, &name, bound_index, given));
+        path.push(glue_name(&protocol, &name, projected));
         Some(Type::Named {
             path,
             arguments: vec![witness],
@@ -326,7 +341,7 @@ impl SwiftCodegen<'_> {
                     )?
                     .member(projected.associated.as_str(), Vec::new());
                 Some(BoundDrop {
-                    name: value_name(name, position, projected.associated),
+                    name: value_name(name, &projected),
                     value,
                     supertraits: projected.supertraits,
                     associated: projected.associated,
@@ -364,7 +379,7 @@ impl SwiftCodegen<'_> {
 impl SwiftCodegen<'_> {
     /// Where `trait_ref` is a bound an associated type of a trait of the crate's declares, or a
     /// supertrait of one, and the trait's protocol drops what it gives as `given`: what names the
-    /// trait's witness, the associated type, and the bound's place.
+    /// trait's witness, the associated type, and what the bound gives.
     pub(crate) fn declared_bound(
         &self,
         trait_ref: &TraitRef,
@@ -381,18 +396,17 @@ impl SwiftCodegen<'_> {
             return None;
         };
         let declaration = self.associated_declaration(inner.trait_id, associated)?;
-        let position = declaration
+        let projected = declaration
             .bounds
             .iter()
             .enumerate()
-            .position(|(position, bound)| {
+            .flat_map(|(position, bound)| {
                 self.expanded_bound(position, bound, &declaration.projections)
-                    .iter()
-                    .any(|projected| {
-                        projected.associated == given
-                            && projected.trait_ref.trait_id == trait_ref.trait_id
-                            && projected.trait_ref.arguments == trait_ref.arguments
-                    })
+            })
+            .find(|projected| {
+                projected.associated == given
+                    && projected.trait_ref.trait_id == trait_ref.trait_id
+                    && projected.trait_ref.arguments == trait_ref.arguments
             })?;
         // The proof of a value generic code holds as `Any` is the one its impl registered, and
         // any other witness is one in scope.
@@ -415,7 +429,7 @@ impl SwiftCodegen<'_> {
         Some(DeclaredBound {
             source,
             associated: associated.clone(),
-            position,
+            projected,
         })
     }
 
@@ -441,8 +455,7 @@ impl SwiftCodegen<'_> {
             trait_id,
             witness,
             &declared.associated,
-            declared.position,
-            given,
+            &declared.projected,
             span,
         )?))
     }
@@ -452,7 +465,7 @@ impl SwiftCodegen<'_> {
 pub(crate) struct DeclaredBound {
     source: DeclaredSource,
     associated: AssociatedTypeId,
-    position: usize,
+    projected: BoundProjection,
 }
 
 /// What names the witness of the trait that declares the associated type.

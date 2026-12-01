@@ -8,7 +8,7 @@ use rydshift_ir::types::tried::standard_projections;
 use super::Met;
 use crate::SwiftCodegen;
 use crate::body::locations::{CALLER, location_literal};
-use crate::drops::projected::projected_drop_parameter;
+use crate::drops::projected::names::projected_drop_parameter;
 use crate::generics::witness_parameter;
 use crate::items::recast::{erased_form, erased_leaf, recast};
 use crate::swift::{
@@ -68,9 +68,13 @@ impl SwiftCodegen<'_> {
                 bridges.push((own_name.clone(), witness));
             }
             // The glue of what the bound gives is the requirement's of the same bound.
-            for associated in self.bound_given(bound, &function.generics.projections) {
-                let own_glue =
-                    projected_drop_parameter(offset.saturating_add(position), associated);
+            for (associated, occurrence) in self.bound_given(bound, &function.generics.projections)
+            {
+                let own_glue = projected_drop_parameter(
+                    offset.saturating_add(position),
+                    associated,
+                    occurrence,
+                );
                 if implemented
                     .params
                     .iter()
@@ -81,6 +85,7 @@ impl SwiftCodegen<'_> {
                         projected_drop_parameter(
                             met.offset.saturating_add(declared_position),
                             associated,
+                            occurrence,
                         ),
                     ));
                 }

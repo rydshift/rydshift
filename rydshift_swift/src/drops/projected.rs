@@ -4,12 +4,15 @@
 //! `TryFrom` or `TryInto`, what an operator gives and what `IntoIterator` makes, is dropped by the
 //! bound's witness, whose protocol has its drop.
 
+use rydshift_ir::call::supertraits::SupertraitStep;
 use rydshift_ir::call::{Proof, ProofSource, TraitId};
 use rydshift_ir::generics::{Generics, ProjectionEquality, TraitRef};
 use rydshift_ir::std_item::StdTrait;
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::{AssociatedTypeId, StdAssociatedType, Type};
 
+use self::names::{projected_drop_parameter, projected_glue_name};
+use self::proved::declared_by_user;
 use crate::SwiftCodegen;
 use crate::generics::Witnesses;
 use crate::generics::callables::callable;
@@ -25,6 +28,8 @@ pub(crate) mod associated;
 pub(crate) mod defaults;
 mod given;
 mod known;
+pub(crate) mod names;
+mod proved;
 mod standard;
 mod supertraits;
 mod witnesses;
@@ -98,16 +103,6 @@ pub(crate) fn projected_bounds<'bound>(
                 .map(move |associated| (index, bound, *associated))
         })
         .collect()
-}
-
-/// The name of the metatype parameter that drops what the bound of index `index` gives.
-pub(crate) fn projected_drop_parameter(index: usize, associated: StdAssociatedType) -> String {
-    format!("drop{}{index}", associated.as_str())
-}
-
-/// The name of the glue type that drops what the bound of `index` gives.
-pub(super) fn projected_glue_name(index: usize, associated: StdAssociatedType) -> String {
-    format!("Drop{}{index}", associated.as_str())
 }
 
 /// The proof among what an impl of `IntoIterator` is handed that what its `into_iter` makes is
@@ -250,8 +245,16 @@ impl SwiftCodegen<'_> {
                 Projected {
                     projection: projection(&projected.trait_ref, projected.associated),
                     glue: ProjectedGlue::Handed {
-                        param: projected_drop_parameter(index, projected.associated),
-                        glue: projected_glue_name(index, projected.associated),
+                        param: projected_drop_parameter(
+                            index,
+                            projected.associated,
+                            projected.occurrence,
+                        ),
+                        glue: projected_glue_name(
+                            index,
+                            projected.associated,
+                            projected.occurrence,
+                        ),
                     },
                 }
             })
@@ -380,6 +383,9 @@ impl SwiftCodegen<'_> {
             // What a supertrait of this code's own bound gives, the code was handed the glue of
             // for the bound, of the supertrait at the bound's types.
             let mut enclosing: Option<TraitRef> = None;
+            // What a supertrait of a bound an associated type declares gives, the trait that
+            // declares it has the glue of.
+            let mut declared: Vec<SupertraitStep> = Vec::new();
             for supertrait in &projected.supertraits {
                 // A trait object's impl of a supertrait is its vtable's too, which gives what
                 // the object's type fixes.
@@ -399,6 +405,10 @@ impl SwiftCodegen<'_> {
                     enclosing = Some(inherited);
                     continue;
                 }
+                if declared_by_user(proof) {
+                    declared.push(*supertrait);
+                    continue;
+                }
                 let Some(inherited) = supertrait.proof_of(&proof.supertraits) else {
                     self.error(span, UNPROVED_SUPERTRAIT);
                     return None;
@@ -407,7 +417,7 @@ impl SwiftCodegen<'_> {
             }
             glues.push(match &enclosing {
                 Some(bound) => self.enclosing_glue(bound, projected.associated, span)?,
-                None => self.given_glue(proof, projected.associated, span)?,
+                None => self.stepped_glue(proof, &declared, projected.associated, span)?,
             });
         }
         Some(glues)
@@ -432,44 +442,5 @@ impl SwiftCodegen<'_> {
             "rydshift: an enclosing bound's projection has neither declared nor known drop glue",
         );
         None
-    }
-
-    /// The glue type of what the impl `proof` selects gives.
-    pub(crate) fn given_glue(
-        &self,
-        proof: &Proof,
-        associated: StdAssociatedType,
-        span: SpanId,
-    ) -> Option<SwiftType> {
-        // The selected witness, rather than the IR's general iterator shape, determines the
-        // concrete iterator made by a standard `IntoIterator` impl.
-        if matches!(proof.source, ProofSource::Standard | ProofSource::Builtin)
-            && proof.trait_ref.trait_id == TraitId::Std(StdTrait::IntoIterator)
-            && associated == StdAssociatedType::IntoIter
-        {
-            return Some(Runtime::IntoIteratorGlue.ty(vec![self.witness_type(proof, span)?]));
-        }
-        // This code's own bound: the glue type it was handed for it.
-        if let ProofSource::EnclosingBound { .. } = &proof.source {
-            return self.enclosing_glue(&proof.trait_ref, associated, span);
-        }
-        if let ProofSource::AssociatedTypeBound {
-            source,
-            associated: source_associated,
-            bound_index,
-            ..
-        } = &proof.source
-            && matches!(source.trait_ref.trait_id, TraitId::User(_))
-        {
-            return self.associated_projection_glue_type(
-                source,
-                source_associated,
-                *bound_index,
-                associated,
-                span,
-            );
-        }
-        let given = self.given_type(proof, associated, span)?;
-        self.drop_glue_type(&given, span)
     }
 }

@@ -14,6 +14,8 @@ pub(crate) struct BoundProjection {
     pub(crate) index: usize,
     pub(crate) trait_ref: TraitRef,
     pub(crate) associated: StdAssociatedType,
+    /// Its place among what the bound gives as `associated`, through all its supertraits.
+    pub(crate) occurrence: usize,
     pub(crate) supertraits: Vec<SupertraitStep>,
 }
 
@@ -36,15 +38,15 @@ impl SwiftCodegen<'_> {
     }
 
     /// What `bound` and its supertraits give that generic code is handed the glue of, where
-    /// nothing pins it.
+    /// nothing pins it, each with its occurrence.
     pub(crate) fn bound_given(
         &self,
         bound: &TraitRef,
         projections: &[ProjectionEquality],
-    ) -> Vec<StdAssociatedType> {
+    ) -> Vec<(StdAssociatedType, usize)> {
         self.expanded_bound(0, bound, projections)
             .into_iter()
-            .map(|projected| projected.associated)
+            .map(|projected| (projected.associated, projected.occurrence))
             .collect()
     }
 
@@ -60,10 +62,17 @@ impl SwiftCodegen<'_> {
             index,
             bound.clone(),
             Vec::new(),
-            projections,
             &mut Vec::new(),
             &mut expanded,
         );
+        // What is pinned is dropped as the type it is pinned at, and counts among the occurrences,
+        // so that a bound names each the same whatever is pinned.
+        expanded.retain(|given| {
+            let projected = projection(&given.trait_ref, given.associated);
+            !projections
+                .iter()
+                .any(|equality| equality.projection == projected)
+        });
         expanded
     }
 
@@ -72,7 +81,6 @@ impl SwiftCodegen<'_> {
         index: usize,
         bound: TraitRef,
         supertraits: Vec<SupertraitStep>,
-        projections: &[ProjectionEquality],
         visiting: &mut Vec<TraitId>,
         expanded: &mut Vec<BoundProjection>,
     ) {
@@ -82,17 +90,19 @@ impl SwiftCodegen<'_> {
         visiting.push(bound.trait_id);
         for associated in given(bound.trait_id) {
             let projected = projection(&bound, *associated);
-            if !projections
+            if !expanded
                 .iter()
-                .any(|equality| equality.projection == projected)
-                && !expanded
-                    .iter()
-                    .any(|known| projection(&known.trait_ref, known.associated) == projected)
+                .any(|known| projection(&known.trait_ref, known.associated) == projected)
             {
+                let occurrence = expanded
+                    .iter()
+                    .filter(|known| known.associated == *associated)
+                    .count();
                 expanded.push(BoundProjection {
                     index,
                     trait_ref: bound.clone(),
                     associated: *associated,
+                    occurrence,
                     supertraits: supertraits.clone(),
                 });
             }
@@ -100,7 +110,7 @@ impl SwiftCodegen<'_> {
         for (step, inherited) in self.instantiated_supertraits(&bound) {
             let mut steps = supertraits.clone();
             steps.push(step);
-            self.expand_projected_bound(index, inherited, steps, projections, visiting, expanded);
+            self.expand_projected_bound(index, inherited, steps, visiting, expanded);
         }
         visiting.pop();
     }

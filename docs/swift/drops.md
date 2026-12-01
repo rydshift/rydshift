@@ -79,23 +79,24 @@ a parameter of a protocol of Swift's needs none.
 
 It is handed the same for what each bound by `Iterator`, `Future`, `IntoIterator`, `Deref`,
 `ToOwned`, `Index`, `BuildHasher`, `Try` or `Residual` of a type parameter gives (`DropItem0`,
-`DropOutput1`, `drops/projected.rs`), which a call makes of the type its proof's impl gives, or
-hands on from its own. A trait's method is handed it for its own bounds after the glue of its own
-parameters, as its requirement declares it, a trait's of the crate's and the runtime's provided
-methods of the iterator traits alike; an impl's member that meets a requirement numbered otherwise
-is handed it by name through its adapter (`items/impls/adapted/forwarding.rs`). Within a
-short-circuiting fold an impl writes its own of, what stops its flow is the fold's result parameter.
-A concrete `IntoIterator` proof uses `IntoIteratorGlue<Witness>`, so its selected `IntoIter` type
-and its glue remain identical. Projection glue follows user and standard supertrait paths, and a
-call selects the proof at the end of the same path. A bound on a user associated type exposes its
-projections through requirements and glue enums beside the trait protocol
-(`drops/projected/associated.rs`). Where the type the bound is of is known, what it gives is dropped
-as that type, and where it is an associated type of the crate's, as what that type's bound fixes it
-to. A witness holds that glue for its impl's bounds (`Drop<Name><index>`,
-`drops/projected/witnesses.rs`), and a trait's default reaches what its bounds on `Self` give
-through an enum beside its protocol that calls the witness's `_dropBound<index><Name>`
-(`drops/projected/defaults.rs`). A type's glue as a type is `drop_glue_type` (`drops/glues.rs`): a
-type parameter's, the runtime's `NoGlue`, or a glue enum of the module.
+`DropOutput1`, `DropOutput1_1` the second a bound gives, `drops/projected/names.rs`), which a call
+makes of the type its proof's impl gives, or hands on from its own. A trait's method is handed it
+for its own bounds after the glue of its own parameters, as its requirement declares it, a trait's
+of the crate's and the runtime's provided methods of the iterator traits alike; an impl's member
+that meets a requirement numbered otherwise is handed it by name through its adapter
+(`items/impls/adapted/forwarding.rs`). Within a short-circuiting fold an impl writes its own of,
+what stops its flow is the fold's result parameter. A concrete `IntoIterator` proof uses
+`IntoIteratorGlue<Witness>`, so its selected `IntoIter` type and its glue remain identical.
+Projection glue follows user and standard supertrait paths, and a call selects the proof at the end
+of the same path. A bound on a user associated type exposes its projections through requirements and
+glue enums beside the trait protocol (`drops/projected/associated.rs`). Where the type the bound is
+of is known, what it gives is dropped as that type, and where it is an associated type of the
+crate's, as what that type's bound fixes it to. A witness holds that glue for its impl's bounds
+(`Drop<Name><index>`, `drops/projected/witnesses.rs`), and a trait's default reaches what its bounds
+on `Self` give through an enum beside its protocol that calls the witness's
+`_dropBound<index><Name>` (`drops/projected/defaults.rs`). A type's glue as a type is
+`drop_glue_type` (`drops/glues.rs`): a type parameter's, the runtime's `NoGlue`, or a glue enum of
+the module.
 
 A `&mut` of an object of the runtime's that is stored remains a `MutRef` whose writes the object
 takes in place (`replace(with:)`, `swap(with:)`: a collection, a string, a box, an `Rc`, a cell and

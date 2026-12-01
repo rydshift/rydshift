@@ -55,17 +55,18 @@ slice, a vector or text by a type parameter through the witness (`calls/indexing
 (`witnesses/slice_index.rs`).
 
 A `ToString` witness is the standard blanket impl at the `Display` proof trait selection necessarily
-nests. Repeated bounds naming the same supertrait use the first witness slot, since Rust coherence
-makes every route select the same impl. A `BuildHasher` witness calls its associated hasher
-`Hashing`, so Rust's `Hasher` projects as that witness's `Value`, and an equality fixing it
-constrains the same type; its declared `Hasher` bound is the `Hashing` witness itself. Generic code
-using that projection is handed its drop glue. The `Borrow` bound of `ToOwned::Owned` is the
-runtime's `OwnedBorrow` adapter over the same `ToOwned` witness. An impl of `ToOwned` of the crate's
-forwards the runtime's cleanup overload to its Rust method, whose translated body already performs
-Rust's unwind cleanup, and borrows its owned value through that declared `Borrow` proof, propagating
-a panic from the impl. A pin is the value it pins; dereferencing an optional pinned box reads or
-lends the box's value. `Option::as_deref` of a cell or lock guard reads the guard's `value`, while
-an optional `Arc` reads the shared value.
+nests. Repeated bounds naming the same supertrait at the same arguments use the first witness slot,
+since Rust coherence makes every route select the same impl; one at other arguments, as `From<u8>`
+and `From<bool>`, has a slot of its own (`SupertraitStep`). A `BuildHasher` witness calls its
+associated hasher `Hashing`, so Rust's `Hasher` projects as that witness's `Value`, and an equality
+fixing it constrains the same type; its declared `Hasher` bound is the `Hashing` witness itself.
+Generic code using that projection is handed its drop glue. The `Borrow` bound of `ToOwned::Owned`
+is the runtime's `OwnedBorrow` adapter over the same `ToOwned` witness. An impl of `ToOwned` of the
+crate's forwards the runtime's cleanup overload to its Rust method, whose translated body already
+performs Rust's unwind cleanup, and borrows its owned value through that declared `Borrow` proof,
+propagating a panic from the impl. A pin is the value it pins; dereferencing an optional pinned box
+reads or lends the box's value. `Option::as_deref` of a cell or lock guard reads the guard's
+`value`, while an optional `Arc` reads the shared value.
 
 A tuple of one field uses the witness nested in its `Tuple1` representation for ordering and hashing
 too. `Result` orders `Ok` before `Err` and values of one variant by the selected payload witness. A

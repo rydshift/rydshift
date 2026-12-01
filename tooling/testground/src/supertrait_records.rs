@@ -312,6 +312,26 @@ fn looked<Value: Looked>(value: &Value) {
     println!("{} {}", value[1u8], &value[true]);
 }
 
+trait Holder {
+    type Held: Looked;
+
+    fn held(self) -> Self::Held;
+}
+
+impl Holder for u8 {
+    type Held = Pair;
+
+    fn held(self) -> Pair {
+        Pair(self, self + 1)
+    }
+}
+
+fn holder<Value: Holder>(value: Value) {
+    let held = value.held();
+    looked(&held);
+    println!("{} {}", held[0u8], &held[false]);
+}
+
 trait Span: RangeBounds<u32> {
     fn has(&self, value: u32) -> bool {
         self.contains(&value)
@@ -415,6 +435,7 @@ pub fn main() {
     let (count, soft) = Count(1).pairs(&Soft(2));
     println!("{count:?} {soft:?} {}", soft.0);
     looked(&Pair(1, 2));
+    holder(6u8);
     span(&(1..5));
     span(&Own);
     let object: &dyn Text = &Words("hello".to_owned(), vec![7; 2]);

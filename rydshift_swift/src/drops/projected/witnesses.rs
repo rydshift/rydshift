@@ -5,8 +5,9 @@ use rydshift_ir::call::Proof;
 use rydshift_ir::item::Impl;
 use rydshift_ir::symbol::SpanId;
 
+use super::names::projected_glue_name;
 use super::supertraits::BoundProjection;
-use super::{Projected, ProjectedGlue, projected_bounds, projected_glue_name, projection};
+use super::{Projected, ProjectedGlue, projected_bounds, projection};
 use crate::SwiftCodegen;
 use crate::items::projected::projected_drop_parameter;
 use crate::runtime::Runtime;
@@ -24,7 +25,7 @@ impl SwiftCodegen<'_> {
         .map(|(index, bound, associated)| Projected {
             projection: projection(bound, associated),
             glue: ProjectedGlue::Held(SwiftType::named(
-                &projected_glue_name(index, associated),
+                &projected_glue_name(index, associated, 0),
                 &[],
             )),
         });
@@ -58,6 +59,7 @@ impl SwiftCodegen<'_> {
             index,
             trait_ref: bound.clone(),
             associated,
+            occurrence: 0,
             supertraits: Vec::new(),
         })
         .collect();
@@ -82,7 +84,7 @@ impl SwiftCodegen<'_> {
             implementation.generics.bounds.iter(),
             &implementation.generics.projections,
         ) {
-            let glue = projected_glue_name(index, associated);
+            let glue = projected_glue_name(index, associated, 0);
             generics.push(Generic {
                 name: glue.clone(),
                 conforms: Some(Runtime::DropGlue.ty(Vec::new())),

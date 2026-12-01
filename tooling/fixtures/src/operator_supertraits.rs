@@ -98,6 +98,26 @@ mod operators {
         println!("{} {}", value[1u8], &value[true]);
     }
 
+    trait Holder {
+        type Held: Looked;
+
+        fn held(self) -> Self::Held;
+    }
+
+    impl Holder for u8 {
+        type Held = Pair;
+
+        fn held(self) -> Pair {
+            Pair(self, self + 1)
+        }
+    }
+
+    fn holder<Value: Holder>(value: Value) {
+        let held = value.held();
+        looked(&held);
+        println!("{} {}", held[0u8], &held[false]);
+    }
+
     fn number<Value: Number + Debug>(mut value: Value) {
         println!("{} {}", value + 1u8, value + true);
         value += 3u8;
@@ -109,6 +129,7 @@ mod operators {
     pub fn run() {
         number(Count(2));
         looked(&Pair(1, 2));
+        holder(6u8);
     }
 }
 
