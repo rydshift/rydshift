@@ -198,6 +198,8 @@ pub mod std_sequences;
 pub mod std_witnesses;
 pub mod streams;
 pub mod string_capacities;
+pub mod supertrait_objects;
+pub mod supertrait_records;
 pub mod supertrait_views;
 pub mod sync_state;
 pub mod table_growth;

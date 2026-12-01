@@ -236,6 +236,10 @@ pub mod binder_bounds;
 pub mod extension_traits;
 
 // Supertraits: a bound reached through a later supertrait, and through two steps
+pub mod operator_supertraits;
+pub mod standard_supertraits;
+pub mod supertrait_arguments;
+pub mod supertrait_names;
 pub mod supertrait_paths;
 
 // Option methods on a generic payload
