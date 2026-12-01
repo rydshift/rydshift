@@ -6,6 +6,7 @@
 //! supertrait: a call through the object, generic code bound by the supertrait, and formatting
 //! by it reach the value's own impl. An upcast to the supertrait's object is that object.
 
+use rydshift_ir::call::supertraits::SupertraitStep;
 use rydshift_ir::call::{Proof, TraitId};
 use rydshift_ir::std_item::StdTrait;
 use rydshift_ir::std_item::fmt::FmtTrait;
@@ -84,14 +85,15 @@ pub(super) enum ViewForm {
 pub(super) struct ReachedStandard {
     /// The supertraits of the crate's the object's trait reaches the declaring trait through, the
     /// declaring trait last, where it is not the object's own.
-    pub(super) path: Vec<SymbolId>,
+    pub(super) path: Vec<SupertraitStep>,
     /// The trait that has it, and its name.
     pub(super) declaring: SymbolId,
     pub(super) trait_name: String,
     /// The bound it is among the declaring trait's bounds.
     pub(super) witness: String,
     pub(super) standard: Standard,
-    pub(super) trait_id: TraitId,
+    /// The step to it from the declaring trait.
+    pub(super) step: SupertraitStep,
     /// The runtime's object of it, at the types of the object it was reached from.
     pub(super) object: TraitObject,
     /// The same as the declaring trait's protocol writes it, where it names a parameter that
@@ -250,7 +252,7 @@ impl SwiftCodegen<'_> {
         shape: &ObjectShape<'_>,
         object: &TraitObject,
         place: SpanId,
-        path: &[SymbolId],
+        path: &[SupertraitStep],
         reached: &mut Vec<ReachedStandard>,
     ) -> Option<()> {
         let trait_item = self.context.index.trait_item(shape.symbol)?;
@@ -269,7 +271,7 @@ impl SwiftCodegen<'_> {
                         trait_name: trait_name.clone(),
                         witness: supertrait.witness.clone(),
                         standard,
-                        trait_id: supertrait.trait_ref.trait_id,
+                        step: supertrait.step,
                         object: self.standard_supertrait_object(shape, supertrait, object),
                         erased: self.erased_supertrait_object(shape, supertrait, object),
                     });
@@ -286,7 +288,7 @@ impl SwiftCodegen<'_> {
                         &inherited_trait.generics.projections,
                     );
                     let mut stepped = path.to_vec();
-                    stepped.push(symbol);
+                    stepped.push(supertrait.step);
                     self.reach_standards(&inherited_shape, &inherited, place, &stepped, reached)?;
                 }
                 Inherited::Any | Inherited::Iterator | Inherited::Error | Inherited::Held => {}
@@ -381,25 +383,29 @@ impl SwiftCodegen<'_> {
         &self,
         owner: SymbolId,
         object: &TraitObject,
-        steps: &[TraitId],
+        steps: &[SupertraitStep],
         asked: StdTrait,
         span: SpanId,
     ) -> Option<Option<SwiftType>> {
         let Some(position) = steps
             .iter()
-            .position(|step| matches!(step, TraitId::Std(_)))
+            .position(|step| matches!(step.trait_id, TraitId::Std(_)))
         else {
             return Some(None);
         };
-        let declaring = match position.checked_sub(1).and_then(|before| steps.get(before)) {
-            Some(TraitId::User(symbol)) => *symbol,
+        let declaring = match position
+            .checked_sub(1)
+            .and_then(|before| steps.get(before))
+            .map(|step| step.trait_id)
+        {
+            Some(TraitId::User(symbol)) => symbol,
             Some(TraitId::Std(_)) => return Some(None),
             None => owner,
         };
         let shape = self.object_shape_at(owner, Some(span))?;
         let reached = self.reached_standards(&shape, object, span)?;
         let Some(entry) = reached.iter().find(|entry| {
-            entry.declaring == declaring && Some(&entry.trait_id) == steps.get(position)
+            entry.declaring == declaring && Some(entry.step) == steps.get(position).copied()
         }) else {
             return Some(None);
         };
@@ -435,12 +441,15 @@ impl Lowering<'_, '_> {
                 continue;
             }
             let mut stepped = proof.clone();
-            for inherited in &reached.path {
-                stepped = self.supertrait_proof(&stepped, TraitId::User(*inherited), span)?;
+            for step in &reached.path {
+                stepped = self.supertrait_proof(&stepped, *step, span)?;
             }
-            let order = self.supertrait_proof(&stepped, reached.trait_id, span)?;
-            let equality =
-                self.supertrait_proof(&order, TraitId::Std(StdTrait::PartialEq), span)?;
+            let order = self.supertrait_proof(&stepped, reached.step, span)?;
+            let equality = self.supertrait_proof(
+                &order,
+                SupertraitStep::only(TraitId::Std(StdTrait::PartialEq)),
+                span,
+            )?;
             witnesses.push(self.module.witness_type(&equality, span)?);
         }
         Some(witnesses)

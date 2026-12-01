@@ -3,6 +3,7 @@
 //! each other supertrait of the standard library's it views the value as (`viewed.rs`).
 
 use rydshift_ir::call::TraitId;
+use rydshift_ir::call::supertraits::SupertraitStep;
 use rydshift_ir::generics::TraitRef;
 use rydshift_ir::item::Trait;
 use rydshift_ir::std_item::StdTrait;
@@ -218,7 +219,7 @@ impl SwiftCodegen<'_> {
                 held.callables.push(callable);
             }
         }
-        for supertrait in &trait_item.supertraits {
+        for (place, supertrait) in trait_item.supertraits.iter().enumerate() {
             if trait_item
                 .generics
                 .bounds
@@ -344,8 +345,14 @@ impl SwiftCodegen<'_> {
                     Inherited::Standard(standard)
                 }
             };
+            let Some(step) = SupertraitStep::to(&trait_item.supertraits, place) else {
+                return Err(Internal(
+                    "rydshift: a supertrait a trait object does not hold",
+                ));
+            };
             held.supertraits.push(ObjectSupertrait {
                 inherited,
+                step,
                 witness: bound_member(index),
                 trait_ref: supertrait.clone(),
             });

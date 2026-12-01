@@ -1,5 +1,6 @@
 //! Resolved call targets, generic arguments, and the proof of each declared bound.
 
+use self::supertraits::SupertraitStep;
 use super::generics::TraitRef;
 use super::layout::LayoutSite;
 use super::std_item::StdTrait;
@@ -13,6 +14,7 @@ use super::symbol::{CallerLocation, SymbolId};
 use super::types::{AssociatedTypeId, Type};
 
 mod std_method_paths;
+pub mod supertraits;
 
 #[derive(serde::Serialize, serde::Deserialize, Clone, Debug)]
 pub struct Call {
@@ -349,13 +351,13 @@ pub enum ProofSource {
     Platform,
     EnclosingBound {
         index: usize,
-        supertraits: Vec<TraitId>,
+        supertraits: Vec<SupertraitStep>,
     },
     AssociatedTypeBound {
         source: Box<Proof>,
         associated: AssociatedTypeId,
         bound_index: usize,
-        supertraits: Vec<TraitId>,
+        supertraits: Vec<SupertraitStep>,
         /// The proof of each bound the associated type declares of its own parameters
         /// (`AssociatedTypeDeclaration::own_bounds`), at the arguments the projection gives them,
         /// none for a marker: what the record's member of a type generic over parameters of its
@@ -367,7 +369,7 @@ pub enum ProofSource {
         layouts: Option<super::layout::LayoutSite>,
     },
     Vtable {
-        supertraits: Vec<TraitId>,
+        supertraits: Vec<SupertraitStep>,
     },
     /// The standard library's `Debug` of `PhantomData`, which writes `PhantomData<` and the name
     /// of the type it marks: that name, as rustc writes it.

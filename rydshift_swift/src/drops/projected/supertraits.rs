@@ -1,6 +1,7 @@
 //! Projections inherited through a declared bound's supertraits.
 
 use rydshift_ir::call::TraitId;
+use rydshift_ir::call::supertraits::SupertraitStep;
 use rydshift_ir::generics::{GenericArgument, GenericParam, ProjectionEquality, TraitRef};
 use rydshift_ir::types::{StdAssociatedType, Type};
 
@@ -13,7 +14,7 @@ pub(crate) struct BoundProjection {
     pub(crate) index: usize,
     pub(crate) trait_ref: TraitRef,
     pub(crate) associated: StdAssociatedType,
-    pub(crate) supertraits: Vec<TraitId>,
+    pub(crate) supertraits: Vec<SupertraitStep>,
 }
 
 impl SwiftCodegen<'_> {
@@ -70,7 +71,7 @@ impl SwiftCodegen<'_> {
         &self,
         index: usize,
         bound: TraitRef,
-        supertraits: Vec<TraitId>,
+        supertraits: Vec<SupertraitStep>,
         projections: &[ProjectionEquality],
         visiting: &mut Vec<TraitId>,
         expanded: &mut Vec<BoundProjection>,
@@ -96,42 +97,61 @@ impl SwiftCodegen<'_> {
                 });
             }
         }
-        for inherited in self.instantiated_supertraits(&bound) {
+        for (step, inherited) in self.instantiated_supertraits(&bound) {
             let mut steps = supertraits.clone();
-            steps.push(inherited.trait_id);
+            steps.push(step);
             self.expand_projected_bound(index, inherited, steps, projections, visiting, expanded);
         }
         visiting.pop();
     }
 
-    /// The immediate supertraits of `bound`, with its `Self` and type arguments substituted.
-    pub(crate) fn instantiated_supertraits(&self, bound: &TraitRef) -> Vec<TraitRef> {
+    /// The immediate supertraits of `bound`, with its `Self` and type arguments substituted, each
+    /// with the step to it.
+    pub(crate) fn instantiated_supertraits(
+        &self,
+        bound: &TraitRef,
+    ) -> Vec<(SupertraitStep, TraitRef)> {
         match bound.trait_id {
             TraitId::Std(trait_id) => supertrait_bounds(TraitId::Std(trait_id))
                 .iter()
-                .map(|supertrait| TraitRef {
-                    trait_id: *supertrait,
-                    self_ty: bound.self_ty.clone(),
-                    arguments: bound.arguments.clone(),
+                .map(|supertrait| {
+                    (
+                        SupertraitStep::only(*supertrait),
+                        TraitRef {
+                            trait_id: *supertrait,
+                            self_ty: bound.self_ty.clone(),
+                            arguments: bound.arguments.clone(),
+                        },
+                    )
                 })
                 .collect(),
             TraitId::User(symbol) => {
                 let Some(trait_item) = self.context.index.trait_item(symbol) else {
                     return Vec::new();
                 };
-                let mut inherited = Vec::new();
-                for supertrait in trait_item
-                    .supertraits
+                let supertraits = (0..trait_item.supertraits.len()).filter_map(|index| {
+                    Some((
+                        SupertraitStep::to(&trait_item.supertraits, index)?,
+                        trait_item.supertraits.get(index)?,
+                    ))
+                });
+                let bounds = trait_item
+                    .generics
+                    .bounds
                     .iter()
-                    .chain(trait_item.generics.bounds.iter().filter(|candidate| {
+                    .filter(|candidate| {
                         matches!(&candidate.self_ty, Type::Parameter(param) if param.is_self)
-                    }))
-                {
+                    })
+                    .map(|candidate| (SupertraitStep::only(candidate.trait_id), candidate));
+                let mut inherited: Vec<(SupertraitStep, TraitRef)> = Vec::new();
+                for (step, supertrait) in supertraits.chain(bounds) {
                     let Some(instantiated) = self.instantiated_trait_ref(bound, supertrait) else {
                         continue;
                     };
-                    if instantiated != *bound && !inherited.contains(&instantiated) {
-                        inherited.push(instantiated);
+                    if instantiated != *bound
+                        && !inherited.iter().any(|(_, known)| *known == instantiated)
+                    {
+                        inherited.push((step, instantiated));
                     }
                 }
                 inherited

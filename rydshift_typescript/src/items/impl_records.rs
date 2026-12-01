@@ -174,11 +174,12 @@ impl<'a> TsCodegen<'_, 'a> {
         } else {
             name.clone()
         };
-        for (index, _) in &runtime_bounds {
+        for (index, bound) in &runtime_bounds {
             self.proof_dictionaries.borrow_mut().insert(
                 *index,
                 BoundDictionary {
                     name: Positional::Dictionary.name(index),
+                    trait_id: bound.trait_id,
                 },
             );
         }

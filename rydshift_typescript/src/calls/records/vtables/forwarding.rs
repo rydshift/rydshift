@@ -3,6 +3,7 @@
 //! runtime's forwarding objects, a trait of the crate's and a formatting supertrait's.
 
 use oxc_ast::ast::Expression as JsExpression;
+use rydshift_ir::call::supertraits::SupertraitStep;
 use rydshift_ir::call::{Proof, TraitId};
 use rydshift_ir::generics::{GenericParamKind, TraitRef};
 use rydshift_ir::std_item::{StdTrait, StdType};
@@ -27,16 +28,12 @@ impl<'a> TsCodegen<'_, 'a> {
         bound: &Proof,
         method: TraitMethod,
         lent: bool,
-        steps: &[TraitId],
+        steps: &[SupertraitStep],
         span: SpanId,
     ) -> Option<JsExpression<'a>> {
         let js = &self.js;
         let object = RecordParameter::Value.as_str();
-        // A vtable spreads its own trait's record, and holds a supertrait's by name.
-        let mut holder = js.member(js.ident(object), DynField::Vtable.as_str());
-        if let Some(step) = steps.last() {
-            holder = js.member(holder, &self.vtable_member(*step, span)?);
-        }
+        let holder = self.vtable_holder(js.ident(object), &bound.trait_ref.self_ty, steps, span)?;
         // Lent, the method takes the value by `&mut`, and is handed a place of it.
         let data = if lent {
             self.object_place(js.ident(object))
@@ -67,16 +64,13 @@ impl<'a> TsCodegen<'_, 'a> {
         &self,
         bound: &Proof,
         method: TraitMethod,
-        steps: &[TraitId],
+        steps: &[SupertraitStep],
         span: SpanId,
     ) -> Option<JsExpression<'a>> {
         let js = &self.js;
         let object = RecordParameter::Left.as_str();
         let right = RecordParameter::Right.as_str();
-        let mut holder = js.member(js.ident(object), DynField::Vtable.as_str());
-        if let Some(step) = steps.last() {
-            holder = js.member(holder, &self.vtable_member(*step, span)?);
-        }
+        let holder = self.vtable_holder(js.ident(object), &bound.trait_ref.self_ty, steps, span)?;
         let called = js.call(
             js.member(holder, method.as_str()),
             [self.object_place(js.ident(object)), js.ident(right)],
@@ -119,16 +113,12 @@ impl<'a> TsCodegen<'_, 'a> {
         bound: &Proof,
         function: DynRecord,
         lent: bool,
-        steps: &[TraitId],
+        steps: &[SupertraitStep],
         span: SpanId,
     ) -> Option<JsExpression<'a>> {
         let js = &self.js;
         let object = RecordParameter::Value.as_str();
-        // A vtable spreads its own trait's record, and holds a supertrait's by name.
-        let mut holder = js.member(js.ident(object), DynField::Vtable.as_str());
-        if let Some(step) = steps.last() {
-            holder = js.member(holder, &self.vtable_member(*step, span)?);
-        }
+        let holder = self.vtable_holder(js.ident(object), &bound.trait_ref.self_ty, steps, span)?;
         let borrowed = Type::Reference {
             mutable: lent,
             pointee: Box::new(bound.trait_ref.self_ty.clone()),
@@ -153,18 +143,15 @@ impl<'a> TsCodegen<'_, 'a> {
     pub(super) fn forwarding_poll(
         &self,
         bound: &Proof,
-        steps: &[TraitId],
+        steps: &[SupertraitStep],
         span: SpanId,
     ) -> Option<JsExpression<'a>> {
         let js = &self.js;
         let pinned = RecordParameter::Value.as_str();
         let context = RecordParameter::Right.as_str();
         let object = self.temp("object");
-        // A vtable spreads its own trait's record, and holds a supertrait's by name.
-        let mut holder = js.member(js.ident(&object), DynField::Vtable.as_str());
-        if let Some(step) = steps.last() {
-            holder = js.member(holder, &self.vtable_member(*step, span)?);
-        }
+        let holder =
+            self.vtable_holder(js.ident(&object), &bound.trait_ref.self_ty, steps, span)?;
         let polled = js.call(
             js.member(holder, TraitMethod::Poll.as_str()),
             [
@@ -213,7 +200,7 @@ impl<'a> TsCodegen<'_, 'a> {
         &self,
         trait_ref: &TraitRef,
         vtable: &Proof,
-        steps: &[TraitId],
+        steps: &[SupertraitStep],
         span: SpanId,
     ) -> Option<JsExpression<'a>> {
         let js = &self.js;
@@ -253,10 +240,7 @@ impl<'a> TsCodegen<'_, 'a> {
             );
             let receiver_name = params.first()?.name.clone();
             let receiver = || js.ident(&receiver_name);
-            let mut holder = js.member(receiver(), DynField::Vtable.as_str());
-            if let Some(step) = steps.last() {
-                holder = js.member(holder, &self.vtable_member(*step, span)?);
-            }
+            let holder = self.vtable_holder(receiver(), &trait_ref.self_ty, steps, span)?;
             // A method that takes the value by `&mut` is handed a place of it where the vtable
             // says a `&mut` of it is one.
             let data = if matches!(
@@ -279,65 +263,57 @@ impl<'a> TsCodegen<'_, 'a> {
             members.push((name, js.typed_arrow_expr(&[], params, Some(output), call)));
         }
         members.extend(self.object_associated_members(declaration, trait_ref, vtable, span)?);
-        for supertrait in &declaration.supertraits {
-            // A formatting supertrait's record forwards to the one the vtable holds by name.
-            if let TraitId::Std(StdTrait::Fmt(_)) = supertrait.trait_id {
-                members.push((
-                    self.trait_record_member(supertrait.trait_id, span)?,
-                    self.forwarding_fmt(supertrait.trait_id, &trait_ref.self_ty, span)?,
-                ));
-                continue;
-            }
+        for (index, supertrait) in declaration.supertraits.iter().enumerate() {
+            let held = match supertrait.trait_id {
+                TraitId::Std(held) => Some(held),
+                TraitId::User(_) => None,
+            };
+            let member = || self.supertrait_member_at(declaration, index, span);
             // One whose methods take the value by value is never called through the object.
-            if let TraitId::Std(held) = supertrait.trait_id
+            if let Some(held) = held
                 && held.object_only_holds()
                 && !held.is_marker()
             {
-                members.push((
-                    self.trait_record_member(supertrait.trait_id, span)?,
-                    self.holding_record(held, vtable, span)?,
-                ));
+                members.push((member()?, self.holding_record(held, vtable, span)?));
                 continue;
             }
+            if !runtime_bound(supertrait.trait_id) {
+                continue;
+            }
+            let Some(step) = SupertraitStep::to(&declaration.supertraits, index) else {
+                continue;
+            };
+            let path: Vec<SupertraitStep> = steps.iter().copied().chain([step]).collect();
             let selected = substitute_trait_ref(supertrait, declaration, trait_ref);
-            // Any other of the standard library's with a record is the object's, which its
-            // vtable holds by name.
-            if let TraitId::Std(_) = supertrait.trait_id {
-                if !runtime_bound(supertrait.trait_id) {
-                    continue;
+            let record = match held {
+                // A formatting supertrait's record forwards to the one the vtable holds by name.
+                Some(StdTrait::Fmt(_)) => self.forwarding_fmt(&path, &trait_ref.self_ty, span)?,
+                // Any other of the standard library's with a record is the object's, which its
+                // vtable holds by name.
+                Some(_) => {
+                    let mut held = vtable.clone();
+                    held.trait_ref = selected;
+                    self.vtable_record(&held, &path, span)?
                 }
-                let mut held = vtable.clone();
-                held.trait_ref = selected;
-                members.push((
-                    self.trait_record_member(supertrait.trait_id, span)?,
-                    self.vtable_record(&held, &[supertrait.trait_id], span)?,
-                ));
-                continue;
-            }
-            let path: Vec<TraitId> = steps.iter().copied().chain([supertrait.trait_id]).collect();
-            members.push((
-                self.trait_record_member(supertrait.trait_id, span)?,
-                self.forwarding_record(&selected, vtable, &path, span)?,
-            ));
+                None => self.forwarding_record(&selected, vtable, &path, span)?,
+            };
+            members.push((member()?, record));
         }
         Some(js.object(members))
     }
 
-    /// `{ fmt }` of a formatting trait `trait_id` of a trait object of type `object`: the
+    /// `{ fmt }` of the formatting trait `steps` reach of a trait object of type `object`: the
     /// object's own, through the record its vtable holds by name, handed the object's data.
     fn forwarding_fmt(
         &self,
-        trait_id: TraitId,
+        steps: &[SupertraitStep],
         object: &Type,
         span: SpanId,
     ) -> Option<JsExpression<'a>> {
         let js = &self.js;
         let value = RecordParameter::Value.as_str();
         let formatter = "formatter";
-        let holder = js.member(
-            js.member(js.ident(value), DynField::Vtable.as_str()),
-            &self.vtable_member(trait_id, span)?,
-        );
+        let holder = self.vtable_holder(js.ident(value), object, steps, span)?;
         let call = js.call(
             js.member(holder, TraitMethod::Fmt.as_str()),
             [

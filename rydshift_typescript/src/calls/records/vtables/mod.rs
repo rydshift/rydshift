@@ -7,13 +7,14 @@ mod forwarding;
 mod never_called;
 
 use oxc_ast::ast::Expression as JsExpression;
+use rydshift_ir::call::supertraits::SupertraitStep;
 use rydshift_ir::call::{Proof, TraitId};
 use rydshift_ir::std_item::StdTrait;
 use rydshift_ir::symbol::SpanId;
 
 use crate::TsCodegen;
 use crate::js::Param as JsParam;
-use crate::runtime::dynamic::{AnyMember, DynField, DynRecord};
+use crate::runtime::dynamic::{AnyMember, DynRecord};
 use crate::runtime::iterator::{IterMethod, IteratorRecordMethod};
 use crate::runtime::records::RecordParameter;
 use crate::runtime::trait_records::TraitMethod;
@@ -27,7 +28,7 @@ impl<'a> TsCodegen<'_, 'a> {
     pub(super) fn vtable_record(
         &self,
         bound: &Proof,
-        steps: &[TraitId],
+        steps: &[SupertraitStep],
         span: SpanId,
     ) -> Option<JsExpression<'a>> {
         match bound.trait_ref.trait_id {
@@ -168,7 +169,7 @@ impl<'a> TsCodegen<'_, 'a> {
     fn any_vtable_record(
         &self,
         bound: &Proof,
-        steps: &[TraitId],
+        steps: &[SupertraitStep],
         span: SpanId,
     ) -> Option<JsExpression<'a>> {
         let js = &self.js;
@@ -181,10 +182,7 @@ impl<'a> TsCodegen<'_, 'a> {
         };
         let identity = self.type_identity(identity, span)?;
         let object = RecordParameter::Value.as_str();
-        let mut holder = js.member(js.ident(object), DynField::Vtable.as_str());
-        if let Some(step) = steps.last() {
-            holder = js.member(holder, &self.vtable_member(*step, span)?);
-        }
+        let holder = self.vtable_holder(js.ident(object), &bound.trait_ref.self_ty, steps, span)?;
         let of = js.arrow_expr(
             vec![JsParam {
                 name: object.to_string(),

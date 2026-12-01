@@ -12,6 +12,7 @@ use rydshift_ir::types::Type;
 
 use crate::TsCodegen;
 use crate::calls::records::members::runtime_bound;
+use crate::calls::records::supertraits::is_own_record;
 use crate::drops::carries_associated_glue;
 use crate::items::substitutions::substitute_trait_ref;
 
@@ -70,10 +71,19 @@ impl<'a> TsCodegen<'_, 'a> {
                 let supertraits = proof
                     .supertraits
                     .iter()
-                    .filter(|nested| runtime_bound(nested.trait_ref.trait_id))
-                    .map(|nested| {
+                    .enumerate()
+                    .filter(|(_, nested)| runtime_bound(nested.trait_ref.trait_id))
+                    .filter(|(_, nested)| {
+                        !is_own_record(proof.trait_ref.trait_id, nested.trait_ref.trait_id)
+                    })
+                    .map(|(index, nested)| {
                         Some((
-                            self.trait_record_member(nested.trait_ref.trait_id, span)?,
+                            self.proved_supertrait_member(
+                                proof.trait_ref.trait_id,
+                                index,
+                                nested.trait_ref.trait_id,
+                                span,
+                            )?,
                             self.trait_record(nested, span)?,
                         ))
                     })

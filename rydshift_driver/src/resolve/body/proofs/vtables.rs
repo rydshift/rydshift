@@ -7,6 +7,7 @@ use rustc_middle::ty::{
     IsRigid, TraitRef as RustTraitRef, Ty, TyKind, TypeVisitableExt, Unnormalized,
 };
 use rustc_span::Span;
+use rydshift_ir::call::supertraits::SupertraitStep;
 use rydshift_ir::call::{Proof, ProofSource, TypeIdentity};
 
 use rydshift_ir::std_item::StdTrait;
@@ -62,6 +63,33 @@ impl<'tcx> ProofCx<'_, 'tcx> {
             }
         }
         proofs
+    }
+
+    /// The supertraits an object's own trait reaches the trait of `selected`, an impl its vtable
+    /// is of, through.
+    pub(super) fn vtable_supertrait_steps(
+        &self,
+        selected: RustTraitRef<'tcx>,
+        span: Span,
+    ) -> Vec<SupertraitStep> {
+        let TyKind::Dynamic(predicates, ..) = selected.self_ty().kind() else {
+            self.resolver
+                .error(span, "rydshift: vtable proof is not for a trait object");
+            return Vec::new();
+        };
+        let Some(principal) = predicates.principal() else {
+            self.resolver
+                .error(span, "rydshift: trait object has no principal trait");
+            return Vec::new();
+        };
+        let root = self
+            .resolver
+            .tcx
+            .instantiate_bound_regions_with_erased(principal)
+            .with_self_ty(self.resolver.tcx, selected.self_ty());
+        self.supertrait_path(root, selected)
+            .and_then(|path| self.steps(path, span))
+            .unwrap_or_default()
     }
 
     /// The proof of each bound of each associated type of `trait_ref`'s trait, at the type

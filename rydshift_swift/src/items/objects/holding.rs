@@ -5,6 +5,7 @@
 //! of an object of the trait itself, and a trait object of the crate's whose trait has the trait
 //! as a supertrait, held (`Inherited::Held`).
 
+use rydshift_ir::call::supertraits::SupertraitStep;
 use rydshift_ir::call::{Proof, TraitId};
 use rydshift_ir::generics::TraitRef;
 use rydshift_ir::std_item::StdTrait;
@@ -358,7 +359,7 @@ impl SwiftCodegen<'_> {
         &self,
         owner: SymbolId,
         object: &TraitObject,
-        steps: &[TraitId],
+        steps: &[SupertraitStep],
         asked: StdTrait,
         proof: &Proof,
         span: SpanId,
@@ -367,6 +368,7 @@ impl SwiftCodegen<'_> {
         let Some(held) = declaring.supertraits.iter().find(|supertrait| {
             matches!(supertrait.inherited, Inherited::Held)
                 && supertrait.trait_id() == TraitId::Std(asked)
+                && steps.last() == Some(&supertrait.step)
         }) else {
             self.error(span, "rydshift: a supertrait a trait object does not hold");
             return None;
@@ -388,20 +390,20 @@ impl SwiftCodegen<'_> {
         &self,
         owner: SymbolId,
         object: &TraitObject,
-        steps: &[TraitId],
+        steps: &[SupertraitStep],
         span: SpanId,
     ) -> Option<(ObjectShape<'_>, TraitObject)> {
         let mut shape = self.object_shape_at(owner, Some(span))?;
         let mut reached = object.clone();
         for step in steps.split_last().map_or(&[][..], |(_, before)| before) {
-            let TraitId::User(symbol) = *step else {
+            let TraitId::User(symbol) = step.trait_id else {
                 self.error(span, "rydshift: a supertrait a trait object does not hold");
                 return None;
             };
             let Some(supertrait) = shape
                 .supertraits
                 .iter()
-                .find(|supertrait| supertrait.trait_id() == *step)
+                .find(|supertrait| supertrait.step == *step)
             else {
                 self.error(span, "rydshift: a supertrait a trait object does not hold");
                 return None;

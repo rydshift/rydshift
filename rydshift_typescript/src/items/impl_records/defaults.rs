@@ -99,11 +99,15 @@ impl<'a> TsCodegen<'_, 'a> {
                 if !bound.mentions_parameters() || !runtime_bound(bound.trait_id) {
                     continue;
                 }
-                if bound.trait_id == trait_ref.trait_id {
+                let of_self = matches!(
+                    &bound.self_ty,
+                    Type::Parameter(parameter) if parameter.is_self
+                );
+                if of_self && bound.trait_id == trait_ref.trait_id {
                     arguments.push(self.js.ident(record_name));
                 } else if let Some(index) = runtime_supertraits
                     .iter()
-                    .position(|candidate| candidate.trait_id == bound.trait_id)
+                    .position(|candidate| *candidate == bound)
                 {
                     arguments.push(self.js.ident(&Positional::Supertrait.name(index)));
                 } else if let Some(Some(proof)) = implementation.trait_bounds.get(position) {

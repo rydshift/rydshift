@@ -66,6 +66,8 @@ the text of `rydshift_island`'s sources.
     generic callee, the callee's declaration-form reference. The latter preserves representation
     decisions that depend on whether a trait argument was declared as a type parameter. It also
     keeps the selecting item's overflow decision for standard operator records.
+    Each step through supertraits a proof's source takes is a `SupertraitStep`: the trait it reaches
+    and its place among the supertraits of that trait, which a trait may have at several arguments.
     A call of a method of a trait of the crate's on a trait object holds, after the proofs of the
     method's own bounds, the proof at the call's types of each function-trait bound the trait
     declares on one of its parameters (`Call::proofs`): what a back end that holds a value of the

@@ -153,17 +153,12 @@ impl<'a> TsCodegen<'_, 'a> {
         };
         if let ProofSource::Vtable { supertraits } = &bound.source {
             let object = self.spill("dyn", receiver, ty);
-            let target = supertraits
-                .last()
-                .copied()
-                .unwrap_or(bound.trait_ref.trait_id);
-            let Some(member) = self.vtable_member(target, span) else {
+            let Some(member) =
+                self.vtable_record_of(self.js.ident(&object), bound, supertraits, span)
+            else {
                 return self.js.undefined();
             };
-            let vtable = self
-                .js
-                .member(self.js.ident(&object), DynField::Vtable.as_str());
-            let record = self.object_members(vec![self.js.member(vtable, &member)]);
+            let record = self.object_members(vec![member]);
             // Stepping takes the iterator by `&mut`, and is handed a place of it.
             let data = self.object_place(self.js.ident(&object));
             return self.js.call(

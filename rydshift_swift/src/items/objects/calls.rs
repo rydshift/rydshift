@@ -1,5 +1,6 @@
 //! A method called through a trait object, reached through the supertraits it holds.
 
+use rydshift_ir::call::supertraits::SupertraitStep;
 use rydshift_ir::call::{Proof, ProofSource, TraitId};
 use rydshift_ir::expression::{Expression, ExpressionKind};
 use rydshift_ir::item::RequirementCaller;
@@ -252,14 +253,14 @@ impl<'ir> Lowering<'ir, '_> {
         &mut self,
         base: SwiftExpression,
         object: &TraitObject,
-        steps: &[TraitId],
+        steps: &[SupertraitStep],
         mut glue: Option<SwiftExpression>,
         span: SpanId,
     ) -> Option<SwiftExpression> {
         if let TraitId::Std(owner) = object.trait_id
             && let Some(standard) = Standard::of(owner)
             && let [step] = steps
-            && let Some(formatted) = Formatted::of(*step)
+            && let Some(formatted) = Formatted::of(step.trait_id)
             && standard.formats().contains(&formatted)
         {
             let witness = standard
@@ -300,20 +301,22 @@ impl<'ir> Lowering<'ir, '_> {
         for (position, step) in steps.iter().enumerate() {
             // Past an iterator, a supertrait of it is the same iterator.
             if current.is_none()
-                && iterating(*step)
+                && iterating(step.trait_id)
                 && position
                     .checked_sub(1)
                     .and_then(|before| steps.get(before))
-                    .is_some_and(|before| iterating(*before))
+                    .is_some_and(|before| iterating(before.trait_id))
             {
                 continue;
             }
             // Past a supertrait of the standard library's the object views the value as, a
             // supertrait of that is the runtime object's own upcast.
             if current.is_none()
-                && let Some(TraitId::Std(viewed)) =
-                    position.checked_sub(1).and_then(|before| steps.get(before))
-                && let Some(standard) = Standard::of(*viewed).filter(|standard| standard.viewed())
+                && let Some(TraitId::Std(viewed)) = position
+                    .checked_sub(1)
+                    .and_then(|before| steps.get(before))
+                    .map(|before| before.trait_id)
+                && let Some(standard) = Standard::of(viewed).filter(|standard| standard.viewed())
             {
                 return self.standard_upcasts(
                     reached,
@@ -322,7 +325,7 @@ impl<'ir> Lowering<'ir, '_> {
                     span,
                 );
             }
-            if let Some(formatted) = Formatted::of(*step) {
+            if let Some(formatted) = Formatted::of(step.trait_id) {
                 let Some(symbol) = current else {
                     self.module
                         .error(span, "rydshift: a supertrait a trait object does not hold");
@@ -344,12 +347,12 @@ impl<'ir> Lowering<'ir, '_> {
                     .object_shape_at(symbol, Some(span))?
                     .supertraits
                     .into_iter()
-                    .find(|supertrait| supertrait.trait_id() == *step),
+                    .find(|supertrait| supertrait.step == *step),
                 // `Any` has no supertraits.
                 None => None,
             };
             let Some(supertrait) = held else {
-                if let TraitId::Std(_) = step {
+                if let TraitId::Std(_) = step.trait_id {
                     return self.module.unsupported(
                         Some(span),
                         "a trait object's supertrait of the standard library's",

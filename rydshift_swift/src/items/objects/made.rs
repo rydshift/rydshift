@@ -1,5 +1,6 @@
 //! A trait object made as a witness-generic conformer over a box, a place or a lent value.
 
+use rydshift_ir::call::supertraits::SupertraitStep;
 use rydshift_ir::call::{Proof, ProofSource, TraitId};
 use rydshift_ir::expression::Expression;
 use rydshift_ir::generics::TraitRef;
@@ -287,26 +288,22 @@ impl<'ir> Lowering<'ir, '_> {
         Some(unwritten(object, self.ty(pointee, span)?))
     }
 
-    /// The proof of the impl of the supertrait `trait_id` that `proof`'s impl stands on: one the
+    /// The proof of the impl of the supertrait `step` is to that `proof`'s impl stands on: one the
     /// impl's proof carries, or, of a bound, the bound's own, one step further up its supertraits.
     pub(super) fn supertrait_proof(
         &self,
         proof: &Proof,
-        trait_id: TraitId,
+        step: SupertraitStep,
         span: SpanId,
     ) -> Option<Proof> {
-        if let Some(found) = proof
-            .supertraits
-            .iter()
-            .find(|inherited| inherited.trait_ref.trait_id == trait_id)
-        {
+        if let Some(found) = step.proof_of(&proof.supertraits) {
             return Some(found.clone());
         }
-        let stepped = |steps: &[TraitId]| {
+        let stepped = |steps: &[SupertraitStep]| {
             steps
                 .iter()
                 .copied()
-                .chain(std::iter::once(trait_id))
+                .chain(std::iter::once(step))
                 .collect::<Vec<_>>()
         };
         let source = match &proof.source {
@@ -350,7 +347,7 @@ impl<'ir> Lowering<'ir, '_> {
         };
         let mut inherited = Proof::standard(
             TraitRef {
-                trait_id,
+                trait_id: step.trait_id,
                 self_ty: proof.trait_ref.self_ty.clone(),
                 arguments: Vec::new(),
             },
@@ -369,7 +366,8 @@ impl<'ir> Lowering<'ir, '_> {
         made: &Made<'_>,
         span: SpanId,
     ) -> Option<SwiftExpression> {
-        let inherited = self.supertrait_proof(proof, formatted.trait_id(), span)?;
+        let inherited =
+            self.supertrait_proof(proof, SupertraitStep::only(formatted.trait_id()), span)?;
         let witness = self.module.witness_type(&inherited, span)?;
         Some(self.format_closure(witness, shared_receiver(made)))
     }

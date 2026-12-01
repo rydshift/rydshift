@@ -5,12 +5,15 @@ use rydshift_ir::call::{Proof, ProofSource, TraitId};
 use rydshift_ir::coercion::{CoercionKind, ObjectCopy};
 use rydshift_ir::expression::Expression;
 use rydshift_ir::expression::ExpressionKind;
+use rydshift_ir::generics::TraitRef;
+use rydshift_ir::item::Trait;
 use rydshift_ir::layout::LayoutSite;
 use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
 use super::super::TsCodegen;
+use super::super::calls::records::supertraits::declared;
 use super::super::host::functions::plain_function;
 use super::super::host::worker::spawned;
 use super::super::runtime::RuntimeValue;
@@ -35,16 +38,18 @@ pub(crate) struct MadeObject<'p> {
 }
 
 impl<'a> TsCodegen<'_, 'a> {
-    /// Adds every runtime supertrait record of `proof`, including inherited ones, once.
+    /// Adds to `keyed` the record of every supertrait of `from` that `proof`, a proof of it,
+    /// proves, inherited ones included, once by each name the vtable of an object of `principal`,
+    /// or of a trait of the standard library's, holds it by.
     fn object_supertrait_records(
         &self,
-        proof: &Proof,
+        principal: Option<&Trait>,
+        (from, proof): (&TraitRef, &Proof),
         span: SpanId,
         borrowed_iterator: bool,
-        seen: &mut Vec<TraitId>,
         keyed: &mut Vec<(String, JsExpression<'a>)>,
     ) -> Option<()> {
-        for supertrait in &proof.supertraits {
+        for (index, supertrait) in proof.supertraits.iter().enumerate() {
             let trait_id = supertrait.trait_ref.trait_id;
             // A supertrait whose methods take the value by value is never called through the
             // object, whose vtable holds no record of it (`vtables/never_called.rs`).
@@ -53,15 +58,31 @@ impl<'a> TsCodegen<'_, 'a> {
             {
                 continue;
             }
-            if !seen.contains(&trait_id) {
-                seen.push(trait_id);
+            let Some(declared) = self.proved_supertrait(from, index, trait_id) else {
+                self.error(
+                    span,
+                    "rydshift: a proof of a supertrait its trait does not have",
+                );
+                return None;
+            };
+            let name = match principal {
+                Some(principal) => self.vtable_member_of(principal, &declared, span)?,
+                None => self.vtable_member(trait_id, span)?,
+            };
+            if !keyed.iter().any(|(known, _)| *known == name) {
                 let record = self.trait_record(supertrait, span)?;
                 keyed.push((
-                    self.vtable_member(trait_id, span)?,
+                    name,
                     self.borrowed_iterator_record(record, trait_id, borrowed_iterator),
                 ));
             }
-            self.object_supertrait_records(supertrait, span, borrowed_iterator, seen, keyed)?;
+            self.object_supertrait_records(
+                principal,
+                (&declared, supertrait),
+                span,
+                borrowed_iterator,
+                keyed,
+            )?;
         }
         Some(())
     }
@@ -271,12 +292,20 @@ impl<'a> TsCodegen<'_, 'a> {
         let record = self.borrowed_iterator_record(record, trait_id, borrowed_iterator);
         let record_name = self.temp("vt");
         self.push(self.js.let_decl(&record_name, None, Some(record), true));
-        let mut keyed = vec![(
-            self.vtable_member(trait_id, span)?,
-            self.js.ident(&record_name),
-        )];
-        let mut seen = vec![trait_id];
-        self.object_supertrait_records(proof, span, borrowed_iterator, &mut seen, &mut keyed)?;
+        let principal = self.index.user_trait(trait_id);
+        let from = principal.map_or_else(|| proof.trait_ref.clone(), declared);
+        let own = match principal {
+            Some(principal) => self.vtable_member_of(principal, &from, span)?,
+            None => self.vtable_member(trait_id, span)?,
+        };
+        let mut keyed = vec![(own, self.js.ident(&record_name))];
+        self.object_supertrait_records(
+            principal,
+            (&from, proof),
+            span,
+            borrowed_iterator,
+            &mut keyed,
+        )?;
         Some(self.js.object_with_computed(
             Some(self.js.ident(&record_name)),
             keyed,
@@ -319,43 +348,46 @@ impl<'a> TsCodegen<'_, 'a> {
         proof: &Proof,
         span: SpanId,
     ) -> JsExpression<'a> {
-        if !matches!(proof.source, ProofSource::Vtable { .. }) {
+        let ProofSource::Vtable { supertraits } = &proof.source else {
             return self.rejected(span, "rydshift: trait-object upcast lacks vtable proof");
-        }
+        };
+        let Type::TraitObject(source) = proof.trait_ref.self_ty.peel_references() else {
+            return self.rejected(span, "rydshift: trait-object upcast of no trait object");
+        };
+        let object_name = self.temp("dyn");
+        self.push(self.js.let_decl(&object_name, None, Some(value), true));
+        let vtable = || {
+            self.js
+                .member(self.js.ident(&object_name), DynField::Vtable.as_str())
+        };
+        let mut spreads = vec![vtable()];
         // An object of a trait whose methods take the value by value holds no record, only the
         // glue its source's vtable holds.
         let holds =
             matches!(proof.trait_ref.trait_id, TraitId::Std(held) if held.object_only_holds());
-        let target = if holds {
-            None
-        } else {
-            let Some(target) = self.vtable_member(proof.trait_ref.trait_id, span) else {
+        if !holds {
+            let Some((reached, target)) = self.vtable_step(source.trait_id, supertraits, span)
+            else {
                 return self.js.undefined();
             };
-            Some(target)
-        };
-        let object_name = self.temp("dyn");
-        self.push(self.js.let_decl(&object_name, None, Some(value), true));
-        let source_vtable = self
-            .js
-            .member(self.js.ident(&object_name), DynField::Vtable.as_str());
-        let target_record = target.map(|target| {
-            self.js.member(
-                self.js
-                    .member(self.js.ident(&object_name), DynField::Vtable.as_str()),
-                &target,
-            )
-        });
+            spreads.push(self.js.member(vtable(), &target));
+            let Some(renamed) = self.upcast_members(source.trait_id, &reached, span) else {
+                return self.js.undefined();
+            };
+            if !renamed.is_empty() {
+                let members: Vec<_> = renamed
+                    .into_iter()
+                    .map(|(name, held)| (name, self.js.member(vtable(), &held)))
+                    .collect();
+                spreads.push(self.js.object(members));
+            }
+        }
         // The upcast's data is the source's, which a method that takes it by `&mut` writes.
         self.js.call(
             self.runtime_member(RuntimeValue::Dyn, DynMade::Viewed.as_str()),
             [
                 self.js.ident(&object_name),
-                self.js.object_of_spreads(
-                    std::iter::once(source_vtable)
-                        .chain(target_record)
-                        .collect(),
-                ),
+                self.js.object_of_spreads(spreads),
             ],
         )
     }

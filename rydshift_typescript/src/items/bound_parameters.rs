@@ -28,6 +28,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 index,
                 BoundDictionary {
                     name: parameter.name.clone(),
+                    trait_id: bound.trait_id,
                 },
             );
             params.push(parameter);

@@ -13,7 +13,6 @@ use rydshift_ir::symbol::{SpanId, SymbolId};
 use rydshift_ir::types::{AssociatedTypeId, TraitObject, Type};
 
 use super::super::super::TsCodegen;
-use super::super::super::calls::records::members::runtime_bound;
 use super::super::super::js::Param as JsParam;
 use super::super::super::names::value_case;
 use super::super::super::runtime::RuntimeValue;
@@ -38,81 +37,44 @@ fn trait_argument(
 }
 
 impl<'a> TsCodegen<'_, 'a> {
-    /// Adds every runtime supertrait record of `trait_item`, including inherited ones, once.
-    fn user_dyn_supertrait_types(
+    /// Every record an object of `trait_item` at `arguments` holds by name in its vtable: its
+    /// trait's own and those of its supertraits, inherited ones among them.
+    fn user_dyn_member_types(
         &self,
         trait_item: &Trait,
         arguments: &[GenericArgument],
         associated: &[(AssociatedTypeId, Type)],
         span: SpanId,
-        seen: &mut Vec<TraitId>,
-        keyed: &mut Vec<(String, TSType<'a>, bool)>,
-    ) {
-        for supertrait in &trait_item.supertraits {
-            // A supertrait whose methods take the value by value has no record in the vtable.
-            let holds =
-                matches!(supertrait.trait_id, TraitId::Std(held) if held.object_only_holds());
-            if holds || !runtime_bound(supertrait.trait_id) || seen.contains(&supertrait.trait_id) {
-                continue;
-            }
-            seen.push(supertrait.trait_id);
-            let inherited = supertrait
-                .with_arguments(&|parameter| trait_argument(trait_item, arguments, parameter))
-                .arguments;
-            let inherited_types: Vec<Type> = inherited
-                .iter()
-                .filter_map(GenericArgument::as_type)
-                .cloned()
-                .collect();
-            let record = match supertrait.trait_id {
-                TraitId::User(symbol) => {
-                    self.user_dyn_dictionary_type(symbol, &inherited, associated)
-                }
-                TraitId::Std(_) => self.std_dyn_supertrait_type(
-                    trait_item,
-                    arguments,
-                    associated,
-                    supertrait.trait_id,
-                    &inherited_types,
-                ),
-            };
-            // What a supertrait of the standard library's stands on, the object's vtable holds
-            // beside it, as an impl's record does.
-            if let TraitId::Std(held) = supertrait.trait_id {
-                for (implied, implied_arguments) in std_supertraits(held, &inherited_types) {
-                    let implied = TraitId::Std(implied);
-                    if seen.contains(&implied) {
-                        continue;
+    ) -> Vec<(String, TSType<'a>, bool)> {
+        self.vtable_members(trait_item, span)
+            .unwrap_or_default()
+            .into_iter()
+            .map(|(held, name)| {
+                let inherited = held
+                    .with_arguments(&|parameter| trait_argument(trait_item, arguments, parameter))
+                    .arguments;
+                let record = match held.trait_id {
+                    TraitId::User(symbol) => {
+                        self.user_dyn_dictionary_type(symbol, &inherited, associated)
                     }
-                    seen.push(implied);
-                    let record = self.std_dyn_supertrait_type(
-                        trait_item,
-                        arguments,
-                        associated,
-                        implied,
-                        &implied_arguments,
-                    );
-                    if let Some(name) = self.vtable_member(implied, span) {
-                        keyed.push((name, record, true));
+                    TraitId::Std(_) => {
+                        let types: Vec<Type> = inherited
+                            .iter()
+                            .filter_map(GenericArgument::as_type)
+                            .cloned()
+                            .collect();
+                        self.std_dyn_supertrait_type(
+                            trait_item,
+                            arguments,
+                            associated,
+                            held.trait_id,
+                            &types,
+                        )
                     }
-                }
-            }
-            if let Some(name) = self.vtable_member(supertrait.trait_id, span) {
-                keyed.push((name, record, true));
-            }
-            if let TraitId::User(symbol) = supertrait.trait_id
-                && let Some(declaration) = self.index.user_trait(TraitId::User(symbol))
-            {
-                self.user_dyn_supertrait_types(
-                    declaration,
-                    &inherited,
-                    associated,
-                    span,
-                    seen,
-                    keyed,
-                );
-            }
-        }
+                };
+                (name, record, true)
+            })
+            .collect()
     }
 
     /// The methods a trait object of `trait_id` calls through its vtable, with the associated
@@ -246,18 +208,7 @@ impl<'a> TsCodegen<'_, 'a> {
         let Some(span) = self.symbol_span(trait_id) else {
             return self.js.ty_never();
         };
-        let own = self.krate.symbols.get(trait_id).map(|symbol| {
-            (
-                symbol.name.clone(),
-                self.user_dyn_dictionary_type(trait_id, arguments, associated),
-                true,
-            )
-        });
-        let mut keyed: Vec<_> = own.into_iter().collect();
-        let mut seen = vec![TraitId::User(trait_id)];
-        self.user_dyn_supertrait_types(
-            trait_item, arguments, associated, span, &mut seen, &mut keyed,
-        );
+        let keyed = self.user_dyn_member_types(trait_item, arguments, associated, span);
         self.js.ty_intersection(vec![
             self.user_dyn_dictionary_type(trait_id, arguments, associated),
             self.js.ty_object(keyed),
@@ -337,7 +288,7 @@ impl<'a> TsCodegen<'_, 'a> {
 
 /// What the standard library's trait `held`, at `arguments`, stands on that has a record: the
 /// supertraits whose records its impl's record holds beside its own.
-fn std_supertraits(held: StdTrait, arguments: &[Type]) -> Vec<(StdTrait, Vec<Type>)> {
+pub(crate) fn std_supertraits(held: StdTrait, arguments: &[Type]) -> Vec<(StdTrait, Vec<Type>)> {
     if held == StdTrait::DoubleEndedIterator || held == StdTrait::ExactSizeIterator {
         vec![(StdTrait::Iterator, Vec::new())]
     } else if held == StdTrait::View(ViewTrait::BorrowMut) {

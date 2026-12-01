@@ -19,11 +19,13 @@ pub(crate) mod paths;
 mod references;
 pub(crate) mod slice_index;
 mod standard;
+pub(crate) mod supertraits;
 mod termination;
 mod tries;
 mod vtables;
 
 use oxc_ast::ast::Expression as JsExpression;
+use rydshift_ir::call::supertraits::SupertraitStep;
 use rydshift_ir::call::{EqCapability, Proof, ProofSource, TraitId};
 use rydshift_ir::generics::TraitRef;
 use rydshift_ir::std_item::c_str::CStrType;
@@ -37,6 +39,7 @@ use super::super::runtime::iterator::{IterMethod, IteratorRecordMethod};
 use super::super::runtime::records::{HasherForwarding, RefRecordMethod};
 use super::super::runtime::trait_records::{TraitMethod, TraitRecordMember};
 use members::runtime_bound;
+use supertraits::is_own_record;
 
 impl<'a> TsCodegen<'_, 'a> {
     /// The record `bound` proves. It is the program's own wherever it is handed, so its members
@@ -94,7 +97,12 @@ impl<'a> TsCodegen<'_, 'a> {
                     self.error(span, "rydshift: enclosing trait proof was not emitted");
                     return None;
                 };
-                return self.supertrait_record(self.js.ident(&dictionary.name), supertraits, span);
+                return self.supertrait_record(
+                    self.js.ident(&dictionary.name),
+                    dictionary.trait_id,
+                    supertraits,
+                    span,
+                );
             }
             ProofSource::AssociatedTypeBound {
                 ref source,
@@ -139,7 +147,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 // standard library's supertraits they imply among them: one of those is its own
                 // member, not a member of the bound that implies it.
                 let (bound_index, supertraits) =
-                    match self.implied_bound(source, associated, supertraits) {
+                    match self.implied_bound(source, associated, bound_index, supertraits) {
                         Some(implied) => (implied, &[][..]),
                         None => (bound_index, &supertraits[..]),
                     };
@@ -151,7 +159,15 @@ impl<'a> TsCodegen<'_, 'a> {
                 let record = self.js.member(self.trait_record(source, span)?, &member);
                 let record =
                     self.own_records_handed(source, (associated, own, layouts), record, span)?;
-                return self.supertrait_record(record, supertraits, span);
+                if supertraits.is_empty() {
+                    return Some(record);
+                }
+                let Some(from) = self.associated_bound_trait(source, associated, bound_index)
+                else {
+                    self.error(span, "rydshift: this associated type bound is not declared");
+                    return None;
+                };
+                return self.supertrait_record(record, from, supertraits, span);
             }
             ProofSource::Vtable { ref supertraits } => {
                 return self.vtable_record(bound, supertraits, span);
@@ -432,22 +448,21 @@ impl<'a> TsCodegen<'_, 'a> {
         self.standard_type_record(bound, member, span)
     }
 
-    fn supertrait_record(
+    /// The record `steps` reach from `record`, one of the trait `from`.
+    pub(crate) fn supertrait_record(
         &self,
-        record: JsExpression<'a>,
-        steps: &[TraitId],
+        mut record: JsExpression<'a>,
+        mut from: TraitId,
+        steps: &[SupertraitStep],
         span: SpanId,
     ) -> Option<JsExpression<'a>> {
-        let mut record = record;
         for step in steps {
-            // A record of `Try` makes its type of its residual itself, as its `FromResidual` of
-            // its own residual, the only one it is bound by.
-            if *step == TraitId::Std(StdTrait::FromResidual) {
-                continue;
+            if !is_own_record(from, step.trait_id) {
+                record = self
+                    .js
+                    .member(record, &self.supertrait_member(from, *step, span)?);
             }
-            record = self
-                .js
-                .member(record, &self.trait_record_member(*step, span)?);
+            from = step.trait_id;
         }
         Some(record)
     }

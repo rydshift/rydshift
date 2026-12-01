@@ -112,7 +112,7 @@ impl SwiftCodegen<'_> {
                 } else if let Some(known) = self.known_projection(ty) {
                     self.glue_within(&known, visiting)
                 } else if self.erased_item_bound(trait_ref, *associated).is_some()
-                    || self.erased_declared_bound(trait_ref, *associated).is_some()
+                    || self.declared_bound(trait_ref, *associated).is_some()
                     || self.witness_drops(trait_ref, *associated)
                 {
                     Glue::Runs
@@ -315,7 +315,7 @@ impl SwiftCodegen<'_> {
                 } else if let Some(glue) =
                     match self.erased_item_glue(trait_ref, *associated, span)? {
                         Some(glue) => Some(glue),
-                        None => self.erased_declared_glue(trait_ref, *associated, span)?,
+                        None => self.declared_bound_glue(trait_ref, *associated, span)?,
                     }
                 {
                     vec![Statement::Expression(

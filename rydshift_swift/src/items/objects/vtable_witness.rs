@@ -193,7 +193,8 @@ impl SwiftCodegen<'_> {
             // the runtime's, never called, of the object.
             (TraitId::Std(asked), TraitId::User(owner))
                 if asked.object_only_holds()
-                    && supertraits.last() == Some(&TraitId::Std(asked)) =>
+                    && supertraits.last().map(|step| step.trait_id)
+                        == Some(TraitId::Std(asked)) =>
             {
                 self.held_object_witness(owner, object, supertraits, asked, proof, span)
             }
@@ -282,7 +283,8 @@ impl SwiftCodegen<'_> {
                 )
             }
             (TraitId::Std(StdTrait::Any), TraitId::User(owner))
-                if supertraits.last() == Some(&TraitId::Std(StdTrait::Any)) =>
+                if supertraits.last().map(|step| step.trait_id)
+                    == Some(TraitId::Std(StdTrait::Any)) =>
             {
                 let shape = self.object_shape_at(owner, Some(span))?;
                 if !self.object_holds_any(&shape) {
@@ -298,7 +300,8 @@ impl SwiftCodegen<'_> {
             }
             // An `Error` supertrait's is the object's own, which its namespace declares.
             (TraitId::Std(StdTrait::Error), TraitId::User(owner))
-                if supertraits.last() == Some(&TraitId::Std(StdTrait::Error)) =>
+                if supertraits.last().map(|step| step.trait_id)
+                    == Some(TraitId::Std(StdTrait::Error)) =>
             {
                 let shape = self.object_shape_at(owner, Some(span))?;
                 if !shape.errors {
@@ -328,7 +331,7 @@ impl SwiftCodegen<'_> {
                     | StdTrait::ExactSizeIterator),
                 ),
                 TraitId::User(owner),
-            ) if supertraits.last() == Some(&TraitId::Std(asked)) => {
+            ) if supertraits.last().map(|step| step.trait_id) == Some(TraitId::Std(asked)) => {
                 let shape = self.object_shape_at(owner, Some(span))?;
                 Some(Runtime::Viewed(iterating_object(asked)).ty(vec![
                     self.object_namespace_type(owner, Some(span))?.member(
@@ -341,7 +344,7 @@ impl SwiftCodegen<'_> {
                 if let Some(formatted) = Formatted::of(proof.trait_ref.trait_id) =>
             {
                 let shape = self.object_shape_at(owner, Some(span))?;
-                if supertraits.last() != Some(&formatted.trait_id())
+                if supertraits.last().map(|step| step.trait_id) != Some(formatted.trait_id())
                     || !shape.formats.contains(&formatted)
                 {
                     return self.unsupported(

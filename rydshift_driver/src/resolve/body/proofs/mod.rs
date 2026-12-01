@@ -412,30 +412,6 @@ impl<'r, 'tcx> ProofCx<'r, 'tcx> {
             .collect()
     }
 
-    fn vtable_supertrait_steps(&self, selected: RustTraitRef<'tcx>, span: Span) -> Vec<TraitId> {
-        let TyKind::Dynamic(predicates, ..) = selected.self_ty().kind() else {
-            self.resolver
-                .error(span, "rydshift: vtable proof is not for a trait object");
-            return Vec::new();
-        };
-        let Some(principal) = predicates.principal() else {
-            self.resolver
-                .error(span, "rydshift: trait object has no principal trait");
-            return Vec::new();
-        };
-        let root = self
-            .resolver
-            .tcx
-            .instantiate_bound_regions_with_erased(principal)
-            .with_self_ty(self.resolver.tcx, selected.self_ty());
-        self.supertrait_path(root, selected)
-            .unwrap_or_default()
-            .into_iter()
-            .filter_map(|step| self.resolver.resolve_trait_ref(step, span))
-            .map(|step| step.trait_id)
-            .collect()
-    }
-
     fn runtime_trait(&self, trait_id: DefId) -> bool {
         let path = std_path(self.resolver.tcx, trait_id);
         matches!(
@@ -465,6 +441,7 @@ impl<'r, 'tcx> ProofCx<'r, 'tcx> {
                     | StdTrait::Index
                     | StdTrait::IndexMut
                     | StdTrait::From
+                    | StdTrait::FromStr
                     | StdTrait::TryFrom
                     | StdTrait::Into
                     | StdTrait::TryInto

@@ -3,12 +3,13 @@
 
 use rustc_hir::def_id::{DefId, LocalDefId};
 use rustc_middle::ty::{
-    Clause, GenericArgs, GenericArgsRef, IsRigid, TraitRef as RustTraitRef, Ty, TyKind,
-    Unnormalized,
+    Clause, EarlyBinder, GenericArgs, GenericArgsRef, IsRigid, TraitRef as RustTraitRef, Ty,
+    TyKind, Unnormalized,
 };
 use rustc_span::{Span, sym};
 use rydshift_ir::Termination;
-use rydshift_ir::call::{Proof, ProofSource, TraitId};
+use rydshift_ir::call::supertraits::SupertraitStep;
+use rydshift_ir::call::{Proof, ProofSource};
 use rydshift_ir::generics::{ProjectionEquality, TraitRef};
 use rydshift_ir::std_item::fmt::FmtTrait;
 use rydshift_ir::std_item::{StdTrait, StdType};
@@ -108,7 +109,7 @@ impl<'tcx> ProofCx<'_, 'tcx> {
         &self,
         selected: RustTraitRef<'tcx>,
         span: Span,
-    ) -> Option<(usize, Vec<TraitId>)> {
+    ) -> Option<(usize, Vec<SupertraitStep>)> {
         // The bound itself is taken before one that only implies it. What rustc selected it
         // for may name it otherwise, as `<T as IntoIterator>::Item` names `<T as Iterator>::Item`
         // of an iterator: both are compared normalized where the body is.
@@ -133,29 +134,39 @@ impl<'tcx> ProofCx<'_, 'tcx> {
         clause: Clause<'tcx>,
         selected: RustTraitRef<'tcx>,
         span: Span,
-    ) -> Option<Vec<TraitId>> {
+    ) -> Option<Vec<SupertraitStep>> {
         let root = self.normalized(
             self.resolver
                 .tcx
                 .instantiate_bound_regions_with_erased(clause.as_trait_clause()?)
                 .trait_ref,
         );
-        let path = self.supertrait_path(root, selected)?;
-        Some(
-            path.into_iter()
-                .filter_map(|step| self.resolver.resolve_trait_ref(step, span))
-                .map(|step| step.trait_id)
-                .collect(),
-        )
+        self.steps(self.supertrait_path(root, selected)?, span)
     }
 
-    /// The chain of record supertraits from `root` to `target`, without `root` itself.
-    /// A trait with no record of its own is not a step: the path names the records it holds.
+    /// `path`, each supertrait with its place among those of its trait, as the IR steps through it.
+    pub(super) fn steps(
+        &self,
+        path: Vec<(RustTraitRef<'tcx>, usize)>,
+        span: Span,
+    ) -> Option<Vec<SupertraitStep>> {
+        path.into_iter()
+            .map(|(step, place)| {
+                Some(SupertraitStep {
+                    trait_id: self.resolver.resolve_trait_ref(step, span)?.trait_id,
+                    place,
+                })
+            })
+            .collect()
+    }
+
+    /// The chain of record supertraits from `root` to `target`, without `root` itself, each with
+    /// its place among the supertraits of its trait its trait before it has. A trait with no record of its own is not a step: the path names the records it holds.
     pub(super) fn supertrait_path(
         &self,
         root: RustTraitRef<'tcx>,
         target: RustTraitRef<'tcx>,
-    ) -> Option<Vec<RustTraitRef<'tcx>>> {
+    ) -> Option<Vec<(RustTraitRef<'tcx>, usize)>> {
         let tcx = self.resolver.tcx;
         if type_key(tcx, root) == type_key(tcx, target) {
             return Some(Vec::new());
@@ -168,20 +179,28 @@ impl<'tcx> ProofCx<'_, 'tcx> {
         ) && root_kind.extends(target_kind)
             && root.args.iter().eq(target.args.iter())
         {
-            return Some(vec![target]);
+            return Some(vec![(target, 0)]);
         }
-        self.record_supertraits(root)
-            .into_iter()
-            .find_map(|supertrait| {
-                let mut path = vec![supertrait];
-                path.extend(self.supertrait_path(supertrait, target)?);
+        let supertraits = self.record_supertraits(root);
+        supertraits
+            .iter()
+            .enumerate()
+            .find_map(|(index, supertrait)| {
+                let place = supertraits
+                    .iter()
+                    .take(index)
+                    .filter(|before| before.def_id == supertrait.def_id)
+                    .count();
+                let mut path = vec![(*supertrait, place)];
+                path.extend(self.supertrait_path(self.normalized(*supertrait), target)?);
                 Some(path)
             })
     }
 
     /// Supertraits whose records this trait's record holds. A supertrait that has a record is
     /// held itself; one that does not is replaced by the records it holds. `Copy`'s record does
-    /// not hold `Clone`, so `Clone` is held where `Copy` is.
+    /// not hold `Clone`, so `Clone` is held where `Copy` is. They are those the trait declares, at
+    /// `trait_ref`'s arguments, which may make two of them one.
     pub(super) fn record_supertraits(
         &self,
         trait_ref: RustTraitRef<'tcx>,
@@ -189,9 +208,17 @@ impl<'tcx> ProofCx<'_, 'tcx> {
         if self.copy_trait(trait_ref.def_id) {
             return Vec::new();
         }
+        let tcx = self.resolver.tcx;
+        let identity = RustTraitRef::identity(tcx, trait_ref.def_id);
         let mut held = Vec::new();
-        self.collect_record_supertraits(trait_ref, &mut Vec::new(), &mut held);
-        held
+        self.collect_record_supertraits(identity, &mut Vec::new(), &mut held);
+        held.into_iter()
+            .map(|supertrait| {
+                EarlyBinder::bind(tcx, supertrait)
+                    .instantiate(tcx, trait_ref.args)
+                    .skip_normalization()
+            })
+            .collect()
     }
 
     fn collect_record_supertraits(

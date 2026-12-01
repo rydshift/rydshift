@@ -8,7 +8,7 @@ mod clones;
 mod constants;
 mod copies;
 mod defaults;
-mod dictionaries;
+pub(crate) mod dictionaries;
 mod families;
 mod impl_records;
 mod method_generics;

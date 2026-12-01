@@ -3,7 +3,7 @@
 mod associated;
 mod iterator_types;
 mod methods;
-mod objects;
+pub(crate) mod objects;
 mod place_records;
 mod record_vtables;
 mod std_records;
@@ -343,15 +343,20 @@ impl<'a> TsCodegen<'_, 'a> {
                     )
                 })
             });
-        let supertraits = trait_item.supertraits.iter().filter_map(|supertrait| {
-            let selected = substitute_trait_ref(supertrait, trait_item, bound);
-            if !runtime_bound(selected.trait_id) {
-                return None;
-            }
-            let span = self.krate.symbols.get(trait_item.symbol)?.span;
-            let name = self.trait_record_member(selected.trait_id, span)?;
-            Some((name, self.record_type(&selected), true))
-        });
+        let supertraits =
+            trait_item
+                .supertraits
+                .iter()
+                .enumerate()
+                .filter_map(|(index, supertrait)| {
+                    let selected = substitute_trait_ref(supertrait, trait_item, bound);
+                    if !runtime_bound(selected.trait_id) {
+                        return None;
+                    }
+                    let span = self.krate.symbols.get(trait_item.symbol)?.span;
+                    let name = self.supertrait_member_at(trait_item, index, span)?;
+                    Some((name, self.record_type(&selected), true))
+                });
         let associated_bounds = trait_item.associated_types.iter().flat_map(|associated| {
             associated
                 .bounds

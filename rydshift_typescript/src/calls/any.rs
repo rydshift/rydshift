@@ -33,13 +33,11 @@ impl<'a> TsCodegen<'_, 'a> {
             let Some(object) = self.operands(arguments).into_iter().next() else {
                 return self.rejected(span, "rydshift: `type_id` without its trait object");
             };
-            let mut holder = self.js.member(object, DynField::Vtable.as_str());
-            if let Some(step) = supertraits.last() {
-                let Some(member) = self.vtable_member(*step, span) else {
-                    return self.js.undefined();
-                };
-                holder = self.js.member(holder, &member);
-            }
+            let Some(holder) =
+                self.vtable_holder(object, &proof.trait_ref.self_ty, supertraits, span)
+            else {
+                return self.js.undefined();
+            };
             return self.js.member(holder, AnyMember::TypeId.as_str());
         }
         // A record generic code is handed is asked of the value, as a trait object's gives the

@@ -2,7 +2,7 @@
 
 use std::collections::HashSet;
 
-use rydshift_ir::call::TraitId;
+use rydshift_ir::call::supertraits::SupertraitStep;
 use rydshift_ir::generics::{
     GenericArgument, GenericParam, GenericParamId, GenericParamKind, Generics, ProjectionEquality,
     TraitRef,
@@ -143,7 +143,11 @@ pub(super) fn renamed(ty: &Type, renaming: &[(GenericParamId, GenericParamId)]) 
 impl TsCodegen<'_, '_> {
     /// The supertraits, in order, through which the record of `from` reaches the record of `to`,
     /// a supertrait of its trait's or of one of those in turn. None where `to` is no such one.
-    pub(crate) fn supertrait_path(&self, from: &TraitRef, to: &TraitRef) -> Option<Vec<TraitId>> {
+    pub(crate) fn supertrait_path(
+        &self,
+        from: &TraitRef,
+        to: &TraitRef,
+    ) -> Option<Vec<SupertraitStep>> {
         self.supertrait_path_avoiding(from, to, &mut HashSet::new())
     }
 
@@ -152,18 +156,19 @@ impl TsCodegen<'_, '_> {
         from: &TraitRef,
         to: &TraitRef,
         visiting: &mut HashSet<TraitRef>,
-    ) -> Option<Vec<TraitId>> {
+    ) -> Option<Vec<SupertraitStep>> {
         if !visiting.insert(from.clone()) {
             return None;
         }
         let declaration = self.index.user_trait(from.trait_id)?;
-        for supertrait in &declaration.supertraits {
+        for (index, supertrait) in declaration.supertraits.iter().enumerate() {
+            let step = SupertraitStep::to(&declaration.supertraits, index)?;
             let selected = substitute_trait_ref(supertrait, declaration, from);
             if &selected == to {
-                return Some(vec![selected.trait_id]);
+                return Some(vec![step]);
             }
             if let Some(mut rest) = self.supertrait_path_avoiding(&selected, to, visiting) {
-                rest.insert(0, selected.trait_id);
+                rest.insert(0, step);
                 return Some(rest);
             }
         }

@@ -37,6 +37,12 @@ object of the crate's has no record in its vtable: the record of the object's tr
 never-called record by the supertrait's name, as generic code bound by the supertrait is handed, and
 an upcast to the supertrait's object keeps only the source vtable's glue.
 
+A record holds each supertrait's record by the supertrait's name. Where the trait has one trait as a
+supertrait at several arguments, as `From<u8> + From<bool>`, the records after the first are told
+apart by their places among the trait's supertraits, and so are those a vtable holds
+(`calls/records/supertraits.rs`). A step of a proof names the supertrait it reaches by its trait and
+its place (`SupertraitStep`), which selects the member.
+
 The record of `Hasher` of an object calls the object's own methods through its vtable, and Rust's
 default over its `write` where the value's impl leaves one out (`hash/forwarding.ts`);
 `BuildHasher`'s is the object's own (`hash/build.ts`). Every other trait of the standard library's

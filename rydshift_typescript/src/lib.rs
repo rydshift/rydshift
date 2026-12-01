@@ -57,6 +57,7 @@ use rydshift_ir::backend::{
     Package,
 };
 use rydshift_ir::body::{Body, PartStep};
+use rydshift_ir::call::TraitId;
 use rydshift_ir::expression::Expression;
 use rydshift_ir::generics::{GenericParamId, TraitRef};
 use rydshift_ir::pattern::AlternativesId;
@@ -177,6 +178,8 @@ struct CrateContext<'ir> {
 /// The parameter that carries a bound's record.
 struct BoundDictionary {
     name: String,
+    /// The trait the record is of.
+    trait_id: TraitId,
 }
 
 /// The code generator of one module.

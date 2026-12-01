@@ -3,6 +3,7 @@
 mod borrowed_buf;
 mod c_strs;
 mod calls;
+mod conversions;
 mod discards;
 mod env;
 mod fs;
@@ -25,11 +26,11 @@ mod template;
 
 use oxc_ast::ast::Expression as JsExpression;
 use oxc_span::SPAN;
-use rydshift_ir::call::{CallItem, Proof, TraitId};
+use rydshift_ir::call::{CallItem, Proof};
 use rydshift_ir::expression::Expression;
 use rydshift_ir::layout::LayoutSite;
 use rydshift_ir::located::{Reached, reached};
-use rydshift_ir::std_item::atomic::{AtomicFunction, AtomicMethod};
+use rydshift_ir::std_item::StdType;
 use rydshift_ir::std_item::clone::CloneFunction;
 use rydshift_ir::std_item::duration::DurationFunction;
 use rydshift_ir::std_item::hint::HintFunction;
@@ -41,14 +42,12 @@ use rydshift_ir::std_item::num::NumFunction;
 use rydshift_ir::std_item::option_result::OptionResultFunction;
 use rydshift_ir::std_item::ownership::Drops;
 use rydshift_ir::std_item::range::RangeFunction;
-use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::std_sites::IteratorsSite;
 use rydshift_ir::symbol::{CallerLocation, SpanId, StdPanicSite};
 use rydshift_ir::types::Type;
 
 use super::TsCodegen;
 use super::calls::handed_glue::hands_drop_glue;
-use super::calls::records::conversions::{blanket_into, cast_scalar};
 use super::calls::shunted::shunted;
 use super::calls::string::StringCall;
 use super::expressions::comparisons::ComparisonCall;
@@ -382,48 +381,10 @@ impl<'a> TsCodegen<'_, 'a> {
                 self.unwind_call(function, impls, arguments, values, caller, span)
             }
             StdItem::Num(NumFunction::From) => {
-                let (Some(argument), Some(value)) = (arguments.first(), values.next()) else {
-                    return self.rejected(span, "rydshift: From conversion without an argument");
-                };
-                if matches!(output.peel_references(), Type::Parameter(_)) {
-                    let Some(record) = impls
-                        .iter()
-                        .find(|proof| proof.trait_ref.trait_id == TraitId::Std(StdTrait::From))
-                        .and_then(|proof| self.trait_record(proof, span))
-                    else {
-                        return self.rejected(span, "rydshift: From parameter has no proof");
-                    };
-                    self.js
-                        .call(self.js.member(record, TraitMethod::From.as_str()), [value])
-                } else if matches!(output.peel_references(), Type::Std(StdType::Atomic, _)) {
-                    self.atomic_call(
-                        AtomicFunction::Method(AtomicMethod::New),
-                        arguments,
-                        vec![value],
-                    )
-                } else {
-                    self.converted(value, &argument.ty, output, impls, layouts, span)
-                }
+                self.call_of_from(impls, layouts, arguments, output, span, values.collect())
             }
             StdItem::Num(NumFunction::TryFrom | NumFunction::TryInto) => {
-                let (Some(argument), Some(value)) = (arguments.first(), values.next()) else {
-                    return self.rejected(span, "rydshift: TryFrom conversion without an argument");
-                };
-                let Type::Std(StdType::Result, result_arguments) = output.peel_references() else {
-                    return self.rejected(span, "rydshift: TryFrom result is not a Result");
-                };
-                let Some(target) = result_arguments.first() else {
-                    return self.rejected(span, "rydshift: TryFrom result has no success type");
-                };
-                // The impl of every type by its `Into`, where no cast of a scalar makes it.
-                if !cast_scalar(&argument.ty)
-                    && let Some(into) = impls.iter().find_map(blanket_into)
-                {
-                    return self
-                        .tried_by_into(into, value, span)
-                        .unwrap_or_else(|| self.js.undefined());
-                }
-                self.try_cast(value, &argument.ty, target, span)
+                self.try_from_call(impls, arguments, output, span, values.collect())
             }
             StdItem::Num(NumFunction::Method(numeric, method)) => self
                 .js

@@ -12,6 +12,7 @@ use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::{AssociatedTypeId, Type};
 
 use crate::calls::records::members::runtime_bound;
+use crate::calls::records::supertraits::is_own_record;
 use crate::drops::carries_associated_glue;
 use crate::items::substitutions::{substitute_trait_ref, substitute_trait_type};
 use crate::js::Param as JsParam;
@@ -27,7 +28,6 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
         &self,
         implementation: &Impl,
         trait_ref: &TraitRef,
-        runtime_supertraits: &[&TraitRef],
         span: SpanId,
         properties: &mut Vec<(String, JsExpression<'a>)>,
         getters: &mut Vec<(String, TSType<'a>, JsExpression<'a>)>,
@@ -109,11 +109,18 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
                         .insert(ty.clone(), name.clone())
                 })
                 .collect();
+            let own_bounds = self
+                .associated_declaration_of(trait_ref, &associated.id)
+                .map_or(&[][..], |declaration| &declaration.own_bounds);
             for (place, parameter) in &own {
+                let Some(bound) = own_bounds.get(*place) else {
+                    continue;
+                };
                 self.proof_dictionaries.borrow_mut().insert(
                     first.saturating_add(*place),
                     BoundDictionary {
                         name: parameter.name.clone(),
+                        trait_id: bound.trait_id,
                     },
                 );
             }
@@ -127,21 +134,26 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
                 }
                 let mut record = self.trait_record(proof, span)?;
                 let mut ty = self.record_type(&proof.trait_ref);
+                let from = proof.trait_ref.trait_id;
                 let supertraits: Vec<_> = proof
                     .supertraits
                     .iter()
-                    .filter(|nested| runtime_bound(nested.trait_ref.trait_id))
-                    // A `Try` record holds its `FromResidual`'s member itself.
-                    .filter(|nested| {
-                        !(proof.trait_ref.trait_id == TraitId::Std(StdTrait::Try)
-                            && nested.trait_ref.trait_id == TraitId::Std(StdTrait::FromResidual))
+                    .enumerate()
+                    .filter(|(_, nested)| {
+                        runtime_bound(nested.trait_ref.trait_id)
+                            && !is_own_record(from, nested.trait_ref.trait_id)
                     })
                     .collect();
                 if !supertraits.is_empty() {
                     let mut members = Vec::new();
                     let mut types = Vec::new();
-                    for nested in supertraits {
-                        let name = self.trait_record_member(nested.trait_ref.trait_id, span)?;
+                    for (index, nested) in supertraits {
+                        let name = self.proved_supertrait_member(
+                            from,
+                            index,
+                            nested.trait_ref.trait_id,
+                            span,
+                        )?;
                         types.push((name.clone(), self.record_type(&nested.trait_ref), true));
                         members.push((name, self.trait_record(nested, span)?));
                     }
@@ -200,10 +212,23 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
                 };
             }
         }
-        for (index, supertrait) in runtime_supertraits.iter().enumerate() {
+        let declared = self
+            .index
+            .user_trait(trait_ref.trait_id)
+            .into_iter()
+            .flat_map(|declaration| {
+                (0..declaration.supertraits.len()).map(move |index| (declaration, index))
+            })
+            .filter(|(declaration, index)| {
+                declaration
+                    .supertraits
+                    .get(*index)
+                    .is_some_and(|supertrait| runtime_bound(supertrait.trait_id))
+            });
+        for (place, (declaration, index)) in declared.enumerate() {
             properties.push((
-                self.trait_record_member(supertrait.trait_id, span)?,
-                self.js.ident(&Positional::Supertrait.name(index)),
+                self.supertrait_member_at(declaration, index, span)?,
+                self.js.ident(&Positional::Supertrait.name(place)),
             ));
         }
         if trait_ref.trait_id == TraitId::Std(StdTrait::Copy) {

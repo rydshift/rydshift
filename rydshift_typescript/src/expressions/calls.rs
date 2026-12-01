@@ -160,6 +160,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 if let ProofSource::Vtable { supertraits } = &proof.source {
                     return self.call_vtable_method(
                         *method,
+                        proof,
                         supertraits,
                         &arguments,
                         OwnArguments {

@@ -1,12 +1,14 @@
 //! Glue for what a bound on a user trait's associated type gives. The trait protocol requires
 //! each impl witness to drop it, and an enum beside the protocol exposes that drop as `DropGlue`.
 
+use rydshift_ir::call::supertraits::SupertraitStep;
 use rydshift_ir::call::{Proof, ProofSource, TraitId};
 use rydshift_ir::generics::TraitRef;
 use rydshift_ir::item::{Impl, Trait};
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::{AssociatedTypeId, StdAssociatedType, Type as IrType};
 
+use super::dropped_by_witness;
 use crate::SwiftCodegen;
 use crate::runtime::Runtime;
 use crate::runtime::thrown::panics;
@@ -242,6 +244,30 @@ impl SwiftCodegen<'_> {
         if let Some(fixed) = fixed {
             return self.drop_glue_type(&fixed, span);
         }
+        self.declared_glue_type(
+            source.trait_ref.trait_id,
+            self.witness_type(source, span)?,
+            associated,
+            bound_index,
+            given,
+            span,
+        )
+    }
+
+    /// The enum beside the protocol of `trait_id` that drops what the bound at `bound_index` of
+    /// its `associated` gives as `given`, of `witness`.
+    fn declared_glue_type(
+        &self,
+        trait_id: TraitId,
+        witness: Type,
+        associated: &AssociatedTypeId,
+        bound_index: usize,
+        given: StdAssociatedType,
+        span: SpanId,
+    ) -> Option<Type> {
+        let TraitId::User(symbol) = trait_id else {
+            return None;
+        };
         let Some(name) = self.associated_name(associated) else {
             self.error(
                 span,
@@ -260,7 +286,7 @@ impl SwiftCodegen<'_> {
         path.push(glue_name(&protocol, &name, bound_index, given));
         Some(Type::Named {
             path,
-            arguments: vec![self.witness_type(source, span)?],
+            arguments: vec![witness],
         })
     }
 }
@@ -271,7 +297,7 @@ impl SwiftCodegen<'_> {
 pub(crate) struct BoundDrop {
     pub(crate) name: String,
     pub(crate) value: Type,
-    pub(crate) supertraits: Vec<TraitId>,
+    pub(crate) supertraits: Vec<SupertraitStep>,
     pub(crate) associated: StdAssociatedType,
 }
 
@@ -313,7 +339,7 @@ impl SwiftCodegen<'_> {
     pub(crate) fn proof_through_supertraits<'proof>(
         &self,
         proof: &'proof Proof,
-        supertraits: &[TraitId],
+        supertraits: &[SupertraitStep],
         place: SpanId,
     ) -> Option<&'proof Proof> {
         let mut selected = proof;
@@ -322,11 +348,7 @@ impl SwiftCodegen<'_> {
             if let ProofSource::Vtable { .. } = selected.source {
                 break;
             }
-            let Some(inherited) = selected
-                .supertraits
-                .iter()
-                .find(|candidate| candidate.trait_ref.trait_id == *supertrait)
-            else {
+            let Some(inherited) = supertrait.proof_of(&selected.supertraits) else {
                 self.error(
                     place,
                     "rydshift: a proof without the proof of a supertrait its bound declares",
@@ -340,15 +362,14 @@ impl SwiftCodegen<'_> {
 }
 
 impl SwiftCodegen<'_> {
-    /// Where `trait_ref` is a bound an associated type of a trait of the crate's declares, on a
-    /// value of that type a value generic code holds as `Any` gives, and the trait's protocol
-    /// drops what it gives as `given`: the proof of the trait the value's impl registered, the
-    /// associated type, and the bound's place.
-    pub(crate) fn erased_declared_bound(
+    /// Where `trait_ref` is a bound an associated type of a trait of the crate's declares, or a
+    /// supertrait of one, and the trait's protocol drops what it gives as `given`: what names the
+    /// trait's witness, the associated type, and the bound's place.
+    pub(crate) fn declared_bound(
         &self,
         trait_ref: &TraitRef,
         given: StdAssociatedType,
-    ) -> Option<(Proof, AssociatedTypeId, usize)> {
+    ) -> Option<DeclaredBound> {
         let IrType::Projection {
             trait_ref: inner,
             associated,
@@ -360,43 +381,84 @@ impl SwiftCodegen<'_> {
             return None;
         };
         let declaration = self.associated_declaration(inner.trait_id, associated)?;
-        let position = declaration.bounds.iter().position(|bound| {
-            bound.trait_id == trait_ref.trait_id && bound.arguments == trait_ref.arguments
-        })?;
-        let bound = declaration.bounds.get(position)?;
-        if !self
-            .expanded_bound(position, bound, &declaration.projections)
+        let position = declaration
+            .bounds
             .iter()
-            .any(|projected| projected.associated == given)
-        {
-            return None;
-        }
-        let proof = self
+            .enumerate()
+            .position(|(position, bound)| {
+                self.expanded_bound(position, bound, &declaration.projections)
+                    .iter()
+                    .any(|projected| {
+                        projected.associated == given
+                            && projected.trait_ref.trait_id == trait_ref.trait_id
+                            && projected.trait_ref.arguments == trait_ref.arguments
+                    })
+            })?;
+        // The proof of a value generic code holds as `Any` is the one its impl registered, and
+        // any other witness is one in scope.
+        let erased = self
             .erased_proofs
             .borrow()
             .iter()
             .find(|(proof, _)| proof.trait_ref == **inner)
-            .map(|(proof, _)| proof.clone())?;
-        Some((proof, associated.clone(), position))
+            .map(|(proof, _)| proof.clone());
+        let source = match erased {
+            Some(proof) => DeclaredSource::Erased(Box::new(proof)),
+            None if !declaration.has_own_generics
+                && !dropped_by_witness(trait_ref.trait_id, given)
+                && self.witness_in_scope(inner) =>
+            {
+                DeclaredSource::Scoped((**inner).clone())
+            }
+            None => return None,
+        };
+        Some(DeclaredBound {
+            source,
+            associated: associated.clone(),
+            position,
+        })
     }
 
     /// The glue of what `trait_ref`, such a bound, gives as `given`.
-    pub(crate) fn erased_declared_glue(
+    pub(crate) fn declared_bound_glue(
         &self,
         trait_ref: &TraitRef,
         given: StdAssociatedType,
         span: SpanId,
     ) -> Option<Option<Type>> {
-        let Some((proof, associated, position)) = self.erased_declared_bound(trait_ref, given)
-        else {
+        let Some(declared) = self.declared_bound(trait_ref, given) else {
             return Some(None);
         };
-        Some(Some(self.associated_projection_glue_type(
-            &proof,
-            &associated,
-            position,
+        let (trait_id, witness) = match &declared.source {
+            DeclaredSource::Erased(proof) => {
+                (proof.trait_ref.trait_id, self.witness_type(proof, span)?)
+            }
+            DeclaredSource::Scoped(inner) => {
+                (inner.trait_id, self.projection_witness_type(inner, span)?)
+            }
+        };
+        Some(Some(self.declared_glue_type(
+            trait_id,
+            witness,
+            &declared.associated,
+            declared.position,
             given,
             span,
         )?))
     }
+}
+
+/// A bound an associated type of a trait of the crate's declares, as `declared_bound` finds it.
+pub(crate) struct DeclaredBound {
+    source: DeclaredSource,
+    associated: AssociatedTypeId,
+    position: usize,
+}
+
+/// What names the witness of the trait that declares the associated type.
+enum DeclaredSource {
+    /// The proof the impl of a value generic code holds as `Any` registered.
+    Erased(Box<Proof>),
+    /// The bound whose witness is in scope.
+    Scoped(TraitRef),
 }

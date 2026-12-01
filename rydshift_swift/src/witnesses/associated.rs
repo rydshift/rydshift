@@ -7,6 +7,7 @@
 mod erased;
 mod projections;
 
+use rydshift_ir::call::supertraits::SupertraitStep;
 use rydshift_ir::call::{Proof, TraitId};
 use rydshift_ir::generics::TraitRef;
 use rydshift_ir::item::{AssociatedTypeDeclaration, Trait};
@@ -161,7 +162,7 @@ impl<'ir> SwiftCodegen<'ir> {
     pub(crate) fn enclosing_witness(
         &self,
         index: usize,
-        supertraits: &[TraitId],
+        supertraits: &[SupertraitStep],
         span: SpanId,
     ) -> Option<SwiftType> {
         let witness = self.bound_witness(index);
@@ -191,7 +192,7 @@ impl<'ir> SwiftCodegen<'ir> {
         source: &Proof,
         associated: &AssociatedTypeId,
         bound_index: usize,
-        supertraits: &[TraitId],
+        supertraits: &[SupertraitStep],
         span: SpanId,
     ) -> Option<SwiftType> {
         // `ToOwned::Owned` borrows as the value its witness owns for.
@@ -267,46 +268,47 @@ impl<'ir> SwiftCodegen<'ir> {
         &self,
         mut witness: SwiftType,
         from: TraitId,
-        steps: &[TraitId],
+        steps: &[SupertraitStep],
         span: SpanId,
     ) -> Option<SwiftType> {
         let mut current = from;
         let mut remaining = steps;
-        while let Some((step, rest)) = remaining.split_first() {
+        while let Some((taken, rest)) = remaining.split_first() {
+            let step = taken.trait_id;
             // A witness of `Try` is its own `FromResidual` of its own residual.
             if current == TraitId::Std(StdTrait::Try)
-                && *step == TraitId::Std(StdTrait::FromResidual)
+                && step == TraitId::Std(StdTrait::FromResidual)
             {
-                current = *step;
+                current = step;
                 remaining = rest;
                 continue;
             }
             // `Ord` names its `PartialOrd` supertrait as the comparison witness its defaults use.
-            if current == TraitId::Std(StdTrait::Ord) && *step == TraitId::Std(StdTrait::PartialOrd)
+            if current == TraitId::Std(StdTrait::Ord) && step == TraitId::Std(StdTrait::PartialOrd)
             {
                 witness = witness.member("Comparing", Vec::new());
-                current = *step;
+                current = step;
                 remaining = rest;
                 continue;
             }
             // A comparison's witness names the impl of `PartialEq` it refines as `Equating`, and an
             // order's through the comparison it names.
-            if *step == TraitId::Std(StdTrait::PartialEq)
+            if step == TraitId::Std(StdTrait::PartialEq)
                 && matches!(current, TraitId::Std(StdTrait::PartialOrd | StdTrait::Ord))
             {
                 if current == TraitId::Std(StdTrait::Ord) {
                     witness = witness.member("Comparing", Vec::new());
                 }
                 witness = witness.member("Equating", Vec::new());
-                current = *step;
+                current = step;
                 remaining = rest;
                 continue;
             }
             // A double-ended iterator's witness names its impl of `Iterator` as a bound, a
             // mutable borrow's its impl of `Borrow`, and an error's its `Debug` and `Display`.
-            if let Some(position) = supertrait_position(current, *step) {
+            if let Some(position) = supertrait_position(current, step) {
                 witness = witness.member(&bound_member(position), Vec::new());
-                current = *step;
+                current = step;
                 remaining = rest;
                 continue;
             }
@@ -321,31 +323,43 @@ impl<'ir> SwiftCodegen<'ir> {
                 return None;
             };
             // Beside a bound by a trait of the standard library's, a trait is bound by each of its
-            // supertraits that is witnessed, which coherence makes the impl the steps reach.
-            let standard = |trait_id: &TraitId| matches!(trait_id, TraitId::Std(_));
-            let (target, after): (&TraitId, &[TraitId]) =
-                if standard(step) && rest.iter().all(standard) {
-                    (rest.last().unwrap_or(step), &[])
+            // supertraits that is witnessed, at the arguments of the one it is reached from.
+            let standard = |trait_id: TraitId| matches!(trait_id, TraitId::Std(_));
+            let (target, after): (TraitId, &[SupertraitStep]) =
+                if standard(step) && rest.iter().all(|next| standard(next.trait_id)) {
+                    (rest.last().map_or(step, |last| last.trait_id), &[])
                 } else {
                     (step, rest)
                 };
-            let held: Vec<usize> = trait_item
-                .generics
-                .bounds
-                .iter()
-                .enumerate()
-                .filter(|(_, bound)| {
-                    bound.trait_id == *target
-                        && matches!(&bound.self_ty, Type::Parameter(id) if id.is_self)
-                })
-                .map(|(position, _)| position)
-                .collect();
-            let Some(position) = held.first().copied() else {
+            let declared = taken
+                .index_in(&trait_item.supertraits)
+                .and_then(|index| trait_item.supertraits.get(index));
+            let held = || {
+                trait_item
+                    .generics
+                    .bounds
+                    .iter()
+                    .enumerate()
+                    .filter(|(_, bound)| {
+                        bound.trait_id == target
+                            && matches!(&bound.self_ty, Type::Parameter(id) if id.is_self)
+                    })
+            };
+            let position = match (held().next(), held().nth(1)) {
+                (Some((position, _)), None) => Some(position),
+                // One bound at several arguments is the one the step names the arguments of.
+                _ => held()
+                    .find(|(_, bound)| {
+                        declared.is_some_and(|declared| bound.arguments == declared.arguments)
+                    })
+                    .map(|(position, _)| position),
+            };
+            let Some(position) = position else {
                 self.error(span, "rydshift: a supertrait its trait is not bound by");
                 return None;
             };
             witness = witness.member(&bound_member(position), Vec::new());
-            current = *target;
+            current = target;
             remaining = after;
         }
         Some(witness)
@@ -364,6 +378,7 @@ impl<'ir> SwiftCodegen<'ir> {
         // A double-ended iterator's witness names its impl of `Iterator` as a bound.
         if let Some(position) = supertrait_position(bound.trait_id, target.trait_id)
             && bound.self_ty == target.self_ty
+            && bound.arguments == target.arguments
         {
             return Some(witness.member(&bound_member(position), Vec::new()));
         }

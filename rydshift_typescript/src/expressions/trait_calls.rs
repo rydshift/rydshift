@@ -2,6 +2,7 @@
 //! generics the method declares itself, and the caller's location its calls hand.
 
 use oxc_ast::ast::Expression as JsExpression;
+use rydshift_ir::call::supertraits::SupertraitStep;
 use rydshift_ir::call::{Call, ConstArgument, Proof, TraitId};
 use rydshift_ir::expression::Expression;
 use rydshift_ir::item::{Item, RequirementCaller};
@@ -92,7 +93,8 @@ impl<'a> TsCodegen<'_, 'a> {
     pub(super) fn call_vtable_method(
         &self,
         method: SymbolId,
-        supertraits: &[TraitId],
+        proof: &Proof,
+        steps: &[SupertraitStep],
         arguments: &[&Expression],
         own: OwnArguments<'_>,
         span: SpanId,
@@ -118,15 +120,14 @@ impl<'a> TsCodegen<'_, 'a> {
         let receiver = self.js.call(self.runtime(RuntimeValue::Deref), [receiver]);
         let object = self.spill("dyn", receiver, held_ty);
         let mut call_arguments = Vec::new();
-        let mut holder = self
-            .js
-            .member(self.js.ident(&object), DynField::Vtable.as_str());
-        if let Some(supertrait) = supertraits.last() {
-            let Some(member) = self.vtable_member(*supertrait, span) else {
-                return self.js.undefined();
-            };
-            holder = self.js.member(holder, &member);
-        }
+        let Some(holder) = self.vtable_holder(
+            self.js.ident(&object),
+            &proof.trait_ref.self_ty,
+            steps,
+            span,
+        ) else {
+            return self.js.undefined();
+        };
         let Some(symbol) = self.krate.symbols.get(method) else {
             return self.rejected(span, "rydshift: trait method without its name");
         };

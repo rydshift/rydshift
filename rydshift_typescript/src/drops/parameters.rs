@@ -195,13 +195,8 @@ impl<'a> TsCodegen<'_, 'a> {
                 (self.supertrait_path(candidate, bound), dictionary(index))
             {
                 let span = self.symbol_span(self.item.get()?)?;
-                let mut record = self.js.ident(&name);
-                for step in path {
-                    record = self
-                        .js
-                        .member(record, &self.trait_record_member(step, span)?);
-                }
-                return Some(record);
+                let record = self.js.ident(&name);
+                return self.supertrait_record(record, candidate.trait_id, &path, span);
             }
         }
         let Type::Projection {

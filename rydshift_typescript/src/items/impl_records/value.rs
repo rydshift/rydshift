@@ -488,7 +488,6 @@ impl<'a> TsCodegen<'_, 'a> {
         self.record_extras(
             implementation,
             trait_ref,
-            runtime_supertraits,
             span,
             &mut properties,
             &mut getters,

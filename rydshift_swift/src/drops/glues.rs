@@ -267,9 +267,9 @@ impl SwiftCodegen<'_> {
             if let Some(glue) = self.erased_item_glue(trait_ref, *associated, span)? {
                 return Some(glue);
             }
-            // What a bound an erased value's trait declares of its associated type gives, by the
-            // glue beside the trait's protocol.
-            if let Some(glue) = self.erased_declared_glue(trait_ref, *associated, span)? {
+            // What a bound a trait declares of its associated type gives, by the glue beside the
+            // trait's protocol.
+            if let Some(glue) = self.declared_bound_glue(trait_ref, *associated, span)? {
                 return Some(glue);
             }
             return self.witness_glue_type(trait_ref, *associated, span);

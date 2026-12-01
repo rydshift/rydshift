@@ -388,10 +388,10 @@ impl SwiftCodegen<'_> {
                 }
                 if let ProofSource::EnclosingBound { .. } = proof.source {
                     let bound = enclosing.as_ref().unwrap_or(&proof.trait_ref);
-                    let Some(inherited) = self
+                    let Some((_, inherited)) = self
                         .instantiated_supertraits(bound)
                         .into_iter()
-                        .find(|inherited| inherited.trait_id == *supertrait)
+                        .find(|(step, _)| step == supertrait)
                     else {
                         self.error(span, UNPROVED_SUPERTRAIT);
                         return None;
@@ -399,11 +399,7 @@ impl SwiftCodegen<'_> {
                     enclosing = Some(inherited);
                     continue;
                 }
-                let Some(inherited) = proof
-                    .supertraits
-                    .iter()
-                    .find(|inherited| inherited.trait_ref.trait_id == *supertrait)
-                else {
+                let Some(inherited) = supertrait.proof_of(&proof.supertraits) else {
                     self.error(span, UNPROVED_SUPERTRAIT);
                     return None;
                 };

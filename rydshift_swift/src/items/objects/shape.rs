@@ -2,6 +2,7 @@
 //! objects of its supertraits, and the formatting of those of the standard library's.
 
 use rydshift_ir::call::TraitId;
+use rydshift_ir::call::supertraits::SupertraitStep;
 use rydshift_ir::generics::{
     GenericArgument, GenericParam, GenericParamId, GenericParamKind, TraitRef,
 };
@@ -79,6 +80,8 @@ pub(crate) struct ObjectSupertrait {
     pub(crate) inherited: Inherited,
     pub(crate) witness: String,
     pub(crate) trait_ref: TraitRef,
+    /// The step to it from the object's trait.
+    pub(crate) step: SupertraitStep,
 }
 
 impl ObjectSupertrait {

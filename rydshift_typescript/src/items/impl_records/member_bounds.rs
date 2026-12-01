@@ -77,13 +77,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 return Some(record);
             }
             if let Some(path) = self.supertrait_path(&candidate, bound) {
-                let mut record = record;
-                for step in path {
-                    record = self
-                        .js
-                        .member(record, &self.trait_record_member(step, span)?);
-                }
-                return Some(record);
+                return self.supertrait_record(record, candidate.trait_id, &path, span);
             }
         }
         None
