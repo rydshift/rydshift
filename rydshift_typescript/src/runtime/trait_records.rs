@@ -66,6 +66,19 @@ pub enum TraitRecordMember {
     Termination,
     SliceIndex,
     IntoIterator,
+    From,
+    TryFrom,
+    Into,
+    TryInto,
+    FromIterator,
+    Try,
+    FromResidual,
+    Residual,
+    ToOwned,
+    Sum,
+    Product,
+    Extend,
+    RangeBounds,
 }
 
 impl TraitRecordMember {
@@ -126,6 +139,19 @@ impl TraitRecordMember {
             Self::Termination => "Termination",
             Self::SliceIndex => "SliceIndex",
             Self::IntoIterator => "IntoIterator",
+            Self::From => "From",
+            Self::TryFrom => "TryFrom",
+            Self::Into => "Into",
+            Self::TryInto => "TryInto",
+            Self::FromIterator => "FromIterator",
+            Self::Try => "Try",
+            Self::FromResidual => "FromResidual",
+            Self::Residual => "Residual",
+            Self::ToOwned => "ToOwned",
+            Self::Sum => "Sum",
+            Self::Product => "Product",
+            Self::Extend => "Extend",
+            Self::RangeBounds => "RangeBounds",
         }
     }
 }

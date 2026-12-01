@@ -189,7 +189,20 @@ impl<'a> TsCodegen<'_, 'a> {
             | TraitRecordMember::UpperHex
             | TraitRecordMember::Pointer
             | TraitRecordMember::Termination
-            | TraitRecordMember::IntoIterator => return None,
+            | TraitRecordMember::IntoIterator
+            | TraitRecordMember::From
+            | TraitRecordMember::TryFrom
+            | TraitRecordMember::Into
+            | TraitRecordMember::TryInto
+            | TraitRecordMember::FromIterator
+            | TraitRecordMember::Try
+            | TraitRecordMember::FromResidual
+            | TraitRecordMember::Residual
+            | TraitRecordMember::ToOwned
+            | TraitRecordMember::Sum
+            | TraitRecordMember::Product
+            | TraitRecordMember::Extend
+            | TraitRecordMember::RangeBounds => return None,
         };
         Some(js.object([(method.as_str().to_string(), js.arrow_expr(params, value))]))
     }

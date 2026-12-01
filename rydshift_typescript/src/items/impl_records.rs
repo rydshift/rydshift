@@ -42,6 +42,12 @@ impl<'a> TsCodegen<'_, 'a> {
                 .iter()
                 .map(|equality| (equality.projection.clone(), equality.value.clone())),
         );
+        self.projections.borrow_mut().extend(
+            implementation
+                .fixed
+                .iter()
+                .map(|equality| (equality.projection.clone(), equality.value.clone())),
+        );
         self.projections
             .borrow_mut()
             .extend(implementation.associated_types.iter().map(|associated| {

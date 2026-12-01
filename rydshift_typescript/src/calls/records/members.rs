@@ -176,6 +176,19 @@ impl TsCodegen<'_, '_> {
             TraitId::Std(StdTrait::DerefMut) => TraitRecordMember::DerefMut.as_str(),
             TraitId::Std(StdTrait::IndexMut) => TraitRecordMember::IndexMut.as_str(),
             TraitId::Std(StdTrait::Assign(_)) => return self.vtable_member(trait_id, span),
+            TraitId::Std(StdTrait::From) => TraitRecordMember::From.as_str(),
+            TraitId::Std(StdTrait::TryFrom) => TraitRecordMember::TryFrom.as_str(),
+            TraitId::Std(StdTrait::Into) => TraitRecordMember::Into.as_str(),
+            TraitId::Std(StdTrait::TryInto) => TraitRecordMember::TryInto.as_str(),
+            TraitId::Std(StdTrait::FromIterator) => TraitRecordMember::FromIterator.as_str(),
+            TraitId::Std(StdTrait::Try) => TraitRecordMember::Try.as_str(),
+            TraitId::Std(StdTrait::FromResidual) => TraitRecordMember::FromResidual.as_str(),
+            TraitId::Std(StdTrait::Residual) => TraitRecordMember::Residual.as_str(),
+            TraitId::Std(StdTrait::ToOwned) => TraitRecordMember::ToOwned.as_str(),
+            TraitId::Std(StdTrait::Sum) => TraitRecordMember::Sum.as_str(),
+            TraitId::Std(StdTrait::Product) => TraitRecordMember::Product.as_str(),
+            TraitId::Std(StdTrait::Extend) => TraitRecordMember::Extend.as_str(),
+            TraitId::Std(StdTrait::RangeBounds) => TraitRecordMember::RangeBounds.as_str(),
             TraitId::Std(
                 StdTrait::Eq
                 | StdTrait::StructuralPartialEq
@@ -194,24 +207,11 @@ impl TsCodegen<'_, '_> {
                 | StdTrait::ConstParamTy
                 | StdTrait::DerefPure
                 | StdTrait::AtomicPrimitive
-                | StdTrait::From
-                | StdTrait::TryFrom
-                | StdTrait::Into
-                | StdTrait::TryInto
-                | StdTrait::FromIterator
                 | StdTrait::Drop
-                | StdTrait::Try
-                | StdTrait::FromResidual
-                | StdTrait::Residual
                 | StdTrait::Fn
                 | StdTrait::FnMut
                 | StdTrait::FnOnce
-                | StdTrait::Destruct
-                | StdTrait::ToOwned
-                | StdTrait::Sum
-                | StdTrait::Product
-                | StdTrait::Extend
-                | StdTrait::RangeBounds,
+                | StdTrait::Destruct,
             ) => {
                 self.error(span, "rydshift: trait has no runtime record member");
                 return None;

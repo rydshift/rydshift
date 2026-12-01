@@ -7,6 +7,7 @@ mod copies;
 pub(in crate::resolve) mod copy_parts;
 mod defaults;
 pub(in crate::resolve) mod entry;
+pub(in crate::resolve) mod fixed;
 mod members;
 mod objects;
 mod proved;

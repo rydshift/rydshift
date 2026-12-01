@@ -271,6 +271,9 @@ pub struct Impl {
     /// A default method is called with them. The bound of `Self` by the trait itself has none:
     /// the impl is that proof.
     pub trait_bounds: Vec<Option<Proof>>,
+    /// What the standard library's impls of those bounds, and of the bounds of the trait's
+    /// associated types, fix their associated types at.
+    pub fixed: Vec<ProjectionEquality>,
 }
 
 impl Impl {

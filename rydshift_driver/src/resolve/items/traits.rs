@@ -24,6 +24,7 @@ use super::super::body::proofs::bounds::{
     trait_record_supertraits,
 };
 use super::super::body::proofs::copy_parts::copy_impl_parts;
+use super::super::body::proofs::fixed::fixed_by_standard_impls;
 use super::associated_type_id;
 use super::resolve_constant;
 use super::resolve_function;
@@ -292,6 +293,7 @@ pub(super) fn resolve_impl(resolver: &Resolver<'_>, impl_id: LocalDefId) -> Opti
         associated_constants,
         copy_parts,
         trait_bounds: trait_bound_proofs(resolver, impl_id),
+        fixed: fixed_by_standard_impls(resolver, impl_id),
     })
 }
 
