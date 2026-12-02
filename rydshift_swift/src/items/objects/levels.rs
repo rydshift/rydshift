@@ -8,6 +8,7 @@ use rydshift_ir::std_item::StdType;
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::{TraitObject, Type};
 
+use super::counted::undropped;
 use super::made::unpinned;
 use crate::SwiftCodegen;
 use crate::body::Lowering;
@@ -100,6 +101,8 @@ impl<'ir> SwiftCodegen<'ir> {
         let mut levels = Vec::new();
         let (mut source, mut target) = (source.clone(), target.clone());
         loop {
+            // A `ManuallyDrop` or an `UnsafeCell` on the way is the value it holds.
+            (source, target) = (undropped(&source).clone(), undropped(&target).clone());
             if let Type::TraitObject(object) = target {
                 return Some((levels, source, *object));
             }

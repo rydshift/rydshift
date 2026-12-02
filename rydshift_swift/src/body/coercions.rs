@@ -161,6 +161,9 @@ impl<'ir> Lowering<'ir, '_> {
             CoercionKind::TraitObjectUpcast { proof } => {
                 self.upcast_object(operand, proof, ty, span, out)
             }
+            // What changes only lifetimes, as the one an object is bounded by inside a struct
+            // that holds it, is the same value.
+            CoercionKind::Unsize if operand.ty == *ty => self.value(operand, out),
             // An object of the same trait with other auto traits is the same object.
             CoercionKind::Unsize
                 if let (Some(source), Some(target)) =
