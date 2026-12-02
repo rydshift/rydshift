@@ -1,8 +1,10 @@
-//! Calls into `proc_macro`, and values built, from a value of a type of which no value exists in
-//! a translated program: a span or a token, which only the compiler's bridge makes, and a program
-//! that is no procedural macro has no bridge. Such an expression is never reached, so it is its
-//! operands evaluated up to the first of those, which cannot give a value, matched with no arms.
+//! Calls into `proc_macro`, values built and patterns matched, of a type of which no value exists
+//! in a translated program: a span or a token, which only the compiler's bridge makes, and a
+//! program that is no procedural macro has no bridge. Such an expression is never reached, so it
+//! is its operands evaluated up to the first of those, which cannot give a value, matched with no
+//! arms; such a pattern never matches, so its arm is never taken.
 
+use rustc_middle::thir::{Pat, PatKind};
 use rustc_middle::ty::{Ty, TyKind};
 use rustc_span::def_id::DefId;
 use rustc_span::sym;
@@ -44,6 +46,43 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                 );
                 Ok(self.unsupported_value(site))
             }
+        }
+    }
+
+    /// Whether `pattern` never matches: some part of it that every value it matches has is of a
+    /// type of which no value exists.
+    pub(in crate::resolve) fn never_matches(&self, pattern: &Pat<'tcx>) -> bool {
+        if self.is_unmade(pattern.ty) {
+            return true;
+        }
+        match &pattern.kind {
+            PatKind::Or { pats } => pats
+                .iter()
+                .all(|alternative| self.never_matches(alternative)),
+            PatKind::Leaf { subpatterns } | PatKind::Variant { subpatterns, .. } => subpatterns
+                .iter()
+                .any(|field| self.never_matches(&field.pattern)),
+            PatKind::Binding {
+                subpattern: Some(subpattern),
+                ..
+            }
+            | PatKind::Deref { subpattern, .. }
+            | PatKind::DerefPattern { subpattern, .. } => self.never_matches(subpattern),
+            PatKind::Slice { prefix, suffix, .. } | PatKind::Array { prefix, suffix, .. } => prefix
+                .iter()
+                .chain(suffix.iter())
+                .any(|element| self.never_matches(element)),
+            // The pinned rustc lowers a guard pattern as irrefutable, without its subpattern.
+            PatKind::Binding {
+                subpattern: None, ..
+            }
+            | PatKind::Wild
+            | PatKind::Missing
+            | PatKind::Constant { .. }
+            | PatKind::Range(_)
+            | PatKind::Never
+            | PatKind::Guard { .. }
+            | PatKind::Error(_) => false,
         }
     }
 

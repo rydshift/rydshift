@@ -128,6 +128,25 @@ fn unmade() {
         let ident = Ident::new("never", Span::call_site());
         shown(&ident);
     }
+    match trees.first() {
+        Some(TokenTree::Ident(ident)) => println!("first {ident}"),
+        Some(_) => println!("a first tree"),
+        None => println!("no first tree"),
+    }
+    println!("{:?} kinds", kinds(TokenStream::new()));
+}
+
+/// The kind of each tree of `stream`: an arm for each kind of token, none of them ever taken.
+fn kinds(stream: TokenStream) -> Vec<&'static str> {
+    stream
+        .into_iter()
+        .map(|tree| match tree {
+            TokenTree::Group(_) => "group",
+            TokenTree::Punct(punct) if punct.as_char() == '+' => "plus",
+            TokenTree::Punct(_) | TokenTree::Ident(_) => "word",
+            TokenTree::Literal(_) => "literal",
+        })
+        .collect()
 }
 
 pub fn main() {

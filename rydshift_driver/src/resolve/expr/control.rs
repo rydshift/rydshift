@@ -126,11 +126,16 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
     fn match_expression(&mut self, scrutinee: ExprId, arms: &[ArmId]) -> ExpressionKind {
         let thir = self.thir;
         let matched = self.expr(scrutinee);
-        let consumed = arms
+        // An arm whose pattern never matches is never taken.
+        let taken: Vec<&ArmId> = arms
             .iter()
-            .all(|arm| self.pattern_consumes(&thir[*arm].pattern));
-        let arms: Vec<MatchArm> = arms
+            .filter(|arm| !self.never_matches(&thir[**arm].pattern))
+            .collect();
+        let consumed = taken
             .iter()
+            .all(|arm| self.pattern_consumes(&thir[**arm].pattern));
+        let arms: Vec<MatchArm> = taken
+            .into_iter()
             .map(|arm| {
                 let arm = &thir[*arm];
                 // The pattern is resolved first: the guard and the body see its bindings.

@@ -275,8 +275,20 @@ impl<'r, 'tcx> BodyResolver<'r, 'tcx> {
                 }
             }
             PatKind::Or { pats } => {
-                let mut patterns: Vec<Pattern> =
-                    pats.iter().map(|pattern| self.pattern(pattern)).collect();
+                // An alternative that never matches is left out, unless every one is.
+                let matching: Vec<&Pat<'tcx>> = pats
+                    .iter()
+                    .filter(|alternative| !self.never_matches(alternative))
+                    .collect();
+                let alternatives = if matching.is_empty() {
+                    pats.iter().collect()
+                } else {
+                    matching
+                };
+                let mut patterns: Vec<Pattern> = alternatives
+                    .into_iter()
+                    .map(|pattern| self.pattern(pattern))
+                    .collect();
                 let mut bindings = FxHashMap::default();
                 if let Some(canonical) = patterns.last() {
                     collect_pattern_bindings(canonical, &self.locals, &mut bindings);
