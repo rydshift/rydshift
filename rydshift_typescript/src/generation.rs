@@ -59,13 +59,17 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
     }
 
     pub(super) fn generate_trait(&self, trait_item: &'ir Trait) -> Vec<Statement<'a>> {
-        trait_item
-            .methods
-            .iter()
-            .filter_map(|method| method.default.as_ref())
-            .filter_map(|function| {
-                self.generate_impl_function(function, &trait_item.generics, true)
-            })
+        self.vtable_alias(trait_item)
+            .into_iter()
+            .chain(
+                trait_item
+                    .methods
+                    .iter()
+                    .filter_map(|method| method.default.as_ref())
+                    .filter_map(|function| {
+                        self.generate_impl_function(function, &trait_item.generics, true)
+                    }),
+            )
             .collect()
     }
 

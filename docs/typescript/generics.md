@@ -37,6 +37,13 @@ object of the crate's has no record in its vtable: the record of the object's tr
 never-called record by the supertrait's name, as generic code bound by the supertrait is handed, and
 an upcast to the supertrait's object keeps only the source vtable's glue.
 
+A vtable's type is written out where the object is named, but for a trait whose vtable would name
+an object of the trait again, as one whose method returns `Box<dyn Trait>` does, or one of a trait
+whose vtable names it in turn: TypeScript writes a type that holds itself only through a name, so
+such a trait declares its objects' vtable as an alias of the trait's own name, generic over the
+trait's type parameters and a parameter for each associated type an object fixes, and an object of
+it names the alias (`items/dictionaries/named.rs`).
+
 A record holds each supertrait's record by the supertrait's name. Where the trait has one trait as a
 supertrait at several arguments, as `From<u8> + From<bool>`, the records after the first are told
 apart by their places among the trait's supertraits, and so are those a vtable holds

@@ -281,6 +281,9 @@ pub struct TsCodegen<'ir, 'a> {
     /// The structs and enums whose fields are being turned for generic code, outermost first.
     converting_adts: RefCell<Vec<expressions::program_callables::fields::Converting>>,
     recursive_types: RefCell<BTreeMap<SymbolId, String>>,
+    /// The traits whose objects name their vtable by the trait's alias
+    /// (`items/dictionaries/named.rs`).
+    named_vtables: std::cell::OnceCell<std::collections::BTreeSet<SymbolId>>,
     recursive_to_platform: RefCell<BTreeMap<SymbolId, String>>,
     recursive_from_platform: RefCell<BTreeMap<SymbolId, String>>,
     next_drop_glue: Cell<usize>,
@@ -378,6 +381,7 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
             lent_restores: RefCell::default(),
             converting_adts: RefCell::default(),
             recursive_types: RefCell::default(),
+            named_vtables: std::cell::OnceCell::new(),
             recursive_to_platform: RefCell::default(),
             recursive_from_platform: RefCell::default(),
             next_drop_glue: Cell::new(0),

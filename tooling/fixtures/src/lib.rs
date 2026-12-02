@@ -145,6 +145,7 @@ pub mod process_id;
 pub mod range_bounds;
 pub mod range_values;
 pub mod read_buf_counts;
+pub mod self_boxed_objects;
 pub mod slice_index_bounds;
 pub mod slice_index_objects;
 pub mod slice_runs;

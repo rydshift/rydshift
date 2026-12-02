@@ -286,7 +286,7 @@ impl<'a> TsCodegen<'_, 'a> {
     /// struct its destructor takes: each sized field read and written in the pair's data, and the
     /// last, which nothing assigns, the pair of what it holds with the vtable, or the view of
     /// such a struct in turn.
-    fn unsized_view(
+    pub(crate) fn unsized_view(
         &self,
         adt: &Adt,
         (arguments, constants): (&[Type], &[ConstArgument]),

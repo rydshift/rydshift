@@ -51,6 +51,18 @@ impl<'ir> CrateIndex<'ir> {
         }
     }
 
+    /// Every trait of the crate's and of the crates it links.
+    pub fn traits(&self) -> impl Iterator<Item = &'ir Trait> + '_ {
+        self.items.values().filter_map(|item| match *item {
+            Item::Trait(trait_item) => Some(trait_item),
+            Item::Adt(_)
+            | Item::TypeAlias(_)
+            | Item::Constant(_)
+            | Item::Function(_)
+            | Item::Impl(_) => None,
+        })
+    }
+
     pub fn user_trait(&self, trait_id: TraitId) -> Option<&'ir Trait> {
         let TraitId::User(symbol) = trait_id else {
             return None;

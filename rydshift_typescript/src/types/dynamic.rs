@@ -64,7 +64,8 @@ impl TsCodegen<'_, '_> {
     }
 
     /// The type of the last field of `ty`, a struct of the crate, where that is unsized: a trait
-    /// object, or a struct whose own last field is.
+    /// object, a struct whose own last field is, or a `ManuallyDrop` or an `UnsafeCell` of one,
+    /// which is the value itself at runtime.
     pub(crate) fn unsized_field(&self, ty: &Type) -> Option<Type> {
         let Type::Adt(symbol, arguments, _) = ty else {
             return None;
@@ -78,8 +79,34 @@ impl TsCodegen<'_, '_> {
         }
         let last = fields.variants.first()?.fields.last()?;
         let field = instantiate_type(&last.ty, &adt.generics, arguments);
-        (matches!(field, Type::TraitObject(_)) || self.unsized_field(&field).is_some())
-            .then_some(field)
+        self.unsized_tail(&field).then_some(field)
+    }
+
+    /// Whether `ty`, a struct's last field, is unsized by a trait object at its end.
+    fn unsized_tail(&self, ty: &Type) -> bool {
+        match ty {
+            Type::TraitObject(_) => true,
+            Type::Adt(..) => self.unsized_field(ty).is_some(),
+            Type::Std(StdType::ManuallyDrop | StdType::UnsafeCell, arguments) => arguments
+                .first()
+                .is_some_and(|held| self.unsized_tail(held)),
+            Type::Unit
+            | Type::Never
+            | Type::Bool
+            | Type::Char
+            | Type::Str
+            | Type::Int(_)
+            | Type::Float(_)
+            | Type::Parameter(_)
+            | Type::Projection { .. }
+            | Type::Reference { .. }
+            | Type::Tuple(_)
+            | Type::Array { .. }
+            | Type::Slice(_)
+            | Type::Function { .. }
+            | Type::Host(_)
+            | Type::Std(..) => false,
+        }
     }
 
     /// The trait object at the end of the pointers and wrappers of `ty`, if any, and whether a

@@ -3,6 +3,7 @@
 mod associated;
 mod iterator_types;
 mod methods;
+mod named;
 pub(crate) mod objects;
 mod place_records;
 mod record_vtables;
@@ -95,6 +96,9 @@ impl<'a> TsCodegen<'_, 'a> {
             ]));
         }
         match object.trait_id {
+            TraitId::User(symbol) if self.names_its_vtable(symbol) => {
+                Some(self.named_vtable_type(symbol, object))
+            }
             TraitId::User(symbol) => {
                 Some(self.user_dyn_vtable_type(symbol, &object.arguments, &object.associated))
             }

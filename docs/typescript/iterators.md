@@ -44,17 +44,19 @@ it has not yielded.
 An iterator trait object remains a `Dyn` pair, including its concrete layout and vtable, and is
 adapted to the runtime iterator only while an iterator operation steps it. Runtime wrappers around
 any trait object, including `Weak`, keep that same pair outside the wrapper. A struct whose last
-field holds a trait object is the data of such a pair; its destructor, generic over that field, is
-handed a view of the struct whose sized fields read and write the data and whose last field is the
-pair of what it holds (`drops/glue/adts.rs`). A standard iterator whose items cross out of the
-runtime is held as a mapping of the runtime's own, and its `Debug` writes the iterator it maps
-(`IterDebug.crossed`, `types/iterators.rs`). A program iterator record is adapted from the program's
-`usize` representation to the runtime's number counts, including exact-mode records whose counts may
-be numbers or bigints. Standard iterator impls for mutable references forward the nested iterator
-record one reference at a time; this preserves generic witnesses and lets a referenced box reach the
-box adapter instead of being mistaken for a concrete runtime iterator. Exact-mode pointer integers
-likewise narrow only when they enter a number-counted runtime operation; a bigint beyond its exact
-counting range is refused.
+field holds a trait object, itself or through a `ManuallyDrop` or a struct whose last field does, is
+the data of such a pair; its destructor, generic over that field, is handed a view of the struct
+whose sized fields read and write the data and whose last field is the pair of what it holds
+(`drops/glue/adts.rs`), and so is any function of the crate that declares the struct generic over
+that field, as its `Deref` of `Wrap<T: ?Sized>` does (`expressions/arguments.rs`). A standard
+iterator whose items cross out of the runtime is held as a mapping of the runtime's own, and its
+`Debug` writes the iterator it maps (`IterDebug.crossed`, `types/iterators.rs`). A program iterator
+record is adapted from the program's `usize` representation to the runtime's number counts,
+including exact-mode records whose counts may be numbers or bigints. Standard iterator impls for
+mutable references forward the nested iterator record one reference at a time; this preserves
+generic witnesses and lets a referenced box reach the box adapter instead of being mistaken for a
+concrete runtime iterator. Exact-mode pointer integers likewise narrow only when they enter a
+number-counted runtime operation; a bigint beyond its exact counting range is refused.
 
 A record of `Clone` of an iterator or a closure is a function of its namespace (`iter/clone.ts`:
 `Iter.cloneMap(source, mapper)`; `Closure.cloneRemade`), handed the records the Rust type's `Clone`

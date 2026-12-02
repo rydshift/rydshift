@@ -324,7 +324,11 @@ impl TsCodegen<'_, '_> {
         } else if matches!(
             bound.trait_id,
             TraitId::Std(
-                StdTrait::Binary(_) | StdTrait::Unary(_) | StdTrait::Index | StdTrait::Future
+                StdTrait::Binary(_)
+                    | StdTrait::Unary(_)
+                    | StdTrait::Index
+                    | StdTrait::SliceIndex
+                    | StdTrait::Future
             )
         ) {
             returned(StdAssociatedType::Output)

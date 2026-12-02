@@ -185,6 +185,7 @@ pub mod reached_objects;
 pub mod read_buffers;
 pub mod reservations;
 pub mod runs;
+pub mod self_boxed;
 pub mod slices;
 pub mod sorting;
 pub mod standard_object_reaches;

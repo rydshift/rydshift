@@ -31,6 +31,7 @@ impl<'a> TsCodegen<'_, 'a> {
             return value;
         };
         let value = self.hasher_argument(value, &declared, argument, call, callee, span);
+        let value = self.unsized_argument(value, &declared, &argument.ty);
         let callable = self
             .callable_parameter_type(&declared, callee.parent_generics, &callee.function.generics)
             .is_some();
@@ -99,5 +100,40 @@ impl<'a> TsCodegen<'_, 'a> {
             self.runtime_member(RuntimeValue::Vec, VecMethod::SliceMut.as_str()),
             [self.js.ident(&name), self.js.number(0.0), length],
         )
+    }
+
+    /// `value`, the pair of a struct of the crate's that holds a trait object in its last field
+    /// with the vtable, as the struct itself where the callee declares that struct generic over
+    /// what is unsized there, as a `Deref` of `Wrap<T: ?Sized>` does: its code reads the struct's
+    /// fields, the last one the pair of what it holds with the vtable.
+    fn unsized_argument(
+        &self,
+        value: JsExpression<'a>,
+        declared: &Type,
+        handed: &Type,
+    ) -> JsExpression<'a> {
+        let (handed, declared) = (handed.peel_references(), declared.peel_references());
+        let (Type::Adt(symbol, arguments, constants), Type::Adt(declared_symbol, ..)) =
+            (handed, declared)
+        else {
+            return value;
+        };
+        if symbol != declared_symbol
+            || self.unsized_field(declared).is_some()
+            || self.unsized_field(handed).is_none()
+        {
+            return value;
+        }
+        let Some((adt, variant)) = self
+            .index
+            .adt(*symbol)
+            .and_then(|adt| Some((adt, adt.fields()?.variants.first()?)))
+        else {
+            return value;
+        };
+        let pair = self.spill("held", value, handed);
+        self.unsized_view(adt, (arguments, constants), variant, &|| {
+            self.js.ident(&pair)
+        })
     }
 }

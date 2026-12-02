@@ -1,7 +1,8 @@
 //! Covers: fixtures::slice_index_bounds.
 //! Generic code that indexes a slice, a vector and text by a type parameter bound by `SliceIndex`:
 //! `get`, `get_mut`, `Index` and `IndexMut` at a position, at each kind of range and at a pair of
-//! bounds, a write through what it lends, and the panics of an index past the end.
+//! bounds, a write through what it lends, the panics of an index past the end, and a container
+//! whose `Index` takes any index of a slice of its array's items, as tinyvec's does.
 
 use std::ops::{Bound, Index, IndexMut};
 use std::slice::SliceIndex;
@@ -35,7 +36,38 @@ fn filled<C: IndexMut<I, Output = [u32]> + ?Sized, I>(container: &mut C, index: 
     clippy::reversed_empty_ranges,
     reason = "the fixture indexes by an empty range, which `get` answers `None` for"
 )]
+/// A container over an array of its own, indexed as tinyvec's `TinyVec` is: by any index of a
+/// slice of the array's items.
+trait Array {
+    type Item;
+    fn items(&self) -> &[Self::Item];
+}
+
+impl Array for [u32; 4] {
+    type Item = u32;
+
+    fn items(&self) -> &[u32] {
+        self
+    }
+}
+
+struct Tiny<A: Array> {
+    data: A,
+}
+
+impl<A: Array, I: SliceIndex<[A::Item]>> Index<I> for Tiny<A> {
+    type Output = <I as SliceIndex<[A::Item]>>::Output;
+
+    fn index(&self, index: I) -> &Self::Output {
+        &self.data.items()[index]
+    }
+}
+
 pub fn main() {
+    let tiny = Tiny {
+        data: [3u32, 1, 4, 1],
+    };
+    println!("tiny {} {:?} {:?}", tiny[2], &tiny[1..3], &tiny[..]);
     let values = [10_u32, 20, 30, 40, 50];
     println!("{:?} {:?}", got(&values, 1), got(&values, 9));
     println!("{:?} {:?}", got(&values, 1..3), got(&values, ..2));
