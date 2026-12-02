@@ -359,9 +359,28 @@ fn a_value_the_host_lets_go_of_is_dropped_in_the_island() {
                 export: "rydshift:lib:buffers:drop:2",
                 function: "drop_2".to_owned(),
                 name: "Buffer",
+                lifetimes: 0,
             }]
         ),
         "mod __rydshift_exports { use super::*; #[unsafe(export_name = \"rydshift:lib:buffers:drop:2\")] pub extern \"C\" fn drop_2(address: usize) { crate::__rydshift_support::guarded(|| unsafe { crate::__rydshift_wire::handle::release::<super::Buffer>(crate::__rydshift_wire::handle::Address(address)) }) } }"
+    );
+}
+
+#[test]
+fn a_value_that_borrows_is_dropped_with_its_lifetimes_elided() {
+    let written = exports_module(
+        &[],
+        &[],
+        &[Released {
+            export: "rydshift:lib:readers:drop:3",
+            function: "drop_3".to_owned(),
+            name: "Reader",
+            lifetimes: 2,
+        }],
+    );
+    assert!(
+        written.contains("release::<super::Reader<'_, '_>>("),
+        "{written}"
     );
 }
 

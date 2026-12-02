@@ -50,7 +50,10 @@ fn buffers() -> Classification {
             symbol_id(2),
             Ok(HandleType {
                 name: "Buffer".to_owned(),
-                hosting: HandleHosting::Local(place("buffers.rs", Position::Brace(80))),
+                hosting: HandleHosting::Local {
+                    place: place("buffers.rs", Position::Brace(80)),
+                    lifetimes: 0,
+                },
                 exposed: false,
             }),
         )]),

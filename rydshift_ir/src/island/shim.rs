@@ -107,6 +107,8 @@ pub struct Released<'island> {
     pub function: String,
     /// The type as its module names it.
     pub name: &'island str,
+    /// How many lifetimes the type is generic over.
+    pub lifetimes: usize,
 }
 
 /// The call of the function with `arguments`, from the module of its exports.
@@ -409,8 +411,14 @@ fn record_codec(record: &Record) -> String {
 /// handle and lets go. A destructor that panics unwinds inside the island, like any.
 fn release_export(released: &Released<'_>) -> String {
     let wire = format!("crate::{WIRE_MODULE}");
+    // A lifetime is elided, not left out: a crate may deny paths that hide one.
+    let lifetimes = if released.lifetimes == 0 {
+        String::new()
+    } else {
+        format!("<{}>", vec!["'_"; released.lifetimes].join(", "))
+    };
     format!(
-        "#[unsafe(export_name = \"{export}\")] pub extern \"C\" fn {function}(address: usize) {{ crate::{SUPPORT_MODULE}::guarded(|| unsafe {{ {wire}::handle::release::<super::{name}>({wire}::handle::Address(address)) }}) }}",
+        "#[unsafe(export_name = \"{export}\")] pub extern \"C\" fn {function}(address: usize) {{ crate::{SUPPORT_MODULE}::guarded(|| unsafe {{ {wire}::handle::release::<super::{name}{lifetimes}>({wire}::handle::Address(address)) }}) }}",
         export = released.export,
         function = released.function,
         name = released.name,

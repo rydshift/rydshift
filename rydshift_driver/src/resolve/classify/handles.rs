@@ -6,12 +6,13 @@ use std::path::PathBuf;
 
 use rustc_hir::def::DefKind;
 use rustc_hir::def_id::LocalDefId;
-use rustc_middle::ty::{TyCtxt, TypingEnv};
+use rustc_middle::ty::{GenericParamDefKind, TyCtxt, TypingEnv};
 use rydshift_ir::adt::Representation;
 use rydshift_ir::island::classification::{HandleHosting, HandleType, Owner, Why};
 use rydshift_ir::item::Item;
 use rydshift_ir::symbol::SymbolId;
 
+use super::crossing::is_generic;
 use super::home::place;
 use crate::resolve::Resolver;
 
@@ -22,7 +23,7 @@ fn handle_type(
     def: LocalDefId,
     shared: &BTreeSet<PathBuf>,
 ) -> Result<HandleType, Why> {
-    if tcx.generics_of(def).count() != 0 {
+    if is_generic(tcx, def) {
         return Err(Why::Generic);
     }
     let module = tcx.local_parent(def);
@@ -35,9 +36,15 @@ fn handle_type(
     }
     Ok(HandleType {
         name: tcx.item_ident(def).to_string(),
-        hosting: HandleHosting::Local(
-            place(tcx, module, shared).map_err(|reason| Why::Unplaced(Box::new(reason)))?,
-        ),
+        hosting: HandleHosting::Local {
+            place: place(tcx, module, shared).map_err(|reason| Why::Unplaced(Box::new(reason)))?,
+            lifetimes: tcx
+                .generics_of(def)
+                .own_params
+                .iter()
+                .filter(|param| matches!(param.kind, GenericParamDefKind::Lifetime))
+                .count(),
+        },
         exposed: tcx.effective_visibilities(()).is_reachable(def),
     })
 }

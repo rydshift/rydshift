@@ -2,7 +2,8 @@
 // A struct, an enum or a union with a need keeps its values in the island, and translated code
 // holds each by a handle. A handle crosses by itself, by reference, or given back in an option
 // or a result, and nothing that crosses holds one. A type whose values are copied, or that is
-// generic, has no handles: its values never leave the island.
+// generic, has no handles: its values never leave the island. A handle given back may borrow
+// what the island keeps, and never a parameter the island holds for the call alone.
 
 /// A labelled number behind a raw pointer.
 pub struct Cell {
@@ -46,6 +47,22 @@ pub fn made_twice(label: &str) -> [Cell; 2] {
         },
         Cell::new(label),
     ]
+}
+
+/// The words of a text, from where the next one starts.
+pub struct Words<'text> {
+    next: *const u8,
+    text: &'text str,
+}
+
+pub fn words(text: &str) -> Words<'_> {
+    let words = Words {
+        next: text.as_ptr(),
+        //~^ ERROR rydshift: raw pointers need an island, and `words` cannot be one: it returns a `Words<'_>`, which stays in the island, and may borrow a parameter the island holds for the call alone
+        text,
+    };
+    assert_eq!(words.next, words.text.as_ptr());
+    words
 }
 
 /// A pointer copied wherever it goes.

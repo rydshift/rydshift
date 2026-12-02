@@ -3,10 +3,11 @@
 //! a union, has no form in the generated code: translated code holds each by a handle, whatever
 //! reads or builds its fields runs in the island, whatever only moves, lends or keeps it is
 //! translated, and the island drops it when translated code lets go, a destructor that panics
-//! included; a formatter is lent to the island with its options. Methods of a type's own impl
-//! and of a trait's, with a receiver and without, in the type's module or another, are island
-//! functions beside translated methods of the same impl, reached directly, generically and
-//! through `dyn`.
+//! included; a formatter is lent to the island with its options. Such a value may borrow another
+//! the island keeps, and the program may lend one for the rest of its run. Methods of a type's
+//! own impl and of a trait's, with a receiver and without, in the type's module or another, are
+//! island functions beside translated methods of the same impl, reached directly, generically
+//! and through `dyn`.
 
 use crate::aside::set_aside;
 use std::fmt;
@@ -137,6 +138,30 @@ impl Text {
     pub fn text(&self) -> String {
         self.text.clone()
     }
+
+    pub fn reader(&self) -> Reader<'_> {
+        Reader {
+            at: self.start,
+            text: self,
+        }
+    }
+}
+
+/// Where a reader of a `Text` is: a value of the island that borrows another.
+pub struct Reader<'text> {
+    at: *const u8,
+    text: &'text Text,
+}
+
+impl Reader<'_> {
+    pub fn at_start(&self) -> bool {
+        std::ptr::eq(self.at, self.text.start)
+    }
+}
+
+/// The length of a text the program holds for the rest of its run.
+pub fn kept_length(text: &'static Text) -> usize {
+    text.text.len()
 }
 
 /// The bits of a number, read as another.
@@ -214,6 +239,12 @@ fn handles() {
         copy == hello,
         hello != Text::of("world"),
         Bits::of(1.5).integer()
+    );
+    let kept: &'static Text = Box::leak(Box::new(Text::of("kept")));
+    println!(
+        "reading at its start {}, {} bytes kept for the run",
+        hello.reader().at_start(),
+        kept_length(kept)
     );
     println!("first gives {}", first.into_value());
 }

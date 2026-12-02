@@ -3,7 +3,8 @@
 //! handle. Whatever reads or builds its fields is an island function; whatever only moves the
 //! value, lends it or keeps it in a collection is translated, and the island drops the value
 //! when translated code lets go of it. A formatter is lent to the island for what formats such
-//! a value, with its options, and what the island writes is written where it writes.
+//! a value, with its options, and what the island writes is written where it writes. Such a value
+//! may borrow another the island keeps, and the program may lend one for the rest of its run.
 
 use std::fmt;
 
@@ -139,6 +140,34 @@ impl Text {
     pub fn text(&self) -> String {
         self.text.clone()
     }
+
+    pub fn reader(&self) -> Reader<'_> {
+        Reader {
+            at: self.start,
+            text: self,
+        }
+    }
+}
+
+/// Where a reader of a `Text` is: a value of the island that borrows another.
+pub struct Reader<'text> {
+    at: *const u8,
+    text: &'text Text,
+}
+
+impl Reader<'_> {
+    pub fn at_start(&self) -> bool {
+        std::ptr::eq(self.at, self.text.start)
+    }
+
+    pub fn text(&self) -> String {
+        self.text.text()
+    }
+}
+
+/// The length of a text the program holds for the rest of its run.
+pub fn kept_length(text: &'static Text) -> usize {
+    text.text.len()
 }
 
 /// The bits of a number, read as another.
@@ -238,6 +267,14 @@ pub fn main() {
     let copy = hello.clone();
     println!("{} equal {}", copy.text(), copy == hello);
     println!("hello differs from world {}", hello != Text::of("world"));
+    let reader = hello.reader();
+    println!(
+        "reading {} at its start {}",
+        reader.text(),
+        reader.at_start()
+    );
+    let kept: &'static Text = Box::leak(Box::new(Text::of("kept")));
+    println!("{} bytes kept for the run", kept_length(kept));
 
     let bits = Bits::of(1.5);
     println!("1.5 is {:#010x}", bits.integer());

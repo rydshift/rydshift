@@ -225,8 +225,9 @@ pub struct HandleType {
 /// Where the release export for a type whose values stay in an island lives.
 #[derive(Clone, PartialEq, Eq, Debug)]
 pub enum HandleHosting {
-    /// The type belongs to this crate, so its release export is written beside it.
-    Local(Place),
+    /// The type belongs to this crate, so its release export is written beside it, naming the
+    /// type with each of the `lifetimes` it is generic over elided.
+    Local { place: Place, lifetimes: usize },
     /// The type belongs to a linked crate, whose island manifest already owns its release
     /// export. A type no island function gives to translated code has no such export.
     Dependency { release: Option<String> },
@@ -423,6 +424,9 @@ pub enum Why {
     /// It borrows for as long as the program runs, and what an export lends lives for the
     /// call.
     Static,
+    /// A value of it stays in an island, and may borrow what the export holds for the call
+    /// alone.
+    BorrowsLent,
 }
 
 impl fmt::Display for Why {
@@ -443,6 +447,9 @@ impl fmt::Display for Why {
                 formatter.write_str("stays in the island, and no value that crosses can hold it")
             }
             Why::Static => formatter.write_str("borrows for as long as the program runs"),
+            Why::BorrowsLent => formatter.write_str(
+                "stays in the island, and may borrow a parameter the island holds for the call alone",
+            ),
         }
     }
 }

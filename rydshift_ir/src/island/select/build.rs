@@ -62,13 +62,14 @@ pub(super) fn build<'selection>(
     let mut released = Vec::new();
     for (symbol, export) in opaque {
         if let (Some(export), Some(Ok(handle))) = (export, classification.handles.get(symbol))
-            && let HandleHosting::Local(place) = &handle.hosting
+            && let HandleHosting::Local { place, lifetimes } = &handle.hosting
         {
             released.push(export.clone());
             modules.entry(place).or_default().released.push(Released {
                 export,
                 function: format!("drop_{}", symbol.index),
                 name: &handle.name,
+                lifetimes: *lifetimes,
             });
         }
     }

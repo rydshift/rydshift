@@ -55,11 +55,12 @@ those, 128-bit integers, `String`, `Vec`, arrays, tuples to eight fields, `Optio
 a struct or an enum of the crate that is not generic, has no destructor and is made of
 the same. A parameter may borrow: `&T`, `&str`, `&[T]`, and those under options and
 tuples; the export holds what is borrowed and lends it for the call, so a borrow for
-`'static` does not cross. A parameter may be
+`'static` does not cross as bytes. A parameter may be
 `&mut T` or `&mut [T]` itself: crossing as bytes, what it borrows is written back when the
 call ends, also when it ends in a panic, and read into the place that was lent before the panic goes on
 (`Island.sendChanging`). A struct, an enum or a union with a need of its own keeps its
-values in the island when it is not `Copy`, not generic and declared in a module: the
+values in the island when it is not `Copy`, generic over no type or constant (a lifetime is
+no matter) and declared in a module: the
 generated code holds each by a handle (`Representation::Opaque`, `Island.handle`), and the
 island drops it through a drop export when the generated code lets go of it (`Island.release`),
 running its destructor there. This remains true when translated code in another crate holds the
@@ -67,8 +68,11 @@ value: the declaring dependency's manifest hosts the drop export, and the progra
 includes that manifest. Within the declaring crate, whatever reads or builds its fields or tells
 its variants apart is set aside with it (`representations`). Code outside that crate cannot be
 moved into the declaring crate's island and is refused when it reaches the representation. A
-handle crosses as `T`, `&T` or `&mut T`,
-and comes back as `T`, `&T`, or inside an `Option` or a `Result`. A `&mut Formatter`
+handle crosses as `T`, `&T` or `&mut T`, borrowed for as long as the program likes, `'static`
+among it, since what it reaches is kept by the island until the program lets go of it,
+and comes back as `T`, `&T`, or inside an `Option` or a `Result`. A handle that comes back
+generic over a lifetime may borrow what the island keeps, and is refused where that lifetime is
+also one of a parameter lent as bytes, which the export holds for the call alone (`BorrowsLent`). A `&mut Formatter`
 crosses as its options (`wire/format.rs`, `Island.formatter`): the island formats with a
 formatter made from them, which the standard library offers only with the
 `formatting_options` feature, so every island session turns it on with `-Zcrate-attr`, and

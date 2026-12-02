@@ -1,7 +1,8 @@
 //! How what a function gives back crosses, and the values in it that stay in the island.
 
-use rustc_middle::ty::{Ty, TyKind};
-use rydshift_ir::island::classification::{Given, Why};
+use rustc_hir::def_id::LocalDefId;
+use rustc_middle::ty::{Region, Ty, TyKind};
+use rydshift_ir::island::classification::{Given, Lend, Why};
 use rydshift_ir::std_item::StdType;
 
 use super::{Crosser, LONGEST_TUPLE, Refused, Walked, borrows};
@@ -88,6 +89,48 @@ impl<'tcx> Crosser<'_, 'tcx> {
             }
             _ => self.value(ty, walked).map(|()| Given::Encoded),
         }
+    }
+
+    /// Checks that no value the island keeps, among what `def` gives back, is generic over a
+    /// lifetime of a parameter lent as bytes, as `lends` lends them: such a value may borrow
+    /// what the export holds, which is gone once the call returns. A reference to a value the
+    /// island keeps borrows nothing lent as bytes, which never holds one.
+    pub(super) fn borrows_lent(&self, def: LocalDefId, lends: &[Lend]) -> Result<(), Refused> {
+        let tcx = self.tcx();
+        let declared = tcx
+            .fn_sig(def)
+            .instantiate_identity()
+            .skip_normalization()
+            .skip_binder();
+        let lent: Vec<Region<'tcx>> = declared
+            .inputs()
+            .iter()
+            .zip(lends)
+            .filter(|(_, lend)| !matches!(lend, Lend::Handle(_)))
+            .flat_map(|(input, _)| input.walk().filter_map(|part| part.as_region()))
+            .filter(|region| !region.is_static())
+            .collect();
+        let output = declared.output();
+        output
+            .walk()
+            .filter_map(|part| part.as_type())
+            .filter(|part| {
+                let mut walked = Walked::default();
+                self.handle(*part, &mut walked)
+                    .is_some_and(|handle| handle.is_ok())
+            })
+            .find(|handle| {
+                handle
+                    .walk()
+                    .filter_map(|part| part.as_region())
+                    .any(|region| lent.contains(&region))
+            })
+            .map_or(Ok(()), |handle| {
+                Err(Refused::of(
+                    tcx.erase_and_anonymize_regions(handle),
+                    Some(Why::BorrowsLent),
+                ))
+            })
     }
 
     /// Checks that `ty`, a part of what a function gives back, crosses as bytes.

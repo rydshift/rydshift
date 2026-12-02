@@ -78,7 +78,7 @@ fn direct_param(ty: Ty<'_>, memory: Option<IslandMemory>) -> Option<DirectParam>
 }
 
 /// Whether `def`, or anything it is declared in, takes a type or a constant as a parameter.
-fn is_generic(tcx: TyCtxt<'_>, def: LocalDefId) -> bool {
+pub(super) fn is_generic(tcx: TyCtxt<'_>, def: LocalDefId) -> bool {
     let mut generics = Some(tcx.generics_of(def));
     while let Some(current) = generics {
         if current
@@ -215,7 +215,7 @@ impl<'r, 'tcx> Crosser<'r, 'tcx> {
         if adt.is_union() {
             return Err(Refused::of(ty, None));
         }
-        if tcx.generics_of(local).count() != 0 {
+        if is_generic(tcx, local) {
             return Err(refused(Why::Generic));
         }
         if adt.destructor(tcx).is_some() {
@@ -354,7 +354,19 @@ impl<'r, 'tcx> Crosser<'r, 'tcx> {
 
     /// How an export hands the function a parameter of type `ty`.
     fn lend(&mut self, ty: Ty<'tcx>, walked: &mut Walked) -> Result<Lend, Refused> {
-        // The export holds what it lends for the call, and no longer.
+        let (held, access) = match ty.kind() {
+            TyKind::Ref(_, borrowed, mutability) if mutability.is_mut() => {
+                (*borrowed, Access::Mutable)
+            }
+            TyKind::Ref(_, borrowed, _) => (*borrowed, Access::Shared),
+            _ => (ty, Access::Moved),
+        };
+        // A value the island keeps is lent from where it is kept, for as long as the program
+        // holds it: for the rest of its run, where it borrows for that long.
+        if let Some(handle) = self.handle(held, walked) {
+            return handle.map(|()| Lend::Handle(access));
+        }
+        // The export holds anything else it lends for the call, and no longer.
         if ty
             .walk()
             .filter_map(|part| part.as_region())
@@ -362,20 +374,8 @@ impl<'r, 'tcx> Crosser<'r, 'tcx> {
         {
             return Err(Refused::of(ty, Some(Why::Static)));
         }
-        let (held, access) = match ty.kind() {
-            TyKind::Ref(_, borrowed, mutability)
-                if mutability.is_mut() && self.std_type(*borrowed) == Some(StdType::Formatter) =>
-            {
-                return Ok(Lend::Formatter);
-            }
-            TyKind::Ref(_, borrowed, mutability) if mutability.is_mut() => {
-                (*borrowed, Access::Mutable)
-            }
-            TyKind::Ref(_, borrowed, _) => (*borrowed, Access::Shared),
-            _ => (ty, Access::Moved),
-        };
-        if let Some(handle) = self.handle(held, walked) {
-            return handle.map(|()| Lend::Handle(access));
+        if access == Access::Mutable && self.std_type(held) == Some(StdType::Formatter) {
+            return Ok(Lend::Formatter);
         }
         if let TyKind::Ref(_, borrowed, mutability) = ty.kind()
             && mutability.is_mut()
@@ -440,6 +440,10 @@ impl<'r, 'tcx> Crosser<'r, 'tcx> {
         let output = signature.output();
         let given = self
             .given(output, &mut walked)
+            .map_err(|refused| CannotCross::Output {
+                ty: refused.within(output),
+            })?;
+        self.borrows_lent(def, &lends)
             .map_err(|refused| CannotCross::Output {
                 ty: refused.within(output),
             })?;

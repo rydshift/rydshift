@@ -358,7 +358,7 @@ pub fn select(
                 .filter(|adt| {
                     matches!(
                         classification.handles.get(adt),
-                        Some(Ok(handle)) if matches!(&handle.hosting, HandleHosting::Local(_))
+                        Some(Ok(handle)) if matches!(&handle.hosting, HandleHosting::Local { .. })
                     )
                 })
                 .filter_map(|adt| classification.representations.get(adt))
@@ -432,7 +432,7 @@ pub fn select(
             .map(|adt| {
                 let export = match classification.handles.get(adt) {
                     Some(Ok(handle)) => match &handle.hosting {
-                        HandleHosting::Local(_) => given
+                        HandleHosting::Local { .. } => given
                             .contains(adt)
                             .then(|| release_export(&classification.session, *adt)),
                         HandleHosting::Dependency { release } => release.clone(),
