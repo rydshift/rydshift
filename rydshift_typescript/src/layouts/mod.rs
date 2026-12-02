@@ -123,6 +123,7 @@ impl<'a> TsCodegen<'_, 'a> {
         fields.extend([
             (SortLayoutField::Copy.key(), js.bool(layout.copy)),
             (SortLayoutField::Freeze.key(), js.bool(layout.freeze)),
+            (SortLayoutField::DropFree.key(), js.bool(layout.drop_free)),
             (SortLayoutField::Name.key(), js.string(&layout.name)),
             (
                 SortLayoutField::Identity.key(),

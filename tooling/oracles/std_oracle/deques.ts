@@ -112,7 +112,7 @@ for (const line of new TextDecoder().decode(output.stdout).split("\n")) {
 	const [head, steps, wanted] = line.split("|");
 	if (head === undefined || steps === undefined || wanted === undefined) throw new Error(`a line the oracle does not write: ${line}`);
 	const [size, align] = head.split(" ");
-	const layout: SortLayout = { size: number(size), align: number(align), copy: true, freeze: true, name: "", identity: null };
+	const layout: SortLayout = { size: number(size), align: number(align), copy: true, freeze: true, dropFree: true, name: "", identity: null };
 	let got: string;
 	try {
 		got = replayed(steps.split(" "), layout);

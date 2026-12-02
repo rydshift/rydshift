@@ -7,6 +7,7 @@ const layout = (size: number, align: number, name: string): SortLayout => ({
 	align,
 	copy: false,
 	freeze: true,
+	dropFree: true,
 	name,
 	identity: null,
 });

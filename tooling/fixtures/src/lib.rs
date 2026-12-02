@@ -446,6 +446,7 @@ pub mod drop_destructuring;
 pub mod drop_forgotten;
 pub mod drop_generation;
 pub mod drop_glue_bounded;
+pub mod drop_glue_queries;
 pub mod drop_labelled_blocks;
 pub mod drop_order_aggregates;
 pub mod drop_temporary_parts;

@@ -4,7 +4,7 @@ import type { DiscriminantReader } from "../../mem/discriminant/discriminant.ts"
 /**
  * What Rust's sorts read of the element type, which decides how they compare: its size in
  * bytes, whether it is `Copy`, and whether it is `Freeze` (holds no interior mutability
- * outside a pointer); its name, as rustc writes it, which `PhantomData`'s `Debug` writes; the
+ * outside a pointer); whether it has no drop glue, which `mem::needs_drop` reads; its name, as rustc writes it, which `PhantomData`'s `Debug` writes; the
  * identity rustc's `TypeId` holds of it, which `Any` gives, null of a composed type no generic
  * code reads the identity of; and what composing a type built of it reads (`rust-layout.ts`).
  * The compiler writes it from the type's layout in the program.
@@ -12,6 +12,7 @@ import type { DiscriminantReader } from "../../mem/discriminant/discriminant.ts"
 export interface SortLayout extends RustLayout {
   readonly copy: boolean;
   readonly freeze: boolean;
+  readonly dropFree: boolean;
   readonly name: string;
   readonly identity: string | null;
   readonly discriminant?: DiscriminantReader;

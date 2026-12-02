@@ -10,7 +10,7 @@ import { composedIdentity } from "../../lang/type-id.ts";
 /** A part's layout, which may be missing where only a collection's growth reads it. */
 type Part = SortLayout | undefined;
 
-/** Whether a composed type is `Copy`, or `Freeze`: always, never, or where each part named is. */
+/** Whether a composed type is `Copy`, `Freeze`, or free of drop glue: always, never, or where each part named is. */
 export type LayoutFlag<P extends Part> = boolean | readonly P[];
 
 /** A piece of a composed type's name as rustc writes it: text, or a part's name. */
@@ -38,11 +38,12 @@ function joined(name: readonly NamePiece<SortLayout>[]): string {
 }
 
 /** A composed layout, whose identity is there only where `identified` looks it up. */
-function composed(memory: RustLayout, copy: boolean, freeze: boolean, name: string): SortLayout {
+function composed(memory: RustLayout, copy: boolean, freeze: boolean, dropFree: boolean, name: string): SortLayout {
 	return {
 		...memory,
 		copy,
 		freeze,
+		dropFree,
 		name,
 		identity: null,
 	};
@@ -94,36 +95,57 @@ export function tuple(parts: readonly Part[]): Part {
 		univariant(parts, REPR_RUST, parts.length > 0),
 		parts.every((part) => part.copy),
 		parts.every((part) => part.freeze),
+		parts.every((part) => part.dropFree),
 		name,
 	);
 }
 
-/** `[element; count]`, `Copy` and `Freeze` where its element is, whatever `count`. */
+/** `[element; count]`, `Copy` and `Freeze` where its element is, whatever `count`, and free of drop glue where its element is or `count` is zero. */
 export function array(element: SortLayout, count: number): SortLayout;
 export function array(element: Part, count: number): Part;
 export function array(element: Part, count: number): Part {
 	if (element === undefined) return undefined;
-	return composed(arrayLayout(element, count), element.copy, element.freeze, `[${element.name}; ${count}]`);
+	return composed(
+		arrayLayout(element, count),
+		element.copy,
+		element.freeze,
+		count === 0 || element.dropFree,
+		`[${element.name}; ${count}]`,
+	);
 }
 
 /**
- * A type rustc lays out whatever its parameters, as `Vec<T>`, whose `Copy`, `Freeze` and name
- * are still theirs.
+ * A type rustc lays out whatever its parameters, as `Vec<T>`, whose `Copy`, `Freeze`, drop glue
+ * and name are still theirs.
  */
 export function laid(
 	memory: RustLayout,
 	copy: LayoutFlag<SortLayout>,
 	freeze: LayoutFlag<SortLayout>,
+	dropFree: LayoutFlag<SortLayout>,
 	name: readonly NamePiece<SortLayout>[],
 ): SortLayout;
-export function laid(memory: RustLayout, copy: LayoutFlag<Part>, freeze: LayoutFlag<Part>, name: readonly NamePiece<Part>[]): Part;
-export function laid(memory: RustLayout, copy: LayoutFlag<Part>, freeze: LayoutFlag<Part>, name: readonly NamePiece<Part>[]): Part {
-	const parts = [...flagParts(copy), ...flagParts(freeze), ...nameParts(name)];
+export function laid(
+	memory: RustLayout,
+	copy: LayoutFlag<Part>,
+	freeze: LayoutFlag<Part>,
+	dropFree: LayoutFlag<Part>,
+	name: readonly NamePiece<Part>[],
+): Part;
+export function laid(
+	memory: RustLayout,
+	copy: LayoutFlag<Part>,
+	freeze: LayoutFlag<Part>,
+	dropFree: LayoutFlag<Part>,
+	name: readonly NamePiece<Part>[],
+): Part {
+	const parts = [...flagParts(copy), ...flagParts(freeze), ...flagParts(dropFree), ...nameParts(name)];
 	if (!present(parts)) return undefined;
 	return composed(
 		memory,
 		flagValue(copy, (part) => part.copy),
 		flagValue(freeze, (part) => part.freeze),
+		flagValue(dropFree, (part) => part.dropFree),
 		joined(name.filter(isPresentPiece)),
 	);
 }
@@ -135,11 +157,12 @@ export interface AggregateTraits<P extends Part> {
 	readonly hidesNiche: boolean;
 	readonly copy: LayoutFlag<P>;
 	readonly freeze: LayoutFlag<P>;
+	readonly dropFree: LayoutFlag<P>;
 	readonly name: readonly NamePiece<P>[];
 }
 
 function aggregateParts(traits: AggregateTraits<Part>): readonly Part[] {
-	return [...flagParts(traits.copy), ...flagParts(traits.freeze), ...nameParts(traits.name)];
+	return [...flagParts(traits.copy), ...flagParts(traits.freeze), ...flagParts(traits.dropFree), ...nameParts(traits.name)];
 }
 
 function isPresentPiece(piece: NamePiece<Part>): piece is NamePiece<SortLayout> {
@@ -151,6 +174,7 @@ function finished(memory: RustLayout, traits: AggregateTraits<Part>): SortLayout
 		traits.hidesNiche ? withoutNiche(memory) : memory,
 		flagValue(traits.copy, (part) => part.copy),
 		flagValue(traits.freeze, (part) => part.freeze),
+		flagValue(traits.dropFree, (part) => part.dropFree),
 		joined(traits.name.filter(isPresentPiece)),
 	);
 }

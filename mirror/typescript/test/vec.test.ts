@@ -15,7 +15,7 @@ const NumberOrd: Ord<number> = {
 };
 
 describe("Vec collected from its own iterator", () => {
-  const layout = { size: 8, align: 4, copy: false, freeze: true, name: "(i32, i32)", identity: UNREAD_IDENTITY };
+  const layout = { size: 8, align: 4, copy: false, freeze: true, dropFree: true, name: "(i32, i32)", identity: UNREAD_IDENTITY };
 
   it("keeps the buffer where what is left is at least half its capacity, halved as an integer", () => {
     const values: number[] = Vec.withCapacity(5, layout);
@@ -172,7 +172,7 @@ describe("slice algorithms", () => {
     Vec.sortBy(
       values,
       (left, right) => NumberOrd.cmp(left.key, right.key),
-      { size: 16, align: 8, copy: false, freeze: true, name: "alloc::string::String", identity: UNREAD_IDENTITY },
+      { size: 16, align: 8, copy: false, freeze: true, dropFree: false, name: "alloc::string::String", identity: UNREAD_IDENTITY },
     );
     expect(values.map((value) => value.tag)).toEqual(["b", "a", "c"]);
     expect(Vec.binarySearch([1, 3, 5], 3, NumberOrd)).toEqual({
@@ -266,6 +266,7 @@ describe("the rest of an array bound by mutable reference", () => {
       align: 4,
       copy: true,
       freeze: true,
+      dropFree: true,
       name: "i32",
       identity: UNREAD_IDENTITY,
     });

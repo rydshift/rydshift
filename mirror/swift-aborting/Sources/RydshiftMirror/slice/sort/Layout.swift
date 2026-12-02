@@ -21,10 +21,12 @@ public protocol SortLayoutKind {
     static var rust: RustLayout { get }
 }
 
-/// The layout of a type generic code is handed, as a type: what its sorts read, the type's name,
-/// which `PhantomData`'s `Debug` writes, and its identity, which `Any` gives. The generated code
-/// declares one for each type it knows and one for each it composes from what it is handed.
+/// The layout of a type generic code is handed, as a type: what its sorts read, whether it has no
+/// drop glue, which `mem::needs_drop` reads, the type's name, which `PhantomData`'s `Debug`
+/// writes, and its identity, which `Any` gives. The generated code declares one for each type it
+/// knows and one for each it composes from what it is handed.
 public protocol TypeLayoutKind: SortLayoutKind, TypeName, TypeIdentity {
+    static var dropFree: Swift.Bool { get }
     static var discriminant: DiscriminantLayout { get }
 }
 

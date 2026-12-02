@@ -8,8 +8,8 @@ import type { Debug } from "../src/lang/traits.ts";
 const IDENTITIES = {
 	literal: "str",
 	formatted: "String",
-	literalLayout: { size: 16, align: 8, copy: true, freeze: true, name: "&str", identity: null },
-	formattedLayout: { size: 24, align: 8, copy: false, freeze: true, name: "alloc::string::String", identity: null },
+	literalLayout: { size: 16, align: 8, copy: true, freeze: true, dropFree: true, name: "&str", identity: null },
+	formattedLayout: { size: 24, align: 8, copy: false, freeze: true, dropFree: false, name: "alloc::string::String", identity: null },
 };
 
 function rendered<T>(value: T, record: Debug<T>): string {

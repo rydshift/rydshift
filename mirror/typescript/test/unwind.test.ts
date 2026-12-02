@@ -20,14 +20,14 @@ import type { SortLayout } from "../src/slice/sort/layout.ts";
 import { RustString } from "../src/string/rust-string.ts";
 import { atMainThreadEnd, endPanickedMainThread } from "../src/process/main-thread-end.ts";
 
-const LITERAL_LAYOUT: SortLayout = { size: 16, align: 8, copy: true, freeze: true, name: "&str", identity: null };
-const FORMATTED_LAYOUT: SortLayout = { size: 24, align: 8, copy: false, freeze: true, name: "alloc::string::String", identity: null };
+const LITERAL_LAYOUT: SortLayout = { size: 16, align: 8, copy: true, freeze: true, dropFree: true, name: "&str", identity: null };
+const FORMATTED_LAYOUT: SortLayout = { size: 24, align: 8, copy: false, freeze: true, dropFree: false, name: "alloc::string::String", identity: null };
 const IDENTITIES = { literal: "a".repeat(32), formatted: "b".repeat(32), literalLayout: LITERAL_LAYOUT, formattedLayout: FORMATTED_LAYOUT };
 /** Where the panics these tests begin are said to begin. */
 const HERE = at("src/lib.rs", 1, 1);
 const NUMBER = "c".repeat(32);
 /** The layout of a `u32` payload, which the payload's object keeps. */
-const NUMBER_LAYOUT: SortLayout = { size: 4, align: 4, copy: true, freeze: true, name: "u32", identity: null };
+const NUMBER_LAYOUT: SortLayout = { size: 4, align: 4, copy: true, freeze: true, dropFree: true, name: "u32", identity: null };
 
 function caught<R>(result: ResultType<R, PayloadObject>): PayloadObject {
 	if (result.ok) throw new Error("the call returned where it should have panicked");

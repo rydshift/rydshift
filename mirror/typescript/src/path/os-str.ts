@@ -41,7 +41,7 @@ import type { TryReserveError } from "../collections/try-reserve-error/try-reser
 export type OsBytes = number[];
 
 /** How a vector of bytes is laid out, which an `OsString` grows by. */
-export const OS_BYTES: SortLayout = { size: 1, align: 1, copy: true, freeze: true, name: "u8", identity: null };
+export const OS_BYTES: SortLayout = { size: 1, align: 1, copy: true, freeze: true, dropFree: true, name: "u8", identity: null };
 
 /** `OsStr::new` of text, and `AsRef<OsStr>` of a `str`: its UTF-8 bytes. */
 export function ofText(text: string): OsBytes {

@@ -52,8 +52,8 @@ const NumberOrd: Ord<number> = {
   cmp: (left, right) => (left < right ? "Less" : left > right ? "Greater" : "Equal"),
 };
 const NumberPartialOrd: PartialOrd<number> = { partialCmp: (left, right) => NumberOrd.cmp(left, right) };
-const LAYOUT = { size: 4, align: 4, copy: true, freeze: true, name: "i32", identity: "0" };
-const ENTRY_LAYOUT = { size: 8, align: 4, copy: true, freeze: true, name: "(i32, i32)", identity: "0" };
+const LAYOUT = { size: 4, align: 4, copy: true, freeze: true, dropFree: true, name: "i32", identity: "0" };
+const ENTRY_LAYOUT = { size: 8, align: 4, copy: true, freeze: true, dropFree: true, name: "(i32, i32)", identity: "0" };
 
 /** Records that fail the test if a copy asks them anything. */
 const unaskedHash: Hash<number> = {
@@ -179,7 +179,7 @@ describe("the codecs of a worker's messages", () => {
 });
 
 describe("a text error a worker's message copies", () => {
-  const STRING_LAYOUT = { size: 24, align: 8, copy: false, freeze: true, name: "alloc::string::String", identity: null };
+  const STRING_LAYOUT = { size: 24, align: 8, copy: false, freeze: true, dropFree: false, name: "alloc::string::String", identity: null };
 
   // The module that makes one registers its layout as it loads, on each side of the message.
   it("keeps the layout of the `String` it holds, as the registry restores it", () => {

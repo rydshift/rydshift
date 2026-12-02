@@ -59,6 +59,7 @@ impl SwiftCodegen<'_> {
                         rust: entry().member("rust"),
                         copy: entry().member("copy"),
                         freeze: entry().member("freeze"),
+                        drop_free: entry().member("dropFree"),
                         name: entry().member("name"),
                         identity: IdentityMember::Read(entry().member("id")),
                         discriminant: entry().member("discriminant"),

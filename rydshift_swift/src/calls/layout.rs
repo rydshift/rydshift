@@ -35,6 +35,7 @@ impl<'ir> Lowering<'ir, '_> {
                     | LayoutFunction::AlignOf
                     | LayoutFunction::AlignOfVal
                     | LayoutFunction::OffsetOf
+                    | LayoutFunction::NeedsDrop
                     | LayoutFunction::New
                     | LayoutFunction::Array => return None,
                 };
@@ -45,6 +46,7 @@ impl<'ir> Lowering<'ir, '_> {
             | LayoutFunction::AlignOf
             | LayoutFunction::AlignOfVal
             | LayoutFunction::OffsetOf
+            | LayoutFunction::NeedsDrop
             | LayoutFunction::New
             | LayoutFunction::Array => {
                 // An object of the crate's, or one that only holds its value, keeps the layout of
@@ -68,6 +70,12 @@ impl<'ir> Lowering<'ir, '_> {
                 }
                 let site = call.layouts?;
                 let kind = self.module.handed_layout_kind(site, span)?;
+                if function == LayoutFunction::NeedsDrop {
+                    return Some(SwiftExpression::Prefix {
+                        operator: "!",
+                        operand: Box::new(SwiftExpression::TypeName(kind).member("dropFree")),
+                    });
+                }
                 let layout = SwiftExpression::TypeName(kind).member("rust");
                 // A value of a type generic code takes may be a trait object, unsized, whose
                 // layout is that of what it was made of.
@@ -123,7 +131,9 @@ impl<'ir> Lowering<'ir, '_> {
                         let values = self.operands(arguments.iter(), out)?;
                         usize(layout.member("fieldOffset").call(values))
                     }
-                    LayoutFunction::Size | LayoutFunction::Align => return None,
+                    LayoutFunction::NeedsDrop | LayoutFunction::Size | LayoutFunction::Align => {
+                        return None;
+                    }
                 })
             }
         }

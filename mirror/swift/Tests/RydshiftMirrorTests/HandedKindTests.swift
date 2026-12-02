@@ -5,6 +5,7 @@ import Testing
 /// Eight bytes, `Copy` and `Freeze`, as the generated code declares a layout it knows.
 private enum PairLayout: TypeLayoutKind {
     static var layout: SortLayout { SortLayout(size: 8, copy: true, freeze: true) }
+    static var dropFree: Swift.Bool { true }
     static var rust: RustLayout { RustLayout(size: 8, align: 4) }
     static func name() -> Str { Str("(u8, u32)") }
     static func id() -> TypeId { TypeId(low: 8, high: 4) }
@@ -16,6 +17,7 @@ private enum Composed<Left: TypeLayoutKind, Right: TypeLayoutKind>: TypeLayoutKi
     static var layout: SortLayout {
         SortLayout(size: rust.size, copy: Left.layout.copy && Right.layout.copy, freeze: Left.layout.freeze && Right.layout.freeze)
     }
+    static var dropFree: Swift.Bool { Left.dropFree && Right.dropFree }
     static func name() -> Str {
         SortLayout.joinedName([Str("("), Left.name(), Str(", "), Right.name(), Str(")")])
     }
@@ -29,6 +31,7 @@ private func handedLayout<Layout: TypeLayoutKind>(_ layout: Layout.Type) -> (Sor
 @Test func aLayoutComposedOfWhatItIsHandedIsRustcs() {
     let (layout, name) = handedLayout(Composed<PairLayout, PairLayout>.self)
     #expect(layout.size == 16 && layout.copy && layout.freeze)
+    #expect(Composed<PairLayout, PairLayout>.dropFree)
     #expect(name == Str("((u8, u32), (u8, u32))"))
 }
 

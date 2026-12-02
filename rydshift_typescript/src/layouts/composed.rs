@@ -232,6 +232,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 memory,
                 copy,
                 freeze,
+                drop_free,
                 name,
             } => self.compose(
                 Composer::Laid,
@@ -239,6 +240,7 @@ impl<'a> TsCodegen<'_, 'a> {
                     self.js.object(self.memory_fields(memory, span)?),
                     self.flag(copy, span)?,
                     self.flag(freeze, span)?,
+                    self.flag(drop_free, span)?,
                     self.name(name, span)?,
                 ],
             ),
@@ -300,6 +302,10 @@ impl<'a> TsCodegen<'_, 'a> {
             (
                 SortLayoutField::Freeze.key(),
                 self.flag(&aggregate.freeze, span)?,
+            ),
+            (
+                SortLayoutField::DropFree.key(),
+                self.flag(&aggregate.drop_free, span)?,
             ),
             (
                 SortLayoutField::Name.key(),

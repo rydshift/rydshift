@@ -71,6 +71,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                     | LayoutFunction::AlignOf
                     | LayoutFunction::AlignOfVal
                     | LayoutFunction::OffsetOf
+                    | LayoutFunction::NeedsDrop
                     | LayoutFunction::New
                     | LayoutFunction::Array
             )

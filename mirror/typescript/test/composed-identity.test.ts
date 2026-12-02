@@ -7,7 +7,7 @@ const BYTE = "00000000000000010000000000000002";
 const WORD = "00000000000000030000000000000004";
 const PAIR = "00000000000000050000000000000006";
 
-const layout = (identity: string) => ({ size: 1, align: 1, copy: true, freeze: true, name: "u8", identity });
+const layout = (identity: string) => ({ size: 1, align: 1, copy: true, freeze: true, dropFree: true, name: "u8", identity });
 
 describe("the identity of a composed type", () => {
 	it("is the program's table's, keyed by its template and its atoms' identities in order", () => {

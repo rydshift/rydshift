@@ -4,7 +4,7 @@ import { tryReserve, tryReserveExact, withCapacity } from "../src/vec/room.ts";
 import { checkedBuckets } from "../src/collections/hash-map/raw/capacity.ts";
 import { WIDE } from "../src/collections/hash-map/raw/group.ts";
 
-const LAYOUT = { size: 4, align: 4, copy: true, freeze: true, name: "u32", identity: "0" };
+const LAYOUT = { size: 4, align: 4, copy: true, freeze: true, dropFree: true, name: "u32", identity: "0" };
 
 describe("a vector's try_reserve", () => {
 	it("grows as reserve grows where the room fits", () => {

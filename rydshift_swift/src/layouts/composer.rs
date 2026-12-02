@@ -170,11 +170,13 @@ pub(super) fn canonical(recipe: &LayoutRecipe, atoms: &mut Vec<ArgumentLayout>) 
             memory,
             copy,
             freeze,
+            drop_free,
             name,
         } => LayoutRecipe::Laid {
             memory: memory.clone(),
             copy: flagged(copy, atoms),
             freeze: flagged(freeze, atoms),
+            drop_free: flagged(drop_free, atoms),
             name: named(name, atoms),
         },
         LayoutRecipe::Tuple(parts) => {
@@ -196,6 +198,7 @@ pub(super) fn canonical(recipe: &LayoutRecipe, atoms: &mut Vec<ArgumentLayout>) 
             hides_niche: aggregate.hides_niche,
             copy: flagged(&aggregate.copy, atoms),
             freeze: flagged(&aggregate.freeze, atoms),
+            drop_free: flagged(&aggregate.drop_free, atoms),
             name: named(&aggregate.name, atoms),
         })),
     }
@@ -218,6 +221,7 @@ pub(super) enum Read {
     Rust,
     Copy,
     Freeze,
+    DropFree,
     Name,
 }
 
@@ -259,12 +263,13 @@ impl Composer<'_, '_> {
                     (Parts::Kinds, Read::Rust) => kind.member("rust"),
                     (Parts::Kinds, Read::Copy) => kind.member("layout").member("copy"),
                     (Parts::Kinds, Read::Freeze) => kind.member("layout").member("freeze"),
+                    (Parts::Kinds, Read::DropFree) => kind.member("dropFree"),
                     (Parts::Kinds, Read::Name) => kind.member("name").call(Vec::new()),
                     (Parts::Bound, Read::Rust) => {
                         self.read_bound.borrow_mut().insert(*part);
                         Expression::Name(bound_name(*part))
                     }
-                    (Parts::Bound, Read::Copy | Read::Freeze | Read::Name) => {
+                    (Parts::Bound, Read::Copy | Read::Freeze | Read::DropFree | Read::Name) => {
                         self.codegen.error(
                             self.span,
                             "rydshift: a composed layout that may be missing read for more than its size",
@@ -290,11 +295,13 @@ impl Composer<'_, '_> {
                 memory,
                 copy,
                 freeze,
+                drop_free,
                 name,
             } => match read {
                 Read::Rust => rust_layout(memory),
                 Read::Copy => flagged(copy)?,
                 Read::Freeze => flagged(freeze)?,
+                Read::DropFree => flagged(drop_free)?,
                 Read::Name => self.named(name)?,
             },
             LayoutRecipe::Tuple(parts) => match read {
@@ -310,7 +317,7 @@ impl Composer<'_, '_> {
                         ),
                         labelled("maybeUnsized", flag(!parts.is_empty())),
                     ]),
-                Read::Copy | Read::Freeze => all(self.each(parts, read)?),
+                Read::Copy | Read::Freeze | Read::DropFree => all(self.each(parts, read)?),
                 Read::Name => {
                     let mut pieces = vec![NamePiece::Text("(".to_owned())];
                     for (position, part) in parts.iter().enumerate() {
@@ -329,8 +336,11 @@ impl Composer<'_, '_> {
                     .value()
                     .member("array")
                     .call(vec![self.read(element, read)?, integer(*count)]),
-                // `[T; N]` is `Copy` and `Freeze` where `T` is, whatever `N`.
+                // `[T; N]` is `Copy` and `Freeze` where `T` is, whatever `N`, and an empty one
+                // has no drop glue.
                 Read::Copy | Read::Freeze => self.read(element, read)?,
+                Read::DropFree if *count == 0 => flag(true),
+                Read::DropFree => self.read(element, read)?,
                 Read::Name => self.named(&[
                     NamePiece::Text("[".to_owned()),
                     NamePiece::Part((**element).clone()),
@@ -341,6 +351,7 @@ impl Composer<'_, '_> {
                 Read::Rust => self.aggregate(aggregate)?,
                 Read::Copy => flagged(&aggregate.copy)?,
                 Read::Freeze => flagged(&aggregate.freeze)?,
+                Read::DropFree => flagged(&aggregate.drop_free)?,
                 Read::Name => self.named(&aggregate.name)?,
             },
         })

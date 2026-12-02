@@ -255,6 +255,7 @@ public struct TabledLayout: Sendable {
     public let rust: RustLayout
     public let copy: Swift.Bool
     public let freeze: Swift.Bool
+    public let dropFree: Swift.Bool
     let nameBytes: ArraySlice<UInt8>
     public let id: TypeId
     public let discriminant: DiscriminantLayout
@@ -267,6 +268,7 @@ public struct TabledLayout: Sendable {
         self.rust = Kind.rust
         self.copy = Kind.layout.copy
         self.freeze = Kind.layout.freeze
+        self.dropFree = Kind.dropFree
         self.nameBytes = Kind.name().bytes
         self.id = Kind.id()
         self.discriminant = Kind.discriminant

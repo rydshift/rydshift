@@ -9,7 +9,7 @@ import { SliceMut } from "../vec/slice-mut.ts";
 import { pushStr, withCapacity } from "./basics.ts";
 import { RustString } from "./rust-string.ts";
 
-export const BYTE_LAYOUT = { size: 1, align: 1, copy: true, freeze: true, name: "u8" };
+export const BYTE_LAYOUT = { size: 1, align: 1, copy: true, freeze: true, dropFree: true, name: "u8" };
 
 export function intoBytes(value: RustString): number[] {
 	return made(Array.from(utf8Bytes(value.text)), BYTE_LAYOUT, value.cap);

@@ -20,7 +20,7 @@ import { FromBytesUntilNulError, type FromBytesWithNulError, FromVecWithNulError
 export type CBytes = number[];
 
 /** How a vector of bytes is laid out, which a C string's box and vectors are made with. */
-export const C_BYTES: SortLayout = { size: 1, align: 1, copy: true, freeze: true, name: "u8", identity: null };
+export const C_BYTES: SortLayout = { size: 1, align: 1, copy: true, freeze: true, dropFree: true, name: "u8", identity: null };
 
 /** A vector of exactly the room of `bytes`, as a boxed slice holds them. */
 function exactly(bytes: number[]): CBytes {

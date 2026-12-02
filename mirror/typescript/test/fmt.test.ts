@@ -156,7 +156,7 @@ describe("formatting", () => {
 	});
 
 	it("formats dynamic Debug values used by derived helpers", () => {
-		const layout = { size: 4, align: 4, copy: true, freeze: true, name: "i32", identity: UNREAD_IDENTITY };
+		const layout = { size: 4, align: 4, copy: true, freeze: true, dropFree: true, name: "i32", identity: UNREAD_IDENTITY };
 		const dynamic: DynValue<{ readonly Debug: Debug<number> }> = { data: 9, layout, vtable: { Debug: I32.Debug } };
 		const formatter = new Formatter();
 		debugStructField1FinishFormatter(formatter, "Nine", "value", dynamic);
@@ -169,7 +169,7 @@ describe("formatting", () => {
 	it("formats a trait object behind a wrapper through its own vtable", () => {
 		const held: DynValue<{ readonly Debug: Debug<number> }, { readonly held: unknown }> = {
 			data: { held: 9 },
-			layout: { size: 4, align: 4, copy: true, freeze: true, name: "i32", identity: UNREAD_IDENTITY },
+			layout: { size: 4, align: 4, copy: true, freeze: true, dropFree: true, name: "i32", identity: UNREAD_IDENTITY },
 			vtable: { Debug: I32.Debug },
 		};
 		const record = Dyn.wrapped("Debug", (inner) => ({

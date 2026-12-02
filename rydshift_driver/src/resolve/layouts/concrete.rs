@@ -31,6 +31,7 @@ impl<'tcx> Resolver<'tcx> {
             memory: composed::memory_layout(tcx, &layout),
             copy: tcx.type_is_copy_modulo_regions(typing_env, ty),
             freeze: ty.is_freeze(tcx, typing_env),
+            drop_free: !ty.needs_drop(tcx, typing_env),
             name: rustc_const_eval::util::type_name(tcx, ty),
             identity: TypeIdentity(tcx.type_id_hash(ty).as_u128()),
             discriminant: discriminant::layout(self, ty, span),

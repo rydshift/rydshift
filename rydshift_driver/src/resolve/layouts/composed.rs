@@ -25,12 +25,16 @@ use crate::resolve::Resolver;
 enum Flagged {
     Copy,
     Freeze,
+    /// Free of drop glue. An atom is assumed `Copy` to leave it out, which no type with drop glue
+    /// is, and a type free of it holds no part with any.
+    DropFree,
 }
 
 impl Flagged {
+    /// The trait an atom is assumed to meet to leave it out of the flag.
     fn lang_item(self) -> LangItem {
         match self {
-            Flagged::Copy => LangItem::Copy,
+            Flagged::Copy | Flagged::DropFree => LangItem::Copy,
             Flagged::Freeze => LangItem::Freeze,
         }
     }
@@ -217,6 +221,7 @@ impl<'tcx> Resolver<'tcx> {
                 memory,
                 copy: self.flag(owner, ty, Flagged::Copy, needs, span)?,
                 freeze: self.flag(owner, ty, Flagged::Freeze, needs, span)?,
+                drop_free: self.flag(owner, ty, Flagged::DropFree, needs, span)?,
                 name: self.name_template(owner, ty, needs, span)?,
             },
             Shape::Tuple(parts) => LayoutRecipe::Tuple(
@@ -251,6 +256,7 @@ impl<'tcx> Resolver<'tcx> {
                 hides_niche,
                 copy: self.flag(owner, ty, Flagged::Copy, needs, span)?,
                 freeze: self.flag(owner, ty, Flagged::Freeze, needs, span)?,
+                drop_free: self.flag(owner, ty, Flagged::DropFree, needs, span)?,
                 name: self.name_template(owner, ty, needs, span)?,
             })),
         })
@@ -283,8 +289,8 @@ impl<'tcx> Resolver<'tcx> {
         held
     }
 
-    /// Whether `ty` is `Copy`, or `Freeze`: always, never, or where each of the atoms it holds
-    /// that it depends on is.
+    /// Whether `ty` is `Copy`, `Freeze`, or free of drop glue: always, never, or where each of the
+    /// atoms it holds that it depends on is.
     fn flag(
         &self,
         owner: DefId,
@@ -307,6 +313,7 @@ impl<'tcx> Resolver<'tcx> {
             match flagged {
                 Flagged::Copy => tcx.type_is_copy_modulo_regions(assuming, ty),
                 Flagged::Freeze => ty.is_freeze(tcx, assuming),
+                Flagged::DropFree => !ty.needs_drop(tcx, assuming),
             }
         };
         if holds(&[]) {

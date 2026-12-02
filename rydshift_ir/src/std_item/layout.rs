@@ -8,6 +8,8 @@ parsed_items! {
         AlignOf = "core::mem::align_of" | "core::intrinsics::align_of",
         AlignOfVal = "core::mem::align_of_val",
         OffsetOf = "core::intrinsics::offset_of",
+        /// Whether the type has drop glue: its layout's `drop_free`, negated.
+        NeedsDrop = "core::mem::needs_drop" | "core::intrinsics::needs_drop",
         New = "core::alloc::layout::Layout::new",
         Array = "core::alloc::layout::Layout::array",
         Size = "core::alloc::layout::Layout::size",

@@ -32,17 +32,19 @@ pub enum LayoutRecipe {
     /// A layout the item knows or is handed: `Known`, `Need` or `Requirement`.
     Part(ArgumentLayout),
     /// A type whose layout rustc lays out whatever its parameters, as `Vec<T>`'s, whose `Copy`,
-    /// `Freeze` and name are still theirs.
+    /// `Freeze`, drop glue and name are still theirs.
     Laid {
         memory: MemoryLayout,
         copy: LayoutFlag,
         freeze: LayoutFlag,
+        drop_free: LayoutFlag,
         name: Vec<NamePiece>,
     },
-    /// A tuple of these, whose last may be unsized: `Copy` and `Freeze` where each is, named as
-    /// rustc names a tuple.
+    /// A tuple of these, whose last may be unsized: `Copy`, `Freeze` and free of drop glue where
+    /// each is, named as rustc names a tuple.
     Tuple(Vec<LayoutRecipe>),
-    /// `[element; count]`.
+    /// `[element; count]`: `Copy` and `Freeze` where its element is, and free of drop glue where
+    /// it is or `count` is zero.
     Array {
         element: Box<LayoutRecipe>,
         count: u64,
@@ -65,6 +67,7 @@ pub struct Aggregate {
     pub hides_niche: bool,
     pub copy: LayoutFlag,
     pub freeze: LayoutFlag,
+    pub drop_free: LayoutFlag,
     pub name: Vec<NamePiece>,
 }
 
@@ -104,7 +107,8 @@ pub enum IntegerWidth {
     I128,
 }
 
-/// Whether a composed type is `Copy`, or `Freeze`: always, never, or where each part named is.
+/// Whether a composed type is `Copy`, `Freeze`, or free of drop glue: always, never, or where each
+/// part named is.
 #[derive(serde::Serialize, serde::Deserialize, Clone, PartialEq, Eq, Hash, Debug)]
 pub enum LayoutFlag {
     Always,

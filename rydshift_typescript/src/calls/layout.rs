@@ -9,6 +9,7 @@ use rydshift_ir::symbol::SpanId;
 use super::super::TsCodegen;
 use super::super::runtime::RuntimeValue;
 use super::super::runtime::dynamic::DynRecord;
+use super::super::runtime::vec::SortLayoutField;
 use crate::decisions::IntegerHolding;
 use rydshift_ir::types::Type;
 
@@ -42,6 +43,7 @@ impl<'a> TsCodegen<'_, 'a> {
                     | LayoutFunction::AlignOf
                     | LayoutFunction::AlignOfVal
                     | LayoutFunction::OffsetOf
+                    | LayoutFunction::NeedsDrop
                     | LayoutFunction::New
                     | LayoutFunction::Array => {
                         return self.rejected(span, "rydshift: a mismatched Layout query");
@@ -54,6 +56,7 @@ impl<'a> TsCodegen<'_, 'a> {
             | LayoutFunction::AlignOf
             | LayoutFunction::AlignOfVal
             | LayoutFunction::OffsetOf
+            | LayoutFunction::NeedsDrop
             | LayoutFunction::New
             | LayoutFunction::Array => {
                 if matches!(
@@ -159,6 +162,9 @@ impl<'a> TsCodegen<'_, 'a> {
                         );
                         self.held_layout_size(offset)
                     }
+                    LayoutFunction::NeedsDrop => self
+                        .js
+                        .not(self.js.member(layout, SortLayoutField::DropFree.as_str())),
                     LayoutFunction::Size | LayoutFunction::Align => {
                         self.rejected(span, "rydshift: a mismatched type layout query")
                     }
