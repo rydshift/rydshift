@@ -29,7 +29,9 @@ impl<'tcx> ProofCx<'_, 'tcx> {
         stack: &mut Vec<Ty<'tcx>>,
     ) {
         let ty = self.normalize(ty);
-        if stack.contains(&ty) {
+        // What is copied as it is copies by a builtin impl, which copies through no bound; its
+        // proof would resolve a type, such as a pointer's, that only an island may have.
+        if stack.contains(&ty) || copied_as_value(ty) {
             return;
         }
         stack.push(ty);
@@ -39,10 +41,8 @@ impl<'tcx> ProofCx<'_, 'tcx> {
                     insert_bound_part(parts, proof);
                 }
                 ProofSource::Local(_) | ProofSource::Standard | ProofSource::Builtin => {
-                    if !copied_as_value(ty) {
-                        for part in self.value_parts(ty) {
-                            self.walk_copy(part, span, parts, stack);
-                        }
+                    for part in self.value_parts(ty) {
+                        self.walk_copy(part, span, parts, stack);
                     }
                 }
                 ProofSource::Vtable { .. }
