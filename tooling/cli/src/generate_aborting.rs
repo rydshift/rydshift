@@ -30,6 +30,7 @@ fn generate(part: Part, root: &Path) -> Result<(), String> {
         println!("aborting: {} current", part.name());
         return Ok(());
     }
+    let sources = part.sources_hash(root)?;
     let status = Command::new("swift")
         .args(["run", "--package-path", "tooling/aborting"])
         .args(["--scratch-path", "target/swift/aborting"])
@@ -43,6 +44,6 @@ fn generate(part: Part, root: &Path) -> Result<(), String> {
         return Err(format!("the rewriter failed: {status}"));
     }
     let record = part.record(root);
-    std::fs::write(&record, part.hash(root)?)
+    std::fs::write(&record, part.written_hash(root, sources)?)
         .map_err(|error| format!("cannot write {}: {error}", record.display()))
 }

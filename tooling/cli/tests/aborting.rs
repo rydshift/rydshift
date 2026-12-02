@@ -46,6 +46,32 @@ fn an_edit_makes_stale_what_is_written_from_it() {
     assert_ne!(test_after, test_last);
 }
 
+/// A source edited while the rewriter runs is no part of what was written, so what is recorded
+/// leaves the part stale.
+#[test]
+fn an_edit_while_it_is_written_leaves_it_stale() {
+    let scratch = Path::new(env!("CARGO_TARGET_TMPDIR")).join("aborting-during");
+    let source = scratch.join("mirror/swift/Sources/RydshiftMirror");
+    let written = scratch.join("mirror/swift-aborting/Sources/RydshiftMirror");
+    for directory in [&source, &written] {
+        std::fs::create_dir_all(directory).expect("a directory is made");
+        std::fs::write(directory.join("Code.swift"), "let a = 1\n").expect("a file is written");
+    }
+    let sources = Part::Runtime
+        .sources_hash(&scratch)
+        .expect("the sources are read");
+    std::fs::write(source.join("Code.swift"), "let a = 2\n").expect("a source is edited");
+    let recorded = Part::Runtime
+        .written_hash(&scratch, sources)
+        .expect("what was written is read");
+    std::fs::write(Part::Runtime.record(&scratch), recorded).expect("the hash is recorded");
+    assert!(
+        !Part::Runtime
+            .is_current(&scratch)
+            .expect("the sources are read")
+    );
+}
+
 #[test]
 fn a_comment_or_a_blank_line_changes_nothing() {
     let plain = "let a = 1\nlet b = \"x\"\n";

@@ -307,5 +307,6 @@ runtime's but each that observes a panic, by catching one, expecting a throw or 
 panicking on purpose, itself or through what it names (`pixi run test:mirror-swift-aborting`).
 The sources are checked in. The runtime and its tests are each written on their own, and only
 where stale: `runtime.hash` and `tests.hash` record the code, comments and blank lines aside, of
-what each was written from and of what was written (`tooling/cli/src/swift_source.rs`), and
+what each was written from, as it was when the rewriter began, and of what was written
+(`tooling/cli/src/swift_source.rs`), so a source edited while it runs leaves it stale, and
 `tooling/cli/tests/aborting.rs` fails where either is stale.

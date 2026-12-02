@@ -27,23 +27,31 @@ impl Part {
         }
     }
 
-    /// The directories it is written from, the rewriter's own sources among them, and those it
-    /// is written to: what a run stopped partway left, or a hand changed, is not current.
-    const fn directories(self) -> &'static [&'static str] {
+    /// The directories it is written from, the rewriter's own sources among them.
+    const fn sources(self) -> &'static [&'static str] {
         match self {
             Part::Runtime => &[
                 "tooling/aborting/Sources",
                 "mirror/swift/Sources/RydshiftMirror",
                 "mirror/swift/Sources/RydshiftApple",
-                "mirror/swift-aborting/Sources/RydshiftMirror",
-                "mirror/swift-aborting/Sources/RydshiftApple",
             ],
             Part::Tests => &[
                 "tooling/aborting/Sources",
                 "mirror/swift-aborting/Sources/RydshiftMirror",
                 "mirror/swift/Tests/RydshiftMirrorTests",
-                "mirror/swift-aborting/Tests/RydshiftMirrorTests",
             ],
+        }
+    }
+
+    /// The directories it is written to: what a run stopped partway left, or a hand changed, is
+    /// not current.
+    const fn outputs(self) -> &'static [&'static str] {
+        match self {
+            Part::Runtime => &[
+                "mirror/swift-aborting/Sources/RydshiftMirror",
+                "mirror/swift-aborting/Sources/RydshiftApple",
+            ],
+            Part::Tests => &["mirror/swift-aborting/Tests/RydshiftMirrorTests"],
         }
     }
 
@@ -64,24 +72,46 @@ impl Part {
 
     /// The hash of every Swift file of its directories below `root`, by its path and its code.
     pub fn hash(self, root: &Path) -> Result<String, String> {
+        self.written_hash(root, self.sources_hash(root)?)
+    }
+
+    /// The hash of what it is written from, taken before the rewriter reads it: an edit made
+    /// while the rewriter runs then leaves it stale.
+    pub fn sources_hash(self, root: &Path) -> Result<SourcesHash, String> {
         let mut hash = Fnv::new();
-        for name in self.directories() {
-            let directory = root.join(name);
-            let mut files = Vec::new();
-            if directory.exists() {
-                swift_files(&directory, &directory, &mut files)?;
-            }
-            files.sort();
-            for file in files {
-                let text = std::fs::read_to_string(directory.join(&file))
-                    .map_err(|error| format!("cannot read {name}/{file}: {error}"))?;
-                hash.write(name.as_bytes());
-                hash.write(file.as_bytes());
-                hash.write(normalized(&text).as_bytes());
-            }
-        }
+        hash_directories(&mut hash, root, self.sources())?;
+        Ok(SourcesHash(hash))
+    }
+
+    /// The hash recorded for it: `sources`, then what it was written to as it now is.
+    pub fn written_hash(self, root: &Path, sources: SourcesHash) -> Result<String, String> {
+        let SourcesHash(mut hash) = sources;
+        hash_directories(&mut hash, root, self.outputs())?;
         Ok(format!("{:016x}\n", hash.0))
     }
+}
+
+/// The hash of what a part is written from.
+pub struct SourcesHash(Fnv);
+
+/// Adds every Swift file of `directories` below `root` to `hash`, by its path and its code.
+fn hash_directories(hash: &mut Fnv, root: &Path, directories: &[&str]) -> Result<(), String> {
+    for name in directories {
+        let directory = root.join(name);
+        let mut files = Vec::new();
+        if directory.exists() {
+            swift_files(&directory, &directory, &mut files)?;
+        }
+        files.sort();
+        for file in files {
+            let text = std::fs::read_to_string(directory.join(&file))
+                .map_err(|error| format!("cannot read {name}/{file}: {error}"))?;
+            hash.write(name.as_bytes());
+            hash.write(file.as_bytes());
+            hash.write(normalized(&text).as_bytes());
+        }
+    }
+    Ok(())
 }
 
 /// The Swift files under `directory`, as paths relative to `base`.
