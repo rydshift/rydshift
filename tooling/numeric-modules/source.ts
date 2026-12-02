@@ -119,8 +119,8 @@ export function namespaceMembers(file: string, name: string): { methods: Method[
 
 /** Types a member's signature can name, by the module that declares them, as a namespace module of either family reads it. */
 const SIGNATURE_TYPES = new Map(Object.entries({
-	Result: "../../../result/index.ts",
-	Ordering: "../../../cmp/index.ts",
+	Result: "../../../result/result.ts",
+	Ordering: "../../../cmp/cmp.ts",
 	ParseIntError: "../errors.ts",
 	TryFromIntError: "../errors.ts",
 	ParseFloatError: "../parse.ts",
