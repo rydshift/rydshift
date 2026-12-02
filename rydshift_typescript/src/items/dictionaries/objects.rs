@@ -218,17 +218,24 @@ impl<'a> TsCodegen<'_, 'a> {
 
     /// What the runtime keeps on a vtable beside the trait's members: the glue that drops the
     /// value, on a trait object that owns one with drop glue, the key its object crosses a
-    /// worker's message by, and the mark of a value a `&mut` reaches through a `Ref`.
+    /// worker's message by, and the mark of a value a `&mut` reaches through a `Ref`. Generic
+    /// code's glue is what it is handed, which is absent where the value has none, and only the
+    /// runtime calls it, so it takes `never` as the runtime's own vtable does.
     pub(super) fn dyn_runtime_members(&self) -> TSType<'a> {
         self.js.ty_literal(vec![
-            self.js.optional_computed_method_signature(
+            self.js.optional_computed_property_signature(
                 self.runtime_member(RuntimeValue::Dyn, DynDrop::Glue.as_str()),
-                vec![JsParam {
-                    name: RecordParameter::Value.as_str().to_string(),
-                    ty: Some(self.js.ty_unknown()),
-                    optional: false,
-                }],
-                self.js.ty_void(),
+                self.js.ty_union(vec![
+                    self.js.ty_function(
+                        vec![JsParam {
+                            name: RecordParameter::Value.as_str().to_string(),
+                            ty: Some(self.js.ty_never()),
+                            optional: false,
+                        }],
+                        self.js.ty_void(),
+                    ),
+                    self.js.ty_undefined(),
+                ]),
             ),
             self.js.optional_computed_property_signature(
                 self.runtime_member(RuntimeValue::Dyn, DynDrop::CopyKey.as_str()),
