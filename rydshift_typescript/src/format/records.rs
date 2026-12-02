@@ -13,7 +13,7 @@ use rydshift_ir::types::Type;
 use crate::calls::records::viewed_bytes;
 
 use super::super::TsCodegen;
-use super::super::calls::records::fixed::fixed_namespace;
+use super::super::calls::records::fixed::{fixed_namespace, held_by_name};
 use super::super::calls::string_objects::{Specialization, specializes_to_string};
 use super::super::js::Param as JsParam;
 use super::super::runtime::dynamic::DynRecord;
@@ -335,7 +335,9 @@ impl<'a> TsCodegen<'_, 'a> {
                 [self.runtime_member(value, TraitRecordMember::Debug.as_str())],
             ));
         }
-        if matches!(ty.peel_references(), Type::Std(StdType::IoErrorKind, _)) {
+        if matches!(ty.peel_references(), Type::Std(StdType::IoErrorKind, _))
+            || held_by_name(ty.peel_references())
+        {
             let member = match formatting {
                 FmtTrait::Debug => TraitRecordMember::Debug,
                 FmtTrait::Display => TraitRecordMember::Display,

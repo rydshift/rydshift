@@ -153,12 +153,27 @@ impl<'ir> Lowering<'ir, '_> {
                 {
                     self.module.error(
                         span,
-                        "rydshift: a resolved string drain range was not normalized to slice bounds",
+                        "rydshift: a resolved string range was not normalized to slice bounds",
                     );
                     return None;
                 }
                 let text = receiver()?;
                 text.member("drain").call(values.collect()).tried()
+            }
+            // The range is replaced where it starts and ends at a `char`.
+            StringFunction::ReplaceRange => {
+                if !arguments
+                    .get(1)
+                    .is_some_and(|range| slice_bounds(&range.ty))
+                {
+                    self.module.error(
+                        span,
+                        "rydshift: a resolved string range was not normalized to slice bounds",
+                    );
+                    return None;
+                }
+                let text = receiver()?;
+                text.member("replaceRange").call(values.collect()).tried()
             }
             StringFunction::Trim => receiver()?.member("trim").call(Vec::new()),
             StringFunction::TrimStart => receiver()?.member("trimStart").call(Vec::new()),

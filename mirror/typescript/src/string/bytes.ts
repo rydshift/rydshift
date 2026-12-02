@@ -15,8 +15,6 @@ export function intoBytes(value: RustString): number[] {
 	return made(Array.from(utf8Bytes(value.text)), BYTE_LAYOUT, value.cap);
 }
 
-export function intoBoxedStr(value: RustString): string { return value.text; }
-
 export function fromUtf8(bytes: number[]): Result<RustString, FromUtf8Error> {
 	const decoded = primitiveFromUtf8(bytes);
 	if (!decoded.ok) return err(decoded.error);

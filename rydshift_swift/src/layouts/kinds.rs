@@ -274,8 +274,8 @@ pub(super) fn part_generics(parts: usize, wanted: Wanted) -> Vec<Generic> {
         .collect()
 }
 
-/// What a layout's enum gives: its runtime layout, whether it is `Copy` and `Freeze`, its name,
-/// its identity, and its discriminant's layout.
+/// What a layout's enum gives: its runtime layout, whether it is `Copy` and `Freeze`, whether it
+/// has no drop glue, its name, its identity, and its discriminant's layout.
 pub(super) struct LayoutMembers {
     pub(super) rust: Expression,
     pub(super) copy: Expression,

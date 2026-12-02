@@ -20,3 +20,4 @@ export {
 } from "../builders.ts";
 export { format, display, render, writeString, assertFailed, text, shown } from "../text.ts";
 export { defaultWriteChar, defaultWriteFmt } from "../write.ts";
+export { DebugVariantName } from "../c-like-enum.ts";

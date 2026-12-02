@@ -172,6 +172,7 @@ impl StrMethod {
             Self::Pop => "pop",
             Self::SplitOff => "splitOff",
             Self::DrainIterRange => "drainIterRange",
+            Self::ReplaceRange => "replaceRange",
             Self::TrimStartMatches => "trimStartMatches",
             Self::TrimEndMatches => "trimEndMatches",
         }
@@ -330,6 +331,7 @@ pub enum StrMethod {
     Pop,
     SplitOff,
     DrainIterRange,
+    ReplaceRange,
     TrimStartMatches,
     TrimEndMatches,
 }

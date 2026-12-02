@@ -104,7 +104,9 @@ A float, and an integer in exponent notation with zeros of precision, is written
 `flt2dec` and `exp_u64` render, each by its own `write_str` and its padding by `write_char`, as a
 writer of the crate's sees Rust's (`fmt/numfmt.ts`, `num/float/parts.ts`). `f32::classify` and
 `f64::classify` return the name of Rust's `FpCategory` variant, including the subnormal category,
-and patterns compare that name. An `io::Error` is either its `ErrorKind` or a kind beside the owned
+and patterns compare that name. An `ErrorKind` is its variant's name too, ordered and hashed by the
+discriminant its place in Rust's declaration gives it. An `io::Error` is either its `ErrorKind` or a
+kind beside the owned
 `dyn Error` handed to `new` or `other` (`io/error.ts`). Its formatting, inner access and
 `Error::source` dispatch through that object's vtable, and conversion from `ErrorKind` is the
 kind-only form. Checked conversions from `char` to `u8` or `u16` return the runtime's distinct

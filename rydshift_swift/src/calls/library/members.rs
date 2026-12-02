@@ -42,6 +42,10 @@ pub(super) fn library_member(function: LibraryFunction) -> LibraryMember {
         }
         LibraryFunction::CharDecodeUtf16 => LibraryMember::Special(Special::CharDecodeUtf16),
         LibraryFunction::SliceEscapeAscii => LibraryMember::Special(Special::SliceEscapeAscii),
+        LibraryFunction::SliceEqIgnoreAsciiCase => LibraryMember::Called(
+            Called::Made(Runtime::Slices, "eqIgnoreAsciiCase"),
+            Panics::Never,
+        ),
         LibraryFunction::SliceUtf8Chunks => LibraryMember::Special(Special::SliceUtf8Chunks),
         LibraryFunction::RcTryUnwrap | LibraryFunction::ArcTryUnwrap => {
             LibraryMember::Called(Called::Made(Runtime::Rc, "tryUnwrap"), Panics::Never)
@@ -155,6 +159,13 @@ pub(super) fn library_member(function: LibraryFunction) -> LibraryMember {
         LibraryFunction::FromUtf8ErrorUtf8Error => {
             LibraryMember::Called(Called::Method("utf8Error"), Panics::Never)
         }
+        LibraryFunction::StringIntoBoxedStr => {
+            LibraryMember::Called(Called::Method("intoBoxedStr"), Panics::Never)
+        }
+        LibraryFunction::StrIntoString => LibraryMember::Called(
+            Called::Made(Runtime::RustString, "intoString"),
+            Panics::Never,
+        ),
         LibraryFunction::StringIntoBytes | LibraryFunction::FromUtf8ErrorIntoBytes => {
             LibraryMember::Called(Called::Method("intoBytes"), Panics::Never)
         }

@@ -88,6 +88,9 @@ parsed_items! {
         CowToMut = "alloc::borrow::Cow::to_mut",
         StringAsBytes = "alloc::string::String::as_bytes",
         StringIntoBytes = "alloc::string::String::into_bytes",
+        StringIntoBoxedStr = "alloc::string::String::into_boxed_str",
+        /// A boxed text as a string, whose buffer is the box's: room for exactly the text.
+        StrIntoString = "core::str::str::into_string" | "alloc::str::str::into_string",
         StrIsCharBoundary = "core::str::str::is_char_boundary",
         StrRsplit = "core::str::str::rsplit",
         StrRmatches = "core::str::str::rmatches",
@@ -137,6 +140,7 @@ parsed_items! {
         StrEscapeUnicode = "core::str::str::escape_unicode",
         StrEncodeUtf16 = "core::str::str::encode_utf16",
         SliceEscapeAscii = "core::slice::slice::escape_ascii",
+        SliceEqIgnoreAsciiCase = "core::slice::slice::eq_ignore_ascii_case",
         SliceUtf8Chunks = "core::slice::slice::utf8_chunks",
         Utf8ChunkValid = "core::str::lossy::Utf8Chunk::valid",
         Utf8ChunkInvalid = "core::str::lossy::Utf8Chunk::invalid",

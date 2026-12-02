@@ -287,7 +287,11 @@ its name; `remove_dir_all` walks a tree by descriptor (`openat`, `unlinkat`), fo
 `copy` clones then copies with `fcopyfile` on Darwin; `rename_noreplace` is `renamex_np` or
 `renameat2`, and a hard link then an unlink where the system has neither. A `&mut` of
 `OpenOptions`, `Permissions` or `DirBuilder` is a `MutRef` of the value, and `TryLockError`'s
-`Error` witness is `ErrorImpl`, apart from its variant `Error`.
+`Error` witness is `ErrorImpl`, apart from its variant `Error`. An `io::ErrorKind` is its variant's
+name, ordered and hashed by the discriminant its place in Rust's declaration gives it
+(`io/ErrorKinds.swift`); an `FpCategory` is its variant's name,
+written by `NamedVariant.Debug`.
+
 
 ## `mirror/swift-aborting/`
 

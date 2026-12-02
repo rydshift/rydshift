@@ -195,7 +195,10 @@ impl<'a> TsCodegen<'_, 'a> {
                 | StdType::TryReserveError
                 | StdType::FmtError
                 // An error of a C string's bytes that holds nothing.
-                | StdType::CStr(CStrType::FromBytesUntilNulError),
+                | StdType::CStr(CStrType::FromBytesUntilNulError)
+                // An enum held as its variant's name is text, which nothing changes.
+                | StdType::FpCategory
+                | StdType::IoErrorKind,
                 _,
             ) => true,
             Type::Tuple(fields) => fields.iter().all(|field| self.identity_clone(field)),

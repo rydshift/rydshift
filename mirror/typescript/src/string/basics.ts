@@ -10,6 +10,7 @@ import {
 	insertStr as insertStrPrimitive,
 	pop as popPrimitive,
 	remove as removePrimitive,
+	replaceRange as replaceRangePrimitive,
 	retain as retainPrimitive,
 	splitOff as splitOffPrimitive,
 	truncate as truncatePrimitive,
@@ -26,6 +27,8 @@ export function newString(): RustString { return new RustString("", 0, 0); }
 export function withCapacity(capacityValue: Count): RustString { return new RustString("", 0, withCapacityValue(capacityValue)); }
 export function from(text: string): RustString { const length = textLength(text); return new RustString(text, length, length); }
 export function fromChar(character: string): RustString { return from(character); }
+/** `<str>::into_string`: the box's buffer, which holds exactly its text. */
+export function intoString(boxed: string): RustString { return from(boxed); }
 export function len(value: RustString): number { return value.len; }
 export function isEmpty(value: RustString): boolean { return value.len === 0; }
 export function capacity(value: RustString): number { return value.cap; }
@@ -58,6 +61,12 @@ export function insert(value: RustString, byteIndex: Integer, character: string,
 export function insertStr(value: RustString, byteIndex: Integer, inserted: string, at?: Location): RustString {
 	const text = insertStrPrimitive(value.text, byteIndex, inserted, at);
 	return new RustString(text, value.len + textLength(inserted), reservedCapacity(value, textLength(inserted)));
+}
+/** `String::replace_range`, which reserves room for what the replacement adds before splicing it. */
+export function replaceRange(value: RustString, range: RangeBounds<Integer>, replaceWith: string, at?: Location): RustString {
+	const text = replaceRangePrimitive(value.text, range, replaceWith, at);
+	const length = textLength(text);
+	return new RustString(text, length, length > value.len ? reservedCapacity(value, length - value.len) : value.cap);
 }
 export function remove(value: RustString, byteIndex: Integer, at?: Location): [RustString, string] {
 	const [text, character] = removePrimitive(value.text, byteIndex, at);

@@ -308,6 +308,12 @@ export const asBytes = (value: string): number[] =>
 export const intoBytes = (value: string): number[] =>
   Array.from(utf8Bytes(value));
 
+/** `String::into_boxed_str`: a boxed `str` is the text a string holds. */
+export const intoBoxedStr = (value: string): string => value;
+
+/** `<str>::into_string` of a boxed text, in a program that holds a `String` as its text. */
+export const intoString = (value: string): string => value;
+
 export function slice(
   value: string,
   start: Integer,

@@ -132,6 +132,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 | LibraryFunction::StringFromUtf8Unchecked
                 | LibraryFunction::StringFromUtf8Lossy
                 | LibraryFunction::StringIntoBytes
+                | LibraryFunction::StrIntoString
                 | LibraryFunction::StrReplacen
         ) {
             ObjectStringLibrary::Makes

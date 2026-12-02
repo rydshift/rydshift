@@ -102,6 +102,7 @@ fn str_call(function: StringFunction) -> StrCall {
         StringFunction::Pop => StrCall::UpdateWithResult(StrMethod::Pop),
         StringFunction::SplitOff => StrCall::UpdateWithResult(StrMethod::SplitOff),
         StringFunction::Drain => StrCall::UpdateWithResult(StrMethod::DrainIterRange),
+        StringFunction::ReplaceRange => StrCall::Update(StrMethod::ReplaceRange),
     }
 }
 

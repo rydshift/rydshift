@@ -3,8 +3,8 @@ export { abort, exit } from "../io.ts";
 export { readBuf, readBufExact } from "../borrowed-buf.ts";
 export { eprint, print, StderrWrite, StdoutWrite } from "../streams.ts";
 export {
-	Debug, Display, Error, ErrorKindDebug, ErrorKindDisplay, fromKind, fromRawOsError, getRef, intoInner, kind, lastOsError,
-	newError, other, rawOsError, source,
+	Debug, Display, Error, ErrorKindClone, ErrorKindDebug, ErrorKindDisplay, ErrorKindHash, ErrorKindOrd, ErrorKindPartialEq, ErrorKindPartialOrd, fromKind,
+	fromRawOsError, getRef, intoInner, kind, lastOsError, newError, other, rawOsError, source,
 } from "../error.ts";
 export {
 	CursorSliceWrite, CursorVecWrite, defaultWriteAll, defaultWriteFmt, SinkWrite, SliceWrite, VecDequeWrite, VecWrite,

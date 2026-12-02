@@ -156,6 +156,8 @@ pub(crate) enum Runtime {
     SplitPaths,
     VarError,
     JoinPathsError,
+    /// What writes an enum the runtime holds as its variant's name.
+    NamedVariant,
     Fs,
     FsFile,
     FsOpenOptions,

@@ -1,7 +1,12 @@
 import { debugStruct, debugTuple, fieldDebugStruct, fieldDebugTuple, finishDebugStruct, finishDebugTuple } from "../fmt/builders.ts";
 import { writeStrFormatter } from "../fmt/fmt.ts";
 import type { Dyn, ErrorVtable } from "../lang/dyn.ts";
-import type { Debug as DebugRecord, Display as DisplayRecord } from "../lang/traits.ts";
+import type { Ordering } from "../cmp/cmp.ts";
+import { type Hasher, writeIsize } from "../hash/hash.ts";
+import type {
+	Clone as CloneRecord, Debug as DebugRecord, Display as DisplayRecord, Hash as HashRecord, Ord as OrdRecord,
+	PartialEq as PartialEqRecord, PartialOrd as PartialOrdRecord,
+} from "../lang/traits.ts";
 import { some } from "../option/option.ts";
 import { DebugStr, DisplayStr } from "../str/records.ts";
 import type { Option } from "../option/option.ts";
@@ -131,10 +136,38 @@ export function source(error: IoError): Option<Dyn<ErrorVtable>> {
 	return repr.tag === "Custom" ? repr.error.vtable.Error.source(repr.error.data) : null;
 }
 
+/** Each kind's discriminant: where `ErrorKind` declares it, which its derived comparisons and hash read. */
+const DISCRIMINANTS: Readonly<Record<ErrorKind, number>> = {
+	NotFound: 0, PermissionDenied: 1, ConnectionRefused: 2, ConnectionReset: 3, HostUnreachable: 4,
+	NetworkUnreachable: 5, ConnectionAborted: 6, NotConnected: 7, AddrInUse: 8, AddrNotAvailable: 9,
+	NetworkDown: 10, BrokenPipe: 11, AlreadyExists: 12, WouldBlock: 13, NotADirectory: 14, IsADirectory: 15,
+	DirectoryNotEmpty: 16, ReadOnlyFilesystem: 17, FilesystemLoop: 18, StaleNetworkFileHandle: 19,
+	InvalidInput: 20, InvalidData: 21, TimedOut: 22, WriteZero: 23, StorageFull: 24, NotSeekable: 25,
+	QuotaExceeded: 26, FileTooLarge: 27, ResourceBusy: 28, ExecutableFileBusy: 29, Deadlock: 30,
+	CrossesDevices: 31, TooManyLinks: 32, InvalidFilename: 33, ArgumentListTooLong: 34, Interrupted: 35,
+	Unsupported: 36, UnexpectedEof: 37, OutOfMemory: 38, InProgress: 39, TooManyOpenFiles: 40,
+	InputOutputError: 41, Other: 42, Uncategorized: 43,
+};
+
+/** `Clone`, and `Copy`: a kind is its name, which nothing changes. */
+export const ErrorKindClone: CloneRecord<ErrorKind> = { clone: (value) => value };
+/** The derived `PartialEq`: kinds are equal where their names are. */
+export const ErrorKindPartialEq = { eq: (left: ErrorKind, right: ErrorKind) => left === right } satisfies PartialEqRecord<ErrorKind>;
 export const ErrorKindDebug: DebugRecord<ErrorKind> = { fmt: (value, formatter) => writeStrFormatter(formatter, value) };
 export const ErrorKindDisplay: DisplayRecord<ErrorKind> = {
 	fmt: (value, formatter) => writeStrFormatter(formatter, descriptions[value]),
 };
+function cmpErrorKinds(left: ErrorKind, right: ErrorKind): Ordering {
+	const difference = DISCRIMINANTS[left] - DISCRIMINANTS[right];
+	return difference < 0 ? "Less" : difference > 0 ? "Greater" : "Equal";
+}
+export const ErrorKindPartialOrd: PartialOrdRecord<ErrorKind> = { partialCmp: cmpErrorKinds };
+export const ErrorKindOrd: OrdRecord<ErrorKind> = { cmp: cmpErrorKinds };
+/** The derived hash of a fieldless enum writes its discriminant as an `isize`. */
+export const ErrorKindHash = {
+	hash: (value: ErrorKind, state: Hasher): undefined => writeIsize(state, DISCRIMINANTS[value]),
+	primitiveKey: true,
+} satisfies HashRecord<ErrorKind> & { primitiveKey: true };
 export const Debug: DebugRecord<IoError> = {
 	fmt: (value, formatter) => {
 		const repr = value.repr;

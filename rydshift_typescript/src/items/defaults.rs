@@ -264,7 +264,10 @@ impl<'a> TsCodegen<'_, 'a> {
                 | StdType::FmtError
                 | StdType::IoSlice
                 | StdType::Fs(FsType::FileType | FsType::FileTimes)
-                | StdType::CStr(CStrType::FromBytesUntilNulError),
+                | StdType::CStr(CStrType::FromBytesUntilNulError)
+                // An enum held as its variant's name is text, which nothing changes.
+                | StdType::FpCategory
+                | StdType::IoErrorKind,
                 _,
             ) => value,
             // An address, a part of a path and an error of a C string's bytes are a tag and what

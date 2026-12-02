@@ -18,7 +18,12 @@ pub(in crate::witnesses::standard) enum Plain {
     /// A `TypeId`: compared, ordered, hashed and formatted as Rust's, by rustc's hash.
     TypeId,
     Ordering,
+    /// An `io::ErrorKind`, held as its name: written as Rust's, copied and compared as the name,
+    /// ordered and hashed by where `ErrorKind` declares it.
     IoErrorKind,
+    /// An enum with no fields held as its variant's name, which its derives write, copy and
+    /// compare: an `FpCategory`.
+    NamedVariant,
     /// A `Discriminant`, its discriminant's: compared, hashed and formatted as it.
     Discriminant,
     /// A `Poll`, as its derives make its impls, over those of what it holds.
@@ -150,6 +155,7 @@ impl Plain {
             (StdType::FromUtf8Error, Plain::Error(Runtime::FromUtf8Error)),
             (StdType::Ordering, Plain::Ordering),
             (StdType::IoErrorKind, Plain::IoErrorKind),
+            (StdType::FpCategory, Plain::NamedVariant),
             (StdType::Discriminant, Plain::Discriminant),
             (StdType::Poll, Plain::Poll),
             (StdType::NonZero, Plain::Integer),

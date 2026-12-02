@@ -133,6 +133,7 @@ impl Runtime {
             Runtime::SplitPaths => "SplitPaths",
             Runtime::VarError => "VarError",
             Runtime::JoinPathsError => "JoinPathsError",
+            Runtime::NamedVariant => "NamedVariant",
             Runtime::Fs => "Fs",
             Runtime::FsFile => "FsFile",
             Runtime::FsOpenOptions => "FsOpenOptions",

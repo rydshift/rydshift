@@ -47,11 +47,31 @@ impl<'a> TsCodegen<'_, 'a> {
             return Some(self.runtime_member(RuntimeValue::Discriminant, member.as_str()));
         }
         if matches!(ty.peel_references(), Type::Std(StdType::IoErrorKind, _)) {
-            // Its formatting is its own; its comparisons and hash are its name's.
+            // Its formatting, comparisons, hash and copy are its own, typed as its kinds.
+            let own = [
+                (TraitRecordMember::Clone, "ErrorKindClone"),
+                (TraitRecordMember::Copy, "ErrorKindClone"),
+                (TraitRecordMember::PartialEq, "ErrorKindPartialEq"),
+                (TraitRecordMember::Debug, "ErrorKindDebug"),
+                (TraitRecordMember::Display, "ErrorKindDisplay"),
+                (TraitRecordMember::Hash, "ErrorKindHash"),
+                (TraitRecordMember::PartialOrd, "ErrorKindPartialOrd"),
+                (TraitRecordMember::Ord, "ErrorKindOrd"),
+            ]
+            .into_iter()
+            .find_map(|(owned, name)| (owned == member).then_some(name));
+            return Some(match own {
+                Some(own) => self.runtime_member(RuntimeValue::Io, own),
+                None => self.runtime_member(RuntimeValue::Str, member.as_str()),
+            });
+        }
+        // The other enums held by their variant's name write it as their derived `Debug` does,
+        // and compare and copy as the name does.
+        if held_by_name(ty.peel_references()) {
             return Some(if member == TraitRecordMember::Debug {
-                self.runtime_member(RuntimeValue::Io, "ErrorKindDebug")
-            } else if member == TraitRecordMember::Display {
-                self.runtime_member(RuntimeValue::Io, "ErrorKindDisplay")
+                self.runtime_member(RuntimeValue::Fmt, "DebugVariantName")
+            } else if member == TraitRecordMember::Copy {
+                self.runtime_member(RuntimeValue::Str, TraitRecordMember::Clone.as_str())
             } else {
                 self.runtime_member(RuntimeValue::Str, member.as_str())
             });
@@ -257,6 +277,18 @@ impl<'a> TsCodegen<'_, 'a> {
             .chain(location),
         )
     }
+}
+
+/// Whether `ty` is an enum of the standard library's the runtime holds as its variant's name,
+/// beside `io::ErrorKind`, whose formatting is its own.
+pub(crate) fn held_by_name(ty: &Type) -> bool {
+    matches!(
+        ty,
+        Type::Std(
+            StdType::FpCategory,
+            _
+        )
+    )
 }
 
 /// The runtime namespace that holds the records of a type that takes none from its parts: a

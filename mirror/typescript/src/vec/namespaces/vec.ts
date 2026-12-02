@@ -168,6 +168,11 @@ export {
 	splitn,
 	splitnMut,
 } from "../pieces.ts";
-export { cloneEscapeAscii, DisplayEscapeAscii, escapeAscii } from "../ascii.ts";
+export {
+	cloneEscapeAscii,
+	DisplayEscapeAscii,
+	eqIgnoreAsciiCase,
+	escapeAscii,
+} from "../ascii.ts";
 export { chunkBy, chunkByMut, cloneChunkBy } from "../chunk-by.ts";
 export { cloneUtf8Chunks, utf8Chunks } from "../../str/lossy.ts";

@@ -120,6 +120,30 @@ impl SwiftCodegen<'_> {
                     Runtime::Primitive,
                     vec![self.swift_type(ty, Some(span))?],
                 )),
+                Witnessed::PartialOrd | Witnessed::Ord => Some(
+                    Runtime::IoError
+                        .ty(Vec::new())
+                        .member("ErrorKindOrd", Vec::new()),
+                ),
+                Witnessed::Hash => Some(
+                    Runtime::IoError
+                        .ty(Vec::new())
+                        .member("ErrorKindHash", Vec::new()),
+                ),
+                Witnessed::Format(_) | Witnessed::Hasher => absent(),
+            },
+            Plain::NamedVariant => match witnessed {
+                Witnessed::Format(FmtTrait::Debug) => Some(
+                    runtime_type(Runtime::NamedVariant, Vec::new()).member("Debug", Vec::new()),
+                ),
+                Witnessed::Clone | Witnessed::Copy => Some(runtime_type(
+                    Runtime::Copied,
+                    vec![self.swift_type(ty, Some(span))?],
+                )),
+                Witnessed::PartialEq => Some(runtime_type(
+                    Runtime::Primitive,
+                    vec![self.swift_type(ty, Some(span))?],
+                )),
                 Witnessed::Format(_)
                 | Witnessed::PartialOrd
                 | Witnessed::Ord

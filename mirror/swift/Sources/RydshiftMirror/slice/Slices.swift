@@ -148,3 +148,18 @@ func equal<Compared: Collection, Against: Collection, Element: PartialEqWitness>
     }
     return true
 }
+
+extension Slices {
+    /// `<[u8]>::eq_ignore_ascii_case`: as long as `other`, and equal to it byte by byte as each
+    /// byte's ASCII lowercase.
+    public static func eqIgnoreAsciiCase(_ bytes: ArraySlice<T>, _ other: ArraySlice<T>) -> Swift.Bool
+    where T == UInt8 {
+        bytes.count == other.count && zip(bytes, other).allSatisfy { (pair: (UInt8, UInt8)) in
+            lowerAscii(pair.0) == lowerAscii(pair.1)
+        }
+    }
+
+    static func lowerAscii(_ byte: UInt8) -> UInt8 where T == UInt8 {
+        byte >= 0x41 && byte <= 0x5a ? byte | 0x20 : byte
+    }
+}

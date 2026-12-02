@@ -15,3 +15,33 @@ extension RustString {
         return Chars(Str(bytes: taken[...]))
     }
 }
+
+extension RustString {
+    /// `replace_range`: the text the range names, which must start and end where a `char` does,
+    /// replaced by `replaceWith`, room for what it adds reserved before it is spliced in.
+    public func replaceRange<Bounds: SliceBounds>(
+        _ range: Bounds, _ replaceWith: Str, at location: Location
+    ) {
+        let positions = range.positions(bytes.count, at: location)
+        guard str.isCharBoundary(Swift.UInt(positions.lowerBound)) else {
+            Panics.raise("start of range should be a character boundary", at: location)
+        }
+        guard str.isCharBoundary(Swift.UInt(positions.upperBound)) else {
+            Panics.raise("end of range should be a character boundary", at: location)
+        }
+        if replaceWith.bytes.count > positions.count {
+            reserve(Swift.UInt(replaceWith.bytes.count - positions.count))
+        }
+        bytes.replaceSubrange(positions, with: replaceWith.bytes)
+    }
+
+    /// `into_boxed_str`: the text, in a box of exactly its bytes.
+    public func intoBoxedStr() -> Box<Str> {
+        Box(str)
+    }
+
+    /// `<str>::into_string` of a boxed text: the box's buffer, which holds exactly the text.
+    public static func intoString(_ boxed: Box<Str>) -> RustString {
+        RustString(boxed.value)
+    }
+}

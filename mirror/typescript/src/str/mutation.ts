@@ -136,6 +136,24 @@ export function drainRange(
   return drain(value, start, end);
 }
 
+/** `String::replace_range`: the range checked by `slice::range`, each end asserted to be a char
+ * boundary, then the text it names replaced by `replaceWith`. */
+export function replaceRange(
+  value: string,
+  range: RangeBounds<Integer>,
+  replaceWith: string,
+  at?: Location,
+): string {
+  const [start, end] = checkedSliceRange(range, textLength(value), at);
+  if (!isCharBoundary(value, start)) {
+    panic("start of range should be a character boundary", LITERAL, "report", at);
+  }
+  if (!isCharBoundary(value, end)) {
+    panic("end of range should be a character boundary", LITERAL, "report", at);
+  }
+  return slice(value, 0, start) + replaceWith + slice(value, end, textLength(value));
+}
+
 export function drainIterRange(
   value: string,
   range: RangeBounds<Integer>,

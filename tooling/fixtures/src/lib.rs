@@ -155,6 +155,7 @@ pub mod standard_streams;
 pub mod std_runtime_traits;
 pub mod std_values_rest;
 pub mod string_extend;
+pub mod string_splices;
 pub mod strings;
 pub mod terminations;
 pub mod text_iterators;

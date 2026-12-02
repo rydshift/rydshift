@@ -57,3 +57,14 @@ export const DisplayEscapeAscii: Display<EscapeAscii> = {
 export const DebugEscapeAscii: Debug<EscapeAscii> = {
   fmt: (_escape, formatter) => finishNonExhaustiveDebugStruct(debugStruct(formatter, "EscapeAscii")),
 };
+
+/** The ASCII lowercase of `byte`. */
+const lowerAscii = (byte: number): number => (byte >= 0x41 && byte <= 0x5a ? byte | 0x20 : byte);
+
+/** `<[u8]>::eq_ignore_ascii_case`: as long as `other`, and equal to it byte by byte as each byte's
+ * ASCII lowercase. */
+export function eqIgnoreAsciiCase(bytes: Slice<number>, other: Slice<number>): boolean {
+  const left = arrayOf(bytes);
+  const right = arrayOf(other);
+  return left.length === right.length && left.every((byte, index) => lowerAscii(byte) === lowerAscii(right[index] ?? -1));
+}

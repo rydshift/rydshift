@@ -70,6 +70,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             | StringFunction::Pop
             | StringFunction::SplitOff
             | StringFunction::Drain
+            | StringFunction::ReplaceRange
             | StringFunction::TrimStartMatches
             | StringFunction::TrimEndMatches => Vec::new(),
             // Text is indexed by any `SliceIndex<str>`, whose impl generic code is handed.

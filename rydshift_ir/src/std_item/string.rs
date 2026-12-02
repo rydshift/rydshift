@@ -56,6 +56,7 @@ pub enum StringFunction {
     Pop,
     SplitOff,
     Drain,
+    ReplaceRange,
     TrimStartMatches,
     TrimEndMatches,
 }
@@ -122,6 +123,7 @@ impl StringFunction {
             "alloc::string::String::pop" => Self::Pop,
             "alloc::string::String::split_off" => Self::SplitOff,
             "alloc::string::String::drain" => Self::Drain,
+            "alloc::string::String::replace_range" => Self::ReplaceRange,
             _ => return None,
         })
     }

@@ -205,6 +205,7 @@ pub mod supertrait_views;
 pub mod sync_state;
 pub mod table_growth;
 pub mod temporaries;
+pub mod text_splices;
 pub mod text_steps;
 pub mod text_tour;
 pub mod thread_exit;
