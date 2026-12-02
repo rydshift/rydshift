@@ -1,7 +1,8 @@
 //! `num::Wrapping` and `num::Saturating`: every operator of each, by value and by reference, the
 //! compound assignments with a wrapper and with the integer on the right, the field read,
 //! written and borrowed, patterns, every format, comparisons, hashing, `Default`, sums and
-//! products, `Saturating`'s own methods and constants, and generic code handed one.
+//! products, `Saturating`'s own methods and constants, generic code handed one, and each made by
+//! its constructor named as a function.
 
 use std::collections::HashSet;
 use std::fmt::Display;
@@ -217,6 +218,15 @@ fn values() {
     println!("sums {wrapped} {saturated} products {product} {held}");
     let optional: Option<Wrapping<u8>> = [Some(Wrapping(255)), Some(Wrapping(2))].into_iter().sum();
     println!("optional {optional:?}");
+    let made: Vec<Wrapping<u8>> = [250_u8, 7].into_iter().map(Wrapping).collect();
+    let pinned: Vec<Saturating<i8>> = [120_i8, 9].into_iter().map(Saturating).collect();
+    println!(
+        "made {made:?} {} {pinned:?} {}",
+        made.iter().sum::<Wrapping<u8>>(),
+        pinned
+            .iter()
+            .fold(Saturating(0), |total, value| total + value)
+    );
 }
 
 pub fn main() {

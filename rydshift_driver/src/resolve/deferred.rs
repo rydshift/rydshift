@@ -187,8 +187,15 @@ impl Resolver<'_> {
                 if failed.contains_key(&unit.symbol) {
                     continue;
                 }
-                // What fails with what it uses says why that does too, down to the cause.
+                // What fails with what it uses says why that does too, down to the cause. An item
+                // declared inside the unit that is a unit of its own, as a function nested in a
+                // method is, fails it as any other does.
                 let cause = unit.uses.iter().find_map(|used| {
+                    if *used != unit.symbol
+                        && let Some(why) = failed.get(used)
+                    {
+                        return Some((self.described(*used), why.clone()));
+                    }
                     let own = free.get(used).copied().unwrap_or(*used);
                     if own != unit.symbol
                         && let Some(why) = failed.get(&own)

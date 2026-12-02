@@ -3,7 +3,7 @@
 use rustc_middle::thir::{ExprId, ExprKind};
 use rustc_middle::ty::{ConstKind, Ty, TyKind};
 use rustc_span::Span;
-use rydshift_ir::call::{Call, CallItem};
+use rydshift_ir::call::Call;
 use rydshift_ir::constructor::StdConstructor;
 use rydshift_ir::expression::{Expression, ExpressionKind, Literal, RepeatedValue, StdField};
 use rydshift_ir::std_item::StdType;
@@ -15,6 +15,26 @@ use rydshift_ir::types::{ArrayLength, ComputedLength};
 use super::super::body::BodyResolver;
 use super::super::paths::{is_transparent_wrapper, std_path};
 use super::helpers::{UpdateBase, adt_base};
+
+/// The standard structs a back end holds as something else, each with the call that makes one:
+/// a range open at an end, or a wrapper held as what it wraps.
+const MADE_BY_CALL: [(StdType, StdItem); 7] = [
+    (StdType::RangeFrom, StdItem::Range(RangeFunction::From)),
+    (StdType::RangeTo, StdItem::Range(RangeFunction::To)),
+    (StdType::RangeToInclusive, StdItem::Range(RangeFunction::ToInclusive)),
+    (StdType::Reverse, StdItem::Collection(CollectionFunction::ReverseNew)),
+    (StdType::Wrapping, StdItem::Collection(CollectionFunction::WrappingNew)),
+    (StdType::Saturating, StdItem::Collection(CollectionFunction::SaturatingNew)),
+    (StdType::AssertUnwindSafe, StdItem::Collection(CollectionFunction::AssertUnwindSafeNew)),
+];
+
+/// The call that makes `std_type`, where a back end holds it as something else.
+pub(in crate::resolve) fn made_by_call(std_type: StdType) -> Option<StdItem> {
+    MADE_BY_CALL
+        .iter()
+        .find(|(made, _)| *made == std_type)
+        .map(|(_, item)| *item)
+}
 
 /// Why a field of a value cannot be read.
 pub(in crate::resolve) enum FieldFailure {
@@ -218,46 +238,10 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                         end: Box::new(self.expr(end.expr)),
                     }
                 } else {
-                    if matches!(
-                        std_type,
-                        Some(
-                            StdType::RangeFrom
-                                | StdType::RangeTo
-                                | StdType::RangeToInclusive
-                                | StdType::Reverse
-                                | StdType::Wrapping
-                                | StdType::Saturating
-                                | StdType::AssertUnwindSafe
-                        )
-                    ) {
-                        let item = if std_type == Some(StdType::RangeFrom) {
-                            StdItem::Range(RangeFunction::From)
-                        } else if std_type == Some(StdType::RangeTo) {
-                            StdItem::Range(RangeFunction::To)
-                        } else if std_type == Some(StdType::RangeToInclusive) {
-                            StdItem::Range(RangeFunction::ToInclusive)
-                        } else if std_type == Some(StdType::Reverse) {
-                            StdItem::Collection(CollectionFunction::ReverseNew)
-                        } else if std_type == Some(StdType::Wrapping) {
-                            StdItem::Collection(CollectionFunction::WrappingNew)
-                        } else if std_type == Some(StdType::Saturating) {
-                            StdItem::Collection(CollectionFunction::SaturatingNew)
-                        } else {
-                            StdItem::Collection(CollectionFunction::AssertUnwindSafeNew)
-                        };
+                    if let Some(item) = std_type.and_then(made_by_call) {
                         return Expression {
                             kind: ExpressionKind::Call {
-                                call: Call {
-                                    item: CallItem::Std(item),
-                                    type_arguments: Vec::new(),
-                                    selected_self_ty: None,
-                                    const_arguments: Vec::new(),
-                                    proofs: Vec::new(),
-                                    layouts: None,
-                                    caller: None,
-                                    site: None,
-                                    provided: None,
-                                },
+                                call: Call::std(item),
                                 arguments: adt
                                     .fields
                                     .iter()

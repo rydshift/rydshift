@@ -1,13 +1,13 @@
 //! A crate's code reaches the items of the crates it depends on, of two crates one of which
 //! depends on the other: their functions, types, statics and trait impls, the generic code of
 //! one with the dictionaries of this crate's types and the layouts of what it sorts, and the
-//! destructors of their values, and a function of one named as that crate's generated code names
-//! an impl.
+//! destructors of their values, a function of one named as that crate's generated code names
+//! an impl, and their types' constructors handed as functions.
 
 use std::cmp::Ordering;
 use std::hint::black_box;
 
-use fixtures_dependency::{Named, base_greeting, describe_all, impl0, loud_pair};
+use fixtures_dependency::{Named, Reading, base_greeting, describe_all, impl0, loud_pair};
 use fixtures_dependency_base::shapes::Shape;
 use fixtures_dependency_base::{
     Counter, Describe, GREETING, Loud, checked_divide, largest, ranked,
@@ -77,6 +77,15 @@ pub fn main() {
     };
     println!("{:?}", ranked(shown(&[4, 1, 3, 1, 2])));
     println!("{:?}", ranked_marked(shown(&[2, 5, 1])));
+    let louds: Vec<Loud> = [4, 5].into_iter().map(Loud).collect();
+    println!("{} louds", louds.len());
+    drop(louds);
+    let readings: Vec<Reading> = [3_i16, -1]
+        .into_iter()
+        .map(Reading::Celsius)
+        .chain([Reading::Missing])
+        .collect();
+    println!("{readings:?}");
     println!("end");
 }
 

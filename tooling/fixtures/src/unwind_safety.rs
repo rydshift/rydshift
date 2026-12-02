@@ -1,4 +1,5 @@
-//! Unwind-safety markers and the wrapper that asserts a value is safe across a caught panic.
+//! Unwind-safety markers and the wrapper that asserts a value is safe across a caught panic,
+//! made by its constructor named as a function too.
 
 use std::future::{Future, ready};
 use std::ops::{Deref, DerefMut};
@@ -60,6 +61,9 @@ fn wrapper_values() {
     let mut text = AssertUnwindSafe(String::from("safe"));
     text.push_str(" wrapper");
     println!("deref {} {}", text.len(), text.0);
+
+    let asserted: Vec<AssertUnwindSafe<u8>> = [4_u8, 5].into_iter().map(AssertUnwindSafe).collect();
+    println!("asserted {asserted:?}");
 }
 
 fn wrapped_future() {

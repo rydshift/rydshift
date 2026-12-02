@@ -67,6 +67,13 @@ pub fn coroutine_pair_identity<T: 'static>() -> std::any::TypeId {
 #[derive(fixtures_dependency_derive::Describe)]
 pub struct Tagged;
 
+/// What a dependent hands its variants' constructors as functions.
+#[derive(Debug)]
+pub enum Reading {
+    Celsius(i16),
+    Missing,
+}
+
 /// A value of this crate behind the base's trait.
 pub fn boxed_named(name: &str) -> Box<dyn Describe> {
     Box::new(Named {

@@ -3,15 +3,15 @@
 //! goes through (`CallerLocation::Handed`). A function's value holds nothing, so each use of a
 //! local holding one is the function again, made for that use, and reified there if it is.
 
+use rustc_hir::def::DefKind;
 use rustc_hir::def_id::DefId;
 use rustc_middle::thir::{ExprId, ExprKind};
-use rustc_middle::ty::{GenericArgs, TraitRef as RustTraitRef, Ty, TyKind};
+use rustc_middle::ty::{AdtDef, GenericArgs, TraitRef as RustTraitRef, Ty, TyKind};
 use rustc_span::Span;
-use rydshift_ir::expression::{Expression, ExpressionKind};
+use rydshift_ir::expression::{Expression, ExpressionKind, Literal};
 use rydshift_ir::host::web::workers::WorkerEntry;
 
 use super::super::body::{BodyResolver, FnTrait};
-use super::super::paths::std_key;
 
 impl<'tcx> BodyResolver<'_, 'tcx> {
     /// The trait of the `Fn` family `trait_id` is, where it is one.
@@ -125,6 +125,24 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
         span: Span,
     ) -> ExpressionKind {
         match ty.kind() {
+            // A constructor of a type of the program's, or of a crate it links, builds its value.
+            // A linked crate names the type, never its constructor, so it is found by its type.
+            TyKind::FnDef(def_id, arguments)
+                if let Some(adt) = self.constructed_user_adt(*def_id) =>
+            {
+                // What stands for the value once its refusal is reported.
+                if self.resolver.reject_linked_fields(adt.did(), span) {
+                    return ExpressionKind::Literal(Literal::Unit);
+                }
+                let Some(symbol) = self.resolver.symbol_of(adt.did()) else {
+                    return self.unresolved(id, "a local constructor value").kind;
+                };
+                ExpressionKind::Constructor {
+                    symbol,
+                    variant: adt.variant_index_with_ctor_id(*def_id).as_usize(),
+                    destructor: self.destructor(adt.did(), arguments.skip_binder(), span),
+                }
+            }
             TyKind::FnDef(def_id, arguments) if self.resolver.is_user(*def_id) => {
                 match self.resolver.symbol_of(*def_id) {
                     // A method of a trait is the method of the impl its arguments select.
@@ -172,32 +190,13 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                         ))
                     }
                     Some(symbol) => ExpressionKind::Item(symbol),
-                    None => {
-                        let signature = self
-                            .resolver
-                            .tcx
-                            .fn_sig(*def_id)
-                            .instantiate_identity()
-                            .skip_binder();
-                        let TyKind::Adt(adt, _) = signature.output().kind() else {
-                            return self.unresolved(id, "a local function value").kind;
-                        };
-                        let Some(symbol) = self.resolver.symbol_of(adt.did()) else {
-                            return self.unresolved(id, "a local constructor value").kind;
-                        };
-                        ExpressionKind::Constructor {
-                            symbol,
-                            variant: adt.variant_index_with_ctor_id(*def_id).as_usize(),
-                            destructor: self.destructor(adt.did(), arguments.skip_binder(), span),
-                        }
-                    }
+                    None => self.unresolved(id, "a local function value").kind,
                 }
             }
             // A constructor of the standard library's builds its value; any other function
             // is a closure that calls it.
             TyKind::FnDef(def_id, arguments) if !self.resolver.is_user(*def_id) => {
-                let path = std_key(self.resolver.tcx, *def_id);
-                match self.constructor_function(&path, ty, span) {
+                match self.constructor_function(*def_id, ty, span) {
                     Some(constructor) => constructor,
                     None => self.function_value(id, *def_id, arguments.skip_binder()),
                 }
@@ -223,5 +222,23 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             }
             _ => self.unresolved(id, "this zero-sized value").kind,
         }
+    }
+
+    /// The type of the program's, or of a crate it links, that `function` constructs, where it
+    /// is a constructor of one.
+    fn constructed_user_adt(&self, function: DefId) -> Option<AdtDef<'tcx>> {
+        let tcx = self.resolver.tcx;
+        if !matches!(tcx.def_kind(function), DefKind::Ctor(..)) {
+            return None;
+        }
+        let output = tcx
+            .fn_sig(function)
+            .instantiate_identity()
+            .skip_binder()
+            .output();
+        let TyKind::Adt(adt, _) = output.kind() else {
+            return None;
+        };
+        self.resolver.is_user(adt.did()).then_some(*adt)
     }
 }

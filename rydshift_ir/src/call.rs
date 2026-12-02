@@ -40,6 +40,24 @@ pub struct Call {
     pub provided: Option<Box<ProvidedCall>>,
 }
 
+impl Call {
+    /// A call of `item` of the standard library that takes nothing but its arguments: no type
+    /// arguments, proofs, layouts or caller location.
+    pub fn std(item: crate::std_item::item::StdItem) -> Call {
+        Call {
+            item: CallItem::Std(item),
+            type_arguments: Vec::new(),
+            selected_self_ty: None,
+            const_arguments: Vec::new(),
+            proofs: Vec::new(),
+            layouts: None,
+            caller: None,
+            site: None,
+            provided: None,
+        }
+    }
+}
+
 /// What a call through a bound of a provided method of an iterator trait hands an impl's own of
 /// the method, as the trait declares it.
 #[derive(serde::Serialize, serde::Deserialize, Clone, Debug)]

@@ -1,10 +1,10 @@
 //! Covers: fixtures::unwind_safety, fixtures::atomics_one_thread, fixtures::sync_poisoning.
 //! What survives a panic and what one thread shares: `catch_unwind` of a closure that wrote
-//! before panicking, the unwind-safety markers and `AssertUnwindSafe` as a value, a future, a
-//! callable reached through `Deref` and `DerefMut` in generic code, a field read and written and
-//! a pattern; every atomic operation with its orderings, and the panics of an ordering an
-//! operation cannot take; locks poisoned by a guard dropped as a panic unwinds, as destructors
-//! running then see them, and the errors they give.
+//! before panicking, the unwind-safety markers and `AssertUnwindSafe` as a value, made by
+//! `map(AssertUnwindSafe)`, a future, a callable reached through `Deref` and `DerefMut` in generic
+//! code, a field read and written and a pattern; every atomic operation with its orderings, and
+//! the panics of an ordering an operation cannot take; locks poisoned by a guard dropped as a
+//! panic unwinds, as destructors running then see them, and the errors they give.
 
 use std::fmt;
 use std::future::{Future, ready};
@@ -83,6 +83,8 @@ fn unwind_safety() {
         text.len(),
         text.0
     );
+    let asserted: Vec<AssertUnwindSafe<u8>> = [4_u8, 5].into_iter().map(AssertUnwindSafe).collect();
+    println!("asserted {asserted:?}");
     let mut future = AssertUnwindSafe(ready(13_u8));
     let mut context = Context::from_waker(Waker::noop());
     println!("{:?}", Pin::new(&mut future).poll(&mut context));

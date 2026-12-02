@@ -10,7 +10,7 @@
 //! (derived, operators, conversions, iterators, trait objects), generic code handed this crate's
 //! dictionaries and the layouts of what it sorts, trait objects inside whole layouts, a type
 //! whose fields name a projection of its parameter, destructors, a tracked impl of a trait whose
-//! requirement takes no location; a supported operation reached through a dependency; a crate
+//! requirement takes no location, constructors handed as functions; a supported operation reached through a dependency; a crate
 //! from crates.io beside a later version of it; and two crates of one name and version from
 //! different sources.
 
@@ -23,9 +23,10 @@ use std::hint::black_box;
 use either::Either;
 use fixtures_dependency::shapes::Shape;
 use fixtures_dependency::{
-    BaseCounter, Named, Tagged, base_greeting, borrowed_callback_pair_identity, boxed_named,
-    callback_pair_identity, closure_pair_identity, coroutine_pair_identity, describe_all,
-    function_pair_identity, impl0, indirect_process_ids_agree, loud_pair, process_ids_agree,
+    BaseCounter, Named, Reading, Tagged, base_greeting, borrowed_callback_pair_identity,
+    boxed_named, callback_pair_identity, closure_pair_identity, coroutine_pair_identity,
+    describe_all, function_pair_identity, impl0, indirect_process_ids_agree, loud_pair,
+    process_ids_agree,
 };
 use fixtures_dependency_base::values::{Countdown, Point};
 use fixtures_dependency_base::{
@@ -158,6 +159,15 @@ fn crates() {
     };
     println!("{:?}", ranked(shown(&[4, 1, 3, 1, 2])));
     println!("{:?}", ranked_marked(shown(&[2, 5, 1])));
+    let louds: Vec<Loud> = [4, 5].into_iter().map(Loud).collect();
+    println!("{} louds", louds.len());
+    drop(louds);
+    let readings: Vec<Reading> = [3_i16, -1]
+        .into_iter()
+        .map(Reading::Celsius)
+        .chain([Reading::Missing])
+        .collect();
+    println!("{readings:?}");
 }
 
 fn forms() {

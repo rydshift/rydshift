@@ -1,6 +1,6 @@
 //! Which comparison method Rust calls, with which value on the left: `max` asks `other < self`,
 //! `clamp` asks `<=`, `<` and `>`, a slice's `starts_with` puts the prefix on the left, and a
-//! wrapper or a tuple hands on the `lt` of what it holds.
+//! wrapper or a tuple hands on the `lt` of what it holds, a `Reverse` made by `map(Reverse)` too.
 
 use std::cell::{Cell, RefCell};
 use std::cmp::{Ordering, Reverse};
@@ -135,6 +135,13 @@ pub fn main() {
         differ(&(Loud(1, 'a'), Loud(2, 'b')), &(Loud(1, 'c'), Loud(2, 'd')))
     );
     println!("{}", below(&Reverse(Loud(1, 'a')), &Reverse(Loud(2, 'b'))));
+    println!(
+        "{:?}",
+        [Loud(1, 'a'), Loud(3, 'b'), Loud(2, 'c')]
+            .into_iter()
+            .map(Reverse)
+            .max()
+    );
     println!("{}", below(&Rc::new(Loud(1, 'a')), &Rc::new(Loud(2, 'b'))));
     println!(
         "{}",

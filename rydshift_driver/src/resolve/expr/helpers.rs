@@ -1,20 +1,25 @@
 //! Expression analysis helpers.
 
+use rustc_hir::def::{CtorOf, DefKind};
+use rustc_hir::def_id::DefId;
 use rustc_middle::mir::BinOp;
 use rustc_middle::thir::{AdtExprBase, ArmId, ExprId, ExprKind, Thir};
 use rustc_middle::ty::{Ty, TyKind};
 use rustc_span::Span;
-use rydshift_ir::call::Proof;
+use rydshift_ir::call::{Call, Proof};
 use rydshift_ir::constructor::StdConstructor;
 use rydshift_ir::expression::{ClosureKind, Expression, ExpressionKind, Literal};
 use rydshift_ir::item::Param;
 use rydshift_ir::operator::BinaryOp;
 use rydshift_ir::operator::Overflow;
+use rydshift_ir::std_item::item::StdItem;
 use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::translation::Bounds;
 use rydshift_ir::types::Type;
 
 use super::super::body::BodyResolver;
+use super::super::paths::{std_key, std_path};
+use super::aggregate::made_by_call;
 
 pub(in crate::resolve) fn binary_op(op: BinOp) -> Option<BinaryOp> {
     Some(match op {
@@ -199,17 +204,37 @@ pub(super) fn residual_type<'tcx>(thir: &Thir<'tcx>, arms: &[ArmId]) -> Option<T
     arms.iter().find_map(|arm| find_call(thir, thir[*arm].body))
 }
 
+/// How a constructor of the standard library named as a function makes its value.
+enum Made {
+    Adt(StdConstructor),
+    Call(StdItem),
+}
+
 impl<'tcx> BodyResolver<'_, 'tcx> {
-    /// A constructor of a standard enum named as a function, `Some` in `map(Some)`: a closure
-    /// that takes the fields and constructs the value.
+    /// A constructor of the standard library named as a function, `Some` in `map(Some)` or
+    /// `Wrapping` in `map(Wrapping)`: a closure that takes the fields and constructs the value.
     pub(in crate::resolve) fn constructor_function(
         &mut self,
-        path: &str,
+        constructor: DefId,
         function: Ty<'tcx>,
         span: Span,
     ) -> Option<ExpressionKind> {
-        let (owner, variant) = path.rsplit_once("::")?;
-        let constructor = StdConstructor::parse(StdType::parse(owner)?, variant)?;
+        let tcx = self.resolver.tcx;
+        let DefKind::Ctor(of, _) = tcx.def_kind(constructor) else {
+            return None;
+        };
+        let made = match of {
+            CtorOf::Variant => {
+                let path = std_key(tcx, constructor);
+                let (owner, variant) = path.rsplit_once("::")?;
+                Made::Adt(StdConstructor::parse(StdType::parse(owner)?, variant)?)
+            }
+            // A struct's constructor is keyed as the struct, which is found by its own path.
+            CtorOf::Struct => Made::Call(made_by_call(StdType::parse(&std_path(
+                tcx,
+                tcx.parent(constructor),
+            ))?)?),
+        };
         let signature = self
             .resolver
             .tcx
@@ -237,9 +262,15 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             kind: ClosureKind::Function,
             params,
             body: Box::new(Expression {
-                kind: ExpressionKind::StdAdt {
-                    constructor,
-                    fields,
+                kind: match made {
+                    Made::Adt(constructor) => ExpressionKind::StdAdt {
+                        constructor,
+                        fields,
+                    },
+                    Made::Call(item) => ExpressionKind::Call {
+                        call: Call::std(item),
+                        arguments: fields,
+                    },
                 },
                 ty: output,
                 span: self.resolver.span(span),

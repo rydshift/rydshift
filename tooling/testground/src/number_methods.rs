@@ -1,7 +1,8 @@
 //! Covers: fixtures::wrapping_saturating, fixtures::std_numerics.
 //! `num::Wrapping` and `num::Saturating`: every operator by value and by reference, compound
-//! assignments, the field, patterns, formats, comparisons, hashing, sums and generic code; and
-//! the integer, float, byte and ordering methods of the standard library one by one.
+//! assignments, the field, patterns, formats, comparisons, hashing, sums, generic code and each
+//! made by its constructor named as a function; and the integer, float, byte and ordering
+//! methods of the standard library one by one.
 
 use std::collections::HashSet;
 use std::fmt::Display;
@@ -217,6 +218,15 @@ fn values() {
     println!("sums {wrapped} {saturated} products {product} {held}");
     let optional: Option<Wrapping<u8>> = [Some(Wrapping(255)), Some(Wrapping(2))].into_iter().sum();
     println!("optional {optional:?}");
+    let made: Vec<Wrapping<u8>> = [250_u8, 7].into_iter().map(Wrapping).collect();
+    let pinned: Vec<Saturating<i8>> = [120_i8, 9].into_iter().map(Saturating).collect();
+    println!(
+        "made {made:?} {} {pinned:?} {}",
+        made.iter().sum::<Wrapping<u8>>(),
+        pinned
+            .iter()
+            .fold(Saturating(0), |total, value| total + value)
+    );
 }
 
 pub fn main() {

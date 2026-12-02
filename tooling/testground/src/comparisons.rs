@@ -362,6 +362,13 @@ fn order() {
         differ(&(Loud(1, 'a'), Loud(2, 'b')), &(Loud(1, 'c'), Loud(2, 'd')))
     );
     println!("{}", below(&Reverse(Loud(1, 'a')), &Reverse(Loud(2, 'b'))));
+    println!(
+        "{:?}",
+        [Loud(1, 'a'), Loud(3, 'b'), Loud(2, 'c')]
+            .into_iter()
+            .map(Reverse)
+            .max()
+    );
     println!("{}", below(&Rc::new(Loud(1, 'a')), &Rc::new(Loud(2, 'b'))));
     println!(
         "{}",
