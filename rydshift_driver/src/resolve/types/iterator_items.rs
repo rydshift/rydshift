@@ -37,7 +37,7 @@ impl<'tcx> Resolver<'tcx> {
                 .collect();
             // A value of it is made only where its impl of `Iterator` holds, as a `Filter` only
             // of a function that takes what its source gives: that impl's own bounds hold.
-            clauses.extend(iterator_impl_bounds(tcx, iterator, ty, args));
+            clauses.extend(assumed_bounds(tcx, iterator, ty, args).unwrap_or_default());
             // Selection meets the impl's bounds normalized, as `I::Item` is what `I` gives.
             let param_env = normalize_param_env_or_error(
                 tcx,
@@ -54,14 +54,87 @@ impl<'tcx> Resolver<'tcx> {
     }
 }
 
+/// What holds wherever a value of `ty` is an iterator: the bounds of its impl of `Iterator`, where
+/// one names a type within `ty` an iterator, as `Chain<Difference<T, S>, Difference<T, S>>`
+/// names `Difference<T, S>`, the bounds under which that type is one in its place, so what it
+/// yields is its impl's. A bound that only restates itself, as `B: Iterator<Item = A::Item>` does
+/// where `A` and `B` are one type, is left out: assumed, it would be normalized by itself. `None`
+/// when no impl of `Iterator` has `ty`'s type as its self type.
+fn assumed_bounds<'tcx>(
+    tcx: TyCtxt<'tcx>,
+    iterator: DefId,
+    ty: Ty<'tcx>,
+    args: GenericArgsRef<'tcx>,
+) -> Option<Vec<ty::Clause<'tcx>>> {
+    let bounds = iterator_impl_bounds(tcx, iterator, ty, args)?;
+    let mut expanded: Vec<(Ty<'tcx>, Vec<ty::Clause<'tcx>>)> = Vec::new();
+    for bound in &bounds {
+        let Some(ty::ClauseKind::Trait(predicate)) = bound.kind().no_bound_vars() else {
+            continue;
+        };
+        let held = predicate.self_ty();
+        // Only a type within `ty` is opened, so each step is smaller and the search ends.
+        if predicate.def_id() != iterator
+            || held == ty
+            || !ty.walk().any(|part| part.as_type() == Some(held))
+            || expanded.iter().any(|(known, _)| *known == held)
+        {
+            continue;
+        }
+        let TyKind::Adt(_, held_args) = held.kind() else {
+            continue;
+        };
+        if let Some(under) = assumed_bounds(tcx, iterator, held, held_args) {
+            expanded.push((held, under));
+        }
+    }
+    let opened = |clause: &ty::Clause<'tcx>| {
+        clause
+            .kind()
+            .no_bound_vars()
+            .is_some_and(|kind| match kind {
+                ty::ClauseKind::Trait(predicate) => expanded
+                    .iter()
+                    .any(|(held, _)| *held == predicate.self_ty()),
+                ty::ClauseKind::Projection(projection) => expanded
+                    .iter()
+                    .any(|(held, _)| *held == projection.self_ty()),
+                _ => false,
+            })
+    };
+    let mut assumed: Vec<ty::Clause<'tcx>> = bounds
+        .iter()
+        .copied()
+        .filter(|clause| !opened(clause) && !restates_itself(tcx, *clause))
+        .collect();
+    assumed.extend(expanded.into_iter().flat_map(|(_, under)| under));
+    Some(assumed)
+}
+
+/// Whether `clause` is a projection whose value names the projection itself.
+fn restates_itself<'tcx>(tcx: TyCtxt<'tcx>, clause: ty::Clause<'tcx>) -> bool {
+    let Some(ty::ClauseKind::Projection(projection)) = clause.kind().no_bound_vars() else {
+        return false;
+    };
+    let Some(value) = projection.term.as_type() else {
+        return false;
+    };
+    let named = [IsRigid::No, IsRigid::Yes]
+        .map(|rigid| projection.projection_term.to_term(tcx, rigid).as_type());
+    value.walk().any(|part| {
+        part.as_type()
+            .is_some_and(|part| named.contains(&Some(part)))
+    })
+}
+
 /// The bounds of the impl of `Iterator` whose self type is `ty`'s type at its own parameters, as
-/// `ty`'s arguments put them: what holds wherever a value of `ty` is an iterator.
+/// `ty`'s arguments put them. `None` when there is no such impl.
 fn iterator_impl_bounds<'tcx>(
     tcx: TyCtxt<'tcx>,
     iterator: DefId,
     ty: Ty<'tcx>,
     args: GenericArgsRef<'tcx>,
-) -> Vec<ty::Clause<'tcx>> {
+) -> Option<Vec<ty::Clause<'tcx>>> {
     tcx.non_blanket_impls_for_ty(iterator, ty)
         .find_map(|implementation| {
             let TyKind::Adt(_, declared) = tcx
@@ -102,5 +175,4 @@ fn iterator_impl_bounds<'tcx>(
                     .collect(),
             )
         })
-        .unwrap_or_default()
 }

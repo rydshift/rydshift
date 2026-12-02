@@ -18,7 +18,7 @@ use super::ProofCx;
 use crate::resolve::Resolver;
 use crate::resolve::items::{associated_type_id, generic_over_values};
 use crate::resolve::layouts::DemandKind;
-use crate::resolve::paths::std_key;
+use crate::resolve::paths::{std_key, std_path};
 use crate::resolve::selection::type_key;
 
 impl<'tcx> ProofCx<'_, 'tcx> {
@@ -386,12 +386,14 @@ pub(in crate::resolve) fn trait_bound_proofs(
     let span = tcx.def_span(impl_id);
     let cx = ProofCx::new(resolver, impl_id.to_def_id());
     // Every bound on `Self` a record is handed for is proved, but the trait itself, which the
-    // impl is.
+    // impl is. `MetaSized`, which a parameter that may be unsized is bounded by, holds of every
+    // type and has no record.
     resolver
         .declared_trait_refs(trait_ref.def_id, trait_ref.args, span)
         .into_iter()
         .map(|(bound, dictionary)| {
             (dictionary
+                && StdTrait::parse(&std_path(tcx, bound.def_id)) != Some(StdTrait::MetaSized)
                 && (type_key(tcx, bound.self_ty()) != type_key(tcx, trait_ref.self_ty())
                     || (cx.runtime_trait(bound.def_id) && bound.def_id != trait_ref.def_id)))
                 .then(|| cx.selected_proof(bound, span))

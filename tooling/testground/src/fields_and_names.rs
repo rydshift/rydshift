@@ -134,6 +134,94 @@ fn chain_items<I: Iterator>(chain: &Chain<I>) -> Vec<&I::Item> {
     items
 }
 
+/// What one slice holds that another does not: an iterator only of items it can compare.
+struct Difference<'a, T> {
+    items: std::slice::Iter<'a, T>,
+    other: &'a [T],
+}
+
+impl<'a, T: PartialEq> Iterator for Difference<'a, T> {
+    type Item = &'a T;
+
+    fn next(&mut self) -> Option<&'a T> {
+        let other = self.other;
+        self.items.find(|item| !other.contains(item))
+    }
+}
+
+/// What one of two slices holds that the other does not, as hashbrown's `SymmetricDifference`:
+/// a chain of two differences, held where nothing bounds `T`.
+struct SymmetricDifference<'a, T> {
+    iter: std::iter::Chain<Difference<'a, T>, Difference<'a, T>>,
+}
+
+fn symmetric_difference<'a, T: PartialEq>(
+    left: &'a [T],
+    right: &'a [T],
+) -> SymmetricDifference<'a, T> {
+    let ahead = Difference {
+        items: left.iter(),
+        other: right,
+    };
+    let behind = Difference {
+        items: right.iter(),
+        other: left,
+    };
+    SymmetricDifference {
+        iter: ahead.chain(behind),
+    }
+}
+
+impl<'a, T: PartialEq> Iterator for SymmetricDifference<'a, T> {
+    type Item = &'a T;
+
+    fn next(&mut self) -> Option<&'a T> {
+        self.iter.next()
+    }
+}
+
+/// A time zone's offset from UTC, which every offset can be cloned as.
+trait Offset: Sized + Clone + Debug {
+    fn seconds(&self) -> i32;
+}
+
+/// A time zone whose offset is a type of its own, as chrono's `TimeZone` is.
+trait TimeZone: Sized + Clone {
+    type Offset: Offset;
+    fn offset(&self) -> Self::Offset;
+}
+
+#[derive(Clone, Copy, Debug)]
+struct FixedOffset(i32);
+
+impl Offset for FixedOffset {
+    fn seconds(&self) -> i32 {
+        self.0
+    }
+}
+
+impl TimeZone for FixedOffset {
+    type Offset = FixedOffset;
+
+    fn offset(&self) -> FixedOffset {
+        *self
+    }
+}
+
+/// A time with its zone's offset, cloned by a derive that bounds the offset by `Clone`, which
+/// `TimeZone::Offset`'s own bound proves as well.
+#[derive(Clone)]
+struct DateTime<Tz: TimeZone> {
+    at: i64,
+    offset: Tz::Offset,
+}
+
+/// The local time of `time`, cloned in generic code.
+fn local<Tz: TimeZone>(time: &DateTime<Tz>) -> (i64, DateTime<Tz>) {
+    let copy = time.clone();
+    (copy.at + i64::from(copy.offset.seconds()), copy)
+}
+
 /// The first two of `words`, the last a `Remembering` made in generic code kept, and how many
 /// it took.
 fn remembered<I: Iterator<Item = T>, T: Clone + Debug>(words: I) -> (Vec<T>, Option<T>, usize) {
@@ -168,6 +256,19 @@ fn projected() {
     if let Some(chain) = chained("abc".chars()) {
         println!("{:?}", chain_items(&chain));
     }
+    println!(
+        "{:?}",
+        symmetric_difference(&[1, 2, 3, 4], &[3, 4, 5]).collect::<Vec<_>>()
+    );
+    let words = symmetric_difference(&["a", "b"], &["b", "c"]);
+    println!("{:?}", words.map(|word| word.len()).sum::<usize>());
+    let zone = FixedOffset(3600);
+    let time: DateTime<FixedOffset> = DateTime {
+        at: 10,
+        offset: zone.offset(),
+    };
+    let (at, copy) = local(&time);
+    println!("{at} {} {:?} {}", copy.at, copy.offset, time.clone().at);
 }
 
 mod helpers {

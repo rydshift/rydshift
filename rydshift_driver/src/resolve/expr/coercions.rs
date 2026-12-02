@@ -117,20 +117,32 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                 }
                 // Any other struct whose last field is unsized, the crate's or the standard
                 // library's, is unsized through the one type argument its source differs in,
-                // which that field holds, as rustc unsizes it.
+                // which that field holds, as rustc unsizes it. Where the two differ only in the
+                // lifetime a trait object is bounded by, which is erased here, it is the one
+                // argument that holds the trait object.
                 (TyKind::Adt(source_adt, source_args), TyKind::Adt(target_adt, target_args))
                     if source_adt.did() == target_adt.did() && source_adt.is_struct() =>
                 {
-                    let mut differing = source_args
-                        .types()
-                        .zip(target_args.types())
-                        .filter(|(inner_source, inner_target)| inner_source != inner_target);
-                    let (Some((inner_source, inner_target)), None) =
-                        (differing.next(), differing.next())
-                    else {
+                    let pairs: Vec<(Ty<'tcx>, Ty<'tcx>)> =
+                        source_args.types().zip(target_args.types()).collect();
+                    let differing = |(inner_source, inner_target): &(Ty<'tcx>, Ty<'tcx>)| {
+                        inner_source != inner_target
+                    };
+                    let objects = |(_, inner_target): &(Ty<'tcx>, Ty<'tcx>)| {
+                        inner_target
+                            .walk()
+                            .filter_map(|part| part.as_type())
+                            .any(|part| matches!(part.kind(), TyKind::Dynamic(..)))
+                    };
+                    let chosen: Vec<&(Ty<'tcx>, Ty<'tcx>)> = if pairs.iter().any(differing) {
+                        pairs.iter().filter(|pair| differing(pair)).collect()
+                    } else {
+                        pairs.iter().filter(|pair| objects(pair)).collect()
+                    };
+                    let [(inner_source, inner_target)] = chosen.as_slice() else {
                         return Err(target);
                     };
-                    (source, target) = (inner_source, inner_target);
+                    (source, target) = (*inner_source, *inner_target);
                 }
                 _ => return Err(target),
             }

@@ -6,7 +6,7 @@ use rustc_infer::infer::TyCtxtInferExt;
 use rustc_infer::traits::{Obligation, ObligationCause};
 use rustc_middle::traits::{BuiltinImplSource, ImplSource};
 use rustc_middle::ty::{
-    self, GenericArgsRef, TraitRef, Ty, TyCtxt, TyKind, TypeFoldable, TypeFolder,
+    self, GenericArgsRef, ParamEnv, TraitRef, Ty, TyCtxt, TyKind, TypeFoldable, TypeFolder,
     TypeSuperFoldable, TypeVisitableExt, TypingEnv,
 };
 use rustc_span::{Symbol, kw, sym};
@@ -39,7 +39,14 @@ pub(super) fn select_impl<'tcx>(
     let trait_ref = revealed_obligation(tcx, trait_ref);
     let obligation = Obligation::new(tcx, ObligationCause::dummy(), param_env, trait_ref);
     let mut selection = SelectionContext::new(&infcx);
-    let source = selection.select(&obligation).ok().flatten()?;
+    let source = match selection.select(&obligation) {
+        Ok(Some(source)) => source,
+        // A where clause that states the bound proves it, which selection leaves ambiguous
+        // where an associated type's bound proves it too, as a derive's `T::Assoc: Clone` beside
+        // `type Assoc: Bound` whose supertrait is `Clone`.
+        Ok(None) if declares(tcx, param_env, trait_ref) => return Some(SelectedImpl::Enclosing),
+        Ok(None) | Err(_) => return None,
+    };
     Some(match source {
         ImplSource::UserDefined(data) => {
             // The old solver leaves the impl's regions as variables, which are erased below.
@@ -66,6 +73,20 @@ pub(super) fn select_impl<'tcx>(
                     .collect(),
             },
         },
+    })
+}
+
+/// Whether `param_env` declares `trait_ref` as a bound of its own.
+fn declares<'tcx>(tcx: TyCtxt<'tcx>, param_env: ParamEnv<'tcx>, trait_ref: TraitRef<'tcx>) -> bool {
+    let wanted = tcx.erase_and_anonymize_regions(trait_ref);
+    param_env.caller_bounds().any(|clause| {
+        clause
+            .as_trait_clause()
+            .and_then(|bound| bound.no_bound_vars())
+            .is_some_and(|bound| {
+                bound.polarity == ty::ClausePolarity::Positive
+                    && tcx.erase_and_anonymize_regions(bound.trait_ref) == wanted
+            })
     })
 }
 
