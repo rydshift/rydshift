@@ -10,15 +10,17 @@ use std::process::ExitCode;
 
 const USAGE: &str = "usage:
   cargo rydshift build [--manifest-path <Cargo.toml>] [-p <package>] [--target-dir <dir>]
-                       [--backend <name>] [--islands] --out <dir>
+                       [--backend <name>] [--islands] [--out <dir>]
   cargo rydshift compile --backend <name> [--bin] [--islands] <file.rs> --out <dir>
   cargo rydshift package [--manifest-path <Cargo.toml>] [-p <package>] [--target-dir <dir>]
                          [--backend <name>] [--islands] --name <name> [--specifier <specifier>]
-                         --out <dir>
+                         [--out <dir>]
   cargo rydshift island-toolchain --backend <name> --out <file.json>
   cargo rydshift install <crate> [--version <version> | --path <dir>]
 
-  `build`, `compile`, `package` and `island-toolchain` run the driver; `rydshift-driver`
+  `build` and `package` write under the target directory, in rydshift/<backend> and
+  rydshift/package/<backend>, without --out. `build`, `compile`, `package` and
+  `island-toolchain` run the driver; `rydshift-driver`
   without arguments says what each does. `install` builds a back end's plugin with the driver's toolchain and lists
   it under RYDSHIFT_HOME, refusing one built against another rydshift_ir.";
 

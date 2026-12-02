@@ -185,7 +185,7 @@ the first time a build needs them. Generated TypeScript imports the runtime from
 `rydshift` crate, with a feature per platform.
 
 ```bash
-cargo rydshift build --backend typescript --out out/
+cargo rydshift build --backend typescript     # writes target/rydshift/typescript/
 ```
 
 ## Requirements
@@ -221,7 +221,8 @@ pixi run rydshift build --backend typescript --manifest-path path/to/Cargo.toml 
 pixi run rydshift build --backend swift -p my_crate --out out/      # one package of a workspace
 ```
 
-For TypeScript a library's root module is `out/index.ts`, its module `a::b` is
+Without `--out` a build writes to `rydshift/<backend>/` in the package's target directory,
+emptied first, and says where it wrote. For TypeScript a library's root module is `out/index.ts`, its module `a::b` is
 `out/a/b.ts`, and a binary's root module is `out/bin/<name>.ts`, which runs `main`
 when executed (`deno run -A out/bin/my_tool.ts`). For Swift a library's root module
 is `out/lib.swift`, its module `a::b` is `out/a.b.swift` (a Swift module rejects two
@@ -243,6 +244,8 @@ Package a library for the registry, as a JSR package or a SwiftPM package:
 ```bash
 pixi run rydshift package --backend typescript --manifest-path path/to/Cargo.toml --name @scope/name --out out/
 ```
+
+Without `--out` a package is written to `rydshift/package/<backend>/` in the target directory.
 
 What a build reads from `rydshift.toml`, the translation decisions it can set, how
 crates link and how dependencies and the registry work is

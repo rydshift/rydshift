@@ -21,18 +21,18 @@ use rydshift_ir::plugin::Islands;
 
 pub const USAGE: &str = "usage:
   rydshift-driver build [--manifest-path <Cargo.toml>] [-p <package>] [--target-dir <dir>]
-                        [--backend <name>] [--islands] --out <dir>
+                        [--backend <name>] [--islands] [--out <dir>]
       Compile a package's library and binaries with a back end, the one named or the one
-      rydshift.toml names. What they reach of each dependency is generated with them, unless
+      rydshift.toml names, into <dir>, by default <target dir>/rydshift/<backend>. What they reach of each dependency is generated with them, unless
       the registry has a published translation of it. Settings come from rydshift.toml beside
       the package manifest or at the workspace root.
   rydshift-driver compile --backend <name> [--bin] [--islands] <file.rs> --out <dir>
       Compile a single file as a library crate, or as a binary with --bin.
   rydshift-driver package [--manifest-path <Cargo.toml>] [-p <package>] [--target-dir <dir>]
                           [--backend <name>] [--islands] --name <name> [--specifier <specifier>]
-                          --out <dir>
-      Compile a package's library, every item of it that can be translated, into a package to
-      publish to the output language's registry as <name>, with what describes it there and the
+                          [--out <dir>]
+      Compile a package's library, every item of it that can be translated, into a package in
+      <dir>, by default <target dir>/rydshift/package/<backend>, to publish to the output language's registry as <name>, with what describes it there and the
       entry to add to rydshift's registry. Code imports it by <specifier>, or by what the back
       end says. Every dependency it uses must be published first.
 
@@ -80,7 +80,8 @@ pub enum Command {
         target_dir: Option<PathBuf>,
         back_end: Option<String>,
         islands: Islands,
-        out: PathBuf,
+        /// Where it writes, or `<target dir>/rydshift/<back end>`.
+        out: Option<PathBuf>,
     },
     Compile {
         file: PathBuf,
@@ -95,7 +96,8 @@ pub enum Command {
         target_dir: Option<PathBuf>,
         back_end: Option<String>,
         islands: Islands,
-        out: PathBuf,
+        /// Where it writes, or `<target dir>/rydshift/package/<back end>`.
+        out: Option<PathBuf>,
         name: String,
         specifier: Option<String>,
     },
@@ -150,7 +152,8 @@ impl Command {
                 }
             }
         }
-        let out = out.ok_or("--out is required")?;
+        // A single file has no target directory to write under.
+        let required = |out: Option<PathBuf>| out.ok_or("--out is required");
         match subcommand.as_str() {
             "build" => Ok(Command::Build {
                 manifest_path,
@@ -165,7 +168,7 @@ impl Command {
                 kind,
                 back_end: back_end.ok_or("--backend is required")?,
                 islands,
-                out,
+                out: required(out)?,
             }),
             "package" => Ok(Command::Package {
                 manifest_path,
@@ -179,7 +182,7 @@ impl Command {
             }),
             "island-toolchain" => Ok(Command::IslandToolchain {
                 back_end: back_end.ok_or("--backend is required")?,
-                out,
+                out: required(out)?,
             }),
             other => Err(format!("unknown command `{other}`")),
         }
@@ -204,7 +207,7 @@ impl Command {
                     back_end: back_end.as_deref(),
                     islands,
                 },
-                &out,
+                out.as_deref(),
                 &build::Purpose::Generate,
             )),
             Command::Compile {
@@ -233,7 +236,7 @@ impl Command {
                     back_end: back_end.as_deref(),
                     islands,
                 },
-                &out,
+                out.as_deref(),
                 &build::Purpose::Package { name, specifier },
             )),
             Command::IslandToolchain { back_end, out } => {

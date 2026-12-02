@@ -106,6 +106,15 @@ pub(super) enum Purpose {
 }
 
 impl Purpose {
+    /// Where a build for it writes when the command names nowhere: its own directory under
+    /// rydshift's, `target_dir`, for the back end `back_end`.
+    fn default_out(&self, target_dir: &Path, back_end: &str) -> PathBuf {
+        match self {
+            Purpose::Generate => target_dir.join(back_end),
+            Purpose::Package { .. } => target_dir.join("package").join(back_end),
+        }
+    }
+
     /// What the analysis is for, as the stamp of a build tells it: a library packaged is analysed
     /// whole and laid out as the package, which a later build must not link as its dependency.
     fn setting(&self) -> String {
@@ -137,7 +146,7 @@ pub(super) struct Generation<'generation> {
 pub(super) fn build(
     selection: &Selection<'_>,
     generation: &Generation<'_>,
-    out: &Path,
+    out: Option<&Path>,
     purpose: &Purpose,
 ) -> Result<ExitCode, String> {
     let manifest_path = selection.manifest_path;
@@ -217,8 +226,6 @@ pub(super) fn build(
     }
     let translation_json = serde_json::to_string(&translation)
         .map_err(|error| format!("cannot pass on what `[translation]` decides: {error}"))?;
-    let out = std::path::absolute(out)
-        .map_err(|error| format!("cannot resolve {}: {error}", out.display()))?;
     // A target directory of its own, so rydshift's rustc never shares artifacts with plain
     // builds. The crates are analysed for the host, named as a target: a crate built for it is
     // translated, and a build script, a proc macro and what only they use are not.
@@ -228,6 +235,21 @@ pub(super) fn build(
         None => metadata.target_directory.clone(),
     };
     let target_dir = workspace_target.join("rydshift");
+    let out = match out {
+        Some(out) => std::path::absolute(out)
+            .map_err(|error| format!("cannot resolve {}: {error}", out.display()))?,
+        // The default is rydshift's own, so what an earlier build wrote there is no module of
+        // this one.
+        None => {
+            let out = purpose.default_out(&target_dir, name);
+            match std::fs::remove_dir_all(&out) {
+                Ok(()) => {}
+                Err(error) if error.kind() == std::io::ErrorKind::NotFound => {}
+                Err(error) => return Err(format!("cannot empty {}: {error}", out.display())),
+            }
+            out
+        }
+    };
     let host = rustc_session::config::host_tuple();
     let manifests = target_dir.join("islands");
     let links = target_dir.join("links");
@@ -408,6 +430,7 @@ pub(super) fn build(
         dependencies: &dependency_packages,
     };
     island::program::build_islands(&cargo, &manifests, &out, &dependency_islands)?;
+    eprintln!("rydshift: wrote {}", out.display());
     Ok(ExitCode::SUCCESS)
 }
 
@@ -422,7 +445,30 @@ fn program_string_capacity(reaches: &[Reach]) -> StringCapacity {
 
 #[cfg(test)]
 mod tests {
+    use std::path::Path;
+
     use super::Purpose;
+
+    #[test]
+    fn a_build_and_a_package_write_apart_under_rydshifts_target_directory() {
+        let target = Path::new("/work/target/rydshift");
+        let package = Purpose::Package {
+            name: "@scope/base".to_owned(),
+            specifier: None,
+        };
+        assert_eq!(
+            Purpose::Generate.default_out(target, "typescript"),
+            target.join("typescript")
+        );
+        assert_eq!(
+            package.default_out(target, "typescript"),
+            target.join("package/typescript")
+        );
+        assert_ne!(
+            Purpose::Generate.default_out(target, "swift"),
+            Purpose::Generate.default_out(target, "typescript")
+        );
+    }
 
     #[test]
     fn a_package_is_analysed_apart_from_a_build_and_from_another_package() {

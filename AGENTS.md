@@ -60,12 +60,14 @@ runtime is a SwiftPM package tested with Swift Testing, on the Swift `.swift-ver
 
 ```bash
 pixi run build
-pixi run rydshift build --manifest-path <Cargo.toml> [-p <package>] [--target-dir <dir>] [--backend <name>] [--islands] --out <dir>
+pixi run rydshift build --manifest-path <Cargo.toml> [-p <package>] [--target-dir <dir>] [--backend <name>] [--islands] [--out <dir>]
 pixi run rydshift compile --backend <name> [--bin] [--islands] <file.rs> --out <dir>
-pixi run rydshift package --manifest-path <Cargo.toml> [-p <package>] [--backend <name>] --name <@scope/name> [--specifier <specifier>] --out <dir>
+pixi run rydshift package --manifest-path <Cargo.toml> [-p <package>] [--backend <name>] --name <@scope/name> [--specifier <specifier>] [--out <dir>]
 ```
 
-A build reads `rydshift.toml` beside the package manifest, then at the workspace root: the back
+Without `--out`, a build writes to `<target dir>/rydshift/<back end>/` and a package to
+`<target dir>/rydshift/package/<back end>/`, each emptied first; `compile` takes a file and has no
+target directory, so it needs `--out`. A build reads `rydshift.toml` beside the package manifest, then at the workspace root: the back
 end (which has no default), islands, features, `[island]` and `[translation]`. What each key
 does, the translation decisions, how islands are built, how crates link, and how dependencies
 and the registry work is `docs/building.md`. `rust-toolchain.toml` pins the nightly with
