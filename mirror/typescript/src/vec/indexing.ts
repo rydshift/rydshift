@@ -270,6 +270,11 @@ export function splitAtMut<T>(
   ];
 }
 
+/** `slice::from_ref`: the one value a shared borrow reaches, as a slice of it. */
+export function fromRef<T>(value: T): T[] {
+  return [value];
+}
+
 export function splitFirst<T>(values: Slice<T>): Option<[T, T[]]> {
   if (length(values) === 0) return null;
   return some([checked(values, 0), arrayOf(values).slice(1)]);

@@ -60,6 +60,28 @@ extension Char {
         Swift.UInt(UTF8.width(character))
     }
 
+    /// `encode_utf8`: the character's bytes written at the start of `dst`, and the `&mut str` of
+    /// them, which reads them where they are and writes through to them.
+    public static func encodeUtf8(_ character: Unicode.Scalar, _ dst: MutSlice<UInt8>) throws(Panic)
+        -> MutRef<Str>
+    {
+        let encoded = Array(Swift.String(Swift.Character(character)).utf8)
+        guard dst.count >= encoded.count else {
+            let hex = Swift.String(character.value, radix: 16, uppercase: true)
+            let code = Swift.String(repeating: "0", count: max(0, 4 - hex.count)) + hex
+            try Panics.raise(
+                "encode_utf8: need \(encoded.count) bytes to encode U+\(code) but buffer has just \(dst.count)",
+                at: StdLocations.current.text.charEncodeUtf8)
+        }
+        for (position, byte) in encoded.enumerated() { dst[position] = byte }
+        let width = encoded.count
+        return MutRef(
+            get: { Str(bytes: ArraySlice(Array(dst.shared.prefix(width)))) },
+            set: { (written: Str) in
+                for (position, byte) in written.bytes.enumerated() { dst[position] = byte }
+            })
+    }
+
     /// `to_digit`, as Rust computes it: an ASCII letter folded to a capital and counted from
     /// `A`, anything else from `0`, a value past the radix being no digit.
     public static func toDigit(_ character: Unicode.Scalar, _ radix: UInt32) throws(Panic) -> UInt32? {

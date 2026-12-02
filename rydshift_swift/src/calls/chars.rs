@@ -33,11 +33,14 @@ impl<'ir> Lowering<'ir, '_> {
             CharFunction::ToDigit => "toDigit",
             CharFunction::FromDigit => "fromDigit",
             CharFunction::LenUtf8 => "lenUtf8",
+            CharFunction::EncodeUtf8 => "encodeUtf8",
         };
         let called = Runtime::Char.value().member(name).call(values);
-        // A radix out of range panics.
+        // A radix out of range panics, and so does a buffer too short for the encoding.
         Some(match function {
-            CharFunction::ToDigit | CharFunction::FromDigit => called.tried(),
+            CharFunction::ToDigit | CharFunction::FromDigit | CharFunction::EncodeUtf8 => {
+                called.tried()
+            }
             CharFunction::IsAlphabetic
             | CharFunction::IsNumeric
             | CharFunction::IsAlphanumeric

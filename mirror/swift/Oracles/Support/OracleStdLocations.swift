@@ -565,7 +565,8 @@ public func oracleStdLocationsTable() -> StdLocations {
             osStrSplitAtBoundary: oraclePanicLocation,
             osStrSliceRange: oraclePanicLocation,
             osStrSliceStart: oraclePanicLocation,
-            osStrSliceEnd: oraclePanicLocation),
+            osStrSliceEnd: oraclePanicLocation,
+            charEncodeUtf8: oraclePanicLocation),
         library: LibraryLocations(
             integerPowI8Overflow: oraclePanicLocation,
             integerPowI16Overflow: oraclePanicLocation,

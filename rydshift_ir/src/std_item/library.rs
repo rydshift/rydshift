@@ -141,6 +141,7 @@ parsed_items! {
         StrEncodeUtf16 = "core::str::str::encode_utf16",
         SliceEscapeAscii = "core::slice::slice::escape_ascii",
         SliceEqIgnoreAsciiCase = "core::slice::slice::eq_ignore_ascii_case",
+        CharsAsStr = "core::str::iter::Chars::as_str",
         SliceUtf8Chunks = "core::slice::slice::utf8_chunks",
         Utf8ChunkValid = "core::str::lossy::Utf8Chunk::valid",
         Utf8ChunkInvalid = "core::str::lossy::Utf8Chunk::invalid",
@@ -205,6 +206,7 @@ parsed_items! {
         /// length is not a multiple.
         SliceChunksMut = "core::slice::slice::chunks_mut",
         SliceSplitFirst = "core::slice::slice::split_first",
+        SliceFromRef = "core::slice::raw::from_ref",
         SliceSplitLast = "core::slice::slice::split_last",
         ArrayMap = "core::array::array::map",
         ArrayFromFn = "core::array::from_fn",

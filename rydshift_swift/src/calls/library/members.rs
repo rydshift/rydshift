@@ -46,6 +46,12 @@ pub(super) fn library_member(function: LibraryFunction) -> LibraryMember {
             Called::Made(Runtime::Slices, "eqIgnoreAsciiCase"),
             Panics::Never,
         ),
+        LibraryFunction::CharsAsStr => {
+            LibraryMember::Called(Called::Method("asStr"), Panics::Never)
+        }
+        LibraryFunction::SliceFromRef => {
+            LibraryMember::Called(Called::Made(Runtime::Slices, "fromRef"), Panics::Never)
+        }
         LibraryFunction::SliceUtf8Chunks => LibraryMember::Special(Special::SliceUtf8Chunks),
         LibraryFunction::RcTryUnwrap | LibraryFunction::ArcTryUnwrap => {
             LibraryMember::Called(Called::Made(Runtime::Rc, "tryUnwrap"), Panics::Never)

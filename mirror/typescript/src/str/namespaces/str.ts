@@ -116,7 +116,7 @@ export {
 	isAscii,
 } from "../utf8.ts";
 export { fromUtf8, fromUtf8Str, fromUtf8Unchecked, fromUtf8Lossy } from "../utf8-error.ts";
-export { chars, charIndices, charIndicesWide, escapeDebug, cloneTextEscape } from "../iterators.ts";
+export { chars, charsAsStr, charIndices, charIndicesWide, escapeDebug, cloneTextEscape } from "../iterators.ts";
 export { DisplayTextEscape, escapeDefaultText as escapeDefault, escapeUnicodeText as escapeUnicode } from "../../char/escapes.ts";
 export { WriteString as FmtWrite } from "../../fmt/write.ts";
 export { reserve, tryReserve, withCapacity } from "../room.ts";

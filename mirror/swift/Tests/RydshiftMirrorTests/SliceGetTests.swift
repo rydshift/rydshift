@@ -63,3 +63,7 @@ private func got(_ slice: ArraySlice<Int32>?) -> [Int32]? {
         panicMessage { () throws(Panic) in try slice.rotateLeft(6) }
             == "assertion failed: mid <= self.len()")
 }
+
+@Test func aValueIsASliceOfOne() {
+    #expect(Array(Slices.fromRef(Int32(7))) == [7])
+}

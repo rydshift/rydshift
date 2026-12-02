@@ -20,6 +20,7 @@ pub enum CharFunction {
     ToDigit,
     FromDigit,
     LenUtf8,
+    EncodeUtf8,
 }
 
 impl CharFunction {
@@ -44,6 +45,7 @@ impl CharFunction {
             | "core::char::convert::from_digit"
             | "core::char::from_digit" => Self::FromDigit,
             "core::char::char::len_utf8" => Self::LenUtf8,
+            "core::char::char::encode_utf8" => Self::EncodeUtf8,
             _ => return None,
         })
     }

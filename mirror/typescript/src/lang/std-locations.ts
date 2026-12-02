@@ -555,6 +555,7 @@ export const OS_STR_SPLIT_AT_BOUNDARY: StdSite = /* @__PURE__ */ compiledSite("/
 export const OS_STR_SLICE_RANGE: StdSite = /* @__PURE__ */ librarySite("library/std/src/ffi/os_str.rs", 1160, 36);
 export const OS_STR_SLICE_START: StdSite = /* @__PURE__ */ librarySite("library/std/src/ffi/os_str.rs", 1166, 20);
 export const OS_STR_SLICE_END: StdSite = /* @__PURE__ */ librarySite("library/std/src/ffi/os_str.rs", 1167, 20);
+export const CHAR_ENCODE_UTF8: StdSite = /* @__PURE__ */ librarySite("library/core/src/char/methods.rs", 2507, 9);
 export const INTEGER_POW_I8_OVERFLOW: StdSite = /* @__PURE__ */ librarySite("library/core/src/num/mod.rs", 383, 5);
 export const INTEGER_POW_I16_OVERFLOW: StdSite = /* @__PURE__ */ librarySite("library/core/src/num/mod.rs", 408, 5);
 export const INTEGER_POW_I32_OVERFLOW: StdSite = /* @__PURE__ */ librarySite("library/core/src/num/mod.rs", 433, 5);

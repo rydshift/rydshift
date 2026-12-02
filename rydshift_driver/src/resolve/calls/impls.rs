@@ -104,7 +104,8 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                 | CharFunction::IsAsciiPunctuation
                 | CharFunction::ToDigit
                 | CharFunction::FromDigit
-                | CharFunction::LenUtf8,
+                | CharFunction::LenUtf8
+                | CharFunction::EncodeUtf8,
             ) => Vec::new(),
             StdItem::Clone(CloneFunction::Clone | CloneFunction::CloneFrom) => generic_args
                 .types()

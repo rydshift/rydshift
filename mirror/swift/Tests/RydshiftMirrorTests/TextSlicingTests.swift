@@ -24,3 +24,14 @@ func words(_ text: Str?) -> Swift.String? {
     let short = RustString(bytes: Array("ab".utf8))
     #expect(panicMessage { () throws(Panic) in _ = try short.remove(2, at: testPanicLocation) } == "cannot remove a char from the end of a string")
 }
+
+@Test(.stdLocations) func charsGiveTheTextTheyHaveLeft() throws {
+    let characters = Chars(Str("aé😀z"))
+    #expect(words(characters.asStr()) == "aé😀z")
+    _ = try characters.next()
+    _ = try characters.nextBack()
+    #expect(words(characters.asStr()) == "é😀")
+    _ = try characters.next()
+    _ = try characters.next()
+    #expect(words(characters.asStr()) == "")
+}

@@ -562,7 +562,8 @@ func testStdLocationsTable() -> StdLocations {
             osStrSplitAtBoundary: testPanicLocation,
             osStrSliceRange: testPanicLocation,
             osStrSliceStart: testPanicLocation,
-            osStrSliceEnd: testPanicLocation),
+            osStrSliceEnd: testPanicLocation,
+            charEncodeUtf8: testPanicLocation),
         library: LibraryLocations(
             integerPowI8Overflow: testPanicLocation,
             integerPowI16Overflow: testPanicLocation,

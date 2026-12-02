@@ -62,3 +62,29 @@ func plain(_ text: RustString) -> Swift.String {
     #expect(panicked { () throws(Panic) in try Char.toDigit("1", 1) } != nil)
     #expect(panicked { () throws(Panic) in try Char.fromDigit(1, 37) } == "from_digit: radix is too high (maximum 36)")
 }
+
+/// A place of an array of `bytes`, and what reads it back.
+func bufferOf(_ bytes: [UInt8]) -> (MutSlice<UInt8>, () -> [UInt8]) {
+    var held = bytes
+    let place = MutRef(get: { held }, set: { (written: [UInt8]) in held = written })
+    return (MutSlice(array: place), { held })
+}
+
+@Test(.stdLocations) func aCharIsEncodedAsUtf8IntoABuffer() throws {
+    let (buffer, read) = bufferOf([9, 9, 9, 9])
+    let text = try Char.encodeUtf8("é", buffer)
+    #expect(read() == [0xC3, 0xA9, 9, 9])
+    #expect(text.value == str("é"))
+    #expect(try Char.encodeUtf8("😀", buffer).value == str("😀"))
+    #expect(read() == [0xF0, 0x9F, 0x98, 0x80])
+    let (letter, readLetter) = bufferOf([0, 0, 0])
+    let written = try Char.encodeUtf8("q", letter)
+    written.value = str("Q")
+    #expect(readLetter() == [0x51, 0, 0])
+    #expect(
+        panicked { () throws(Panic) in try Char.encodeUtf8("ß", bufferOf([0]).0) }
+            == "encode_utf8: need 2 bytes to encode U+00DF but buffer has just 1")
+    #expect(
+        panicked { () throws(Panic) in try Char.encodeUtf8("\u{10FFFF}", bufferOf([]).0) }
+            == "encode_utf8: need 4 bytes to encode U+10FFFF but buffer has just 0")
+}

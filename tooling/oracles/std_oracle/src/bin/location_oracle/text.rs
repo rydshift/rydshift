@@ -44,6 +44,7 @@ pub(super) fn field(name: &str) -> Option<&'static str> {
         "osStrSliceRange" => Some("text.osStrSliceRange"),
         "osStrSliceStart" => Some("text.osStrSliceStart"),
         "osStrSliceEnd" => Some("text.osStrSliceEnd"),
+        "charEncodeUtf8" => Some("text.charEncodeUtf8"),
         _ => None,
     }
 }
@@ -179,6 +180,9 @@ pub(super) fn record_io_sites() -> io::Result<()> {
     })?;
     record_caught("osStrSliceEnd", || {
         let _part = OsStr::new("é").slice_encoded_bytes(..std::hint::black_box(1));
+    })?;
+    record_caught("charEncodeUtf8", || {
+        let _encoded = std::hint::black_box('ß').encode_utf8(&mut [0; 1]);
     })?;
     Ok(())
 }

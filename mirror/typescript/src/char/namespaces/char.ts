@@ -4,6 +4,7 @@ export {
 	fromU32,
 	fromDigit,
 	toDigit,
+	encodeUtf8,
 	isDigit,
 	isAlphabetic,
 	isNumeric,

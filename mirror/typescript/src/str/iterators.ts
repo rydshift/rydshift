@@ -13,6 +13,11 @@ export function chars(value: string): TextIter<string> {
   return new TextIter(characters, characters.map(characterLength));
 }
 
+/** `Chars::as_str`: the text of the characters it has left, from either end. */
+export function charsAsStr(characters: TextIter<string>): string {
+  return characters.items.slice(characters.front, characters.back).join("");
+}
+
 /** `str::char_indices`: each character with the byte it starts at. */
 export function charIndices(value: string): TextIter<[number, string]> {
   const indexed: Array<[number, string]> = [];

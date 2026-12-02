@@ -148,7 +148,7 @@ one that keeps exact parity.
     JavaScript string is made of, and a boundary inside a character of two units is none.
     Fast, and divergent for any non-ASCII text. The runtime is the program's, so `strings` is
     set in `[translation]` alone, and every module tells the runtime when it measures in
-    units. `char::len_utf8` and `as_bytes` stay in UTF-8.
+    units. `char::len_utf8`, `char::encode_utf8` and `as_bytes` stay in UTF-8.
 - **Default:** `utf8`. Strings are JavaScript strings; lengths, indices and
   slicing are measured in UTF-8 bytes, slicing inside a character panics like
   Rust, and `chars` iterates code points.

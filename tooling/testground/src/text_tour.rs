@@ -2,7 +2,8 @@
 //! fixtures::text_case_mapping, fixtures::text_slicing_panics, fixtures::text_utf8_conversion.
 //! Text: a string extended by each standard `Extend`, searched, split, trimmed and cased; char
 //! classes, digits and UTF-8 lengths; char boundaries and the panics of slicing between them;
-//! case mapping that changes length; UTF-8 conversion, lossy and checked.
+//! case mapping that changes length; UTF-8 conversion, lossy and checked; characters encoded
+//! into a buffer of bytes.
 
 use std::borrow::Cow;
 use std::cmp::Ordering;
@@ -440,4 +441,45 @@ pub fn main() {
     cases();
     slicing();
     utf8();
+    encoded();
+}
+
+/// Characters encoded as UTF-8 into a buffer, read back through the text the encoding lends and
+/// written through it; the text an iterator of characters has left; and a slice of one value.
+fn encoded() {
+    let mut buffer = [0u8; 4];
+    for character in ['a', '\u{e9}', '\u{20ac}', '\u{1f980}'] {
+        let text = character.encode_utf8(&mut buffer);
+        print!("{text} {} ", text.len());
+        println!("{buffer:?}");
+    }
+    let mut longer = vec![b'.'; 6];
+    let text = 'q'.encode_utf8(&mut longer[2..]);
+    text.make_ascii_uppercase();
+    print!("{text} ");
+    println!("{longer:?}");
+    let mut written = String::new();
+    written.push_str('\u{df}'.encode_utf8(&mut [0; 4]));
+    println!("{written}");
+
+    let mut characters = "a\u{e9}\u{1f980}z".chars();
+    println!("{:?}", characters.as_str());
+    characters.next();
+    characters.next_back();
+    println!(
+        "{:?} {:?}",
+        characters.as_str(),
+        characters.clone().as_str()
+    );
+    while characters.next().is_some() {}
+    println!("{:?}", characters.as_str());
+
+    let value = String::from("one");
+    let slice = std::slice::from_ref(&value);
+    println!("{slice:?} {}", slice.len());
+}
+
+pub fn panic_case_encode_into_a_short_buffer() {
+    let mut buffer = [0u8; 1];
+    println!("{}", '\u{df}'.encode_utf8(&mut buffer));
 }

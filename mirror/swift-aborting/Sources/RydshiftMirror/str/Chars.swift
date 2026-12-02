@@ -61,6 +61,11 @@ public final class Chars: Iter<Unicode.Scalar> {
         return Chars.scalar(bytes, start, width)
     }
 
+    /// `as_str`: the text of the characters it has left, from either end.
+    public func asStr() -> Str {
+        Str(bytes: bytes[front..<back])
+    }
+
     /// The bytes it has left, Rust's `self.iter.len()`.
     var remaining: Swift.UInt { Swift.UInt(back - front) }
 

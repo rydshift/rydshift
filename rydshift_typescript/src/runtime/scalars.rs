@@ -34,6 +34,7 @@ pub enum CharMethod {
     ToDigit,
     FromDigit,
     LenUtf8,
+    EncodeUtf8,
     FromU8,
     TryFromU32,
     TryIntoInteger,
@@ -60,6 +61,7 @@ impl CharMethod {
             CharFunction::ToDigit => Self::ToDigit,
             CharFunction::FromDigit => Self::FromDigit,
             CharFunction::LenUtf8 => Self::LenUtf8,
+            CharFunction::EncodeUtf8 => Self::EncodeUtf8,
         }
     }
 
@@ -83,6 +85,7 @@ impl CharMethod {
             Self::ToDigit => "toDigit",
             Self::FromDigit => "fromDigit",
             Self::LenUtf8 => "lenUtf8",
+            Self::EncodeUtf8 => "encodeUtf8",
             Self::FromU8 => "fromU8",
             Self::TryFromU32 => "tryFromU32",
             Self::TryIntoInteger => "tryIntoInteger",

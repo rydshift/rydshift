@@ -36,6 +36,7 @@ public struct TextLocations: Sendable {
     public let osStrSliceRange: Location
     public let osStrSliceStart: Location
     public let osStrSliceEnd: Location
+    public let charEncodeUtf8: Location
 
     public init(
         charToDigitRadix: Location,
@@ -70,7 +71,8 @@ public struct TextLocations: Sendable {
         osStrSplitAtBoundary: Location,
         osStrSliceRange: Location,
         osStrSliceStart: Location,
-        osStrSliceEnd: Location
+        osStrSliceEnd: Location,
+        charEncodeUtf8: Location
     ) {
         self.charToDigitRadix = charToDigitRadix
         self.charFromDigitRadix = charFromDigitRadix
@@ -105,5 +107,6 @@ public struct TextLocations: Sendable {
         self.osStrSliceRange = osStrSliceRange
         self.osStrSliceStart = osStrSliceStart
         self.osStrSliceEnd = osStrSliceEnd
+        self.charEncodeUtf8 = charEncodeUtf8
     }
 }

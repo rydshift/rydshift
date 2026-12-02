@@ -12,6 +12,11 @@ public enum Slices<T> {
         return slice[slice.startIndex + Swift.Int(index)]
     }
 
+    /// `slice::from_ref`: the one value a shared borrow reaches, as a slice of it.
+    public static func fromRef(_ value: T) -> ArraySlice<T> {
+        [value]
+    }
+
     /// `slice.get(index)`.
     @inlinable
     public static func get(_ slice: ArraySlice<T>, _ index: Swift.UInt) -> T? {

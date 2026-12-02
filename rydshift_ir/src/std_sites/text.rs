@@ -48,5 +48,7 @@ sites! {
         OsStrSliceRange,
         OsStrSliceStart,
         OsStrSliceEnd,
+        /// `char::encode_utf8` into a buffer shorter than the character's encoding.
+        CharEncodeUtf8,
     }
 }

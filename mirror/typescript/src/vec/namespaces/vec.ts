@@ -60,6 +60,7 @@ export {
 	splitAt,
 	splitAtMut,
 	splitFirst,
+	fromRef,
 	splitLast,
 	splitFirstMut,
 	splitFirstMutObjects,

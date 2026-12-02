@@ -28,3 +28,7 @@ private func got(_ slice: ArraySlice<Int32>?) -> [Int32]? {
     #expect(got(Slices<Int32>.getBounded(values, .Excluded(4), .Excluded(9))) == nil)
     #expect(got(Slices<Int32>.getBounded(values, .Excluded(0), .Included(2))) == [2, 3])
 }
+
+@Test func aValueIsASliceOfOne() {
+    #expect(Array(Slices.fromRef(Int32(7))) == [7])
+}

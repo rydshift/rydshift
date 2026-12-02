@@ -443,6 +443,11 @@ pub fn location(site: StdPanicSite) -> (SiteFile, u32, u32) {
         StdPanicSite::Text(TextSite::OsStrSliceEnd) => {
             (SiteFile::Library("library/std/src/ffi/os_str.rs"), 1167, 20)
         }
+        StdPanicSite::Text(TextSite::CharEncodeUtf8) => (
+            SiteFile::Library("library/core/src/char/methods.rs"),
+            2507,
+            9,
+        ),
         StdPanicSite::Text(TextSite::IoWriteFmtFormatterError) => {
             (SiteFile::Library("library/core/src/io/write.rs"), 411, 17)
         }

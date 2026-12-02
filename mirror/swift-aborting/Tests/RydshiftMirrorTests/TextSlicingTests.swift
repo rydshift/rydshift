@@ -6,3 +6,14 @@ import Testing
 func words(_ text: Str?) -> Swift.String? {
     text.map { Swift.String(decoding: $0.bytes, as: UTF8.self) }
 }
+
+@Test(.stdLocations) func charsGiveTheTextTheyHaveLeft() throws {
+    let characters = Chars(Str("aé😀z"))
+    #expect(words(characters.asStr()) == "aé😀z")
+    _ = characters.next()
+    _ = characters.nextBack()
+    #expect(words(characters.asStr()) == "é😀")
+    _ = characters.next()
+    _ = characters.next()
+    #expect(words(characters.asStr()) == "")
+}

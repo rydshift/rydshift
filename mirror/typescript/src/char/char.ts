@@ -2,9 +2,10 @@ import type { FmtResult, Formatter } from "../fmt/fmt.ts";
 import type { Hasher } from "../hash/hash.ts";
 import type { Option } from "../option/option.ts";
 import { some } from "../option/option.ts";
-import { LITERAL, panic } from "../lang/panic.ts";
+import { FORMATTED, LITERAL, panic } from "../lang/panic.ts";
+import { type Ref, ref } from "../lang/ref.ts";
 import { stdAt } from "../lang/std-site.ts";
-import { CHAR_FROM_DIGIT_RADIX, CHAR_TO_DIGIT_RADIX } from "../lang/std-locations.ts";
+import { CHAR_ENCODE_UTF8, CHAR_FROM_DIGIT_RADIX, CHAR_TO_DIGIT_RADIX } from "../lang/std-locations.ts";
 import type {
 	Clone,
 	Debug,
@@ -16,7 +17,8 @@ import type {
 	PartialOrd,
 } from "../lang/traits.ts";
 import { type ArrayIter, Iter } from "../iter/iter.ts";
-import { utf8Length } from "../str/utf8.ts";
+import { utf8Bytes, utf8Length } from "../str/utf8.ts";
+import { arrayOf, length, set, type Slice } from "../vec/indexing.ts";
 import { CaseMapping } from "./case.ts";
 import { inRanges, mapped } from "./properties.ts";
 import {
@@ -89,6 +91,25 @@ export function toDigit(character: string, radix: number): Option<number> {
 			: -1;
 		return digit >= 0 && digit < radix ? some(digit) : null;
 	}
+
+/**
+ * `encode_utf8`: the character's bytes written at the start of `dst`, and the `&mut str` of them,
+ * which reads them where they are and writes through to them.
+ */
+export function encodeUtf8(character: string, dst: Slice<number>): Ref<string> {
+	const encoded = utf8Bytes(character);
+	const room = length(dst);
+	if (room < encoded.length) {
+		const code = codePoint(character).toString(16).toUpperCase().padStart(4, "0");
+		panic(`encode_utf8: need ${encoded.length} bytes to encode U+${code} but buffer has just ${room}`, FORMATTED, "report", stdAt(CHAR_ENCODE_UTF8));
+	}
+	encoded.forEach((byte, index) => set(dst, index, byte));
+	const width = encoded.length;
+	return ref(
+		() => new TextDecoder().decode(Uint8Array.from(arrayOf(dst).slice(0, width))),
+		(text) => utf8Bytes(text).forEach((byte, index) => set(dst, index, byte)),
+	);
+}
 
 export function isDigit(character: string, radix: number): boolean {
 		return toDigit(character, radix) !== null;
