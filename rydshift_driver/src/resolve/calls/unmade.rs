@@ -1,7 +1,7 @@
-//! Calls into `proc_macro` handed a value of a type of which no value exists in a translated
-//! program: a span or a token, which only the compiler's bridge makes, and a program that is no
-//! procedural macro has no bridge. Such a call is never reached, so it is its operands evaluated
-//! up to the first of those, which cannot give a value, matched with no arms.
+//! Calls into `proc_macro`, and values built, from a value of a type of which no value exists in
+//! a translated program: a span or a token, which only the compiler's bridge makes, and a program
+//! that is no procedural macro has no bridge. Such an expression is never reached, so it is its
+//! operands evaluated up to the first of those, which cannot give a value, matched with no arms.
 
 use rustc_middle::ty::{Ty, TyKind};
 use rustc_span::def_id::DefId;
@@ -9,6 +9,8 @@ use rustc_span::sym;
 use rydshift_ir::body::{Block, Statement};
 use rydshift_ir::expression::{Expression, ExpressionKind};
 use rydshift_ir::std_item::StdType;
+use rydshift_ir::symbol::SpanId;
+use rydshift_ir::types::Type;
 
 use super::super::body::BodyResolver;
 use super::super::paths::std_path;
@@ -30,40 +32,23 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
         let Some(first) = first else {
             return Err(operands);
         };
-        let mut values = self.resolved_operands(operands).into_iter();
-        let statements = values
-            .by_ref()
-            .take(first)
-            .map(Statement::Expression)
-            .collect();
-        let span = self.resolver.span(site.span);
-        let Some(unmade) = values.next() else {
-            self.resolver.error(
-                site.span,
-                "rydshift: a call into `proc_macro` lost the operand no value of exists",
-            );
-            return Ok(self.unsupported_value(site));
-        };
+        let values = self.resolved_operands(operands);
         let ty = self.ty(site.output, site.span);
-        Ok(Expression {
-            kind: ExpressionKind::Block(Block {
-                statements,
-                tail: Some(Box::new(Expression {
-                    kind: ExpressionKind::Match {
-                        scrutinee: Box::new(unmade),
-                        arms: Vec::new(),
-                    },
-                    ty: ty.clone(),
-                    span,
-                })),
-            }),
-            ty,
-            span,
-        })
+        let span = self.resolver.span(site.span);
+        match unreached(values, first, ty, span) {
+            Some(expression) => Ok(expression),
+            None => {
+                self.resolver.error(
+                    site.span,
+                    "rydshift: a call into `proc_macro` lost the operand no value of exists",
+                );
+                Ok(self.unsupported_value(site))
+            }
+        }
     }
 
     /// Whether `ty`, under any references, is a type of `proc_macro` of which no value exists.
-    fn is_unmade(&self, ty: Ty<'tcx>) -> bool {
+    pub(in crate::resolve) fn is_unmade(&self, ty: Ty<'tcx>) -> bool {
         let mut current = ty;
         while let TyKind::Ref(_, pointee, _) = current.kind() {
             current = *pointee;
@@ -76,4 +61,37 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             Some(StdType::ProcMacro(held)) if held.is_unmade()
         )
     }
+}
+
+/// `values` evaluated in order up to the one at `first`, of which no value exists, then that one
+/// matched with no arms: an expression of `ty` that is never reached. `None` where `values` has
+/// no value at `first`.
+pub(in crate::resolve) fn unreached(
+    values: Vec<Expression>,
+    first: usize,
+    ty: Type,
+    span: SpanId,
+) -> Option<Expression> {
+    let mut values = values.into_iter();
+    let statements = values
+        .by_ref()
+        .take(first)
+        .map(Statement::Expression)
+        .collect();
+    let unmade = values.next()?;
+    Some(Expression {
+        kind: ExpressionKind::Block(Block {
+            statements,
+            tail: Some(Box::new(Expression {
+                kind: ExpressionKind::Match {
+                    scrutinee: Box::new(unmade),
+                    arms: Vec::new(),
+                },
+                ty: ty.clone(),
+                span,
+            })),
+        }),
+        ty,
+        span,
+    })
 }

@@ -192,6 +192,11 @@ pub fn panic_case_group_outside_a_macro() {
     println!("{group}");
 }
 
+pub fn panic_case_tree_of_a_group_outside_a_macro() {
+    let tree = TokenTree::Group(Group::new(Delimiter::Parenthesis, TokenStream::new()));
+    println!("{tree}");
+}
+
 pub fn panic_case_hint_no_buffer_holds() {
     let mut stream = TokenStream::new();
     stream.extend(Hinted::<TokenTree> {

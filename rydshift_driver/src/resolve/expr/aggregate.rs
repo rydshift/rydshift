@@ -13,6 +13,7 @@ use rydshift_ir::std_item::range::RangeFunction;
 use rydshift_ir::types::{ArrayLength, ComputedLength};
 
 use super::super::body::BodyResolver;
+use super::super::calls::unmade::unreached;
 use super::super::paths::{is_transparent_wrapper, std_path};
 use super::helpers::{UpdateBase, adt_base};
 
@@ -21,11 +22,26 @@ use super::helpers::{UpdateBase, adt_base};
 const MADE_BY_CALL: [(StdType, StdItem); 7] = [
     (StdType::RangeFrom, StdItem::Range(RangeFunction::From)),
     (StdType::RangeTo, StdItem::Range(RangeFunction::To)),
-    (StdType::RangeToInclusive, StdItem::Range(RangeFunction::ToInclusive)),
-    (StdType::Reverse, StdItem::Collection(CollectionFunction::ReverseNew)),
-    (StdType::Wrapping, StdItem::Collection(CollectionFunction::WrappingNew)),
-    (StdType::Saturating, StdItem::Collection(CollectionFunction::SaturatingNew)),
-    (StdType::AssertUnwindSafe, StdItem::Collection(CollectionFunction::AssertUnwindSafeNew)),
+    (
+        StdType::RangeToInclusive,
+        StdItem::Range(RangeFunction::ToInclusive),
+    ),
+    (
+        StdType::Reverse,
+        StdItem::Collection(CollectionFunction::ReverseNew),
+    ),
+    (
+        StdType::Wrapping,
+        StdItem::Collection(CollectionFunction::WrappingNew),
+    ),
+    (
+        StdType::Saturating,
+        StdItem::Collection(CollectionFunction::SaturatingNew),
+    ),
+    (
+        StdType::AssertUnwindSafe,
+        StdItem::Collection(CollectionFunction::AssertUnwindSafeNew),
+    ),
 ];
 
 /// The call that makes `std_type`, where a back end holds it as something else.
@@ -238,6 +254,24 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                         end: Box::new(self.expr(end.expr)),
                     }
                 } else {
+                    if let Some(first) = adt
+                        .fields
+                        .iter()
+                        .position(|field| self.is_unmade(thir[field.expr].ty))
+                    {
+                        // A field of which no value exists: never built.
+                        let values = adt
+                            .fields
+                            .iter()
+                            .map(|field| self.expr(field.expr))
+                            .collect();
+                        let ty = self.ty(expr.ty, span);
+                        if let Some(unreached) =
+                            unreached(values, first, ty, self.resolver.span(span))
+                        {
+                            return unreached;
+                        }
+                    }
                     if let Some(item) = std_type.and_then(made_by_call) {
                         return Expression {
                             kind: ExpressionKind::Call {

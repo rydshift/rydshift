@@ -28,7 +28,7 @@ mod templates;
 mod threads;
 mod tried;
 mod unchecked_casts;
-mod unmade;
+pub(in crate::resolve) mod unmade;
 mod values;
 mod wrapped;
 
