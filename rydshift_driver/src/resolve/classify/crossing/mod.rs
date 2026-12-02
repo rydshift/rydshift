@@ -364,6 +364,12 @@ impl<'r, 'tcx> Crosser<'r, 'tcx> {
         // A value the island keeps is lent from where it is kept, for as long as the program
         // holds it: for the rest of its run, where it borrows for that long.
         if let Some(handle) = self.handle(held, walked) {
+            // A value of a `Copy` type the island keeps is copied out, not given up.
+            let access = if access == Access::Moved && self.copied(held) {
+                Access::Copied
+            } else {
+                access
+            };
             return handle.map(|()| Lend::Handle(access));
         }
         // The export holds anything else it lends for the call, and no longer.

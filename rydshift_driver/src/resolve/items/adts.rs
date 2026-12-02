@@ -4,9 +4,7 @@ use rustc_hir::def_id::LocalDefId;
 use rustc_middle::ty::layout::IntegerExt;
 use rustc_middle::ty::util::IntTypeExt;
 use rustc_middle::ty::{GenericArgs, TyKind};
-use rydshift_ir::adt::{
-    Adt, AdtKind, Discriminant, Field, Fields, Opaque, Representation, Variant,
-};
+use rydshift_ir::adt::{Adt, AdtKind, Discriminant, Field, Fields, Representation, Variant};
 use rydshift_ir::types::{IntType, Type};
 
 use super::super::Resolver;
@@ -14,7 +12,7 @@ use super::super::Resolver;
 pub(super) fn resolve_adt(resolver: &Resolver<'_>, def_id: LocalDefId) -> Option<Adt> {
     let tcx = resolver.tcx;
     let representation = match resolver.opaque(def_id.to_def_id()) {
-        Some(drop) => Representation::Opaque(Opaque { drop: drop.clone() }),
+        Some(opaque) => Representation::Opaque(opaque.clone()),
         None if resolver.is_set_aside(def_id.to_def_id()) => return None,
         // The IR has fields for structs and enums only: a union's values stay in an island.
         None if tcx.adt_def(def_id).is_union() => {

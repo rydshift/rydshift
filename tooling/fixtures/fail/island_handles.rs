@@ -1,8 +1,8 @@
 //@ flags: --islands
 // A struct, an enum or a union with a need keeps its values in the island, and translated code
 // holds each by a handle. A handle crosses by itself, by reference, or given back in an option
-// or a result, and nothing that crosses holds one. A type whose values are copied, or that is
-// generic, has no handles: its values never leave the island. A handle given back may borrow
+// or a result, and nothing that crosses holds one. A type that is generic over a type has no
+// handles: its values never leave the island. A handle given back may borrow
 // what the island keeps, and never a parameter the island holds for the call alone.
 
 /// A labelled number behind a raw pointer.
@@ -63,17 +63,6 @@ pub fn words(text: &str) -> Words<'_> {
     };
     assert_eq!(words.next, words.text.as_ptr());
     words
-}
-
-/// A pointer copied wherever it goes.
-#[derive(Clone, Copy)]
-pub struct Address(*const u8);
-
-pub fn address_of(text: &str) -> Address {
-    let address = Address(text.as_ptr());
-    //~^ ERROR rydshift: raw pointers need an island, and `address_of` cannot be one: it returns a `Address`, which is `Copy`, and a value that stays in an island is never copied out of it
-    assert!(!address.0.is_null());
-    address
 }
 
 /// A slot of any type behind a raw pointer.

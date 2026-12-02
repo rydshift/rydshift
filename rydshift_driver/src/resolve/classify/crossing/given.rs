@@ -25,6 +25,17 @@ impl<'tcx> Crosser<'_, 'tcx> {
         })
     }
 
+    /// Whether `ty` is a type whose values stay in an island and that is `Copy`.
+    pub(super) fn copied(&self, ty: Ty<'tcx>) -> bool {
+        let TyKind::Adt(adt, _) = ty.kind() else {
+            return false;
+        };
+        self.resolver
+            .symbol_of(adt.did())
+            .and_then(|symbol| self.handles.get(&symbol))
+            .is_some_and(|handle| handle.as_ref().is_ok_and(|handle| handle.copied))
+    }
+
     /// How what a function gives back crosses: a value, which may borrow from what the
     /// function was lent at any depth, since it is written out before that is gone. A value
     /// the island keeps, or a reference to one, is given by itself or as the value of an

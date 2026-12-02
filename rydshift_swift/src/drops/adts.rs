@@ -96,8 +96,9 @@ impl SwiftCodegen<'_> {
         (arguments, constants): (&[Type], &[ConstArgument]),
         visiting: &mut Vec<Type>,
     ) -> Glue {
+        // A value of a `Copy` type is freed when nothing reaches it, by what holds its handle.
         if let Representation::Opaque(opaque) = &adt.representation {
-            return if opaque.drop.is_some() {
+            return if opaque.drop.is_some() && opaque.copy.is_none() {
                 Glue::Runs
             } else {
                 Glue::Nothing

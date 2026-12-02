@@ -13,6 +13,7 @@ use super::classification::{
     Session,
 };
 use super::manifest::{IslandBuild, crate_key, export_name};
+use crate::adt::Opaque;
 use crate::backend::{Capabilities, IslandHost, IslandSupport};
 use crate::island::home::Convention;
 use crate::need::NeedSite;
@@ -46,8 +47,8 @@ pub struct Selection {
     /// itself and for every item written in it.
     pub islands: BTreeMap<SymbolId, Export>,
     /// The types whose values stay in the island, translated code holding each by a handle,
-    /// and the export that drops a value of each when some island function gives one.
-    pub opaque: BTreeMap<SymbolId, Option<String>>,
+    /// and the exports that drop and copy a value of each when some island function gives one.
+    pub opaque: BTreeMap<SymbolId, Opaque>,
     /// How the island those are exports of is built, when there are any.
     pub build: Option<IslandBuild>,
     pub rejections: Vec<Rejection>,
@@ -77,6 +78,14 @@ fn release_export(session: &Session, symbol: SymbolId) -> String {
     export_name(
         &crate_key(session.unit, &session.crate_name),
         &format!("drop:{}", symbol.index),
+    )
+}
+
+/// The export that copies a value of the type `symbol`, which is `Copy`.
+fn copy_export(session: &Session, symbol: SymbolId) -> String {
+    export_name(
+        &crate_key(session.unit, &session.crate_name),
+        &format!("copy:{}", symbol.index),
     )
 }
 
@@ -426,20 +435,34 @@ pub fn select(
             .filter_map(|(symbol, export)| Some((export, *chosen.candidates.get(symbol)?)))
             .collect();
         // A value of a type that stays in the island reaches translated code only through an
-        // island function, and is dropped through the island when one does.
+        // island function, and is dropped, and copied where it is `Copy`, through the island
+        // when one does.
         selection.opaque = opaque
             .iter()
             .map(|adt| {
-                let export = match classification.handles.get(adt) {
+                let exports = match classification.handles.get(adt) {
                     Some(Ok(handle)) => match &handle.hosting {
-                        HandleHosting::Local { .. } => given
-                            .contains(adt)
-                            .then(|| release_export(&classification.session, *adt)),
-                        HandleHosting::Dependency { release } => release.clone(),
+                        HandleHosting::Local { .. } if given.contains(adt) => Opaque {
+                            drop: Some(release_export(&classification.session, *adt)),
+                            copy: handle
+                                .copied
+                                .then(|| copy_export(&classification.session, *adt)),
+                        },
+                        HandleHosting::Local { .. } => Opaque {
+                            drop: None,
+                            copy: None,
+                        },
+                        HandleHosting::Dependency { release, copy } => Opaque {
+                            drop: release.clone(),
+                            copy: copy.clone(),
+                        },
                     },
-                    Some(Err(_)) | None => None,
+                    Some(Err(_)) | None => Opaque {
+                        drop: None,
+                        copy: None,
+                    },
                 };
-                (*adt, export)
+                (*adt, exports)
             })
             .collect();
         follow(classification, &mut selection.set_aside);

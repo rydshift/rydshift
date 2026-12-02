@@ -11,6 +11,7 @@ mod support;
 #[path = "../../../rydshift_island/src/wire/mod.rs"]
 mod wire;
 
+mod copied;
 mod entries;
 
 use std::cell::Cell;

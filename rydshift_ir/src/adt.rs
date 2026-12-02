@@ -44,11 +44,15 @@ pub struct Fields {
 }
 
 /// A type whose values stay in an island.
-#[derive(serde::Serialize, serde::Deserialize, Debug)]
+#[derive(serde::Serialize, serde::Deserialize, Clone, PartialEq, Eq, Debug)]
 pub struct Opaque {
     /// The export of the island that drops a value generated code lets go of. A type no
     /// island function gives a value of has none, and generated code never holds one.
     pub drop: Option<String>,
+    /// The export that copies a value of a type that is `Copy` into a place of its own, which
+    /// generated code holds as the copy. Such a value has no destructor, so generated code lets
+    /// go of it when it no longer reaches it, through `drop`.
+    pub copy: Option<String>,
 }
 
 impl Fields {

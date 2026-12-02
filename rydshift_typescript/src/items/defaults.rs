@@ -2,7 +2,7 @@
 
 use oxc_ast::ast::{BinaryOperator, Expression as JsExpression};
 use oxc_span::SPAN;
-use rydshift_ir::adt::{Adt, AdtKind};
+use rydshift_ir::adt::{Adt, AdtKind, Representation};
 use rydshift_ir::call::Proof;
 use rydshift_ir::std_item::StdType;
 use rydshift_ir::std_item::c_str::CStrType;
@@ -15,6 +15,7 @@ use rydshift_ir::types::{Cloning, Type};
 use super::super::calls::instantiate::instantiate_type;
 use super::super::js::Param as JsParam;
 use super::super::runtime::RuntimeValue;
+use super::super::runtime::island::IslandMember;
 use super::super::runtime::javascript::{ArrayMember, ResultField};
 use super::super::runtime::methods::{StrMethod, TupleMethod};
 use super::super::runtime::records::RefRecordMethod;
@@ -52,7 +53,24 @@ impl<'a> TsCodegen<'_, 'a> {
             Type::Projection { .. } => {
                 self.rejected(span, "rydshift: a Copy projection has no proof")
             }
-            // A value that stays in an island is never `Copy`, and is copied by none of these.
+            // A value that stays in an island is copied there, into a place of its own.
+            Type::Adt(symbol, _, _)
+                if let Some(Representation::Opaque(opaque)) =
+                    self.index.adt(*symbol).map(|adt| &adt.representation) =>
+            {
+                let (Some(copy), Some(release)) = (&opaque.copy, &opaque.drop) else {
+                    return self.rejected(span, "rydshift: a copied value an island keeps has no copy");
+                };
+                self.js.call(
+                    self.runtime_member(RuntimeValue::Island, IslandMember::CopyHandle.as_str()),
+                    [
+                        self.island_instance(),
+                        self.js.string(copy),
+                        self.js.string(release),
+                        value,
+                    ],
+                )
+            }
             Type::Adt(symbol, _, _)
                 if self
                     .index

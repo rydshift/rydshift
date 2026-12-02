@@ -34,6 +34,8 @@ pub(crate) enum IslandMember {
     SendChanging,
     /// `Island.release`: the drop of a value that stays in the island.
     Release,
+    /// `Island.copy`: the copy of a value of a `Copy` type that stays in the island.
+    Copy,
     /// `Island.lendSlice`: a `&[T]` lent as where its elements are, which the island shares.
     LendSlice,
     /// `Island.lendChars`: a `&[char]`, its elements as their scalar values.
@@ -64,6 +66,7 @@ impl IslandMember {
             IslandMember::Send => "send",
             IslandMember::SendChanging => "sendChanging",
             IslandMember::Release => "release",
+            IslandMember::Copy => "copy",
             IslandMember::LendSlice => "lendSlice",
             IslandMember::LendChars => "lendChars",
             IslandMember::LendText => "lendText",

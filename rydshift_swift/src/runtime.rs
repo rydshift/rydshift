@@ -482,6 +482,7 @@ pub(crate) enum Runtime {
     IslandCodecs,
     IslandEntries,
     IslandHandle,
+    IslandKept,
     IslandReader,
     IslandWriter,
     PanicHookInfo,

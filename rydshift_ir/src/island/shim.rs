@@ -109,6 +109,15 @@ pub struct Released<'island> {
     pub name: &'island str,
     /// How many lifetimes the type is generic over.
     pub lifetimes: usize,
+    /// The export that copies a value of the type, which is `Copy`.
+    pub copied: Option<Copied<'island>>,
+}
+
+/// The export that copies a value of a type that is `Copy` into a box of its own.
+pub struct Copied<'island> {
+    pub export: &'island str,
+    /// The name of the function that is exported, which is unique in its module.
+    pub function: String,
 }
 
 /// The call of the function with `arguments`, from the module of its exports.
@@ -267,6 +276,8 @@ fn bytes_export(exported: &Exported<'_>, params: &[Lend], output: &Given) -> Str
             Lend::Lent => format!("{wire}::lend::Lent::lend(&held{index})"),
             Lend::Changed => format!("{wire}::lend::LentMut::lend(&mut held{index})"),
             Lend::Handle(Access::Moved) => handed("take"),
+            // A copy is read out of the box, which the host keeps.
+            Lend::Handle(Access::Copied) => format!("*{}", handed("borrow")),
             Lend::Handle(Access::Shared) => handed("borrow"),
             Lend::Handle(Access::Mutable) => handed("borrow_mut"),
             Lend::Formatter => format!("&mut formatter{index}"),
@@ -417,10 +428,20 @@ fn release_export(released: &Released<'_>) -> String {
     } else {
         format!("<{}>", vec!["'_"; released.lifetimes].join(", "))
     };
-    format!(
+    let release = format!(
         "#[unsafe(export_name = \"{export}\")] pub extern \"C\" fn {function}(address: usize) {{ crate::{SUPPORT_MODULE}::guarded(|| unsafe {{ {wire}::handle::release::<super::{name}{lifetimes}>({wire}::handle::Address(address)) }}) }}",
         export = released.export,
         function = released.function,
+        name = released.name,
+    );
+    let Some(copied) = &released.copied else {
+        return release;
+    };
+    // A copy is the value's bytes in a box of their own; making one runs nothing that panics.
+    format!(
+        "{release} #[unsafe(export_name = \"{export}\")] pub extern \"C\" fn {function}(address: usize) -> usize {{ crate::{SUPPORT_MODULE}::guarded(|| unsafe {{ {wire}::handle::give(*{wire}::handle::borrow::<super::{name}{lifetimes}>({wire}::handle::Address(address))) }}.0) }}",
+        export = copied.export,
+        function = copied.function,
         name = released.name,
     )
 }

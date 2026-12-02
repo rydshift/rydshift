@@ -31,10 +31,8 @@ fn handle_type(
         return Err(Why::Local);
     }
     let ty = tcx.type_of(def).instantiate_identity().skip_normalization();
-    if tcx.type_is_copy_modulo_regions(TypingEnv::fully_monomorphized(), ty) {
-        return Err(Why::Copy);
-    }
     Ok(HandleType {
+        copied: tcx.type_is_copy_modulo_regions(TypingEnv::fully_monomorphized(), ty),
         name: tcx.item_ident(def).to_string(),
         hosting: HandleHosting::Local {
             place: place(tcx, module, shared).map_err(|reason| Why::Unplaced(Box::new(reason)))?,
@@ -71,8 +69,10 @@ fn dependency_handle_types(resolver: &Resolver<'_>) -> Vec<(SymbolId, Result<Han
                     name: symbol.name.clone(),
                     hosting: HandleHosting::Dependency {
                         release: opaque.drop.clone(),
+                        copy: opaque.copy.clone(),
                     },
                     exposed: adt.reachable,
+                    copied: opaque.copy.is_some(),
                 }),
             ))
         })

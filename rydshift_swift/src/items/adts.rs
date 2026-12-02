@@ -6,13 +6,14 @@
 //! after each case's fields, which `_destructor` reads. A value that stays in an island is a
 //! struct of its handle.
 
-use rydshift_ir::adt::{Adt, AdtKind, Field, Representation, Variant};
+use rydshift_ir::adt::{Adt, AdtKind, Field, Opaque, Representation, Variant};
 use rydshift_ir::types::IntType;
 
 use crate::SwiftCodegen;
 use crate::drops::KEPT_DESTRUCTOR;
 use crate::generics::callables::{ErasedOf, erased};
 use crate::generics::type_params;
+use crate::island::header::c_function;
 use crate::island::wire::HANDLE;
 use crate::items::projected::projected_parameters;
 use crate::runtime::Runtime;
@@ -93,6 +94,10 @@ impl<'ir> SwiftCodegen<'ir> {
             return None;
         };
         let mut declaration = match &adt.representation {
+            Representation::Opaque(Opaque {
+                drop: Some(release),
+                copy: Some(_),
+            }) => self.kept(name, generics, requirements, release)?,
             Representation::Opaque(_) => held(name, generics, requirements),
             Representation::Fields(fields) => match fields.kind {
                 AdtKind::Struct => {
@@ -298,6 +303,62 @@ impl<'ir> SwiftCodegen<'ir> {
         })
     }
 }
+
+impl SwiftCodegen<'_> {
+    /// A `Copy` type whose values stay in an island: a struct of what frees each when nothing
+    /// reaches it, through the island's export `release`, read as the handle it holds.
+    fn kept(
+        &self,
+        name: String,
+        generics: Vec<String>,
+        requirements: Vec<Requirement>,
+        release: &str,
+    ) -> Option<Declaration> {
+        self.import_island()?;
+        let handle = Runtime::IslandHandle.ty(Vec::new());
+        let kept = Runtime::IslandKept.ty(Vec::new());
+        Some(Declaration::Struct {
+            name,
+            generics,
+            conforms: Vec::new(),
+            requirements,
+            members: vec![
+                Declaration::Stored {
+                    name: KEPT.to_owned(),
+                    ty: kept,
+                },
+                Declaration::Computed {
+                    name: HANDLE.to_owned(),
+                    ty: handle.clone(),
+                    get: vec![Statement::Return(Some(
+                        Expression::SelfValue.member(KEPT).member(HANDLE),
+                    ))],
+                    set: None,
+                },
+                Declaration::Initializer {
+                    params: vec![Param {
+                        escaping: true,
+                        label: Some(HANDLE.to_owned()),
+                        name: HANDLE.to_owned(),
+                        ty: handle,
+                        inout: false,
+                    }],
+                    body: vec![Statement::Assign {
+                        target: Expression::SelfValue.member(KEPT),
+                        value: Runtime::IslandKept.value().call(vec![
+                            self.island_entries(),
+                            Expression::name(HANDLE),
+                            Expression::Name(c_function(release)),
+                        ]),
+                    }],
+                },
+            ],
+        })
+    }
+}
+
+/// What holds a value of a `Copy` type that stays in an island.
+const KEPT: &str = "kept";
 
 /// A type whose values stay in an island: a struct of the handle generated code holds each by.
 fn held(name: String, generics: Vec<String>, requirements: Vec<Requirement>) -> Declaration {

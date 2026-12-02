@@ -1,8 +1,8 @@
 //! Values that stay in the island. A type that holds a raw pointer, or a union, has no form in
 //! the generated code: its values live in the island, and translated code holds each by a
-//! handle. Whatever reads or builds its fields is an island function; whatever only moves the
-//! value, lends it or keeps it in a collection is translated, and the island drops the value
-//! when translated code lets go of it. A formatter is lent to the island for what formats such
+//! handle. Whatever reads or builds its fields is an island function; whatever only moves or
+//! copies the value, lends it or keeps it in a collection is translated, and the island drops the
+//! value when translated code lets go of it. A formatter is lent to the island for what formats such
 //! a value, with its options, and what the island writes is written where it writes. Such a value
 //! may borrow another the island keeps, and the program may lend one for the rest of its run.
 
@@ -170,6 +170,32 @@ pub fn kept_length(text: &'static Text) -> usize {
     text.text.len()
 }
 
+/// Where a text starts: a value of the island that translated code copies as `Copy` does, each
+/// copy a value of its own that a change to another never reaches.
+#[derive(Clone, Copy)]
+pub struct Start(*const u8);
+
+impl Start {
+    pub fn of(text: &str) -> Start {
+        Start(text.as_ptr())
+    }
+
+    pub fn is(self, other: Start) -> bool {
+        std::ptr::eq(self.0, other.0)
+    }
+
+    pub fn advance(&mut self) {
+        self.0 = self.0.wrapping_add(1);
+    }
+}
+
+/// A translated value that holds a `Start`, copied part by part.
+#[derive(Clone, Copy)]
+pub struct Span {
+    start: Start,
+    length: usize,
+}
+
 /// The bits of a number, read as another.
 pub union Bits {
     float: f32,
@@ -275,6 +301,27 @@ pub fn main() {
     );
     let kept: &'static Text = Box::leak(Box::new(Text::of("kept")));
     println!("{} bytes kept for the run", kept_length(kept));
+
+    let start = Start::of("start");
+    let copied = start;
+    let mut advanced = start;
+    advanced.advance();
+    println!(
+        "a copy starts where the start does {}, an advanced one {}, a clone {}",
+        copied.is(start),
+        advanced.is(start),
+        start.clone().is(start)
+    );
+    let span = Span { start, length: 5 };
+    let mut moved = span;
+    moved.start.advance();
+    let starts = [start; 2];
+    println!(
+        "a span's copy {} of {}, a repeated start {}",
+        moved.start.is(span.start),
+        span.length,
+        starts[1].is(start)
+    );
 
     let bits = Bits::of(1.5);
     println!("1.5 is {:#010x}", bits.integer());

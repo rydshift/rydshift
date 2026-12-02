@@ -53,10 +53,11 @@ impl<'a> TsCodegen<'_, 'a> {
                 let fields = match &adt.representation {
                     Representation::Fields(fields) => fields,
                     // The island drops what it keeps, when generated code may hold any of it.
+                    // A value of a `Copy` type is let go of when nothing reaches it.
                     Representation::Opaque(opaque) => {
-                        return match opaque.drop {
-                            Some(_) => DropSupport::Plain,
-                            None => DropSupport::None,
+                        return match (&opaque.drop, &opaque.copy) {
+                            (Some(_), None) => DropSupport::Plain,
+                            (Some(_), Some(_)) | (None, _) => DropSupport::None,
                         };
                     }
                 };

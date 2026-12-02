@@ -59,13 +59,17 @@ tuples; the export holds what is borrowed and lends it for the call, so a borrow
 `&mut T` or `&mut [T]` itself: crossing as bytes, what it borrows is written back when the
 call ends, also when it ends in a panic, and read into the place that was lent before the panic goes on
 (`Island.sendChanging`). A struct, an enum or a union with a need of its own keeps its
-values in the island when it is not `Copy`, generic over no type or constant (a lifetime is
-no matter) and declared in a module: the
-generated code holds each by a handle (`Representation::Opaque`, `Island.handle`), and the
-island drops it through a drop export when the generated code lets go of it (`Island.release`),
-running its destructor there. This remains true when translated code in another crate holds the
-value: the declaring dependency's manifest hosts the drop export, and the program's one island
-includes that manifest. Within the declaring crate, whatever reads or builds its fields or tells
+values in the island when it is generic over no type or constant (a lifetime is no matter) and
+declared in a module: the generated code holds each by a handle (`Representation::Opaque`,
+`Island.handle`), and the island drops it through a drop export when the generated code lets go
+of it (`Island.release`), running its destructor there. A value of a `Copy` type is copied in the
+island, through a copy export, into a box of its own, so a change through one copy never reaches
+another; one lent by value is read where the program keeps holding it (`Access::Copied`). Such a
+type has no destructor, so the program frees each copy when nothing reaches it: TypeScript
+through a `FinalizationRegistry` (`Island.copiedHandle`, `Island.copyHandle`), Swift in the
+`deinit` of what holds the handle (`IslandKept`, `Island.copy`). This remains true when
+translated code in another crate holds the value: the declaring dependency's manifest hosts the
+drop and copy exports, and the program's one island includes that manifest. Within the declaring crate, whatever reads or builds its fields or tells
 its variants apart is set aside with it (`representations`). Code outside that crate cannot be
 moved into the declaring crate's island and is refused when it reaches the representation. A
 handle crosses as `T`, `&T` or `&mut T`, borrowed for as long as the program likes, `'static`

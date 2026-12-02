@@ -184,6 +184,8 @@ pub enum Lend {
 pub enum Access {
     /// The value itself, which the host gives back.
     Moved,
+    /// A copy of a value whose type is `Copy`, read where the host keeps holding it.
+    Copied,
     Shared,
     Mutable,
 }
@@ -220,6 +222,9 @@ pub struct HandleType {
     pub hosting: HandleHosting,
     /// Whether code outside the crate can name the type.
     pub exposed: bool,
+    /// Whether the type is `Copy`: each copy the host makes is a value of its own, copied in the
+    /// island.
+    pub copied: bool,
 }
 
 /// Where the release export for a type whose values stay in an island lives.
@@ -229,8 +234,12 @@ pub enum HandleHosting {
     /// type with each of the `lifetimes` it is generic over elided.
     Local { place: Place, lifetimes: usize },
     /// The type belongs to a linked crate, whose island manifest already owns its release
-    /// export. A type no island function gives to translated code has no such export.
-    Dependency { release: Option<String> },
+    /// export, and its copy export where it is `Copy`. A type no island function gives to
+    /// translated code has neither.
+    Dependency {
+        release: Option<String>,
+        copy: Option<String>,
+    },
 }
 
 /// The end of a module, as a place in a source file: where something is written that must
@@ -417,8 +426,6 @@ pub enum Why {
     OwnedInBorrow,
     /// An array whose length is a parameter.
     UnknownLength,
-    /// A value of it stays in an island, which is never a copy of anything.
-    Copy,
     /// A value of it stays in an island, and the handle to it crosses only by itself.
     Held,
     /// It borrows for as long as the program runs, and what an export lends lives for the
@@ -440,9 +447,6 @@ impl fmt::Display for Why {
             Why::LongTuple => formatter.write_str("has more than eight fields"),
             Why::OwnedInBorrow => formatter.write_str("is owned beside what is borrowed"),
             Why::UnknownLength => formatter.write_str("has a length that is not known"),
-            Why::Copy => formatter.write_str(
-                "is `Copy`, and a value that stays in an island is never copied out of it",
-            ),
             Why::Held => {
                 formatter.write_str("stays in the island, and no value that crosses can hold it")
             }

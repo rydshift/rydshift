@@ -1,8 +1,8 @@
 //! Covers: fixtures_islands::island_handles, fixtures_islands::island_methods.
 //! Values that stay in the island, and methods that run there. A type holding a raw pointer, or
 //! a union, has no form in the generated code: translated code holds each by a handle, whatever
-//! reads or builds its fields runs in the island, whatever only moves, lends or keeps it is
-//! translated, and the island drops it when translated code lets go, a destructor that panics
+//! reads or builds its fields runs in the island, whatever only moves, copies, lends or keeps it
+//! is translated, and the island drops it when translated code lets go, a destructor that panics
 //! included; a formatter is lent to the island with its options. Such a value may borrow another
 //! the island keeps, and the program may lend one for the rest of its run. Methods of a type's
 //! own impl and of a trait's, with a receiver and without, in the type's module or another, are
@@ -164,6 +164,32 @@ pub fn kept_length(text: &'static Text) -> usize {
     text.text.len()
 }
 
+/// Where a text starts: a value of the island that translated code copies as `Copy` does, each
+/// copy a value of its own that a change to another never reaches.
+#[derive(Clone, Copy)]
+pub struct Start(*const u8);
+
+impl Start {
+    pub fn of(text: &str) -> Start {
+        Start(text.as_ptr())
+    }
+
+    pub fn is(self, other: Start) -> bool {
+        std::ptr::eq(self.0, other.0)
+    }
+
+    pub fn advance(&mut self) {
+        self.0 = self.0.wrapping_add(1);
+    }
+}
+
+/// A translated value that holds a `Start`, copied part by part.
+#[derive(Clone, Copy)]
+pub struct Span {
+    start: Start,
+    length: usize,
+}
+
 /// The bits of a number, read as another.
 pub union Bits {
     float: f32,
@@ -245,6 +271,26 @@ fn handles() {
         "reading at its start {}, {} bytes kept for the run",
         hello.reader().at_start(),
         kept_length(kept)
+    );
+    let start = Start::of("start");
+    let copied = start;
+    let mut advanced = start;
+    advanced.advance();
+    println!(
+        "a copy starts where the start does {}, an advanced one {}, a clone {}",
+        copied.is(start),
+        advanced.is(start),
+        start.clone().is(start)
+    );
+    let span = Span { start, length: 5 };
+    let mut moved = span;
+    moved.start.advance();
+    let starts = [start; 2];
+    println!(
+        "a span's copy {} of {}, a repeated start {}",
+        moved.start.is(span.start),
+        span.length,
+        starts[1].is(start)
     );
     println!("first gives {}", first.into_value());
 }

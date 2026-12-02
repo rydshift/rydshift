@@ -101,7 +101,7 @@ fn island_member(member: IslandMember) -> Expression {
 
 impl SwiftCodegen<'_> {
     /// The C module of the crate's island, which the module's file imports.
-    fn import_island(&self) -> Option<()> {
+    pub(crate) fn import_island(&self) -> Option<()> {
         match island_module(self.context.krate) {
             Ok(module) => {
                 self.imports.borrow_mut().insert(module);
@@ -116,7 +116,7 @@ impl SwiftCodegen<'_> {
 
     /// The support entries of the island the crate calls into, under the crate's key:
     /// `IslandEntries(key: .., outcome: .., ..)` of the C functions its header declares.
-    fn island_entries(&self) -> Expression {
+    pub(crate) fn island_entries(&self) -> Expression {
         let key = island_key(self.context.krate);
         let mut arguments = vec![Argument {
             label: Some("key".to_owned()),
@@ -147,6 +147,21 @@ impl SwiftCodegen<'_> {
                 ])
                 .tried(),
         ))
+    }
+
+    /// A copy of the value of a `Copy` type that stays in the island whose handle is `handle`:
+    /// the island's export `export` copies it into a place of its own.
+    pub(crate) fn island_copy(&self, export: &str, handle: Expression) -> Option<Expression> {
+        self.import_island()?;
+        Some(
+            island_member(IslandMember::Copy)
+                .call(vec![
+                    self.island_entries(),
+                    handle,
+                    Expression::Name(c_function(export)),
+                ])
+                .tried(),
+        )
     }
 
     /// The function generated for `function`, a member of `member`, which `island` reaches.

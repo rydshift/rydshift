@@ -44,7 +44,7 @@ use rustc_hir::def::DefKind;
 use rustc_hir::def_id::{CRATE_DEF_ID, DefId, LOCAL_CRATE, LocalDefId};
 use rustc_middle::ty::{Ty, TyCtxt};
 use rustc_span::{ErrorGuaranteed, Span};
-use rydshift_ir::adt::Representation;
+use rydshift_ir::adt::{Opaque, Representation};
 use rydshift_ir::crossing::{IntegerSites, StdCallee};
 use rydshift_ir::island::classification::Hosting;
 use rydshift_ir::island::home::has_island_functions;
@@ -68,8 +68,9 @@ pub struct Resolver<'tcx> {
     set_aside: BTreeSet<SymbolId>,
     /// The items set aside that are reached through an export of an island.
     islands: BTreeMap<SymbolId, Export>,
-    /// The types set aside whose values stay in the island, and the export that drops one.
-    opaque: BTreeMap<SymbolId, Option<String>>,
+    /// The types set aside whose values stay in the island, and the exports that drop and copy
+    /// one.
+    opaque: BTreeMap<SymbolId, Opaque>,
     spans: RefCell<SpanTable>,
     symbols: RefCell<SymbolTable>,
     symbol_ids: RefCell<FxHashMap<DefId, SymbolId>>,
@@ -192,7 +193,7 @@ impl<'tcx> Resolver<'tcx> {
         mut self,
         set_aside: BTreeSet<SymbolId>,
         islands: BTreeMap<SymbolId, Export>,
-        opaque: BTreeMap<SymbolId, Option<String>>,
+        opaque: BTreeMap<SymbolId, Opaque>,
     ) -> Self {
         self.set_aside = set_aside;
         self.islands = islands;
@@ -211,9 +212,9 @@ impl<'tcx> Resolver<'tcx> {
         self.reach.expresses.contains(&need)
     }
 
-    /// When `def_id` is a type whose values stay in the island: the export that drops one,
-    /// if the island gives any.
-    pub fn opaque(&self, def_id: DefId) -> Option<&Option<String>> {
+    /// When `def_id` is a type whose values stay in the island: the exports that drop and copy
+    /// one, if the island gives any.
+    pub fn opaque(&self, def_id: DefId) -> Option<&Opaque> {
         self.opaque.get(&self.symbol_of(def_id)?)
     }
 

@@ -41,6 +41,11 @@ pub enum IslandMember {
     WriteVariant,
     /// A value that stays in the island, as the handle it is held by.
     Handle,
+    /// A value of a `Copy` type that stays in the island, which the program holds until it no
+    /// longer reaches it.
+    CopiedHandle,
+    /// The copy of a value of a `Copy` type that stays in the island.
+    CopyHandle,
     /// The drop of a value that stays in the island.
     Release,
     /// A formatter lent to the island, as how it formats.
@@ -227,6 +232,8 @@ impl IslandMember {
             Self::Variant => "variant",
             Self::WriteVariant => "writeVariant",
             Self::Handle => "handle",
+            Self::CopiedHandle => "copiedHandle",
+            Self::CopyHandle => "copyHandle",
             Self::Release => "release",
             Self::Formatter => "formatter",
             Self::Formatted => "formatted",

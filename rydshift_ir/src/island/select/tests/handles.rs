@@ -4,6 +4,7 @@
 use std::collections::{BTreeMap, BTreeSet};
 
 use super::{analysed, declared, enabled, ids, item, place, site, span_id, symbol_id, symbols};
+use crate::adt::Opaque;
 use crate::island::classification::{
     Access, Candidate, CannotCross, Classification, Crossing, Given, HandleHosting, HandleType,
     Lend, Owner, Reach, Uncrossed, Why,
@@ -55,6 +56,7 @@ fn buffers() -> Classification {
                     lifetimes: 0,
                 },
                 exposed: false,
+                copied: false,
             }),
         )]),
         representations: BTreeMap::from([(
@@ -85,7 +87,13 @@ fn what_reaches_the_representation_of_a_kept_type_is_set_aside_with_it() {
     );
     assert_eq!(
         selection.opaque,
-        BTreeMap::from([(symbol_id(2), Some("rydshift:lib:fixture:drop:2".to_owned()))])
+        BTreeMap::from([(
+            symbol_id(2),
+            Opaque {
+                drop: Some("rydshift:lib:fixture:drop:2".to_owned()),
+                copy: None,
+            }
+        )])
     );
 }
 
@@ -140,8 +148,10 @@ fn a_dependency_handle_reuses_its_dependency_release_export() {
                 name: "DependencyValue".to_owned(),
                 hosting: HandleHosting::Dependency {
                     release: Some(release.clone()),
+                    copy: None,
                 },
                 exposed: true,
+                copied: false,
             }),
         )]),
         session: analysed(),
@@ -153,7 +163,13 @@ fn a_dependency_handle_reuses_its_dependency_release_export() {
     let selection = select(&crate_facts, &enabled(), &symbols());
     assert_eq!(
         selection.opaque,
-        BTreeMap::from([(dependency, Some(release))])
+        BTreeMap::from([(
+            dependency,
+            Opaque {
+                drop: Some(release),
+                copy: None,
+            }
+        )])
     );
     assert_eq!(
         selection.build.map(|build| build.exports),
@@ -171,7 +187,16 @@ fn a_kept_type_no_island_gives_a_value_of_has_nothing_to_drop() {
         .reach
         .insert(symbol_id(4), Reach::Named(BTreeSet::new()));
     let selection = select(&crate_facts, &enabled(), &symbols());
-    assert_eq!(selection.opaque, BTreeMap::from([(symbol_id(2), None)]));
+    assert_eq!(
+        selection.opaque,
+        BTreeMap::from([(
+            symbol_id(2),
+            Opaque {
+                drop: None,
+                copy: None,
+            }
+        )])
+    );
     assert_eq!(selection.build, None);
 }
 

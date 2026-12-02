@@ -64,6 +64,15 @@ public enum Island {
         call(entries) { drop(handle.address) }
     }
 
+    /// A copy of the value of a `Copy` type `handle` holds, in a place of its own, through the
+    /// copy export of its type.
+    public static func copy(
+        _ entries: IslandEntries, _ handle: IslandHandle,
+        _ copy: @convention(c) (Swift.UInt) -> Swift.UInt
+    ) -> IslandHandle {
+        IslandHandle(address: call(entries) { copy(handle.address) })
+    }
+
     /// How the last call into the island ended.
     /// Readies a call into the island: the program's standard output goes through it from now
     /// on, and, where the program aborts on a panic, the island knows what the program calls this

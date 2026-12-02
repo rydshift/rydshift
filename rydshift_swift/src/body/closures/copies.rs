@@ -2,7 +2,7 @@
 //! but a Swift closure shares what it captured, so each such closure in a copy is made again
 //! from copies of what it holds, and what holds it is built again around the copies.
 
-use rydshift_ir::adt::AdtKind;
+use rydshift_ir::adt::{AdtKind, Opaque, Representation};
 use rydshift_ir::call::{ConstArgument, Proof};
 use rydshift_ir::expression::Expression;
 use rydshift_ir::std_item::StdType;
@@ -12,10 +12,11 @@ use rydshift_ir::types::Type;
 use crate::body::Lowering;
 use crate::body::adts::built;
 use crate::body::expressions::tuple_field;
+use crate::island::wire::HANDLE;
 use crate::items::{VARIANT, accessor, field_name};
 use crate::runtime::Runtime;
 use crate::runtime::thrown::panics;
-use crate::swift::{Expression as SwiftExpression, Literal, Statement};
+use crate::swift::{Argument, Expression as SwiftExpression, Literal, Statement};
 use crate::types::holds_remade;
 
 impl<'ir> Lowering<'ir, '_> {
@@ -52,6 +53,7 @@ impl<'ir> Lowering<'ir, '_> {
             );
         }
         if !holds_remade(ty)
+            && !self.holds_kept(ty)
             && !bound
                 .iter()
                 .any(|proof| holds(ty, &proof.trait_ref.self_ty))
@@ -141,6 +143,46 @@ impl<'ir> Lowering<'ir, '_> {
         }
     }
 
+    /// Whether a value of `ty`, which is `Copy`, holds a value of a type that stays in an island,
+    /// which each copy copies there.
+    fn holds_kept(&self, ty: &Type) -> bool {
+        match ty {
+            Type::Adt(symbol, arguments, constants) => {
+                self.module.context.index.adt(*symbol).is_some_and(|adt| {
+                    match &adt.representation {
+                        Representation::Opaque(_) => true,
+                        Representation::Fields(fields) => fields
+                            .variants
+                            .iter()
+                            .flat_map(|variant| &variant.fields)
+                            .any(|field| {
+                                self.holds_kept(&adt.field_type(&field.ty, arguments, constants))
+                            }),
+                    }
+                })
+            }
+            Type::Tuple(parts) | Type::Std(_, parts) => {
+                parts.iter().any(|part| self.holds_kept(part))
+            }
+            Type::Array { element, .. } => self.holds_kept(element),
+            // A copy of a borrow borrows the same value.
+            Type::Unit
+            | Type::Never
+            | Type::Bool
+            | Type::Char
+            | Type::Str
+            | Type::Int(_)
+            | Type::Float(_)
+            | Type::Reference { .. }
+            | Type::Slice(_)
+            | Type::Function { .. }
+            | Type::TraitObject(_)
+            | Type::Parameter(_)
+            | Type::Projection { .. }
+            | Type::Host(_) => false,
+        }
+    }
+
     /// `value` as a constant the copies of its parts read.
     fn settle_copied(
         &mut self,
@@ -188,12 +230,25 @@ impl<'ir> Lowering<'ir, '_> {
             );
             return None;
         };
-        let Some(fields) = adt.fields() else {
-            self.module.error(
-                span,
-                "rydshift: a copy of a type whose fields the crate does not hold",
-            );
-            return None;
+        let fields = match &adt.representation {
+            Representation::Fields(fields) => fields,
+            // A value that stays in the island is copied there, into a place of its own.
+            Representation::Opaque(Opaque {
+                copy: Some(copy), ..
+            }) => {
+                let handle = self.module.island_copy(copy, value.member(HANDLE))?;
+                return Some(
+                    SwiftExpression::TypeName(self.ty(ty, span)?).call_with(vec![Argument {
+                        label: Some(HANDLE.to_owned()),
+                        value: handle,
+                    }]),
+                );
+            }
+            Representation::Opaque(Opaque { copy: None, .. }) => {
+                self.module
+                    .error(span, "rydshift: a copied value an island keeps has no copy");
+                return None;
+            }
         };
         let swift_type = self.ty(ty, span)?;
         let source = self.settle_copied(value, out);

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { u32 } from "../src/island/codec.ts";
-import { handle, Handle, release } from "../src/island/handle.ts";
+import { copiedHandle, copyHandle, handle, Handle, release } from "../src/island/handle.ts";
 import { begin, send } from "../src/island/island.ts";
 import { finish, string } from "../src/island/wire.ts";
 import { RustPanic } from "../src/lang/panic.ts";
@@ -53,6 +53,31 @@ describe("a value that stays in an island", () => {
 		const tally = handle.decode(send(island, "probe_tally", made));
 		const { output } = written(() => release(island, "probe_release_tally", tally));
 		expect(output).toBe("plums dropped at 0\n0 each\n");
+	});
+
+	it("of a `Copy` type is copied into a place of its own, which a change to another never reaches", async () => {
+		const island = await probe();
+		const made = begin();
+		u32.encode(made, 7);
+		const answer = send(island, "probe_mark", made);
+		const mark = copiedHandle(island, "probe_release_mark").decode(answer);
+		finish(answer);
+		expect(mark).toBeInstanceOf(Handle);
+		const copy = copyHandle(island, "probe_copy_mark", "probe_release_mark", mark);
+		expect(copy.address).not.toBe(mark.address);
+		const asked = (export_: string, held: Handle): number => {
+			const writer = begin();
+			handle.encode(writer, held);
+			const counted = send(island, export_, writer);
+			const value = u32.decode(counted);
+			finish(counted);
+			return value;
+		};
+		expect(asked("probe_bump_mark", copy)).toBe(8);
+		expect(asked("probe_mark_value", mark)).toBe(7);
+		// A copy lent by value is read where the program keeps holding it.
+		expect(asked("probe_mark_value", copy)).toBe(8);
+		expect(asked("probe_mark_value", copy)).toBe(8);
 	});
 
 	it("panics where it is dropped when its destructor panics, and the island goes on", async () => {

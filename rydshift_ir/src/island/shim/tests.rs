@@ -3,8 +3,8 @@
 use std::path::{Path, PathBuf};
 
 use super::{
-    Exported, Released, entries_module, entry_exports, exports_module, support_module, wire_files,
-    wire_module,
+    Copied, Exported, Released, entries_module, entry_exports, exports_module, support_module,
+    wire_files, wire_module,
 };
 use crate::island::classification::{
     Access, Crossing, Fields, Given, Home, Lend, Place, Record, RecordShape, Safety,
@@ -330,6 +330,23 @@ fn a_value_the_island_keeps_is_handed_on_by_its_handle_and_given_back_as_one() {
 }
 
 #[test]
+fn a_copy_of_a_kept_value_is_read_where_the_host_keeps_holding_it() {
+    let crossing = Crossing::Bytes {
+        params: vec![Lend::Handle(Access::Copied)],
+        output: Given::Encoded,
+    };
+    let written = export(
+        "__rydshift_island_5",
+        &crossing,
+        &home("super::is", Safety::Safe),
+    );
+    assert!(
+        written.contains("super::is(*unsafe { crate::__rydshift_wire::handle::borrow(held0) })"),
+        "{written}"
+    );
+}
+
+#[test]
 fn either_side_of_a_result_is_given_as_it_crosses() {
     let crossing = Crossing::Bytes {
         params: vec![Lend::Handle(Access::Shared)],
@@ -360,6 +377,7 @@ fn a_value_the_host_lets_go_of_is_dropped_in_the_island() {
                 function: "drop_2".to_owned(),
                 name: "Buffer",
                 lifetimes: 0,
+                copied: None,
             }]
         ),
         "mod __rydshift_exports { use super::*; #[unsafe(export_name = \"rydshift:lib:buffers:drop:2\")] pub extern \"C\" fn drop_2(address: usize) { crate::__rydshift_support::guarded(|| unsafe { crate::__rydshift_wire::handle::release::<super::Buffer>(crate::__rydshift_wire::handle::Address(address)) }) } }"
@@ -376,10 +394,33 @@ fn a_value_that_borrows_is_dropped_with_its_lifetimes_elided() {
             function: "drop_3".to_owned(),
             name: "Reader",
             lifetimes: 2,
+            copied: None,
         }],
     );
     assert!(
         written.contains("release::<super::Reader<'_, '_>>("),
+        "{written}"
+    );
+}
+
+#[test]
+fn a_value_of_a_copy_type_is_copied_into_a_box_of_its_own() {
+    let written = exports_module(
+        &[],
+        &[],
+        &[Released {
+            export: "rydshift:lib:starts:drop:4",
+            function: "drop_4".to_owned(),
+            name: "Start",
+            lifetimes: 0,
+            copied: Some(Copied {
+                export: "rydshift:lib:starts:copy:4",
+                function: "copy_4".to_owned(),
+            }),
+        }],
+    );
+    assert!(
+        written.contains("#[unsafe(export_name = \"rydshift:lib:starts:copy:4\")] pub extern \"C\" fn copy_4(address: usize) -> usize { crate::__rydshift_support::guarded(|| unsafe { crate::__rydshift_wire::handle::give(*crate::__rydshift_wire::handle::borrow::<super::Start>(crate::__rydshift_wire::handle::Address(address))) }.0) }"),
         "{written}"
     );
 }

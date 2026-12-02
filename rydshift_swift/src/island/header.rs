@@ -94,8 +94,13 @@ pub(crate) fn header_files(krate: &Crate) -> Result<Vec<OutputFile>, String> {
                 }
             }
             Item::Adt(adt) => {
-                if let Representation::Opaque(Opaque { drop: Some(export) }) = &adt.representation {
-                    declarations.push(declaration("void", export, "uintptr_t address"));
+                if let Representation::Opaque(Opaque { drop, copy }) = &adt.representation {
+                    if let Some(export) = drop {
+                        declarations.push(declaration("void", export, "uintptr_t address"));
+                    }
+                    if let Some(export) = copy {
+                        declarations.push(declaration("uintptr_t", export, "uintptr_t address"));
+                    }
                 }
             }
             Item::TypeAlias(_) | Item::Constant(_) => {}

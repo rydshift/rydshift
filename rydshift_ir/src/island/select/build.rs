@@ -7,9 +7,11 @@ use std::path::Path;
 use super::super::classification::{Candidate, Classification, HandleHosting, Place, Record};
 use super::super::manifest::{Injection, IslandBuild, Position, crate_key};
 use super::super::shim::{
-    Exported, Released, entries_module, exports_module, support_module, wire_files, wire_module,
+    Copied, Exported, Released, entries_module, exports_module, support_module, wire_files,
+    wire_module,
 };
 use super::Export;
+use crate::adt::Opaque;
 use crate::backend::IslandHost;
 use crate::need::Need;
 use crate::symbol::SymbolId;
@@ -31,7 +33,7 @@ pub(super) fn build<'selection>(
     classification: &'selection Classification,
     root: &Path,
     islands: &[(&'selection Export, &'selection Candidate)],
-    opaque: &'selection BTreeMap<SymbolId, Option<String>>,
+    opaque: &'selection BTreeMap<SymbolId, Opaque>,
 ) -> IslandBuild {
     let session = &classification.session;
     let mut modules: BTreeMap<&Place, Written<'_>> = BTreeMap::new();
@@ -60,16 +62,22 @@ pub(super) fn build<'selection>(
             .push(record);
     }
     let mut released = Vec::new();
-    for (symbol, export) in opaque {
-        if let (Some(export), Some(Ok(handle))) = (export, classification.handles.get(symbol))
+    for (symbol, exports) in opaque {
+        if let (Some(export), Some(Ok(handle))) =
+            (&exports.drop, classification.handles.get(symbol))
             && let HandleHosting::Local { place, lifetimes } = &handle.hosting
         {
             released.push(export.clone());
+            released.extend(exports.copy.clone());
             modules.entry(place).or_default().released.push(Released {
                 export,
                 function: format!("drop_{}", symbol.index),
                 name: &handle.name,
                 lifetimes: *lifetimes,
+                copied: exports.copy.as_deref().map(|export| Copied {
+                    export,
+                    function: format!("copy_{}", symbol.index),
+                }),
             });
         }
     }

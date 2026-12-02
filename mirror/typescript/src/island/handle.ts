@@ -18,6 +18,51 @@ export const handle: Wire<Handle> = {
 	decode: (reader) => new Handle(readU64(reader)),
 };
 
+/** A value of a `Copy` type, released through the export `release` of `island`. */
+interface Unreached {
+	readonly island: Island;
+	readonly release: string;
+	readonly address: bigint;
+}
+
+/**
+ * Frees each value of a `Copy` type the program no longer reaches. Such a value has no
+ * destructor, so when the island frees it is nothing the program can see.
+ */
+const unreached = new FinalizationRegistry<Unreached>(({ island, release, address }) => {
+	call(island, release, address);
+});
+
+/** The value of a `Copy` type at `address`, which the program holds until it no longer reaches it. */
+function held(island: Island, release: string, address: bigint): Handle {
+	const made = new Handle(address);
+	unreached.register(made, { island, release, address });
+	return made;
+}
+
+/**
+ * Values of a `Copy` type that stay in `island`: each one read is the program's until it no
+ * longer reaches it, and then released through the export `release`.
+ */
+export function copiedHandle(island: Island, release: string): Wire<Handle> {
+	return {
+		encode: handle.encode,
+		decode: (reader) => held(island, release, readU64(reader)),
+	};
+}
+
+/**
+ * A copy of `value`, of a `Copy` type that stays in `island`: a value of its own, made by the
+ * export `copy`, which the program holds as `copiedHandle` reads one.
+ */
+export function copyHandle(island: Island, copy: string, release: string, value: Handle): Handle {
+	const address = call(island, copy, value.address);
+	if (typeof address !== "bigint") {
+		throw new Error(`the island's copy \`${copy}\` gave no address`);
+	}
+	return held(island, release, address);
+}
+
 /**
  * Drops the value `held` holds, through the export `name` of the island: the program has let
  * go of it. A destructor that panics in the island panics here.

@@ -30,10 +30,12 @@ impl<'a> TsCodegen<'_, 'a> {
         let fields = match &adt.representation {
             Representation::Fields(fields) => fields,
             // The island runs the destructor and drops the fields, inside itself.
+            // A value of a `Copy` type is let go of when nothing reaches it.
             Representation::Opaque(opaque) => {
                 return opaque
                     .drop
                     .iter()
+                    .filter(|_| opaque.copy.is_none())
                     .map(|export| {
                         let release = self
                             .runtime_member(RuntimeValue::Island, IslandMember::Release.as_str());

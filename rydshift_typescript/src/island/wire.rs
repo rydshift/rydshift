@@ -3,7 +3,7 @@
 //! tuple, a struct or an enum the codec written out in place over the codecs of its parts.
 
 use oxc_ast::ast::{BinaryOperator, Expression as JsExpression, Statement};
-use rydshift_ir::adt::{Adt, AdtKind, Representation, Variant};
+use rydshift_ir::adt::{Adt, AdtKind, Opaque, Representation, Variant};
 use rydshift_ir::call::{ConstArgument, Proof};
 use rydshift_ir::island::home::Scalar;
 use rydshift_ir::symbol::SpanId;
@@ -370,6 +370,19 @@ impl<'a> TsCodegen<'_, 'a> {
         };
         let fields = match (&adt.representation, crossing) {
             (Representation::Fields(fields), _) => fields,
+            // A value of a `Copy` type is the program's until it no longer reaches it.
+            (
+                Representation::Opaque(Opaque {
+                    drop: Some(release),
+                    copy: Some(_),
+                }),
+                Crossing::Island,
+            ) => {
+                return self.js.call(
+                    self.island_member(IslandMember::CopiedHandle),
+                    [self.island_instance(), self.js.string(release)],
+                );
+            }
             (Representation::Opaque(_), Crossing::Island) => {
                 return self.island_member(IslandMember::Handle);
             }
