@@ -153,6 +153,7 @@ impl Untranslated {
             | StdItem::Path(_)
             | StdItem::CStr(_)
             | StdItem::Env(_)
+            | StdItem::ProcMacro(_)
             | StdItem::Num(_)
             | StdItem::OptionResult(_)
             | StdItem::Ops(_)
@@ -244,6 +245,7 @@ impl Untranslated {
             | StdType::CStr(_)
             | StdType::Env(_)
             | StdType::Fs(_)
+            | StdType::ProcMacro(_)
             | StdType::SocketAddr
             | StdType::SocketAddrV4
             | StdType::SocketAddrV6

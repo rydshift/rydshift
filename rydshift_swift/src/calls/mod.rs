@@ -42,6 +42,7 @@ mod options;
 mod panic;
 pub(crate) mod passed;
 mod paths;
+mod proc_macro;
 mod provided;
 mod ranges;
 mod reads;
@@ -260,6 +261,7 @@ impl<'ir> Lowering<'ir, '_> {
             StdItem::Fs(function) => {
                 self.fs_call(function, call, arguments, &expression.ty, span, out)
             }
+            StdItem::ProcMacro(function) => self.proc_macro_call(function, arguments, span, out),
             StdItem::CollectionMethod(method) => {
                 self.collection_method(method, call, arguments, &expression.ty, span, out)
             }

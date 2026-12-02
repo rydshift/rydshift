@@ -320,6 +320,8 @@ pub(in super::super) fn carried(standard: StdType) -> Carried {
         | StdType::StdinLock
         | StdType::StderrLock
         | StdType::PanicHookInfo
+        // What of `proc_macro` is no thread's but the one that made it.
+        | StdType::ProcMacro(_)
         | StdType::Iterator => Carried::Uncrossed,
     }
 }

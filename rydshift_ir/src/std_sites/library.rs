@@ -231,5 +231,25 @@ sites! {
         /// `env::set_var` and `env::remove_var` of a name or value the system refuses.
         EnvSetVar,
         EnvRemoveVar,
+        /// `proc_macro`'s bridge, which every constructor of a span or a token asks and which a
+        /// program that is no procedural macro does not have.
+        ProcMacroBridge,
+        /// `Punct::new` of a character no punctuation is.
+        ProcMacroPunctNew,
+        /// A float literal of a value that is not finite.
+        ProcMacroLiteralF32Unsuffixed,
+        ProcMacroLiteralF32Suffixed,
+        ProcMacroLiteralF64Unsuffixed,
+        ProcMacroLiteralF64Suffixed,
+        /// Where a stream's `FromIterator` and `Extend`, of trees and of streams, ask the
+        /// iterator's `size_hint` and call its `for_each`.
+        ProcMacroFromTreesSizeHint,
+        ProcMacroFromTreesForEach,
+        ProcMacroFromStreamsSizeHint,
+        ProcMacroFromStreamsForEach,
+        ProcMacroExtendTreesSizeHint,
+        ProcMacroExtendTreesForEach,
+        ProcMacroExtendStreamsSizeHint,
+        ProcMacroExtendStreamsForEach,
     }
 }

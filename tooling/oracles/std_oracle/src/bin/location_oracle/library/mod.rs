@@ -2,6 +2,7 @@
 //! `NonZero`, `Wrapping` and `Saturating`, clamps, radixes and the `Fn` traits.
 mod env;
 mod probes;
+mod proc_macro_sites;
 mod wrappers;
 
 use std::future::Future;
@@ -17,6 +18,7 @@ use super::record_caught;
 
 pub(super) fn record_sites() -> io::Result<()> {
     env::record_sites()?;
+    proc_macro_sites::record_sites()?;
     site("tupleCloneField", 1, 1, || {
         let _value = (Probe(0),).clone();
     })?;
@@ -251,7 +253,12 @@ pub(super) fn field(name: &str) -> Option<&'static str> {
         "lazyLockPoisoned", "onceCellCloneValue", "onceLockCloneValue", "cursorCloneInner",
         "cursorCloneFromInner",
         "cursorEqInner", "envArgsNext", "envArgsNextBack", "envVarsKey", "envVarsValue", "envSetVar",
-        "envRemoveVar",
+        "envRemoveVar", "procMacroBridge", "procMacroPunctNew", "procMacroLiteralF32Unsuffixed",
+        "procMacroLiteralF32Suffixed", "procMacroLiteralF64Unsuffixed",
+        "procMacroLiteralF64Suffixed", "procMacroFromTreesSizeHint", "procMacroFromTreesForEach",
+        "procMacroFromStreamsSizeHint", "procMacroFromStreamsForEach",
+        "procMacroExtendTreesSizeHint", "procMacroExtendTreesForEach",
+        "procMacroExtendStreamsSizeHint", "procMacroExtendStreamsForEach",
     )
 }
 

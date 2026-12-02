@@ -1,10 +1,12 @@
-//! The TypeScript types of the standard library's paths, C strings, files and environment.
+//! The TypeScript types of the standard library's paths, C strings, files and environment, and
+//! of `proc_macro`.
 
 use oxc_ast::ast::TSType;
 use rydshift_ir::std_item::c_str::CStrType;
 use rydshift_ir::std_item::env::EnvType;
 use rydshift_ir::std_item::fs::FsType;
 use rydshift_ir::std_item::path::PathType;
+use rydshift_ir::std_item::proc_macro::ProcMacroType;
 use rydshift_ir::types::{IntType, Type};
 
 use crate::TsCodegen;
@@ -66,5 +68,23 @@ impl<'a> TsCodegen<'_, 'a> {
             EnvType::VarError => RuntimeType::VarError,
             EnvType::JoinPathsError => RuntimeType::JoinPathsError,
         })
+    }
+
+    /// A stream is the runtime's empty one, and its trees the runtime's iterator of none; a
+    /// `Delimiter` and a `Spacing` are their variants' names; no value of any other exists.
+    pub(super) fn proc_macro_type(&self, held: ProcMacroType, ty: &Type) -> TSType<'a> {
+        match held {
+            ProcMacroType::TokenStream => self.runtime_type(RuntimeType::TokenStream),
+            ProcMacroType::TokenStreamIntoIter => self.iterator_type(ty),
+            ProcMacroType::ExpandError => self.runtime_type(RuntimeType::ExpandError),
+            ProcMacroType::Delimiter | ProcMacroType::Spacing => self.js.ty_string(),
+            ProcMacroType::Span
+            | ProcMacroType::Group
+            | ProcMacroType::Punct
+            | ProcMacroType::Ident
+            | ProcMacroType::Literal
+            | ProcMacroType::TokenTree
+            | ProcMacroType::LexError => self.js.ty_never(),
+        }
     }
 }

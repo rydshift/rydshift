@@ -38,6 +38,8 @@ pub(super) fn iter_method(function: IterFunction) -> Option<IterMethod> {
         IterFunction::CollectUnit => IterMethod::CollectUnit,
         IterFunction::CollectOptionUnit => IterMethod::CollectOptionUnit,
         IterFunction::CollectResultUnit => IterMethod::CollectResultUnit,
+        IterFunction::CollectTokenTrees => IterMethod::CollectTokenTrees,
+        IterFunction::CollectTokenStreams => IterMethod::CollectTokenStreams,
         IterFunction::Count => IterMethod::Count,
         IterFunction::Eq => IterMethod::Eq,
         IterFunction::Find => IterMethod::Find,

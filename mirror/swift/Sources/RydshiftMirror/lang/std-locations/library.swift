@@ -211,6 +211,20 @@ public struct LibraryLocations: Sendable {
     public let envVarsValue: Location
     public let envSetVar: Location
     public let envRemoveVar: Location
+    public let procMacroBridge: Location
+    public let procMacroPunctNew: Location
+    public let procMacroLiteralF32Unsuffixed: Location
+    public let procMacroLiteralF32Suffixed: Location
+    public let procMacroLiteralF64Unsuffixed: Location
+    public let procMacroLiteralF64Suffixed: Location
+    public let procMacroFromTreesSizeHint: Location
+    public let procMacroFromTreesForEach: Location
+    public let procMacroFromStreamsSizeHint: Location
+    public let procMacroFromStreamsForEach: Location
+    public let procMacroExtendTreesSizeHint: Location
+    public let procMacroExtendTreesForEach: Location
+    public let procMacroExtendStreamsSizeHint: Location
+    public let procMacroExtendStreamsForEach: Location
 
     public init(
         integerPowI8Overflow: Location,
@@ -421,7 +435,21 @@ public struct LibraryLocations: Sendable {
         envVarsKey: Location,
         envVarsValue: Location,
         envSetVar: Location,
-        envRemoveVar: Location
+        envRemoveVar: Location,
+        procMacroBridge: Location,
+        procMacroPunctNew: Location,
+        procMacroLiteralF32Unsuffixed: Location,
+        procMacroLiteralF32Suffixed: Location,
+        procMacroLiteralF64Unsuffixed: Location,
+        procMacroLiteralF64Suffixed: Location,
+        procMacroFromTreesSizeHint: Location,
+        procMacroFromTreesForEach: Location,
+        procMacroFromStreamsSizeHint: Location,
+        procMacroFromStreamsForEach: Location,
+        procMacroExtendTreesSizeHint: Location,
+        procMacroExtendTreesForEach: Location,
+        procMacroExtendStreamsSizeHint: Location,
+        procMacroExtendStreamsForEach: Location
     ) {
         self.integerPowI8Overflow = integerPowI8Overflow
         self.integerPowI16Overflow = integerPowI16Overflow
@@ -632,5 +660,19 @@ public struct LibraryLocations: Sendable {
         self.envVarsValue = envVarsValue
         self.envSetVar = envSetVar
         self.envRemoveVar = envRemoveVar
+        self.procMacroBridge = procMacroBridge
+        self.procMacroPunctNew = procMacroPunctNew
+        self.procMacroLiteralF32Unsuffixed = procMacroLiteralF32Unsuffixed
+        self.procMacroLiteralF32Suffixed = procMacroLiteralF32Suffixed
+        self.procMacroLiteralF64Unsuffixed = procMacroLiteralF64Unsuffixed
+        self.procMacroLiteralF64Suffixed = procMacroLiteralF64Suffixed
+        self.procMacroFromTreesSizeHint = procMacroFromTreesSizeHint
+        self.procMacroFromTreesForEach = procMacroFromTreesForEach
+        self.procMacroFromStreamsSizeHint = procMacroFromStreamsSizeHint
+        self.procMacroFromStreamsForEach = procMacroFromStreamsForEach
+        self.procMacroExtendTreesSizeHint = procMacroExtendTreesSizeHint
+        self.procMacroExtendTreesForEach = procMacroExtendTreesForEach
+        self.procMacroExtendStreamsSizeHint = procMacroExtendStreamsSizeHint
+        self.procMacroExtendStreamsForEach = procMacroExtendStreamsForEach
     }
 }

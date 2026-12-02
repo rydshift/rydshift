@@ -44,7 +44,8 @@
     extend_one,
     exact_size_is_empty,
     iter_is_partitioned,
-    iter_partition_in_place
+    iter_partition_in_place,
+    proc_macro_expand,
 )]
 #![expect(
     internal_features,
@@ -54,6 +55,9 @@
     incomplete_features,
     reason = "generic constants, unsized const parameters, deref, guard and never patterns are cases"
 )]
+
+// Loaded here, where the gate that names its feature is, so every build of the crate knows it.
+extern crate proc_macro;
 
 pub mod account_formats;
 pub mod adapters;
@@ -165,6 +169,7 @@ pub mod peeked_mut;
 pub mod places;
 pub mod places_written;
 pub mod pointers;
+pub mod proc_macros;
 pub mod program_values;
 pub mod programs_algorithms;
 pub mod programs_console;

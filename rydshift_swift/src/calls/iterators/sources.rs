@@ -116,6 +116,8 @@ impl Lowering<'_, '_> {
             | IterFunction::CollectUnit
             | IterFunction::CollectOptionUnit
             | IterFunction::CollectResultUnit
+            | IterFunction::CollectTokenTrees
+            | IterFunction::CollectTokenStreams
             | IterFunction::Count
             | IterFunction::Eq
             | IterFunction::Find

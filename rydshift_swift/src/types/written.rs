@@ -11,6 +11,7 @@ use rydshift_ir::std_item::fmt::FmtTrait;
 use rydshift_ir::std_item::fs::FsType;
 use rydshift_ir::std_item::iterator_type::{Lender, StdIterator};
 use rydshift_ir::std_item::path::PathType;
+use rydshift_ir::std_item::proc_macro::ProcMacroType;
 use rydshift_ir::std_item::{EntryVariant, StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::{Captures, IntType, Type};
@@ -142,6 +143,26 @@ impl SwiftCodegen<'_> {
             Type::Std(StdType::Env(env), _) => match env {
                 EnvType::VarError => Runtime::VarError.ty(Vec::new()),
                 EnvType::JoinPathsError => Runtime::JoinPathsError.ty(Vec::new()),
+            },
+            // A stream is the runtime's empty one, and its trees the runtime's iterator of none;
+            // a `Delimiter` and a `Spacing` are their variants' names; no value of any other
+            // exists.
+            Type::Std(StdType::ProcMacro(held), _) => match held {
+                ProcMacroType::TokenStream => Runtime::TokenStream.ty(Vec::new()),
+                ProcMacroType::TokenStreamIntoIter => {
+                    Runtime::Iter.ty(vec![SwiftType::named("Swift", &["Never"])])
+                }
+                ProcMacroType::ExpandError => Runtime::ExpandError.ty(Vec::new()),
+                ProcMacroType::Delimiter | ProcMacroType::Spacing => {
+                    SwiftType::named("Swift", &["String"])
+                }
+                ProcMacroType::Span
+                | ProcMacroType::Group
+                | ProcMacroType::Punct
+                | ProcMacroType::Ident
+                | ProcMacroType::Literal
+                | ProcMacroType::TokenTree
+                | ProcMacroType::LexError => SwiftType::named("Swift", &["Never"]),
             },
             // A buffer of vectored io is the slice of bytes it views.
             Type::Std(standard @ (StdType::IoSlice | StdType::IoSliceMut), _) => self.swift_type(

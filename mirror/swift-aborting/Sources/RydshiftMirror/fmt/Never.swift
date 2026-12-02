@@ -14,3 +14,11 @@ extension Never {
         public static func fmt(_ value: Never, _ formatter: Formatter) -> FmtResult {}
     }
 }
+
+/// `Error` of a type no value has, such as `proc_macro::LexError`.
+extension Never {
+    public enum Error: ErrorWitness {
+        public typealias Bound0 = Never.Debug
+        public typealias Bound1 = Never.Display
+    }
+}

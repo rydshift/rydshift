@@ -156,6 +156,11 @@ pub(crate) enum Runtime {
     SplitPaths,
     VarError,
     JoinPathsError,
+    /// `proc_macro` outside a procedural macro: its functions, the empty stream, and the error
+    /// of expanding one.
+    ProcMacro,
+    TokenStream,
+    ExpandError,
     /// What writes an enum the runtime holds as its variant's name.
     NamedVariant,
     Fs,

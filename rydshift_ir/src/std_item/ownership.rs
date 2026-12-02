@@ -79,6 +79,8 @@ impl StdItem {
             | Self::Num(_)
             | Self::Ops(_)
             | Self::Panic(_)
+            // What a function of `proc_macro` is handed, an empty stream at most, has no glue.
+            | Self::ProcMacro(_)
             | Self::Range(_)
             | Self::Slice(_)
             // A split moves its predicate into the iterator it makes, which drops it.
@@ -289,6 +291,8 @@ impl IterFunction {
             | Self::CollectUnit
             | Self::CollectOptionUnit
             | Self::CollectResultUnit
+            | Self::CollectTokenTrees
+            | Self::CollectTokenStreams
             | Self::Copied
             | Self::Cloned
             | Self::All

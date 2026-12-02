@@ -6,6 +6,7 @@ use rydshift_ir::TargetFamily;
 use rydshift_ir::call::{Proof, ProofSource, TraitId, TrustedCapability};
 use rydshift_ir::std_item::fmt::FmtTrait;
 use rydshift_ir::std_item::iterator_display::IteratorDisplay;
+use rydshift_ir::std_item::proc_macro::ProcMacroType;
 use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
@@ -335,8 +336,11 @@ impl<'a> TsCodegen<'_, 'a> {
                 [self.runtime_member(value, TraitRecordMember::Debug.as_str())],
             ));
         }
+        // An io error's kind, an enum held by its variant's name and a type of `proc_macro` are
+        // written by the records generic code is handed.
         if matches!(ty.peel_references(), Type::Std(StdType::IoErrorKind, _))
             || held_by_name(ty.peel_references())
+            || ProcMacroType::of(ty.peel_references()).is_some()
         {
             let member = match formatting {
                 FmtTrait::Debug => TraitRecordMember::Debug,

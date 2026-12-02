@@ -99,6 +99,7 @@ pub fn reached(item: &CallItem) -> Reached {
             | StdItem::CStr(_)
             | StdItem::Env(_)
             | StdItem::Fs(_)
+            | StdItem::ProcMacro(_)
             | StdItem::Num(_)
             | StdItem::OptionResult(_)
             | StdItem::Panic(_)

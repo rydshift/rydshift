@@ -289,9 +289,15 @@ its name; `remove_dir_all` walks a tree by descriptor (`openat`, `unlinkat`), fo
 `OpenOptions`, `Permissions` or `DirBuilder` is a `MutRef` of the value, and `TryLockError`'s
 `Error` witness is `ErrorImpl`, apart from its variant `Error`. An `io::ErrorKind` is its variant's
 name, ordered and hashed by the discriminant its place in Rust's declaration gives it
-(`io/ErrorKinds.swift`); an `FpCategory` is its variant's name,
+(`io/ErrorKinds.swift`); an `FpCategory`, a `Delimiter` and a `Spacing` are their variants' names,
 written by `NamedVariant.Debug`.
 
+`proc_macro` is reached without its bridge, as a translated program is never a procedural macro
+(`proc_macro/`): a `TokenStream` is the empty struct, written as `TokenStream []` and as nothing,
+its trees an `Iter<Never>`; `expand_expr` gives the `ExpandError`; `FromIterator` and `Extend` of
+trees or streams ask the iterator's hint at their own sites, refuse a lower bound no buffer of
+20-byte trees or 4-byte handles holds, and step it. Every other type is `Never`, and its
+constructors panic as the bridge's absence makes them.
 
 ## `mirror/swift-aborting/`
 

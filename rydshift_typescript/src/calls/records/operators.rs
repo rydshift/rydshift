@@ -167,7 +167,7 @@ impl<'a> TsCodegen<'_, 'a> {
         };
         let gathered = self.std_call_with(
             StdCall {
-                item: from_iterator_item(collection)?,
+                item: from_iterator_item(collection, element)?,
                 impls: &bound.nested,
                 layouts: bound.layouts,
                 caller: None,

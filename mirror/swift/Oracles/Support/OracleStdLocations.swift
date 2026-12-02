@@ -776,5 +776,19 @@ public func oracleStdLocationsTable() -> StdLocations {
             envVarsKey: oraclePanicLocation,
             envVarsValue: oraclePanicLocation,
             envSetVar: oraclePanicLocation,
-            envRemoveVar: oraclePanicLocation))
+            envRemoveVar: oraclePanicLocation,
+            procMacroBridge: oraclePanicLocation,
+            procMacroPunctNew: oraclePanicLocation,
+            procMacroLiteralF32Unsuffixed: oraclePanicLocation,
+            procMacroLiteralF32Suffixed: oraclePanicLocation,
+            procMacroLiteralF64Unsuffixed: oraclePanicLocation,
+            procMacroLiteralF64Suffixed: oraclePanicLocation,
+            procMacroFromTreesSizeHint: oraclePanicLocation,
+            procMacroFromTreesForEach: oraclePanicLocation,
+            procMacroFromStreamsSizeHint: oraclePanicLocation,
+            procMacroFromStreamsForEach: oraclePanicLocation,
+            procMacroExtendTreesSizeHint: oraclePanicLocation,
+            procMacroExtendTreesForEach: oraclePanicLocation,
+            procMacroExtendStreamsSizeHint: oraclePanicLocation,
+            procMacroExtendStreamsForEach: oraclePanicLocation))
 }

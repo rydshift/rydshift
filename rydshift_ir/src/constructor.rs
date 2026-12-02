@@ -6,11 +6,12 @@ use super::std_item::collection::CollectionKind;
 use super::std_item::env::EnvType;
 use super::std_item::fs::FsType;
 use super::std_item::path::PathType;
+use super::std_item::proc_macro::ProcMacroType;
 use super::std_item::{EntryVariant, StdType};
 
 pub mod kinds;
 
-use kinds::{FpCategory, IoErrorKind, MulticastScope};
+use kinds::{Delimiter, FpCategory, IoErrorKind, MulticastScope, Spacing};
 
 #[derive(serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, Debug)]
 pub enum StdConstructor {
@@ -52,6 +53,9 @@ pub enum StdConstructor {
     FpCategory(FpCategory),
     /// A variant of `net::Ipv6MulticastScope`, held by its discriminant.
     MulticastScope(MulticastScope),
+    /// A variant of `proc_macro::Delimiter` and of `proc_macro::Spacing`, held by its name.
+    Delimiter(Delimiter),
+    Spacing(Spacing),
 }
 
 /// How an atomic access is ordered among the others: a variant of `sync::atomic::Ordering`.
@@ -103,6 +107,12 @@ impl StdConstructor {
         }
         if ty == StdType::FpCategory {
             return FpCategory::parse(variant).map(Self::FpCategory);
+        }
+        if ty == StdType::ProcMacro(ProcMacroType::Delimiter) {
+            return Delimiter::parse(variant).map(Self::Delimiter);
+        }
+        if ty == StdType::ProcMacro(ProcMacroType::Spacing) {
+            return Spacing::parse(variant).map(Self::Spacing);
         }
         if ty == StdType::Ipv6MulticastScope {
             return MulticastScope::parse(variant).map(Self::MulticastScope);

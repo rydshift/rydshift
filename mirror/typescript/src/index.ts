@@ -324,6 +324,8 @@ export {
 } from "./ffi/index.ts";
 export type { CStrType, FromBytesUntilNulErrorType, FromBytesWithNulErrorType, FromVecWithNulErrorType, IntoStringErrorType, NulErrorType } from "./ffi/index.ts";
 export type { CStrBytes } from "./ffi/index.ts";
+export { ExpandError, ProcMacro, TokenStream } from "./proc-macro/index.ts";
+export type { ExpandErrorType, TokenStreamType } from "./proc-macro/index.ts";
 export {
 	Fs, FsDirBuilder, FsDirEntry, FsFile, FsFileTimes, FsFileType, FsMetadata, FsOpenOptions, FsPermissions, FsReadDir,
 	FsTryLockError,

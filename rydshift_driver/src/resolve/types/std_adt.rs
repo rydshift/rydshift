@@ -239,7 +239,8 @@ impl<'tcx> Resolver<'tcx> {
                     | StdType::Path(_)
                     | StdType::CStr(_)
                     | StdType::Env(_)
-                    | StdType::Fs(_) => 0,
+                    | StdType::Fs(_)
+                    | StdType::ProcMacro(_) => 0,
                 };
                 let mut arguments: Vec<_> = args
                     .types()

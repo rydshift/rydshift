@@ -14,6 +14,7 @@ use rydshift_ir::call::TraitId;
 use rydshift_ir::generics::GenericParamId;
 use rydshift_ir::host::HostType;
 use rydshift_ir::host::swift::SwiftHostType;
+use rydshift_ir::std_item::proc_macro::ProcMacroType;
 use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::types::{AssociatedTypeId, FloatType, IntType, StdAssociatedType, Type};
 
@@ -194,6 +195,11 @@ pub(crate) fn yielded(ty: &Type) -> Option<Type> {
         StdType::Chars | StdType::CharToLowercase | StdType::CharToUppercase => Some(Type::Char),
         StdType::CharIndices => Some(Type::Tuple(vec![Type::Int(IntType::Usize), Type::Char])),
         StdType::Bytes => Some(Type::Int(IntType::U8)),
+        // The trees of a stream, of which there are none.
+        StdType::ProcMacro(ProcMacroType::TokenStreamIntoIter) => Some(Type::Std(
+            StdType::ProcMacro(ProcMacroType::TokenTree),
+            Vec::new(),
+        )),
         StdType::Lines | StdType::StrSplit | StdType::SplitWhitespace => Some(Type::Reference {
             mutable: false,
             pointee: Box::new(Type::Str),
@@ -293,6 +299,19 @@ pub(crate) fn yielded(ty: &Type) -> Option<Type> {
         | StdType::DecodeUtf16Error
         | StdType::Utf8Chunk
         | StdType::FpCategory
+        | StdType::ProcMacro(
+            ProcMacroType::TokenStream
+            | ProcMacroType::Delimiter
+            | ProcMacroType::Spacing
+            | ProcMacroType::ExpandError
+            | ProcMacroType::Span
+            | ProcMacroType::Group
+            | ProcMacroType::Punct
+            | ProcMacroType::Ident
+            | ProcMacroType::Literal
+            | ProcMacroType::TokenTree
+            | ProcMacroType::LexError,
+        )
         | StdType::Ordering
         | StdType::Alignment
         | StdType::AssertKind

@@ -85,7 +85,8 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             | StdItem::Path(_)
             | StdItem::CStr(_)
             | StdItem::Env(_)
-            | StdItem::Fs(_) => self.call_proofs(def_id, generic_args, span),
+            | StdItem::Fs(_)
+            | StdItem::ProcMacro(_) => self.call_proofs(def_id, generic_args, span),
             StdItem::Cell(function) => self.cell_impls(function, generic_args, span),
             StdItem::Char(
                 CharFunction::IsAlphabetic

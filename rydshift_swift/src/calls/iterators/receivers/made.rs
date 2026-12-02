@@ -10,6 +10,7 @@ use crate::types::{changed_in_place, yielded};
 use rydshift_ir::call::Proof;
 use rydshift_ir::std_item::StdType;
 use rydshift_ir::std_item::collection::CollectionKind;
+use rydshift_ir::std_item::proc_macro::ProcMacroType;
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
@@ -160,6 +161,13 @@ impl<'ir> Lowering<'ir, '_> {
                 let lent = value.member(method).call(Vec::new());
                 SwiftExpression::TypeName(Runtime::Elements.ty(Vec::new()))
                     .call_labelled("optional", lent.member("ok").call(Vec::new()))
+            }
+            // A stream gives its trees, of which there are none.
+            (Type::Std(StdType::ProcMacro(ProcMacroType::TokenStream), _), Borrow::Owned) => {
+                Runtime::ProcMacro
+                    .value()
+                    .member("intoIter")
+                    .call(vec![value])
             }
             // A channel's receiver gives what is sent until every sender is gone: by its own
             // iterator where it is given up, which drops it, and by one that borrows it otherwise.

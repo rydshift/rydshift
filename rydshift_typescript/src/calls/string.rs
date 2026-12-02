@@ -6,6 +6,7 @@ use rydshift_ir::expression::Expression;
 use rydshift_ir::std_item::StdType;
 use rydshift_ir::std_item::c_str::CStrType;
 use rydshift_ir::std_item::path::PathType;
+use rydshift_ir::std_item::proc_macro::ProcMacroType;
 use rydshift_ir::std_item::string::StringFunction;
 use rydshift_ir::symbol::{CallerLocation, SpanId};
 use rydshift_ir::types::Type;
@@ -420,7 +421,8 @@ impl<'a> TsCodegen<'_, 'a> {
                     | StdType::SocketAddrV4
                     | StdType::SocketAddrV6
                     | StdType::CStr(CStrType::CString)
-                    | StdType::Path(PathType::OsString | PathType::PathBuf),
+                    | StdType::Path(PathType::OsString | PathType::PathBuf)
+                    | StdType::ProcMacro(ProcMacroType::TokenStream | ProcMacroType::Literal),
                     _,
                 ),
             ) => {

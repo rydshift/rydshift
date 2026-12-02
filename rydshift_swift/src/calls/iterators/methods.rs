@@ -321,7 +321,9 @@ impl<'ir> Lowering<'ir, '_> {
             | IterFunction::CollectResultString
             | IterFunction::CollectUnit
             | IterFunction::CollectOptionUnit
-            | IterFunction::CollectResultUnit => {
+            | IterFunction::CollectResultUnit
+            | IterFunction::CollectTokenTrees
+            | IterFunction::CollectTokenStreams => {
                 return self.gathered(iterator, output, &receiver.ty, None, span);
             }
             // A cycle clones the iterator it holds, as an adapter holds one.

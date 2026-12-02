@@ -8,6 +8,7 @@ use rydshift_ir::std_item::StdType;
 use rydshift_ir::std_item::c_str::CStrType;
 use rydshift_ir::std_item::fs::FsType;
 use rydshift_ir::std_item::path::PathType;
+use rydshift_ir::std_item::proc_macro::ProcMacroType;
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::{Cloning, Type};
 
@@ -267,7 +268,8 @@ impl<'a> TsCodegen<'_, 'a> {
                 | StdType::CStr(CStrType::FromBytesUntilNulError)
                 // An enum held as its variant's name is text, which nothing changes.
                 | StdType::FpCategory
-                | StdType::IoErrorKind,
+                | StdType::IoErrorKind
+                | StdType::ProcMacro(ProcMacroType::Delimiter | ProcMacroType::Spacing),
                 _,
             ) => value,
             // An address, a part of a path and an error of a C string's bytes are a tag and what

@@ -18,6 +18,7 @@ use super::super::runtime::iterator::IterMethod;
 use super::super::runtime::javascript::ReferenceField;
 use super::super::runtime::vec::VecMethod;
 use super::super::types::boxed::boxed_mutable_reference;
+use super::accumulation::streams::stream_extension;
 
 /// The element type of a vector, an array or a slice, behind any references.
 pub(crate) fn element_of(ty: &Type) -> Option<&Type> {
@@ -99,6 +100,16 @@ impl<'a> TsCodegen<'_, 'a> {
                     self.glues_of(&item_fields),
                 ],
             );
+        }
+        // A stream is extended by the runtime's own `Extend`.
+        if function == VecFunction::Extend
+            && let Some(taken) = stream_extension(impls)
+        {
+            let mut values = values;
+            let (Some(target), Some(items)) = (values.next(), values.next()) else {
+                return self.rejected(span, "rydshift: a stream extension without its operands");
+            };
+            return self.stream_extended(taken, target, items);
         }
         // `()` extends by units, each of which its `for_each` takes and drops.
         if function == VecFunction::Extend

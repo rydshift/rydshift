@@ -43,6 +43,7 @@ pub mod option_result;
 pub mod ownership;
 pub mod panic;
 pub mod path;
+pub mod proc_macro;
 pub mod range;
 mod saturating;
 pub mod slice;
@@ -62,6 +63,7 @@ use env::EnvType;
 use fmt::FmtTrait;
 use fs::FsType;
 use path::PathType;
+use proc_macro::ProcMacroType;
 use traits::ViewTrait;
 
 /// Which of a map's entry types a value is of: `Entry`, or the entry one of its variants holds.
@@ -350,6 +352,8 @@ pub enum StdType {
     Env(EnvType),
     /// A type of `std::fs` other than its iterator.
     Fs(FsType),
+    /// A type of `proc_macro`.
+    ProcMacro(ProcMacroType),
     /// Any other iterator of the standard library, which cannot be cloned: a draining or a
     /// mutably borrowing one. Its first argument is the type of its items; the rest are the
     /// types of the values it owns.

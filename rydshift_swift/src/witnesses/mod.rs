@@ -27,6 +27,7 @@ mod owning_boxes;
 mod paths;
 mod places;
 mod primitives;
+mod proc_macro;
 mod projection_drops;
 mod ranges;
 mod readers;
@@ -148,6 +149,7 @@ impl SwiftCodegen<'_> {
                 .or_else(|| self.path_witness(proof, span))
                 .or_else(|| self.env_witness(proof).map(Some))
                 .or_else(|| self.fs_witness(proof).map(Some))
+                .or_else(|| self.proc_macro_witness(proof).map(Some))
         } else {
             None
         };

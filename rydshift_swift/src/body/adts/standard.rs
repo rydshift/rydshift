@@ -2,8 +2,7 @@
 //! patterns that take them apart.
 
 use rydshift_ir::body::MoveSite;
-use rydshift_ir::constructor::kinds::{FpCategory, IoErrorKind, MulticastScope};
-use rydshift_ir::constructor::{MemoryOrdering, StdConstructor, TaggedVariant};
+use rydshift_ir::constructor::{StdConstructor, TaggedVariant};
 use rydshift_ir::expression::{Expression, ExpressionKind, StdField};
 use rydshift_ir::pattern::Pattern;
 use rydshift_ir::std_item::collection::CollectionKind;
@@ -12,7 +11,10 @@ use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::{IntType, Type};
 
 use super::path_patterns::path_variant;
-use super::standard_names::{assert_kind_condition, comparison, ordering_case, tagged_members};
+use super::standard_names::{
+    assert_kind_condition, comparison, memory_ordering_case, multicast_scope,
+    named_variant_condition, ordering_case, tagged_members, variant_name,
+};
 use crate::body::Lowering;
 use crate::body::patterns::Matched;
 use crate::calls::fmt::alignment_case;
@@ -178,8 +180,10 @@ impl<'ir> Lowering<'ir, '_> {
                     .value()
                     .member(memory_ordering_case(*ordering)),
             ),
-            StdConstructor::IoErrorKind(kind) => Some(error_kind(*kind)),
-            StdConstructor::FpCategory(category) => Some(fp_category(*category)),
+            StdConstructor::IoErrorKind(kind) => Some(variant_name(kind.name())),
+            StdConstructor::FpCategory(category) => Some(variant_name(category.name())),
+            StdConstructor::Delimiter(delimiter) => Some(variant_name(delimiter.name())),
+            StdConstructor::Spacing(spacing) => Some(variant_name(spacing.name())),
             StdConstructor::MulticastScope(scope) => Some(multicast_scope(*scope)),
         }
     }
@@ -367,7 +371,7 @@ impl<'ir> Lowering<'ir, '_> {
                 Some(SwiftExpression::Binary {
                     operator: "==",
                     lhs: Box::new(place),
-                    rhs: Box::new(error_kind(*kind)),
+                    rhs: Box::new(variant_name(kind.name())),
                 }),
                 None,
                 None,
@@ -382,11 +386,17 @@ impl<'ir> Lowering<'ir, '_> {
                 None,
             ),
             StdConstructor::FpCategory(category) => (
-                Some(SwiftExpression::Binary {
-                    operator: "==",
-                    lhs: Box::new(place),
-                    rhs: Box::new(fp_category(*category)),
-                }),
+                Some(named_variant_condition(place, category.name())),
+                None,
+                None,
+            ),
+            StdConstructor::Delimiter(delimiter) => (
+                Some(named_variant_condition(place, delimiter.name())),
+                None,
+                None,
+            ),
+            StdConstructor::Spacing(spacing) => (
+                Some(named_variant_condition(place, spacing.name())),
                 None,
                 None,
             ),
@@ -464,37 +474,5 @@ pub(in crate::body) fn std_field_member(field: StdField) -> Option<&'static str>
             Some("_0")
         }
         StdField::WrappingValue | StdField::SaturatingValue => None,
-    }
-}
-
-/// An `io::ErrorKind`, held by the name Rust writes for it.
-fn error_kind(kind: IoErrorKind) -> SwiftExpression {
-    SwiftExpression::Typed {
-        literal: crate::swift::Literal::String(kind.name().to_owned()),
-        ty: crate::swift::Type::named("Swift", &["String"]),
-    }
-}
-
-/// The case of the runtime's `Ipv6MulticastScope` that `scope` is, named as Rust's variant.
-fn multicast_scope(scope: MulticastScope) -> SwiftExpression {
-    Runtime::Ipv6MulticastScope.value().member(scope.name())
-}
-
-/// An `FpCategory`, held by the name Rust writes for it.
-fn fp_category(category: FpCategory) -> SwiftExpression {
-    SwiftExpression::Typed {
-        literal: crate::swift::Literal::String(category.name().to_owned()),
-        ty: crate::swift::Type::named("Swift", &["String"]),
-    }
-}
-
-/// The case of the runtime's `AtomicOrdering` that `ordering` is, named as Rust's variant.
-fn memory_ordering_case(ordering: MemoryOrdering) -> &'static str {
-    match ordering {
-        MemoryOrdering::Relaxed => "Relaxed",
-        MemoryOrdering::Release => "Release",
-        MemoryOrdering::Acquire => "Acquire",
-        MemoryOrdering::AcqRel => "AcqRel",
-        MemoryOrdering::SeqCst => "SeqCst",
     }
 }

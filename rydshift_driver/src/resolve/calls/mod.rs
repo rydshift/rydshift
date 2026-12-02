@@ -27,6 +27,7 @@ mod string_impls;
 mod templates;
 mod threads;
 mod tried;
+mod unmade;
 mod values;
 mod wrapped;
 
@@ -148,6 +149,10 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
         let (callee, callee_args) = match &resolved_trait_method {
             Some((_, target, selected)) => (*target, *selected),
             None => (def_id, generic_args),
+        };
+        let operands = match self.unmade_call(site, callee, operands) {
+            Ok(unreached) => return unreached,
+            Err(operands) => operands,
         };
         match self.resolver.host_item(callee) {
             Some(HostItem::Web(WebItem::Binding(binding))) => {

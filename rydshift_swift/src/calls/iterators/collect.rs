@@ -4,6 +4,7 @@ use rydshift_ir::call::{Call, Proof};
 use rydshift_ir::layout::LayoutSite;
 use rydshift_ir::std_item::StdType;
 use rydshift_ir::std_item::collection::CollectionKind;
+use rydshift_ir::std_item::proc_macro::StreamCollection;
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
@@ -119,6 +120,16 @@ impl<'ir> Lowering<'ir, '_> {
                 },
                 span,
             );
+        }
+        // A stream makes room for the hint's lower bound, then takes each item.
+        if let (Stops::Never, Some(gathered)) = (stops, gathered_item)
+            && let Some(collection) = StreamCollection::of(collection, gathered)
+        {
+            let name = match collection {
+                StreamCollection::Trees => "collectTokenTrees",
+                StreamCollection::Streams => "collectTokenStreams",
+            };
+            return Some(iterator.member(name).call(Vec::new()).tried());
         }
         let layouts = built.and_then(|call| call.layouts);
         if let Some(converted) = self.converted_gathering(

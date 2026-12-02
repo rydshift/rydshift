@@ -773,5 +773,19 @@ func testStdLocationsTable() -> StdLocations {
             envVarsKey: testPanicLocation,
             envVarsValue: testPanicLocation,
             envSetVar: testPanicLocation,
-            envRemoveVar: testPanicLocation))
+            envRemoveVar: testPanicLocation,
+            procMacroBridge: testPanicLocation,
+            procMacroPunctNew: testPanicLocation,
+            procMacroLiteralF32Unsuffixed: testPanicLocation,
+            procMacroLiteralF32Suffixed: testPanicLocation,
+            procMacroLiteralF64Unsuffixed: testPanicLocation,
+            procMacroLiteralF64Suffixed: testPanicLocation,
+            procMacroFromTreesSizeHint: testPanicLocation,
+            procMacroFromTreesForEach: testPanicLocation,
+            procMacroFromStreamsSizeHint: testPanicLocation,
+            procMacroFromStreamsForEach: testPanicLocation,
+            procMacroExtendTreesSizeHint: testPanicLocation,
+            procMacroExtendTreesForEach: testPanicLocation,
+            procMacroExtendStreamsSizeHint: testPanicLocation,
+            procMacroExtendStreamsForEach: testPanicLocation))
 }

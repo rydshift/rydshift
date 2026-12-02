@@ -4,6 +4,7 @@ use super::super::super::Witnessed;
 use crate::runtime::{Concurrency, Reading, Runtime};
 use rydshift_ir::std_item::StdType;
 use rydshift_ir::std_item::fmt::FmtTrait;
+use rydshift_ir::std_item::proc_macro::ProcMacroType;
 
 /// A plain value of the standard library's, by what its impls are.
 pub(in crate::witnesses::standard) enum Plain {
@@ -22,7 +23,7 @@ pub(in crate::witnesses::standard) enum Plain {
     /// ordered and hashed by where `ErrorKind` declares it.
     IoErrorKind,
     /// An enum with no fields held as its variant's name, which its derives write, copy and
-    /// compare: an `FpCategory`.
+    /// compare: an `FpCategory`, a `Delimiter`, a `Spacing`.
     NamedVariant,
     /// A `Discriminant`, its discriminant's: compared, hashed and formatted as it.
     Discriminant,
@@ -156,6 +157,21 @@ impl Plain {
             (StdType::Ordering, Plain::Ordering),
             (StdType::IoErrorKind, Plain::IoErrorKind),
             (StdType::FpCategory, Plain::NamedVariant),
+            (
+                StdType::ProcMacro(ProcMacroType::Delimiter),
+                Plain::NamedVariant,
+            ),
+            (
+                StdType::ProcMacro(ProcMacroType::Spacing),
+                Plain::NamedVariant,
+            ),
+            (StdType::ProcMacro(ProcMacroType::Span), Plain::Never),
+            (StdType::ProcMacro(ProcMacroType::Group), Plain::Never),
+            (StdType::ProcMacro(ProcMacroType::Punct), Plain::Never),
+            (StdType::ProcMacro(ProcMacroType::Ident), Plain::Never),
+            (StdType::ProcMacro(ProcMacroType::Literal), Plain::Never),
+            (StdType::ProcMacro(ProcMacroType::TokenTree), Plain::Never),
+            (StdType::ProcMacro(ProcMacroType::LexError), Plain::Never),
             (StdType::Discriminant, Plain::Discriminant),
             (StdType::Poll, Plain::Poll),
             (StdType::NonZero, Plain::Integer),

@@ -2832,6 +2832,72 @@ pub fn location(site: StdPanicSite) -> (SiteFile, u32, u32) {
         StdPanicSite::Library(LibrarySite::EnvRemoveVar) => {
             (SiteFile::Library("library/std/src/env.rs"), 433, 29)
         }
+        StdPanicSite::Library(LibrarySite::ProcMacroFromTreesSizeHint) => {
+            (SiteFile::Library("library/proc_macro/src/lib.rs"), 475, 55)
+        }
+        StdPanicSite::Library(LibrarySite::ProcMacroFromTreesForEach) => {
+            (SiteFile::Library("library/proc_macro/src/lib.rs"), 476, 14)
+        }
+        StdPanicSite::Library(LibrarySite::ProcMacroFromStreamsSizeHint) => {
+            (SiteFile::Library("library/proc_macro/src/lib.rs"), 487, 57)
+        }
+        StdPanicSite::Library(LibrarySite::ProcMacroFromStreamsForEach) => {
+            (SiteFile::Library("library/proc_macro/src/lib.rs"), 488, 14)
+        }
+        StdPanicSite::Library(LibrarySite::ProcMacroExtendTreesSizeHint) => {
+            (SiteFile::Library("library/proc_macro/src/lib.rs"), 497, 55)
+        }
+        StdPanicSite::Library(LibrarySite::ProcMacroExtendTreesForEach) => {
+            (SiteFile::Library("library/proc_macro/src/lib.rs"), 498, 14)
+        }
+        StdPanicSite::Library(LibrarySite::ProcMacroExtendStreamsSizeHint) => {
+            (SiteFile::Library("library/proc_macro/src/lib.rs"), 507, 57)
+        }
+        StdPanicSite::Library(LibrarySite::ProcMacroExtendStreamsForEach) => {
+            (SiteFile::Library("library/proc_macro/src/lib.rs"), 508, 14)
+        }
+        StdPanicSite::Library(LibrarySite::ProcMacroBridge) => (
+            SiteFile::Compiled(
+                "/rustc/7189d39d9ce936881b8132c6addeaf3e295cd455/library/proc_macro/src/bridge/client.rs",
+            ),
+            200,
+            32,
+        ),
+        StdPanicSite::Library(LibrarySite::ProcMacroPunctNew) => (
+            SiteFile::Compiled(
+                "/rustc/7189d39d9ce936881b8132c6addeaf3e295cd455/library/proc_macro/src/lib.rs",
+            ),
+            1096,
+            13,
+        ),
+        StdPanicSite::Library(LibrarySite::ProcMacroLiteralF32Unsuffixed) => (
+            SiteFile::Compiled(
+                "/rustc/7189d39d9ce936881b8132c6addeaf3e295cd455/library/proc_macro/src/lib.rs",
+            ),
+            1425,
+            13,
+        ),
+        StdPanicSite::Library(LibrarySite::ProcMacroLiteralF32Suffixed) => (
+            SiteFile::Compiled(
+                "/rustc/7189d39d9ce936881b8132c6addeaf3e295cd455/library/proc_macro/src/lib.rs",
+            ),
+            1450,
+            13,
+        ),
+        StdPanicSite::Library(LibrarySite::ProcMacroLiteralF64Unsuffixed) => (
+            SiteFile::Compiled(
+                "/rustc/7189d39d9ce936881b8132c6addeaf3e295cd455/library/proc_macro/src/lib.rs",
+            ),
+            1470,
+            13,
+        ),
+        StdPanicSite::Library(LibrarySite::ProcMacroLiteralF64Suffixed) => (
+            SiteFile::Compiled(
+                "/rustc/7189d39d9ce936881b8132c6addeaf3e295cd455/library/proc_macro/src/lib.rs",
+            ),
+            1495,
+            13,
+        ),
         StdPanicSite::Library(LibrarySite::TupleCloneField) => {
             (SiteFile::Library("library/core/src/clone.rs"), 236, 5)
         }

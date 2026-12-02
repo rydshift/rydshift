@@ -1,6 +1,7 @@
 //! Iterator item types and capability proofs used while wrapping a receiver.
 
 use rydshift_ir::call::{Proof, ProofSource, TraitId};
+use rydshift_ir::std_item::proc_macro::ProcMacroType;
 use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::types::{AssociatedTypeId, StdAssociatedType, Type};
 
@@ -81,6 +82,13 @@ pub(crate) fn iterable_item(iterable: &Type) -> Option<Type> {
     } else {
         (None, iterable)
     };
+    // A stream is iterated as its trees.
+    if ProcMacroType::of(held) == Some(ProcMacroType::TokenStream) {
+        return Some(Type::Std(
+            StdType::ProcMacro(ProcMacroType::TokenTree),
+            Vec::new(),
+        ));
+    }
     let element = if let Type::Std(StdType::Vec | StdType::Option, parts) = held {
         parts.first()?
     } else if let Type::Array { element, .. } | Type::Slice(element) = held {

@@ -16,6 +16,7 @@ mod net;
 pub(crate) mod operators;
 mod own;
 pub(crate) mod paths;
+mod proc_macros;
 mod references;
 pub(crate) mod slice_index;
 mod standard;

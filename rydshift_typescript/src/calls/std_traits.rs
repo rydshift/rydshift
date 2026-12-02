@@ -358,7 +358,11 @@ impl<'a> TsCodegen<'_, 'a> {
             StdTraitMethodName::TryFrom => Some(StdItem::Num(NumFunction::TryFrom)),
             StdTraitMethodName::TryInto => Some(StdItem::Num(NumFunction::TryInto)),
             StdTraitMethodName::IntoIterator => into_iterator_item(&proof.trait_ref.self_ty),
-            StdTraitMethodName::FromIterator => from_iterator_item(&proof.trait_ref.self_ty),
+            StdTraitMethodName::FromIterator => proof
+                .trait_ref
+                .types()
+                .next()
+                .and_then(|element| from_iterator_item(&proof.trait_ref.self_ty, element)),
             StdTraitMethodName::Index => index_item(&proof.trait_ref.self_ty),
             StdTraitMethodName::Hash => None,
             StdTraitMethodName::FromStr => Some(StdItem::String(StringFunction::Parse)),

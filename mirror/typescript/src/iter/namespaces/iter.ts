@@ -220,3 +220,4 @@ export {
 	defaultRepeatN,
 	defaultRev,
 } from "../defaults.ts";
+export { fromStreams as collectTokenStreams, fromTrees as collectTokenTrees } from "../../proc-macro/proc-macro.ts";

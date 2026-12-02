@@ -99,7 +99,7 @@ impl<'a> TsCodegen<'_, 'a> {
         if let Type::Tuple(fields) = collected {
             return self.tuple_collection_record(bound, fields, element, span);
         }
-        let Some(item) = from_iterator_item(collected) else {
+        let Some(item) = from_iterator_item(collected, element) else {
             self.error(
                 span,
                 "rydshift: this impl of a standard trait is not generated",

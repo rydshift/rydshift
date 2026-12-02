@@ -56,6 +56,8 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             | IterFunction::CollectUnit
             | IterFunction::CollectOptionUnit
             | IterFunction::CollectResultUnit
+            | IterFunction::CollectTokenTrees
+            | IterFunction::CollectTokenStreams
             | IterFunction::Count
             | IterFunction::Find
             | IterFunction::Copied
@@ -259,6 +261,8 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             | IterFunction::CollectUnit
             | IterFunction::CollectOptionUnit
             | IterFunction::CollectResultUnit
+            | IterFunction::CollectTokenTrees
+            | IterFunction::CollectTokenStreams
             | IterFunction::Count
             | IterFunction::Eq
             | IterFunction::Find

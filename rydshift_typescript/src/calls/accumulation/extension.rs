@@ -7,6 +7,7 @@ use rydshift_ir::call::{Proof, StdTraitMethodName, TraitId};
 use rydshift_ir::expression::Expression;
 use rydshift_ir::std_item::extension::ReferencedItems;
 use rydshift_ir::std_item::item::StdItem;
+use rydshift_ir::std_item::proc_macro::StreamExtension;
 use rydshift_ir::std_item::vec::VecFunction;
 use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
@@ -76,6 +77,11 @@ impl<'a> TsCodegen<'_, 'a> {
                     ],
                 );
                 self.push(self.js.expr_stmt(extended));
+                return;
+            }
+            if let Some(taken) = StreamExtension::of(extended, element) {
+                let visited = self.stream_extended(taken, target_value, iterated);
+                self.push(self.js.expr_stmt(visited));
                 return;
             }
             // `()` takes each item and keeps none, by a `for_each` of its own.

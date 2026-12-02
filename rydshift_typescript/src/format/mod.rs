@@ -19,6 +19,7 @@ mod option_result;
 mod paired;
 mod panics;
 mod paths;
+mod proc_macro;
 mod ranges;
 mod records;
 mod released;
@@ -283,6 +284,7 @@ impl<'a> TsCodegen<'_, 'a> {
             StdItem::Fs(function) => {
                 self.fs_call(function, impls, arguments, output, values.collect(), span)
             }
+            StdItem::ProcMacro(function) => self.proc_macro_call(function, values.collect()),
             StdItem::Net(function) => self.js.call(
                 self.runtime_member(net_namespace(function.of()), function.runtime_name()),
                 values,

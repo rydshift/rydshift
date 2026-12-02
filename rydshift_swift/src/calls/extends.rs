@@ -6,6 +6,7 @@ use rydshift_ir::expression::Expression;
 use rydshift_ir::std_item::collection::CollectionKind;
 use rydshift_ir::std_item::collection_method::{CollectionCall, CollectionOperation};
 use rydshift_ir::std_item::extension::ReferencedItems;
+use rydshift_ir::std_item::proc_macro::StreamExtension;
 use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
@@ -175,6 +176,26 @@ impl<'ir> Lowering<'ir, '_> {
                     SwiftExpression::TypeName(witness)
                         .member("extendIterator")
                         .call(vec![extended, iterator])
+                        .tried(),
+                )
+            }
+            // A stream makes room for the hint's lower bound, then takes each item.
+            Some(stream @ Type::Std(StdType::ProcMacro(_), _))
+                if let Some(taken) = super::iterators::iterable_item(&iterable.ty)
+                    .and_then(|item| StreamExtension::of(stream, &item)) =>
+            {
+                let name = match taken {
+                    StreamExtension::Trees => "extendTrees",
+                    StreamExtension::Streams => "extendStreams",
+                    StreamExtension::Items => "extendItems",
+                };
+                Some(
+                    iterator
+                        .member(name)
+                        .call_with(vec![Argument {
+                            label: Some("into".to_owned()),
+                            value: extended,
+                        }])
                         .tried(),
                 )
             }

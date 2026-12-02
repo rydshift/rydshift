@@ -128,7 +128,10 @@ pub(super) fn parts(standard: StdType) -> Parts {
         | StdType::Iterated(StdIterator::Empty)
         | StdType::IoError
         | StdType::WriterPanicked
-        | StdType::Fs(FsType::TryLockError) => Parts::Own,
+        | StdType::Fs(FsType::TryLockError)
+        // What of `proc_macro` holds a variant, or is the empty stream, or of which no value
+        // exists.
+        | StdType::ProcMacro(_) => Parts::Own,
         // What lends a collection's elements holds those it has left, which a copy lends.
         StdType::Iterated(
             StdIterator::BTreeSetRange

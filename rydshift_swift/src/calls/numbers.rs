@@ -8,13 +8,14 @@ use rydshift_ir::std_item::StdType;
 use rydshift_ir::std_item::c_str::CStrType;
 use rydshift_ir::std_item::non_zero::held_integer;
 use rydshift_ir::std_item::num::{NumFunction, NumMethod, Numeric};
+use rydshift_ir::std_item::proc_macro::ProcMacroType;
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::{IntType, Type};
 
 use crate::body::Lowering;
 use crate::calls::net::net_runtime_of;
 use crate::runtime::{CText, Runtime};
-use crate::swift::{Expression as SwiftExpression, Statement};
+use crate::swift::{Expression as SwiftExpression, Statement, Type as SwiftType};
 use crate::types::{float, integer};
 
 mod cloned;
@@ -161,6 +162,28 @@ impl Lowering<'_, '_> {
                 SwiftExpression::TypeName(Runtime::Integer.ty(vec![integer(*int)]))
                     .member("nonZeroFromStr")
                     .call(vec![text]),
+            );
+        }
+        // A stream and a literal are lexed by the bridge, which a program has none of.
+        if let Some(Type::Std(
+            StdType::ProcMacro(held @ (ProcMacroType::TokenStream | ProcMacroType::Literal)),
+            _,
+        )) = target
+        {
+            let value = if *held == ProcMacroType::TokenStream {
+                Runtime::TokenStream.ty(Vec::new())
+            } else {
+                SwiftType::named("Swift", &["Never"])
+            };
+            return Some(
+                SwiftExpression::TypeName(
+                    Runtime::ProcMacro
+                        .ty(Vec::new())
+                        .member("FromStr", vec![value]),
+                )
+                .member("fromStr")
+                .call(vec![text])
+                .tried(),
             );
         }
         let parser = match target {

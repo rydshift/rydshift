@@ -19,6 +19,10 @@ pub enum IterFunction {
     CollectUnit,
     CollectOptionUnit,
     CollectResultUnit,
+    /// A `proc_macro::TokenStream` collected of trees and of streams, whose helpers make room for
+    /// the hint's lower bound and take each item.
+    CollectTokenTrees,
+    CollectTokenStreams,
     Count,
     Eq,
     Find,

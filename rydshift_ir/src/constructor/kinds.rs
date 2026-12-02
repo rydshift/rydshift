@@ -1,5 +1,5 @@
-//! What some constructors of the standard library hold: a multicast scope, a float's category
-//! and an `io::ErrorKind`, each by its variant's name.
+//! What some constructors of the standard library hold: a multicast scope, a float's category,
+//! an `io::ErrorKind` and `proc_macro`'s delimiters and spacings, each by its variant's name.
 
 /// The scope of a multicast address: a variant of `net::Ipv6MulticastScope`, each its scope's
 /// four bits.
@@ -255,6 +255,60 @@ impl IoErrorKind {
             Self::UnexpectedEof => "UnexpectedEof",
             Self::OutOfMemory => "OutOfMemory",
             Self::Other => "Other",
+        }
+    }
+}
+
+/// A variant of `proc_macro::Delimiter`, held by its name.
+#[derive(serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub enum Delimiter {
+    Parenthesis,
+    Brace,
+    Bracket,
+    None,
+}
+
+impl Delimiter {
+    pub fn parse(name: &str) -> Option<Self> {
+        Some(match name {
+            "Parenthesis" => Self::Parenthesis,
+            "Brace" => Self::Brace,
+            "Bracket" => Self::Bracket,
+            "None" => Self::None,
+            _ => return Option::None,
+        })
+    }
+
+    pub const fn name(self) -> &'static str {
+        match self {
+            Self::Parenthesis => "Parenthesis",
+            Self::Brace => "Brace",
+            Self::Bracket => "Bracket",
+            Self::None => "None",
+        }
+    }
+}
+
+/// A variant of `proc_macro::Spacing`, held by its name.
+#[derive(serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub enum Spacing {
+    Joint,
+    Alone,
+}
+
+impl Spacing {
+    pub fn parse(name: &str) -> Option<Self> {
+        Some(match name {
+            "Joint" => Self::Joint,
+            "Alone" => Self::Alone,
+            _ => return None,
+        })
+    }
+
+    pub const fn name(self) -> &'static str {
+        match self {
+            Self::Joint => "Joint",
+            Self::Alone => "Alone",
         }
     }
 }

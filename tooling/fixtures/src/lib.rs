@@ -40,7 +40,8 @@
     extend_one,
     exact_size_is_empty,
     iter_is_partitioned,
-    iter_partition_in_place
+    iter_partition_in_place,
+    proc_macro_expand,
 )]
 #![expect(
     internal_features,
@@ -50,6 +51,9 @@
     incomplete_features,
     reason = "generic constants, string constants, deref, guard and never patterns are fixture subjects"
 )]
+
+// Loaded here, where the gate that names its feature is, so every build of the crate knows it.
+extern crate proc_macro;
 
 // Basic features test modules
 pub mod console_test;
@@ -141,6 +145,7 @@ pub mod parse_generic;
 pub mod patterns;
 pub mod phantom_markers;
 pub mod pointer_integers;
+pub mod proc_macro_outside;
 pub mod process_id;
 pub mod range_bounds;
 pub mod range_values;

@@ -202,6 +202,8 @@ pub(super) fn std_drop(std_type: StdType) -> StdDrop {
             | FsType::FileTimes
             | FsType::TryLockError,
         )
+        // An empty stream, a variant, or what no value of exists.
+        | StdType::ProcMacro(_)
         | StdType::IoError
         | StdType::WriterPanicked
         | StdType::IoSlice

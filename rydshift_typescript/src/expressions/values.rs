@@ -269,7 +269,9 @@ impl<'a> TsCodegen<'_, 'a> {
                     | StdConstructor::AtomicOrdering(_)
                     | StdConstructor::MulticastScope(_)
                     | StdConstructor::IoErrorKind(_)
-                    | StdConstructor::FpCategory(_) => {
+                    | StdConstructor::FpCategory(_)
+                    | StdConstructor::Delimiter(_)
+                    | StdConstructor::Spacing(_) => {
                         return self
                             .rejected(span, "rydshift: non-Ordering constructor used as Ordering");
                     }
@@ -282,6 +284,8 @@ impl<'a> TsCodegen<'_, 'a> {
             ),
             StdConstructor::IoErrorKind(kind) => js.string(kind.name()),
             StdConstructor::FpCategory(category) => js.string(category.name()),
+            StdConstructor::Delimiter(delimiter) => js.string(delimiter.name()),
+            StdConstructor::Spacing(spacing) => js.string(spacing.name()),
             StdConstructor::MulticastScope(scope) => js.number(f64::from(scope.discriminant())),
             StdConstructor::Alignment(align) => js.string(AlignmentName::of(*align).as_str()),
             StdConstructor::AssertEq => js.string(AssertKind::Eq.as_str()),

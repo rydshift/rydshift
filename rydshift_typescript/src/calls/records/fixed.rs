@@ -4,6 +4,7 @@ use oxc_ast::ast::Expression as JsExpression;
 use rydshift_ir::call::{Proof, ProofSource};
 use rydshift_ir::expression::Expression;
 use rydshift_ir::std_item::StdType;
+use rydshift_ir::std_item::proc_macro::ProcMacroType;
 use rydshift_ir::symbol::{CallerLocation, SpanId};
 use rydshift_ir::types::Type;
 
@@ -36,6 +37,11 @@ impl<'a> TsCodegen<'_, 'a> {
             && let Type::Std(StdType::Future, arguments) = ty.peel_references()
         {
             return self.future_record(arguments);
+        }
+        if let Some(held) = ProcMacroType::of(ty.peel_references())
+            && let Some(record) = self.proc_macro_type_record(member, held)
+        {
+            return Some(record);
         }
         // A function pointer is equal to another by the address `ptr::fn_addr_eq` reads.
         if member == TraitRecordMember::PartialEq
@@ -285,7 +291,8 @@ pub(crate) fn held_by_name(ty: &Type) -> bool {
     matches!(
         ty,
         Type::Std(
-            StdType::FpCategory,
+            StdType::FpCategory
+                | StdType::ProcMacro(ProcMacroType::Delimiter | ProcMacroType::Spacing),
             _
         )
     )

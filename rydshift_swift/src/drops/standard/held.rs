@@ -214,6 +214,7 @@ impl Held {
             | StdType::DecodeUtf16Error
             | StdType::Utf8Chunk
             | StdType::FpCategory
+            | StdType::ProcMacro(_)
             | StdType::Ordering
             | StdType::Alignment
             | StdType::AssertKind

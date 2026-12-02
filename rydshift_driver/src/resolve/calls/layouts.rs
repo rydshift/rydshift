@@ -163,6 +163,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             | StdItem::CStr(_)
             | StdItem::Env(_)
             | StdItem::Fs(_)
+            | StdItem::ProcMacro(_)
             | StdItem::Num(_)
             | StdItem::Ops(_)
             | StdItem::OptionResult(_)

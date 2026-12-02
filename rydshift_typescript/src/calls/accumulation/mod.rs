@@ -5,6 +5,7 @@
 mod extension;
 mod paths;
 pub(super) mod records;
+pub(super) mod streams;
 mod types;
 
 use oxc_ast::ast::Expression as JsExpression;

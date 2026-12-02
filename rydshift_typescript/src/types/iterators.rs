@@ -3,6 +3,7 @@
 use oxc_ast::ast::TSType;
 use rydshift_ir::std_item::StdType;
 use rydshift_ir::std_item::iterator_type::StdIterator;
+use rydshift_ir::std_item::proc_macro::ProcMacroType;
 use rydshift_ir::types::{IntType, Type};
 
 use super::super::TsCodegen;
@@ -106,6 +107,8 @@ impl<'a> TsCodegen<'_, 'a> {
                 js.ty_tuple(vec![offset, js.ty_string()])
             }
             StdType::Bytes => js.ty_number(),
+            // The trees of a stream, of which there are none.
+            StdType::ProcMacro(ProcMacroType::TokenStreamIntoIter) => js.ty_never(),
             StdType::Chars | StdType::StrSplit | StdType::SplitWhitespace | StdType::Lines => {
                 js.ty_string()
             }
@@ -250,6 +253,7 @@ impl<'a> TsCodegen<'_, 'a> {
             | StdType::CStr(_)
             | StdType::Env(_)
             | StdType::Fs(_)
+            | StdType::ProcMacro(_)
             | StdType::IoError
             | StdType::IoErrorKind
             | StdType::Cursor
@@ -300,6 +304,7 @@ impl<'a> TsCodegen<'_, 'a> {
             StdType::BTreeMapRange => RuntimeType::UncountedIter,
             StdType::StrSplit | StdType::SplitWhitespace | StdType::Lines => RuntimeType::Iter,
             StdType::VecSplice => RuntimeType::SpliceIter,
+            StdType::ProcMacro(ProcMacroType::TokenStreamIntoIter) => RuntimeType::Iter,
             StdType::Iterated(kind) => return self.iterated_type(*kind, arguments),
             StdType::Iterator
             | StdType::MapIntoKeys
@@ -441,6 +446,7 @@ impl<'a> TsCodegen<'_, 'a> {
             | StdType::CStr(_)
             | StdType::Env(_)
             | StdType::Fs(_)
+            | StdType::ProcMacro(_)
             | StdType::IoError
             | StdType::IoErrorKind
             | StdType::Cursor

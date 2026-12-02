@@ -69,7 +69,9 @@ impl<'a> TsCodegen<'_, 'a> {
                 | StdConstructor::AtomicOrdering(_)
                 | StdConstructor::MulticastScope(_)
                 | StdConstructor::IoErrorKind(_)
-                | StdConstructor::FpCategory(_) => continue,
+                | StdConstructor::FpCategory(_)
+                | StdConstructor::Delimiter(_)
+                | StdConstructor::Spacing(_) => continue,
             };
             conditions.push(self.pattern_place_condition(pattern, &payload));
         }
@@ -124,7 +126,9 @@ impl<'a> TsCodegen<'_, 'a> {
                     | StdConstructor::AtomicOrdering(_)
                     | StdConstructor::MulticastScope(_)
                     | StdConstructor::IoErrorKind(_)
-                    | StdConstructor::FpCategory(_) => return js.bool(false),
+                    | StdConstructor::FpCategory(_)
+                    | StdConstructor::Delimiter(_)
+                    | StdConstructor::Spacing(_) => return js.bool(false),
                 };
                 js.binary(
                     place.read(self),
@@ -184,6 +188,16 @@ impl<'a> TsCodegen<'_, 'a> {
                 place.read(self),
                 BinaryOperator::StrictEquality,
                 js.string(category.name()),
+            ),
+            StdConstructor::Delimiter(delimiter) => js.binary(
+                place.read(self),
+                BinaryOperator::StrictEquality,
+                js.string(delimiter.name()),
+            ),
+            StdConstructor::Spacing(spacing) => js.binary(
+                place.read(self),
+                BinaryOperator::StrictEquality,
+                js.string(spacing.name()),
             ),
             StdConstructor::MulticastScope(scope) => js.binary(
                 place.read(self),

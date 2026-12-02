@@ -6,6 +6,7 @@ use rydshift_ir::adt::Adt;
 use rydshift_ir::call::Proof;
 use rydshift_ir::std_item::StdType;
 use rydshift_ir::std_item::c_str::CStrType;
+use rydshift_ir::std_item::proc_macro::ProcMacroType;
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
@@ -198,7 +199,8 @@ impl<'a> TsCodegen<'_, 'a> {
                 | StdType::CStr(CStrType::FromBytesUntilNulError)
                 // An enum held as its variant's name is text, which nothing changes.
                 | StdType::FpCategory
-                | StdType::IoErrorKind,
+                | StdType::IoErrorKind
+                | StdType::ProcMacro(ProcMacroType::Delimiter | ProcMacroType::Spacing),
                 _,
             ) => true,
             Type::Tuple(fields) => fields.iter().all(|field| self.identity_clone(field)),

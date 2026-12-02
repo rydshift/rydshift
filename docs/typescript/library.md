@@ -112,6 +112,18 @@ kind beside the owned
 kind-only form. Checked conversions from `char` to `u8` or `u16` return the runtime's distinct
 `TryFromCharError`; checked `u32` to `char` conversions return `CharTryFromError`.
 
+## `proc_macro`
+
+A translated program is never a procedural macro, so `proc_macro`'s bridge is never connected
+(`proc-macro/`). A `TokenStream` is only ever the empty one: `new` and `Default` make it, its
+`Display` writes nothing and its `Debug` `TokenStream []`, `is_empty` is true, `into_iter` gives no
+tree and `expand_expr` the `ExpandError`. `FromIterator` and `Extend` of trees or streams ask the
+iterator's hint at the helper's own site, refuse a lower bound no buffer of 20-byte trees or 4-byte
+stream handles holds, and step it. `Delimiter` and `Spacing` are their variants' names. A span or a
+token is only made by a constructor that asks the bridge, so the driver turns a call handed one into
+its earlier operands and no value; the constructors themselves panic as the bridge's absence makes
+them, after `Punct::new` refuses a character no punctuation and a float literal one not finite.
+
 ## Conversions
 
 A standard `From` that clones what a slice or an array borrows makes a vector, a boxed slice or a

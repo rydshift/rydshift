@@ -114,7 +114,9 @@ fn collect(pattern: &Pattern, path: &mut Walk, parts: &mut Vec<Taken>) -> bool {
                 | StdConstructor::AtomicOrdering(_)
                 | StdConstructor::MulticastScope(_)
                 | StdConstructor::IoErrorKind(_)
-                | StdConstructor::FpCategory(_) => None,
+                | StdConstructor::FpCategory(_)
+                | StdConstructor::Delimiter(_)
+                | StdConstructor::Spacing(_) => None,
             };
             match step {
                 Some(step) => fields

@@ -130,7 +130,9 @@ impl Lowering<'_, '_> {
                     | StdConstructor::AtomicOrdering(_)
                     | StdConstructor::MulticastScope(_)
                     | StdConstructor::IoErrorKind(_)
-                    | StdConstructor::FpCategory(_) => None,
+                    | StdConstructor::FpCategory(_)
+                    | StdConstructor::Delimiter(_)
+                    | StdConstructor::Spacing(_) => None,
                     StdConstructor::Alignment(_)
                     | StdConstructor::AssertEq
                     | StdConstructor::AssertNe

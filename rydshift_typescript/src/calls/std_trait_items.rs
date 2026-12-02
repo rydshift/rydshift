@@ -14,6 +14,7 @@ use rydshift_ir::std_item::once::OnceFunction;
 use rydshift_ir::std_item::ops::OpsFunction;
 use rydshift_ir::std_item::option_result::OptionResultFunction;
 use rydshift_ir::std_item::path::{PathFunction, PathType};
+use rydshift_ir::std_item::proc_macro::{ProcMacroFunction, ProcMacroType, StreamCollection};
 use rydshift_ir::std_item::string::StringFunction;
 use rydshift_ir::std_item::vec::VecFunction;
 use rydshift_ir::types::Type;
@@ -88,6 +89,9 @@ pub(super) fn deref_item(ty: &Type, index: &CrateIndex<'_>) -> Option<StdItem> {
 }
 
 pub(super) fn into_iterator_item(ty: &Type) -> Option<StdItem> {
+    if ProcMacroType::of(ty) == Some(ProcMacroType::TokenStream) {
+        return Some(StdItem::ProcMacro(ProcMacroFunction::TokenStreamIntoIter));
+    }
     if let Some(kind) = CollectionKind::of(ty) {
         return Some(StdItem::Collection(CollectionFunction::IntoIter(kind)));
     }
@@ -139,7 +143,10 @@ pub(super) fn into_iterator_item(ty: &Type) -> Option<StdItem> {
     })
 }
 
-pub(super) fn from_iterator_item(ty: &Type) -> Option<StdItem> {
+pub(super) fn from_iterator_item(ty: &Type, element: &Type) -> Option<StdItem> {
+    if let Some(collection) = StreamCollection::of(ty, element) {
+        return Some(StdItem::Iter(collection.function()));
+    }
     if let Some(kind) = CollectionKind::of(ty) {
         return Some(StdItem::Collection(CollectionFunction::Collect(kind)));
     }
