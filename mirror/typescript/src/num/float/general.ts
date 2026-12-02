@@ -196,6 +196,11 @@ export function signum(value: number): number {
     : 1;
 }
 
+/** `abs_sub`, as libm's `fdim`: the difference where `value` is the greater, and a NaN through. */
+export function absSub(single: boolean, value: number, other: number): number {
+  return value <= other ? 0 : rounded(single, value - other);
+}
+
 export function copysign(single: boolean, value: number, sign: number): number {
   return rounded(single, (sign < 0 || Object.is(sign, -0) ? -1 : 1) * Math.abs(value));
 }

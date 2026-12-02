@@ -49,6 +49,17 @@ pub(super) fn library_member(function: LibraryFunction) -> LibraryMember {
         LibraryFunction::CharsAsStr => {
             LibraryMember::Called(Called::Method("asStr"), Panics::Never)
         }
+        LibraryFunction::SliceIterAsSlice => {
+            LibraryMember::Called(Called::Method("asSlice"), Panics::Never)
+        }
+        LibraryFunction::AsciiEscapeDefault => LibraryMember::Called(
+            Called::Made(Runtime::AsciiEscape, "escapeDefault"),
+            Panics::Never,
+        ),
+        LibraryFunction::CharFromU32Unchecked => LibraryMember::Called(
+            Called::Made(Runtime::Char, "fromU32Unchecked"),
+            Panics::Never,
+        ),
         LibraryFunction::SliceFromRef => {
             LibraryMember::Called(Called::Made(Runtime::Slices, "fromRef"), Panics::Never)
         }

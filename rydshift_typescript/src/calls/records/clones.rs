@@ -452,9 +452,9 @@ impl<'a> TsCodegen<'_, 'a> {
             | StdIterator::StrEscapeDefault
             | StdIterator::StrEscapeUnicode => (CloneFunction::TextEscape, Vec::new()),
             // A `char`'s escape is the array of what it writes.
-            StdIterator::CharEscapeDefault | StdIterator::CharEscapeUnicode => {
-                (CloneFunction::Array, vec![item()])
-            }
+            StdIterator::CharEscapeDefault
+            | StdIterator::CharEscapeUnicode
+            | StdIterator::AsciiEscapeDefault => (CloneFunction::Array, vec![item()]),
             StdIterator::EncodeUtf16 => (CloneFunction::EncodeUtf16, Vec::new()),
             StdIterator::DecodeUtf16 => (CloneFunction::DecodeUtf16, Vec::new()),
             StdIterator::EscapeAscii => (CloneFunction::EscapeAscii, Vec::new()),

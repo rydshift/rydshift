@@ -353,6 +353,7 @@ fn throws(numeric: Numeric, method: NumMethod) -> bool {
         | NumMethod::Atanh
         | NumMethod::Hypot
         | NumMethod::Copysign
+        | NumMethod::AbsSub
         | NumMethod::MulAdd
         | NumMethod::Min
         | NumMethod::Max

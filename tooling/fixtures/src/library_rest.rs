@@ -1,7 +1,8 @@
 //! Functions of the standard library each called as a program would: unwrapping and counting
 //! shared values, borrowing a cell that may be borrowed, inspecting and combining options and
-//! results, trimming and splitting text by ASCII, making hashers, and filling, rotating and
-//! splitting slices.
+//! results, trimming and splitting text by ASCII, making hashers, filling, rotating and
+//! splitting slices, a byte's ASCII escape, what a slice's iterator has left, and a `char` made
+//! unchecked.
 
 use std::cell::RefCell;
 use std::hash::{BuildHasherDefault, DefaultHasher, RandomState};
@@ -251,6 +252,42 @@ fn dropping() {
     println!("filled {} {}", louds[0].0, louds[1].0);
 }
 
+fn escapes_and_views() {
+    let mut escape = std::ascii::escape_default(b'\n');
+    println!(
+        "{escape} [{escape:>6}] {escape:?} {} {:?}",
+        escape.len(),
+        escape.next()
+    );
+    println!("{escape} {:?} {:?}", escape.next_back(), escape.next());
+    let tab = std::ascii::escape_default(b'\t');
+    println!(
+        "{:?} {}",
+        tab.clone().collect::<Vec<u8>>(),
+        tab.rev().count()
+    );
+    let bytes: Vec<u8> = 0x7f_u8.escape_ascii().collect();
+    println!(
+        "{bytes:?} [{}] [{}]",
+        b'"'.escape_ascii(),
+        b'a'.escape_ascii()
+    );
+    let values = [1, 2, 3, 4];
+    let mut iter = values.iter();
+    println!("{:?}", iter.next());
+    println!("{:?}", iter.as_slice());
+    println!("{:?}", iter.next_back());
+    println!("{:?} {}", iter.as_slice(), iter.as_slice().len());
+    // SAFETY: each is a `char`.
+    let decoded = unsafe {
+        [
+            char::from_u32_unchecked(0x41),
+            std::char::from_u32_unchecked(0x1_F600),
+        ]
+    };
+    println!("{decoded:?}");
+}
+
 pub fn main() {
     dropping();
     shared();
@@ -259,6 +296,7 @@ pub fn main() {
     text();
     hashers();
     slices();
+    escapes_and_views();
 }
 
 pub fn panic_case_option_and_drop_panics() {

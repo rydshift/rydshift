@@ -4,10 +4,10 @@ import type { Result } from "../../../result/result.ts";
 import type { ParseFloatError } from "../parse.ts";
 import type { FloatNamespace } from "../types.ts";
 import {
-	abs as generalAbs, add as generalAdd, binaryRecord, ceil as generalCeil, clamp as generalClamp,
-	classify as generalClassify, cloneRecord, copysign as generalCopysign, debugRecord, defaultRecord,
-	displayRecord, div as generalDiv, expRecord, floor as generalFloor, fract as generalFract,
-	fromBigIntF32, fromBitsF32, fromStr as generalFromStr, fromStrRecord,
+	abs as generalAbs, absSub as generalAbsSub, add as generalAdd, binaryRecord, ceil as generalCeil,
+	clamp as generalClamp, classify as generalClassify, cloneRecord, copysign as generalCopysign,
+	debugRecord, defaultRecord, displayRecord, div as generalDiv, expRecord, floor as generalFloor,
+	fract as generalFract, fromBigIntF32, fromBitsF32, fromStr as generalFromStr, fromStrRecord,
 	isInfinite as generalIsInfinite, isNormal as generalIsNormal,
 	isSignNegative as generalIsSignNegative, isSignPositive as generalIsSignPositive,
 	isSubnormal as generalIsSubnormal, lowerHexRecord, max as generalMax, maximum as generalMaximum,
@@ -68,6 +68,7 @@ export function isSignPositive(value: number): boolean { return generalIsSignPos
 export function isSignNegative(value: number): boolean { return generalIsSignNegative(true, value); }
 export function signum(value: number): number { return generalSignum(value); }
 export function copysign(value: number, sign: number): number { return generalCopysign(true, value, sign); }
+export function absSub(value: number, other: number): number { return generalAbsSub(true, value, other); }
 export function totalCmp(left: number, right: number): Ordering { return generalTotalCmp(true, left, right); }
 export function nextUp(value: number): number { return generalNextUp(true, value); }
 export function nextDown(value: number): number { return generalNextDown(true, value); }

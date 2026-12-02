@@ -387,6 +387,7 @@ impl SwiftCodegen<'_> {
                 class(Runtime::StrEscape, Vec::new(), Vec::new())
             }
             StdIterator::EscapeAscii => class(Runtime::EscapeAscii, Vec::new(), Vec::new()),
+            StdIterator::AsciiEscapeDefault => class(Runtime::AsciiEscape, Vec::new(), Vec::new()),
             StdIterator::Utf8Chunks => {
                 Some(named("Utf8Chunks", Vec::new()).member("Clone", Vec::new()))
             }

@@ -304,6 +304,7 @@ impl Runtime {
             Runtime::CharEscape => "CharEscape",
             Runtime::StrEscape => "StrEscape",
             Runtime::EscapeAscii => "EscapeAscii",
+            Runtime::AsciiEscape => "AsciiEscape",
             Runtime::DynPartialEq => "DynPartialEq",
             Runtime::DynPartialOrd => "DynPartialOrd",
             Runtime::DynDeref => "DynDeref",

@@ -156,6 +156,7 @@ pub(super) fn parts(standard: StdType) -> Parts {
         StdType::Iterated(
             StdIterator::Borrowing(Lender::CharEscapeDebug)
             | StdIterator::CharEscapeDefault
+            | StdIterator::AsciiEscapeDefault
             | StdIterator::CharEscapeUnicode
             | StdIterator::StrEscapeDebug
             | StdIterator::StrEscapeDefault

@@ -139,6 +139,18 @@ pub fn main() {
         x.mul_add(y, 1.0),
         x.clamp(0.0, 1.0)
     );
+    #[expect(
+        deprecated,
+        reason = "the fixture holds `abs_sub`, which Rust deprecates for how it treats a NaN"
+    )]
+    let differences = (
+        x.abs_sub(y),
+        y.abs_sub(x),
+        f64::NAN.abs_sub(1.0),
+        2.5_f32.abs_sub(0.75),
+        0.75_f32.abs_sub(f32::NAN),
+    );
+    println!("{differences:?}");
     println!("{} {} {} {}", x.min(y), x.max(y), x.to_radians(), x.recip());
     println!(
         "{} {} {} {}",

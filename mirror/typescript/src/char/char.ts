@@ -76,6 +76,11 @@ export function fromU32(value: number): Option<string> {
 			: null;
 	}
 
+/** `char::from_u32_unchecked`, defined only for a `value` that is a `char`, which it gives. */
+export function fromU32Unchecked(value: number): string {
+		return String.fromCodePoint(value);
+	}
+
 export function fromDigit(value: number, radix: number): Option<string> {
 		if (radix > 36) panic("from_digit: radix is too high (maximum 36)", LITERAL, "report", stdAt(CHAR_FROM_DIGIT_RADIX));
 		if (!Number.isInteger(value) || value < 0 || value >= radix) return null;

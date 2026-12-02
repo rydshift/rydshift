@@ -51,6 +51,7 @@ impl StdIterator {
             | Self::Draining(_)
             | Self::EncodeUtf16
             | Self::CharEscapeDefault
+            | Self::AsciiEscapeDefault
             | Self::CharEscapeUnicode
             | Self::StrEscapeDefault
             | Self::StrEscapeUnicode
@@ -136,6 +137,7 @@ impl StdIterator {
             | Self::Draining(_)
             | Self::EncodeUtf16
             | Self::CharEscapeDefault
+            | Self::AsciiEscapeDefault
             | Self::CharEscapeUnicode
             | Self::StrEscapeDefault
             | Self::StrEscapeUnicode
@@ -216,6 +218,7 @@ impl StdIterator {
             | Self::Draining(_)
             | Self::EncodeUtf16
             | Self::CharEscapeDefault
+            | Self::AsciiEscapeDefault
             | Self::CharEscapeUnicode
             | Self::StrEscapeDefault
             | Self::StrEscapeUnicode

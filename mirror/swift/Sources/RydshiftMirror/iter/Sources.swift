@@ -107,6 +107,10 @@ public final class Elements<Item>: Iter<Item> {
 
     override func sizeHintImpl() throws(Panic) -> SizeHint { (left, left) }
     override func lenImpl() throws(Panic) -> Swift.UInt { left }
+
+    /// A slice's `Iter::as_slice`: what it has left.
+    public func asSlice() -> ArraySlice<Item> { elements[front..<back] }
+
     override var trustedLenImpl: Swift.Bool { true }
     override var accessImpl: Access { reading }
     override var sideEffectsImpl: Swift.Bool { false }

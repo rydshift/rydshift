@@ -110,9 +110,9 @@ impl<'a> TsCodegen<'_, 'a> {
             | StdIterator::ChunkBy
             | StdIterator::ChunkByMut => (RuntimeType::Iter, vec![item]),
             // A `char`'s escape is the array of what it writes.
-            StdIterator::CharEscapeDefault | StdIterator::CharEscapeUnicode => {
-                (RuntimeType::ArrayIter, vec![item])
-            }
+            StdIterator::CharEscapeDefault
+            | StdIterator::CharEscapeUnicode
+            | StdIterator::AsciiEscapeDefault => (RuntimeType::ArrayIter, vec![item]),
             StdIterator::EncodeUtf16 => (RuntimeType::EncodeUtf16, Vec::new()),
             StdIterator::DecodeUtf16 => (RuntimeType::DecodeUtf16, Vec::new()),
             StdIterator::Utf8Chunks => (RuntimeType::Utf8Chunks, Vec::new()),

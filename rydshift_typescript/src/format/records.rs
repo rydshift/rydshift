@@ -315,6 +315,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 IteratorDisplay::CharEscape => (RuntimeValue::Char, "DisplayCharEscape"),
                 IteratorDisplay::TextEscape => (RuntimeValue::Str, "DisplayTextEscape"),
                 IteratorDisplay::EscapeAscii => (RuntimeValue::Vec, "DisplayEscapeAscii"),
+                IteratorDisplay::AsciiEscape => (RuntimeValue::Vec, "DisplayAsciiEscape"),
             };
             return Some(self.runtime_member(namespace, record));
         }

@@ -12,6 +12,7 @@ impl StdIterator {
                 Some(IteratorDisplay::TextEscape)
             }
             Self::EscapeAscii => Some(IteratorDisplay::EscapeAscii),
+            Self::AsciiEscapeDefault => Some(IteratorDisplay::AsciiEscape),
             Self::Borrowing(
                 Lender::Result
                 | Lender::VecDeque
@@ -110,4 +111,6 @@ pub enum IteratorDisplay {
     TextEscape,
     /// A byte slice's `escape_ascii`.
     EscapeAscii,
+    /// A byte's `ascii::escape_default`.
+    AsciiEscape,
 }

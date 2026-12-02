@@ -64,7 +64,7 @@ pub enum StdIterator {
     /// What a vector's, a string's, a deque's or a heap's `drain` takes out of it.
     Draining(Drainer),
     /// Text's UTF-16 units, a `char`'s and text's default and Unicode escapes, what UTF-16 units
-    /// decode to, a byte slice's ASCII escape and its UTF-8 chunks.
+    /// decode to, a byte slice's ASCII escape and its UTF-8 chunks, and a byte's ASCII escape.
     EncodeUtf16,
     CharEscapeDefault,
     CharEscapeUnicode,
@@ -73,6 +73,7 @@ pub enum StdIterator {
     DecodeUtf16,
     EscapeAscii,
     Utf8Chunks,
+    AsciiEscapeDefault,
     /// The bytes of a C string before its nul, as `CStr::bytes` steps them.
     CStrBytes,
     /// The runs of a slice whose neighbours a predicate joins, shared or mutable.
@@ -281,6 +282,7 @@ impl StdIterator {
             "core::str::iter::EscapeUnicode" => Self::StrEscapeUnicode,
             "core::char::decode::DecodeUtf16" => Self::DecodeUtf16,
             "core::slice::ascii::EscapeAscii" => Self::EscapeAscii,
+            "core::ascii::EscapeDefault" => Self::AsciiEscapeDefault,
             "core::str::lossy::Utf8Chunks" => Self::Utf8Chunks,
             "core::ffi::c_str::Bytes" => Self::CStrBytes,
             "std::path::Components" => Self::PathComponents,

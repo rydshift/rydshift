@@ -381,6 +381,9 @@ impl SwiftCodegen<'_> {
             Type::Std(StdType::Iterated(StdIterator::EscapeAscii), _) => {
                 Runtime::EscapeAscii.ty(Vec::new())
             }
+            Type::Std(StdType::Iterated(StdIterator::AsciiEscapeDefault), _) => {
+                Runtime::AsciiEscape.ty(Vec::new())
+            }
             Type::Std(StdType::Chars, _) => Runtime::Chars.ty(Vec::new()),
             Type::Std(StdType::CharIndices, _) => Runtime::CharIndices.ty(Vec::new()),
             Type::Std(..) if let Some(class) = self.iterator_class(ty) => {

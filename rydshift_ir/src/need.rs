@@ -154,6 +154,10 @@ impl Need {
 
     /// The need of having a value of the standard type at `path`, when it has one.
     pub fn of_std_type(path: &str) -> Option<Need> {
+        // A `NonNull` is a raw pointer that is never null.
+        if path == "core::ptr::non_null::NonNull" {
+            return Some(Need::RawPointer);
+        }
         is_thread_type(path).then_some(Need::Threads)
     }
 }
@@ -192,6 +196,10 @@ mod tests {
             Some(Need::Simd)
         );
         assert_eq!(Need::of_std_function("core::mem::swap"), None);
+        assert_eq!(
+            Need::of_std_type("core::ptr::non_null::NonNull"),
+            Some(Need::RawPointer)
+        );
         // A function of another crate is not the standard one its name starts like.
         assert_eq!(Need::of_std_function("codec::transmute_bytes"), None);
     }

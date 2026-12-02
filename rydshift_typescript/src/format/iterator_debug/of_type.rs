@@ -146,6 +146,7 @@ pub(super) fn record_of(ty: &Type) -> Option<(IterDebugRecord, Parts)> {
                 (IterDebugRecord::CharEscapeDebug, NONE)
             }
             StdIterator::CharEscapeDefault => (IterDebugRecord::CharEscapeDefault, NONE),
+            StdIterator::AsciiEscapeDefault => (IterDebugRecord::AsciiEscapeDefault, NONE),
             StdIterator::CharEscapeUnicode => (IterDebugRecord::CharEscapeUnicode, NONE),
             StdIterator::StrEscapeDefault => (IterDebugRecord::StrEscapeDefault, NONE),
             StdIterator::StrEscapeUnicode => (IterDebugRecord::StrEscapeUnicode, NONE),

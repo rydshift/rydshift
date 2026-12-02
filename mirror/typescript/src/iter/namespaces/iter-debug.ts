@@ -87,5 +87,5 @@ export { debugOnceWith as onceWith, debugRepeatWith as repeatWith } from "../wit
 export { DebugEncodeUtf16 as encodeUtf16, debugDecodeUtf16 as decodeUtf16 } from "../../str/utf16.ts";
 export { DebugUtf8Chunks as utf8Chunks } from "../../str/lossy.ts";
 export { DebugCStrBytes as cStrBytes, DebugCStrBytesUnsigned as cStrBytesUnsigned } from "../../ffi/bytes.ts";
-export { DebugEscapeAscii as escapeAscii } from "../../vec/ascii.ts";
+export { DebugAsciiEscape as asciiEscapeDefault, DebugEscapeAscii as escapeAscii } from "../../vec/ascii.ts";
 export { debugChunkBy as chunkBy } from "../../vec/chunk-by.ts";

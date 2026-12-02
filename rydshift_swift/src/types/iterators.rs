@@ -192,6 +192,7 @@ fn precise_iterator_class(kind: StdIterator, arguments: &[Type]) -> Option<Itera
         | StdIterator::Draining(_)
         | StdIterator::EncodeUtf16
         | StdIterator::CharEscapeDefault
+        | StdIterator::AsciiEscapeDefault
         | StdIterator::CharEscapeUnicode
         | StdIterator::StrEscapeDefault
         | StdIterator::StrEscapeUnicode

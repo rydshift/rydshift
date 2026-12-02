@@ -2,6 +2,7 @@
 export {
 	codePoint as toU32,
 	fromU32,
+	fromU32Unchecked,
 	fromDigit,
 	toDigit,
 	encodeUtf8,

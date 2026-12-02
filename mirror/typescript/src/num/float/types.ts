@@ -97,6 +97,7 @@ export interface FloatNamespace<Bits extends number | bigint> {
   isSignNegative(value: number): boolean;
   signum(value: number): number;
   copysign(value: number, sign: number): number;
+  absSub(value: number, other: number): number;
   totalCmp(left: number, right: number): Ordering;
   nextUp(value: number): number;
   nextDown(value: number): number;

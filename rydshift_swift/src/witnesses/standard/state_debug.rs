@@ -373,6 +373,9 @@ impl SwiftCodegen<'_> {
             StdIterator::EscapeAscii => {
                 erased(runtime_type(Runtime::EscapeAscii, Vec::new()).member("Debug", Vec::new()))
             }
+            StdIterator::AsciiEscapeDefault => {
+                erased(runtime_type(Runtime::AsciiEscape, Vec::new()).member("Debug", Vec::new()))
+            }
             StdIterator::Utf8Chunks => {
                 erased(runtime_named("Utf8Chunks", Vec::new()).member("Debug", Vec::new()))
             }

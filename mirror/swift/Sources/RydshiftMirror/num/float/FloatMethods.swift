@@ -19,6 +19,12 @@ extension Floating where T: RustFloat {
         T(signOf: sign, magnitudeOf: value)
     }
 
+    /// `abs_sub`, as libm's `fdim`: the difference where `value` is the greater, and a NaN through.
+    @inlinable
+    public static func absSub(_ value: T, _ other: T) -> T {
+        value <= other ? 0 : value - other
+    }
+
     @inlinable
     public static func signum(_ value: T) -> T {
         value.isNaN ? T.nan : copysign(1, value)

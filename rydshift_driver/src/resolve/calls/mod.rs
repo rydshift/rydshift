@@ -27,6 +27,7 @@ mod string_impls;
 mod templates;
 mod threads;
 mod tried;
+mod unchecked_casts;
 mod unmade;
 mod values;
 mod wrapped;
@@ -152,6 +153,10 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
         };
         let operands = match self.unmade_call(site, callee, operands) {
             Ok(unreached) => return unreached,
+            Err(operands) => operands,
+        };
+        let operands = match self.unchecked_float_cast(site, callee, operands) {
+            Ok(cast) => return cast,
             Err(operands) => operands,
         };
         match self.resolver.host_item(callee) {

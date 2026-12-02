@@ -180,6 +180,10 @@ pub fn main() {
     println!("u32 max as i32 = {:?}", u32::MAX as i32);
     println!("NaN as i32 = {:?}", std::hint::black_box(f64::NAN) as i32);
     println!("1e20 as i32 = {:?}", 1e20f64 as i32);
+    // SAFETY: each truncates to a value its integer holds.
+    let unchecked: (i32, u8) =
+        unsafe { ((-3.7f64).to_int_unchecked(), 250.9f32.to_int_unchecked()) };
+    println!("to_int_unchecked = {unchecked:?}");
     println!("char as u32 = {:?}", 'a' as u32);
     println!("u8 as char = {:?}", 97u8 as char);
     println!("i64 as f64 = {:?}", i64::MAX as f64);

@@ -218,6 +218,10 @@ fn conversions() {
         "{} {} {} {}",
         1e20_f32 as u64, -1.5_f64 as u64, 1e40_f64 as u128, 'a' as u32
     );
+    // SAFETY: each truncates to a value its integer holds.
+    let unchecked: (i32, u8) =
+        unsafe { ((-3.7f64).to_int_unchecked(), 250.9f32.to_int_unchecked()) };
+    println!("{unchecked:?}");
     println!(
         "{:?} {} {} {}",
         97u8 as char,

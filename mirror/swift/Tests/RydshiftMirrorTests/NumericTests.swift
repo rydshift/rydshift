@@ -133,6 +133,12 @@ func panicked<Value>(_ body: () throws(Panic) -> Value) -> Swift.String? {
     #expect([Floating<Double>.round(2.5), Floating<Double>.roundTiesEven(2.5), Floating<Double>.trunc(-2.5)] == [3, 2, -2])
     #expect(Floating<Double>.mulAdd(2, 3, 1) == 7)
     #expect(Floating<Double>.copysign(-3, 0) == 3)
+    #expect(Floating<Double>.absSub(2.5, -0.75) == 3.25)
+    #expect(Floating<Double>.absSub(-0.75, 2.5).bitPattern == 0)
+    #expect(Floating<Double>.absSub(-0.0, 0).bitPattern == 0)
+    #expect(Floating<Double>.absSub(Double.nan, 1).isNaN)
+    #expect(Floating<Float>.absSub(0.75, Float.nan).isNaN)
+    #expect(Floating<Float>.absSub(1, 0x1p-30) == 1)
     #expect(Floating<Double>.toBits(Floating<Double>.signum(Double.nan)) == 9_221_120_237_041_090_560)
 }
 

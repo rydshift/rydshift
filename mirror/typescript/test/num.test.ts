@@ -160,6 +160,15 @@ describe("float namespaces", () => {
     expect(F32.classify(2 ** -149)).toBe("Subnormal");
   });
 
+  it("takes `abs_sub` as libm's `fdim`, a positive zero where the difference is not positive", () => {
+    expect(F64.absSub(2.5, -0.75)).toBe(3.25);
+    expect(Object.is(F64.absSub(-0.75, 2.5), 0)).toBe(true);
+    expect(Object.is(F64.absSub(-0, 0), 0)).toBe(true);
+    expect(F64.absSub(Number.NaN, 1)).toBeNaN();
+    expect(F32.absSub(0.75, Number.NaN)).toBeNaN();
+    expect(F32.absSub(1, 2 ** -30)).toBe(1);
+  });
+
   it("rounds exact binary values half to even", () => {
     expect(rendered(2.675, F64.Display, 2)).toBe("2.67");
     expect(rendered(0.25, F64.Display, 1)).toBe("0.2");

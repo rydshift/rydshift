@@ -315,6 +315,7 @@ impl SwiftCodegen<'_> {
             | StdIterator::Draining(_)
             | StdIterator::EncodeUtf16
             | StdIterator::CharEscapeDefault
+            | StdIterator::AsciiEscapeDefault
             | StdIterator::CharEscapeUnicode
             | StdIterator::StrEscapeDefault
             | StdIterator::StrEscapeUnicode

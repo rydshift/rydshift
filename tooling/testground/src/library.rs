@@ -2,8 +2,9 @@
 //! What a binary reaches in its package's library (the `uses_library` binary), and standard
 //! functions called as a program would: unwrapping and counting shared values, borrowing a cell
 //! that may be borrowed, inspecting and combining options and results and dropping what they
-//! discard, trimming and splitting text by ASCII, making hashers, and filling, rotating and
-//! splitting slices, a fill whose maker panics included.
+//! discard, trimming and splitting text by ASCII, making hashers, filling, rotating and
+//! splitting slices, a fill whose maker panics included, a byte's ASCII escape, what a slice's
+//! iterator has left, and a `char` made unchecked.
 
 use crate::kit::{Brittle, Loud};
 use std::cell::RefCell;
@@ -347,6 +348,43 @@ pub fn main() {
     shared_and_cells();
     options_and_results();
     text_and_slices();
+    escapes_and_views();
+}
+
+fn escapes_and_views() {
+    let mut escape = std::ascii::escape_default(b'\n');
+    println!(
+        "{escape} [{escape:>6}] {escape:?} {} {:?}",
+        escape.len(),
+        escape.next()
+    );
+    println!("{escape} {:?} {:?}", escape.next_back(), escape.next());
+    let tab = std::ascii::escape_default(b'\t');
+    println!(
+        "{:?} {}",
+        tab.clone().collect::<Vec<u8>>(),
+        tab.rev().count()
+    );
+    let bytes: Vec<u8> = 0x7f_u8.escape_ascii().collect();
+    println!(
+        "{bytes:?} [{}] [{}]",
+        b'"'.escape_ascii(),
+        b'a'.escape_ascii()
+    );
+    let values = [1, 2, 3, 4];
+    let mut iter = values.iter();
+    println!("{:?}", iter.next());
+    println!("{:?}", iter.as_slice());
+    println!("{:?}", iter.next_back());
+    println!("{:?} {}", iter.as_slice(), iter.as_slice().len());
+    // SAFETY: each is a `char`.
+    let decoded = unsafe {
+        [
+            char::from_u32_unchecked(0x41),
+            std::char::from_u32_unchecked(0x1_F600),
+        ]
+    };
+    println!("{decoded:?}");
 }
 
 fn held(value: Brittle) -> Option<Brittle> {

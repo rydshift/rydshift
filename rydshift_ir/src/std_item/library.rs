@@ -140,14 +140,19 @@ parsed_items! {
         StrEscapeUnicode = "core::str::str::escape_unicode",
         StrEncodeUtf16 = "core::str::str::encode_utf16",
         SliceEscapeAscii = "core::slice::slice::escape_ascii",
+        AsciiEscapeDefault = "core::ascii::escape_default" | "core::num::u8::escape_ascii",
         SliceEqIgnoreAsciiCase = "core::slice::slice::eq_ignore_ascii_case",
         CharsAsStr = "core::str::iter::Chars::as_str",
+        SliceIterAsSlice = "core::slice::iter::Iter::as_slice",
         SliceUtf8Chunks = "core::slice::slice::utf8_chunks",
         Utf8ChunkValid = "core::str::lossy::Utf8Chunk::valid",
         Utf8ChunkInvalid = "core::str::lossy::Utf8Chunk::invalid",
         CharFromU32 = "core::char::char::from_u32"
             | "core::char::convert::from_u32"
             | "core::char::from_u32",
+        CharFromU32Unchecked = "core::char::char::from_u32_unchecked"
+            | "core::char::convert::from_u32_unchecked"
+            | "core::char::from_u32_unchecked",
         // Time
         DurationNew = "core::time::Duration::new",
         DurationFromMicros = "core::time::Duration::from_micros",

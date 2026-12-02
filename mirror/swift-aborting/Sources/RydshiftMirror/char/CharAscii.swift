@@ -6,6 +6,11 @@ extension Char {
         Unicode.Scalar(value)
     }
 
+    /// `from_u32_unchecked`, defined only for a `value` that is a `char`, which it gives.
+    public static func fromU32Unchecked(_ value: UInt32) -> Unicode.Scalar {
+        Unicode.Scalar(value) ?? "\u{FFFD}"
+    }
+
     /// `len_utf16`.
     public static func lenUtf16(_ character: Unicode.Scalar) -> Swift.UInt {
         character.value < 0x10000 ? 1 : 2

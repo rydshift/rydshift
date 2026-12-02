@@ -1,10 +1,11 @@
 // `<[u8]>::escape_ascii`: each byte as `ascii::escape_default` writes it, flattened as Rust's
-// `EscapeAscii` flattens them, which writes the escape as its `Display`.
+// `EscapeAscii` flattens them, which writes the escape as its `Display`; and a byte's own escape,
+// `ascii::escape_default` and `u8::escape_ascii`, which is the array of what it writes.
 import { debugStruct, finishNonExhaustiveDebugStruct } from "../fmt/builders.ts";
 import { type Formatter, writeStrFormatter } from "../fmt/fmt.ts";
 import { flatMap } from "../iter/adapters.ts";
 import { cloneArray, cloneFlatMap } from "../iter/clone.ts";
-import type { FlatMapIter } from "../iter/iter.ts";
+import type { ArrayIter, FlatMapIter } from "../iter/iter.ts";
 import { of } from "../iter/sources.ts";
 import { cloneShared } from "../lang/closure.ts";
 import type { Clone, Debug, Display } from "../lang/traits.ts";
@@ -29,8 +30,30 @@ function escapedByte(byte: number): string {
   return byte >= 0x20 && byte <= 0x7e ? String.fromCharCode(byte) : `\\x${byte.toString(16).padStart(2, "0")}`;
 }
 
+/** `ascii::escape_default` and `u8::escape_ascii`: the bytes that escape `byte`. */
+export function asciiEscapeDefault(byte: number): ArrayIter<number> {
+  return of([...escapedByte(byte)].map((character) => character.charCodeAt(0)));
+}
+
 /** What `escape_ascii` makes each byte into. */
-export const escapeByte = (byte: number): Iterable<number> => of([...escapedByte(byte)].map((character) => character.charCodeAt(0)));
+export const escapeByte = (byte: number): Iterable<number> => asciiEscapeDefault(byte);
+
+/** `ascii::EscapeDefault`'s `Display`: what it has left, unpadded. */
+export const DisplayAsciiEscape: Display<ArrayIter<number>> = {
+  fmt: (escape, formatter) =>
+    writeStrFormatter(
+      formatter,
+      escape.values
+        .slice(escape.front, escape.back)
+        .map((entry) => String.fromCharCode(entry.value))
+        .join(""),
+    ),
+};
+
+/** `EscapeDefault { .. }`. */
+export const DebugAsciiEscape: Debug<ArrayIter<number>> = {
+  fmt: (_escape, formatter) => finishNonExhaustiveDebugStruct(debugStruct(formatter, "EscapeDefault")),
+};
 
 export type EscapeAscii = FlatMapIter<number, Iterable<number>, number>;
 

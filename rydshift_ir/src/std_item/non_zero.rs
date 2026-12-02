@@ -88,6 +88,8 @@ pub(super) fn parse(path: &str) -> Option<NumFunction> {
         return match name {
             "new" => Some(NumFunction::NonZero(NonZeroFunction::New)),
             "get" => Some(NumFunction::NonZero(NonZeroFunction::Get)),
+            // Its caller promises the integer is not zero, which is all `Proven` assumes.
+            "new_unchecked" => Some(NumFunction::NonZero(NonZeroFunction::Proven)),
             _ => None,
         };
     }
@@ -179,11 +181,10 @@ mod tests {
     }
 
     #[test]
-    fn rejects_what_is_not_the_integers() {
-        // `new_unchecked` is unsafe.
+    fn takes_an_unchecked_nonzero_as_proven() {
         assert_eq!(
             NumFunction::parse("core::num::nonzero::NonZero::new_unchecked"),
-            None
+            Some(NumFunction::NonZero(NonZeroFunction::Proven))
         );
     }
 }

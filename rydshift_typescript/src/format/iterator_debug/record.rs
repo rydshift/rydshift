@@ -78,6 +78,7 @@ pub(super) enum IterDebugRecord {
     Flatten,
     CharEscapeDefault,
     CharEscapeUnicode,
+    AsciiEscapeDefault,
     StrEscapeDefault,
     StrEscapeUnicode,
     EncodeUtf16,
@@ -172,6 +173,7 @@ impl IterDebugRecord {
             | Self::FromFn
             | Self::Successors
             | Self::CharEscapeDefault
+            | Self::AsciiEscapeDefault
             | Self::CharEscapeUnicode
             | Self::StrEscapeDefault
             | Self::StrEscapeUnicode
@@ -265,6 +267,7 @@ impl IterDebugRecord {
             Self::FlatMap => "flatMap",
             Self::Flatten => "flatten",
             Self::CharEscapeDefault => "charEscapeDefault",
+            Self::AsciiEscapeDefault => "asciiEscapeDefault",
             Self::CharEscapeUnicode => "charEscapeUnicode",
             Self::StrEscapeDefault => "strEscapeDefault",
             Self::StrEscapeUnicode => "strEscapeUnicode",

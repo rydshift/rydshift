@@ -339,6 +339,7 @@ pub(crate) enum Runtime {
     CharEscape,
     StrEscape,
     EscapeAscii,
+    AsciiEscape,
     DynPartialEq,
     DynPartialOrd,
     DynDeref,

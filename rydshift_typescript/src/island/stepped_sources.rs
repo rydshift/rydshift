@@ -241,6 +241,7 @@ impl<'a> TsCodegen<'_, 'a> {
             | StdIterator::Empty
             | StdIterator::BTreeSetRange
             | StdIterator::CharEscapeDefault
+            | StdIterator::AsciiEscapeDefault
             | StdIterator::CharEscapeUnicode
             | StdIterator::Borrowing(
                 Lender::Result

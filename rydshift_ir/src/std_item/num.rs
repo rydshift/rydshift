@@ -154,6 +154,7 @@ named_methods! {
         Atanh = "atanh",
         Hypot = "hypot",
         Copysign = "copysign",
+        AbsSub = "abs_sub",
         MulAdd = "mul_add",
         Min = "min",
         Max = "max",

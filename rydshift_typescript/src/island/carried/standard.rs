@@ -144,6 +144,7 @@ pub(in super::super) fn carried(standard: StdType) -> Carried {
             | StdIterator::StrEscapeDefault
             | StdIterator::StrEscapeUnicode
             | StdIterator::CharEscapeDefault
+            | StdIterator::AsciiEscapeDefault
             | StdIterator::CharEscapeUnicode
             | StdIterator::EncodeUtf16
             | StdIterator::EscapeAscii
