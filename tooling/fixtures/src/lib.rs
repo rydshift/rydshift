@@ -42,10 +42,12 @@
     iter_is_partitioned,
     iter_partition_in_place,
     proc_macro_expand,
+    rt,
+    libstd_sys_internals
 )]
 #![expect(
     internal_features,
-    reason = "standard_patterns tests the standard library's hidden assertion-kind enum"
+    reason = "standard_patterns tests the standard library's hidden assertion-kind enum, and begun_panics calls `begin_panic`"
 )]
 #![expect(
     incomplete_features,
@@ -65,6 +67,7 @@ pub mod static_vs_instance_methods;
 
 // CamelCase conversion test modules
 pub mod assignment_operations;
+pub mod begun_panics;
 pub mod comprehensive_snake_case;
 pub mod const_destructor;
 pub mod debug_macro;

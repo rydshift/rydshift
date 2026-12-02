@@ -17,6 +17,7 @@ import {
 } from "../src/lang/unwind.ts";
 import type { ResultType } from "../src/result/index.ts";
 import type { SortLayout } from "../src/slice/sort/layout.ts";
+import { RustString } from "../src/string/rust-string.ts";
 import { atMainThreadEnd, endPanickedMainThread } from "../src/process/main-thread-end.ts";
 
 const LITERAL_LAYOUT: SortLayout = { size: 16, align: 8, copy: true, freeze: true, name: "&str", identity: null };
@@ -96,6 +97,13 @@ describe("panic_any and resume_unwind", () => {
 		expect(value.ok).toBe(false);
 		expect(() => panicAny(7, NUMBER, IDENTITIES, HERE, NUMBER_LAYOUT)).toThrow("Box<dyn Any>");
 		expect(() => panicAny("said", IDENTITIES.literal, IDENTITIES, HERE, NUMBER_LAYOUT)).toThrow("said");
+	});
+
+	it("report a `String` as its text, whether the program holds it as text or as an object", () => {
+		expect(() => panicAny("held", IDENTITIES.formatted, IDENTITIES, HERE, FORMATTED_LAYOUT)).toThrow("held");
+		const object = new RustString("an object", 9, 16);
+		expect(() => panicAny(object, IDENTITIES.formatted, IDENTITIES, HERE, FORMATTED_LAYOUT)).toThrow("an object");
+		expect(() => panicAny(object, NUMBER, IDENTITIES, HERE, FORMATTED_LAYOUT)).toThrow("Box<dyn Any>");
 	});
 });
 

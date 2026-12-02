@@ -8,8 +8,9 @@ parsed_items! {
         /// Unwinds with the payload, reporting nothing: the hook ran when it first panicked.
         ResumeUnwind = "std::panic::resume_unwind",
         /// Panics with any value as the payload, which the hook reports as `Box<dyn Any>`
-        /// unless it is text.
-        PanicAny = "std::panic::panic_any",
+        /// unless it is text; `begin_panic` is what `panic!` of one value is in editions before
+        /// 2021, and what `panic_any` calls.
+        PanicAny = "std::panic::panic_any" | "std::rt::begin_panic" | "std::panicking::begin_panic",
         /// Replaces the hook, dropping the one it held.
         SetHook = "std::panicking::set_hook",
         /// Gives the hook, leaving Rust's default one in its place.

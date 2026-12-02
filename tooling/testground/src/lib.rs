@@ -46,10 +46,12 @@
     iter_is_partitioned,
     iter_partition_in_place,
     proc_macro_expand,
+    rt,
+    libstd_sys_internals
 )]
 #![expect(
     internal_features,
-    reason = "the standard library's hidden assertion-kind enum is matched"
+    reason = "the standard library's hidden assertion-kind enum is matched, and `begin_panic` called"
 )]
 #![expect(
     incomplete_features,
@@ -165,6 +167,7 @@ pub mod panic_sites;
 pub mod paths_text;
 pub mod pattern_places;
 pub mod patterns_owned;
+pub mod payload_panics;
 pub mod peeked_mut;
 pub mod places;
 pub mod places_written;

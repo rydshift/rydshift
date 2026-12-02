@@ -12,6 +12,7 @@ import { panic, type PanicHookInfo, type PanicPayload, RustPanic } from "./panic
 import type { Option } from "../option/option.ts";
 import type { SortLayout } from "../slice/sort/layout.ts";
 import { some } from "../option/option.ts";
+import { RustString } from "../string/rust-string.ts";
 import type { Debug, Default } from "./traits.ts";
 
 /** rustc's identities of `&'static str` and `String`, a panic's message payloads, and their
@@ -56,9 +57,8 @@ export function hookPayload(info: PanicHookInfo, identities: PayloadIdentities):
 
 /** `PanicHookInfo::payload_as_str`: the payload, where it is a `&'static str` or a `String`. */
 export function hookPayloadAsStr(info: PanicHookInfo, identities: PayloadIdentities): Option<string> {
-	const { data, vtable } = hookPayload(info, identities);
-	const text = (vtable.typeId === identities.literal || vtable.typeId === identities.formatted) && typeof data === "string";
-	return text ? some(data) : null;
+	const text = payloadText(hookPayload(info, identities), identities);
+	return text === null ? null : some(text);
 }
 
 /** `PanicHookInfo::location`: where the panic began. */
@@ -83,11 +83,15 @@ export function catchUnwind<R>(call: () => R, identities: PayloadIdentities): Re
  * The message a panic of `payload` is reported with: the text it holds, where it is a `&'static
  * str` or a `String`, and `Box<dyn Any>` otherwise.
  */
+/** The text a payload is, where it is a `&'static str` or a `String`, held as text or as an object. */
+function payloadText({ data, vtable }: PayloadObject, identities: PayloadIdentities): string | null {
+	if (vtable.typeId !== identities.literal && vtable.typeId !== identities.formatted) return null;
+	if (typeof data === "string") return data;
+	return data instanceof RustString ? data.text : null;
+}
+
 function messageOf(payload: PayloadObject, identities: PayloadIdentities): string {
-	const { data, vtable } = payload;
-	return (vtable.typeId === identities.literal || vtable.typeId === identities.formatted) && typeof data === "string"
-		? data
-		: "Box<dyn Any>";
+	return payloadText(payload, identities) ?? "Box<dyn Any>";
 }
 
 /** `resume_unwind`: a panic of `payload`, which the hook does not report again. */
