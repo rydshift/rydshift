@@ -45,6 +45,10 @@ impl<'a> TsCodegen<'_, 'a> {
                         (RuntimeValue::Duration, TimeConstant::Nanosecond)
                     }
                     StdConstant::UnixEpoch => (RuntimeValue::SystemTime, TimeConstant::UnixEpoch),
+                    // Each use of the constant is a `Once` of its own, as a `const`'s is.
+                    StdConstant::OnceInit => {
+                        return js.call(self.runtime_member(RuntimeValue::Once, "new"), []);
+                    }
                     // An exit code is the status it ends the process with.
                     StdConstant::ExitSuccess => return js.number(0.0),
                     StdConstant::ExitFailure => return js.number(1.0),

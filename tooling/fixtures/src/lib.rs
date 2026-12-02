@@ -561,6 +561,7 @@ pub mod std_supertrait_objects;
 pub mod std_try_from_char;
 pub mod sum_drops;
 pub mod sum_wrapped;
+pub mod sync_once;
 pub mod sync_poisoning;
 pub mod tabled_layouts;
 pub mod text_boundaries;

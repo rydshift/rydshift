@@ -7,7 +7,7 @@ use rydshift_ir::types::{FloatType, IntType, Type};
 
 use super::Lowering;
 use crate::items::consts::scalar_literal;
-use crate::runtime::{CText, Runtime};
+use crate::runtime::{CText, Concurrency, Runtime};
 use crate::swift::{
     Argument, Expression as SwiftExpression, Literal as SwiftLiteral, Type as SwiftType,
 };
@@ -177,6 +177,12 @@ fn bits(ty: SwiftType, value: f64) -> SwiftExpression {
 /// A constant of the standard library: a static of the runtime's type it is a value of.
 fn std_constant(constant: StdConstant) -> SwiftExpression {
     let (runtime, name) = match constant {
+        // Each use of the constant is a `Once` of its own, as a `const`'s is.
+        StdConstant::OnceInit => {
+            return Runtime::Concurrency(Concurrency::Once)
+                .value()
+                .call(Vec::new());
+        }
         StdConstant::DurationZero => (Runtime::RustDuration, "ZERO"),
         StdConstant::DurationMax => (Runtime::RustDuration, "MAX"),
         StdConstant::DurationSecond => (Runtime::RustDuration, "SECOND"),

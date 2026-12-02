@@ -91,6 +91,8 @@ pub(super) fn nested_std_namespace(std_type: StdType) -> Option<RuntimeValue> {
         | StdType::SystemTimeError
         | StdType::DefaultHasher
         | StdType::RandomState
+        | StdType::Once
+        | StdType::OnceState
         | StdType::BuildHasherDefault
         | StdType::MaybeUninit
         | StdType::Assume

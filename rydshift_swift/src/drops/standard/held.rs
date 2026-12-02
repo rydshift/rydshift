@@ -215,6 +215,8 @@ impl Held {
             | StdType::Utf8Chunk
             | StdType::FpCategory
             | StdType::ProcMacro(_)
+            | StdType::Once
+            | StdType::OnceState
             | StdType::Ordering
             | StdType::Alignment
             | StdType::AssertKind

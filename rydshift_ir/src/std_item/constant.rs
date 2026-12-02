@@ -11,6 +11,7 @@ parsed_items! {
         DurationMicrosecond = "core::time::Duration::MICROSECOND",
         DurationNanosecond = "core::time::Duration::NANOSECOND",
         UnixEpoch = "std::time::SystemTime::UNIX_EPOCH" | "std::time::UNIX_EPOCH",
+        OnceInit = "std::sync::once::ONCE_INIT",
         ExitSuccess = "std::process::ExitCode::SUCCESS",
         ExitFailure = "std::process::ExitCode::FAILURE",
         Ipv4Localhost = "core::net::ip_addr::Ipv4Addr::LOCALHOST",

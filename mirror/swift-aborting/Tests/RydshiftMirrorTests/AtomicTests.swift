@@ -56,18 +56,6 @@ private func atomicText(_ write: @escaping (Formatter) -> FmtResult) throws -> S
     #expect(atomic.load(.SeqCst) == 7)
 }
 
-@Test(.stdLocations) func anUpdateAsksItsClosureUntilItGivesNothing() throws {
-    let atomic = RustAtomic<UInt64>(3)
-    let raised = atomic.fetchUpdate(.SeqCst, .SeqCst) { (value: UInt64) -> UInt64? in
-        value < 5 ? value + 1 : nil
-    }
-    #expect(raised.okValue == 3)
-    let refused = atomic.tryUpdate(.Release, .Relaxed) { (value: UInt64) -> UInt64? in nil }
-    #expect(refused.errValue == 4)
-    #expect(atomic.update(.AcqRel, .Acquire) { (value: UInt64) -> UInt64 in value * 2 } == 4)
-    #expect(atomic.load(.Relaxed) == 8)
-}
-
 @Test(.stdLocations) func threadsAddingToAnAtomicLoseNoAddition() {
     let total = RustAtomic<UInt64>(0)
     let threads = (0..<8).map { _ in

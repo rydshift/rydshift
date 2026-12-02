@@ -156,6 +156,8 @@ impl Type {
             | StdType::OnceLock
             | StdType::LazyCell
             | StdType::LazyLock
+            | StdType::Once
+            | StdType::OnceState
             | StdType::Ref
             | StdType::RefMut
             | StdType::MaybeUninit

@@ -240,7 +240,9 @@ impl<'tcx> Resolver<'tcx> {
                     | StdType::CStr(_)
                     | StdType::Env(_)
                     | StdType::Fs(_)
-                    | StdType::ProcMacro(_) => 0,
+                    | StdType::ProcMacro(_)
+                    | StdType::Once
+                    | StdType::OnceState => 0,
                 };
                 let mut arguments: Vec<_> = args
                     .types()

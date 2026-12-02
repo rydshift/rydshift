@@ -50,6 +50,7 @@ mod slices;
 mod sorts;
 mod strings;
 mod sync;
+mod sync_once;
 mod threads;
 mod time;
 mod traits;
@@ -262,6 +263,9 @@ impl<'ir> Lowering<'ir, '_> {
                 self.fs_call(function, call, arguments, &expression.ty, span, out)
             }
             StdItem::ProcMacro(function) => self.proc_macro_call(function, arguments, span, out),
+            StdItem::SyncOnce(function) => {
+                self.sync_once_call(function, call, arguments, span, out)
+            }
             StdItem::CollectionMethod(method) => {
                 self.collection_method(method, call, arguments, &expression.ty, span, out)
             }

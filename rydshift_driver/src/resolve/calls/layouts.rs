@@ -143,6 +143,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             StdItem::Slice(_)
             | StdItem::SliceRuns(_)
             | StdItem::Once(_)
+            | StdItem::SyncOnce(_)
             | StdItem::Cell(_)
             | StdItem::Any(_)
             | StdItem::Char(_)

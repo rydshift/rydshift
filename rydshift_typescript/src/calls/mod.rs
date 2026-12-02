@@ -40,6 +40,7 @@ mod std_trait_items;
 pub(crate) mod std_traits;
 pub(crate) mod string;
 pub(crate) mod string_objects;
+mod sync_once;
 pub(crate) mod text_patterns;
 mod traits;
 mod tuple_consumers;

@@ -250,7 +250,7 @@ pub(super) fn field(name: &str) -> Option<&'static str> {
         "integerFromStrRadixU16", "integerFromStrRadixU32", "integerFromStrRadixU64",
         "integerFromStrRadixU128", "integerFromStrRadixUsize", "wrappingDiv", "wrappingRem",
         "saturatingDiv", "saturatingRem", "onceCellReentrantInit", "lazyCellPoisoned",
-        "lazyLockPoisoned", "onceCellCloneValue", "onceLockCloneValue", "cursorCloneInner",
+        "lazyLockPoisoned", "onceWaitPoisoned", "onceCellCloneValue", "onceLockCloneValue", "cursorCloneInner",
         "cursorCloneFromInner",
         "cursorEqInner", "envArgsNext", "envArgsNextBack", "envVarsKey", "envVarsValue", "envSetVar",
         "envRemoveVar", "procMacroBridge", "procMacroPunctNew", "procMacroLiteralF32Unsuffixed",

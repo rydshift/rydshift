@@ -9,6 +9,7 @@ import type { Glue } from "../lang/closure.ts";
 import { LITERAL, panic, unwinding } from "../lang/panic.ts";
 import type { Ref } from "../lang/ref.ts";
 import { stdAt } from "../lang/std-site.ts";
+import { waitForever } from "../lang/wait-forever.ts";
 import {
 	LAZY_CELL_POISONED,
 	LAZY_LOCK_POISONED,
@@ -50,12 +51,6 @@ function slotRef<T>(cell: OnceCell<T>, slot: { full: true; value: T }): Ref<T> {
 }
 
 /** Waits for the initialization it is inside of, as Rust's `Once` does: it never ends. */
-function waitForever(): never {
-  for (;;) {
-    // No other thread finishes the initialization this one is inside of.
-  }
-}
-
 /** The once cells whose closures are running. */
 const initializing = new WeakSet<OnceCell<unknown>>();
 

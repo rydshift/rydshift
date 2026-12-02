@@ -154,6 +154,7 @@ impl Untranslated {
             | StdItem::CStr(_)
             | StdItem::Env(_)
             | StdItem::ProcMacro(_)
+            | StdItem::SyncOnce(_)
             | StdItem::Num(_)
             | StdItem::OptionResult(_)
             | StdItem::Ops(_)
@@ -269,6 +270,8 @@ impl Untranslated {
             | StdType::OnceLock
             | StdType::LazyCell
             | StdType::LazyLock
+            | StdType::Once
+            | StdType::OnceState
             | StdType::Ref
             | StdType::RefMut
             | StdType::MaybeUninit

@@ -50,7 +50,7 @@ use std::ops::{Add, Mul, Sub};
 use std::panic::{AssertUnwindSafe, Location};
 use std::pin::Pin;
 use std::sync::atomic::{AtomicBool, AtomicU8, Ordering as AtomicOrdering, fence};
-use std::sync::{Arc, LazyLock, Mutex};
+use std::sync::{Arc, LazyLock, Mutex, Once};
 use std::task::{Context, Waker};
 use std::time::Duration;
 
@@ -312,6 +312,13 @@ fn main() -> io::Result<()> {
             LazyLock::new(|| std::panic::resume_unwind(Box::new("location oracle probe")));
         let _first = std::panic::catch_unwind(AssertUnwindSafe(|| *lazy));
         let _value = *lazy;
+    })?;
+    record_caught("onceWaitPoisoned", || {
+        let once = Once::new();
+        let _first = std::panic::catch_unwind(AssertUnwindSafe(|| {
+            once.call_once(|| std::panic::resume_unwind(Box::new("location oracle probe")));
+        }));
+        once.wait();
     })?;
     record_caught("atomicReleaseLoad", || {
         let _value = AtomicU8::new(0).load(std::hint::black_box(AtomicOrdering::Release));

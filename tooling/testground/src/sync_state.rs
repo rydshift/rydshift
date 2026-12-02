@@ -1,10 +1,12 @@
-//! Covers: fixtures::unwind_safety, fixtures::atomics_one_thread, fixtures::sync_poisoning.
+//! Covers: fixtures::unwind_safety, fixtures::atomics_one_thread, fixtures::sync_poisoning,
+//! fixtures::sync_once.
 //! What survives a panic and what one thread shares: `catch_unwind` of a closure that wrote
 //! before panicking, the unwind-safety markers and `AssertUnwindSafe` as a value, made by
 //! `map(AssertUnwindSafe)`, a future, a callable reached through `Deref` and `DerefMut` in generic
 //! code, a field read and written and a pattern; every atomic operation with its orderings, and
 //! the panics of an ordering an operation cannot take; locks poisoned by a guard dropped as a
-//! panic unwinds, as destructors running then see them, and the errors they give.
+//! panic unwinds, as destructors running then see them, and the errors they give; a `Once` run
+//! once, poisoned by its closure, forced, waited on, and the panics of a poisoned one.
 
 use std::fmt;
 use std::future::{Future, ready};
@@ -14,7 +16,7 @@ use std::pin::Pin;
 use std::sync::atomic::{
     AtomicBool, AtomicI8, AtomicI16, AtomicU8, AtomicU64, AtomicUsize, Ordering,
 };
-use std::sync::{Mutex, RwLock, TryLockError};
+use std::sync::{Mutex, Once, OnceState, RwLock, TryLockError};
 use std::task::{Context, Waker};
 
 use crate::kit::Loud;
@@ -294,10 +296,66 @@ fn locks() {
     println!("{lock:?}");
 }
 
+static STARTED: Once = Once::new();
+
+fn told(state: &OnceState) {
+    println!("{state:?} {}", state.is_poisoned());
+}
+
+fn once() {
+    for by in ["first", "second"] {
+        STARTED.call_once(|| println!("started by {by}"));
+    }
+    let once = Once::new();
+    let unused = Loud("unused");
+    once.call_once(|| println!("ran"));
+    once.call_once(move || println!("never with {}", unused.name()));
+    once.wait();
+    println!(
+        "{once:?} {} {}",
+        once.is_completed(),
+        Once::default().is_completed()
+    );
+    let poisoned = Once::new();
+    let caught = catch_unwind(AssertUnwindSafe(|| {
+        poisoned.call_once(|| panic!("in the closure"));
+    }));
+    println!(
+        "caught {} completed {}",
+        caught.is_err(),
+        poisoned.is_completed()
+    );
+    poisoned.call_once_force(told);
+    poisoned.wait_force();
+    Once::new().call_once_force(told);
+}
+
 pub fn main() {
     unwind_safety();
     atomics();
     locks();
+    once();
+}
+
+/// A poisoned `Once` refuses `call_once` at its caller, and drops the closure as it unwinds.
+pub fn panic_case_once_poisoned() {
+    let once = Once::new();
+    let caught = catch_unwind(AssertUnwindSafe(|| {
+        once.call_once(|| panic!("first"));
+    }));
+    println!("{}", caught.is_err());
+    let refused = Loud("refused");
+    once.call_once(move || println!("never with {}", refused.name()));
+}
+
+/// Waiting on a poisoned `Once` panics.
+pub fn panic_case_once_wait_poisoned() {
+    let once = Once::new();
+    let caught = catch_unwind(AssertUnwindSafe(|| {
+        once.call_once(|| panic!("first"));
+    }));
+    println!("{}", caught.is_err());
+    once.wait();
 }
 
 pub fn panic_case_atomic_release_load() {

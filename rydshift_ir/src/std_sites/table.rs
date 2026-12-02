@@ -575,6 +575,9 @@ pub fn location(site: StdPanicSite) -> (SiteFile, u32, u32) {
             475,
             5,
         ),
+        StdPanicSite::Library(LibrarySite::OnceWaitPoisoned) => {
+            (SiteFile::Library("library/std/src/sync/once.rs"), 305, 24)
+        }
         StdPanicSite::Library(LibrarySite::AtomicReleaseLoad) => (
             SiteFile::Library("library/core/src/sync/atomic.rs"),
             4322,

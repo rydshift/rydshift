@@ -322,6 +322,9 @@ pub(in super::super) fn carried(standard: StdType) -> Carried {
         | StdType::PanicHookInfo
         // What of `proc_macro` is no thread's but the one that made it.
         | StdType::ProcMacro(_)
+        // A `Once`'s state is the side's whose code reads it.
+        | StdType::Once
+        | StdType::OnceState
         | StdType::Iterator => Carried::Uncrossed,
     }
 }

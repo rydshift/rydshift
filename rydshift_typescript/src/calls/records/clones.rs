@@ -315,6 +315,8 @@ impl<'a> TsCodegen<'_, 'a> {
                 | StdType::Env(_)
                 | StdType::Fs(_)
                 | StdType::ProcMacro(_)
+                | StdType::Once
+                | StdType::OnceState
                 | StdType::IoError
                 | StdType::IoErrorKind
                 | StdType::Cursor

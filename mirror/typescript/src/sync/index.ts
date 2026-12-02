@@ -6,6 +6,7 @@ import type {
 	RwLockReadGuard as RwLockReadGuardObject,
 	RwLockWriteGuard as RwLockWriteGuardObject,
 } from "./sync.ts";
+import type { Once as OnceObject, OnceState as OnceStateObject } from "./once.ts";
 
 export * as Mutex from "./namespaces/mutex.ts";
 export type MutexType<T> = MutexObject<T>;
@@ -25,4 +26,8 @@ export * as TrySendError from "./namespaces/try-send-error.ts";
 export * as RecvError from "./namespaces/recv-error.ts";
 export * as TryRecvError from "./namespaces/try-recv-error.ts";
 export * as RecvTimeoutError from "./namespaces/recv-timeout-error.ts";
+export * as Once from "./namespaces/once.ts";
+export type OnceType = OnceObject;
+export * as OnceState from "./namespaces/once-state.ts";
+export type OnceStateType = OnceStateObject;
 export type { TryLockError as TryLockErrorType } from "./sync.ts";

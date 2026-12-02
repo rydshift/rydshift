@@ -763,6 +763,7 @@ func testStdLocationsTable() -> StdLocations {
             onceCellReentrantInit: testPanicLocation,
             lazyCellPoisoned: testPanicLocation,
             lazyLockPoisoned: testPanicLocation,
+            onceWaitPoisoned: testPanicLocation,
             onceCellCloneValue: testPanicLocation,
             onceLockCloneValue: testPanicLocation,
             cursorCloneInner: testPanicLocation,

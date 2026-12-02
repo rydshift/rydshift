@@ -200,6 +200,7 @@ public struct LibraryLocations: Sendable {
     public let onceCellReentrantInit: Location
     public let lazyCellPoisoned: Location
     public let lazyLockPoisoned: Location
+    public let onceWaitPoisoned: Location
     public let onceCellCloneValue: Location
     public let onceLockCloneValue: Location
     public let cursorCloneInner: Location
@@ -425,6 +426,7 @@ public struct LibraryLocations: Sendable {
         onceCellReentrantInit: Location,
         lazyCellPoisoned: Location,
         lazyLockPoisoned: Location,
+        onceWaitPoisoned: Location,
         onceCellCloneValue: Location,
         onceLockCloneValue: Location,
         cursorCloneInner: Location,
@@ -649,6 +651,7 @@ public struct LibraryLocations: Sendable {
         self.onceCellReentrantInit = onceCellReentrantInit
         self.lazyCellPoisoned = lazyCellPoisoned
         self.lazyLockPoisoned = lazyLockPoisoned
+        self.onceWaitPoisoned = onceWaitPoisoned
         self.onceCellCloneValue = onceCellCloneValue
         self.onceLockCloneValue = onceLockCloneValue
         self.cursorCloneInner = cursorCloneInner

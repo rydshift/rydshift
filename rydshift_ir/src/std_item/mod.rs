@@ -51,6 +51,7 @@ pub mod slice_runs;
 pub mod special;
 pub mod string;
 pub mod sync;
+pub mod sync_once;
 pub mod thread;
 pub mod traits;
 mod type_paths;
@@ -118,6 +119,9 @@ pub enum StdType {
     OnceLock,
     LazyCell,
     LazyLock,
+    /// `std::sync::Once`, and the `OnceState` its `call_once_force` lends its closure.
+    Once,
+    OnceState,
     /// `core::cell::Ref`, the guard of a shared borrow of a `RefCell`.
     Ref,
     /// `core::cell::RefMut`, the guard of a mutable borrow of a `RefCell`.

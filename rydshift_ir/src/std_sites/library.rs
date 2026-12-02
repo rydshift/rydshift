@@ -214,6 +214,8 @@ sites! {
         /// A `LazyCell` or a `LazyLock` forced after its closure panicked, or from within it.
         LazyCellPoisoned,
         LazyLockPoisoned,
+        /// `Once::wait` of a `Once` whose closure panicked.
+        OnceWaitPoisoned,
         /// `Clone` of a `OnceCell` or a `OnceLock` that holds a value, which it clones.
         OnceCellCloneValue,
         OnceLockCloneValue,

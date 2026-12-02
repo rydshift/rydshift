@@ -392,6 +392,8 @@ pub(crate) fn fixed_namespace(ty: &Type, program: &TsProgram) -> Option<RuntimeV
         Type::Std(StdType::IntoInnerError, _) => RuntimeValue::IntoInnerError,
         Type::Std(StdType::BorrowedBuf, _) => RuntimeValue::BorrowedBuf,
         Type::Std(StdType::BorrowedCursor, _) => RuntimeValue::BorrowedCursor,
+        Type::Std(StdType::Once, _) => RuntimeValue::Once,
+        Type::Std(StdType::OnceState, _) => RuntimeValue::OnceState,
         Type::Reference { .. }
         | Type::Tuple(_)
         | Type::Array { .. }

@@ -299,6 +299,8 @@ pub(crate) fn yielded(ty: &Type) -> Option<Type> {
         | StdType::DecodeUtf16Error
         | StdType::Utf8Chunk
         | StdType::FpCategory
+        | StdType::Once
+        | StdType::OnceState
         | StdType::ProcMacro(
             ProcMacroType::TokenStream
             | ProcMacroType::Delimiter

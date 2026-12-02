@@ -211,6 +211,14 @@ impl Plain {
                 library(Runtime::Concurrency(Concurrency::Barrier), &[DEBUG]),
             ),
             (
+                StdType::Once,
+                library(Runtime::Concurrency(Concurrency::Once), &[DEBUG]),
+            ),
+            (
+                StdType::OnceState,
+                library(Runtime::Concurrency(Concurrency::OnceState), &[DEBUG]),
+            ),
+            (
                 StdType::BarrierWaitResult,
                 library(
                     Runtime::Concurrency(Concurrency::BarrierWaitResult),

@@ -34,6 +34,7 @@ use super::slice::SliceFunction;
 use super::slice_runs::SliceRunsFunction;
 use super::string::StringFunction;
 use super::sync::SyncFunction;
+use super::sync_once::SyncOnceFunction;
 use super::thread::ThreadFunction;
 use super::unwind::UnwindFunction;
 use super::vec::VecFunction;
@@ -78,6 +79,7 @@ impl StdItem {
                     .or_else(|| CollectionCall::parse(path).map(Self::CollectionMethod))
                     .or_else(|| ThreadFunction::parse(path).map(Self::Thread))
                     .or_else(|| SyncFunction::parse(path).map(Self::Sync))
+                    .or_else(|| SyncOnceFunction::parse(path).map(Self::SyncOnce))
                     .or_else(|| AtomicFunction::parse(path).map(Self::Atomic))
                     .or_else(|| UnwindFunction::parse(path).map(Self::Unwind))
             })

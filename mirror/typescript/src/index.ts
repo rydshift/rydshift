@@ -278,8 +278,10 @@ export {
   RecvError,
   TryRecvError,
   RecvTimeoutError,
+  Once,
+  OnceState,
 } from "./sync/index.ts";
-export type { MutexType, MutexGuardType, PoisonErrorType, RwLockType, RwLockReadGuardType, RwLockWriteGuardType, TryLockErrorType } from "./sync/index.ts";
+export type { MutexType, MutexGuardType, OnceStateType, OnceType, PoisonErrorType, RwLockType, RwLockReadGuardType, RwLockWriteGuardType, TryLockErrorType } from "./sync/index.ts";
 export { Atomic, AtomicOrdering } from "./sync/atomic/index.ts";
 export type { AtomicType, AtomicOrderingType } from "./sync/atomic/index.ts";
 export { AccessError, LocalKey, Thread } from "./thread/index.ts";

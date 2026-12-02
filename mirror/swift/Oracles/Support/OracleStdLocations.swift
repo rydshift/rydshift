@@ -766,6 +766,7 @@ public func oracleStdLocationsTable() -> StdLocations {
             onceCellReentrantInit: oraclePanicLocation,
             lazyCellPoisoned: oraclePanicLocation,
             lazyLockPoisoned: oraclePanicLocation,
+            onceWaitPoisoned: oraclePanicLocation,
             onceCellCloneValue: oraclePanicLocation,
             onceLockCloneValue: oraclePanicLocation,
             cursorCloneInner: oraclePanicLocation,

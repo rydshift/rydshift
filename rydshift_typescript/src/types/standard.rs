@@ -282,6 +282,8 @@ impl<'a> TsCodegen<'_, 'a> {
             Type::Std(StdType::OnceLock, arguments) => {
                 self.wrapper_type(RuntimeType::OnceLock, arguments)
             }
+            Type::Std(StdType::Once, _) => self.runtime_type(RuntimeType::Once),
+            Type::Std(StdType::OnceState, _) => self.runtime_type(RuntimeType::OnceState),
             // A lazy cell's type names what it makes; its closure is a value it holds.
             Type::Std(StdType::LazyCell, arguments) => {
                 self.wrapper_type(RuntimeType::LazyCell, arguments)

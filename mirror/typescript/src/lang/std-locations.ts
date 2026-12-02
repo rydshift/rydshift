@@ -754,6 +754,7 @@ export const SATURATING_REM: StdSite = /* @__PURE__ */ librarySite("library/core
 export const ONCE_CELL_REENTRANT_INIT: StdSite = /* @__PURE__ */ librarySite("library/core/src/cell/once.rs", 325, 66);
 export const LAZY_CELL_POISONED: StdSite = /* @__PURE__ */ compiledSite("/rustc/7189d39d9ce936881b8132c6addeaf3e295cd455/library/core/src/cell/lazy.rs", 386, 5);
 export const LAZY_LOCK_POISONED: StdSite = /* @__PURE__ */ compiledSite("/rustc/7189d39d9ce936881b8132c6addeaf3e295cd455/library/std/src/sync/lazy_lock.rs", 475, 5);
+export const ONCE_WAIT_POISONED: StdSite = /* @__PURE__ */ librarySite("library/std/src/sync/once.rs", 305, 24);
 export const ONCE_CELL_CLONE_VALUE: StdSite = /* @__PURE__ */ librarySite("library/core/src/cell/once.rs", 406, 49);
 export const ONCE_LOCK_CLONE_VALUE: StdSite = /* @__PURE__ */ librarySite("library/core/src/ops/function.rs", 250, 5);
 export const CURSOR_CLONE_INNER: StdSite = /* @__PURE__ */ librarySite("library/core/src/io/cursor.rs", 288, 36);

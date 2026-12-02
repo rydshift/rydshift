@@ -125,6 +125,8 @@ pub(super) fn std_drop(std_type: StdType) -> StdDrop {
         | StdType::IoEmpty
         | StdType::IoRepeat
         | StdType::IoSink
+        | StdType::Once
+        | StdType::OnceState
         | StdType::TypeId
         | StdType::Discriminant
         | StdType::NonZero

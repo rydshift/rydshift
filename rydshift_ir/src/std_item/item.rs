@@ -33,6 +33,7 @@ use super::slice::SliceFunction;
 use super::slice_runs::SliceRunsFunction;
 use super::string::StringFunction;
 use super::sync::SyncFunction;
+use super::sync_once::SyncOnceFunction;
 use super::thread::ThreadFunction;
 use super::unwind::UnwindFunction;
 use super::vec::VecFunction;
@@ -75,6 +76,7 @@ pub enum StdItem {
     CollectionMethod(CollectionCall),
     Thread(ThreadFunction),
     Sync(SyncFunction),
+    SyncOnce(SyncOnceFunction),
     Atomic(AtomicFunction),
     Unwind(UnwindFunction),
 }

@@ -102,6 +102,8 @@ impl StdType {
             "std::sync::once_lock::OnceLock" => Self::OnceLock,
             "core::cell::lazy::LazyCell" => Self::LazyCell,
             "std::sync::lazy_lock::LazyLock" => Self::LazyLock,
+            "std::sync::once::Once" => Self::Once,
+            "std::sync::once::OnceState" => Self::OnceState,
             "core::cell::Ref" => Self::Ref,
             "core::cell::RefMut" => Self::RefMut,
             "core::cell::BorrowError" => Self::BorrowError,

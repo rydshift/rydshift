@@ -113,6 +113,7 @@ pub fn reached(item: &CallItem) -> Reached {
             | StdItem::CollectionMethod(_)
             | StdItem::Thread(_)
             | StdItem::Sync(_)
+            | StdItem::SyncOnce(_)
             | StdItem::Atomic(_)
             | StdItem::Unwind(_),
         )

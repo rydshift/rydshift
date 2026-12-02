@@ -256,6 +256,9 @@ impl<'a> TsCodegen<'_, 'a> {
             StdItem::Once(function) => {
                 self.once_call(function, arguments, output, values.collect(), span)
             }
+            StdItem::SyncOnce(function) => {
+                self.sync_once_call(function, arguments, caller, values.collect(), span)
+            }
             StdItem::SliceRuns(function) => {
                 self.slice_runs(function, arguments, values.collect(), output, span)
             }

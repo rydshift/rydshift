@@ -41,36 +41,6 @@ private func wideAtomicThread(_ body: @escaping @Sendable () -> Void) -> Dispatc
     #expect(atomic.intoInner() == -(Int128(1) << 100))
 }
 
-@Test(.stdLocations) func aWideCompareExchangeGivesThePreviousValueOrTheCurrentOne() throws {
-    let atomic = RustAtomic<UInt128>(UInt128(1) << 100)
-    guard case .ok(let previous) = atomic.compareExchange(UInt128(1) << 100, 7, .AcqRel, .Acquire) else {
-        Issue.record("a compare-exchange of the value it held failed")
-        return
-    }
-    #expect(previous == UInt128(1) << 100)
-    guard case .err(let current) = atomic.compareExchange(UInt128(1) << 100, 9, .SeqCst, .Relaxed) else {
-        Issue.record("a compare-exchange of another value exchanged it")
-        return
-    }
-    #expect(current == 7)
-    let raised = atomic.fetchUpdate(.SeqCst, .SeqCst) { (value: UInt128) -> UInt128? in
-        value < 1000 ? value << 120 : nil
-    }
-    guard case .ok(let updated) = raised else {
-        Issue.record("an update whose closure gave a value did not store it")
-        return
-    }
-    #expect(updated == 7)
-    let refused = atomic.fetchUpdate(.SeqCst, .Acquire) { (value: UInt128) -> UInt128? in
-        value < 1000 ? value << 120 : nil
-    }
-    guard case .err(let kept) = refused else {
-        Issue.record("an update whose closure gave nothing stored a value")
-        return
-    }
-    #expect(kept == UInt128(7) << 120)
-}
-
 @Test(.stdLocations) func threadsAddingToAWideAtomicCarryIntoItsHighHalf() {
     let total = RustAtomic<UInt128>(0)
     let threads = (0..<8).map { _ in

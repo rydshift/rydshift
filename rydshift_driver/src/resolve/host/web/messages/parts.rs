@@ -131,7 +131,10 @@ pub(super) fn parts(standard: StdType) -> Parts {
         | StdType::Fs(FsType::TryLockError)
         // What of `proc_macro` holds a variant, or is the empty stream, or of which no value
         // exists.
-        | StdType::ProcMacro(_) => Parts::Own,
+        | StdType::ProcMacro(_)
+        // Whether a `Once` has run its closure, or whether it panicked.
+        | StdType::Once
+        | StdType::OnceState => Parts::Own,
         // What lends a collection's elements holds those it has left, which a copy lends.
         StdType::Iterated(
             StdIterator::BTreeSetRange

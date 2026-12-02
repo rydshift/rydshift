@@ -159,6 +159,7 @@ pub(super) fn wrapper_method(item: StdItem) -> bool {
         | StdItem::Env(_)
         | StdItem::Fs(_)
         | StdItem::ProcMacro(_)
+        | StdItem::SyncOnce(_)
         | StdItem::Num(_)
         | StdItem::Ops(_)
         | StdItem::OptionResult(_)

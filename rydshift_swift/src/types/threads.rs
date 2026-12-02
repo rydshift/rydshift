@@ -45,6 +45,11 @@ pub(crate) fn threaded(std_type: StdType) -> Option<Runtime> {
             Runtime::Concurrency(Concurrency::WaitTimeoutResult),
         ),
         (StdType::Barrier, Runtime::Concurrency(Concurrency::Barrier)),
+        (StdType::Once, Runtime::Concurrency(Concurrency::Once)),
+        (
+            StdType::OnceState,
+            Runtime::Concurrency(Concurrency::OnceState),
+        ),
         (
             StdType::BarrierWaitResult,
             Runtime::Concurrency(Concurrency::BarrierWaitResult),
