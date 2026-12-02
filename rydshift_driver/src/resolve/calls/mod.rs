@@ -28,6 +28,7 @@ mod templates;
 mod threads;
 mod tried;
 mod unchecked_casts;
+mod unchecked_gets;
 pub(in crate::resolve) mod unmade;
 mod values;
 mod wrapped;
@@ -157,6 +158,10 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
         };
         let operands = match self.unchecked_float_cast(site, callee, operands) {
             Ok(cast) => return cast,
+            Err(operands) => operands,
+        };
+        let operands = match self.unchecked_get(site, callee, callee_args, operands) {
+            Ok(got) => return got,
             Err(operands) => operands,
         };
         match self.resolver.host_item(callee) {

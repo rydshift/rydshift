@@ -1,7 +1,7 @@
 //! The library's functions of text by patterns and of slices that take more than their operands:
 //! `strip_circumfix`, `trim_prefix` and `trim_suffix`, each pattern matched by its type;
-//! `copy_from_slice`, handed where it is called; `fill_with`, handed the elements' glue; and
-//! `split_first` and `split_last`, of the slice's element type.
+//! `copy_from_slice` and `copy_within`, handed where they are called; `fill_with`, handed the
+//! elements' glue; and `split_first` and `split_last`, of the slice's element type.
 
 use rydshift_ir::call::Call;
 use rydshift_ir::expression::Expression;
@@ -12,6 +12,25 @@ use super::super::iterators::owning::Called;
 use crate::body::Lowering;
 use crate::runtime::Runtime;
 use crate::swift::{Argument, Expression as SwiftExpression, Statement, Type as SwiftType};
+
+/// A change of a slice that reports a panic where it is called.
+#[derive(Clone, Copy)]
+pub(in crate::calls) enum LocatedChange {
+    /// `copy_from_slice`, of slices of different lengths.
+    CopyFromSlice,
+    /// `copy_within`, of a range or a destination outside the slice.
+    CopyWithin,
+}
+
+impl LocatedChange {
+    /// The runtime's method, and how many operands the call has, the slice among them.
+    fn method(self) -> (&'static str, usize) {
+        match self {
+            LocatedChange::CopyFromSlice => ("copyFromSlice", 2),
+            LocatedChange::CopyWithin => ("copyWithin", 3),
+        }
+    }
+}
 
 /// Which end of text `trim_prefix` or `trim_suffix` trims.
 #[derive(Clone, Copy)]
@@ -149,38 +168,35 @@ impl<'ir> Lowering<'ir, '_> {
         })
     }
 
-    /// `<[T]>::copy_from_slice`, which reports a mismatch of lengths where it is called.
-    pub(super) fn copy_from_slice(
+    /// `change` of the slice that is the first of `arguments`, handed the rest and where it is
+    /// called, which is where it reports a panic.
+    pub(super) fn located_slice_change(
         &mut self,
+        change: LocatedChange,
         call: &'ir Call,
         arguments: &'ir [Expression],
         span: SpanId,
         out: &mut Vec<Statement>,
     ) -> Option<SwiftExpression> {
-        let mut values = self.counted_operands(arguments, 2, span, out)?.into_iter();
-        let (Some(target), Some(source)) = (values.next(), values.next()) else {
-            return None;
-        };
+        let (method, count) = change.method();
+        let mut values = self
+            .counted_operands(arguments, count, span, out)?
+            .into_iter();
+        let target = values.next()?;
         let Some(caller) = call.caller else {
             self.module.error(
                 span,
-                "rydshift: `copy_from_slice` without where it is called",
+                "rydshift: a slice's `copy_from_slice` or `copy_within` without where it is called",
             );
             return None;
         };
         let location = self.caller_location(caller, span)?;
-        Some(
-            target
-                .member("copyFromSlice")
-                .call_with(vec![
-                    Argument::unlabelled(source),
-                    Argument {
-                        label: Some("at".to_owned()),
-                        value: location,
-                    },
-                ])
-                .tried(),
-        )
+        let mut handed: Vec<Argument> = values.map(Argument::unlabelled).collect();
+        handed.push(Argument {
+            label: Some("at".to_owned()),
+            value: location,
+        });
+        Some(target.member(method).call_with(handed).tried())
     }
 
     /// `<[T]>::fill_with`: each element replaced by what the closure makes, the old one dropped

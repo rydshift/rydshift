@@ -3,6 +3,16 @@ import Testing
 
 let testPanicLocation = Location(file: "runtime-test.swift", line: 11, column: 13)
 
+/// The panic `body` raises, if it raises one.
+func raised(_ body: () throws(Panic) -> Void) -> Panic? {
+    do throws(Panic) {
+        try body()
+        return nil
+    } catch let panic {
+        return panic
+    }
+}
+
 /// Every standard-library site at `testPanicLocation`, set once for the process.
 private let testStdLocations: Void = {
     StdLocations.set(testStdLocationsTable())

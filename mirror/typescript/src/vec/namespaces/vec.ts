@@ -69,6 +69,7 @@ export {
 	slice,
 	sliceMut,
 	copyFromSlice,
+	copyWithin,
 	cloneFromSlice,
 } from "../indexing.ts";
 export { arrayViewMut } from "../array-view.ts";

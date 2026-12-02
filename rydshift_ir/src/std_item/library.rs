@@ -201,6 +201,7 @@ parsed_items! {
         BoundCloned = "core::ops::range::Bound::cloned",
         // Vectors, slices and arrays
         SliceCopyFromSlice = "core::slice::slice::copy_from_slice",
+        SliceCopyWithin = "core::slice::slice::copy_within",
         VecAppend = "alloc::vec::Vec::append",
         SliceFillWith = "core::slice::slice::fill_with",
         SliceRotateRight = "core::slice::slice::rotate_right",

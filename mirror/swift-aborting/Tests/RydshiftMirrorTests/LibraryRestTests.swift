@@ -69,6 +69,19 @@ import Testing
     #expect(try taken(Char.escapeDebug("\n")) == ["\\", "n"])
 }
 
+@Test(.stdLocations) func aSliceCopiesWithinItselfOverWhatItCopiesFromOrNot() throws {
+    let vector = Vec(elements: [Int32(1), 2, 3, 4, 5])
+    let slice = MutSlice(vector: vector)
+    slice.copyWithin(RustRange<Swift.UInt>(1, 4), 0, at: testPanicLocation)
+    #expect(vector.elements == [2, 3, 4, 4, 5])
+    slice.copyWithin(RustRangeTo<Swift.UInt>(2), 3, at: testPanicLocation)
+    #expect(vector.elements == [2, 3, 4, 2, 3])
+    slice.copyWithin(RustRangeInclusive<Swift.UInt>(0, 1), 2, at: testPanicLocation)
+    #expect(vector.elements == [2, 3, 2, 3, 3])
+    slice.window(1..<5).copyWithin(RustRangeFrom<Swift.UInt>(2, .checked), 0, at: testPanicLocation)
+    #expect(vector.elements == [2, 3, 3, 3, 3])
+}
+
 @Test func aVectorAppendsAnotherLeavingItEmpty() throws {
     let left = Vec(elements: [Int32(1)])
     let right = Vec(elements: [Int32(2), 3])

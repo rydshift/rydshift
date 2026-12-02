@@ -161,6 +161,31 @@ describe("Vec cloning operations", () => {
       "copy_from_slice: source slice length (2) does not match destination slice length (1)",
     );
   });
+
+  it("copies within a slice, over what it copies from or not", () => {
+    const values = [1, 2, 3, 4, 5];
+    Vec.copyWithin(values, { start: 1, end: 4 }, 0);
+    expect(values).toEqual([2, 3, 4, 4, 5]);
+    Vec.copyWithin(values, { end: 2 }, 3);
+    expect(values).toEqual([2, 3, 4, 2, 3]);
+    Vec.copyWithin(values, { start: 0, end: 2, inclusive: true }, 2);
+    expect(values).toEqual([2, 3, 2, 3, 4]);
+    const view = Vec.sliceMut(values, 1, 5);
+    Vec.copyWithin(view, { start: 2 }, 0);
+    expect(values).toEqual([2, 3, 4, 3, 4]);
+    Vec.copyWithin(values, { start: 0, end: 2, startExcluded: true, inclusive: true, pair: true }, 0);
+    expect(values).toEqual([3, 4, 4, 3, 4]);
+  });
+
+  it("checks the range of a copy within a slice, then where it copies to", () => {
+    expect(() => Vec.copyWithin([1, 2, 3], { start: 1, end: 5 }, 0)).toThrow(
+      "range end index 5 out of range for slice of length 3",
+    );
+    expect(() => Vec.copyWithin([1, 2, 3], { start: 2, end: 1 }, 0)).toThrow(
+      "slice index starts at 2 but ends at 1",
+    );
+    expect(() => Vec.copyWithin([1, 2, 3], { start: 1, end: 3 }, 2)).toThrow("dest is out of bounds");
+  });
 });
 
 describe("slice algorithms", () => {

@@ -473,6 +473,7 @@ pub(super) fn library_member(function: LibraryFunction) -> LibraryMember {
         LibraryFunction::StrTrimPrefix => LibraryMember::Special(Special::StrTrimPrefix),
         LibraryFunction::StrTrimSuffix => LibraryMember::Special(Special::StrTrimSuffix),
         LibraryFunction::SliceCopyFromSlice => LibraryMember::Special(Special::SliceCopyFromSlice),
+        LibraryFunction::SliceCopyWithin => LibraryMember::Special(Special::SliceCopyWithin),
         LibraryFunction::SliceFillWith => LibraryMember::Special(Special::SliceFillWith),
         LibraryFunction::SliceSplitFirst => LibraryMember::Special(Special::SliceSplitFirst),
         LibraryFunction::SliceSplitLast => LibraryMember::Special(Special::SliceSplitLast),

@@ -3,13 +3,15 @@
 //! functions called as a program would: unwrapping and counting shared values, borrowing a cell
 //! that may be borrowed, inspecting and combining options and results and dropping what they
 //! discard, trimming and splitting text by ASCII, making hashers, filling, rotating and
-//! splitting slices, a fill whose maker panics included, a byte's ASCII escape, what a slice's
-//! iterator has left, and a `char` made unchecked.
+//! splitting slices, a fill whose maker panics included, copying within a slice and reaching
+//! into one unchecked, a byte's ASCII escape, what a slice's iterator has left, and a `char` made
+//! unchecked.
 
 use crate::kit::{Brittle, Loud};
 use std::cell::RefCell;
 use std::fmt;
 use std::hash::{BuildHasherDefault, DefaultHasher, RandomState};
+use std::ops::Bound;
 use std::rc::Rc;
 use std::sync::{Arc, Mutex};
 
@@ -304,6 +306,24 @@ fn text_and_slices() {
     let _default: BuildHasherDefault<DefaultHasher> = BuildHasherDefault::new();
     let mut target = [0_u8; 3];
     target.copy_from_slice(&[1, 2, 3]);
+    let mut moved = [1, 2, 3, 4, 5];
+    moved.copy_within(1..4, 0);
+    println!("{moved:?}");
+    moved.copy_within(..2, 3);
+    println!("{moved:?}");
+    let mut overlapping = vec![1, 2, 3, 4, 5, 6];
+    overlapping.copy_within(0..=2, 2);
+    println!("{overlapping:?}");
+    overlapping[1..].copy_within(3.., 0);
+    println!("{overlapping:?}");
+    overlapping.copy_within((Bound::Excluded(0), Bound::Included(2)), 4);
+    println!("{overlapping:?}");
+    // SAFETY: the index and the range are in the array.
+    let (third, middle) = unsafe { (*moved.get_unchecked(2), moved.get_unchecked(1..3)) };
+    println!("{third} {middle:?}");
+    // SAFETY: the vector has a first element.
+    unsafe { *overlapping.get_unchecked_mut(0) = 9 };
+    println!("{overlapping:?}");
     let mut left = vec![1];
     let mut right = vec![2, 3];
     left.append(&mut right);
@@ -441,6 +461,18 @@ pub fn panic_case_result_is_ok_and_drop_panics() {
 
 pub fn panic_case_result_is_err_and_drop_panics() {
     let _ = succeeded(Brittle::panicking("is_err_and value")).is_err_and(|_| true);
+}
+
+pub fn panic_case_copy_within_from_past_the_end() {
+    let mut values = [1, 2, 3];
+    values.copy_within(1..5, 0);
+    println!("{values:?}");
+}
+
+pub fn panic_case_copy_within_to_past_the_end() {
+    let mut values = [1, 2, 3];
+    values.copy_within(1..3, 2);
+    println!("{values:?}");
 }
 
 pub fn panic_case_slice_fill_with_panics() {

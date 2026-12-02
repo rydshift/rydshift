@@ -214,6 +214,7 @@ pub fn library_member(function: LibraryFunction) -> (RuntimeValue, &'static str)
         LibraryFunction::BoundAsRef => (RuntimeValue::Bound, "asRef"),
         LibraryFunction::BoundCloned => (RuntimeValue::Bound, "cloned"),
         LibraryFunction::SliceCopyFromSlice => (RuntimeValue::Vec, "copyFromSlice"),
+        LibraryFunction::SliceCopyWithin => (RuntimeValue::Vec, "copyWithin"),
         LibraryFunction::VecAppend => (RuntimeValue::Vec, "append"),
         LibraryFunction::SliceFillWith => (RuntimeValue::Vec, "fillWith"),
         LibraryFunction::SliceRotateRight => (RuntimeValue::Vec, "rotateRight"),

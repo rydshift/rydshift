@@ -2,16 +2,6 @@ import Testing
 
 @testable import RydshiftMirror
 
-/// The panic `body` raises, if it raises one.
-private func raised(_ body: () throws(Panic) -> Void) -> Panic? {
-    do throws(Panic) {
-        try body()
-        return nil
-    } catch let panic {
-        return panic
-    }
-}
-
 /// A closure that counts its calls, and drops of it uncalled, into `counts`.
 private final class Counts {
     var calls = 0

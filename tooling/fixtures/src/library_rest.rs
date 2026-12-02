@@ -1,11 +1,12 @@
 //! Functions of the standard library each called as a program would: unwrapping and counting
 //! shared values, borrowing a cell that may be borrowed, inspecting and combining options and
 //! results, trimming and splitting text by ASCII, making hashers, filling, rotating and
-//! splitting slices, a byte's ASCII escape, what a slice's iterator has left, and a `char` made
-//! unchecked.
+//! splitting slices, copying within a slice and reaching into one unchecked, a byte's ASCII
+//! escape, what a slice's iterator has left, and a `char` made unchecked.
 
 use std::cell::RefCell;
 use std::hash::{BuildHasherDefault, DefaultHasher, RandomState};
+use std::ops::Bound;
 use std::rc::Rc;
 use std::sync::Arc;
 
@@ -143,6 +144,24 @@ fn slices() {
     let mut target = [0u8; 3];
     target.copy_from_slice(&[1, 2, 3]);
     println!("{target:?}");
+    let mut moved = [1, 2, 3, 4, 5];
+    moved.copy_within(1..4, 0);
+    println!("{moved:?}");
+    moved.copy_within(..2, 3);
+    println!("{moved:?}");
+    let mut overlapping = vec![1, 2, 3, 4, 5, 6];
+    overlapping.copy_within(0..=2, 2);
+    println!("{overlapping:?}");
+    overlapping[1..].copy_within(3.., 0);
+    println!("{overlapping:?}");
+    overlapping.copy_within((Bound::Excluded(0), Bound::Included(2)), 4);
+    println!("{overlapping:?}");
+    // SAFETY: the index and the range are in the array.
+    let (third, middle) = unsafe { (*moved.get_unchecked(2), moved.get_unchecked(1..3)) };
+    println!("{third} {middle:?}");
+    // SAFETY: the vector has a first element.
+    unsafe { *overlapping.get_unchecked_mut(0) = 9 };
+    println!("{overlapping:?}");
     let from: Vec<u8> = Vec::from([4, 5]);
     println!("{from:?} {}", [1, 2, 3].len());
     let mut left = vec![1];
@@ -346,6 +365,18 @@ pub fn panic_case_result_is_ok_and_drop_panics() {
 pub fn panic_case_result_is_err_and_drop_panics() {
     let value = succeeded(MaybePanics::panicking("is_err_and value"));
     let _ = value.is_err_and(|_| true);
+}
+
+pub fn panic_case_copy_within_from_past_the_end() {
+    let mut values = [1, 2, 3];
+    values.copy_within(1..5, 0);
+    println!("{values:?}");
+}
+
+pub fn panic_case_copy_within_to_past_the_end() {
+    let mut values = [1, 2, 3];
+    values.copy_within(1..3, 2);
+    println!("{values:?}");
 }
 
 pub fn panic_case_slice_fill_with_panics() {

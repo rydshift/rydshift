@@ -45,6 +45,7 @@ pub(super) enum Special {
     StrTrimPrefix,
     StrTrimSuffix,
     SliceCopyFromSlice,
+    SliceCopyWithin,
     SliceFillWith,
     SliceSplitFirst,
     SliceSplitLast,

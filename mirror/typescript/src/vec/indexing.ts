@@ -10,7 +10,7 @@ import { type Access, type ArrayIter, Iter } from "../iter/iter.ts";
 import { SliceMut } from "./slice-mut.ts";
 import { bufferOf } from "./capacity.ts";
 import { of } from "../iter/sources.ts";
-import { indexedRange, type SliceRange, sliceIndexFail, tryIndexedRange } from "../slice/range.ts";
+import { indexedRange, type SliceRange, sliceIndexFail, sliceRange, tryIndexedRange } from "../slice/range.ts";
 import { stdAt } from "../lang/std-site.ts";
 import { SLICE_CONTAINS_COMPARE } from "../lang/std-locations.ts";
 import { type Integer, usizeText } from "../num/integer/spec.ts";
@@ -355,6 +355,25 @@ export function copyFromSlice<T>(
   for (let index = 0; index < sourceValues.length; index += 1) {
     set(values, index, checked(sourceValues, index));
   }
+}
+
+/**
+ * `copy_within`: the elements `range` names written over those from `dest` on, which they may
+ * overlap. The range is checked as `slice::range` checks it, then the destination asserted in
+ * the slice, each where it is called.
+ */
+export function copyWithin<T>(
+  values: Slice<T>,
+  range: SliceRange,
+  dest: Integer,
+  at?: Location,
+): undefined {
+  const [start, end] = sliceRange(range, length(values), at);
+  if (dest > length(values) - (end - start)) panic("dest is out of bounds", LITERAL, "report", at);
+  const copied: T[] = [];
+  for (let index = start; index < end; index += 1) copied.push(checked(values, index));
+  const first = Number(dest);
+  copied.forEach((value, offset) => set(values, first + offset, value));
 }
 
 /** `clone_from_slice` of a type that is not `Copy`, whose lengths the library asserts equal. */

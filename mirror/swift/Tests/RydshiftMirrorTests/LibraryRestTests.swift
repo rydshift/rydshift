@@ -78,6 +78,33 @@ import Testing
     #expect(try taken(Char.escapeDebug("\n")) == ["\\", "n"])
 }
 
+@Test(.stdLocations) func aSliceCopiesWithinItselfOverWhatItCopiesFromOrNot() throws {
+    let vector = Vec(elements: [Int32(1), 2, 3, 4, 5])
+    let slice = MutSlice(vector: vector)
+    try slice.copyWithin(RustRange<Swift.UInt>(1, 4), 0, at: testPanicLocation)
+    #expect(vector.elements == [2, 3, 4, 4, 5])
+    try slice.copyWithin(RustRangeTo<Swift.UInt>(2), 3, at: testPanicLocation)
+    #expect(vector.elements == [2, 3, 4, 2, 3])
+    try slice.copyWithin(RustRangeInclusive<Swift.UInt>(0, 1), 2, at: testPanicLocation)
+    #expect(vector.elements == [2, 3, 2, 3, 3])
+    try slice.window(1..<5).copyWithin(RustRangeFrom<Swift.UInt>(2, .checked), 0, at: testPanicLocation)
+    #expect(vector.elements == [2, 3, 3, 3, 3])
+}
+
+@Test(.stdLocations) func aCopyWithinASliceChecksItsRangeThenWhereItCopiesTo() throws {
+    let slice = MutSlice(vector: Vec(elements: [Int32(1), 2, 3]))
+    let past = raised { () throws(Panic) in
+        try slice.copyWithin(RustRange<Swift.UInt>(1, 5), 0, at: testPanicLocation)
+    }
+    #expect(past?.message == Array("range end index 5 out of range for slice of length 3".utf8))
+    #expect(past?.location == testPanicLocation)
+    let destination = raised { () throws(Panic) in
+        try slice.copyWithin(RustRange<Swift.UInt>(1, 3), 2, at: testPanicLocation)
+    }
+    #expect(destination?.message == Array("dest is out of bounds".utf8))
+    #expect(destination?.location == testPanicLocation)
+}
+
 @Test(.stdLocations) func aSliceCopiesFillsRotatesAndSplits() throws {
     let vector = Vec(elements: [Int32(0), 0, 0])
     let slice = MutSlice(vector: vector)

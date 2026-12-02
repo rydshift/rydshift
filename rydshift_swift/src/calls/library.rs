@@ -12,7 +12,7 @@ use rydshift_ir::types::Type;
 use self::called::{Called, Panics, closure_call, proved};
 use self::choices::Chooser;
 use self::members::{LibraryMember, library_member};
-use self::pieces::{Split, Trimmed};
+use self::pieces::{LocatedChange, Split, Trimmed};
 use self::special::Special;
 use super::strings::searched::Searched;
 use crate::body::Lowering;
@@ -280,7 +280,22 @@ impl<'ir> Lowering<'ir, '_> {
                     return self.trim_affix(Trimmed::Suffix, arguments, span, out);
                 }
                 Special::SliceCopyFromSlice => {
-                    return self.copy_from_slice(call, arguments, span, out);
+                    return self.located_slice_change(
+                        LocatedChange::CopyFromSlice,
+                        call,
+                        arguments,
+                        span,
+                        out,
+                    );
+                }
+                Special::SliceCopyWithin => {
+                    return self.located_slice_change(
+                        LocatedChange::CopyWithin,
+                        call,
+                        arguments,
+                        span,
+                        out,
+                    );
                 }
                 Special::SliceFillWith => {
                     return self.fill_with(arguments, output, span, out);

@@ -43,6 +43,23 @@ extension MutSlice {
         update { (held: inout [T]) in held.replaceSubrange(bounds, with: source) }
     }
 
+    /// `copy_within`: the elements `range` names written over those from `destination` on,
+    /// which they may overlap. The range is checked as `slice::range` checks it, then the
+    /// destination asserted in the slice, each where it is called.
+    public func copyWithin<Bounds: SliceBounds>(
+        _ range: Bounds, _ destination: Swift.UInt, at location: Location
+    ) throws(Panic) {
+        let positions = try range.positions(count, at: location)
+        guard destination <= Swift.UInt(count - positions.count) else {
+            try Panics.raise("dest is out of bounds", at: location)
+        }
+        let source = (start + positions.lowerBound)..<(start + positions.upperBound)
+        let first = start + Swift.Int(destination)
+        update { (held: inout [T]) in
+            held.replaceSubrange(first..<(first + source.count), with: Swift.Array(held[source]))
+        }
+    }
+
     /// `fill_with`: each element in turn replaced by what `make` makes, the old one dropped with
     /// `dropping` once the new one is written, where the elements have glue.
     public func fillWith(
