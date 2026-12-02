@@ -31,10 +31,6 @@ fn filled<C: IndexMut<I, Output = [u32]> + ?Sized, I>(container: &mut C, index: 
     container[index].fill(value);
 }
 
-#[expect(
-    clippy::reversed_empty_ranges,
-    reason = "the fixture indexes by an empty range, which `get` answers `None` for"
-)]
 /// A container over an array of its own, indexed as tinyvec's `TinyVec` is: by any index of a
 /// slice of the array's items.
 trait Array {
@@ -62,6 +58,10 @@ impl<A: Array, I: SliceIndex<[A::Item]>> Index<I> for Tiny<A> {
     }
 }
 
+#[expect(
+    clippy::reversed_empty_ranges,
+    reason = "the fixture indexes by an empty range, which `get` answers `None` for"
+)]
 pub fn main() {
     let tiny = Tiny {
         data: [3u32, 1, 4, 1],
