@@ -13,6 +13,7 @@ mod host;
 mod identity;
 mod landed;
 mod layouts;
+mod natives;
 mod pool;
 mod process;
 mod progress;
@@ -30,6 +31,7 @@ mod suite;
 mod suites;
 
 use std::collections::BTreeMap;
+use std::sync::Arc;
 use std::time::Instant;
 
 use rydshift_ir::plugin::conformance::StrategyRun;
@@ -37,6 +39,7 @@ use rydshift_ir::plugin::conformance::StrategyRun;
 use arguments::{Arguments, Config, RunnerError, USAGE, command_line, parse_arguments};
 use fixtures::{Entries, check_requests, declared_modules, list_entries, prepare, select_modules};
 use layouts::check_layouts;
+use natives::NativeRuns;
 use process::{BackEnd, Compiler, required_binary, workspace_root};
 use progress::Progress;
 use projects::{PROJECTS, reaches, run_projects};
@@ -89,6 +92,7 @@ fn run(config: Config, start: Start) -> Result<bool, RunnerError> {
     }
     check_requests(&root, &config, &entries)?;
     let mut passed = true;
+    let natives = Arc::new(NativeRuns::default());
     for name in config.back_ends() {
         let back_end = BackEnd::of(&root, &name, config.verbose)?;
         prepare(&back_end, &root, config.verbose)?;
@@ -96,6 +100,7 @@ fn run(config: Config, start: Start) -> Result<bool, RunnerError> {
             root: root.clone(),
             rydshift: rydshift.clone(),
             fixture_probe: fixture_probe.clone(),
+            natives: Arc::clone(&natives),
             back_end,
         };
         passed &= run_back_end(&tools, &config, &entries, &mut progress)?;

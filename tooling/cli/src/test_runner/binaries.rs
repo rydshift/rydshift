@@ -7,11 +7,13 @@ use std::path::{Path, PathBuf};
 use std::process::Command;
 
 use super::arguments::RunnerError;
-use super::compare::EntryReport;
 use super::compare::binary::compare_binary;
+use super::compare::{EntryReport, Outcome};
 use super::fixtures::CompileFailure;
-use super::process::{BUILD_TIMEOUT, BackEnd, RUN_TIMEOUT, require_success, run_command};
+use super::natives::{NativeKey, NativeRuns};
+use super::process::{BUILD_TIMEOUT, RUN_TIMEOUT, require_success, run_command};
 use super::reports::Verdict;
+use super::suite::Tools;
 use super::suites::{Run, Suite};
 
 pub(super) struct BinaryReport {
@@ -81,11 +83,12 @@ pub(super) fn list_binaries(root: &Path, suite: &Suite) -> Result<Vec<String>, R
 pub(super) fn native_binaries(
     root: &Path,
     suite: &Suite,
+    natives: &NativeRuns,
     verbose: bool,
 ) -> Result<PathBuf, RunnerError> {
     match suite.run {
         Run::Compared | Run::Never | Run::Expected => Ok(root.join("target/debug")),
-        Run::Binaries => {
+        Run::Binaries => natives.built(suite.package, || {
             let package = root.join(suite.directory);
             let mut command = Command::new("cargo");
             command
@@ -96,21 +99,21 @@ pub(super) fn native_binaries(
             let output = run_command(command, root, BUILD_TIMEOUT, verbose)?;
             require_success(&format!("the native build of `{}`", suite.package), output)?;
             Ok(package.join("target/debug"))
-        }
+        }),
     }
 }
 
-/// Runs the binary `name` natively and as the back end generated it under `output_directory`,
-/// and compares the two.
+/// Runs the binary `name` natively and as `tools`' back end generated it under
+/// `output_directory`, and compares the two.
 pub(super) fn run_binary(
     name: &str,
     native_binaries: &Path,
-    root: &Path,
     output_directory: &Path,
-    back_end: &BackEnd,
     conformance_arguments: &[std::ffi::OsString],
+    tools: &Tools,
     verbose: bool,
 ) -> Result<EntryReport, RunnerError> {
+    let root = tools.root.as_path();
     let native_path = native_binaries.join(format!("{name}{}", env::consts::EXE_SUFFIX));
     if !native_path.is_file() {
         return Err(RunnerError::Message(format!(
@@ -118,11 +121,19 @@ pub(super) fn run_binary(
             native_path.display()
         )));
     }
-    let mut native_command = Command::new(native_path);
-    native_command.env("RUST_BACKTRACE", "0");
-    let native = run_command(native_command, root, RUN_TIMEOUT, verbose)?;
-    let description = &back_end.description;
-    let mut generated_command = back_end.conformance("run-binary", root);
+    let native = tools
+        .natives
+        .outcome(NativeKey::Binary(native_path.clone()), || {
+            let mut native_command = Command::new(&native_path);
+            native_command.env("RUST_BACKTRACE", "0");
+            Ok(Outcome {
+                process: run_command(native_command, root, RUN_TIMEOUT, verbose)?,
+                panic: None,
+            })
+        })?
+        .process;
+    let description = &tools.back_end.description;
+    let mut generated_command = tools.back_end.conformance("run-binary", root);
     generated_command
         .arg("--out")
         .arg(output_directory)

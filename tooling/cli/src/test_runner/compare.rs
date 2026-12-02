@@ -10,6 +10,7 @@ use std::process::Command;
 use rydshift_ir::plugin::conformance::PanicLocations;
 
 use super::arguments::RunnerError;
+use super::natives::{NativeKey, NativeRuns};
 use super::process::{BackEnd, ProcessOutput, RUN_TIMEOUT, run_command, text};
 
 /// What Rust prints after a panic's message when no backtrace was asked for.
@@ -67,6 +68,7 @@ fn run_detail(side: &str, process: &ProcessOutput) -> String {
 }
 
 /// One side of an entry's run: the process, and the panic message it left in its own file.
+#[derive(Clone)]
 pub(super) struct Outcome {
     pub(super) process: ProcessOutput,
     pub(super) panic: Option<Vec<u8>>,
@@ -150,6 +152,7 @@ fn message_without_location(report: &[u8]) -> &[u8] {
 pub(super) struct EntryRunner<'run> {
     pub(super) root: &'run Path,
     pub(super) fixture_probe: &'run Path,
+    pub(super) natives: &'run NativeRuns,
     pub(super) back_end: &'run BackEnd,
     pub(super) package: &'run str,
     /// The suite's generated modules.
@@ -197,13 +200,20 @@ impl EntryRunner<'_> {
         let native = match self.expected {
             Some(directory) => super::expected::outcome(directory, module, entry)?,
             None => {
-                let native_panic = self.panic_file(module, entry, "native")?;
-                let mut native_command = Command::new(self.fixture_probe);
-                native_command
-                    .args([self.package, module, entry])
-                    .arg(&native_panic)
-                    .env("RUST_BACKTRACE", "0");
-                self.outcome(native_command, &native_panic)?
+                let key = NativeKey::Entry {
+                    package: self.package.to_owned(),
+                    module: module.to_owned(),
+                    entry: entry.to_owned(),
+                };
+                self.natives.outcome(key, || {
+                    let native_panic = self.panic_file(module, entry, "native")?;
+                    let mut native_command = Command::new(self.fixture_probe);
+                    native_command
+                        .args([self.package, module, entry])
+                        .arg(&native_panic)
+                        .env("RUST_BACKTRACE", "0");
+                    self.outcome(native_command, &native_panic)
+                })?
             }
         };
         let generated_panic = self.panic_file(module, entry, "generated")?;

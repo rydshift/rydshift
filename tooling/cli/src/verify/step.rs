@@ -35,8 +35,7 @@ pub(crate) enum Step {
     Mirror,
     MirrorSwift,
     MirrorSwiftAborting,
-    Typescript,
-    Swift,
+    Parity,
     Snapshots,
     Clippy,
     Unit,
@@ -45,14 +44,13 @@ pub(crate) enum Step {
 impl Step {
     /// Every step, in the order a full run takes them: what builds before what uses it, and
     /// the snapshots after the suites, which keep the code they compare.
-    pub(crate) const ALL: [Step; 10] = [
+    pub(crate) const ALL: [Step; 9] = [
         Step::Fmt,
         Step::Build,
         Step::Mirror,
         Step::MirrorSwift,
         Step::MirrorSwiftAborting,
-        Step::Typescript,
-        Step::Swift,
+        Step::Parity,
         Step::Snapshots,
         Step::Clippy,
         Step::Unit,
@@ -66,8 +64,7 @@ impl Step {
             Step::Mirror => "mirror",
             Step::MirrorSwift => "mirror-swift",
             Step::MirrorSwiftAborting => "mirror-swift-aborting",
-            Step::Typescript => "typescript",
-            Step::Swift => "swift",
+            Step::Parity => "parity",
             Step::Snapshots => "snapshots",
             Step::Clippy => "clippy",
             Step::Unit => "unit",
@@ -82,8 +79,7 @@ impl Step {
             Step::Mirror
             | Step::MirrorSwift
             | Step::MirrorSwiftAborting
-            | Step::Typescript
-            | Step::Swift
+            | Step::Parity
             | Step::Snapshots
             | Step::Clippy
             | Step::Unit => false,
@@ -94,14 +90,13 @@ impl Step {
     /// one again, as the snapshots compare the code the suites keep.
     pub(crate) const fn checks_output_of(self) -> &'static [Step] {
         match self {
-            Step::Snapshots => &[Step::Typescript, Step::Swift],
+            Step::Snapshots => &[Step::Parity],
             Step::Fmt
             | Step::Build
             | Step::Mirror
             | Step::MirrorSwift
             | Step::MirrorSwiftAborting
-            | Step::Typescript
-            | Step::Swift
+            | Step::Parity
             | Step::Clippy
             | Step::Unit => &[],
         }
@@ -114,12 +109,13 @@ impl Step {
     pub(crate) const fn label(self) -> &'static str {
         match self {
             Step::Fmt => "rustfmt",
-            Step::Build => "the workspace, the TypeScript runtime and the aborting runtime",
+            Step::Build => {
+                "the workspace, the TypeScript runtime, the island probe and the aborting runtime"
+            }
             Step::Mirror => "the TypeScript runtime's tests",
             Step::MirrorSwift => "the Swift runtime's tests",
             Step::MirrorSwiftAborting => "the aborting Swift runtime's tests",
-            Step::Typescript => "the parity suite and the web project, TypeScript",
-            Step::Swift => "the parity suite and the Apple projects, Swift",
+            Step::Parity => "the parity suite and the projects, every back end",
             Step::Snapshots => "the generated code's snapshots",
             Step::Clippy => "clippy, every target and feature",
             Step::Unit => "unit tests and the gates on the tree",
@@ -134,6 +130,8 @@ impl Step {
             made
         };
         let pixi = |task: &str| command("pixi", &["run", task]);
+        // A task whose dependencies the build step has built.
+        let built = |task: &str| command("pixi", &["run", "--skip-deps", task]);
         match self {
             Step::Fmt => match fixes {
                 Fixes::Apply => passes(command("cargo", &["fmt", "--all"])),
@@ -145,15 +143,16 @@ impl Step {
             Step::Build => {
                 passes(pixi("build"))
                     && passes(pixi("build:mirror"))
+                    && passes(built("build:island-probe"))
                     && (fixes == Fixes::Check || passes(pixi("generate:aborting")))
             }
-            Step::Mirror => passes(pixi("test:mirror")),
+            Step::Mirror => passes(built("test:mirror")),
             Step::MirrorSwift => passes(pixi("test:mirror-swift")),
             Step::MirrorSwiftAborting => passes(pixi("test:mirror-swift-aborting")),
-            Step::Typescript => passes(suite(root, "typescript", attempt)),
-            Step::Swift => passes(suite(root, "swift", attempt)),
+            // Every back end in one run, which runs each native entry once for all of them.
+            Step::Parity => passes(suite(root, attempt)),
             Step::Snapshots => {
-                let mut snapshots = command("cargo", &["test", "-p", "cli", "--test", "generated"]);
+                let mut snapshots = pixi("test:snapshots");
                 if fixes == Fixes::Apply {
                     snapshots.env("INSTA_UPDATE", "always");
                 }
@@ -171,20 +170,24 @@ impl Step {
                     "warnings",
                 ],
             )),
-            Step::Unit => passes(pixi("test:unit")),
+            Step::Unit => passes(built("test:unit")),
         }
     }
 }
 
-/// The parity suite of `back_end`, whole or going on with an earlier attempt.
-fn suite(root: &Path, back_end: &str, attempt: Attempt) -> Command {
+/// The parity suite of every back end, whole or going on with an earlier attempt.
+fn suite(root: &Path, attempt: Attempt) -> Command {
     let mut runner = Command::new(root.join("target/debug/test-runner"));
     runner.current_dir(root);
     match attempt {
-        Attempt::Whole => runner.args(["--backend", back_end]),
-        Attempt::Stopped => runner.arg("--resume"),
-        Attempt::Failed => runner.args(["--backend", back_end, "--failed"]),
-    };
+        Attempt::Whole => {}
+        Attempt::Stopped => {
+            runner.arg("--resume");
+        }
+        Attempt::Failed => {
+            runner.arg("--failed");
+        }
+    }
     runner
 }
 

@@ -5,17 +5,22 @@ The conformance runner, the fixtures, the oracles that hold the runtimes to Rust
 ## Verify
 
 `pixi run verify` runs every check the repository holds itself to as named steps, in order:
-`fmt`, `build`, `mirror`, `mirror-swift`, `mirror-swift-aborting`, `typescript`, `swift`,
-`snapshots`, `clippy` and `unit` (`tooling/cli/src/verify/`). It formats the code,
-writes what is stale of the aborting runtime and accepts the generated code's snapshots;
-`--check` changes nothing and only reports. Each run keeps its progress in `.verify/<id>.json`,
-saved as each step starts and ends, so a run stopped partway, by a failure
-or by its process ending, resumes with `--resume [id]` (the latest by default): every step it
-did not pass runs again, a parity suite that was stopped going on where it stopped
-(`test-runner --resume`) and one that failed running what failed (`test-runner --failed`).
-`fmt` and `build` run again too wherever a check is left, so what was fixed since is built
-before it is checked, and `snapshots` runs again after either suite does, as it compares the
-code the suites keep. `--pipeline a,b` runs the steps named, and `--fail-fast` stops at the first that fails.
+`fmt`, `build`, `mirror`, `mirror-swift`, `mirror-swift-aborting`, `parity`, `snapshots`, `clippy`
+and `unit` (`tooling/cli/src/verify/`). It formats the code, writes what is stale of the aborting
+runtime and accepts the generated code's snapshots; `--check` changes nothing and only reports.
+Each pass happens once: `build` builds the workspace, the TypeScript runtime, the island probe and
+the aborting runtime, and every later step runs its task with `--skip-deps`; the runtime is built
+with `tsc -b`, so a later build of it is only the check that it is up to date, and its tests are
+checked against what that build declares; `parity` runs every back end in one run of the runner,
+which runs each native entry and binary once for all of them; and the unit tests leave out the
+snapshots (`test = false`), which `snapshots` takes alone, after the suite. Each run keeps its
+progress in `.verify/<id>.json`, saved as each step starts and ends, so a run stopped partway, by
+a failure or by its process ending, resumes with `--resume [id]` (the latest by default): every
+step it did not pass runs again, a parity suite that was stopped going on where it stopped
+(`test-runner --resume`) and one that failed running what failed (`test-runner --failed`). `fmt`
+and `build` run again too wherever a check is left, so what was fixed since is built before it is
+checked, and `snapshots` runs again after `parity` does, as it compares the code the suite keeps.
+`--pipeline a,b` runs the steps named, and `--fail-fast` stops at the first that fails.
 
 `pixi run check:publish` packs every crate that is published, which `verify` has built, lists what
 the runtime's npm package holds and checks its JSR package; it takes a clean tree. `pixi run bump
@@ -64,23 +69,23 @@ readies what the output runs on; `check` checks a build's output; `run-entry` an
 become the process that runs it; `identical` compares two builds. Everything it builds goes under
 `target/conformance/<back end>/`.
 
-It compiles each fixture package once into an emptied output directory and fails the suite when
-the build's exit status and the files it wrote disagree. It has the back end check the output
-(for TypeScript, a type-check with TypeScript 7, `strict`, `noUncheckedIndexedAccess`,
-`exactOptionalPropertyTypes`, against the language's own library and nothing of a platform, the
-two globals the module that loads an island names declared in
-`rydshift_typescript/conformance/globals.d.ts`), then runs every entry natively and through the
-back end, several at a time, each reading the same three lines on its standard input
-(`process.rs`), and compares stdout and stderr byte for byte, the exit code, and
-the message of the panic that ended the run, which each side writes to a file of its own. A suite
-of a platform's bindings (`Run::Expected`) is held to its `expected/` in place of a native run,
-which lists its entries too. With
-no modules named, it also builds a package that has no `rydshift.toml` again with `--islands`
-and has the back end judge the two builds (`test_runner/identity.rs`; for TypeScript the same
-files, but for the kernels they call in place of the port), and builds `fixtures_dependent`
-again with `fixtures_dependency_base` packaged by `rydshift package` and named by a registry
-(`test_runner/published.rs`): the TypeScript check finds the package through tsconfig `paths`
-and Deno through an import map, and every entry and binary is run again.
+It compiles each fixture package once into an emptied output directory and fails the suite when the
+build's exit status and the files it wrote disagree. It has the back end check the output (for
+TypeScript, a type-check with TypeScript 7, `strict`, `noUncheckedIndexedAccess`,
+`exactOptionalPropertyTypes`, against the language's own library and nothing of a platform, the two
+globals the module that loads an island names declared in
+`rydshift_typescript/conformance/globals.d.ts`), then runs every entry natively, once for every back
+end and variant of the run (`natives.rs`), and through the back end, several at a time, each reading
+the same three lines on its standard input (`process.rs`), and compares stdout and stderr byte for
+byte, the exit code, and the message of the panic that ended the run, which each side writes to a
+file of its own. A suite of a platform's bindings (`Run::Expected`) is held to its `expected/` in
+place of a native run, which lists its entries too. With no modules named, it also builds a package
+that has no `rydshift.toml` again with `--islands` and has the back end judge the two builds
+(`test_runner/identity.rs`; for TypeScript the same files, but for the kernels they call in place of
+the port), and builds `fixtures_dependent` again with `fixtures_dependency_base` packaged by
+`rydshift package` and named by a registry (`test_runner/published.rs`): the TypeScript check finds
+the package through tsconfig `paths` and Deno through an import map, and every entry and binary is
+run again.
 
 Modules named on the command line are built, checked and run in every build of their suite,
 its plain build, published and each strategy's, and nothing else of it is: a change is held to

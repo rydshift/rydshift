@@ -4,6 +4,7 @@
 use std::collections::BTreeMap;
 use std::fs;
 use std::path::PathBuf;
+use std::sync::Arc;
 
 use super::arguments::{Config, RunnerError};
 use super::binaries::{BinaryReport, list_binaries, native_binaries, run_binary};
@@ -15,6 +16,7 @@ use super::compare::EntryRunner;
 use super::fixtures::{FixtureCompilation, compile_fixtures, shared_modules};
 use super::identity::check_islands_identity;
 use super::landed::Targets;
+use super::natives::NativeRuns;
 use super::pool::run_in_pool;
 use super::process::{BackEnd, Compiler, remove_directory, text};
 use super::published::Variant;
@@ -30,6 +32,8 @@ pub(super) struct Tools {
     pub(super) root: PathBuf,
     pub(super) rydshift: Compiler,
     pub(super) fixture_probe: PathBuf,
+    /// What each entry did natively, which every back end and variant of the run compares with.
+    pub(super) natives: Arc<NativeRuns>,
     /// The back end checked.
     pub(super) back_end: BackEnd,
 }
@@ -251,7 +255,7 @@ fn run_binaries(
     variant: &Variant,
 ) -> Result<(), RunnerError> {
     let root = tools.root.as_path();
-    let native = native_binaries(root, suite, config.verbose)?;
+    let native = native_binaries(root, suite, &tools.natives, config.verbose)?;
     let generated_directory = output_directory(suite, variant, tools);
     let conformance_arguments = variant.conformance_arguments();
     let names: Vec<(usize, String)> = reports
@@ -266,10 +270,9 @@ fn run_binaries(
             run_binary(
                 &name,
                 &native,
-                root,
                 &generated_directory,
-                &tools.back_end,
                 &conformance_arguments,
+                tools,
                 config.verbose,
             ),
         )
@@ -309,6 +312,7 @@ fn run_entries(
     let runner = EntryRunner {
         root,
         fixture_probe: &tools.fixture_probe,
+        natives: &tools.natives,
         back_end: &tools.back_end,
         package: suite.package,
         output_directory: &generated_directory,

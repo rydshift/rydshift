@@ -25,6 +25,7 @@ pub(super) const PREPARE_TIMEOUT: Duration = Duration::from_secs(2700);
 /// and the program that runs its entries, as a variant's check compiles its own beside it.
 pub(super) const CHECK_TIMEOUT: Duration = Duration::from_secs(2700);
 
+#[derive(Clone)]
 pub(super) struct ProcessOutput {
     pub(super) status: ExitStatus,
     pub(super) stdout: Vec<u8>,

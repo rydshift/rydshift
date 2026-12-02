@@ -25,7 +25,8 @@
 		}
 	},
 	"files": [
-		"dist"
+		"dist",
+		"!dist/runtime.tsbuildinfo"
 	],
 	"repository": {
 		"type": "git",
@@ -39,9 +40,9 @@
 		"transpiler"
 	],
 	"scripts": {
-		"build": "deno run -A npm:typescript@7.0.2/tsc -p .",
+		"build": "deno run -A npm:typescript@7.0.2/tsc -b .",
 		"prepublishOnly": "rm -rf dist && pixi run build:mirror",
-		"test": "deno run -A npm:typescript@7.0.2/tsc -p tsconfig.test.json && vitest run"
+		"test": "deno run -A npm:typescript@7.0.2/tsc -b . && deno run -A npm:typescript@7.0.2/tsc -p tsconfig.test.json && vitest run"
 	},
 	"devDependencies": {
 		"vitest": "^5.0.5"

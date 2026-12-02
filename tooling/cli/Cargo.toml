@@ -44,6 +44,13 @@ insta = { version = "1.49.0", features = ["filters"] }
 [build-dependencies]
 rydshift_ir = { path = "../../rydshift_ir" }
 
+# Its snapshots are of what the parity suite keeps, so it runs after the suite, alone, as
+# `pixi run test:snapshots`, and not with the rest of the workspace's tests.
+[[test]]
+name = "generated"
+path = "tests/generated.rs"
+test = false
+
 [[bin]]
 name = "fixture-probe"
 path = "src/fixture_probe.rs"

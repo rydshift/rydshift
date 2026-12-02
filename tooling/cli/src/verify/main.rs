@@ -19,7 +19,7 @@ use step::{Attempt, Fixes, Step};
 
 const USAGE: &str =
     "usage: verify [--check] [--fail-fast] [--pipeline <step,step,...> | --resume [<id>]]
-steps: fmt, build, mirror, mirror-swift, mirror-swift-aborting, typescript, swift, snapshots, clippy, unit";
+steps: fmt, build, mirror, mirror-swift, mirror-swift-aborting, parity, snapshots, clippy, unit";
 
 /// Where a run comes from.
 enum Source {

@@ -186,7 +186,7 @@ mod tests {
         let record = run(&[
             (Step::Fmt, Outcome::Passed),
             (Step::Build, Outcome::Passed),
-            (Step::Typescript, Outcome::Failed),
+            (Step::Parity, Outcome::Failed),
             (Step::Snapshots, Outcome::Passed),
             (Step::Clippy, Outcome::Passed),
         ]);
@@ -198,7 +198,7 @@ mod tests {
         let record = run(&[
             (Step::Fmt, Outcome::Passed),
             (Step::Build, Outcome::Passed),
-            (Step::Swift, Outcome::Passed),
+            (Step::Parity, Outcome::Passed),
             (Step::Snapshots, Outcome::Passed),
         ]);
         assert_eq!(record.to_take(), Vec::<usize>::new());
@@ -209,7 +209,7 @@ mod tests {
         let record = run(&[
             (Step::Fmt, Outcome::Passed),
             (Step::Build, Outcome::Passed),
-            (Step::Typescript, Outcome::Passed),
+            (Step::Parity, Outcome::Passed),
             (Step::Snapshots, Outcome::Passed),
             (Step::Clippy, Outcome::Running),
         ]);

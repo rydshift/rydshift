@@ -1,12 +1,15 @@
 {
   "extends": "./tsconfig.json",
   "compilerOptions": {
+    "composite": false,
     "noEmit": true,
+    "rewriteRelativeImportExtensions": false,
     "declaration": false,
     "allowImportingTsExtensions": true,
     "types": ["node"],
     "rootDir": "."
   },
-  "include": ["./src/**/*.ts", "./test/**/*.ts"],
+  "references": [{ "path": "./tsconfig.json" }],
+  "include": ["./test/**/*.ts"],
   "exclude": ["dist", "node_modules"]
 }

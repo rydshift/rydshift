@@ -30,7 +30,7 @@ fn ran(mut command: Command, root: &Path) -> Result<Output, String> {
 /// Builds the runtime the output imports, from `mirror/typescript`.
 pub(super) fn build_runtime(root: &Path) -> Result<(), String> {
     let mut command = Command::new("deno");
-    command.args(TSC).args(["-p", "mirror/typescript"]);
+    command.args(TSC).args(["-b", "mirror/typescript"]);
     let output = ran(command, root)?;
     if output.status.success() {
         Ok(())
