@@ -142,7 +142,7 @@ the browser. Playwright then drives the page in Chromium, Firefox and WebKit, se
 cross-origin isolated so the island's threads share memory:
 
 ```bash
-./target/debug/test-runner --backend typescript project/web
+pixi run ./target/debug/test-runner --backend typescript project/web
 pixi run deno run -A tooling/testground/web/scripts/transpile.ts   # or build it alone
 ```
 
@@ -153,7 +153,8 @@ driven by XCUITest (below).
 
 On Linux, headless WebKit needs libraries a host may lack. The global pixi environment `webkit`
 holds them, libmanette from `prefix.dev/rymskip/theedstow`, and `pixi.toml` points
-`WEBKIT_LIBRARY_PATH` at its `lib`, which `webkit-launch.ts` starts WebKit with:
+`WEBKIT_LIBRARY_PATH` at its `lib`, which `webkit-launch.ts` starts WebKit with. Only pixi's
+environment sets it, so the runner runs through `pixi run` for WebKit to start:
 
 ```bash
 pixi global install --environment webkit --channel conda-forge --channel https://prefix.dev/rymskip/theedstow \

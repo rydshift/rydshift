@@ -270,8 +270,7 @@ export function collectBinaryHeap<T>(self: Iter<T>, order: PartialOrd<T>, layout
   return fromBinaryHeap(collectVec(self, dropValue, layout), order, layout, dropValue);
 }
 
-/** `impl FromIterator<()> for ()`: Rust's `for_each`, which folds, through an impl's own `fold`. */
-/** `()`'s `FromIterator`: a `for_each` that keeps nothing. */
+/** `()`'s `FromIterator`: a `for_each` that keeps nothing, which folds through an impl's own `fold`. */
 export function collectUnit<T>(self: Iter<T>): undefined {
   return forEach(self, () => undefined, stdAt(UNIT_FROM_ITER_FOR_EACH));
 }

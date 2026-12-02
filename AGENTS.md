@@ -103,7 +103,7 @@ pixi run check:publish # what is published, packed: the crates, the JSR package 
 pixi run bump <version> # the one version of everything published
 pixi run publish       # everything published: publish:jsr, publish:npm, publish:swift, publish:crates
 pixi run release:swift # each Swift runtime as a tagged commit of its own repository; --push pushes it
-./target/debug/test-runner --resume | [-v] [--no-run] [--jobs <count>] [--backend <name>] [--variant <plain|published|strategy>] [--failed | [--suite <package>] [MODULE | fail/<reject fixture> | project/<project> ...]]
+pixi run ./target/debug/test-runner --resume | [-v] [--no-run] [--jobs <count>] [--backend <name>] [--variant <plain|published|strategy>] [--failed | [--suite <package>] [MODULE | fail/<reject fixture> | project/<project> ...]]
 ```
 
 The runner builds the testground's packages, or the suites and modules named, with each back
