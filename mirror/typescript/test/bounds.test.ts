@@ -83,6 +83,12 @@ describe("slice ranges", () => {
 		expect(tryIndexedRange({ start: 1, end: 2, inclusive: true, exhausted: true }, 5)).toEqual([3, 3]);
 	});
 
+	// `usize::MAX` crosses into the runtime as `2 ** 64`, which the message writes as Rust does.
+	it("write a bound at `usize::MAX` exactly", () => {
+		expect(panicMessage(() => sliceRange({ start: 1, end: 2 ** 64, inclusive: true }, 3))).toBe("range end index 18446744073709551615 out of range for slice of length 3");
+		expect(panicMessage(() => indexedRange({ start: 2 ** 64, end: 2 ** 64 }, 3))).toBe("range start index 18446744073709551615 out of range for slice of length 3");
+	});
+
 	it("check by slice::range: the end first", () => {
 		expect(panicMessage(() => sliceRange({ start: 7, end: 9 }, 5))).toBe("range end index 9 out of range for slice of length 5");
 		expect(panicMessage(() => sliceRange({ start: 6, end: 5 }, 5))).toBe("range start index 6 out of range for slice of length 5");

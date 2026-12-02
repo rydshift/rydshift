@@ -13,7 +13,7 @@ import { of } from "../iter/sources.ts";
 import { indexedRange, type SliceRange, sliceIndexFail, tryIndexedRange } from "../slice/range.ts";
 import { stdAt } from "../lang/std-site.ts";
 import { SLICE_CONTAINS_COMPARE } from "../lang/std-locations.ts";
-import type { Integer } from "../num/integer/spec.ts";
+import { type Integer, usizeText } from "../num/integer/spec.ts";
 
 /** `&mut [T]`: a whole array, or a view of part of one. */
 export type MutSlice<T> = T[] | SliceMut<T>;
@@ -52,7 +52,7 @@ export function checked<T>(slice: Slice<T>, index: Integer, at?: Location): T {
     if (isElement(value, numeric, slice.length)) return value;
   }
   return panic(
-    `index out of bounds: the len is ${slice.length} but the index is ${index}`,
+    `index out of bounds: the len is ${slice.length} but the index is ${usizeText(index)}`,
     FORMATTED,
     "report",
     at,
@@ -144,7 +144,7 @@ export function setIndex<T>(
     index >= values.length
   ) {
     return panic(
-      `index out of bounds: the len is ${values.length} but the index is ${index}`,
+      `index out of bounds: the len is ${values.length} but the index is ${usizeText(index)}`,
       FORMATTED,
       "report",
       at,

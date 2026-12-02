@@ -1,6 +1,6 @@
 import { FORMATTED, panic } from "../lang/panic.ts";
 import type { Location } from "../lang/location.ts";
-import type { Integer } from "../num/integer/spec.ts";
+import { type Integer, usizeText } from "../num/integer/spec.ts";
 
 /**
  * The positions of a slice a range names: any of Rust's ranges, which the runtime's range
@@ -27,7 +27,7 @@ export function sliceIndexFail(
 ): never {
 	if (start > length) {
 		panic(
-			`range start index ${start} out of range for slice of length ${length}`,
+			`range start index ${usizeText(start)} out of range for slice of length ${length}`,
 			FORMATTED,
 			"report",
 			at,
@@ -35,7 +35,7 @@ export function sliceIndexFail(
 	}
 	if (end > length) {
 		panic(
-			`range end index ${end} out of range for slice of length ${length}`,
+			`range end index ${usizeText(end)} out of range for slice of length ${length}`,
 			FORMATTED,
 			"report",
 			at,
@@ -43,7 +43,7 @@ export function sliceIndexFail(
 	}
 	if (start > end) {
 		panic(
-			`slice index starts at ${start} but ends at ${end}`,
+			`slice index starts at ${usizeText(start)} but ends at ${usizeText(end)}`,
 			FORMATTED,
 			"report",
 			at,
@@ -51,7 +51,7 @@ export function sliceIndexFail(
 	}
 	// An inclusive range that ends at the length.
 	return panic(
-		`range end index ${end} out of range for slice of length ${length}`,
+		`range end index ${usizeText(end)} out of range for slice of length ${length}`,
 		FORMATTED,
 		"report",
 		at,
