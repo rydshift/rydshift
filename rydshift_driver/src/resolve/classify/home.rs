@@ -6,9 +6,10 @@ use std::path::PathBuf;
 
 use rustc_hir::ItemKind;
 use rustc_hir::def::DefKind;
-use rustc_hir::def_id::{CRATE_DEF_ID, LocalDefId};
+use rustc_hir::def_id::{CRATE_DEF_ID, DefId, LocalDefId};
 use rustc_middle::middle::codegen_fn_attrs::CodegenFnAttrFlags;
-use rustc_middle::ty::TyCtxt;
+use rustc_middle::ty::print::{PrintTraitRefExt, with_crate_prefix, with_no_trimmed_paths};
+use rustc_middle::ty::{TyCtxt, TyKind};
 use rustc_span::def_id::LocalModId;
 use rustc_span::{BytePos, FileName, Span};
 use rydshift_ir::island::classification::{CannotCross, Home, Place, Safety};
@@ -160,6 +161,70 @@ fn derived_implementor(tcx: TyCtxt<'_>, implementation: LocalDefId) -> Result<St
     ))
 }
 
+/// Whether `def` can be named from `module` by the path rustc prints for it: an item of the
+/// crate by its path from the crate's root, each module of which `module` must see, and one of
+/// another crate by the path it is public at.
+fn nameable(tcx: TyCtxt<'_>, def: DefId, module: LocalDefId) -> bool {
+    if !def.is_local() {
+        return tcx.visibility(def).is_public();
+    }
+    let from = module.to_def_id();
+    let mut current = Some(def);
+    while let Some(item) = current.filter(|item| !item.is_crate_root()) {
+        if !tcx.visibility(item).is_accessible_from(from, tcx) {
+            return false;
+        }
+        current = tcx.opt_parent(item);
+    }
+    true
+}
+
+/// The type and the trait of an impl a macro wrote, which has no header of source to name them
+/// by: as rustc prints them, from the crate's root and from each other crate, where every item
+/// that names can be named from the impl's module.
+fn typed_implementor(tcx: TyCtxt<'_>, implementation: LocalDefId) -> Result<String, CannotCross> {
+    let module = tcx.local_parent(implementation);
+    let implemented = tcx.erase_and_anonymize_regions(
+        tcx.type_of(implementation)
+            .instantiate_identity()
+            .skip_normalization(),
+    );
+    let of_trait = tcx.impl_opt_trait_ref(implementation).map(|trait_ref| {
+        tcx.erase_and_anonymize_regions(trait_ref.instantiate_identity().skip_normalization())
+    });
+    let mut named: Vec<DefId> = of_trait.iter().map(|trait_ref| trait_ref.def_id).collect();
+    let mentioned = std::iter::once(implemented)
+        .chain(of_trait.iter().flat_map(|trait_ref| trait_ref.args.types()));
+    for part in mentioned
+        .flat_map(|ty| ty.walk())
+        .filter_map(|part| part.as_type())
+    {
+        match part.kind() {
+            TyKind::Adt(adt, _) => named.push(adt.did()),
+            TyKind::Foreign(def) => named.push(*def),
+            TyKind::Closure(..)
+            | TyKind::CoroutineClosure(..)
+            | TyKind::Coroutine(..)
+            | TyKind::CoroutineWitness(..)
+            | TyKind::FnDef(..)
+            | TyKind::Alias(..)
+            | TyKind::Param(_)
+            | TyKind::Bound(..)
+            | TyKind::Placeholder(_)
+            | TyKind::Infer(_)
+            | TyKind::Error(_) => return Err(CannotCross::ImplFromMacro),
+            _ => {}
+        }
+    }
+    if !named.iter().all(|def| nameable(tcx, *def, module)) {
+        return Err(CannotCross::ImplFromMacro);
+    }
+    Ok(with_no_trimmed_paths!(with_crate_prefix!(match of_trait {
+        Some(trait_ref) => format!("<{implemented} as {}>", trait_ref.print_only_trait_path()),
+        None => format!("<{implemented}>"),
+    })))
+}
+
 /// The type the impl `implementation` is of, and the trait it is of when it is one, as a
 /// path a method of it is named through.
 fn implementor(tcx: TyCtxt<'_>, implementation: LocalDefId) -> Result<String, CannotCross> {
@@ -169,6 +234,13 @@ fn implementor(tcx: TyCtxt<'_>, implementation: LocalDefId) -> Result<String, Ca
     let ItemKind::Impl(header) = &tcx.hir_expect_item(implementation).kind else {
         return Err(CannotCross::OutsideModule);
     };
+    let from_macro = header.self_ty.span.from_expansion()
+        || header
+            .of_trait
+            .is_some_and(|of_trait| of_trait.trait_ref.path.span.from_expansion());
+    if from_macro {
+        return typed_implementor(tcx, implementation);
+    }
     let implementor = written(tcx, header.self_ty.span)?;
     Ok(match header.of_trait {
         Some(of_trait) => format!(

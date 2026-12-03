@@ -5,7 +5,8 @@
 //! destructor, which the island drops once, when translated code lets go; and one that gives a
 //! reference to a value the program holds for its whole run, the same reference each time. What
 //! reads or builds such a type's fields runs in the island too, and two values may share what
-//! they hold.
+//! they hold. A method of an impl a macro writes, whose header no source names, is an island
+//! function that names the impl by the types rustc gives it.
 
 use std::cell::RefCell;
 use std::ops::AddAssign;
@@ -105,6 +106,33 @@ pub fn rank(label: &Label) -> u8 {
     label.rank
 }
 
+/// Scales a number by a factor of its own.
+pub trait Scaled {
+    fn scaled(&self, by: u32) -> u32;
+}
+
+/// Writes an impl of `Scaled` whose header is the macro's, which no source names it by.
+macro_rules! scaled_by {
+    ($name:ident, $factor:literal) => {
+        pub struct $name(pub u32);
+
+        impl Scaled for $name {
+            fn scaled(&self, by: u32) -> u32 {
+                set_aside!();
+                self.0 * by * $factor
+            }
+        }
+    };
+}
+
+scaled_by!(Doubled, 2);
+scaled_by!(Tripled, 3);
+
+/// Scales through the trait, as generic code does.
+fn scaled_generically<T: Scaled>(value: &T) -> u32 {
+    value.scaled(10)
+}
+
 /// Adds through the trait, as generic code does.
 fn added<T: AddAssign<u32>>(target: &mut T, value: u32) {
     *target += value;
@@ -131,5 +159,12 @@ pub fn main() {
         name(two),
         rank(two),
         std::ptr::eq(one, label(false))
+    );
+    let (doubled, tripled) = (Doubled(4), Tripled(5));
+    println!(
+        "{} {} {}",
+        doubled.scaled(1),
+        tripled.scaled(2),
+        scaled_generically(&doubled)
     );
 }
