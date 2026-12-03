@@ -262,6 +262,12 @@ pub struct TsCodegen<'ir, 'a> {
     /// The records whose codecs are being written, outermost first, each with the name a codec
     /// of its own type inside it refers back to it by and whether one did.
     writing_records: RefCell<Vec<island::wire::records::WritingRecord>>,
+    /// The module's codec of each struct and enum that crosses to its island, by its type, and
+    /// the declarations of them (`island/wire/records.rs`).
+    island_codecs: RefCell<HashMap<Type, String>>,
+    island_codec_statements: RefCell<Vec<Statement<'a>>>,
+    /// Whether the codec being written reads what only the function it is written in holds.
+    codec_scoped: Cell<bool>,
     /// The bounds of the item being generated, in the order of their dictionaries.
     bounds: RefCell<Vec<TraitRef>>,
     /// The loops and labelled blocks a `break` can leave, and where each delivers its value.
@@ -377,6 +383,9 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
             parameter_codecs: RefCell::default(),
             tabled_codecs: RefCell::default(),
             writing_records: RefCell::default(),
+            island_codecs: RefCell::default(),
+            island_codec_statements: RefCell::default(),
+            codec_scoped: Cell::new(false),
             bounds: RefCell::default(),
             break_targets: RefCell::default(),
             sinks: RefCell::new(vec![Vec::new()]),

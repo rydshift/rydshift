@@ -14,7 +14,10 @@ integer it is, held as the program holds pointer-sized integers (`Island.usize`,
 written into what `Island.begin` gives, `Island.send` calls the export and gives its answer to read,
 and each value is written and read by the `encode` and `decode` of its codec (`Island.text`,
 `Island.vec(Island.u8)`, `Island.option(...)`); a tuple, a struct or an enum has its codec written
-out in place by the back end, over the codecs of its parts. A slice codec encodes either an array or
+out by the back end, over the codecs of its parts. A struct's or an enum's is declared once by the
+module, made the first time it is used (`Island.lazy`, `islandCodec0`), and every place a value of
+it crosses names it; one inside a record that holds itself refers to that record's codec
+(`Island.recursive`, `makers.ts`) and is written where it is. A slice codec encodes either an array or
 a mutable slice view and decodes an owned array; `Option` and `Result` preserve that distinction for
 nested slices. Only the `write*` functions of `wire.ts` touch a writer's buffer, since making room
 may replace it.

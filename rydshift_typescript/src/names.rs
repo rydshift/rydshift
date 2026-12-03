@@ -128,10 +128,12 @@ pub enum Positional {
     Associated,
     /// A type parameter Rust gives no usable name.
     Parameter,
+    /// A module's codec of a struct or an enum that crosses to its island.
+    IslandCodec,
 }
 
 impl Positional {
-    const ALL: [Self; 14] = [
+    const ALL: [Self; 15] = [
         Self::Dictionary,
         Self::Supertrait,
         Self::Argument,
@@ -146,6 +148,7 @@ impl Positional {
         Self::StdSite,
         Self::Associated,
         Self::Parameter,
+        Self::IslandCodec,
     ];
 
     const fn prefix(self) -> &'static str {
@@ -164,6 +167,7 @@ impl Positional {
             Self::StdSite => "stdSite",
             Self::Associated => "Associated",
             Self::Parameter => "Parameter",
+            Self::IslandCodec => "islandCodec",
         }
     }
 

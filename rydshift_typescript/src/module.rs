@@ -42,6 +42,7 @@ impl<'a> TsCodegen<'_, 'a> {
         let mut glue = self.recursive_statements.take();
         glue.append(&mut self.locations.take().statements);
         glue.append(&mut self.drop_glue_statements.take());
+        glue.append(&mut self.island_codec_statements.take());
         glue
     }
 }

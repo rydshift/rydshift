@@ -10,6 +10,7 @@ use rydshift_ir::types::Type;
 use super::super::super::TsCodegen;
 use super::super::super::runtime::island::IslandMember;
 use super::{Crossing, WireRecord, untyped};
+use crate::names::Positional;
 use crate::runtime::javascript::AdtField;
 
 /// Where the codec being written takes values: to the island, or in a worker's message, whose
@@ -30,12 +31,14 @@ impl Bound {
 }
 
 /// A record whose codec is being written, the name a codec of its own type inside it refers back
-/// to it by, and whether one did.
+/// to it by, whether one did, and whether its codec refers to one written around it, which keeps
+/// it where it is written.
 pub(crate) struct WritingRecord {
     ty: Type,
     bound: Bound,
     name: String,
     referred: bool,
+    open: bool,
 }
 
 impl<'a> TsCodegen<'_, 'a> {
@@ -152,18 +155,30 @@ impl<'a> TsCodegen<'_, 'a> {
                 return self.uncrossed(span, crossing, "a value that stays in an island");
             }
         };
-        // A record that holds itself refers back to the codec being written for it.
+        if matches!(crossing, Crossing::Island)
+            && let Some(name) = self.island_codecs.borrow().get(ty)
+        {
+            return self.js.ident(name);
+        }
+        // A record that holds itself refers back to the codec being written for it, and every
+        // record written inside it is kept where it is written.
         let bound = Bound::of(crossing);
-        let own = self
-            .writing_records
-            .borrow_mut()
-            .iter_mut()
-            .find(|writing| writing.ty == *ty && writing.bound == bound)
-            .map(|writing| {
-                writing.referred = true;
-                writing.name.clone()
-            });
-        if let Some(name) = own {
+        let own = {
+            let mut writing = self.writing_records.borrow_mut();
+            let found = writing
+                .iter()
+                .position(|record| record.ty == *ty && record.bound == bound);
+            found.map(|position| {
+                for inner in writing.iter_mut().skip(position.saturating_add(1)) {
+                    inner.open = true;
+                }
+                writing.get_mut(position).map(|record| {
+                    record.referred = true;
+                    record.name.clone()
+                })
+            })
+        };
+        if let Some(Some(name)) = own {
             return self.js.ident(&name);
         }
         let name = self.names.borrow_mut().fresh("own");
@@ -172,21 +187,46 @@ impl<'a> TsCodegen<'_, 'a> {
             bound,
             name: name.clone(),
             referred: false,
+            open: false,
         });
-        let codec = self.fields_wire(ty, record, fields, span);
-        let referred = self
-            .writing_records
-            .borrow_mut()
-            .pop()
-            .is_some_and(|writing| writing.referred);
-        if !referred {
+        let outer_scoped = self.codec_scoped.replace(false);
+        let fields_codec = self.fields_wire(ty, record, fields, span);
+        let scoped = self
+            .codec_scoped
+            .replace(outer_scoped || self.codec_scoped.get());
+        let written = self.writing_records.borrow_mut().pop();
+        let codec = if written.as_ref().is_some_and(|writing| writing.referred) {
+            self.js.call_typed(
+                self.island_member(IslandMember::Recursive),
+                vec![self.compile_type(ty)],
+                [self.js.arrow_expr(vec![untyped(&name)], fields_codec)],
+            )
+        } else {
+            fields_codec
+        };
+        let open = written.is_none_or(|writing| writing.open);
+        if !matches!(crossing, Crossing::Island) || open || scoped {
             return codec;
         }
-        self.js.call_typed(
-            self.island_member(IslandMember::Recursive),
+        self.island_codec(ty, codec)
+    }
+
+    /// `codec`, the codec of `ty` an island reads, declared once by its module and made the
+    /// first time it is used: each place a value of the type crosses names it.
+    fn island_codec(&self, ty: &Type, codec: JsExpression<'a>) -> JsExpression<'a> {
+        let name = Positional::IslandCodec.name(self.island_codecs.borrow().len());
+        let lazy = self.js.call_typed(
+            self.island_member(IslandMember::Lazy),
             vec![self.compile_type(ty)],
-            [self.js.arrow_expr(vec![untyped(&name)], codec)],
-        )
+            [self.js.arrow_expr(Vec::new(), codec)],
+        );
+        self.island_codec_statements
+            .borrow_mut()
+            .push(self.js.let_decl(&name, None, Some(lazy), true));
+        self.island_codecs
+            .borrow_mut()
+            .insert(ty.clone(), name.clone());
+        self.js.ident(&name)
     }
 
     /// The codec of a record's values, field by field.

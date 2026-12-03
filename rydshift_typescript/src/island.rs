@@ -71,6 +71,7 @@ pub(super) fn island_loader(krate: &Crate, program: &TsProgram) -> OutputFile {
 impl<'a> TsCodegen<'_, 'a> {
     /// The crate's island, under the name this module imports it by.
     pub(super) fn island_instance(&self) -> JsExpression<'a> {
+        self.codec_scoped.set(true);
         let mut local = self.island_local.borrow_mut();
         let name = local.get_or_insert_with(|| self.names.borrow_mut().fresh(ISLAND_BINDING));
         self.js.ident(name)

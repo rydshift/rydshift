@@ -114,7 +114,6 @@ export {
   option,
   ownedVec,
   readVariant,
-  recursive,
   result,
   rustString,
   string,
@@ -124,6 +123,7 @@ export {
   vec,
   writeVariant,
 } from "../wire.ts";
+export { lazy, recursive } from "../makers.ts";
 export { cursor, fsTryLockError, ioChain, ioEmpty, ioError, ioRepeat, ioSink, ioTake, seekFrom } from "../io-messages.ts";
 export { bufReader, bufWriter, intoInnerError, lineWriter, writerPanicked } from "../buffered-messages.ts";
 export { arrayIter } from "../iterator-messages/array.ts";

@@ -10,6 +10,7 @@ import { bufferOf, capacity, made } from "../src/vec/capacity.ts";
 import { built } from "../src/collections/btree-map/building.ts";
 import { BTreeSet } from "../src/collections/btree-set/btree-set.ts";
 import { btreeMap, btreeSet, cow } from "../src/island/messages.ts";
+import { lazy } from "../src/island/makers.ts";
 import { osBuffer } from "../src/island/paths.ts";
 import type { Ord } from "../src/lang/traits.ts";
 
@@ -177,6 +178,18 @@ describe("the program's half of the byte codec", () => {
 		expect(readVariant(reader)).toBe(3);
 		expect(readVariant(reader)).toBe(0xFFFF_FFFF);
 		finish(reader);
+	});
+
+	it("makes a lazy codec the first time it is used, and only then", () => {
+		let makes = 0;
+		const later = lazy(() => {
+			makes += 1;
+			return u16;
+		});
+		expect(makes).toBe(0);
+		expect(encoded(later, 258)).toBe("0201");
+		expect(decoded(later, "0201")).toBe(258);
+		expect(makes).toBe(1);
 	});
 
 	it("refuses an answer that ends early or runs on", () => {

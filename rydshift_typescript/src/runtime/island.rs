@@ -26,6 +26,8 @@ pub enum IslandMember {
     Of,
     /// The codec of a type that holds itself, handed the codec it makes.
     Recursive,
+    /// A codec a module declares once, made the first time it is used.
+    Lazy,
     Text,
     String,
     RustString,
@@ -223,6 +225,7 @@ impl IslandMember {
             Self::Finish => "finish",
             Self::Of => "of",
             Self::Recursive => "recursive",
+            Self::Lazy => "lazy",
             Self::Text => "text",
             Self::String => "string",
             Self::RustString => "rustString",
