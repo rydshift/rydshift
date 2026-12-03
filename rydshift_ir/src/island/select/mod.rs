@@ -354,15 +354,21 @@ pub fn select(
         refused = chosen.refused;
         selection.instantiated = instantiated(classification, &mut refused, &selection.set_aside);
         selection.seeds = refused
-            .keys()
-            .filter_map(|item| classification.implemented.get(item))
+            .iter()
+            .flat_map(|(item, reason)| {
+                classification
+                    .implemented
+                    .get(item)
+                    .copied()
+                    .into_iter()
+                    .chain(reason.seed())
+            })
             .filter(|adt| {
-                symbols.is_own(**adt)
+                symbols.is_own(*adt)
                     && !classification.seeded.contains(adt)
                     && !opaque.contains(adt)
                     && !matches!(classification.handles.get(adt), Some(Err(_)))
             })
-            .copied()
             .collect();
         let exported: Vec<(&Export, &Candidate)> = selection
             .islands

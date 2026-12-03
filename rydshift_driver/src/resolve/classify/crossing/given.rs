@@ -94,7 +94,7 @@ impl<'tcx> Crosser<'_, 'tcx> {
                             Err(Refused::of(ty, Some(Why::Held)))
                         }
                     },
-                    _ if borrows(ty) => Err(Refused::of(ty, None)),
+                    _ if borrows(ty) => Err(Refused::of(ty, None).seeding(self.holdable(*adt))),
                     _ => self.value(ty, walked).map(|()| Given::Encoded),
                 }
             }

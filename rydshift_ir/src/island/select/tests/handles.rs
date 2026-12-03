@@ -300,6 +300,7 @@ fn what_reaches_into_a_kept_value_and_cannot_be_an_island_is_reported_where_it_d
         ty: "Buffer".to_owned(),
         within: Some("Vec<Buffer>".to_owned()),
         why: Some(Why::Held),
+        seed: None,
     };
     crate_facts.candidates.insert(
         symbol_id(4),
@@ -435,4 +436,32 @@ fn a_type_whose_trait_impl_cannot_be_an_island_function_is_seeded() {
     let selection = select(&seeded, &enabled(), &symbols());
     assert!(selection.seeds.is_empty());
     assert!(!selection.set_aside.contains(&symbol_id(2)));
+}
+
+#[test]
+fn a_type_of_the_crate_that_keeps_a_function_from_crossing_is_seeded() {
+    // `item6` gives a `&Metadata`, `item2`, whose fields do not cross as bytes.
+    let mut crate_facts = implemented();
+    crate_facts.implemented = BTreeMap::new();
+    crate_facts.candidates = BTreeMap::from([(
+        symbol_id(6),
+        Err(CannotCross::Output {
+            ty: Uncrossed {
+                ty: "&'static str".to_owned(),
+                within: Some("&Metadata<'static>".to_owned()),
+                why: None,
+                seed: Some(symbol_id(2)),
+            },
+        }),
+    )]);
+    let selection = select(&crate_facts, &enabled(), &symbols());
+    assert_eq!(selection.seeds, ids(&[2]));
+    // Once seeded, it is not seeded again, whether or not a handle can hold it.
+    crate_facts.seeded = ids(&[2]);
+    crate_facts.handles = BTreeMap::from([(symbol_id(2), Err(Why::Generic))]);
+    assert!(
+        select(&crate_facts, &enabled(), &symbols())
+            .seeds
+            .is_empty()
+    );
 }

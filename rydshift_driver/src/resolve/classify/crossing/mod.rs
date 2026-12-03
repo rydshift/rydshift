@@ -119,6 +119,7 @@ struct Walked {
 struct Refused {
     ty: String,
     why: Option<Why>,
+    seed: Option<SymbolId>,
 }
 
 impl Refused {
@@ -126,6 +127,16 @@ impl Refused {
         Refused {
             ty: ty.to_string(),
             why,
+            seed: None,
+        }
+    }
+
+    /// The refusal as one of a value of `seed`, a type a handle could hold, which is outside
+    /// any such type the refusal was already met in.
+    fn seeding(self, seed: Option<SymbolId>) -> Self {
+        Refused {
+            seed: seed.or(self.seed),
+            ..self
         }
     }
 
@@ -136,6 +147,7 @@ impl Refused {
             within: (whole != self.ty).then_some(whole),
             ty: self.ty,
             why: self.why,
+            seed: self.seed,
         }
     }
 }
@@ -200,8 +212,30 @@ impl<'r, 'tcx> Crosser<'r, 'tcx> {
         })
     }
 
-    /// A struct or an enum of the crate, as a value that crosses field by field.
+    /// The struct or enum of the crate `adt` is, when a handle could hold its values: one that
+    /// is generic over no type, declared in a module.
+    pub(super) fn holdable(&self, adt: AdtDef<'tcx>) -> Option<SymbolId> {
+        let tcx = self.tcx();
+        let local = adt.did().as_local()?;
+        (!is_generic(tcx, local) && tcx.def_kind(tcx.local_parent(local)) == DefKind::Mod)
+            .then(|| self.resolver.symbol_of(adt.did()))
+            .flatten()
+    }
+
+    /// A struct or an enum of the crate, as a value that crosses field by field. Where it does
+    /// not, its values could cross by their handles were they kept in the island.
     fn record(
+        &mut self,
+        ty: Ty<'tcx>,
+        adt: AdtDef<'tcx>,
+        walked: &mut Walked,
+    ) -> Result<(), Refused> {
+        let seed = self.holdable(adt);
+        self.record_fields(ty, adt, walked)
+            .map_err(|refused| refused.seeding(seed))
+    }
+
+    fn record_fields(
         &mut self,
         ty: Ty<'tcx>,
         adt: AdtDef<'tcx>,

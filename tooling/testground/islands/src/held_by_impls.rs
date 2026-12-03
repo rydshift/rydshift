@@ -1,9 +1,11 @@
 //! Covers: fixtures_islands::island_impl_handles.
-//! A type with no need of its own whose values stay in the island because a method of a trait's
-//! impl for it needs the island and cannot be an island function: translated code reaches that
-//! method through the trait, by no name a caller could be set aside for, directly and from
-//! generic code. What reads or builds the type's fields runs in the island too, the method is an
-//! island function that takes the value by its handle, and two values share what they hold.
+//! Types with no need of their own whose values stay in the island because a function that
+//! needs it cannot otherwise be an island function: a method of a trait's impl for the type,
+//! reached through the trait directly and from generic code; a function lent a value with a
+//! destructor, which the island drops once, when translated code lets go; and one that gives a
+//! reference to a value the program holds for its whole run, the same reference each time. What
+//! reads or builds such a type's fields runs in the island too, and two values may share what
+//! they hold.
 
 use std::cell::RefCell;
 use std::ops::AddAssign;
@@ -48,6 +50,61 @@ impl AddAssign<u32> for Ledger {
     }
 }
 
+/// Says when it is dropped, which a copy made to cross would say again.
+pub struct Noisy {
+    name: String,
+}
+
+impl Drop for Noisy {
+    fn drop(&mut self) {
+        println!("dropping {}", self.name);
+    }
+}
+
+pub fn noisy(name: &str) -> Noisy {
+    Noisy {
+        name: name.to_owned(),
+    }
+}
+
+/// Lent a value with a destructor, which keeps the type's values in the island.
+pub fn loudness(noisy: &Noisy) -> usize {
+    set_aside!();
+    noisy.name.len()
+}
+
+/// A label the program holds for its whole run, which borrows text for as long.
+pub struct Label {
+    name: &'static str,
+    rank: u8,
+}
+
+static LABELS: [Label; 2] = [
+    Label {
+        name: "first",
+        rank: 1,
+    },
+    Label {
+        name: "second",
+        rank: 2,
+    },
+];
+
+/// Gives a reference to a value that borrows for the whole run, which keeps the type's values
+/// in the island and lends the program the one the island holds.
+pub fn label(second: bool) -> &'static Label {
+    set_aside!();
+    if second { &LABELS[1] } else { &LABELS[0] }
+}
+
+pub fn name(label: &Label) -> &'static str {
+    label.name
+}
+
+pub fn rank(label: &Label) -> u8 {
+    label.rank
+}
+
 /// Adds through the trait, as generic code does.
 fn added<T: AddAssign<u32>>(target: &mut T, value: u32) {
     *target += value;
@@ -60,4 +117,19 @@ pub fn main() {
     let mut other = ledger.shared();
     other += 5;
     println!("{} {}", ledger.total(), other.total());
+    let first = noisy("first");
+    {
+        let second = noisy("second");
+        println!("{} {}", loudness(&first), loudness(&second));
+    }
+    println!("{} kept", loudness(&first));
+    let (one, two) = (label(false), label(true));
+    println!(
+        "{} {} {} {} {}",
+        name(one),
+        rank(one),
+        name(two),
+        rank(two),
+        std::ptr::eq(one, label(false))
+    );
 }

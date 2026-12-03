@@ -372,6 +372,29 @@ pub enum CannotCross {
     },
 }
 
+impl CannotCross {
+    /// The type of the crate whose values, kept in the island, would let the function cross.
+    pub fn seed(&self) -> Option<SymbolId> {
+        match self {
+            CannotCross::Parameter { ty, .. } | CannotCross::Output { ty } => ty.seed,
+            CannotCross::NotAFunction
+            | CannotCross::ProvidedMethod
+            | CannotCross::Generic
+            | CannotCross::Async
+            | CannotCross::OutsideModule
+            | CannotCross::ModuleFromMacro
+            | CannotCross::ModuleWithoutFile
+            | CannotCross::ModuleFileShared
+            | CannotCross::CodeAfterModule
+            | CannotCross::ImplFromMacro
+            | CannotCross::ImplNamedFromWithin
+            | CannotCross::TrackCaller
+            | CannotCross::Translated { .. }
+            | CannotCross::Width { .. } => None,
+        }
+    }
+}
+
 impl fmt::Display for CannotCross {
     fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self {
@@ -430,6 +453,9 @@ pub struct Uncrossed {
     pub within: Option<String>,
     /// What it is about the type, when that is more than what kind of type it is.
     pub why: Option<Why>,
+    /// The outermost struct or enum of the crate it is a part of, or is, which a handle could
+    /// hold: kept in the island, that type's values would cross by their handles.
+    pub seed: Option<SymbolId>,
 }
 
 /// What keeps a type of the crate from crossing as bytes.
