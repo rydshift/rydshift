@@ -1,10 +1,11 @@
-//! Whole layouts written by a dependency with trait objects in their types.
+//! Whole layouts written by a dependency with trait objects, closures, coroutines and the types
+//! an `impl Trait` stands for in their types.
 
 use std::any::TypeId;
 
 use fixtures_dependency::{
     borrowed_callback_pair_identity, callback_pair_identity, closure_pair_identity,
-    coroutine_pair_identity, function_pair_identity,
+    coroutine_pair_identity, function_pair_identity, opaque_pair_identity,
 };
 
 pub fn main() {
@@ -31,5 +32,10 @@ pub fn main() {
         "{} {}",
         coroutine_pair_identity::<u8>() == coroutine_pair_identity::<u8>(),
         coroutine_pair_identity::<u8>() != coroutine_pair_identity::<u16>()
+    );
+    println!(
+        "{} {}",
+        opaque_pair_identity::<u8>() == opaque_pair_identity::<u8>(),
+        opaque_pair_identity::<u8>() != opaque_pair_identity::<u16>()
     );
 }

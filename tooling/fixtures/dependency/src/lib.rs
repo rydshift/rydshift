@@ -63,6 +63,21 @@ pub fn coroutine_pair_identity<T: 'static>() -> std::any::TypeId {
     with_future::<T, _>(&future)
 }
 
+/// A counter, whose type its callers name only as what it implements.
+fn counting() -> impl Fn() -> u8 {
+    || 2
+}
+
+/// The identity of a generic pair containing the type `counting`'s `impl Fn` stands for.
+pub fn opaque_pair_identity<T: 'static>() -> std::any::TypeId {
+    fn with_value<T: 'static, V: 'static>(_: &V) -> std::any::TypeId {
+        std::any::TypeId::of::<(T, V)>()
+    }
+
+    let counter = counting();
+    with_value::<T, _>(&counter)
+}
+
 /// Described by what the derive wrote.
 #[derive(fixtures_dependency_derive::Describe)]
 pub struct Tagged;

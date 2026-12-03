@@ -26,7 +26,7 @@ use fixtures_dependency::{
     BaseCounter, Named, Reading, Tagged, base_greeting, borrowed_callback_pair_identity,
     boxed_named, callback_pair_identity, closure_pair_identity, coroutine_pair_identity,
     describe_all, function_pair_identity, impl0, indirect_process_ids_agree, loud_pair,
-    process_ids_agree,
+    opaque_pair_identity, process_ids_agree,
 };
 use fixtures_dependency_base::values::{Countdown, Point};
 use fixtures_dependency_base::{
@@ -244,6 +244,11 @@ fn layouts() {
         "{} {}",
         coroutine_pair_identity::<u8>() == coroutine_pair_identity::<u8>(),
         coroutine_pair_identity::<u8>() != coroutine_pair_identity::<u16>()
+    );
+    println!(
+        "{} {}",
+        opaque_pair_identity::<u8>() == opaque_pair_identity::<u8>(),
+        opaque_pair_identity::<u8>() != opaque_pair_identity::<u16>()
     );
     let mut peeking = Peeking::new(vec![String::from("a"), String::from("b")].into_iter());
     println!("{:?}", peeking.peek());

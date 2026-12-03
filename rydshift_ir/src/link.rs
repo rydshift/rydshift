@@ -88,6 +88,12 @@ pub enum PortableType {
         item: ItemKey,
         arguments: Vec<PortableArgument>,
     },
+    /// The type an item's `impl Trait` stands for, at the item's arguments, which the session
+    /// that rebuilds it reveals from the item's crate.
+    Opaque {
+        item: ItemKey,
+        arguments: Vec<PortableArgument>,
+    },
     /// A trait object, whose existential predicates name their items by keys.
     Dynamic(Vec<PortableExistentialPredicate>),
     /// A function pointer and its higher-ranked signature.

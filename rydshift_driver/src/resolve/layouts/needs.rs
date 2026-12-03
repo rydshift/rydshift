@@ -107,11 +107,13 @@ impl<'tcx> Resolver<'tcx> {
             .collect()
     }
 
-    /// `ty` normalized in the generics of `owner`, its lifetimes erased, so that two sites that
-    /// demand one type demand one need.
+    /// `ty` normalized in the generics of `owner`, its lifetimes erased and each `impl Trait` in
+    /// it the type it stands for, whose layout it has, so that two sites that demand one type
+    /// demand one need, and a need holds the parameters its layout is built of.
     pub(super) fn settled_type(&self, owner: DefId, ty: Ty<'tcx>) -> Ty<'tcx> {
         let tcx = self.tcx;
-        let erased = tcx.erase_and_anonymize_regions(ty);
+        let erased =
+            tcx.erase_and_anonymize_regions(super::super::selection::reveal_opaque(tcx, ty));
         tcx.try_normalize_erasing_regions(
             TypingEnv::post_analysis(tcx, owner),
             Unnormalized::new_wip(erased),

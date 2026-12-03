@@ -72,13 +72,19 @@ pub(super) fn portable<'tcx>(tcx: TyCtxt<'tcx>, ty: Ty<'tcx>) -> PortableType {
             item: item_key(tcx, adt.did()),
             arguments: portable_arguments(tcx, arguments),
         },
-        TyKind::Alias(_, alias) => match alias.kind.try_to_projection() {
-            Some(associated) => PortableType::Projection {
-                item: item_key(tcx, associated),
-                arguments: portable_arguments(tcx, alias.args),
-            },
-            None => PortableType::Unportable(ty.to_string()),
-        },
+        TyKind::Alias(_, alias) => {
+            match (alias.kind.try_to_projection(), alias.kind.try_to_opaque()) {
+                (Some(associated), _) => PortableType::Projection {
+                    item: item_key(tcx, associated),
+                    arguments: portable_arguments(tcx, alias.args),
+                },
+                (None, Some(opaque)) => PortableType::Opaque {
+                    item: item_key(tcx, opaque),
+                    arguments: portable_arguments(tcx, alias.args),
+                },
+                (None, None) => PortableType::Unportable(ty.to_string()),
+            }
+        }
         TyKind::Dynamic(predicates, _) => PortableType::Dynamic(
             predicates
                 .iter()
@@ -261,6 +267,15 @@ pub(super) fn rebuild<'tcx>(tcx: TyCtxt<'tcx>, written: &PortableType) -> Result
                 IsRigid::No,
                 associated,
                 rebuild_arguments(tcx, associated, arguments)?,
+            )
+        }
+        PortableType::Opaque { item, arguments } => {
+            let opaque = item_of(tcx, *item)?;
+            Ty::new_opaque(
+                tcx,
+                IsRigid::No,
+                opaque,
+                rebuild_arguments(tcx, opaque, arguments)?,
             )
         }
         PortableType::Dynamic(predicates) => {
