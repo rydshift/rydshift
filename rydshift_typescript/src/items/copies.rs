@@ -2,12 +2,11 @@
 
 use oxc_ast::ast::{BinaryOperator, Expression as JsExpression, Statement};
 use oxc_span::SPAN;
-use rydshift_ir::call::Proof;
+use rydshift_ir::call::{ConstArgument, Proof};
 use rydshift_ir::symbol::{SpanId, SymbolId};
 use rydshift_ir::types::Type;
 
 use super::super::TsCodegen;
-use super::super::calls::instantiate::instantiate_type;
 use super::super::js::{Function as JsFunction, Param as JsParam};
 use super::super::runtime::RuntimeValue;
 use super::super::runtime::javascript::{AdtField, ResultField};
@@ -66,7 +65,7 @@ impl<'a> TsCodegen<'_, 'a> {
         &self,
         value: JsExpression<'a>,
         symbol: SymbolId,
-        arguments: &[Type],
+        (arguments, constants): (&[Type], &[ConstArgument]),
         ty: &Type,
         bound_parts: &[Proof],
         span: SpanId,
@@ -92,7 +91,7 @@ impl<'a> TsCodegen<'_, 'a> {
                         self.error(span, "rydshift: copied enum field has no output name");
                         return;
                     };
-                    let field_ty = instantiate_type(&field.ty, &declaration.generics, arguments);
+                    let field_ty = declaration.field_type(&field.ty, arguments, constants);
                     let narrowed = JsExpression::new_ts_as_expression(
                         SPAN,
                         self.js.ident(&name),

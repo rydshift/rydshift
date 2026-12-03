@@ -12,7 +12,6 @@ use rydshift_ir::std_item::proc_macro::ProcMacroType;
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::{Cloning, Type};
 
-use super::super::calls::instantiate::instantiate_type;
 use super::super::js::Param as JsParam;
 use super::super::runtime::RuntimeValue;
 use super::super::runtime::island::IslandMember;
@@ -82,7 +81,7 @@ impl<'a> TsCodegen<'_, 'a> {
             {
                 value
             }
-            Type::Adt(symbol, arguments, _)
+            Type::Adt(symbol, arguments, constants)
                 if self
                     .index
                     .adt(*symbol)
@@ -106,8 +105,7 @@ impl<'a> TsCodegen<'_, 'a> {
                     .enumerate()
                     .map(|(index, field)| {
                         let key = self.naming.fields.get(&(*symbol, 0, index))?.clone();
-                        let field_ty =
-                            instantiate_type(&field.ty, &declaration.generics, arguments);
+                        let field_ty = declaration.field_type(&field.ty, arguments, constants);
                         let value = self.js.member(self.js.ident(&name), &key);
                         Some((key, self.copy_value(value, &field_ty, bound_parts, span)))
                     })
@@ -117,7 +115,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 };
                 self.checked_adt_literal(self.js.object(fields), ty, false)
             }
-            Type::Adt(symbol, arguments, _)
+            Type::Adt(symbol, arguments, constants)
                 if self
                     .index
                     .adt(*symbol)
@@ -130,7 +128,7 @@ impl<'a> TsCodegen<'_, 'a> {
                                 .any(|variant| !variant.fields.is_empty())
                     }) =>
             {
-                match self.copy_enum(value, *symbol, arguments, ty, bound_parts, span) {
+                match self.copy_enum(value, *symbol, (arguments, constants), ty, bound_parts, span) {
                     Some(value) => value,
                     None => self.rejected(span, "rydshift: copied enum is incomplete"),
                 }

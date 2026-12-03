@@ -11,7 +11,6 @@ use rydshift_ir::std_item::StdType;
 use rydshift_ir::types::Type;
 
 use super::super::TsCodegen;
-use crate::calls::instantiate::instantiate_type;
 
 /// How a pointer or wrapper holds what it points to.
 #[derive(Clone, Copy, PartialEq, Eq)]
@@ -67,7 +66,7 @@ impl TsCodegen<'_, '_> {
     /// object, a struct whose own last field is, or a `ManuallyDrop` or an `UnsafeCell` of one,
     /// which is the value itself at runtime.
     pub(crate) fn unsized_field(&self, ty: &Type) -> Option<Type> {
-        let Type::Adt(symbol, arguments, _) = ty else {
+        let Type::Adt(symbol, arguments, constants) = ty else {
             return None;
         };
         let adt = self.index.adt(*symbol)?;
@@ -78,7 +77,7 @@ impl TsCodegen<'_, '_> {
             return None;
         }
         let last = fields.variants.first()?.fields.last()?;
-        let field = instantiate_type(&last.ty, &adt.generics, arguments);
+        let field = adt.field_type(&last.ty, arguments, constants);
         self.unsized_tail(&field).then_some(field)
     }
 

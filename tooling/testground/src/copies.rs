@@ -3,7 +3,8 @@
 //! Copies by shape: tuples, arrays, options, results, generic structs and enums whose leaves
 //! are `Copy` only through a supertrait, each copy independent of what it was copied from. A
 //! copy never runs `clone`: `Tally`'s `Clone` disagrees with its copy, and runs through every
-//! generic the plain `Count` does.
+//! generic the plain `Count` does. A struct whose field is a projection is copied at what its
+//! type argument's impl names it.
 
 use std::collections::HashMap;
 use std::fmt::Debug;
@@ -325,8 +326,77 @@ fn tagged() {
     println!("{} {:?} {:?}", first.tag, first.value, second.value);
 }
 
+/// What a zone measures its offset in, as a time zone names its offset type.
+trait Zone {
+    type Offset: Copy + Debug;
+
+    fn offset(&self) -> Self::Offset;
+}
+
+#[derive(Clone, Copy, Debug)]
+struct Universal;
+
+#[derive(Clone, Copy, Debug)]
+struct Minutes([i16; 2]);
+
+#[derive(Clone, Copy, Debug)]
+struct Fixed(i16);
+
+impl Zone for Universal {
+    type Offset = Universal;
+
+    fn offset(&self) -> Universal {
+        Universal
+    }
+}
+
+impl Zone for Fixed {
+    type Offset = Minutes;
+
+    fn offset(&self) -> Minutes {
+        Minutes([self.0, self.0 * 60])
+    }
+}
+
+/// A moment whose field is its zone's offset: `Copy` only where that offset is, and copied
+/// field by field, the offset at what the zone names.
+#[derive(Debug)]
+struct Moment<Z: Zone> {
+    seconds: i64,
+    offset: Z::Offset,
+}
+
+impl<Z: Zone> Clone for Moment<Z> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+impl<Z: Zone> Copy for Moment<Z> where Z::Offset: Copy {}
+
+fn moment<Z: Zone>(zone: &Z, seconds: i64) -> Option<Moment<Z>> {
+    Some(Moment {
+        seconds,
+        offset: zone.offset(),
+    })
+}
+
+fn moments() {
+    if let Some(universal) = moment(&Universal, 5) {
+        let mut later = universal;
+        later.seconds += 1;
+        println!("{universal:?} {later:?}");
+    }
+    if let Some(fixed) = moment(&Fixed(2), 7) {
+        let mut shifted = fixed;
+        shifted.offset.0[0] = 9;
+        println!("{fixed:?} {shifted:?}");
+    }
+}
+
 pub fn main() {
     generic();
     concrete();
     tagged();
+    moments();
 }
