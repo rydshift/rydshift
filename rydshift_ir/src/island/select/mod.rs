@@ -1,6 +1,7 @@
 //! Selection: which items a back end cannot translate, given what it expresses.
 
 mod build;
+mod choose;
 mod kept;
 mod promote;
 mod report;
@@ -14,11 +15,12 @@ use super::classification::{
 };
 use super::manifest::{IslandBuild, crate_key, export_name};
 use crate::adt::Opaque;
-use crate::backend::{Capabilities, IslandHost, IslandSupport};
+use crate::backend::{Capabilities, IslandSupport};
 use crate::island::home::Convention;
 use crate::need::NeedSite;
 use crate::symbol::{ModuleId, SpanId, SymbolId, SymbolTable};
 use build::build;
+use choose::choose;
 use kept::{internal_methods, visible_types};
 use promote::promote_generic_callers;
 use report::{Refused, reported};
@@ -87,45 +89,6 @@ fn copy_export(session: &Session, symbol: SymbolId) -> String {
         &crate_key(session.unit, &session.crate_name),
         &format!("copy:{}", symbol.index),
     )
-}
-
-/// What keeps `candidate` from crossing to the island `host` hosts, if anything: a value as
-/// wide as a pointer is the same value only when the island's pointers are as wide as the
-/// ones the crate was analysed with, and a value that stays in the island is one of a type
-/// the island keeps every value of.
-fn refusal(
-    candidate: &Candidate,
-    host: &IslandHost,
-    classification: &Classification,
-    opaque: &BTreeSet<SymbolId>,
-) -> Option<CannotCross> {
-    let session = &classification.session;
-    // What every export stands on is written into the crate's root.
-    if session.root.is_none() {
-        return Some(CannotCross::ModuleWithoutFile);
-    }
-    if let Some(translated) = candidate
-        .handles
-        .iter()
-        .find(|handle| !opaque.contains(handle))
-    {
-        let name = match classification.handles.get(translated) {
-            Some(Ok(handle)) => handle.name.clone(),
-            Some(Err(_)) | None => format!("the type {}", translated.index),
-        };
-        return Some(CannotCross::Translated { name });
-    }
-    let analysed = session.pointer_width;
-    let island = host.target.pointer_width;
-    candidate
-        .pointer_sized
-        .as_ref()
-        .filter(|_| island != analysed)
-        .map(|ty| CannotCross::Width {
-            ty: ty.clone(),
-            analysed,
-            island,
-        })
 }
 
 /// Whether anything that is translated can reach the set-aside item `symbol`: code outside
@@ -206,80 +169,6 @@ fn platform_calls(
             })
         })
         .collect()
-}
-
-/// The island functions chosen among the outermost items set aside, and why each of the rest
-/// cannot be one.
-struct Chosen<'classification> {
-    islands: BTreeMap<SymbolId, Export>,
-    candidates: BTreeMap<SymbolId, &'classification Candidate>,
-    refused: BTreeMap<SymbolId, CannotCross>,
-}
-
-impl Chosen<'_> {
-    /// The types whose values the island functions give translated code, or take from it.
-    fn given(&self) -> BTreeSet<SymbolId> {
-        self.candidates
-            .values()
-            .flat_map(|candidate| candidate.handles.iter().copied())
-            .collect()
-    }
-
-    /// Keeps only what translated code reaches, with `set_aside` set aside: what nothing
-    /// translated reaches is compiled into the island with whatever names it, needs no export,
-    /// and whether it could have crossed is no matter.
-    fn reached(mut self, classification: &Classification, set_aside: &BTreeSet<SymbolId>) -> Self {
-        let mut island = set_aside.clone();
-        follow(classification, &mut island);
-        let reached = |root: &SymbolId| is_reached(*root, classification, &island);
-        self.islands.retain(|root, _| reached(root));
-        self.candidates.retain(|root, _| reached(root));
-        self.refused.retain(|root, _| reached(root));
-        self
-    }
-}
-
-/// Which of `roots` are island functions, given that the values of `opaque` stay in the
-/// island.
-fn choose<'classification>(
-    classification: &'classification Classification,
-    host: &IslandHost,
-    roots: &BTreeSet<SymbolId>,
-    opaque: &BTreeSet<SymbolId>,
-) -> Chosen<'classification> {
-    let mut chosen = Chosen {
-        islands: BTreeMap::new(),
-        candidates: BTreeMap::new(),
-        refused: BTreeMap::new(),
-    };
-    for root in roots {
-        let crossed = match classification.candidates.get(root) {
-            Some(Ok(candidate)) => match refusal(candidate, host, classification, opaque) {
-                Some(reason) => Err(reason),
-                None => Ok(candidate),
-            },
-            Some(Err(reason)) => Err(reason.clone()),
-            None => Err(CannotCross::NotAFunction),
-        };
-        match crossed {
-            Ok(candidate) => {
-                chosen.candidates.insert(*root, candidate);
-                chosen.islands.insert(
-                    *root,
-                    Export {
-                        symbol: *root,
-                        name: island_export(&classification.session, *root),
-                        convention: candidate.crossing.convention(),
-                        params: candidate.names.clone(),
-                    },
-                );
-            }
-            Err(reason) => {
-                chosen.refused.insert(*root, reason);
-            }
-        }
-    }
-    chosen
 }
 
 /// An item is set aside for any need the back end does not express, and so is every item
