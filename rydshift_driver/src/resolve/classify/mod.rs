@@ -6,6 +6,7 @@ mod built;
 mod crossing;
 mod forced;
 mod foreign;
+mod found;
 mod handles;
 mod home;
 pub(crate) mod layout;
@@ -17,18 +18,14 @@ mod through;
 use std::collections::{BTreeMap, BTreeSet};
 
 use rustc_data_structures::fx::FxHashMap;
-use rustc_hir::def::DefKind;
-use rustc_hir::def_id::{DefId, LOCAL_CRATE, LocalDefId};
-use rustc_middle::ty::Ty;
-use rustc_middle::ty::fast_reject::SimplifiedType;
-use rustc_span::Span;
+use rustc_hir::def_id::{LOCAL_CRATE, LocalDefId};
 use rydshift_ir::backend::IslandMemory;
 use rydshift_ir::island::classification::{
     Audience, Classification, ItemNeeds, Owner, PlatformCall, Reach, Session,
 };
 use rydshift_ir::island::manifest::Unit;
 use rydshift_ir::island::path::Forced;
-use rydshift_ir::need::{Need, NeedSite};
+use rydshift_ir::need::NeedSite;
 use rydshift_ir::symbol::{SpanId, SymbolId};
 
 use super::Resolver;
@@ -38,138 +35,15 @@ use built::{add_constructors, constructors};
 use crossing::Crosser;
 use forced::forced_items;
 use foreign::foreign_imports;
+use found::Found;
 use handles::{
     dependency_kept, destroyed_types, destructors, handle_types, holding_types, implemented,
-    trait_impls,
+    sealed_types, trait_impls,
 };
 use home::{root_file, shared_files};
 use layout::layout_facts;
-use scan::{Built, scan_body, type_needs};
+use scan::scan_body;
 use through::Through;
-
-/// The needs found so far: by owner, each at most once per place.
-struct Found<'r, 'tcx> {
-    resolver: &'r Resolver<'tcx>,
-    sites: BTreeMap<Owner, Vec<(Need, Span)>>,
-    /// For each function, constant and static of the crate, what names it.
-    named: BTreeMap<SymbolId, BTreeSet<Owner>>,
-    /// For each struct, enum and union of the crate, what reaches its representation, and
-    /// where it first does.
-    touched: BTreeMap<SymbolId, BTreeMap<Owner, Span>>,
-    /// For each struct, enum and union of the crate, what has a value of it.
-    mentioned: BTreeMap<SymbolId, BTreeSet<Owner>>,
-    /// For each trait and type, what reaches the type's impl of it through the trait; and for
-    /// each trait, what reaches any impl of it so.
-    bound: FxHashMap<(DefId, SimplifiedType), BTreeSet<Owner>>,
-    bound_trait: FxHashMap<DefId, BTreeSet<Owner>>,
-    /// For each struct and enum of the crate, what builds a value of it of fields alone.
-    built: BTreeMap<SymbolId, Vec<(Owner, Built)>>,
-}
-
-impl<'tcx> Found<'_, 'tcx> {
-    fn add(&mut self, def: LocalDefId, sites: impl IntoIterator<Item = (Need, Span)>) {
-        let mut sites = sites.into_iter().peekable();
-        if sites.peek().is_none() {
-            return;
-        }
-        let known = self.sites.entry(self.owner(def)).or_default();
-        for site in sites {
-            if !known.contains(&site) {
-                known.push(site);
-            }
-        }
-    }
-
-    fn ty(&mut self, def: LocalDefId, ty: Ty<'tcx>, span: Span) {
-        let mut sites = Vec::new();
-        type_needs(self.resolver.tcx, ty, span, &mut sites);
-        self.add(def, sites);
-    }
-
-    /// The type of the constant, static, alias or associated type `def`.
-    fn declared_type(&mut self, def: LocalDefId) {
-        let tcx = self.resolver.tcx;
-        self.ty(
-            def,
-            tcx.type_of(def).instantiate_identity().skip_normalization(),
-            tcx.def_span(def),
-        );
-    }
-
-    /// The signature of the function `def`. Its parameters are read off its body, where each
-    /// has its own place; one without a body has only the place of its declaration.
-    fn signature(&mut self, def: LocalDefId, has_body: bool) {
-        let tcx = self.resolver.tcx;
-        let signature = tcx.instantiate_bound_regions_with_erased(
-            tcx.fn_sig(def).instantiate_identity().skip_normalization(),
-        );
-        let span = tcx.def_span(def);
-        self.ty(def, signature.output(), span);
-        if !has_body {
-            for input in signature.inputs() {
-                self.ty(def, *input, span);
-            }
-        }
-    }
-
-    fn associated(&mut self, owner: LocalDefId) {
-        let tcx = self.resolver.tcx;
-        for associated in tcx.associated_items(owner).in_definition_order() {
-            let Some(local) = associated.def_id.as_local() else {
-                continue;
-            };
-            let has_value = associated.defaultness(tcx).has_value();
-            match tcx.def_kind(local) {
-                DefKind::AssocFn => self.signature(local, has_value),
-                DefKind::AssocConst => self.declared_type(local),
-                DefKind::AssocTy if has_value => self.declared_type(local),
-                _ => {}
-            }
-        }
-    }
-
-    /// What the declaration of `def` says, apart from any body.
-    fn declaration(&mut self, def: LocalDefId) {
-        let tcx = self.resolver.tcx;
-        let span = tcx.def_span(def);
-        match tcx.def_kind(def) {
-            DefKind::Union => self.add(def, [(Need::Union, span)]),
-            DefKind::ForeignMod | DefKind::ForeignTy | DefKind::GlobalAsm => {
-                self.add(def, [(Need::ForeignItem, span)]);
-            }
-            DefKind::Fn => self.signature(def, true),
-            DefKind::Const | DefKind::Static { .. } | DefKind::TyAlias => self.declared_type(def),
-            // A type of the platform's is its own, and none of its fields is translated.
-            DefKind::Struct if self.resolver.is_host_type(def.to_def_id()) => {}
-            DefKind::Struct | DefKind::Enum => {
-                for field in tcx.adt_def(def).all_fields() {
-                    let Some(local) = field.did.as_local() else {
-                        continue;
-                    };
-                    self.ty(
-                        def,
-                        tcx.type_of(local)
-                            .instantiate_identity()
-                            .skip_normalization(),
-                        tcx.def_span(local),
-                    );
-                }
-            }
-            DefKind::Trait => self.associated(def),
-            DefKind::Impl { .. } => {
-                self.declared_type(def);
-                if let Some(trait_ref) = tcx.impl_opt_trait_ref(def) {
-                    let trait_ref = trait_ref.instantiate_identity().skip_normalization();
-                    for argument in trait_ref.args.types() {
-                        self.ty(def, argument, span);
-                    }
-                }
-                self.associated(def);
-            }
-            _ => {}
-        }
-    }
-}
 
 /// Finds the needs of every item of the crate, and what `forced` sets aside by name. Symbols
 /// must already be declared. `memory` is whether the build's islands share the program's
@@ -468,6 +342,7 @@ pub fn classify(
         records: crosser.records,
         trait_impls: trait_impls(&implemented, &handles),
         seeded,
+        sealed: sealed_types(resolver),
         destructors: destructors(resolver, &handles),
         handles,
         representations,

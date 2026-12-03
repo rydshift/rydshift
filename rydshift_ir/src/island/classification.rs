@@ -61,6 +61,9 @@ pub struct Classification {
     /// The types whose values stay in the island because a function could not cross with them
     /// otherwise, as an earlier selection found (`Selection::seeds`).
     pub seeded: BTreeSet<SymbolId>,
+    /// The crate's structs and enums that another crate cannot build a value of: one that a
+    /// function only an island runs takes or gives is kept, since no crate could cross it.
+    pub sealed: BTreeSet<SymbolId>,
     /// For each of those that has one, its destructor and the impl it is in.
     pub destructors: BTreeMap<SymbolId, BTreeSet<SymbolId>>,
     /// The functions and methods the build's configuration sets aside by name, whatever they

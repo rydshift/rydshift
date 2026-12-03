@@ -25,7 +25,7 @@ use normalized::normalized;
 mod constructor;
 mod given;
 mod normalized;
-mod records;
+pub(super) mod records;
 
 /// How many fields the longest tuple the codec knows has.
 const LONGEST_TUPLE: usize = 8;

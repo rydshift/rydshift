@@ -13,6 +13,7 @@ use rydshift_ir::item::Item;
 use rydshift_ir::symbol::SymbolId;
 
 use super::crossing::is_generic;
+use super::crossing::records::sealed;
 use super::home::place;
 use crate::resolve::Resolver;
 
@@ -242,6 +243,22 @@ pub(super) fn holding_types(
 }
 
 /// The linked types whose values stay in a dependency's island.
+/// The crate's structs and enums that another crate cannot build a value of (`sealed`).
+pub(super) fn sealed_types(resolver: &Resolver<'_>) -> BTreeSet<SymbolId> {
+    let tcx = resolver.tcx;
+    resolver
+        .symbol_ids
+        .borrow()
+        .iter()
+        .filter_map(|(def, symbol)| {
+            let local = def.as_local()?;
+            (matches!(tcx.def_kind(local), DefKind::Struct | DefKind::Enum)
+                && sealed(tcx, tcx.adt_def(local)))
+            .then_some(*symbol)
+        })
+        .collect()
+}
+
 pub(super) fn dependency_kept(resolver: &Resolver<'_>) -> BTreeSet<SymbolId> {
     dependency_handle_types(resolver)
         .into_iter()

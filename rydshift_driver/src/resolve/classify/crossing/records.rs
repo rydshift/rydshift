@@ -166,13 +166,7 @@ impl<'tcx> Crosser<'_, 'tcx> {
         if STANDARD_CRATES.contains(&tcx.crate_name(did.krate).as_str()) {
             return Err(Refused::of(ty, None));
         }
-        let sealed = !tcx.visibility(did).is_public()
-            || adt.is_variant_list_non_exhaustive()
-            || adt.variants().iter().any(|variant| {
-                variant.is_field_list_non_exhaustive()
-                    || variant.fields.iter().any(|field| !field.vis.is_public())
-            });
-        if sealed {
+        if sealed(tcx, adt) {
             return Err(Refused::of(ty, Some(Why::Sealed)));
         }
         let bounds = tcx.param_env(did).caller_bounds();
@@ -264,4 +258,15 @@ fn required<'tcx>(tcx: TyCtxt<'tcx>, clause: Clause<'tcx>, sized: Option<DefId>)
         | ClauseKind::HostEffect(_)
         | ClauseKind::UnstableFeature(_) => None,
     }))
+}
+
+/// Whether another crate cannot build a value of `adt`: it is not public, or holds a field that
+/// is not, or something of it is `#[non_exhaustive]`.
+pub(in crate::resolve::classify) fn sealed(tcx: TyCtxt<'_>, adt: AdtDef<'_>) -> bool {
+    !tcx.visibility(adt.did()).is_public()
+        || adt.is_variant_list_non_exhaustive()
+        || adt.variants().iter().any(|variant| {
+            variant.is_field_list_non_exhaustive()
+                || variant.fields.iter().any(|field| !field.vis.is_public())
+        })
 }

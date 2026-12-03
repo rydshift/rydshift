@@ -128,26 +128,24 @@ fn only_items(owners: &BTreeSet<Owner>) -> bool {
 /// The refused items of a dependency that are public functions every local caller of which is
 /// set aside: the crates that link it reach each from their own island, which calls it there
 /// and instantiates it where it is generic, so none is an error. Each is taken out of
-/// `refused`. The package's public items are named by the program's own code, which reaches
-/// into the island only through an export.
+/// `refused` and given with why it was. The package's public items are named by the program's
+/// own code, which reaches into the island only through an export.
 pub(super) fn instantiated(
     classification: &Classification,
     refused: &mut BTreeMap<SymbolId, CannotCross>,
     set_aside: &BTreeSet<SymbolId>,
-) -> BTreeSet<SymbolId> {
+) -> BTreeMap<SymbolId, CannotCross> {
     if classification.session.audience == Audience::Program {
-        return BTreeSet::new();
+        return BTreeMap::new();
     }
-    let found: BTreeSet<SymbolId> = refused
-        .keys()
-        .filter(|symbol| match classification.reach.get(symbol) {
+    let (found, kept) = std::mem::take(refused)
+        .into_iter()
+        .partition(|(symbol, _)| match classification.reach.get(symbol) {
             Some(Reach::Public(owners)) => owners
                 .iter()
                 .all(|owner| matches!(owner, Owner::Item(item) if set_aside.contains(item))),
             Some(Reach::Named(_) | Reach::Everywhere) | None => false,
-        })
-        .copied()
-        .collect();
-    refused.retain(|symbol, _| !found.contains(symbol));
+        });
+    *refused = kept;
     found
 }

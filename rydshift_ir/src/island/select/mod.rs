@@ -363,9 +363,10 @@ pub fn select(
         let given = chosen.given();
         selection.islands = chosen.islands;
         refused = chosen.refused;
+        let island_only = instantiated(classification, &mut refused, &selection.set_aside);
         // A type a refusal names that a handle could hold keeps its values in the island, and
-        // the next selection exports what was refused at its handles. Only once none is left is
-        // what still cannot be exported code only an island runs.
+        // the next selection exports what was refused at its handles. So does one that code
+        // only an island runs takes or gives where no other crate could build it to cross.
         let seed = |reason: &CannotCross| {
             reason.seed().filter(|adt| {
                 symbols.is_own(*adt)
@@ -374,11 +375,17 @@ pub fn select(
                     && !matches!(classification.handles.get(adt), Some(Err(_)))
             })
         };
-        selection.seeds = refused.values().filter_map(seed).collect();
-        if selection.seeds.is_empty() {
-            selection.instantiated =
-                instantiated(classification, &mut refused, &selection.set_aside);
-        }
+        selection.seeds = refused
+            .values()
+            .filter_map(seed)
+            .chain(
+                island_only
+                    .values()
+                    .filter_map(seed)
+                    .filter(|adt| classification.sealed.contains(adt)),
+            )
+            .collect();
+        selection.instantiated = island_only.into_keys().collect();
         let exported: Vec<(&Export, &Candidate)> = selection
             .islands
             .iter()
