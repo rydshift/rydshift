@@ -104,6 +104,10 @@ pub(crate) enum Codec {
     Tuple,
     /// A value that stays in the island, by its address.
     Handle,
+    /// `BTreeMap`, of the codecs of its keys and values and its keys' `Ord`.
+    BTreeMap,
+    /// `BTreeSet`, of the codec of its elements and their `Ord`.
+    BTreeSet,
 }
 
 impl Codec {
@@ -124,6 +128,8 @@ impl Codec {
             Codec::Tuple1 => "tuple1",
             Codec::Tuple => "tuple",
             Codec::Handle => "handle",
+            Codec::BTreeMap => "btreeMap",
+            Codec::BTreeSet => "btreeSet",
         }
     }
 }

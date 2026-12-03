@@ -482,6 +482,9 @@ pub enum Why {
     /// A value of it stays in an island, and may borrow what the export holds for the call
     /// alone.
     BorrowsLent,
+    /// It is the key of an ordered collection, and is compared by code of the program, which
+    /// rebuilding the collection on the other side would call where the program does not.
+    ComparedKey,
 }
 
 impl fmt::Display for Why {
@@ -501,6 +504,9 @@ impl fmt::Display for Why {
             Why::Static => formatter.write_str("borrows for as long as the program runs"),
             Why::BorrowsLent => formatter.write_str(
                 "stays in the island, and may borrow a parameter the island holds for the call alone",
+            ),
+            Why::ComparedKey => formatter.write_str(
+                "is compared by code of the program, which rebuilding the collection on the other side would call again",
             ),
         }
     }

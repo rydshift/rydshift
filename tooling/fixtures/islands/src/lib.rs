@@ -16,6 +16,7 @@ pub mod island_methods;
 pub mod island_modules;
 pub mod island_mutable_borrows;
 pub mod island_options;
+pub mod island_ordered;
 pub mod island_output;
 pub mod island_panics;
 pub mod island_places;

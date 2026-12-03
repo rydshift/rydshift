@@ -7,6 +7,15 @@ import { Some, some } from "../src/option/option.ts";
 import { err, ok } from "../src/result/result.ts";
 import { RustString } from "../src/string/rust-string.ts";
 import { bufferOf, capacity, made } from "../src/vec/capacity.ts";
+import { built } from "../src/collections/btree-map/building.ts";
+import { BTreeSet } from "../src/collections/btree-set/btree-set.ts";
+import { btreeMap, btreeSet } from "../src/island/messages.ts";
+import type { Ord } from "../src/lang/traits.ts";
+
+/** How integers compare, which an ordered collection of them is built with. */
+const NumberOrd: Ord<number> = {
+	cmp: (left, right) => (left < right ? "Less" : left > right ? "Greater" : "Equal"),
+};
 
 /** The values and their bytes that both halves of the codec are held to. */
 const CORPUS = readFileSync(new URL("../../../rydshift_island/corpus.txt", import.meta.url), "utf-8")
@@ -100,6 +109,11 @@ describe("the program's half of the byte codec", () => {
 		crosses("err", "result_u8_text", result(u8, ownedString), err("no"));
 		crosses("unit", "unit", unit, undefined);
 		crosses("texts", "vec_text", ownedVec(ownedString), made(["", "\u{20AC}"], vectors));
+		// An ordered collection is built from its keys in order, as its codec builds it.
+		const tree = btreeMap(u8, ownedString, NumberOrd);
+		crosses("tree", "btreemap_u8_text", tree, built(NumberOrd, [[1, "a"], [2, ""]]));
+		crosses("empty_tree", "btreemap_u8_text", tree, built<number, string>(NumberOrd, []));
+		crosses("set", "btreeset_u16", btreeSet(u16, NumberOrd), new BTreeSet(built(NumberOrd, [[1, true], [3, true]]), NumberOrd));
 		expect(checked).toStrictEqual(CORPUS.map((line) => line.name));
 	});
 

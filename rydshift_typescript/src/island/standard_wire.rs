@@ -87,6 +87,14 @@ impl<'a> TsCodegen<'_, 'a> {
             Shared::Vec => member(IslandMember::OwnedVec, vec![part(0)]),
             Shared::Option => member(IslandMember::Option, vec![part(0)]),
             Shared::Result => member(IslandMember::Result, vec![part(0), part(1)]),
+            Shared::BTreeMap => member(
+                IslandMember::BtreeMap,
+                vec![part(0), part(1), self.key_order(arguments, crossing, span)],
+            ),
+            Shared::BTreeSet => member(
+                IslandMember::BtreeSet,
+                vec![part(0), self.key_order(arguments, crossing, span)],
+            ),
             Shared::HashMap => match crossing {
                 Crossing::Island => self.island_hash_map(arguments, span),
                 Crossing::Message(proofs) => {
@@ -111,6 +119,33 @@ impl<'a> TsCodegen<'_, 'a> {
                     )
                 }
             },
+        }
+    }
+
+    /// How the keys of an ordered collection compare, which its codec builds it again by: in an
+    /// island's crossing the key's own record, which compares where the program cannot see, as
+    /// only keys the standard library compares cross there; in a worker's message the record the
+    /// message keeps.
+    fn key_order(
+        &self,
+        arguments: &[Type],
+        crossing: Crossing<'_>,
+        span: SpanId,
+    ) -> JsExpression<'a> {
+        let Some(key) = arguments.first() else {
+            return self.uncrossed(span, crossing, "an ordered collection without its keys");
+        };
+        match crossing {
+            Crossing::Island => self
+                .fixed_trait_record(TraitRecordMember::Ord, key)
+                .unwrap_or_else(|| {
+                    self.uncrossed(
+                        span,
+                        crossing,
+                        "an ordered collection whose key has no fixed order",
+                    )
+                }),
+            Crossing::Message(proofs) => self.kept_record(proofs, StdTrait::Ord, key, span),
         }
     }
 
@@ -209,14 +244,6 @@ impl<'a> TsCodegen<'_, 'a> {
                     record(StdTrait::BuildHasher, 1),
                     self.table_group(),
                 ],
-            ),
-            Message::BTreeMap => member(
-                IslandMember::BtreeMap,
-                vec![part(0), part(1), record(StdTrait::Ord, 0)],
-            ),
-            Message::BTreeSet => member(
-                IslandMember::BtreeSet,
-                vec![part(0), record(StdTrait::Ord, 0)],
             ),
             Message::Cell => member(IslandMember::Cell, vec![part(0)]),
             Message::RefCell => member(IslandMember::RefCell, vec![part(0)]),

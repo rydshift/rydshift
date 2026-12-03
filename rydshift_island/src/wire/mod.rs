@@ -8,7 +8,8 @@
 //! its capacity as a `u64`. A sequence is its length as a `u32` and then its elements; an owned
 //! vector follows those with its capacity, element size and element alignment as `u64`s, both
 //! ways, so that a host that keeps no layout for a vector writes an alignment of 0. An array is
-//! its elements alone, since its length is its type.
+//! its elements alone, since its length is its type. An ordered map or set is its length as a
+//! `u32` and then each key and its value, or each element, in order (`ordered`).
 //! A tuple is its fields in order. An `Option` is a byte, 0 for `None` and 1 for `Some`, and
 //! then the value; a `Result` is a byte, 0 for `Ok` and 1 for `Err`, and then the value.
 //! A value that stays in the island is the address the host holds it by (`handle`), and a
@@ -20,6 +21,7 @@
 pub mod format;
 pub mod handle;
 pub mod lend;
+pub mod ordered;
 
 use std::fmt;
 
@@ -41,6 +43,8 @@ pub enum Malformed {
     Variant(u32),
     /// An owned value's capacity cannot hold its length or cannot be allocated.
     Capacity,
+    /// An ordered collection's keys are not each greater than the one before.
+    Unordered,
 }
 
 impl fmt::Display for Malformed {
@@ -56,6 +60,9 @@ impl fmt::Display for Malformed {
             Malformed::Tag(byte) => write!(formatter, "the byte {byte} names no case"),
             Malformed::Variant(index) => write!(formatter, "the enum has no variant {index}"),
             Malformed::Capacity => formatter.write_str("the capacity is not valid for the value"),
+            Malformed::Unordered => {
+                formatter.write_str("an ordered collection's keys are not in order")
+            }
         }
     }
 }

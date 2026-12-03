@@ -192,6 +192,26 @@ private func islandEqual<Value: Equatable>(_ expected: Value) -> (Value) -> Swif
     ) { (read: Vec<RustString>) in
         read.elements.map { (text: RustString) in text.bytes } == [[], Array("\u{20AC}".utf8)]
     }
+    // An ordered collection is written in order and built again without comparing a key.
+    let trees = IslandCodecs.btreeMap(IslandCodecs.u8, IslandCodecs.string, Ordered<UInt8>.self)
+    let tree = BTreeMap<UInt8, RustString>.new(Ordered<UInt8>.self)
+    _ = try tree.insert(2, RustString(str("")))
+    _ = try tree.insert(1, RustString(str("a")))
+    let treePairs = { (read: BTreeMap<UInt8, RustString>) in
+        read.pairs.map { (pair: (UInt8, RustString)) in [pair.0] + pair.1.bytes }
+    }
+    try crosses("tree", "btreemap_u8_text", trees, tree) { (read: BTreeMap<UInt8, RustString>) in
+        treePairs(read) == [[1, 97], [2]] && read.length == 2
+    }
+    try crosses("empty_tree", "btreemap_u8_text", trees, BTreeMap<UInt8, RustString>.new(Ordered<UInt8>.self)) {
+        (read: BTreeMap<UInt8, RustString>) in read.length == 0
+    }
+    let set = BTreeSet<UInt16>.new(Ordered<UInt16>.self)
+    _ = try set.insert(3)
+    _ = try set.insert(1)
+    try crosses("set", "btreeset_u16", IslandCodecs.btreeSet(IslandCodecs.u16, Ordered<UInt16>.self), set) {
+        (read: BTreeSet<UInt16>) in read.map.pairs.map { (pair: (UInt16, ())) in pair.0 } == [1, 3]
+    }
     #expect(checked == corpus.map { (line: IslandCorpusLine) in line.name }, "a line of the corpus is checked by no half")
 }
 

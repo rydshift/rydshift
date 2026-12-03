@@ -99,6 +99,28 @@ fn is_global_allocator(tcx: TyCtxt<'_>, ty: Ty<'_>) -> bool {
     matches!(ty.kind(), TyKind::Adt(adt, _) if std_path(tcx, adt.did()) == GLOBAL_ALLOCATOR)
 }
 
+/// Whether values of `ty` are compared by the standard library alone, with no code of the
+/// program that a comparison made where the program makes none could be seen to call.
+fn compared_plainly<'tcx>(tcx: TyCtxt<'tcx>, ty: Ty<'tcx>) -> bool {
+    match ty.kind() {
+        TyKind::Bool | TyKind::Char | TyKind::Int(_) | TyKind::Uint(_) => true,
+        TyKind::Tuple(fields) => fields.iter().all(|field| compared_plainly(tcx, field)),
+        TyKind::Array(element, _) => compared_plainly(tcx, *element),
+        TyKind::Adt(adt, arguments) if !adt.did().is_local() => {
+            match StdType::parse(&std_path(tcx, adt.did())) {
+                Some(StdType::String) => true,
+                Some(StdType::Option | StdType::Box | StdType::Vec) => {
+                    arguments.types().all(|argument| {
+                        is_global_allocator(tcx, argument) || compared_plainly(tcx, argument)
+                    })
+                }
+                _ => false,
+            }
+        }
+        _ => false,
+    }
+}
+
 /// Whether `ty` is a reference or has one in it.
 fn borrows(ty: Ty<'_>) -> bool {
     ty.walk()
@@ -229,13 +251,22 @@ impl<'r, 'tcx> Crosser<'r, 'tcx> {
                 // How many of the type's arguments are values it holds. A box and a vector
                 // also name what makes room for them, which must be the one the codec's own
                 // boxes and vectors have.
-                let (held, allocated) = match StdType::parse(&std_path(tcx, adt.did())) {
+                let standard = StdType::parse(&std_path(tcx, adt.did()));
+                let (held, allocated) = match standard {
                     Some(StdType::String | StdType::FmtError) => (0, false),
                     Some(StdType::Option) => (1, false),
                     Some(StdType::Result) => (2, false),
-                    Some(StdType::Vec | StdType::Box) => (1, true),
+                    Some(StdType::Vec | StdType::Box | StdType::BTreeSet) => (1, true),
+                    Some(StdType::BTreeMap) => (2, true),
                     _ => return Err(Refused::of(ty, None)),
                 };
+                // An ordered collection is rebuilt on the other side by comparing its keys.
+                if matches!(standard, Some(StdType::BTreeMap | StdType::BTreeSet))
+                    && let Some(key) = arguments.types().next()
+                    && !compared_plainly(tcx, key)
+                {
+                    return Err(Refused::of(key, Some(Why::ComparedKey)));
+                }
                 let allocator = arguments.types().nth(held).filter(|_| allocated);
                 if allocator.is_some_and(|allocator| !is_global_allocator(tcx, allocator)) {
                     return Err(Refused::of(ty, None));

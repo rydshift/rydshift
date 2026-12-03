@@ -297,6 +297,8 @@ fn the_support_and_the_codec_are_the_sources_the_exports_name() {
         ("mod.rs", "pub mod lend;"),
         ("lend.rs", "pub trait Lent<"),
         ("lend.rs", "pub trait LentMut<"),
+        ("mod.rs", "pub mod ordered;"),
+        ("ordered.rs", "impl<Key: Decode + Ord, Value: Decode> Decode for BTreeMap<"),
         ("handle.rs", "pub struct Address("),
         ("handle.rs", "pub fn give<"),
         ("handle.rs", "pub fn show<"),

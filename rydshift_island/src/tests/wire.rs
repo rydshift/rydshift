@@ -1,5 +1,6 @@
 //! The island's half of the byte codec, against the corpus both halves share.
 
+use std::collections::{BTreeMap, BTreeSet};
 use std::fmt::Debug;
 
 use crate::wire::lend::{Lent, LentMut, LentString, LentVec};
@@ -118,6 +119,19 @@ fn every_line_of_the_corpus_is_the_value_it_is_here() {
         "vec_text",
         vec![String::new(), "\u{20AC}".to_owned()],
     );
+    crosses(
+        seen,
+        "tree",
+        "btreemap_u8_text",
+        BTreeMap::from([(1_u8, "a".to_owned()), (2, String::new())]),
+    );
+    crosses(
+        seen,
+        "empty_tree",
+        "btreemap_u8_text",
+        BTreeMap::<u8, String>::new(),
+    );
+    crosses(seen, "set", "btreeset_u16", BTreeSet::from([3_u16, 1]));
     let named: Vec<&str> = lines().map(|(name, _, _, _)| name).collect();
     assert_eq!(checked, named, "a line of the corpus is checked by no half");
 }
@@ -175,6 +189,15 @@ fn bytes_that_are_no_value_of_the_type_are_refused() {
     );
     assert_eq!(decoded::<Option<u8>>(&[2, 0]), Err(Malformed::Tag(2)));
     assert_eq!(decoded::<Result<u8, u8>>(&[7, 0]), Err(Malformed::Tag(7)));
+    // Keys written out of order, or twice.
+    assert_eq!(
+        decoded::<BTreeSet<u8>>(&[2, 0, 0, 0, 3, 1]),
+        Err(Malformed::Unordered)
+    );
+    assert_eq!(
+        decoded::<BTreeMap<u8, u8>>(&[2, 0, 0, 0, 1, 9, 1, 9]),
+        Err(Malformed::Unordered)
+    );
 }
 
 #[test]

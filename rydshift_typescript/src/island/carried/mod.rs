@@ -24,6 +24,8 @@ pub(super) enum Shared {
     /// A `Result`, or a `ControlFlow`, which is held as one.
     Result,
     HashMap,
+    BTreeMap,
+    BTreeSet,
 }
 
 /// A standard type only a worker's message carries.
@@ -33,8 +35,6 @@ pub(super) enum Message {
     LinkedList,
     BinaryHeap,
     HashSet,
-    BTreeMap,
-    BTreeSet,
     Cell,
     RefCell,
     OnceCell,

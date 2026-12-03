@@ -101,6 +101,24 @@ impl SwiftCodegen<'_> {
                 Some(payload) => applied(Codec::Option, std::slice::from_ref(payload)),
                 None => self.uncrossed(span, "an option of nothing"),
             },
+            // An ordered collection is built again with how its keys compare.
+            Type::Std(standard @ (StdType::BTreeMap | StdType::BTreeSet), arguments) => {
+                let held = if *standard == StdType::BTreeMap { 2 } else { 1 };
+                let Some(key) = arguments.first() else {
+                    return self.uncrossed(span, "an ordered collection without its keys");
+                };
+                let codec = if *standard == StdType::BTreeMap {
+                    Codec::BTreeMap
+                } else {
+                    Codec::BTreeSet
+                };
+                let mut parts = Vec::new();
+                for part in arguments.iter().take(held) {
+                    parts.push(self.island_codec(part, span)?);
+                }
+                parts.push(Expression::Metatype(self.key_ord_witness(key, span)?));
+                Some(codecs(codec).call(parts))
+            }
             Type::Std(StdType::Result, arguments) => match arguments.as_slice() {
                 [_, _] => applied(Codec::Result, arguments),
                 _ => self.uncrossed(span, "a result of other than two types"),
