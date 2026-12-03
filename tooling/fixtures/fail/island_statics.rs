@@ -5,6 +5,8 @@
 // which is no one function an island exports, so it cannot be an island function, and the
 // static would be held twice. A function of one signature crosses
 // (`fixtures_islands::island_statics`).
+// A function that names a static more than once, here through a static of its own as a macro's
+// call site does, is said so of once, by its own name.
 // A static that holds no state is the same value on both sides, and one that only island code
 // reaches is the island's alone.
 
@@ -17,6 +19,7 @@ static LOG: Mutex<Vec<String>> = Mutex::new(Vec::new());
 static LIMIT: usize = 10;
 
 static TICKETS: AtomicU32 = AtomicU32::new(0);
+//~^ ERROR rydshift: the static `TICKETS` holds state that island code reaches, so `counted`, which names it, runs in the island, and it cannot be an island function: it is generic
 
 pub fn log_in_the_island(entry: &str) {
     let _ = std::ptr::null::<u8>();
@@ -34,4 +37,9 @@ pub fn read_in_the_program<Count: From<u8>>() -> (usize, Count) {
 pub fn ticket() -> u32 {
     let _ = std::ptr::null::<u8>();
     TICKETS.fetch_add(1, Ordering::Relaxed)
+}
+
+pub fn counted<Count: From<u32>>() -> Count {
+    static SEEN: &AtomicU32 = &TICKETS;
+    Count::from(SEEN.load(Ordering::Relaxed) + TICKETS.load(Ordering::Relaxed))
 }

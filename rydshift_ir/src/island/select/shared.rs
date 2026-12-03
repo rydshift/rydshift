@@ -80,10 +80,14 @@ pub(super) fn shared_state(
         for by in named {
             let reason = match by {
                 Owner::Module(_) => None,
+                // An item that cannot be an island function is said so of once, by its own
+                // name, however many statics it names: a macro's call site is a static of its
+                // own, inside the function that calls it.
                 Owner::Item(item) => match refused.get(&root_of(*item)) {
+                    Some(_) if explained.contains(&root_of(*item)) => continue,
                     Some(reason) => {
                         explained.insert(root_of(*item));
-                        Some((*item, reason))
+                        Some((root_of(*item), reason))
                     }
                     None => continue,
                 },
