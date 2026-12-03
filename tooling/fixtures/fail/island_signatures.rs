@@ -163,6 +163,19 @@ pub trait Measured {
     }
 }
 
+// What a trait's method takes or gives is a need of the method, said once, and the trait it is
+// declared in is not resolved again for it.
+pub trait Searched {
+    /// # Safety
+    /// The two pointers bound one allocation.
+    unsafe fn find(&self, start: *const u8, end: *const u8) -> Option<usize>;
+    //~^ ERROR rydshift: raw pointers need an island, and `find` cannot be one: it is a method its trait provides
+    fn erased(&self) -> Option<*const ()> {
+        //~^ ERROR rydshift: raw pointers need an island, and `erased` cannot be one: it is a method its trait provides
+        None
+    }
+}
+
 pub struct View<'text> {
     pub text: &'text str,
 }

@@ -56,6 +56,9 @@ pub(super) fn resolve_trait(resolver: &Resolver<'_>, def_id: LocalDefId) -> Opti
         // Its types name its own parameters as well as the trait's.
         let _member = resolver.enter(associated.def_id);
         match tcx.def_kind(local) {
+            // A method set aside is the island's: either nothing translated reaches it, or its
+            // rejection keeps the trait from being translated.
+            DefKind::AssocFn if resolver.is_set_aside(associated.def_id) => {}
             DefKind::AssocFn => {
                 let signature = tcx.instantiate_bound_regions_with_erased(
                     tcx.fn_sig(local)
