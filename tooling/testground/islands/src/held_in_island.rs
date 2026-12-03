@@ -207,6 +207,10 @@ impl Bits {
     }
 }
 
+#[expect(
+    clippy::clone_on_copy,
+    reason = "a clone of a value the island copies is a copy of its own, which the fixture compares"
+)]
 fn handles() {
     let mut first = Cell::new("first", 10);
     first.set(32);
