@@ -1,8 +1,10 @@
 //! The codec of a struct or an enum of the crate's, written out in place as a static function of
 //! the type, `_islandCodec()`: its local `encode` writes a value's fields over their codecs and
-//! its local `decode` reads them back.
+//! its local `decode` reads them back. A linked crate's type, or one generic over types, has its
+//! codec written out where it crosses, at its arguments.
 
 use rydshift_ir::adt::{Adt, AdtKind, Fields, Representation, Variant};
+use rydshift_ir::call::ConstArgument;
 use rydshift_ir::island::home::IslandHome;
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
@@ -25,6 +27,93 @@ const DECODE: &str = "decode";
 const VALUE: &str = "value";
 const WRITER: &str = "writer";
 const READER: &str = "reader";
+
+/// The arguments a record's fields are read at: none for a type of the crate's own.
+#[derive(Clone, Copy)]
+struct Arguments<'r> {
+    types: &'r [Type],
+    constants: &'r [ConstArgument],
+}
+
+/// The local `encode` and `decode` of a codec written where it crosses, numbered by how many
+/// codecs are being written around it, so one of a type that holds itself names its own.
+fn numbered(depth: usize) -> (String, String) {
+    (format!("{ENCODE}{depth}"), format!("{DECODE}{depth}"))
+}
+
+/// The codec the local `encode` and `decode` make.
+fn codec_value(encode: &str, decode: &str) -> Expression {
+    Runtime::IslandCodec.value().call_with(vec![
+        Argument {
+            label: Some(ENCODE.to_owned()),
+            value: Expression::name(encode),
+        },
+        Argument {
+            label: Some(DECODE.to_owned()),
+            value: Expression::name(decode),
+        },
+    ])
+}
+
+/// The local `encode` of a value of `ty`, and `decode`, under the names given.
+fn codec_functions(
+    ty: &SwiftType,
+    (encode_name, encode): (&str, Vec<Statement>),
+    (decode_name, decode): (&str, Vec<Statement>),
+) -> Vec<Statement> {
+    let local = |name: &str, params: Vec<Param>, output: SwiftType, body: Vec<Statement>| {
+        Statement::Local(SwiftFunction {
+            name: name.to_owned(),
+            is_static: false,
+            generics: Vec::new(),
+            params,
+            throws: Some(panics()),
+            output,
+            requirements: Vec::new(),
+            body: Some(body),
+        })
+    };
+    vec![
+        local(
+            encode_name,
+            vec![
+                Param {
+                    escaping: true,
+                    label: None,
+                    name: VALUE.to_owned(),
+                    ty: ty.clone(),
+                    inout: false,
+                },
+                Param {
+                    escaping: true,
+                    label: None,
+                    name: WRITER.to_owned(),
+                    ty: Runtime::IslandWriter.ty(Vec::new()),
+                    inout: true,
+                },
+            ],
+            SwiftType::unit(),
+            encode,
+        ),
+        local(
+            decode_name,
+            vec![Param {
+                escaping: true,
+                label: None,
+                name: READER.to_owned(),
+                ty: Runtime::IslandReader.ty(Vec::new()),
+                inout: true,
+            }],
+            ty.clone(),
+            decode,
+        ),
+    ]
+}
+
+/// The type of a field declared `declared` of a value of `adt` at `arguments`.
+fn field_type(adt: &Adt, arguments: Arguments<'_>, declared: &Type) -> Type {
+    adt.field_type(declared, arguments.types, arguments.constants)
+}
 
 /// The name of the local each field of a value read is bound to, in order.
 fn field_local(index: usize) -> String {
@@ -61,83 +150,14 @@ impl SwiftCodegen<'_> {
             &Type::Adt(adt.symbol, Vec::new(), Box::default()),
             Some(span),
         )?;
-        let (encode, decode) = match &adt.representation {
-            Representation::Opaque(_) => {
-                let handle = codecs(Codec::Handle);
-                (
-                    vec![encoded(
-                        handle.clone(),
-                        Expression::name(VALUE).member(HANDLE),
-                        WRITER,
-                    )],
-                    vec![Statement::Return(Some(
-                        Expression::TypeName(ty.clone()).call_with(vec![Argument {
-                            label: Some(HANDLE.to_owned()),
-                            value: decoded(handle, READER),
-                        }]),
-                    ))],
-                )
-            }
-            Representation::Fields(fields) => self.fields_codec(adt, fields, &ty, span)?,
+        let own = Arguments {
+            types: &[],
+            constants: &[],
         };
+        let (encode, decode) = self.record_parts(adt, own, &ty, span)?;
         let codec_type = Runtime::IslandCodec.ty(vec![ty.clone()]);
-        let local = |name: &str, params: Vec<Param>, output: SwiftType, body: Vec<Statement>| {
-            Statement::Local(SwiftFunction {
-                name: name.to_owned(),
-                is_static: false,
-                generics: Vec::new(),
-                params,
-                throws: Some(panics()),
-                output,
-                requirements: Vec::new(),
-                body: Some(body),
-            })
-        };
-        let body = vec![
-            local(
-                ENCODE,
-                vec![
-                    Param {
-                        escaping: true,
-                        label: None,
-                        name: VALUE.to_owned(),
-                        ty: ty.clone(),
-                        inout: false,
-                    },
-                    Param {
-                        escaping: true,
-                        label: None,
-                        name: WRITER.to_owned(),
-                        ty: Runtime::IslandWriter.ty(Vec::new()),
-                        inout: true,
-                    },
-                ],
-                SwiftType::unit(),
-                encode,
-            ),
-            local(
-                DECODE,
-                vec![Param {
-                    escaping: true,
-                    label: None,
-                    name: READER.to_owned(),
-                    ty: Runtime::IslandReader.ty(Vec::new()),
-                    inout: true,
-                }],
-                ty,
-                decode,
-            ),
-            Statement::Return(Some(Runtime::IslandCodec.value().call_with(vec![
-                Argument {
-                    label: Some(ENCODE.to_owned()),
-                    value: Expression::name(ENCODE),
-                },
-                Argument {
-                    label: Some(DECODE.to_owned()),
-                    value: Expression::name(DECODE),
-                },
-            ]))),
-        ];
+        let mut body = codec_functions(&ty, (ENCODE, encode), (DECODE, decode));
+        body.push(Statement::Return(Some(codec_value(ENCODE, DECODE))));
         Some(Some(Declaration::Function(SwiftFunction {
             name: CODEC.to_owned(),
             is_static: true,
@@ -150,12 +170,92 @@ impl SwiftCodegen<'_> {
         })))
     }
 
+    /// The codec of a value of `ty`, a struct or an enum of a linked crate's or one generic over
+    /// types, written out where it crosses: a closure called at once, which declares the local
+    /// `encode` and `decode` and gives the codec they make.
+    pub(super) fn crossing_record_codec(&self, ty: &Type, span: SpanId) -> Option<Expression> {
+        let Type::Adt(symbol, types, constants) = ty else {
+            return self.uncrossed(span, "a record codec requested for another type");
+        };
+        let Some(adt) = self.context.index.adt(*symbol) else {
+            return self.uncrossed(span, "a type no crate of the program declares");
+        };
+        let written = self
+            .writing_records
+            .borrow()
+            .iter()
+            .position(|writing| writing == ty);
+        if let Some(depth) = written {
+            let (encode, decode) = numbered(depth);
+            return Some(codec_value(&encode, &decode));
+        }
+        let depth = {
+            let mut writing = self.writing_records.borrow_mut();
+            let depth = writing.len();
+            writing.push(ty.clone());
+            depth
+        };
+        let arguments = Arguments { types, constants };
+        let written = self.swift_type(ty, Some(span)).and_then(|swift| {
+            let parts = self.record_parts(adt, arguments, &swift, span)?;
+            Some((swift, parts))
+        });
+        self.writing_records.borrow_mut().pop();
+        let (swift, (encode, decode)) = written?;
+        let (encode_name, decode_name) = numbered(depth);
+        let mut body = codec_functions(&swift, (&encode_name, encode), (&decode_name, decode));
+        body.push(Statement::Return(Some(codec_value(
+            &encode_name,
+            &decode_name,
+        ))));
+        Some(
+            Expression::Closure {
+                params: Vec::new(),
+                throws: None,
+                output: Runtime::IslandCodec.ty(vec![swift]),
+                body,
+            }
+            .call(Vec::new()),
+        )
+    }
+
+    /// What writes a value of `adt` at `arguments`, `ty`, and what reads one: its handle for a
+    /// value that stays in the island, and otherwise its fields.
+    fn record_parts(
+        &self,
+        adt: &Adt,
+        arguments: Arguments<'_>,
+        ty: &SwiftType,
+        span: SpanId,
+    ) -> Option<(Vec<Statement>, Vec<Statement>)> {
+        match &adt.representation {
+            Representation::Opaque(_) => {
+                let handle = codecs(Codec::Handle);
+                Some((
+                    vec![encoded(
+                        handle.clone(),
+                        Expression::name(VALUE).member(HANDLE),
+                        WRITER,
+                    )],
+                    vec![Statement::Return(Some(
+                        Expression::TypeName(ty.clone()).call_with(vec![Argument {
+                            label: Some(HANDLE.to_owned()),
+                            value: decoded(handle, READER),
+                        }]),
+                    ))],
+                ))
+            }
+            Representation::Fields(fields) => self.fields_codec(adt, arguments, fields, ty, span),
+        }
+    }
+
     /// What writes a value of a struct or an enum, `ty`, and what reads one. A struct is its
     /// fields in the order they are declared; an enum the number of its variant, then the
     /// variant's fields.
     fn fields_codec(
         &self,
         adt: &Adt,
+        arguments: Arguments<'_>,
         fields: &Fields,
         ty: &SwiftType,
         span: SpanId,
@@ -168,19 +268,19 @@ impl SwiftCodegen<'_> {
                 let mut encode = Vec::new();
                 for (index, field) in variant.fields.iter().enumerate() {
                     encode.push(encoded(
-                        self.island_codec(&field.ty, span)?,
+                        self.island_codec(&field_type(adt, arguments, &field.ty), span)?,
                         Expression::name(VALUE).member(&field_name(field, index)),
                         WRITER,
                     ));
                 }
-                let (mut decode, arguments) = self.read_fields(variant, span)?;
+                let (mut decode, made) = self.read_fields(adt, arguments, variant, span)?;
                 decode.push(Statement::Return(Some(
-                    Expression::TypeName(ty.clone()).call_with(arguments),
+                    Expression::TypeName(ty.clone()).call_with(made),
                 )));
                 Some((encode, decode))
             }
             (AdtKind::Struct, _) => self.uncrossed(span, "a struct of other than one shape"),
-            (AdtKind::Enum, variants) => self.enum_codec(variants, ty, span),
+            (AdtKind::Enum, variants) => self.enum_codec(adt, arguments, variants, ty, span),
         }
     }
 
@@ -188,6 +288,8 @@ impl SwiftCodegen<'_> {
     /// the one read.
     fn enum_codec(
         &self,
+        adt: &Adt,
+        arguments: Arguments<'_>,
         variants: &[Variant],
         ty: &SwiftType,
         span: SpanId,
@@ -219,7 +321,7 @@ impl SwiftCodegen<'_> {
             )];
             for (position, field) in variant.fields.iter().enumerate() {
                 then.push(encoded(
-                    self.island_codec(&field.ty, span)?,
+                    self.island_codec(&field_type(adt, arguments, &field.ty), span)?,
                     Expression::Name(field_local(position)),
                     WRITER,
                 ));
@@ -233,12 +335,12 @@ impl SwiftCodegen<'_> {
                 value: Expression::name(VALUE),
                 then,
             });
-            let (mut then, arguments) = self.read_fields(variant, span)?;
+            let (mut then, made) = self.read_fields(adt, arguments, variant, span)?;
             let case = Expression::TypeName(ty.clone()).member(&variant.name);
-            then.push(Statement::Return(Some(if arguments.is_empty() {
+            then.push(Statement::Return(Some(if made.is_empty() {
                 case
             } else {
-                case.call_with(arguments)
+                case.call_with(made)
             })));
             decode.push(Statement::If {
                 condition: Expression::Binary {
@@ -270,22 +372,27 @@ impl SwiftCodegen<'_> {
     /// locals as the arguments of what makes the variant, each labelled as its field is declared.
     fn read_fields(
         &self,
+        adt: &Adt,
+        arguments: Arguments<'_>,
         variant: &Variant,
         span: SpanId,
     ) -> Option<(Vec<Statement>, Vec<Argument>)> {
         let mut read = Vec::new();
-        let mut arguments = Vec::new();
+        let mut made = Vec::new();
         for (position, field) in variant.fields.iter().enumerate() {
             read.push(Statement::Let {
                 name: field_local(position),
                 ty: None,
-                value: Some(decoded(self.island_codec(&field.ty, span)?, READER)),
+                value: Some(decoded(
+                    self.island_codec(&field_type(adt, arguments, &field.ty), span)?,
+                    READER,
+                )),
             });
-            arguments.push(Argument {
+            made.push(Argument {
                 label: field.name.clone(),
                 value: Expression::Name(field_local(position)),
             });
         }
-        Some((read, arguments))
+        Some((read, made))
     }
 }

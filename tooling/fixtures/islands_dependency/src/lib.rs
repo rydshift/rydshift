@@ -54,6 +54,22 @@ pub fn stamped(label: &'static str) -> usize {
     label.len()
 }
 
+/// Plain data generic over what it holds, which no island function of this crate names: a
+/// crate that hands one to its own island writes its codec.
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub struct Wrapped<T>(pub T);
+
+/// A reading that requires what it holds to be copied, which its codec requires too.
+#[derive(Debug, Clone, PartialEq)]
+pub enum Reading<T>
+where
+    T: Copy,
+{
+    Missing,
+    Exact(T),
+    Between { low: T, high: T },
+}
+
 impl Parcel {
     /// Describes the parcel in any unit, in the island of the crate that names it.
     pub fn weighed<U: std::fmt::Display>(&self, unit: U) -> String {

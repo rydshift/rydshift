@@ -60,7 +60,11 @@ does every value of a function that has any other. Otherwise everything crosses 
 those, 128-bit integers, `String`, `Vec`, arrays, tuples to eight fields, `Option`, `Result`, `Box`,
 `BTreeMap` and `BTreeSet`, `OsString` and `PathBuf`, and a struct or an enum of the crate that is not generic, has no
 destructor and is made of the same, holding itself behind a box or in a collection among them:
-its codec reaches its own only as a value is written or read. An ordered collection is written in order and built again on
+its codec reaches its own only as a value is written or read. A linked crate's struct or enum
+crosses the same way, generic or not, where this crate can build it: it is public, with every
+field public and nothing `#[non_exhaustive]` (`Why::Sealed`). Its island half is written into
+the crate's root, generic over what the type is and requiring what its declaration requires, and
+the back ends write theirs where it crosses, at its arguments. An ordered collection is written in order and built again on
 the other side from its keys in that order, so its keys must be ones the standard library
 compares, with no code of the program a comparison could run (`Why::ComparedKey`); the island
 refuses keys that are out of order. A parameter may borrow: `&T`, `&str`, `&[T]`, `&OsStr`, `&Path`, and those under options

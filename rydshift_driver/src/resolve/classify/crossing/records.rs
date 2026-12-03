@@ -1,25 +1,44 @@
-//! The structs and enums of the crate whose values cross field by field, and which a handle
-//! could hold where they do not.
+//! The structs and enums whose values cross field by field: the crate's, which a handle could
+//! hold where they do not, and a linked crate's whose fields the crate can name.
 
 use rustc_hir::def::{CtorKind, DefKind};
-use rustc_middle::ty::{AdtDef, Ty, VariantDef};
-use rydshift_ir::island::classification::{Fields, Record, RecordShape, Why};
+use rustc_hir::def_id::CRATE_DEF_ID;
+use rustc_hir::def_id::DefId;
+use rustc_middle::ty::print::{PrintTraitRefExt, with_crate_prefix, with_no_trimmed_paths};
+use rustc_middle::ty::{
+    AdtDef, Clause, ClauseKind, GenericArgsRef, GenericParamDefKind, Ty, TyCtxt, TyKind, VariantDef,
+};
+use rydshift_ir::island::classification::{
+    Fields, Place, Record, RecordParameter, RecordShape, Why,
+};
 use rydshift_ir::symbol::SymbolId;
 
 use super::super::home::place;
 use super::{Crosser, Refused, Walked, is_generic};
 
+/// How the codec of a struct or an enum names it from where it is written, what it is generic
+/// over and requires of that, and where it is written.
+struct Named {
+    name: String,
+    parameters: Vec<RecordParameter>,
+    bounds: Vec<String>,
+    place: Place,
+}
+
+/// The crates of the standard library, whose types cross only as the codec knows them.
+const STANDARD_CRATES: [&str; 3] = ["core", "alloc", "std"];
+
 impl<'tcx> Crosser<'_, 'tcx> {
     /// The fields of a variant as a pattern names them, each checked to cross.
-    fn fields(&mut self, variant: &VariantDef, walked: &mut Walked) -> Result<Fields, Refused> {
+    fn fields(
+        &mut self,
+        variant: &VariantDef,
+        arguments: GenericArgsRef<'tcx>,
+        walked: &mut Walked,
+    ) -> Result<Fields, Refused> {
         let tcx = self.tcx();
         for field in &variant.fields {
-            self.value(
-                tcx.type_of(field.did)
-                    .instantiate_identity()
-                    .skip_normalization(),
-                walked,
-            )?;
+            self.value(field.ty(tcx, arguments).skip_normalization(), walked)?;
         }
         Ok(match variant.ctor_kind() {
             Some(CtorKind::Const) => Fields::Unit,
@@ -44,16 +63,17 @@ impl<'tcx> Crosser<'_, 'tcx> {
             .flatten()
     }
 
-    /// A struct or an enum of the crate, as a value that crosses field by field. Where it does
-    /// not, its values could cross by their handles were they kept in the island.
+    /// A struct or an enum, as a value that crosses field by field. Where one of the crate's
+    /// does not, its values could cross by their handles were they kept in the island.
     pub(super) fn record(
         &mut self,
         ty: Ty<'tcx>,
         adt: AdtDef<'tcx>,
+        arguments: GenericArgsRef<'tcx>,
         walked: &mut Walked,
     ) -> Result<(), Refused> {
         let seed = self.holdable(adt);
-        self.record_fields(ty, adt, walked)
+        self.record_fields(ty, adt, arguments, walked)
             .map_err(|refused| refused.seeding(seed))
     }
 
@@ -61,17 +81,16 @@ impl<'tcx> Crosser<'_, 'tcx> {
         &mut self,
         ty: Ty<'tcx>,
         adt: AdtDef<'tcx>,
+        arguments: GenericArgsRef<'tcx>,
         walked: &mut Walked,
     ) -> Result<(), Refused> {
         let tcx = self.tcx();
         let refused = |why| Refused::of(ty, Some(why));
-        let Some(local) = adt.did().as_local() else {
-            return Err(Refused::of(ty, None));
-        };
         if adt.is_union() {
             return Err(Refused::of(ty, None));
         }
-        if is_generic(tcx, local) {
+        let local = adt.did().as_local();
+        if local.is_some_and(|local| is_generic(tcx, local)) {
             return Err(refused(Why::Generic));
         }
         if adt.destructor(tcx).is_some() {
@@ -83,36 +102,166 @@ impl<'tcx> Crosser<'_, 'tcx> {
         walked.records.insert(symbol);
         // A type holds itself only behind a box or in a collection, so each value of it is
         // finite and its codec reaches its own type only as a value is written or read. Whether
-        // it crosses is decided where its walk began.
-        if self.records.contains_key(&symbol) || self.walking.contains(&adt.did()) {
+        // it crosses is decided where its walk began. A linked type generic over types is
+        // checked at each of its instantiations.
+        let instantiated = arguments.types().next().is_some();
+        if (self.records.contains_key(&symbol) && !instantiated)
+            || self.walking.contains(&adt.did())
+        {
             return Ok(());
         }
-        let module = tcx.local_parent(local);
-        if tcx.def_kind(module) != DefKind::Mod {
-            return Err(refused(Why::Local));
-        }
-        let place = place(tcx, module, self.shared)
-            .map_err(|reason| refused(Why::Unplaced(Box::new(reason))))?;
+        let named = match local {
+            Some(local) => {
+                let module = tcx.local_parent(local);
+                if tcx.def_kind(module) != DefKind::Mod {
+                    return Err(refused(Why::Local));
+                }
+                let place = place(tcx, module, self.shared)
+                    .map_err(|reason| refused(Why::Unplaced(Box::new(reason))))?;
+                Named {
+                    name: format!("super::{}", tcx.item_ident(local)),
+                    parameters: Vec::new(),
+                    bounds: Vec::new(),
+                    place,
+                }
+            }
+            None => self.linked_record(ty, adt)?,
+        };
         self.walking.push(adt.did());
         let shape = if adt.is_enum() {
             adt.variants()
                 .iter()
-                .map(|variant| Ok((variant.name.to_string(), self.fields(variant, walked)?)))
+                .map(|variant| {
+                    Ok((
+                        variant.name.to_string(),
+                        self.fields(variant, arguments, walked)?,
+                    ))
+                })
                 .collect::<Result<Vec<(String, Fields)>, Refused>>()
                 .map(RecordShape::Enum)
         } else {
-            self.fields(adt.non_enum_variant(), walked)
+            self.fields(adt.non_enum_variant(), arguments, walked)
                 .map(RecordShape::Struct)
         };
         self.walking.pop();
         self.records.insert(
             symbol,
             Record {
-                name: tcx.item_ident(local).to_string(),
-                place,
+                name: named.name,
+                parameters: named.parameters,
+                bounds: named.bounds,
+                place: named.place,
                 shape: shape?,
             },
         );
         Ok(())
     }
+
+    /// How the codec of `adt`, a linked crate's type, names it from the crate's root, what it
+    /// is generic over and where it is written: the root, whose codec's traits are the crate's
+    /// own. The crate builds a value of it only where it names every field.
+    fn linked_record(&self, ty: Ty<'tcx>, adt: AdtDef<'tcx>) -> Result<Named, Refused> {
+        let tcx = self.tcx();
+        let did = adt.did();
+        if STANDARD_CRATES.contains(&tcx.crate_name(did.krate).as_str()) {
+            return Err(Refused::of(ty, None));
+        }
+        let sealed = !tcx.visibility(did).is_public()
+            || adt.is_variant_list_non_exhaustive()
+            || adt.variants().iter().any(|variant| {
+                variant.is_field_list_non_exhaustive()
+                    || variant.fields.iter().any(|field| !field.vis.is_public())
+            });
+        if sealed {
+            return Err(Refused::of(ty, Some(Why::Sealed)));
+        }
+        let bounds = tcx.param_env(did).caller_bounds();
+        let sized = tcx.lang_items().sized_trait();
+        // Whether the declaration requires the type parameter numbered `index` to be sized,
+        // which it does unless it relaxes that.
+        let sized_bound = |index: u32| {
+            bounds.clone().any(|clause| {
+                clause.as_trait_clause().is_some_and(|bound| {
+                    Some(bound.def_id()) == sized
+                        && matches!(
+                            bound.self_ty().skip_binder().kind(),
+                            TyKind::Param(param) if param.index == index
+                        )
+                })
+            })
+        };
+        let mut parameters = Vec::new();
+        for parameter in &tcx.generics_of(did).own_params {
+            let name = parameter.name.to_string();
+            parameters.push(match parameter.kind {
+                GenericParamDefKind::Type { .. } => RecordParameter::Type {
+                    name,
+                    sized: sized_bound(parameter.index),
+                },
+                GenericParamDefKind::Const { .. } => RecordParameter::Const {
+                    name,
+                    ty: with_no_trimmed_paths!(with_crate_prefix!(
+                        tcx.type_of(parameter.def_id)
+                            .instantiate_identity()
+                            .skip_normalization()
+                            .to_string()
+                    )),
+                },
+                GenericParamDefKind::Lifetime => return Err(Refused::of(ty, None)),
+            });
+        }
+        let required = bounds
+            .filter_map(|clause| required(tcx, clause, sized))
+            .collect();
+        let name = with_no_trimmed_paths!(with_crate_prefix!(tcx.def_path_str(did)));
+        let place = place(tcx, CRATE_DEF_ID, self.shared)
+            .map_err(|reason| Refused::of(ty, Some(Why::Unplaced(Box::new(reason)))))?;
+        Ok(Named {
+            name: format!("::{name}"),
+            parameters,
+            bounds: required,
+            place,
+        })
+    }
+}
+
+/// What `clause` of a linked type's declaration requires, as a predicate of a `where` clause:
+/// a trait a parameter implements, with an associated type it fixes, or what it outlives. That
+/// it is sized goes with the parameter, and what only follows from the others is left to them.
+fn required<'tcx>(tcx: TyCtxt<'tcx>, clause: Clause<'tcx>, sized: Option<DefId>) -> Option<String> {
+    with_no_trimmed_paths!(with_crate_prefix!(match clause.kind().skip_binder() {
+        ClauseKind::Trait(bound) if Some(bound.def_id()) != sized => Some(format!(
+            "{}: {}",
+            bound.self_ty(),
+            bound.trait_ref.print_only_trait_path()
+        )),
+        ClauseKind::Projection(fixed) => {
+            let trait_ref = fixed.projection_term.trait_ref(tcx);
+            let mut arguments: Vec<String> = trait_ref
+                .args
+                .iter()
+                .skip(1)
+                .map(|argument| argument.to_string())
+                .collect();
+            arguments.push(format!(
+                "{} = {}",
+                tcx.item_name(fixed.def_id()),
+                fixed.term
+            ));
+            Some(format!(
+                "{}: {}<{}>",
+                trait_ref.self_ty(),
+                tcx.def_path_str(trait_ref.def_id),
+                arguments.join(", ")
+            ))
+        }
+        ClauseKind::TypeOutlives(outlives) => Some(format!("{}: {}", outlives.0, outlives.1)),
+        ClauseKind::Trait(_)
+        | ClauseKind::RegionOutlives(_)
+        | ClauseKind::ConstArgHasType(..)
+        | ClauseKind::WellFormed(_)
+        | ClauseKind::ConstEvaluatable(_)
+        | ClauseKind::HostEffect(_)
+        | ClauseKind::UnstableFeature(_) => None,
+    }))
 }

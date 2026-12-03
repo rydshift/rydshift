@@ -286,14 +286,32 @@ pub struct Home {
 }
 
 /// A struct or an enum of plain data whose values cross as bytes: its own half of the codec
-/// is written into the module that declares it.
+/// is written into the module that declares it, or for a linked type into the crate's root,
+/// where the codec's traits are the crate's own.
 #[derive(Clone, PartialEq, Eq, Debug)]
 pub struct Record {
-    /// The type as its module names it.
+    /// The type as the module of the exports beside it names it, without its parameters:
+    /// `super::Row` for a type of the crate, the path of a linked type from the root.
     pub name: String,
-    /// The end of the module the type is declared in.
+    /// What a linked type is generic over, in order, each a parameter of its codec's impls.
+    pub parameters: Vec<RecordParameter>,
+    /// What the linked type's declaration requires of its parameters, each a predicate of a
+    /// `where` clause, which its codec's impls require too.
+    pub bounds: Vec<String>,
+    /// The end of the module the codec is written into.
     pub place: Place,
     pub shape: RecordShape,
+}
+
+/// A parameter of a linked type a record's codec is generic over, by the name its declaration
+/// gives it, which its bounds name it by.
+#[derive(Clone, PartialEq, Eq, Debug)]
+pub enum RecordParameter {
+    /// A type, which crosses by the codec's traits; `sized` where the declaration does not
+    /// relax that.
+    Type { name: String, sized: bool },
+    /// A constant, of the type named.
+    Const { name: String, ty: String },
 }
 
 #[derive(Clone, PartialEq, Eq, Debug)]
@@ -480,6 +498,9 @@ pub enum Why {
     /// A value of it stays in an island, and may borrow what the export holds for the call
     /// alone.
     BorrowsLent,
+    /// It is a linked crate's type whose fields the crate cannot all name, or cannot build a
+    /// value of from them.
+    Sealed,
     /// It is the key of an ordered collection, and is compared by code of the program, which
     /// rebuilding the collection on the other side would call where the program does not.
     ComparedKey,
@@ -502,6 +523,9 @@ impl fmt::Display for Why {
             Why::BorrowsLent => formatter.write_str(
                 "stays in the island, and may borrow a parameter the island holds for the call alone",
             ),
+            Why::Sealed => {
+                formatter.write_str("is a type of another crate that this crate cannot build")
+            }
             Why::ComparedKey => formatter.write_str(
                 "is compared by code of the program, which rebuilding the collection on the other side would call again",
             ),

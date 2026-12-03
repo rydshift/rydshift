@@ -256,7 +256,9 @@ impl<'r, 'tcx> Crosser<'r, 'tcx> {
                 }
                 self.value(*element, walked)
             }
-            TyKind::Adt(adt, _) if adt.did().is_local() => self.record(ty, *adt, walked),
+            TyKind::Adt(adt, arguments) if adt.did().is_local() => {
+                self.record(ty, *adt, arguments, walked)
+            }
             TyKind::Adt(adt, arguments) => {
                 // How many of the type's arguments are values it holds. A box and a vector
                 // also name what makes room for them, which must be the one the codec's own
@@ -272,7 +274,9 @@ impl<'r, 'tcx> Crosser<'r, 'tcx> {
                     Some(StdType::Result) => (2, false),
                     Some(StdType::Vec | StdType::Box | StdType::BTreeSet) => (1, true),
                     Some(StdType::BTreeMap) => (2, true),
-                    _ => return Err(Refused::of(ty, None)),
+                    // A linked crate's own type crosses field by field.
+                    None => return self.record(ty, *adt, arguments, walked),
+                    Some(_) => return Err(Refused::of(ty, None)),
                 };
                 // An ordered collection is rebuilt on the other side by comparing its keys.
                 if matches!(standard, Some(StdType::BTreeMap | StdType::BTreeSet))

@@ -12,6 +12,7 @@ pub mod island_handles;
 pub mod island_helpers;
 pub mod island_impl_handles;
 pub mod island_layouts;
+pub mod island_linked_records;
 pub mod island_methods;
 pub mod island_modules;
 pub mod island_mutable_borrows;

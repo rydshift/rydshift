@@ -272,12 +272,16 @@ fn a_struct_that_crosses_has_its_codec_written_beside_it_once() {
     let mut crate_facts = nested();
     crate_facts.session = analysed();
     let row = Record {
-        name: "Row".to_owned(),
+        name: "super::Row".to_owned(),
+        parameters: Vec::new(),
+        bounds: Vec::new(),
         place: place("rows.rs", Position::End),
         shape: RecordShape::Struct(Fields::Tuple(1)),
     };
     let unused = Record {
-        name: "Unused".to_owned(),
+        name: "super::Unused".to_owned(),
+        parameters: Vec::new(),
+        bounds: Vec::new(),
         place: place("rows.rs", Position::End),
         shape: RecordShape::Struct(Fields::Unit),
     };

@@ -149,12 +149,18 @@ impl SwiftCodegen<'_> {
                 [_] => applied(Codec::Tuple1, fields),
                 _ => applied(Codec::Tuple, fields),
             },
-            // A dependency emits the public codec beside its own type, just as this crate does.
-            Type::Adt(_, arguments, _) if arguments.is_empty() => Some(
-                Expression::TypeName(self.swift_type(ty, Some(span))?)
-                    .member(CODEC)
-                    .call(Vec::new()),
-            ),
+            // The crate's own type has its codec beside it; a linked crate's, or one generic
+            // over types, is written where it crosses.
+            Type::Adt(symbol, arguments, _)
+                if arguments.is_empty() && symbol.krate == self.context.krate.key =>
+            {
+                Some(
+                    Expression::TypeName(self.swift_type(ty, Some(span))?)
+                        .member(CODEC)
+                        .call(Vec::new()),
+                )
+            }
+            Type::Adt(..) => self.crossing_record_codec(ty, span),
             Type::Never
             | Type::Bool
             | Type::Char
@@ -169,7 +175,6 @@ impl SwiftCodegen<'_> {
             }
             | Type::Function { .. }
             | Type::TraitObject(_)
-            | Type::Adt(..)
             | Type::Std(_, _)
             | Type::Host(_) => self.uncrossed(span, "a value of a type with no bytes to cross as"),
         }
