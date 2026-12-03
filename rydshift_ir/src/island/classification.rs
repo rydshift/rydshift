@@ -461,8 +461,6 @@ pub enum Why {
     /// Dropping one is something the program can see, and a value that crosses is a copy.
     Destructor,
     Generic,
-    /// It holds a value of its own type.
-    Recursive,
     /// It is declared in a function, where nothing outside can name it.
     Local,
     /// Its half of the codec has nowhere to be written.
@@ -492,7 +490,6 @@ impl fmt::Display for Why {
         match self {
             Why::Destructor => formatter.write_str("has a destructor"),
             Why::Generic => formatter.write_str("is generic"),
-            Why::Recursive => formatter.write_str("holds itself"),
             Why::Local => formatter.write_str("is declared in a function"),
             Why::Unplaced(reason) => write!(formatter, "has nowhere for its codec: {reason}"),
             Why::LongTuple => formatter.write_str("has more than eight fields"),

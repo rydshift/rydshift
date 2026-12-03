@@ -24,6 +24,8 @@ pub enum IslandMember {
     Finish,
     /// Names the type of a codec written out in place.
     Of,
+    /// The codec of a type that holds itself, handed the codec it makes.
+    Recursive,
     Text,
     String,
     RustString,
@@ -218,6 +220,7 @@ impl IslandMember {
             Self::SendChanging => "sendChanging",
             Self::Finish => "finish",
             Self::Of => "of",
+            Self::Recursive => "recursive",
             Self::Text => "text",
             Self::String => "string",
             Self::RustString => "rustString",

@@ -2,8 +2,8 @@
 //! expression: a member of the runtime's `Island` namespace for a value it knows, and for a
 //! tuple, a struct or an enum the codec written out in place over the codecs of its parts.
 
-use oxc_ast::ast::{BinaryOperator, Expression as JsExpression, Statement};
-use rydshift_ir::adt::{Adt, AdtKind, Opaque, Representation, Variant};
+use oxc_ast::ast::{Expression as JsExpression, Statement};
+use rydshift_ir::adt::Adt;
 use rydshift_ir::call::{ConstArgument, Proof};
 use rydshift_ir::island::home::Scalar;
 use rydshift_ir::symbol::SpanId;
@@ -13,7 +13,8 @@ use super::super::TsCodegen;
 use super::super::js::Param as JsParam;
 use super::super::runtime::RuntimeValue;
 use super::super::runtime::island::{CodecMethod, IslandMember, codec};
-use crate::runtime::javascript::AdtField;
+
+pub(crate) mod records;
 
 /// Where a value crosses: to the program's island, whose Rust half of each codec is fixed, or in
 /// a worker's message, read back by the program itself with the records `Message` holds for
@@ -272,191 +273,5 @@ impl<'a> TsCodegen<'_, 'a> {
                 )
             },
         )
-    }
-
-    /// The statements that write the fields of a variant of `adt`, read off `value`.
-    fn write_fields(
-        &self,
-        record: WireRecord<'_>,
-        index: usize,
-        variant: &Variant,
-        writer: &str,
-        value: &str,
-        span: SpanId,
-    ) -> Vec<Statement<'a>> {
-        variant
-            .fields
-            .iter()
-            .enumerate()
-            .map(|(field_index, field)| {
-                let key = self.field_key(record.adt.symbol, index, field_index, span);
-                let part = self.js.member(self.js.ident(value), &key);
-                self.write_part(
-                    &record
-                        .adt
-                        .field_type(&field.ty, record.arguments, record.constants),
-                    record.crossing,
-                    writer,
-                    part,
-                    span,
-                )
-            })
-            .collect()
-    }
-
-    /// The object that is a value of a variant of `adt`, each field read in order. An enum's
-    /// carries the name of the variant.
-    fn read_fields(
-        &self,
-        record: WireRecord<'_>,
-        index: usize,
-        variant: &Variant,
-        reader: &str,
-        span: SpanId,
-    ) -> JsExpression<'a> {
-        let is_enum = record
-            .adt
-            .fields()
-            .is_some_and(|fields| fields.kind == AdtKind::Enum);
-        let tag = is_enum.then(|| {
-            (
-                AdtField::Tag.as_str().to_owned(),
-                self.js.string(&variant.name),
-            )
-        });
-        let fields = variant
-            .fields
-            .iter()
-            .enumerate()
-            .map(|(field_index, field)| {
-                (
-                    self.field_key(record.adt.symbol, index, field_index, span),
-                    self.read_part(
-                        &record
-                            .adt
-                            .field_type(&field.ty, record.arguments, record.constants),
-                        record.crossing,
-                        reader,
-                        span,
-                    ),
-                )
-            });
-        self.js.object(tag.into_iter().chain(fields))
-    }
-
-    /// A struct is its fields in the order they are declared. An enum is the number of its
-    /// variant and then the variant's fields; one whose variants have no fields is the name
-    /// of its variant in the program, and only the number crosses. A value that stays in the
-    /// island is the handle it is held by.
-    fn record_wire(
-        &self,
-        ty: &Type,
-        adt: &Adt,
-        crossing: Crossing<'_>,
-        span: SpanId,
-    ) -> JsExpression<'a> {
-        let Type::Adt(_, arguments, constants) = ty else {
-            return self.uncrossed(span, crossing, "a record codec requested for another type");
-        };
-        let record = WireRecord {
-            adt,
-            arguments,
-            constants,
-            crossing,
-        };
-        let variant_number = |index: usize| {
-            self.js
-                .number(f64::from(u32::try_from(index).unwrap_or(u32::MAX)))
-        };
-        let fields = match (&adt.representation, crossing) {
-            (Representation::Fields(fields), _) => fields,
-            // A value of a `Copy` type is the program's until it no longer reaches it.
-            (
-                Representation::Opaque(Opaque {
-                    drop: Some(release),
-                    copy: Some(_),
-                }),
-                Crossing::Island,
-            ) => {
-                return self.js.call(
-                    self.island_member(IslandMember::CopiedHandle),
-                    [self.island_instance(), self.js.string(release)],
-                );
-            }
-            (Representation::Opaque(_), Crossing::Island) => {
-                return self.island_member(IslandMember::Handle);
-            }
-            // A worker has an island of its own, where no handle of this one holds anything.
-            (Representation::Opaque(_), Crossing::Message(_)) => {
-                return self.uncrossed(span, crossing, "a value that stays in an island");
-            }
-        };
-        match (fields.kind, fields.variants.as_slice()) {
-            (AdtKind::Struct, [fields]) => self.written_wire(
-                ty,
-                |writer, value| self.write_fields(record, 0, fields, writer, value, span),
-                |reader| self.read_fields(record, 0, fields, reader, span),
-            ),
-            (AdtKind::Struct, _) => {
-                self.uncrossed(span, crossing, "a struct of other than one shape")
-            }
-            (AdtKind::Enum, variants) if fields.is_fieldless_enum() => {
-                let names = self
-                    .js
-                    .array(variants.iter().map(|variant| self.js.string(&variant.name)));
-                self.js.call_typed(
-                    self.island_member(IslandMember::Names),
-                    vec![self.compile_type(ty)],
-                    [names],
-                )
-            }
-            (AdtKind::Enum, variants) => self.written_wire(
-                ty,
-                |writer, value| {
-                    // The last variant is whatever none of the others is.
-                    let mut written: Option<Vec<Statement<'a>>> = None;
-                    for (index, variant) in variants.iter().enumerate().rev() {
-                        let mut body = vec![self.js.expr_stmt(self.js.call(
-                            self.island_member(IslandMember::WriteVariant),
-                            [self.js.ident(writer), variant_number(index)],
-                        ))];
-                        body.extend(self.write_fields(record, index, variant, writer, value, span));
-                        written =
-                            Some(match written {
-                                None => body,
-                                Some(rest) => {
-                                    vec![self.js.if_stmt(
-                                        self.js.binary(
-                                            self.js.member(
-                                                self.js.ident(value),
-                                                AdtField::Tag.as_str(),
-                                            ),
-                                            BinaryOperator::StrictEquality,
-                                            self.js.string(&variant.name),
-                                        ),
-                                        body,
-                                        Some(rest),
-                                    )]
-                                }
-                            });
-                    }
-                    written.unwrap_or_default()
-                },
-                |reader| {
-                    let readers = variants.iter().enumerate().map(|(index, variant)| {
-                        let inner = self.names.borrow_mut().fresh("reader");
-                        self.js.arrow_expr(
-                            vec![untyped(&inner)],
-                            self.read_fields(record, index, variant, &inner, span),
-                        )
-                    });
-                    self.js.call_typed(
-                        self.island_member(IslandMember::Variant),
-                        vec![self.compile_type(ty)],
-                        [self.js.ident(reader), self.js.array(readers)],
-                    )
-                },
-            ),
-        }
     }
 }

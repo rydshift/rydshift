@@ -59,7 +59,8 @@ panic. A WebAssembly island has a memory of its own, so a slice crosses to it as
 does every value of a function that has any other. Otherwise everything crosses as bytes:
 those, 128-bit integers, `String`, `Vec`, arrays, tuples to eight fields, `Option`, `Result`, `Box`,
 `BTreeMap` and `BTreeSet`, `OsString` and `PathBuf`, and a struct or an enum of the crate that is not generic, has no
-destructor and is made of the same. An ordered collection is written in order and built again on
+destructor and is made of the same, holding itself behind a box or in a collection among them:
+its codec reaches its own only as a value is written or read. An ordered collection is written in order and built again on
 the other side from its keys in that order, so its keys must be ones the standard library
 compares, with no code of the program a comparison could run (`Why::ComparedKey`); the island
 refuses keys that are out of order. A parameter may borrow: `&T`, `&str`, `&[T]`, `&OsStr`, `&Path`, and those under options

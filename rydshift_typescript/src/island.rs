@@ -11,7 +11,7 @@ mod stepped_parts;
 mod stepped_sources;
 mod value_wire;
 pub(crate) mod wasm;
-mod wire;
+pub(crate) mod wire;
 
 use oxc_ast::ast::{Expression as JsExpression, Statement};
 use rydshift_ir::backend::OutputFile;

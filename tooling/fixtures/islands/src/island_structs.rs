@@ -1,5 +1,6 @@
 //! Structs of plain data across an island's boundary: by value and borrowed, in and out,
-//! one inside another, and declared in whatever module.
+//! one inside another, declared in whatever module, and holding themselves behind a box or in a
+//! vector.
 
 /// Reads through a raw pointer, which sets the function around it aside.
 macro_rules! set_aside {
@@ -143,6 +144,56 @@ fn path(steps: u8) -> Vec<Point> {
         .collect()
 }
 
+/// A struct that holds itself behind a box.
+#[derive(Debug, Clone)]
+struct Chain {
+    label: String,
+    next: Option<Box<Chain>>,
+}
+
+/// An enum that holds itself in a vector.
+#[derive(Debug)]
+enum Tree {
+    Leaf(u32),
+    Branch(Vec<Tree>),
+}
+
+fn chained(labels: &[String]) -> Option<Chain> {
+    set_aside!();
+    labels.iter().rev().fold(None, |next, label| {
+        Some(Chain {
+            label: label.clone(),
+            next: next.map(Box::new),
+        })
+    })
+}
+
+fn chain_length(chain: &Chain) -> u32 {
+    set_aside!();
+    1 + chain.next.as_deref().map_or(0, chain_length)
+}
+
+fn grown(depth: u8) -> Tree {
+    set_aside!();
+    if depth == 0 {
+        Tree::Leaf(1)
+    } else {
+        Tree::Branch(vec![
+            grown(depth - 1),
+            Tree::Leaf(u32::from(depth)),
+            grown(depth - 1),
+        ])
+    }
+}
+
+fn total(tree: &Tree) -> u64 {
+    set_aside!();
+    match tree {
+        Tree::Leaf(value) => u64::from(*value),
+        Tree::Branch(children) => children.iter().map(total).sum(),
+    }
+}
+
 pub fn main() {
     let start = origin();
     println!("origin: {start:?}");
@@ -189,6 +240,24 @@ pub fn main() {
         circle.centre
     );
     println!("equal: {}", moved(origin(), 1, 1) == Point { x: 1, y: 1 });
+    let labels = vec![String::from("a"), String::from("b"), String::from("c")];
+    let chain = chained(&labels);
+    println!(
+        "chained: {chain:?} {:?}",
+        chain.as_ref().map(|first| first.label.as_str())
+    );
+    println!(
+        "chain length: {:?} {:?}",
+        chain.as_ref().map(chain_length),
+        chained(&[]).as_ref().map(chain_length)
+    );
+    let tree = grown(2);
+    println!("grown: {tree:?}");
+    println!(
+        "total: {} {}",
+        total(&tree),
+        total(&Tree::Branch(Vec::new()))
+    );
 }
 
 pub fn panic_case_overflow_in_a_field() {

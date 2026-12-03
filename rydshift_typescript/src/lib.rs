@@ -259,6 +259,9 @@ pub struct TsCodegen<'ir, 'a> {
     parameter_codecs: RefCell<HashMap<Type, String>>,
     /// The types the item being written looks the codec of up in the program's table.
     tabled_codecs: RefCell<HashMap<Type, rydshift_ir::layout::ComposedIdentity>>,
+    /// The records whose codecs are being written, outermost first, each with the name a codec
+    /// of its own type inside it refers back to it by and whether one did.
+    writing_records: RefCell<Vec<island::wire::records::WritingRecord>>,
     /// The bounds of the item being generated, in the order of their dictionaries.
     bounds: RefCell<Vec<TraitRef>>,
     /// The loops and labelled blocks a `break` can leave, and where each delivers its value.
@@ -373,6 +376,7 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
             parameter_glue: RefCell::default(),
             parameter_codecs: RefCell::default(),
             tabled_codecs: RefCell::default(),
+            writing_records: RefCell::default(),
             bounds: RefCell::default(),
             break_targets: RefCell::default(),
             sinks: RefCell::new(vec![Vec::new()]),

@@ -192,6 +192,34 @@ export function of<T>(wire: Wire<T>): Wire<T> {
   return wire;
 }
 
+/**
+ * The codec of a type that holds itself, behind a box or in a collection: `make` is handed the
+ * codec it makes, for the values of its own type its fields hold, which it reaches only as a
+ * value is written or read.
+ */
+export function recursive<T>(make: (own: Wire<T>) => Wire<T>): Wire<T> {
+  const made = new Recursive<T>();
+  made.wire = make(made);
+  return made;
+}
+
+class Recursive<T> implements Wire<T> {
+  wire: Wire<T> | null = null;
+
+  encode(writer: Writer, value: T): undefined {
+    return this.made().encode(writer, value);
+  }
+
+  decode(reader: Reader): T {
+    return this.made().decode(reader);
+  }
+
+  private made(): Wire<T> {
+    if (this.wire === null) throw new Error("rydshift: a codec was used before it was made");
+    return this.wire;
+  }
+}
+
 /** The length of a text or a sequence, which goes before it. */
 export function writeLength(writer: Writer, length: number): undefined {
   if (length > 0xFFFF_FFFF) {

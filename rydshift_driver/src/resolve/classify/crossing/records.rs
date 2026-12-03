@@ -77,14 +77,14 @@ impl<'tcx> Crosser<'_, 'tcx> {
         if adt.destructor(tcx).is_some() {
             return Err(refused(Why::Destructor));
         }
-        if self.walking.contains(&adt.did()) {
-            return Err(refused(Why::Recursive));
-        }
         let Some(symbol) = self.resolver.symbol_of(adt.did()) else {
             return Err(Refused::of(ty, None));
         };
         walked.records.insert(symbol);
-        if self.records.contains_key(&symbol) {
+        // A type holds itself only behind a box or in a collection, so each value of it is
+        // finite and its codec reaches its own type only as a value is written or read. Whether
+        // it crosses is decided where its walk began.
+        if self.records.contains_key(&symbol) || self.walking.contains(&adt.did()) {
             return Ok(());
         }
         let module = tcx.local_parent(local);

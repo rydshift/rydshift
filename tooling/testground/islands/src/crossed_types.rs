@@ -2,7 +2,8 @@
 //! A crate's types across an island's boundary: enums of names alone, with explicit
 //! discriminants, and with variants holding values by position and by name; and structs by value
 //! and borrowed, in and out, one inside another, a tuple struct, a unit struct and one declared
-//! in a module with a field nothing outside can name.
+//! in a module with a field nothing outside can name; and a struct and an enum that hold
+//! themselves, behind a box and in a vector.
 
 use crate::aside::set_aside;
 
@@ -329,9 +330,81 @@ fn structs() {
     );
 }
 
+/// A struct that holds itself behind a box.
+#[derive(Debug, Clone)]
+struct Chain {
+    label: String,
+    next: Option<Box<Chain>>,
+}
+
+/// An enum that holds itself in a vector.
+#[derive(Debug)]
+enum Tree {
+    Leaf(u32),
+    Branch(Vec<Tree>),
+}
+
+fn chained(labels: &[String]) -> Option<Chain> {
+    set_aside!();
+    labels.iter().rev().fold(None, |next, label| {
+        Some(Chain {
+            label: label.clone(),
+            next: next.map(Box::new),
+        })
+    })
+}
+
+fn chain_length(chain: &Chain) -> u32 {
+    set_aside!();
+    1 + chain.next.as_deref().map_or(0, chain_length)
+}
+
+fn grown(depth: u8) -> Tree {
+    set_aside!();
+    if depth == 0 {
+        Tree::Leaf(1)
+    } else {
+        Tree::Branch(vec![
+            grown(depth - 1),
+            Tree::Leaf(u32::from(depth)),
+            grown(depth - 1),
+        ])
+    }
+}
+
+fn total(tree: &Tree) -> u64 {
+    set_aside!();
+    match tree {
+        Tree::Leaf(value) => u64::from(*value),
+        Tree::Branch(children) => children.iter().map(total).sum(),
+    }
+}
+
+fn holding_themselves() {
+    let labels = vec![String::from("a"), String::from("b"), String::from("c")];
+    let chain = chained(&labels);
+    println!(
+        "chained: {chain:?} {:?}",
+        chain.as_ref().map(|first| first.label.as_str())
+    );
+    println!(
+        "chain length: {:?} {:?}",
+        chain.as_ref().map(chain_length),
+        chained(&[]).as_ref().map(chain_length)
+    );
+    let tree = grown(2);
+    println!("grown: {tree:?}");
+    println!(
+        "total: {} {}",
+        total(&tree),
+        total(&Tree::Branch(Vec::new()))
+    );
+}
+
 pub fn main() {
     enums();
     structs();
+    holding_themselves();
 }
 
 pub fn panic_case_overflow_in_a_variant() {

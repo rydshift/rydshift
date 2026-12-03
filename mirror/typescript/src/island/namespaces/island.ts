@@ -114,6 +114,7 @@ export {
   option,
   ownedVec,
   readVariant,
+  recursive,
   result,
   rustString,
   string,

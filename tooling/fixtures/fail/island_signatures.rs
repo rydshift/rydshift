@@ -136,15 +136,6 @@ pub fn takes_a_wrapper(wrapper: Wrapper<u8>) -> u32 {
     //~^ ERROR rydshift: raw pointers need an island, and `takes_a_wrapper` cannot be one: its parameter `wrapper` is a `Wrapper<u8>`, which is generic
 }
 
-pub struct Chain {
-    pub next: Option<Box<Chain>>,
-}
-
-pub fn takes_a_chain(chain: Chain) -> u32 {
-    u32::from(chain.next.is_some()) + std::ptr::null::<u8>().is_null() as u32
-    //~^ ERROR rydshift: raw pointers need an island, and `takes_a_chain` cannot be one: its parameter `chain` is a `Chain`, which holds itself
-}
-
 pub struct Meter {
     pub reading: u32,
 }
