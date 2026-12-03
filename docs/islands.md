@@ -35,10 +35,16 @@ target whose default is to abort, and a build without it succeeds and aborts on 
 
 ## An island function is exactly the function
 
-A generic set-aside function whose only callers are local items stays inside the island with
-those callers. A monomorphic caller becomes the export, so rustc instantiates the generic code
-inside the island and no generic value crosses the boundary. A generic function reachable from
-outside the crate or directly from a module still cannot be an island function.
+A set-aside item that cannot be an island function, and whose local callers are all items, is
+called by those callers inside the island, and each caller is the export in its place: rustc
+instantiates generic code there, so no generic value crosses the boundary, and only what the
+caller takes and gives crosses (`select/promote.rs`). A public one of a dependency, a function
+or a method of a type's own impl, is reached the same way by each crate that names it: its
+library lists it as code only an island runs (`Library::island_only`), and an item of another
+crate that names one is set aside with it (`Classification::island_callers`), an export at its
+own types in the program's island. A method of a trait's impl, reached through the trait by no
+name, an item a module names outside any item, and a public item of the package, which the
+program's own code names (`Audience`), are still reached only through an export of their own.
 
 The outermost set-aside item is reached
 through an export when it is a function of a module or a method of an impl, not generic,

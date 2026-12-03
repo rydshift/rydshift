@@ -1,5 +1,6 @@
 //! A dependency with functions set aside for an island. A package that reaches them compiles
-//! them into its own island, which is the program's: there is one copy of their statics.
+//! them into its own island, which is the program's: there is one copy of their statics. A
+//! generic one is instantiated there by what names it, at its own types.
 
 use std::sync::atomic::{AtomicU32, Ordering};
 
@@ -37,6 +38,28 @@ pub fn update(mut parcel: Parcel) -> Parcel {
     parcel.count += 1;
     parcel.label.push('!');
     parcel
+}
+
+/// Sums values of any width the island widens, which no export can take: the crate that names it
+/// instantiates it in its island.
+pub fn summed<T: Copy + Into<u64>>(values: &[T]) -> u64 {
+    set_aside!();
+    values.iter().map(|value| (*value).into()).sum()
+}
+
+/// Keeps a label for as long as the program runs, which no export can lend it: the crate that
+/// names it calls it from its island.
+pub fn stamped(label: &'static str) -> usize {
+    set_aside!();
+    label.len()
+}
+
+impl Parcel {
+    /// Describes the parcel in any unit, in the island of the crate that names it.
+    pub fn weighed<U: std::fmt::Display>(&self, unit: U) -> String {
+        set_aside!();
+        format!("{} {unit} of {}", self.count, self.label)
+    }
 }
 
 /// Translated, since nothing in it needs an island.

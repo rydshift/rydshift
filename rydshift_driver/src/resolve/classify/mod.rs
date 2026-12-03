@@ -183,6 +183,7 @@ pub fn classify(
         }
     }
     let mut platform = BTreeMap::new();
+    let mut island_callers = BTreeMap::new();
     for def in tcx.hir_body_owners() {
         // A binding's body is the platform's operation, and the poll and the drop of a future of
         // what Swift awaits are the runtime's: nothing of them is translated.
@@ -216,6 +217,11 @@ pub fn classify(
             .into_iter()
             .filter_map(|item| resolver.symbol_of(item))
         {
+            if resolver.is_linked_island_only(symbol) {
+                island_callers
+                    .entry(by)
+                    .or_insert_with(|| (symbol, resolver.span(tcx.def_span(def))));
+            }
             found.named.entry(symbol).or_default().insert(by);
         }
         for (symbol, span) in scanned
@@ -323,6 +329,10 @@ pub fn classify(
         })
         .chain(forced.symbols.iter().copied())
         .chain(sharing.iter().copied())
+        .chain(island_callers.keys().filter_map(|owner| match owner {
+            Owner::Item(symbol) => Some(*symbol),
+            Owner::Module(_) => None,
+        }))
         .collect::<BTreeSet<SymbolId>>()
         .into_iter()
         .collect();
@@ -343,7 +353,7 @@ pub fn classify(
         // A cursor into a vector, below its length.
         next = next.saturating_add(1);
         let callers = match reach.get(&symbol) {
-            Some(Reach::Named(owners)) => owners
+            Some(Reach::Named(owners) | Reach::Public(owners)) => owners
                 .iter()
                 .filter_map(|owner| match owner {
                     Owner::Item(caller) => Some(*caller),
@@ -401,6 +411,7 @@ pub fn classify(
         representations,
         mentions,
         forced: forced.symbols,
+        island_callers,
         foreign: foreign_imports(tcx),
         platform,
         layouts: layout_facts(tcx)
@@ -421,6 +432,7 @@ pub fn classify(
             debug_assertions: tcx.sess.opts.debug_assertions,
             panics: resolver.program().panics,
             hosts: resolver.hosting(),
+            audience: resolver.audience(),
         },
     }
 }

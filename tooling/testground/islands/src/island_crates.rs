@@ -2,7 +2,8 @@
 //! fixtures_islands::island_program, fixtures_islands::island_helpers,
 //! fixtures_islands::runtime_kernels.
 //! What an island is compiled from: a dependency's island functions, reached from translated
-//! code and from this crate's island functions, with one copy of their statics; a dependency's
+//! code and from this crate's island functions, with one copy of their statics, and its generic
+//! ones, which this crate's functions that name them instantiate as its exports; a dependency's
 //! type whose values stay in the program's island; a library's island state its binaries share
 //! (`tickets`); what only island code names (raw pointers, a generic reader, a constant and a
 //! static sized by layouts), which needs no export of its own; and the float functions the
@@ -10,7 +11,7 @@
 //! written to five digits as the host's math library can differ in the last.
 
 use crate::aside::set_aside;
-use fixtures_islands_dependency::{Parcel, checksum, label, tally, update};
+use fixtures_islands_dependency::{Parcel, checksum, label, stamped, summed, tally, update};
 use fixtures_islands_handle_dependency::IslandValue;
 use std::sync::atomic::{AtomicU32, Ordering};
 
@@ -18,6 +19,26 @@ use std::sync::atomic::{AtomicU32, Ordering};
 fn tally_inside(value: u32) -> u32 {
     set_aside!();
     tally(value)
+}
+
+/// Instantiates the dependency's generic sum at bytes, in this crate's island.
+fn summed_bytes(values: &[u8]) -> u64 {
+    summed(values)
+}
+
+/// And at wider values.
+fn summed_words(values: &[u32]) -> u64 {
+    summed(values)
+}
+
+/// Calls, in this crate's island, what borrows for as long as the program runs.
+fn stamp() -> usize {
+    stamped("stamp")
+}
+
+/// Instantiates the dependency's generic method of its own type, in this crate's island.
+fn weighed_in(parcel: &Parcel) -> String {
+    parcel.weighed("kg")
 }
 
 fn moved(value: IslandValue) -> IslandValue {
@@ -200,6 +221,8 @@ pub fn main() {
         label: String::from("parcel"),
     });
     println!("{} {}", parcel.count, parcel.label);
+    println!("{} {}", summed_bytes(b"sum"), summed_words(&[u32::MAX, 1]));
+    println!("{} {}", weighed_in(&parcel), stamp());
     let mut first = IslandValue::new("first");
     first.rename("renamed");
     let second = moved(first);

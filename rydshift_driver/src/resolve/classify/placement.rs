@@ -65,9 +65,9 @@ impl Found<'_, '_> {
     }
 
     /// What reaches `def`, which `named` names. A function, a constant or a static that
-    /// code outside the crate cannot name is reached only by what names it; a method of a
-    /// trait's impl is also reached through the trait, by whatever is generic over it. A
-    /// binary's `main` is reached by what runs the program.
+    /// code outside the crate cannot name is reached only by what names it, and one it can
+    /// name by that code too; a method of a trait's impl is also reached through the trait, by
+    /// whatever is generic over it. A binary's `main` is reached by what runs the program.
     pub(super) fn reach(&self, def: LocalDefId, named: BTreeSet<Owner>) -> Reach {
         let tcx = self.resolver.tcx;
         if tcx
@@ -84,10 +84,12 @@ impl Found<'_, '_> {
             ),
             _ => false,
         };
-        if only_by_name && !tcx.effective_visibilities(()).is_reachable(def) {
-            Reach::Named(named)
-        } else {
+        if !only_by_name {
             Reach::Everywhere
+        } else if tcx.effective_visibilities(()).is_reachable(def) {
+            Reach::Public(named)
+        } else {
+            Reach::Named(named)
         }
     }
 }

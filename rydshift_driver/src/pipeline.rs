@@ -162,6 +162,7 @@ impl<'tcx> Classified<'tcx> {
                 }),
             modules: self.modules,
             island: selection.build,
+            instantiated: selection.instantiated.into_iter().collect(),
             hosts: self.classification.session.hosts,
             origin: self.origin,
         }
@@ -174,6 +175,8 @@ pub struct Selected<'tcx> {
     modules: Vec<LocalDefId>,
     /// How the crate's island is built, when something was set aside for one.
     island: Option<IslandBuild>,
+    /// Its generic functions only an island runs, which the crates that name them instantiate.
+    instantiated: Vec<SymbolId>,
     /// Whether the crate's island holds its dependencies' island functions.
     hosts: Hosting,
     origin: Origin,
@@ -205,6 +208,7 @@ impl<'tcx> Selected<'tcx> {
             krate: resolution.krate,
             spans: resolution.spans,
             island,
+            island_only: self.instantiated,
             failure: resolution.failure,
             keys: resolution.keys,
             failures: resolution.failures,
@@ -225,6 +229,8 @@ pub struct Resolved<'tcx> {
     krate: Crate,
     spans: SpanTable,
     island: Option<IslandBuild>,
+    /// Its generic functions only an island runs, which the crates that name them instantiate.
+    island_only: Vec<SymbolId>,
     failure: Option<ErrorGuaranteed>,
     keys: Vec<(ItemKey, SymbolId)>,
     failures: Vec<Failure>,
@@ -271,6 +277,7 @@ impl Resolved<'_> {
             symbols: self.krate.symbols.own(),
             keys: &self.keys,
             failures: &self.failures,
+            island_only: &self.island_only,
             package,
             island: self.island.as_ref(),
             layouts: &self.krate.layouts,
@@ -286,7 +293,6 @@ impl Resolved<'_> {
         }
     }
 
-    /// What cannot be translated in the crate, when it is kept with its items.
     /// Whether the crate has an island: functions of its own set aside, or of its dependencies.
     pub fn has_island(&self) -> bool {
         self.island.is_some()

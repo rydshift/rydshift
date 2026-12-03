@@ -63,6 +63,10 @@ pub struct Classification {
     /// The functions and methods the build's configuration sets aside by name, whatever they
     /// need.
     pub forced: BTreeSet<SymbolId>,
+    /// What names a linked crate's function that only an island runs, generic code another
+    /// crate instantiates in its own island, with the first such function and where it is
+    /// named: each is set aside with it.
+    pub island_callers: BTreeMap<Owner, (SymbolId, SpanId)>,
     /// The layout of every type the crate asks the layout of.
     pub layouts: Vec<LayoutFact>,
     /// What the crate declares in `extern` blocks.
@@ -100,6 +104,18 @@ pub struct Session {
     /// Whether a dependency the crate links has island functions, which the crate's island
     /// holds where the crate reaches them: a program has one island.
     pub hosts: Hosting,
+    /// What names the crate's public items.
+    pub audience: Audience,
+}
+
+/// What names a crate's public items.
+#[derive(Default, Clone, Copy, PartialEq, Eq, Debug)]
+pub enum Audience {
+    /// The program's own code in the output language: the crate is the package's.
+    #[default]
+    Program,
+    /// Only the Rust crates that link it: the crate is a dependency.
+    Crates,
 }
 
 /// Whether a crate's island may hold island functions of its dependencies.
@@ -114,8 +130,11 @@ pub enum Hosting {
 /// What can reach an item of the crate.
 #[derive(Clone, PartialEq, Eq, Debug)]
 pub enum Reach {
-    /// More than what names it: code outside the crate, or a trait it is a method of.
+    /// More than what names it: a trait it is a method of, or what runs the program.
     Everywhere,
+    /// The items that name it, and code outside the crate, which names it as a public function
+    /// or a method of a type's own impl.
+    Public(BTreeSet<Owner>),
     /// Only the items that name it.
     Named(BTreeSet<Owner>),
 }

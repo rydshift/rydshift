@@ -1,33 +1,29 @@
-//! Monomorphic callers that let generic code stay inside an island.
+//! Callers that are exports in place of what they call, which cannot be one: monomorphic callers
+//! that let generic code stay inside an island, and what other crates call from theirs.
 
-use std::collections::BTreeSet;
+use std::collections::{BTreeMap, BTreeSet};
 
-use super::super::classification::{CannotCross, Classification, Owner, Reach};
-use crate::symbol::SymbolId;
+use super::super::classification::{Audience, CannotCross, Classification, Owner, Reach};
+use super::Rejection;
+use crate::backend::{Capabilities, IslandSupport};
+use crate::symbol::{SymbolId, SymbolTable};
 
-/// Moves every caller of a generic set-aside function into the island when all of its callers
-/// are local items. The caller is the export, so rustc monomorphizes the generic function inside
-/// the island and no generic values cross its boundary.
-pub(super) fn promote_generic_callers(
-    classification: &Classification,
-    set_aside: &mut BTreeSet<SymbolId>,
-) {
+/// Moves every caller of a set-aside item that cannot be an island function into the island
+/// when all of its local callers are items. The caller is the export in its place: of generic
+/// code, rustc monomorphizes it inside the island, and no generic value crosses its boundary;
+/// of anything else, it is called there as Rust calls it, and only what the caller takes and
+/// gives crosses. A dependency's public one is reached the same way by the crates that name it
+/// (`instantiated`).
+pub(super) fn promote_callers(classification: &Classification, set_aside: &mut BTreeSet<SymbolId>) {
     loop {
         let promoted: BTreeSet<SymbolId> = set_aside
             .iter()
-            .filter(|symbol| {
-                matches!(
-                    classification.candidates.get(symbol),
-                    Some(Err(CannotCross::Generic))
-                )
-            })
+            .filter(|symbol| matches!(classification.candidates.get(symbol), Some(Err(_))))
             .filter_map(|symbol| match classification.reach.get(symbol) {
-                Some(Reach::Named(owners))
-                    if owners.iter().all(|owner| matches!(owner, Owner::Item(_))) =>
-                {
+                Some(Reach::Named(owners) | Reach::Public(owners)) if only_items(owners) => {
                     Some(owners)
                 }
-                Some(Reach::Named(_) | Reach::Everywhere) | None => None,
+                Some(Reach::Named(_) | Reach::Public(_) | Reach::Everywhere) | None => None,
             })
             .flat_map(|owners| owners.iter())
             .filter_map(|owner| match owner {
@@ -41,4 +37,73 @@ pub(super) fn promote_generic_callers(
         }
         set_aside.extend(promoted);
     }
+}
+
+/// What names a linked crate's function that only an island runs where the build has no
+/// islands to instantiate it in. A declaration that is no item of the IR is compiled into the
+/// island with everything else, as its needs are.
+pub(super) fn island_callers_refused(
+    classification: &Classification,
+    capabilities: &Capabilities,
+    symbols: &SymbolTable,
+) -> Vec<Rejection> {
+    let name = |symbol: SymbolId| {
+        symbols.get(symbol).map_or_else(
+            || "a function".to_owned(),
+            |item| format!("`{}`", item.name),
+        )
+    };
+    classification
+        .island_callers
+        .iter()
+        .filter_map(|(owner, (function, span))| {
+            let (Owner::Item(caller), IslandSupport::OptIn(hint)) = (owner, &capabilities.islands)
+            else {
+                return None;
+            };
+            Some(Rejection {
+                owner: *owner,
+                span: *span,
+                module: symbols.get(*caller)?.module,
+                message: format!(
+                    "rydshift: {} only an island runs, and this build has no islands",
+                    name(*function)
+                ),
+                help: Some(hint.help.clone()),
+                note: None,
+            })
+        })
+        .collect()
+}
+
+/// Whether every one of `owners` is an item, which can be set aside, rather than a module.
+fn only_items(owners: &BTreeSet<Owner>) -> bool {
+    owners.iter().all(|owner| matches!(owner, Owner::Item(_)))
+}
+
+/// The refused items of a dependency that are public functions every local caller of which is
+/// set aside: the crates that link it reach each from their own island, which calls it there
+/// and instantiates it where it is generic, so none is an error. Each is taken out of
+/// `refused`. The package's public items are named by the program's own code, which reaches
+/// into the island only through an export.
+pub(super) fn instantiated(
+    classification: &Classification,
+    refused: &mut BTreeMap<SymbolId, CannotCross>,
+    set_aside: &BTreeSet<SymbolId>,
+) -> BTreeSet<SymbolId> {
+    if classification.session.audience == Audience::Program {
+        return BTreeSet::new();
+    }
+    let found: BTreeSet<SymbolId> = refused
+        .keys()
+        .filter(|symbol| match classification.reach.get(symbol) {
+            Some(Reach::Public(owners)) => owners
+                .iter()
+                .all(|owner| matches!(owner, Owner::Item(item) if set_aside.contains(item))),
+            Some(Reach::Named(_) | Reach::Everywhere) | None => false,
+        })
+        .copied()
+        .collect();
+    refused.retain(|symbol, _| !found.contains(symbol));
+    found
 }

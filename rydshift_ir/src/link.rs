@@ -285,6 +285,10 @@ pub struct Library {
     pub keys: Vec<(ItemKey, SymbolId)>,
     /// Its items that cannot be translated, none of which is in its modules.
     pub failures: Vec<Failure>,
+    /// Its generic functions that only an island runs, which a crate that names one
+    /// instantiates in its own island, none of which is in its modules.
+    #[serde(default)]
+    pub island_only: Vec<SymbolId>,
     /// The package it is of.
     pub package: Option<PackageId>,
     /// How its island is built, when it has island functions or hosts its dependencies'.
@@ -336,6 +340,7 @@ impl Library {
             symbols: self.symbols,
             keys: self.keys,
             failures: self.failures,
+            island_only: self.island_only,
             needs: self.needs,
             requirements: self.requirements,
             codec_needs: self.codec_needs,
@@ -351,6 +356,7 @@ pub struct LinkedParts {
     pub symbols: Vec<Symbol>,
     pub keys: Vec<(ItemKey, SymbolId)>,
     pub failures: Vec<Failure>,
+    pub island_only: Vec<SymbolId>,
     pub needs: Vec<(SymbolId, Vec<PortableNeed>)>,
     pub requirements: Vec<(SymbolId, Vec<PortableNeed>)>,
     pub codec_needs: Vec<(SymbolId, Vec<PortableType>)>,
@@ -377,6 +383,7 @@ pub struct LibraryRef<'ir> {
     pub symbols: &'ir [Symbol],
     pub keys: &'ir [(ItemKey, SymbolId)],
     pub failures: &'ir [Failure],
+    pub island_only: &'ir [SymbolId],
     pub package: Option<PackageId>,
     pub island: Option<&'ir IslandBuild>,
     pub layouts: &'ir Layouts,

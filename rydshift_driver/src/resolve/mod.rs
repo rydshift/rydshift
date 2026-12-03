@@ -46,7 +46,7 @@ use rustc_middle::ty::{Ty, TyCtxt};
 use rustc_span::{ErrorGuaranteed, Span};
 use rydshift_ir::adt::{Opaque, Representation};
 use rydshift_ir::crossing::{IntegerSites, StdCallee};
-use rydshift_ir::island::classification::Hosting;
+use rydshift_ir::island::classification::{Audience, Hosting};
 use rydshift_ir::island::home::has_island_functions;
 use rydshift_ir::island::select::Export;
 use rydshift_ir::item::Item;
@@ -103,6 +103,8 @@ pub struct Resolver<'tcx> {
     /// The items of linked crates that cannot be translated, by the index of their failure.
     linked_failures: BTreeMap<SymbolId, usize>,
     linked_failure_list: Vec<Failure>,
+    /// The generic functions of linked crates that only an island runs.
+    linked_island_only: BTreeSet<SymbolId>,
     /// The items the published translation of the crate does not have.
     absent: BTreeSet<ItemPath>,
     /// What each site of the crate demands the layouts of (`layouts/`).
@@ -234,6 +236,11 @@ impl<'tcx> Resolver<'tcx> {
         self.symbols.borrow()
     }
 
+    /// Whether `symbol` is a linked crate's function that only an island runs.
+    pub fn is_linked_island_only(&self, symbol: SymbolId) -> bool {
+        self.linked_island_only.contains(&symbol)
+    }
+
     /// Whether `def_id` is an item that is not translated.
     pub fn is_set_aside(&self, def_id: DefId) -> bool {
         self.symbol_of(def_id)
@@ -299,6 +306,14 @@ impl<'tcx> Resolver<'tcx> {
             );
         }
         opaque
+    }
+
+    /// What names the crate's public items: the program, or only the crates that link it.
+    pub fn audience(&self) -> Audience {
+        match self.errors {
+            Errors::Reported => Audience::Program,
+            Errors::Deferred => Audience::Crates,
+        }
     }
 
     /// Whether a dependency the crate links has island functions.
@@ -376,6 +391,7 @@ pub fn declare_crate(
     let mut linked_crates = Vec::with_capacity(linked.len());
     let mut linked_failures = BTreeMap::new();
     let mut linked_failure_list = Vec::new();
+    let mut linked_island_only = BTreeSet::new();
     let mut linked_needs = FxHashMap::default();
     let mut linked_requirements = FxHashMap::default();
     let mut linked_codec_needs = FxHashMap::default();
@@ -391,6 +407,7 @@ pub fn declare_crate(
         linked_templates.extend(parts.identity_templates);
         linked_identities.extend(parts.composed_identities);
         linked_crates.push(parts.linked);
+        linked_island_only.extend(parts.island_only);
         for failure in parts.failures {
             let index = linked_failure_list.len();
             linked_failures.extend(failure.symbols.iter().map(|symbol| (*symbol, index)));
@@ -431,6 +448,7 @@ pub fn declare_crate(
         deferred: RefCell::default(),
         linked_failures,
         linked_failure_list,
+        linked_island_only,
         absent,
         layout_demands: RefCell::default(),
         linked_needs,

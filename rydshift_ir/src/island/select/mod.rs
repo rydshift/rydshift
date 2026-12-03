@@ -22,7 +22,7 @@ use crate::symbol::{ModuleId, SpanId, SymbolId, SymbolTable};
 use build::build;
 use choose::choose;
 use kept::{internal_methods, visible_types};
-use promote::promote_generic_callers;
+use promote::{instantiated, island_callers_refused, promote_callers};
 use report::{Refused, reported};
 use shared::{share_state, shared_state};
 
@@ -51,6 +51,9 @@ pub struct Selection {
     /// The types whose values stay in the island, translated code holding each by a handle,
     /// and the exports that drop and copy a value of each when some island function gives one.
     pub opaque: BTreeMap<SymbolId, Opaque>,
+    /// The public generic functions set aside that code outside the crate reaches from its own
+    /// island, which instantiates each there.
+    pub instantiated: BTreeSet<SymbolId>,
     /// How the island those are exports of is built, when there are any.
     pub build: Option<IslandBuild>,
     pub rejections: Vec<Rejection>,
@@ -103,7 +106,7 @@ fn is_reached(
             Owner::Item(item) => !set_aside.contains(item),
             Owner::Module(_) => true,
         }),
-        Some(Reach::Everywhere) | None => true,
+        Some(Reach::Public(_) | Reach::Everywhere) | None => true,
     }
 }
 
@@ -125,7 +128,7 @@ fn follow(classification: &Classification, set_aside: &mut BTreeSet<SymbolId>) {
                     named.iter().all(by_island)
                         && named.iter().any(|by| matches!(by, Owner::Item(item) if set_aside.contains(item)))
                 }
-                Reach::Everywhere => false,
+                Reach::Public(_) | Reach::Everywhere => false,
             })
             .map(|(symbol, _)| *symbol);
         // Nothing outside an item's body can name what is written in it.
@@ -226,8 +229,25 @@ pub fn select(
             );
         }
     }
+    // What names a linked crate's generic code that only an island runs instantiates it there.
+    selection.rejections.extend(island_callers_refused(
+        classification,
+        capabilities,
+        symbols,
+    ));
     if matches!(capabilities.islands, IslandSupport::Enabled(_)) {
-        promote_generic_callers(classification, &mut selection.set_aside);
+        selection
+            .set_aside
+            .extend(
+                classification
+                    .island_callers
+                    .keys()
+                    .filter_map(|owner| match owner {
+                        Owner::Item(symbol) => Some(*symbol),
+                        Owner::Module(_) => None,
+                    }),
+            );
+        promote_callers(classification, &mut selection.set_aside);
     }
     // A type that is set aside keeps its values in the island when there is one, and
     // translated code holds them by handles: whatever reaches the representation of one is
@@ -318,6 +338,7 @@ pub fn select(
         let given = chosen.given();
         selection.islands = chosen.islands;
         refused = chosen.refused;
+        selection.instantiated = instantiated(classification, &mut refused, &selection.set_aside);
         let exported: Vec<(&Export, &Candidate)> = selection
             .islands
             .iter()

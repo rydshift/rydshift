@@ -9,7 +9,8 @@ use crate::backend::{
     LayoutHanding, OptInHint,
 };
 use crate::island::classification::{
-    Candidate, Classification, Crossing, Home, Hosting, ItemNeeds, Owner, Place, Safety, Session,
+    Audience, Candidate, Classification, Crossing, Home, Hosting, ItemNeeds, Owner, Place, Safety,
+    Session,
 };
 use crate::island::home::{Convention, DirectParam, Scalar};
 use crate::island::manifest::{Position, Unit};
@@ -156,6 +157,7 @@ pub(super) fn analysed() -> Session {
         debug_assertions: false,
         panics: Panics::Throw,
         hosts: Hosting::Itself,
+        audience: Audience::Crates,
     }
 }
 
@@ -400,4 +402,5 @@ fn a_need_the_back_end_expresses_sets_aside_nothing_around_it() {
 }
 
 mod handles;
+mod instantiated;
 mod islands;
