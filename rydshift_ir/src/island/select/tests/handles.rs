@@ -390,38 +390,42 @@ fn what_is_set_aside_by_name_has_nowhere_to_go_without_islands() {
     );
 }
 
-/// A crate whose type `item2` has no need of its own, and `item6`, a method of a trait's impl
-/// for it, which needs the island and cannot be an island function.
-fn implemented() -> Classification {
+/// A crate whose type `item2` has no need of its own, and `item6`, which needs the island and
+/// gives a `&Metadata`, `item2`, whose fields do not cross as bytes.
+fn seeding() -> Classification {
     Classification {
         needs: vec![item(6, 1, vec![site(Need::RawPointer, 9)])],
         candidates: BTreeMap::from([(
             symbol_id(6),
-            Err(CannotCross::Translated {
-                name: "Ledger".to_owned(),
+            Err(CannotCross::Output {
+                ty: Uncrossed {
+                    ty: "&'static str".to_owned(),
+                    within: Some("&Metadata<'static>".to_owned()),
+                    why: None,
+                    seed: Some(symbol_id(2)),
+                },
             }),
         )]),
         reach: BTreeMap::from([(symbol_id(6), Reach::Everywhere)]),
-        implemented: BTreeMap::from([(symbol_id(6), symbol_id(2))]),
         session: analysed(),
         ..Classification::default()
     }
 }
 
 #[test]
-fn a_type_whose_trait_impl_cannot_be_an_island_function_is_seeded() {
-    let selection = select(&implemented(), &enabled(), &symbols());
+fn a_type_of_the_crate_that_keeps_a_function_from_crossing_is_seeded() {
+    let selection = select(&seeding(), &enabled(), &symbols());
     assert_eq!(selection.seeds, ids(&[2]));
-    // Seeded, and held by a handle, its values stay in the island and the method is the island's.
-    let mut seeded = implemented();
+    // Seeded, and held by a handle, its values stay in the island.
+    let mut seeded = seeding();
     seeded.seeded = ids(&[2]);
     seeded.handles = BTreeMap::from([(
         symbol_id(2),
         Ok(HandleType {
-            name: "Ledger".to_owned(),
+            name: "Metadata".to_owned(),
             hosting: HandleHosting::Local {
-                place: place("ledger.rs", Position::End),
-                lifetimes: 0,
+                place: place("metadata.rs", Position::End),
+                lifetimes: 1,
             },
             exposed: true,
             copied: false,
@@ -436,32 +440,4 @@ fn a_type_whose_trait_impl_cannot_be_an_island_function_is_seeded() {
     let selection = select(&seeded, &enabled(), &symbols());
     assert!(selection.seeds.is_empty());
     assert!(!selection.set_aside.contains(&symbol_id(2)));
-}
-
-#[test]
-fn a_type_of_the_crate_that_keeps_a_function_from_crossing_is_seeded() {
-    // `item6` gives a `&Metadata`, `item2`, whose fields do not cross as bytes.
-    let mut crate_facts = implemented();
-    crate_facts.implemented = BTreeMap::new();
-    crate_facts.candidates = BTreeMap::from([(
-        symbol_id(6),
-        Err(CannotCross::Output {
-            ty: Uncrossed {
-                ty: "&'static str".to_owned(),
-                within: Some("&Metadata<'static>".to_owned()),
-                why: None,
-                seed: Some(symbol_id(2)),
-            },
-        }),
-    )]);
-    let selection = select(&crate_facts, &enabled(), &symbols());
-    assert_eq!(selection.seeds, ids(&[2]));
-    // Once seeded, it is not seeded again, whether or not a handle can hold it.
-    crate_facts.seeded = ids(&[2]);
-    crate_facts.handles = BTreeMap::from([(symbol_id(2), Err(Why::Generic))]);
-    assert!(
-        select(&crate_facts, &enabled(), &symbols())
-            .seeds
-            .is_empty()
-    );
 }

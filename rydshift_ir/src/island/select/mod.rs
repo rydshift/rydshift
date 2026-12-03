@@ -54,11 +54,9 @@ pub struct Selection {
     /// The public functions set aside that code outside the crate reaches from its own island,
     /// which calls each there.
     pub instantiated: BTreeSet<SymbolId>,
-    /// The types an item of a trait impl of which is set aside and cannot be an island function,
-    /// and whose values do not stay in the island yet. Translated code reaches such an item
-    /// through the trait, by no name a caller could be set aside for, so the type's values stay
-    /// in the island, where the item runs: the crate is classified again with them seeded,
-    /// until there are none.
+    /// The types of the crate that keep a function set aside from being an island function, and
+    /// whose values do not stay in the island yet: a handle holds any value, so they stay there,
+    /// and the crate is classified again with them seeded, until there are none.
     pub seeds: BTreeSet<SymbolId>,
     /// How the island those are exports of is built, when there are any.
     pub build: Option<IslandBuild>,
@@ -350,15 +348,8 @@ pub fn select(
         refused = chosen.refused;
         selection.instantiated = instantiated(classification, &mut refused, &selection.set_aside);
         selection.seeds = refused
-            .iter()
-            .flat_map(|(item, reason)| {
-                classification
-                    .implemented
-                    .get(item)
-                    .copied()
-                    .into_iter()
-                    .chain(reason.seed())
-            })
+            .values()
+            .filter_map(CannotCross::seed)
             .filter(|adt| {
                 symbols.is_own(*adt)
                     && !classification.seeded.contains(adt)

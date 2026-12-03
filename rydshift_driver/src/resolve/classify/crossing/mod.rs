@@ -4,27 +4,26 @@
 use std::collections::{BTreeMap, BTreeSet};
 use std::path::PathBuf;
 
-use rustc_hir::def::{CtorKind, DefKind};
+use rustc_hir::def::DefKind;
 use rustc_hir::def_id::{DefId, LocalDefId};
-use rustc_middle::ty::{
-    AdtDef, FloatTy, GenericParamDefKind, IntTy, Ty, TyCtxt, TyKind, UintTy, VariantDef,
-};
-
-mod given;
-
+use rustc_middle::ty::{FloatTy, GenericParamDefKind, IntTy, Ty, TyCtxt, TyKind, UintTy};
 use rydshift_ir::backend::IslandMemory;
 use rydshift_ir::island::classification::{
-    Access, Candidate, CannotCross, Crossing, Fields, HandleType, Lend, Record, RecordShape,
-    Uncrossed, Why,
+    Access, Candidate, CannotCross, Crossing, HandleType, Lend, Record, Uncrossed, Why,
 };
 use rydshift_ir::island::home::{DirectParam, Scalar};
 use rydshift_ir::std_item::StdType;
 use rydshift_ir::symbol::SymbolId;
 use rydshift_ir::types::{FloatType, IntType};
 
-use super::home::{home, place};
+use super::home::home;
 use crate::resolve::Resolver;
 use crate::resolve::paths::std_path;
+use normalized::normalized;
+
+mod given;
+mod normalized;
+mod records;
 
 /// How many fields the longest tuple the codec knows has.
 const LONGEST_TUPLE: usize = 8;
@@ -186,112 +185,6 @@ impl<'r, 'tcx> Crosser<'r, 'tcx> {
 
     fn tcx(&self) -> TyCtxt<'tcx> {
         self.resolver.tcx
-    }
-
-    /// The fields of a variant as a pattern names them, each checked to cross.
-    fn fields(&mut self, variant: &VariantDef, walked: &mut Walked) -> Result<Fields, Refused> {
-        let tcx = self.tcx();
-        for field in &variant.fields {
-            self.value(
-                tcx.type_of(field.did)
-                    .instantiate_identity()
-                    .skip_normalization(),
-                walked,
-            )?;
-        }
-        Ok(match variant.ctor_kind() {
-            Some(CtorKind::Const) => Fields::Unit,
-            Some(CtorKind::Fn) => Fields::Tuple(variant.fields.len()),
-            None => Fields::Named(
-                variant
-                    .fields
-                    .iter()
-                    .map(|field| field.ident(tcx).to_string())
-                    .collect(),
-            ),
-        })
-    }
-
-    /// The struct or enum of the crate `adt` is, when a handle could hold its values: one that
-    /// is generic over no type, declared in a module.
-    pub(super) fn holdable(&self, adt: AdtDef<'tcx>) -> Option<SymbolId> {
-        let tcx = self.tcx();
-        let local = adt.did().as_local()?;
-        (!is_generic(tcx, local) && tcx.def_kind(tcx.local_parent(local)) == DefKind::Mod)
-            .then(|| self.resolver.symbol_of(adt.did()))
-            .flatten()
-    }
-
-    /// A struct or an enum of the crate, as a value that crosses field by field. Where it does
-    /// not, its values could cross by their handles were they kept in the island.
-    fn record(
-        &mut self,
-        ty: Ty<'tcx>,
-        adt: AdtDef<'tcx>,
-        walked: &mut Walked,
-    ) -> Result<(), Refused> {
-        let seed = self.holdable(adt);
-        self.record_fields(ty, adt, walked)
-            .map_err(|refused| refused.seeding(seed))
-    }
-
-    fn record_fields(
-        &mut self,
-        ty: Ty<'tcx>,
-        adt: AdtDef<'tcx>,
-        walked: &mut Walked,
-    ) -> Result<(), Refused> {
-        let tcx = self.tcx();
-        let refused = |why| Refused::of(ty, Some(why));
-        let Some(local) = adt.did().as_local() else {
-            return Err(Refused::of(ty, None));
-        };
-        if adt.is_union() {
-            return Err(Refused::of(ty, None));
-        }
-        if is_generic(tcx, local) {
-            return Err(refused(Why::Generic));
-        }
-        if adt.destructor(tcx).is_some() {
-            return Err(refused(Why::Destructor));
-        }
-        if self.walking.contains(&adt.did()) {
-            return Err(refused(Why::Recursive));
-        }
-        let Some(symbol) = self.resolver.symbol_of(adt.did()) else {
-            return Err(Refused::of(ty, None));
-        };
-        walked.records.insert(symbol);
-        if self.records.contains_key(&symbol) {
-            return Ok(());
-        }
-        let module = tcx.local_parent(local);
-        if tcx.def_kind(module) != DefKind::Mod {
-            return Err(refused(Why::Local));
-        }
-        let place = place(tcx, module, self.shared)
-            .map_err(|reason| refused(Why::Unplaced(Box::new(reason))))?;
-        self.walking.push(adt.did());
-        let shape = if adt.is_enum() {
-            adt.variants()
-                .iter()
-                .map(|variant| Ok((variant.name.to_string(), self.fields(variant, walked)?)))
-                .collect::<Result<Vec<(String, Fields)>, Refused>>()
-                .map(RecordShape::Enum)
-        } else {
-            self.fields(adt.non_enum_variant(), walked)
-                .map(RecordShape::Struct)
-        };
-        self.walking.pop();
-        self.records.insert(
-            symbol,
-            Record {
-                name: tcx.item_ident(local).to_string(),
-                place,
-                shape: shape?,
-            },
-        );
-        Ok(())
     }
 
     /// The type of the standard library `ty` is, when it is one.
@@ -456,6 +349,12 @@ impl<'r, 'tcx> Crosser<'r, 'tcx> {
         let signature = tcx.instantiate_bound_regions_with_erased(
             tcx.fn_sig(def).instantiate_identity().skip_normalization(),
         );
+        let inputs: Vec<Ty<'tcx>> = signature
+            .inputs()
+            .iter()
+            .map(|input| normalized(tcx, def, *input))
+            .collect();
+        let output = normalized(tcx, def, signature.output());
         let idents = tcx.fn_arg_idents(def);
         // A parameter that is taken apart, or not named at all, has no name of its own.
         let names: Vec<String> = (0..signature.inputs().len())
@@ -468,7 +367,7 @@ impl<'r, 'tcx> Crosser<'r, 'tcx> {
             .collect();
         let mut walked = Walked::default();
         let mut lends = Vec::new();
-        for (input, name) in signature.inputs().iter().zip(&names) {
+        for (input, name) in inputs.iter().zip(&names) {
             let lend =
                 self.lend(*input, &mut walked)
                     .map_err(|refused| CannotCross::Parameter {
@@ -477,7 +376,6 @@ impl<'r, 'tcx> Crosser<'r, 'tcx> {
                     })?;
             lends.push(lend);
         }
-        let output = signature.output();
         let given = self
             .given(output, &mut walked)
             .map_err(|refused| CannotCross::Output {
@@ -487,8 +385,7 @@ impl<'r, 'tcx> Crosser<'r, 'tcx> {
             .map_err(|refused| CannotCross::Output {
                 ty: refused.within(output),
             })?;
-        let direct: Option<Vec<DirectParam>> = signature
-            .inputs()
+        let direct: Option<Vec<DirectParam>> = inputs
             .iter()
             .map(|input| direct_param(*input, self.memory))
             .collect();

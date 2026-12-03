@@ -410,7 +410,6 @@ pub fn classify(
         thread_local_drops,
         records: crosser.records,
         trait_impls: trait_impls(&implemented, &handles),
-        implemented,
         seeded: seeded.clone(),
         destructors: destructors(resolver, &handles),
         handles,

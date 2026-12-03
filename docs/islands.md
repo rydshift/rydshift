@@ -107,14 +107,12 @@ island holds it, and every item that names it is set aside with it (`select/shar
 those that translated code reaches and that cannot be an island function is an error, since the
 static would be held twice. A method of a trait's impl that names one is no function translated
 code calls, so the type it is an impl for is set aside with it: its values stay in the island,
-where the method runs, and translated code holds them by handles. The same is true of any item
-of a trait's impl that is set aside and cannot be an island function, which translated code
-reaches through the trait by no name a caller could be set aside for, and of a struct or enum of
-the crate that a function takes or gives and that keeps it from being one, a value that has a
-destructor, borrows or holds what does not cross as bytes: a handle holds any value. Selection
-gives each such type as a seed (`Selection::seeds`), and the crate is classified again with it
-seeded, since what crosses is decided by the types whose values stay in the island, until a
-selection seeds nothing. A thread drops its
+where the method runs, and translated code holds them by handles. The same is true of a struct
+or enum of the crate that a function set aside takes or gives and that keeps it from being an
+island function, a value that has a destructor, borrows or holds what does not cross as bytes: a
+handle holds any value. Selection gives each such type as a seed (`Selection::seeds`), and the
+crate is classified again with it seeded, since what crosses is decided by the types whose
+values stay in the island, until a selection seeds nothing. A thread drops its
 `thread_local!` values in one list, the last made first, so once the island holds one whose value
 has a destructor it holds every such key of the crate, and what names them runs there too. A
 set-aside item is never silently absent otherwise. An island's pointers are as wide as those the
