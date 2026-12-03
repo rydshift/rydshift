@@ -6,6 +6,7 @@ mod calls;
 pub mod classify;
 mod clauses;
 mod closures;
+pub mod constructors;
 mod crossing;
 mod crossing_closures;
 pub mod deferred;
@@ -68,6 +69,7 @@ pub struct Resolver<'tcx> {
     set_aside: BTreeSet<SymbolId>,
     /// The items set aside that are reached through an export of an island.
     islands: BTreeMap<SymbolId, Export>,
+    constructors: RefCell<constructors::Constructors>,
     /// The types set aside whose values stay in the island, and the exports that drop and copy
     /// one.
     opaque: BTreeMap<SymbolId, Opaque>,
@@ -434,6 +436,7 @@ pub fn declare_crate(
             layouts: rydshift_ir::backend::LayoutHanding::Whole,
         },
         islands: BTreeMap::new(),
+        constructors: RefCell::default(),
         opaque: BTreeMap::new(),
         spans: RefCell::new(SpanTable::new(own)),
         symbols: RefCell::new(symbols),

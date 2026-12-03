@@ -121,6 +121,12 @@ pub fn resolve_items(resolver: &Resolver<'_>, module: LocalDefId) -> Vec<Item> {
                 if !resolver.is_host_type(def_id.to_def_id()) =>
             {
                 items.extend(resolve_adt(resolver, def_id).map(Item::Adt));
+                items.extend(
+                    resolver
+                        .constructor_functions(def_id.to_def_id())
+                        .into_iter()
+                        .map(Item::Function),
+                );
             }
             DefKind::TyAlias => {
                 items.extend(resolve_type_alias(resolver, def_id).map(Item::TypeAlias));

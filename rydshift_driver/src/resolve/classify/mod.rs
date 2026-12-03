@@ -2,6 +2,7 @@
 //! may have no exact form for. A need is read off rustc's own types and THIR, so an item
 //! that has one never has to be resolved to find it.
 
+mod built;
 mod crossing;
 mod forced;
 mod foreign;
@@ -32,6 +33,7 @@ use rydshift_ir::symbol::{SpanId, SymbolId};
 use super::Resolver;
 use super::items::free_items;
 use super::thread_local::ThreadLocalPart;
+use built::{add_constructors, constructors};
 use crossing::Crosser;
 use forced::forced_items;
 use foreign::foreign_imports;
@@ -41,7 +43,7 @@ use handles::{
 };
 use home::{root_file, shared_files};
 use layout::layout_facts;
-use scan::{scan_body, type_needs};
+use scan::{Built, scan_body, type_needs};
 use through::Through;
 
 /// The needs found so far: by owner, each at most once per place.
@@ -57,6 +59,8 @@ struct Found<'r, 'tcx> {
     mentioned: BTreeMap<SymbolId, BTreeSet<Owner>>,
     /// For each trait and struct or enum, what calls code that requires the trait of it.
     bound: FxHashMap<(DefId, DefId), BTreeSet<Owner>>,
+    /// For each struct and enum of the crate, what builds a value of it of fields alone.
+    built: BTreeMap<SymbolId, Vec<(Owner, Built)>>,
 }
 
 impl<'tcx> Found<'_, 'tcx> {
@@ -187,6 +191,7 @@ pub fn classify(
         touched: BTreeMap::new(),
         mentioned: BTreeMap::new(),
         bound: FxHashMap::default(),
+        built: BTreeMap::new(),
     };
     for module in modules {
         for def in free_items(resolver, *module) {
@@ -242,6 +247,11 @@ pub fn classify(
         }
         for pair in scanned.bounds {
             found.bound.entry(pair).or_default().insert(by);
+        }
+        for built in scanned.built {
+            if let Some(adt) = resolver.symbol_of(built.adt) {
+                found.built.entry(adt).or_default().push((by, built));
+            }
         }
         for symbol in scanned
             .named
@@ -335,6 +345,8 @@ pub fn classify(
         seeded.extend(holding);
     }
     let handles = handle_types(resolver, &needy, &shared);
+    let mut crosser = Crosser::new(resolver, &shared, &handles, memory);
+    let constructors = constructors(resolver, &mut crosser, &mut found);
     // What reaches the representation of a type whose values may stay in an island, and what
     // has a value of one.
     let representations: BTreeMap<SymbolId, BTreeMap<Owner, SpanId>> = found
@@ -380,7 +392,7 @@ pub fn classify(
         .collect::<BTreeSet<SymbolId>>()
         .into_iter()
         .collect();
-    let reach: BTreeMap<SymbolId, Reach> = resolver
+    let mut reach: BTreeMap<SymbolId, Reach> = resolver
         .symbol_ids
         .borrow()
         .iter()
@@ -412,14 +424,14 @@ pub fn classify(
             }
         }
     }
-    let mut crosser = Crosser::new(resolver, &shared, &handles, memory);
-    let candidates = resolver
+    let mut candidates = resolver
         .symbol_ids
         .borrow()
         .iter()
         .filter(|(_, symbol)| concerned.contains(symbol))
         .filter_map(|(def, symbol)| Some((*symbol, crosser.candidate(def.as_local()?))))
         .collect();
+    let constructors = add_constructors(constructors, &mut candidates, &mut reach);
     let needs = found
         .sites
         .into_iter()
@@ -457,6 +469,7 @@ pub fn classify(
         mentions,
         forced: forced.symbols,
         island_callers,
+        constructors,
         foreign: foreign_imports(tcx),
         platform,
         layouts: layout_facts(tcx)

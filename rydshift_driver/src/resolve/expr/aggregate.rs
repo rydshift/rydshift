@@ -1,9 +1,9 @@
 //! Tuples, arrays, algebraic data types and their fields.
 
-use rustc_middle::thir::{ExprId, ExprKind};
+use rustc_middle::thir::{AdtExprBase, ExprId, ExprKind};
 use rustc_middle::ty::{ConstKind, Ty, TyKind};
 use rustc_span::Span;
-use rydshift_ir::call::Call;
+use rydshift_ir::call::{Call, CallItem};
 use rydshift_ir::constructor::StdConstructor;
 use rydshift_ir::expression::{Expression, ExpressionKind, Literal, RepeatedValue, StdField};
 use rydshift_ir::std_item::StdType;
@@ -14,6 +14,7 @@ use rydshift_ir::types::{ArrayLength, ComputedLength};
 
 use super::super::body::BodyResolver;
 use super::super::calls::unmade::unreached;
+use super::super::constructors::Constructed;
 use super::super::paths::{is_transparent_wrapper, std_path};
 use super::helpers::{UpdateBase, adt_base};
 
@@ -211,6 +212,37 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                 let Some(symbol) = self.resolver.symbol_of(adt.adt_def.did()) else {
                     return self.unresolved(id, "an unresolved algebraic data type");
                 };
+                // A value of a type that keeps its values in the island is built there.
+                if matches!(adt.base, AdtExprBase::None)
+                    && let Some(constructor) = self.resolver.exported_constructor(&Constructed {
+                        adt: adt.adt_def.did(),
+                        variant: adt.variant_index,
+                        order: adt.fields.iter().map(|field| field.name).collect(),
+                    })
+                {
+                    return Expression {
+                        kind: ExpressionKind::Call {
+                            call: Call {
+                                item: CallItem::Function(constructor),
+                                type_arguments: Vec::new(),
+                                selected_self_ty: None,
+                                const_arguments: Vec::new(),
+                                proofs: Vec::new(),
+                                layouts: None,
+                                caller: None,
+                                site: None,
+                                provided: None,
+                            },
+                            arguments: adt
+                                .fields
+                                .iter()
+                                .map(|field| self.expr(field.expr))
+                                .collect(),
+                        },
+                        ty: self.ty(expr.ty, span),
+                        span: self.resolver.span(span),
+                    };
+                }
                 let UpdateBase {
                     base,
                     copied_fields: copied_base_fields,

@@ -70,6 +70,10 @@ pub struct Classification {
     /// crate instantiates in its own island, with the first such function and where it is
     /// named: each is set aside with it.
     pub island_callers: BTreeMap<Owner, (SymbolId, SpanId)>,
+    /// The constructors of the types whose values may stay in the island, each with its type:
+    /// each builds a value there of fields that cross, for code that cannot run in the island.
+    /// One is a candidate, reached by what builds such a value.
+    pub constructors: BTreeMap<SymbolId, SymbolId>,
     /// The layout of every type the crate asks the layout of.
     pub layouts: Vec<LayoutFact>,
     /// What the crate declares in `extern` blocks.

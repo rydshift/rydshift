@@ -298,6 +298,15 @@ pub fn select(
                 break;
             }
         }
+        // A type that keeps its values in the island builds them there, by a constructor, for
+        // what cannot run in the island itself.
+        selection.set_aside.extend(
+            classification
+                .constructors
+                .iter()
+                .filter(|(_, adt)| opaque.contains(adt))
+                .map(|(constructor, _)| *constructor),
+        );
     }
     let mut promoted: Vec<SymbolId> = selection.set_aside.iter().copied().collect();
     while let Some(inner) = promoted.pop() {

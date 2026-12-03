@@ -7,6 +7,7 @@
 
 mod aside;
 
+pub mod crossed_built;
 pub mod crossed_linked;
 pub mod crossed_ordered;
 pub mod crossed_paths;

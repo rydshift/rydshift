@@ -95,7 +95,12 @@ translated code in another crate holds the value: the declaring dependency's man
 drop and copy exports, and the program's one island includes that manifest. A dependency's public struct
 or enum that holds such a value in its fields, at any depth, keeps its values in the island too
 (`holding_types`), so a crate that links it lends one to its island where the island reaches
-what it holds. Within the declaring crate, whatever reads or builds its fields or tells
+what it holds. A value of such a type that an item which cannot be an island function itself
+builds of fields alone, each crossing whole, is built in the island by a constructor of its
+variant: an island function that takes the fields in the order they are written, which is the
+order Rust evaluates them in, and gives the value's handle (`classify/built.rs`,
+`Classification::constructors`). The item stays translated and calls it, so generic code builds
+such a value without running in the island. Within the declaring crate, whatever reads or builds its fields or tells
 its variants apart is set aside with it (`representations`), and so is such code of a crate that
 links it, which reaches only the fields Rust lets it: the program's one island compiles each
 crate's set-aside code beside the crates it links, and a handle is an address any of them reads.

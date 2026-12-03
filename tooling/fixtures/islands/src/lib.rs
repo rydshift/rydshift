@@ -1,6 +1,7 @@
 //! Parity fixtures for islands: functions TypeScript cannot express, compiled to WebAssembly
 //! and called from the generated code. Each `pub mod` is a fixture module, as in `fixtures`.
 
+pub mod island_built;
 pub mod island_bytes;
 pub mod island_capacities;
 pub mod island_dependency;

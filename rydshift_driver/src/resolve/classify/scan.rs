@@ -1,10 +1,11 @@
 //! The needs in one type, and in one body.
 
+use rustc_abi::{FieldIdx, VariantIdx};
 use rustc_hir::Mutability;
 use rustc_hir::def::DefKind;
 use rustc_hir::def_id::{DefId, LocalDefId};
 use rustc_middle::thir::visit::{Visitor, walk_expr, walk_pat};
-use rustc_middle::thir::{Expr, ExprKind, Pat, PatKind, Thir};
+use rustc_middle::thir::{AdtExprBase, Expr, ExprKind, Pat, PatKind, Thir};
 use rustc_middle::ty::{
     EarlyBinder, GenericArgsRef, Instance, InstanceKind, Ty, TyCtxt, TyKind, TypingEnv,
     Unnormalized,
@@ -64,6 +65,15 @@ const VARIANT_FUNCTIONS: [&str; 3] = [
     "core::intrinsics::discriminant_value",
 ];
 
+/// A value of a struct or an enum built of fields alone: its variant, its fields in the order
+/// they are written, which is the order they are evaluated in, and where.
+pub(super) struct Built {
+    pub adt: DefId,
+    pub variant: VariantIdx,
+    pub order: Vec<FieldIdx>,
+    pub span: Span,
+}
+
 /// What one body does that classification needs to know.
 #[derive(Default)]
 pub(super) struct Scanned {
@@ -77,6 +87,8 @@ pub(super) struct Scanned {
     /// the body's types, with that type: generic code reaches the methods of that impl
     /// through the trait, and only through such a bound.
     pub bounds: Vec<(DefId, DefId)>,
+    /// Each value of a struct or an enum the body builds of fields alone.
+    pub built: Vec<Built>,
     /// The structs, enums and unions whose representation the body reaches, whose fields it
     /// reads or builds a value of, or whose variants it tells apart, each with where it first
     /// does.
@@ -291,6 +303,16 @@ impl<'scan, 'tcx> Visitor<'scan, 'tcx> for BodyScan<'scan, 'tcx> {
         }
         match &expr.kind {
             ExprKind::Field { lhs, .. } => self.touch_type(self.thir[*lhs].ty, expr.span),
+            // A value built of fields alone may be built by a constructor in the island, where
+            // the type keeps its values; one that takes the rest of another reads its fields.
+            ExprKind::Adt(adt) if matches!(adt.base, AdtExprBase::None) => {
+                self.scanned.built.push(Built {
+                    adt: adt.adt_def.did(),
+                    variant: adt.variant_index,
+                    order: adt.fields.iter().map(|field| field.name).collect(),
+                    span: expr.span,
+                });
+            }
             ExprKind::Adt(adt) => self.touch(adt.adt_def.did(), expr.span),
             ExprKind::InlineAsm(_) => self.site(Need::InlineAssembly, expr.span),
             ExprKind::StaticRef { def_id, .. } if self.tcx.is_foreign_item(*def_id) => {

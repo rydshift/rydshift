@@ -22,6 +22,7 @@ use crate::resolve::Resolver;
 use crate::resolve::paths::std_path;
 use normalized::normalized;
 
+mod constructor;
 mod given;
 mod normalized;
 mod records;
@@ -199,6 +200,11 @@ pub(super) struct Crosser<'r, 'tcx> {
 }
 
 impl<'r, 'tcx> Crosser<'r, 'tcx> {
+    /// Whether the values of `adt` may stay in the island, held by handles.
+    pub(super) fn may_keep(&self, adt: SymbolId) -> bool {
+        matches!(self.handles.get(&adt), Some(Ok(_)))
+    }
+
     pub(super) fn new(
         resolver: &'r Resolver<'tcx>,
         shared: &'r BTreeSet<PathBuf>,

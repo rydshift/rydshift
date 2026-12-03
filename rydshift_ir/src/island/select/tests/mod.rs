@@ -401,6 +401,7 @@ fn a_need_the_back_end_expresses_sets_aside_nothing_around_it() {
     assert_eq!(selection.set_aside, ids(&[9]));
 }
 
+mod constructors;
 mod handles;
 mod instantiated;
 mod islands;
