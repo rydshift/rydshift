@@ -34,6 +34,12 @@ impl SwiftCodegen<'_> {
             Type::Str => Runtime::Str.ty(Vec::new()),
             Type::Int(int) => integer(*int),
             Type::Float(float_type) => float(*float_type),
+            // A slice of values that stay in an island stays there with them, however it is
+            // borrowed.
+            Type::Reference { pointee, .. } if self.kept_elements(pointee) => {
+                Runtime::IslandElements.ty(Vec::new())
+            }
+            Type::Slice(_) if self.kept_elements(ty) => Runtime::IslandElements.ty(Vec::new()),
             // A shared reference is the value it refers to: Rust keeps that from changing while
             // it is borrowed.
             Type::Reference {

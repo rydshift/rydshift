@@ -33,3 +33,16 @@ public struct IslandHandle: Equatable, Sendable {
         self.address = address
     }
 }
+
+/// A slice of values that stay in an island, lent where its elements are and how many there are
+/// (`rydshift_island/src/wire/handle.rs`): the island's `usize`s. Nothing of it is the program's
+/// to drop.
+public struct IslandElements: Equatable, Sendable {
+    public let start: Swift.UInt
+    public let length: Swift.UInt
+
+    public init(start: Swift.UInt, length: Swift.UInt) {
+        self.start = start
+        self.length = length
+    }
+}

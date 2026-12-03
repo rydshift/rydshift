@@ -18,6 +18,27 @@ export const handle: Wire<Handle> = {
 	decode: (reader) => new Handle(readU64(reader)),
 };
 
+/**
+ * A slice of values that stay in an island, lent where its elements are and how many there are,
+ * each as wide as the island's pointers. The program holds it as it holds a reference; nothing
+ * of it is the program's to drop.
+ */
+export class HandleElements {
+	constructor(
+		public start: bigint,
+		public length: bigint,
+	) {}
+}
+
+/** A slice of values that stay in the island, which crosses as where its elements are and how many. */
+export const handleElements: Wire<HandleElements> = {
+	encode(writer, value) {
+		writeU64(writer, value.start);
+		writeU64(writer, value.length);
+	},
+	decode: (reader) => new HandleElements(readU64(reader), readU64(reader)),
+};
+
 /** A value of a `Copy` type, released through the export `release` of `island`. */
 interface Unreached {
 	readonly island: Island;

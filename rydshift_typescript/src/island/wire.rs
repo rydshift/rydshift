@@ -116,6 +116,13 @@ impl<'a> TsCodegen<'_, 'a> {
                 mutable: false,
                 pointee,
             } => self.crossing_wire(pointee, crossing, span),
+            // A slice of values that stay in the island is lent where they are.
+            Type::Slice(element) if self.stays_in_island(element) => match crossing {
+                Crossing::Island => self.island_member(IslandMember::HandleElements),
+                Crossing::Message(_) => {
+                    self.uncrossed(span, crossing, "a slice of values that stay in an island")
+                }
+            },
             Type::Slice(element) => self.js.call(
                 self.island_member(IslandMember::Vec),
                 [self.crossing_wire(element, crossing, span)],

@@ -450,6 +450,7 @@ impl Runtime {
             Runtime::IslandCodecs => "IslandCodecs",
             Runtime::IslandEntries => "IslandEntries",
             Runtime::IslandHandle => "IslandHandle",
+            Runtime::IslandElements => "IslandElements",
             Runtime::IslandKept => "IslandKept",
             Runtime::IslandReader => "IslandReader",
             Runtime::IslandWriter => "IslandWriter",

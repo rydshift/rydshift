@@ -13,6 +13,7 @@ mod wire;
 
 mod copied;
 mod entries;
+mod rows;
 
 use std::cell::Cell;
 use std::hint::black_box;

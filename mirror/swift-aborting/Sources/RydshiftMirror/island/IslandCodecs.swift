@@ -96,4 +96,18 @@ public enum IslandCodecs {
                 IslandHandle(address: reader.number(Swift.UInt.self))
             })
     }
+
+    /// A slice of values that stay in the island, as where its elements are and how many, each
+    /// the island's `usize`.
+    public static var handleElements: IslandCodec<IslandElements> {
+        IslandCodec(
+            encode: { (value: IslandElements, writer: inout IslandWriter) in
+                writer.number(value.start)
+                writer.number(value.length)
+            },
+            decode: { (reader: inout IslandReader) -> IslandElements in
+                let start = reader.number(Swift.UInt.self)
+                return IslandElements(start: start, length: reader.number(Swift.UInt.self))
+            })
+    }
 }

@@ -24,6 +24,7 @@ pub mod island_paths;
 pub mod island_places;
 pub mod island_pointer_sized;
 pub mod island_program;
+pub mod island_rows;
 pub mod island_scalars;
 pub mod island_slices;
 pub mod island_statics;

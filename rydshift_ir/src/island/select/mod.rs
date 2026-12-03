@@ -22,7 +22,7 @@ use crate::symbol::{ModuleId, SpanId, SymbolId, SymbolTable};
 use build::build;
 use choose::choose;
 use kept::{internal_methods, visible_types};
-use promote::{instantiated, island_callers_refused, promote_callers};
+use promote::{instantiated, island_callers_refused, promote_callers, row_callers};
 use report::{Refused, reported};
 use shared::{share_state, shared_state};
 
@@ -336,6 +336,14 @@ pub fn select(
                 .collect();
             let chosen =
                 choose(classification, host, &roots, &opaque).reached(classification, &set_aside);
+            // A caller that would lend a row it holds as a slice of kept values runs in the
+            // island instead, with whatever only it names.
+            let callers = row_callers(classification, &chosen.candidates, &set_aside);
+            if !callers.is_empty() {
+                selection.set_aside.extend(callers);
+                follow(classification, &mut selection.set_aside);
+                continue;
+            }
             let given = chosen.given();
             if given.is_subset(&visible) {
                 break (set_aside, chosen);

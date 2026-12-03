@@ -423,6 +423,7 @@ runtime_names! {
         RangeBoundsRecord => "RangeBoundsRecord",
         SliceIndexRecord => "SliceIndexRecord",
         Handle => "Handle",
+        HandleElements => "HandleElements",
         Host => "Host",
         HostFunction => "HostFunction",
         PromiseFuture => "PromiseFuture",

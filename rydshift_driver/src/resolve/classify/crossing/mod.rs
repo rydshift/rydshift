@@ -9,7 +9,7 @@ use rustc_hir::def_id::{DefId, LocalDefId};
 use rustc_middle::ty::{FloatTy, GenericParamDefKind, IntTy, Ty, TyCtxt, TyKind, UintTy};
 use rydshift_ir::backend::IslandMemory;
 use rydshift_ir::island::classification::{
-    Access, Candidate, CannotCross, Crossing, HandleType, Lend, Record, Uncrossed, Why,
+    Access, Borrowed, Candidate, CannotCross, Crossing, HandleType, Lend, Record, Uncrossed, Why,
 };
 use rydshift_ir::island::home::{DirectParam, Scalar};
 use rydshift_ir::std_item::StdType;
@@ -348,6 +348,16 @@ impl<'r, 'tcx> Crosser<'r, 'tcx> {
                 access
             };
             return handle.map(|()| Lend::Handle(access));
+        }
+        // A slice of values the island keeps is lent where its elements are.
+        if let TyKind::Slice(element) = held.kind()
+            && let Some(handle) = self.handle(*element, walked)
+        {
+            let borrowed = match access {
+                Access::Mutable => Borrowed::Mutable,
+                Access::Shared | Access::Moved | Access::Copied => Borrowed::Shared,
+            };
+            return handle.map(|()| Lend::Elements(borrowed));
         }
         // The export holds anything else it lends for the call, and no longer.
         if ty

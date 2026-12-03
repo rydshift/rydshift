@@ -3,7 +3,9 @@
 
 use std::collections::{BTreeMap, BTreeSet};
 
-use super::super::classification::{Audience, CannotCross, Classification, Owner, Reach};
+use super::super::classification::{
+    Audience, Candidate, CannotCross, Classification, Crossing, Given, Lend, Owner, Reach,
+};
 use super::Rejection;
 use crate::backend::{Capabilities, IslandSupport};
 use crate::symbol::{SymbolId, SymbolTable};
@@ -36,6 +38,48 @@ pub(super) fn promote_callers(classification: &Classification, set_aside: &mut B
             return;
         }
         set_aside.extend(promoted);
+    }
+}
+
+/// What calls an island function that lends or gives a slice of values the island keeps, and
+/// is not set aside: such a slice is where the island keeps the values, which no row translated
+/// code holds is, so each caller is set aside to call the function in the island.
+pub(super) fn row_callers(
+    classification: &Classification,
+    candidates: &BTreeMap<SymbolId, &Candidate>,
+    set_aside: &BTreeSet<SymbolId>,
+) -> BTreeSet<SymbolId> {
+    candidates
+        .iter()
+        .filter(|(_, candidate)| lends_rows(&candidate.crossing))
+        .filter_map(|(symbol, _)| match classification.reach.get(symbol) {
+            Some(Reach::Named(owners) | Reach::Public(owners)) => Some(owners),
+            Some(Reach::Everywhere) | None => None,
+        })
+        .flat_map(|owners| owners.iter())
+        .filter_map(|owner| match owner {
+            Owner::Item(symbol) => Some(*symbol),
+            Owner::Module(_) => None,
+        })
+        .filter(|symbol| !set_aside.contains(symbol))
+        .collect()
+}
+
+/// Whether what crosses lends or gives a slice of values the island keeps.
+fn lends_rows(crossing: &Crossing) -> bool {
+    fn gives(given: &Given) -> bool {
+        match given {
+            Given::ShownElements => true,
+            Given::Option(inner) => gives(inner),
+            Given::Result(success, failure) => gives(success) || gives(failure),
+            Given::Encoded | Given::Handle | Given::Shown => false,
+        }
+    }
+    match crossing {
+        Crossing::Direct { .. } => false,
+        Crossing::Bytes { params, output } => {
+            params.iter().any(|lend| matches!(lend, Lend::Elements(_))) || gives(output)
+        }
     }
 }
 

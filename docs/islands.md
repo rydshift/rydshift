@@ -81,7 +81,12 @@ island, through a copy export, into a box of its own, so a change through one co
 another; one lent by value is read where the program keeps holding it (`Access::Copied`). Such a
 type has no destructor, so the program frees each copy when nothing reaches it: TypeScript
 through a `FinalizationRegistry` (`Island.copiedHandle`, `Island.copyHandle`), Swift in the
-`deinit` of what holds the handle (`IslandKept`, `Island.copy`). This remains true when
+`deinit` of what holds the handle (`IslandKept`, `Island.copy`). A slice of such values that an
+island function is lent or gives back is where the island keeps them, and crosses as where its
+elements are and how many (`Lend::Elements`, `Given::ShownElements`, `Island.handleElements`):
+a row translated code holds is its own and is no such slice, so what calls the function is set
+aside to call it in the island with the row it holds (`row_callers`), while code that keeps such
+values in a row, moves them and lends each alone stays translated. This remains true when
 translated code in another crate holds the value: the declaring dependency's manifest hosts the
 drop and copy exports, and the program's one island includes that manifest. Within the declaring crate, whatever reads or builds its fields or tells
 its variants apart is set aside with it (`representations`), and so is such code of a crate that

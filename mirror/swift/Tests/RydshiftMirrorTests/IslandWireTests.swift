@@ -279,6 +279,17 @@ private func islandEqual<Value: Equatable>(_ expected: Value) -> (Value) -> Swif
     #expect(try islandDecoded(IslandCodecs.handle, [2, 1, 0, 0, 0, 0, 0, 0]) == handle)
 }
 
+@Test(.stdLocations) func islandSlicesOfKeptValuesCrossAsWhereTheirElementsAreAndHowMany() throws {
+    let elements = IslandElements(start: 0x0102, length: 3)
+    #expect(
+        islandHexOf(try islandEncoded(IslandCodecs.handleElements, elements))
+            == "02010000000000000300000000000000")
+    #expect(
+        try islandDecoded(
+            IslandCodecs.handleElements, [2, 1, 0, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 0, 0, 0])
+            == elements)
+}
+
 /// Whether an exit test's process wrote `message` to standard error as it ended: what broke a
 /// contract the program has no panic for.
 func endedWith(_ result: ExitTest.Result?, _ message: Swift.String) -> Swift.Bool {

@@ -195,6 +195,9 @@ pub enum Lend {
     /// The parameter is a value the island keeps, or a reference to one: the export reads
     /// the handle the host holds it by.
     Handle(Access),
+    /// The parameter borrows a slice of values the island keeps: the export reads where the
+    /// elements are and how many, and lends the slice there.
+    Elements(Borrowed),
     /// The parameter is a formatter: the export reads how it formats, lends a formatter of
     /// the same options, and writes back what was written to it when the call ends, however
     /// it ends.
@@ -212,6 +215,13 @@ pub enum Access {
     Mutable,
 }
 
+/// How a slice of values the island keeps is lent.
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub enum Borrowed {
+    Shared,
+    Mutable,
+}
+
 /// How what a function gives back is written for the host.
 #[derive(Clone, PartialEq, Eq, Debug)]
 pub enum Given {
@@ -221,6 +231,8 @@ pub enum Given {
     Handle,
     /// A reference to a value the island keeps, written as where the value is.
     Shown,
+    /// A slice of values the island keeps, written as where its elements are and how many.
+    ShownElements,
     /// An option of what is given.
     Option(Box<Given>),
     /// A result of what is given on each side.

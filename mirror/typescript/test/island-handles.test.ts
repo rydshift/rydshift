@@ -1,8 +1,16 @@
 import { describe, expect, it } from "vitest";
 import { u32 } from "../src/island/codec.ts";
-import { copiedHandle, copyHandle, handle, Handle, release } from "../src/island/handle.ts";
+import {
+	copiedHandle,
+	copyHandle,
+	handle,
+	Handle,
+	HandleElements,
+	handleElements,
+	release,
+} from "../src/island/handle.ts";
 import { begin, send } from "../src/island/island.ts";
-import { finish, string } from "../src/island/wire.ts";
+import { finish, string, vec } from "../src/island/wire.ts";
 import { RustPanic } from "../src/lang/panic.ts";
 import { probe, thrown, written } from "./island-probe.ts";
 
@@ -95,5 +103,36 @@ describe("a value that stays in an island", () => {
 		const again = begin();
 		string.encode(again, "after");
 		expect(handle.decode(send(island, "probe_tally", again))).toBeInstanceOf(Handle);
+	});
+
+	it("in a row is lent where the row's elements are, read there and changed in place", async () => {
+		const island = await probe();
+		const made = begin();
+		vec(string).encode(made, ["figs", "limes", "dates"]);
+		const answer = send(island, "probe_counts", made);
+		const row = handle.decode(answer);
+		const elements = handleElements.decode(answer);
+		finish(answer);
+		expect(elements).toBeInstanceOf(HandleElements);
+		expect(elements.length).toBe(3n);
+		const lent = (export_: string): ReturnType<typeof send> => {
+			const writer = begin();
+			handleElements.encode(writer, elements);
+			return send(island, export_, writer);
+		};
+		for (const expected of [3, 6]) {
+			const counted = lent("probe_count_each");
+			expect(u32.decode(counted)).toBe(expected);
+			finish(counted);
+		}
+		const read = lent("probe_read_counts");
+		expect(vec(string).decode(read)).toEqual(["figs 2", "limes 2", "dates 2"]);
+		// What the island lends of the slice is where those elements are in it.
+		const rest = handleElements.decode(read);
+		finish(read);
+		expect(rest.length).toBe(2n);
+		expect(rest.start > elements.start).toBe(true);
+		const { output } = written(() => release(island, "probe_release_counts", row));
+		expect(output).toBe("");
 	});
 });

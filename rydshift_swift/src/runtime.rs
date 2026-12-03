@@ -482,6 +482,8 @@ pub(crate) enum Runtime {
     IslandCodecs,
     IslandEntries,
     IslandHandle,
+    /// A slice of values that stay in an island, by where its elements are and how many.
+    IslandElements,
     IslandKept,
     IslandReader,
     IslandWriter,

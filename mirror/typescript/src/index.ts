@@ -335,7 +335,7 @@ export {
 export type { FsDirBuilderType, FsDirEntryType, FsFileObject, FsFileTimesType, FsFileTypeType, FsMetadataType, FsOpenOptionsType, FsPermissionsType, FsReadDirType, FsTryLockErrorType } from "./fs/index.ts";
 export { Island } from "./island/index.ts";
 export type { IslandType } from "./island/index.ts";
-export type { Handle } from "./island/index.ts";
+export type { Handle, HandleElements } from "./island/index.ts";
 export { Layouts, TryFromSliceError } from "./slice/index.ts";
 export type { TryFromSliceErrorType } from "./slice/index.ts";
 export type { RustLayout, SliceIndexRecord, SortLayout } from "./slice/index.ts";

@@ -362,6 +362,15 @@ impl<'a> TsCodegen<'_, 'a> {
                     name.map_or_else(|| js.ty_never(), |name| self.named_projection(&name, ty))
                 }
             },
+            // A slice of values that stay in an island stays there with them.
+            Type::Reference { pointee, .. }
+                if matches!(**pointee, Type::Slice(_)) && self.stays_in_island(pointee) =>
+            {
+                self.runtime_type(RuntimeType::HandleElements)
+            }
+            Type::Slice(element) if self.stays_in_island(element) => {
+                self.runtime_type(RuntimeType::HandleElements)
+            }
             Type::Reference { pointee, .. } if self.resolved_slice_element(pointee).is_some() => {
                 let Some(element) = self.resolved_slice_element(pointee) else {
                     return js.ty_never();

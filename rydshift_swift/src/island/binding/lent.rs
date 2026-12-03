@@ -43,6 +43,7 @@ impl SwiftCodegen<'_> {
             mutable: true,
             pointee,
         } = ty
+            && !self.kept_elements(pointee)
         {
             return self.lent_to_change(pointee, name, lending, changed, names, place);
         }

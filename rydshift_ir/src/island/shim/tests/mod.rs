@@ -7,7 +7,7 @@ use super::{
     wire_files, wire_module,
 };
 use crate::island::classification::{
-    Access, Crossing, Fields, Given, Home, Lend, Place, Record, RecordShape, Safety,
+    Access, Borrowed, Crossing, Fields, Given, Home, Lend, Place, Record, RecordShape, Safety,
 };
 use crate::island::home::{DirectParam, Scalar};
 use crate::island::manifest::Position;
@@ -273,6 +273,28 @@ fn a_value_the_island_keeps_is_handed_on_by_its_handle_and_given_back_as_one() {
             &home("super::merge", Safety::Safe)
         ),
         "mod __rydshift_exports { use super::*; #[unsafe(export_name = \"__rydshift_island_3\")] pub extern \"C\" fn island_3() { crate::__rydshift_support::answered(|input, output| { let mut input = crate::__rydshift_wire::Input::new(input); let held0: crate::__rydshift_wire::handle::Address = crate::__rydshift_wire::Decode::decode(&mut input)?; let held1: crate::__rydshift_wire::handle::Address = crate::__rydshift_wire::Decode::decode(&mut input)?; let held2: crate::__rydshift_wire::handle::Address = crate::__rydshift_wire::Decode::decode(&mut input)?; input.finish()?; let answer = super::merge(unsafe { crate::__rydshift_wire::handle::take(held0) }, unsafe { crate::__rydshift_wire::handle::borrow(held1) }, unsafe { crate::__rydshift_wire::handle::borrow_mut(held2) }); match answer { ::core::option::Option::None => { crate::__rydshift_wire::Encode::encode(&0_u8, output)?; } ::core::option::Option::Some(given0) => { crate::__rydshift_wire::Encode::encode(&1_u8, output)?; crate::__rydshift_wire::Encode::encode(&crate::__rydshift_wire::handle::give(given0), output)?; } } ::core::result::Result::<(), crate::__rydshift_wire::Fault>::Ok(()) }) } }"
+    );
+}
+
+#[test]
+fn a_slice_of_kept_values_is_lent_and_given_where_its_elements_are() {
+    let crossing = Crossing::Bytes {
+        params: vec![
+            Lend::Elements(Borrowed::Shared),
+            Lend::Elements(Borrowed::Mutable),
+        ],
+        output: Given::ShownElements,
+    };
+    let written = export(
+        "__rydshift_island_4",
+        &crossing,
+        &home("super::pick", Safety::Safe),
+    );
+    assert!(
+        written.contains("let held0: crate::__rydshift_wire::handle::Elements = ")
+            && written.contains("super::pick(unsafe { crate::__rydshift_wire::handle::borrow_elements(held0) }, unsafe { crate::__rydshift_wire::handle::borrow_elements_mut(held1) })")
+            && written.contains("crate::__rydshift_wire::Encode::encode(&crate::__rydshift_wire::handle::show_elements(answer), output)?;"),
+        "{written}"
     );
 }
 

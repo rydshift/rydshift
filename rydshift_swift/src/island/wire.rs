@@ -67,6 +67,12 @@ impl SwiftCodegen<'_> {
         None
     }
 
+    /// Whether `ty` is a slice of values that stay in the island, which stays there with them.
+    pub(crate) fn kept_elements(&self, ty: &Type) -> bool {
+        matches!(ty, Type::Slice(element) if matches!(&**element, Type::Adt(symbol, _, _)
+            if self.context.index.adt(*symbol).is_some_and(|adt| adt.fields().is_none())))
+    }
+
     /// The codec of a value of type `ty`, whose `Value` is the Swift type the back end gives it.
     pub(crate) fn island_codec(&self, ty: &Type, span: SpanId) -> Option<Expression> {
         if let Some(scalar) = Scalar::of(ty) {
@@ -84,6 +90,12 @@ impl SwiftCodegen<'_> {
             Type::Str => Some(codecs(Codec::Text)),
             Type::Std(StdType::String, _) => Some(codecs(Codec::String)),
             Type::Std(StdType::FmtError, _) => Some(codecs(Codec::FmtError)),
+            // A slice of values that stay in the island is lent where they are, however it is
+            // borrowed.
+            Type::Reference { pointee, .. } if self.kept_elements(pointee) => {
+                Some(codecs(Codec::HandleElements))
+            }
+            Type::Slice(_) if self.kept_elements(ty) => Some(codecs(Codec::HandleElements)),
             // What is borrowed crosses as what it borrows, which a shared borrow is in Swift.
             Type::Reference {
                 mutable: false,

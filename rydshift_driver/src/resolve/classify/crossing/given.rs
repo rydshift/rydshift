@@ -51,6 +51,12 @@ impl<'tcx> Crosser<'_, 'tcx> {
                 if let Some(handle) = self.handle(*borrowed, walked) {
                     return handle.map(|()| Given::Shown);
                 }
+                // A slice of values the island keeps stays where it is.
+                if let TyKind::Slice(element) = borrowed.kind()
+                    && let Some(handle) = self.handle(*element, walked)
+                {
+                    return handle.map(|()| Given::ShownElements);
+                }
                 match borrowed.kind() {
                     TyKind::Str => Ok(()),
                     TyKind::Slice(element) => self.encoded(*element, walked),
@@ -91,9 +97,11 @@ impl<'tcx> Crosser<'_, 'tcx> {
                     }
                     Some(StdType::Vec | StdType::Box) if borrows(ty) => match next(self)? {
                         Given::Encoded => Ok(Given::Encoded),
-                        Given::Handle | Given::Shown | Given::Option(_) | Given::Result(..) => {
-                            Err(Refused::of(ty, Some(Why::Held)))
-                        }
+                        Given::Handle
+                        | Given::Shown
+                        | Given::ShownElements
+                        | Given::Option(_)
+                        | Given::Result(..) => Err(Refused::of(ty, Some(Why::Held))),
                     },
                     _ if borrows(ty) => Err(Refused::of(ty, None).seeding(self.holdable(*adt))),
                     _ => self.value(ty, walked).map(|()| Given::Encoded),
@@ -106,7 +114,8 @@ impl<'tcx> Crosser<'_, 'tcx> {
     /// Checks that no value the island keeps, among what `def` gives back, is generic over a
     /// lifetime of a parameter lent as bytes, as `lends` lends them: such a value may borrow
     /// what the export holds, which is gone once the call returns. A reference to a value the
-    /// island keeps borrows nothing lent as bytes, which never holds one.
+    /// island keeps, or to a slice of them, borrows nothing lent as bytes, which never holds
+    /// one.
     pub(super) fn borrows_lent(&self, def: LocalDefId, lends: &[Lend]) -> Result<(), Refused> {
         let tcx = self.tcx();
         let declared = tcx
@@ -118,7 +127,7 @@ impl<'tcx> Crosser<'_, 'tcx> {
             .inputs()
             .iter()
             .zip(lends)
-            .filter(|(_, lend)| !matches!(lend, Lend::Handle(_)))
+            .filter(|(_, lend)| !matches!(lend, Lend::Handle(_) | Lend::Elements(_)))
             .flat_map(|(input, _)| input.walk().filter_map(|part| part.as_region()))
             .filter(|region| !region.is_static())
             .collect();

@@ -265,8 +265,16 @@ impl<'a> TsCodegen<'_, 'a> {
     }
 
     /// Whether a value of type `ty` stays in the island, generated code holding a handle.
-    fn stays_in_island(&self, ty: &Type) -> bool {
-        matches!(ty, Type::Adt(symbol, _, _) if self.index.adt(*symbol).is_some_and(|adt| adt.fields().is_none()))
+    pub(crate) fn stays_in_island(&self, ty: &Type) -> bool {
+        match ty {
+            Type::Adt(symbol, _, _) => self
+                .index
+                .adt(*symbol)
+                .is_some_and(|adt| adt.fields().is_none()),
+            // A slice of values that stay in the island is where they are.
+            Type::Slice(element) => self.stays_in_island(element),
+            _ => false,
+        }
     }
 
     /// How the argument `name`, a mutable reference to a `pointee`, is written for the

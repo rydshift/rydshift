@@ -5,7 +5,7 @@ use std::path::Path;
 
 use rydshift_island::source;
 
-use super::classification::{Access, Crossing, Given, Home, Lend, Record, Safety};
+use super::classification::{Access, Borrowed, Crossing, Given, Home, Lend, Record, Safety};
 use super::manifest::{SourceFile, export_name};
 use crate::island::home::{DirectParam, Scalar};
 
@@ -228,6 +228,7 @@ fn give(given: &Given, value: &str, output: &str, depth: usize) -> String {
         Given::Encoded => encode(value),
         Given::Handle => encode(&format!("{wire}::handle::give({value})")),
         Given::Shown => encode(&format!("{wire}::handle::show({value})")),
+        Given::ShownElements => encode(&format!("{wire}::handle::show_elements({value})")),
         Given::Option(inner) => format!(
             "match {value} {{ {}{}}} ",
             side("::core::option::Option::None", 0, None),
@@ -255,6 +256,7 @@ fn bytes_export(exported: &Exported<'_>, params: &[Lend], output: &Given) -> Str
         let (mutable, ty) = match lend {
             Lend::Changed => ("mut ", String::new()),
             Lend::Handle(_) => ("", format!(": {wire}::handle::Address")),
+            Lend::Elements(_) => ("", format!(": {wire}::handle::Elements")),
             Lend::Formatter => ("", format!(": {wire}::format::Spec")),
             Lend::Owned | Lend::Lent => ("", String::new()),
         };
@@ -278,6 +280,8 @@ fn bytes_export(exported: &Exported<'_>, params: &[Lend], output: &Given) -> Str
             Lend::Handle(Access::Copied) => format!("*{}", handed("borrow")),
             Lend::Handle(Access::Shared) => handed("borrow"),
             Lend::Handle(Access::Mutable) => handed("borrow_mut"),
+            Lend::Elements(Borrowed::Shared) => handed("borrow_elements"),
+            Lend::Elements(Borrowed::Mutable) => handed("borrow_elements_mut"),
             Lend::Formatter => format!("&mut formatter{index}"),
         });
         match lend {
@@ -290,7 +294,7 @@ fn bytes_export(exported: &Exported<'_>, params: &[Lend], output: &Given) -> Str
                     "{wire}::Encode::encode(written{index}.as_str(), output)?; "
                 ));
             }
-            Lend::Owned | Lend::Lent | Lend::Handle(_) => {}
+            Lend::Owned | Lend::Lent | Lend::Handle(_) | Lend::Elements(_) => {}
         }
     }
     let call = call(exported.home, &arguments);

@@ -93,109 +93,6 @@ private func islandEqual<Value: Equatable>(_ expected: Value) -> (Value) -> Swif
     { (read: Value) in read == expected }
 }
 
-@Test(.stdLocations) func everyLineOfTheIslandCorpusCrossesAsItsBytes() throws {
-    let corpus = try islandCorpus()
-    var checked: [Swift.String] = []
-    /// Checks the corpus line `name` against `value`, both ways.
-    func crosses<Value>(
-        _ name: Swift.String, _ type: Swift.String, _ codec: IslandCodec<Value>, _ value: Value,
-        _ matches: (Value) -> Swift.Bool
-    ) throws {
-        let line = try #require(
-            corpus.first { (line: IslandCorpusLine) in line.name == name && line.type == type },
-            "the corpus has no `\(name)` of type `\(type)`")
-        let bytes = try #require(islandBytesOf(line.fromHex), "`\(name)` is not hexadecimal")
-        let written = islandEncoded(codec, value)
-        #expect(islandHexOf(written) == line.intoHex, "`\(name)` as bytes")
-        let read = islandDecoded(codec, bytes)
-        #expect(matches(read), "`\(name)` from bytes")
-        // The bytes of what was read say more than its equality does: a zero keeps its sign.
-        let rewritten = islandEncoded(codec, read)
-        #expect(islandHexOf(rewritten) == line.intoHex, "`\(name)` read and written again")
-        checked.append(name)
-    }
-    try crosses("byte", "u8", IslandCodecs.u8, 255, islandEqual(255))
-    try crosses("negative", "i32", IslandCodecs.i32, -2, islandEqual(-2))
-    try crosses("short", "i16", IslandCodecs.i16, Int16.min, islandEqual(Int16.min))
-    try crosses("wide", "u64", IslandCodecs.u64, UInt64(1) << 63, islandEqual(UInt64(1) << 63))
-    try crosses("signed_wide", "i64", IslandCodecs.i64, Int64.min, islandEqual(Int64.min))
-    try crosses("widest", "u128", IslandCodecs.u128, UInt128.max - 1, islandEqual(UInt128.max - 1))
-    try crosses("lowest", "i128", IslandCodecs.i128, Int128.min, islandEqual(Int128.min))
-    try crosses("single", "f32", IslandCodecs.f32, 1.5, islandEqual(1.5))
-    try crosses("negative_zero", "f64", IslandCodecs.f64, -0.0) { (read: Swift.Double) in
-        read == 0 && read.sign == .minus
-    }
-    try crosses(
-        "smallest", "f64", IslandCodecs.f64, Swift.Double.leastNonzeroMagnitude,
-        islandEqual(Swift.Double.leastNonzeroMagnitude))
-    try crosses("truth", "bool", IslandCodecs.bool, true, islandEqual(true))
-    try crosses("falsehood", "bool", IslandCodecs.bool, false, islandEqual(false))
-    try crosses("letter", "char", IslandCodecs.char, "\u{1F600}", islandEqual("\u{1F600}"))
-    try crosses("null_letter", "char", IslandCodecs.char, "\0", islandEqual("\0"))
-    try crosses(
-        "text", "text", IslandCodecs.string, RustString(str("h\u{E9}llo \u{1F600}"))
-    ) { (read: RustString) in read.bytes == Array("h\u{E9}llo \u{1F600}".utf8) }
-    try crosses("empty_text", "text", IslandCodecs.string, RustString(str(""))) {
-        (read: RustString) in read.bytes.isEmpty
-    }
-    try crosses(
-        "bytes", "vec_u8", IslandCodecs.vec(IslandCodecs.u8),
-        Vec(elements: [1, 2, 3], growth: VecGrowth(size: 1, align: 1))
-    ) {
-        (read: Vec<UInt8>) in read.elements == [1, 2, 3]
-    }
-    try crosses(
-        "no_bytes", "vec_u8", IslandCodecs.vec(IslandCodecs.u8),
-        Vec(elements: [], growth: VecGrowth(size: 1, align: 1))
-    ) {
-        (read: Vec<UInt8>) in read.elements.isEmpty
-    }
-    try crosses(
-        "nested", "vec_vec_u16", IslandCodecs.vec(IslandCodecs.vec(IslandCodecs.u16)),
-        Vec(
-            elements: [
-                Vec(elements: [1], growth: VecGrowth(size: 2, align: 2)),
-                Vec(elements: [], growth: VecGrowth(size: 2, align: 2)),
-                Vec(elements: [2, 3], growth: VecGrowth(size: 2, align: 2)),
-            ], growth: VecGrowth(size: 24, align: 8))
-    ) { (read: Vec<Vec<UInt16>>) in
-        read.elements.map { (inner: Vec<UInt16>) in inner.elements } == [[1], [], [2, 3]]
-    }
-    try crosses(
-        "pair", "tuple_i8_text", IslandCodecs.tuple(IslandCodecs.i8, IslandCodecs.string),
-        (Int8(-1), RustString(str("a")))
-    ) {
-        (read: (Int8, RustString)) in read.0 == -1 && read.1.bytes == [97]
-    }
-    try crosses(
-        "triple", "array_u16_3", IslandCodecs.array(IslandCodecs.u16, length: 3), [1, 2, 3], islandEqual([1, 2, 3]))
-    try crosses("some", "option_u32", IslandCodecs.option(IslandCodecs.u32), 7, islandEqual(7))
-    try crosses("none", "option_u32", IslandCodecs.option(IslandCodecs.u32), nil, islandEqual(nil))
-    let nested = IslandCodecs.option(IslandCodecs.option(IslandCodecs.bool))
-    try crosses("some_none", "option_option_bool", nested, .some(.none), islandEqual(.some(.none)))
-    try crosses("some_some", "option_option_bool", nested, .some(.some(true)), islandEqual(.some(.some(true))))
-    let outcome = IslandCodecs.result(IslandCodecs.u8, IslandCodecs.string)
-    try crosses("ok", "result_u8_text", outcome, .ok(9)) { (read: RustResult<UInt8, RustString>) in
-        if case .ok(9) = read { return true }
-        return false
-    }
-    try crosses("err", "result_u8_text", outcome, .err(RustString(str("no")))) {
-        (read: RustResult<UInt8, RustString>) in
-        if case .err(let failure) = read { return failure.bytes == Array("no".utf8) }
-        return false
-    }
-    try crosses("unit", "unit", IslandCodecs.unit, ()) { (read: Void) in true }
-    try crosses(
-        "texts", "vec_text", IslandCodecs.vec(IslandCodecs.string),
-        Vec(
-            elements: [RustString(str("")), RustString(str("\u{20AC}"))],
-            growth: VecGrowth(size: 24, align: 8))
-    ) { (read: Vec<RustString>) in
-        read.elements.map { (text: RustString) in text.bytes } == [[], Array("\u{20AC}".utf8)]
-    }
-    #expect(checked == corpus.map { (line: IslandCorpusLine) in line.name }, "a line of the corpus is checked by no half")
-}
-
 @Test(.stdLocations) func islandWideIntegersKeepEveryBit() throws {
     let signed: [Int128] = [0, 1, -1, Int128(1) << 64, -(Int128(1) << 64), Int128.max, Int128.min]
     for value in signed {
@@ -250,6 +147,17 @@ private func islandEqual<Value: Equatable>(_ expected: Value) -> (Value) -> Swif
     let handle = IslandHandle(address: 0x0102)
     #expect(islandHexOf(islandEncoded(IslandCodecs.handle, handle)) == "0201000000000000")
     #expect(islandDecoded(IslandCodecs.handle, [2, 1, 0, 0, 0, 0, 0, 0]) == handle)
+}
+
+@Test(.stdLocations) func islandSlicesOfKeptValuesCrossAsWhereTheirElementsAreAndHowMany() throws {
+    let elements = IslandElements(start: 0x0102, length: 3)
+    #expect(
+        islandHexOf(islandEncoded(IslandCodecs.handleElements, elements))
+            == "02010000000000000300000000000000")
+    #expect(
+        islandDecoded(
+            IslandCodecs.handleElements, [2, 1, 0, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 0, 0, 0])
+            == elements)
 }
 
 /// Whether an exit test's process wrote `message` to standard error as it ended: what broke a

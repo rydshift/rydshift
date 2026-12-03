@@ -48,6 +48,8 @@ pub enum IslandMember {
     CopiedHandle,
     /// The copy of a value of a `Copy` type that stays in the island.
     CopyHandle,
+    /// A slice of values that stay in the island, as where its elements are and how many.
+    HandleElements,
     /// The drop of a value that stays in the island.
     Release,
     /// A formatter lent to the island, as how it formats.
@@ -237,6 +239,7 @@ impl IslandMember {
             Self::Handle => "handle",
             Self::CopiedHandle => "copiedHandle",
             Self::CopyHandle => "copyHandle",
+            Self::HandleElements => "handleElements",
             Self::Release => "release",
             Self::Formatter => "formatter",
             Self::Formatted => "formatted",
