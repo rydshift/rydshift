@@ -76,8 +76,12 @@ through a `FinalizationRegistry` (`Island.copiedHandle`, `Island.copyHandle`), S
 `deinit` of what holds the handle (`IslandKept`, `Island.copy`). This remains true when
 translated code in another crate holds the value: the declaring dependency's manifest hosts the
 drop and copy exports, and the program's one island includes that manifest. Within the declaring crate, whatever reads or builds its fields or tells
-its variants apart is set aside with it (`representations`). Code outside that crate cannot be
-moved into the declaring crate's island and is refused when it reaches the representation. A
+its variants apart is set aside with it (`representations`), and so is such code of a crate that
+links it, which reaches only the fields Rust lets it: the program's one island compiles each
+crate's set-aside code beside the crates it links, and a handle is an address any of them reads.
+What reaches them and cannot be set aside or be an island function, such as a generic function
+taken as a value, is refused there, and code of a module that reaches them where it is resolved
+(`reject_linked_fields`). A
 handle crosses as `T`, `&T` or `&mut T`, borrowed for as long as the program likes, `'static`
 among it, since what it reaches is kept by the island until the program lets go of it,
 and comes back as `T`, `&T`, or inside an `Option` or a `Result`. A handle that comes back

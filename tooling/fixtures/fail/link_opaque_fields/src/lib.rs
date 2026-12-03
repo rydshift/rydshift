@@ -1,5 +1,6 @@
 // A type whose values stay in the library's island: a binary of the package holds them by
-// handles, and only code set aside in the library reads, builds or matches their fields.
+// handles, and reads, builds or matches their fields only in its own code set aside for the
+// island, which a generic function taken as a value cannot be.
 
 /// A labelled number behind a raw pointer.
 pub struct Slot {

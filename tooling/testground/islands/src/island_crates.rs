@@ -4,7 +4,8 @@
 //! What an island is compiled from: a dependency's island functions, reached from translated
 //! code and from this crate's island functions, with one copy of their statics, and its generic
 //! ones, which this crate's functions that name them instantiate as its exports; a dependency's
-//! type whose values stay in the program's island; a library's island state its binaries share
+//! types whose values stay in the program's island, one of whose public fields this crate's own
+//! island code reads, builds and matches; a library's island state its binaries share
 //! (`tickets`); what only island code names (raw pointers, a generic reader, a constant and a
 //! static sized by layouts), which needs no export of its own; and the float functions the
 //! runtime runs on Rust's own code compiled to WebAssembly, at the edges and between them,
@@ -12,7 +13,7 @@
 
 use crate::aside::set_aside;
 use fixtures_islands_dependency::{Parcel, checksum, label, stamped, summed, tally, update};
-use fixtures_islands_handle_dependency::IslandValue;
+use fixtures_islands_handle_dependency::{IslandValue, Marked};
 use std::sync::atomic::{AtomicU32, Ordering};
 
 /// Tallies in the island, through the dependency's own function there.
@@ -39,6 +40,27 @@ fn stamp() -> usize {
 /// Instantiates the dependency's generic method of its own type, in this crate's island.
 fn weighed_in(parcel: &Parcel) -> String {
     parcel.weighed("kg")
+}
+
+/// Builds a value the dependency's island keeps, from this crate's own island code.
+fn marked(label: &str, count: u32) -> Marked {
+    Marked {
+        pointer: std::ptr::null(),
+        label: label.to_owned(),
+        count,
+    }
+}
+
+/// Reads and changes its fields, in this crate's island.
+fn marked_label(marked: &mut Marked) -> String {
+    marked.count += 1;
+    format!("{} {}", marked.label, marked.count)
+}
+
+/// Matches it, in this crate's island.
+fn counted(marked: &Marked) -> bool {
+    let Marked { pointer, count, .. } = marked;
+    pointer.is_null() && *count > 2
 }
 
 fn moved(value: IslandValue) -> IslandValue {
@@ -230,6 +252,8 @@ pub fn main() {
     drop(second);
     let last = IslandValue::new("last");
     println!("leaving {}", last.label());
+    let mut mark = marked("mark", 2);
+    println!("{} {}", marked_label(&mut mark), counted(&mark));
     let (ticket, another) = (next_ticket(), next_ticket());
     println!(
         "tickets: {ticket} {another}, {} handed out",

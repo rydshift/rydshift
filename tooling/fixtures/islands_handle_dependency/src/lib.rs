@@ -25,6 +25,14 @@ impl IslandValue {
     }
 }
 
+/// A value whose fields are public, and whose raw pointer keeps it in the island: the crates
+/// that link it read, build and match its fields in their own code set aside for the island.
+pub struct Marked {
+    pub pointer: *const u8,
+    pub label: String,
+    pub count: u32,
+}
+
 impl Drop for IslandValue {
     fn drop(&mut self) {
         println!("dropping {}", self.label);

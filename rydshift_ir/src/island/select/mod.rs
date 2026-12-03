@@ -285,14 +285,10 @@ pub fn select(
                 })
                 .map(|(symbol, _)| *symbol)
                 .collect();
+            // A linked type's fields are reached by this crate's own code set aside, which the
+            // program's one island compiles beside the crate that declares it.
             for owner in opaque
                 .iter()
-                .filter(|adt| {
-                    matches!(
-                        classification.handles.get(adt),
-                        Some(Ok(handle)) if matches!(&handle.hosting, HandleHosting::Local { .. })
-                    )
-                })
                 .filter_map(|adt| classification.representations.get(adt))
                 .flat_map(BTreeMap::keys)
             {
