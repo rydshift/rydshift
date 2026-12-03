@@ -5,7 +5,8 @@
 //! code and from this crate's island functions, with one copy of their statics, and its generic
 //! ones, which this crate's functions that name them instantiate as its exports; a dependency's
 //! types whose values stay in the program's island, one of whose public fields this crate's own
-//! island code reads, builds and matches; a library's island state its binaries share
+//! island code reads, builds and matches, a generic method of its impl for one, called here or
+//! through generic code that requires the trait, and a type of it that holds one; a library's island state its binaries share
 //! (`tickets`); what only island code names (raw pointers, a generic reader, a constant and a
 //! static sized by layouts), which needs no export of its own; and the float functions the
 //! runtime runs on Rust's own code compiled to WebAssembly, at the edges and between them,
@@ -13,7 +14,7 @@
 
 use crate::aside::set_aside;
 use fixtures_islands_dependency::{Parcel, checksum, label, stamped, summed, tally, update};
-use fixtures_islands_handle_dependency::{IslandValue, Marked};
+use fixtures_islands_handle_dependency::{Bag, IslandValue, Marked, Sack, fill};
 use std::sync::atomic::{AtomicU32, Ordering};
 
 /// Tallies in the island, through the dependency's own function there.
@@ -61,6 +62,33 @@ fn marked_label(marked: &mut Marked) -> String {
 fn counted(marked: &Marked) -> bool {
     let Marked { pointer, count, .. } = marked;
     pointer.is_null() && *count > 2
+}
+
+/// Extends a bag through the dependency's generic method, in this crate's island.
+fn extended() -> u32 {
+    let mut bag = Bag::new();
+    bag.extend([4, 5]);
+    bag.total()
+}
+
+/// Fills one through generic code that reaches the method by the trait, in the island too.
+fn filled() -> u32 {
+    let mut bag = Bag::new();
+    fill(&mut bag, 3);
+    bag.total()
+}
+
+/// Builds what holds a bag, in this crate's island.
+fn sack(label: &str) -> Sack {
+    Sack {
+        label: label.to_owned(),
+        bag: Bag::new(),
+    }
+}
+
+/// Reads it where the island keeps it.
+fn sacked(sack: &Sack) -> String {
+    format!("{} holds {}", sack.label, sack.bag.total())
 }
 
 fn moved(value: IslandValue) -> IslandValue {
@@ -254,6 +282,9 @@ pub fn main() {
     println!("leaving {}", last.label());
     let mut mark = marked("mark", 2);
     println!("{} {}", marked_label(&mut mark), counted(&mark));
+    println!("{} {}", extended(), filled());
+    let held = sack("sack");
+    println!("{}", sacked(&held));
     let (ticket, another) = (next_ticket(), next_ticket());
     println!(
         "tickets: {ticket} {another}, {} handed out",

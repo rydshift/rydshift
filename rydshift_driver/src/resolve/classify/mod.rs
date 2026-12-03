@@ -11,16 +11,18 @@ pub(crate) mod layout;
 mod placement;
 pub(in crate::resolve) mod scan;
 mod statics;
+mod through;
 
 use std::collections::{BTreeMap, BTreeSet};
 
+use rustc_data_structures::fx::FxHashMap;
 use rustc_hir::def::DefKind;
-use rustc_hir::def_id::{LOCAL_CRATE, LocalDefId};
+use rustc_hir::def_id::{DefId, LOCAL_CRATE, LocalDefId};
 use rustc_middle::ty::Ty;
 use rustc_span::Span;
 use rydshift_ir::backend::IslandMemory;
 use rydshift_ir::island::classification::{
-    Classification, ItemNeeds, Owner, PlatformCall, Reach, Session,
+    Audience, Classification, ItemNeeds, Owner, PlatformCall, Reach, Session,
 };
 use rydshift_ir::island::manifest::Unit;
 use rydshift_ir::island::path::Forced;
@@ -33,10 +35,14 @@ use super::thread_local::ThreadLocalPart;
 use crossing::Crosser;
 use forced::forced_items;
 use foreign::foreign_imports;
-use handles::{destroyed_types, destructors, handle_types, implemented, trait_impls};
+use handles::{
+    dependency_kept, destroyed_types, destructors, handle_types, holding_types, implemented,
+    trait_impls,
+};
 use home::{root_file, shared_files};
 use layout::layout_facts;
 use scan::{scan_body, type_needs};
+use through::Through;
 
 /// The needs found so far: by owner, each at most once per place.
 struct Found<'r, 'tcx> {
@@ -49,6 +55,8 @@ struct Found<'r, 'tcx> {
     touched: BTreeMap<SymbolId, BTreeMap<Owner, Span>>,
     /// For each struct, enum and union of the crate, what has a value of it.
     mentioned: BTreeMap<SymbolId, BTreeSet<Owner>>,
+    /// For each trait and struct or enum, what calls code that requires the trait of it.
+    bound: FxHashMap<(DefId, DefId), BTreeSet<Owner>>,
 }
 
 impl<'tcx> Found<'_, 'tcx> {
@@ -178,6 +186,7 @@ pub fn classify(
         named: BTreeMap::new(),
         touched: BTreeMap::new(),
         mentioned: BTreeMap::new(),
+        bound: FxHashMap::default(),
     };
     for module in modules {
         for def in free_items(resolver, *module) {
@@ -186,6 +195,7 @@ pub fn classify(
     }
     let mut platform = BTreeMap::new();
     let mut island_callers = BTreeMap::new();
+    let mut through = Through::new(resolver);
     for def in tcx.hir_body_owners() {
         // A binding's body is the platform's operation, and the poll and the drop of a future of
         // what Swift awaits are the runtime's: nothing of them is translated.
@@ -214,16 +224,30 @@ pub fn classify(
                 span: resolver.span(*span),
             });
         }
+        let island_only = scanned
+            .linked
+            .iter()
+            .filter_map(|item| resolver.symbol_of(*item))
+            .find(|symbol| resolver.is_linked_island_only(*symbol))
+            .or_else(|| {
+                scanned
+                    .bounds
+                    .iter()
+                    .find_map(|(bound, adt)| through.island_only(*bound, *adt))
+            });
+        if let Some(symbol) = island_only {
+            island_callers
+                .entry(by)
+                .or_insert_with(|| (symbol, resolver.span(tcx.def_span(def))));
+        }
+        for pair in scanned.bounds {
+            found.bound.entry(pair).or_default().insert(by);
+        }
         for symbol in scanned
             .named
             .into_iter()
             .filter_map(|item| resolver.symbol_of(item))
         {
-            if resolver.is_linked_island_only(symbol) {
-                island_callers
-                    .entry(by)
-                    .or_insert_with(|| (symbol, resolver.span(tcx.def_span(def))));
-            }
             found.named.entry(symbol).or_default().insert(by);
         }
         for (symbol, span) in scanned
@@ -283,7 +307,7 @@ pub fn classify(
     let implemented = implemented(resolver);
     // A type that has a need, and one whose destructor names a static that holds state: its
     // values stay in the island that holds the static, where the destructor runs.
-    let needy: BTreeSet<Owner> = found
+    let mut needy: BTreeSet<Owner> = found
         .sites
         .keys()
         .copied()
@@ -294,6 +318,22 @@ pub fn classify(
         )
         .chain(seeded.iter().copied().map(Owner::Item))
         .collect();
+    // For crates that link this one, a type they can name that holds a kept value is kept too,
+    // so that they can lend it to their islands.
+    let mut seeded = seeded.clone();
+    if resolver.audience() == Audience::Crates {
+        let kept: BTreeSet<SymbolId> = needy
+            .iter()
+            .filter_map(|owner| match owner {
+                Owner::Item(symbol) => Some(*symbol),
+                Owner::Module(_) => None,
+            })
+            .chain(dependency_kept(resolver))
+            .collect();
+        let holding = holding_types(resolver, &kept);
+        needy.extend(holding.iter().copied().map(Owner::Item));
+        seeded.extend(holding);
+    }
     let handles = handle_types(resolver, &needy, &shared);
     // What reaches the representation of a type whose values may stay in an island, and what
     // has a value of one.
@@ -410,7 +450,7 @@ pub fn classify(
         thread_local_drops,
         records: crosser.records,
         trait_impls: trait_impls(&implemented, &handles),
-        seeded: seeded.clone(),
+        seeded,
         destructors: destructors(resolver, &handles),
         handles,
         representations,

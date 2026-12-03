@@ -5,7 +5,10 @@ use rustc_hir::def::DefKind;
 use rustc_hir::def_id::{DefId, LocalDefId};
 use rustc_middle::thir::visit::{Visitor, walk_expr, walk_pat};
 use rustc_middle::thir::{Expr, ExprKind, Pat, PatKind, Thir};
-use rustc_middle::ty::{Instance, InstanceKind, Ty, TyCtxt, TyKind, TypingEnv};
+use rustc_middle::ty::{
+    EarlyBinder, GenericArgsRef, Instance, InstanceKind, Ty, TyCtxt, TyKind, TypingEnv,
+    Unnormalized,
+};
 use rustc_span::{DUMMY_SP, Span};
 use rydshift_ir::need::Need;
 
@@ -67,6 +70,13 @@ pub(super) struct Scanned {
     pub sites: Vec<(Need, Span)>,
     /// The functions, constants and statics of the crate that the body names.
     pub named: Vec<DefId>,
+    /// The functions of other crates that the body names, a trait's method as the method of
+    /// the impl it selects where the body's types select one.
+    pub linked: Vec<DefId>,
+    /// Each trait that what the body calls requires of a struct or an enum, by its bounds at
+    /// the body's types, with that type: generic code reaches the methods of that impl
+    /// through the trait, and only through such a bound.
+    pub bounds: Vec<(DefId, DefId)>,
     /// The structs, enums and unions whose representation the body reaches, whose fields it
     /// reads or builds a value of, or whose variants it tells apart, each with where it first
     /// does.
@@ -147,28 +157,68 @@ impl<'tcx> BodyScan<'_, 'tcx> {
         }
     }
 
-    /// The host binding that naming the function `ty` is the type of reaches, when it is one:
-    /// the function itself, or the method of the impl a trait's method selects.
-    fn binding(&self, ty: Ty<'tcx>) -> Option<DefId> {
+    /// The function that naming the function `ty` is the type of reaches, at the arguments it
+    /// is reached at: the function itself, or the method of the impl a trait's method selects
+    /// where the body's types select one.
+    fn callee(&self, ty: Ty<'tcx>) -> Option<(DefId, GenericArgsRef<'tcx>)> {
         let TyKind::FnDef(function, arguments) = ty.kind() else {
             return None;
         };
-        let is_binding = |def: DefId| has_host_attribute(self.tcx, def);
-        if is_binding(*function) {
+        let arguments = revealed(self.tcx, arguments.skip_binder());
+        if self.tcx.trait_of_assoc(*function).is_none() {
+            return Some((*function, arguments));
+        }
+        // An error resolving it is one rustc has reported, and the trait's method stands.
+        let selected = Instance::try_resolve(self.tcx, self.typing_env, *function, arguments)
+            .ok()
+            .flatten();
+        Some(match selected {
+            Some(Instance {
+                def: InstanceKind::Item(target),
+                args,
+            }) => (target, args),
+            Some(_) | None => (*function, arguments),
+        })
+    }
+
+    /// Records each trait that `function`, reached at `arguments`, requires of a struct or an
+    /// enum: its bounds at those arguments, with what they project normalized.
+    fn bounds(&mut self, function: DefId, arguments: GenericArgsRef<'tcx>) {
+        let tcx = self.tcx;
+        for clause in tcx.param_env(function).caller_bounds() {
+            let Some(bound) = EarlyBinder::bind(tcx, clause)
+                .instantiate(tcx, arguments)
+                .skip_normalization()
+                .as_trait_clause()
+            else {
+                continue;
+            };
+            let bounded = tcx.instantiate_bound_regions_with_erased(bound.self_ty());
+            // A type rustc cannot normalize here is one it has reported, or one no impl of
+            // the crate's selects, and the bound stands as written.
+            let bounded = tcx
+                .try_normalize_erasing_regions(self.typing_env, Unnormalized::new_wip(bounded))
+                .unwrap_or(bounded);
+            if let TyKind::Adt(adt, _) = bounded.kind()
+                && !self.scanned.bounds.contains(&(bound.def_id(), adt.did()))
+            {
+                self.scanned.bounds.push((bound.def_id(), adt.did()));
+            }
+        }
+    }
+
+    /// The host binding that naming the function `ty` is the type of reaches, when it is one:
+    /// the function itself, or the method of the impl a trait's method selects.
+    fn binding(&self, ty: Ty<'tcx>) -> Option<DefId> {
+        let TyKind::FnDef(function, _) = ty.kind() else {
+            return None;
+        };
+        if has_host_attribute(self.tcx, *function) {
             return Some(*function);
         }
-        self.tcx.trait_of_assoc(*function)?;
-        let instance = Instance::try_resolve(
-            self.tcx,
-            self.typing_env,
-            *function,
-            revealed(self.tcx, arguments.skip_binder()),
-        )
-        .ok()??;
-        match instance.def {
-            InstanceKind::Item(target) if is_binding(target) => Some(target),
-            _ => None,
-        }
+        self.callee(ty)
+            .map(|(target, _)| target)
+            .filter(|target| has_host_attribute(self.tcx, *target))
     }
 
     /// The need of naming the function that `ty` is the type of, called or not.
@@ -208,6 +258,21 @@ impl<'scan, 'tcx> Visitor<'scan, 'tcx> for BodyScan<'scan, 'tcx> {
             && function.is_local()
         {
             self.scanned.named.push(*function);
+        }
+        if let TyKind::FnDef(function, arguments) = expr.ty.kind()
+            && let Some((callee, at)) = self.callee(expr.ty)
+        {
+            if callee.is_local() {
+                if callee != *function {
+                    self.scanned.named.push(callee);
+                }
+            } else if !self.scanned.linked.contains(&callee) {
+                self.scanned.linked.push(callee);
+            }
+            self.bounds(*function, revealed(self.tcx, arguments.skip_binder()));
+            if callee != *function {
+                self.bounds(callee, at);
+            }
         }
         if let ExprKind::NamedConst { def_id, .. } | ExprKind::StaticRef { def_id, .. } = &expr.kind
             && def_id.is_local()

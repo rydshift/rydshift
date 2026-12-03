@@ -4,7 +4,7 @@
 use std::collections::BTreeSet;
 
 use rustc_hir::def::DefKind;
-use rustc_hir::def_id::LocalDefId;
+use rustc_hir::def_id::{DefId, LocalDefId};
 use rydshift_ir::island::classification::{Owner, Reach};
 use rydshift_ir::symbol::SymbolId;
 
@@ -68,7 +68,10 @@ impl Found<'_, '_> {
     /// code outside the crate cannot name is reached only by what names it, and one it can
     /// name by that code too; a method of a trait's impl is also reached through the trait, by
     /// whatever is generic over it. A binary's `main` is reached by what runs the program.
-    pub(super) fn reach(&self, def: LocalDefId, named: BTreeSet<Owner>) -> Reach {
+    /// A generic method of a trait's impl for a struct or an enum is in no vtable, so generic
+    /// code reaches it only where something calls it with a bound that requires the trait of
+    /// the type, and that is what reaches it.
+    pub(super) fn reach(&self, def: LocalDefId, mut named: BTreeSet<Owner>) -> Reach {
         let tcx = self.resolver.tcx;
         if tcx
             .entry_fn(())
@@ -76,14 +79,19 @@ impl Found<'_, '_> {
         {
             return Reach::Everywhere;
         }
-        let only_by_name = match tcx.def_kind(def) {
-            DefKind::Fn | DefKind::Const | DefKind::Static { .. } => true,
-            DefKind::AssocFn | DefKind::AssocConst => matches!(
-                tcx.def_kind(tcx.local_parent(def)),
-                DefKind::Impl { of_trait: false }
-            ),
-            _ => false,
-        };
+        let generic_method = self.generic_method(def);
+        if let Some(bound) = generic_method {
+            named.extend(self.bound.get(&bound).into_iter().flatten().copied());
+        }
+        let only_by_name = generic_method.is_some()
+            || match tcx.def_kind(def) {
+                DefKind::Fn | DefKind::Const | DefKind::Static { .. } => true,
+                DefKind::AssocFn | DefKind::AssocConst => matches!(
+                    tcx.def_kind(tcx.local_parent(def)),
+                    DefKind::Impl { of_trait: false }
+                ),
+                _ => false,
+            };
         if !only_by_name {
             Reach::Everywhere
         } else if tcx.effective_visibilities(()).is_reachable(def) {
@@ -91,5 +99,26 @@ impl Found<'_, '_> {
         } else {
             Reach::Named(named)
         }
+    }
+
+    /// Of a generic method of a trait's impl for a struct or an enum, the trait and the type.
+    fn generic_method(&self, def: LocalDefId) -> Option<(DefId, DefId)> {
+        let tcx = self.resolver.tcx;
+        if tcx.def_kind(def) != DefKind::AssocFn
+            || !tcx.generics_of(def).own_requires_monomorphization()
+        {
+            return None;
+        }
+        let implementation = tcx.local_parent(def);
+        if tcx.def_kind(implementation) != (DefKind::Impl { of_trait: true }) {
+            return None;
+        }
+        let bound = tcx.impl_opt_trait_ref(implementation)?.skip_binder().def_id;
+        let adt = tcx
+            .type_of(implementation)
+            .instantiate_identity()
+            .skip_normalization()
+            .ty_adt_def()?;
+        Some((bound, adt.did()))
     }
 }

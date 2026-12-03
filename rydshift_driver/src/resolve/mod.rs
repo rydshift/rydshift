@@ -236,6 +236,11 @@ impl<'tcx> Resolver<'tcx> {
         self.symbols.borrow()
     }
 
+    /// Whether a linked crate has a function that only an island runs.
+    pub fn links_island_only(&self) -> bool {
+        !self.linked_island_only.is_empty()
+    }
+
     /// Whether `symbol` is a linked crate's function that only an island runs.
     pub fn is_linked_island_only(&self, symbol: SymbolId) -> bool {
         self.linked_island_only.contains(&symbol)

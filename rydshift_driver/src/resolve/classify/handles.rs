@@ -6,7 +6,7 @@ use std::path::PathBuf;
 
 use rustc_hir::def::DefKind;
 use rustc_hir::def_id::LocalDefId;
-use rustc_middle::ty::{GenericParamDefKind, TyCtxt, TypingEnv};
+use rustc_middle::ty::{GenericParamDefKind, TyCtxt, TyKind, TypingEnv};
 use rydshift_ir::adt::Representation;
 use rydshift_ir::island::classification::{HandleHosting, HandleType, Owner, Why};
 use rydshift_ir::item::Item;
@@ -183,6 +183,73 @@ pub(super) fn destructors(
 
 /// Each struct, enum and union of the crate that something in `needy` charges a need to, and
 /// each linked type whose values already stay in its crate's island.
+/// The structs and enums of the crate that crates linking it can name, and that hold a value of
+/// a type in `kept` in their fields, through whatever their fields are made of: a crate that
+/// links this one may lend such a value to its island, which reaches the value it holds only
+/// where the island keeps the whole. What holds one of those holds a kept value too.
+pub(super) fn holding_types(
+    resolver: &Resolver<'_>,
+    kept: &BTreeSet<SymbolId>,
+) -> BTreeSet<SymbolId> {
+    let tcx = resolver.tcx;
+    let exported: Vec<(LocalDefId, SymbolId)> = resolver
+        .symbol_ids
+        .borrow()
+        .iter()
+        .filter_map(|(def, symbol)| {
+            let local = def.as_local()?;
+            (matches!(tcx.def_kind(local), DefKind::Struct | DefKind::Enum)
+                && tcx.effective_visibilities(()).is_exported(local))
+            .then_some((local, *symbol))
+        })
+        .collect();
+    let mut holding = BTreeSet::new();
+    loop {
+        let found: Vec<SymbolId> = exported
+            .iter()
+            .filter(|(_, symbol)| !kept.contains(symbol) && !holding.contains(symbol))
+            .filter(|(local, _)| {
+                tcx.adt_def(*local).all_fields().any(|field| {
+                    let mut parts = tcx
+                        .type_of(field.did)
+                        .instantiate_identity()
+                        .skip_normalization()
+                        .walk();
+                    while let Some(part) = parts.next() {
+                        let Some(TyKind::Adt(held, _)) = part.as_type().map(|ty| *ty.kind()) else {
+                            continue;
+                        };
+                        if held.is_phantom_data() {
+                            parts.skip_current_subtree();
+                            continue;
+                        }
+                        if resolver.symbol_of(held.did()).is_some_and(|symbol| {
+                            kept.contains(&symbol) || holding.contains(&symbol)
+                        }) {
+                            return true;
+                        }
+                    }
+                    false
+                })
+            })
+            .map(|(_, symbol)| *symbol)
+            .collect();
+        if found.is_empty() {
+            return holding;
+        }
+        holding.extend(found);
+    }
+}
+
+/// The linked types whose values stay in a dependency's island.
+pub(super) fn dependency_kept(resolver: &Resolver<'_>) -> BTreeSet<SymbolId> {
+    dependency_handle_types(resolver)
+        .into_iter()
+        .filter(|(_, handle)| handle.is_ok())
+        .map(|(symbol, _)| symbol)
+        .collect()
+}
+
 pub(super) fn handle_types(
     resolver: &Resolver<'_>,
     needy: &BTreeSet<Owner>,

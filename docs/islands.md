@@ -42,9 +42,13 @@ caller takes and gives crosses (`select/promote.rs`). A public one of a dependen
 or a method of a type's own impl, is reached the same way by each crate that names it: its
 library lists it as code only an island runs (`Library::island_only`), and an item of another
 crate that names one is set aside with it (`Classification::island_callers`), an export at its
-own types in the program's island. A method of a trait's impl, reached through the trait by no
-name, an item a module names outside any item, and a public item of the package, which the
-program's own code names (`Audience`), are still reached only through an export of their own.
+own types in the program's island. A generic method of a trait's impl for a struct or an enum is
+in no vtable, so it is reached only by what calls it and by what calls generic code with a bound
+that requires the trait of the type (`Scanned::bounds`): those are its callers, and a
+dependency's is code only an island runs like its public functions. Any other method of a
+trait's impl, reached through the trait by no name, an item a module names outside any item, and
+a public item of the package, which the program's own code names (`Audience`), are still reached
+only through an export of their own.
 
 The outermost set-aside item is reached
 through an export when it is a function of a module or a method of an impl, not generic,
@@ -88,7 +92,10 @@ a row translated code holds is its own and is no such slice, so what calls the f
 aside to call it in the island with the row it holds (`row_callers`), while code that keeps such
 values in a row, moves them and lends each alone stays translated. This remains true when
 translated code in another crate holds the value: the declaring dependency's manifest hosts the
-drop and copy exports, and the program's one island includes that manifest. Within the declaring crate, whatever reads or builds its fields or tells
+drop and copy exports, and the program's one island includes that manifest. A dependency's public struct
+or enum that holds such a value in its fields, at any depth, keeps its values in the island too
+(`holding_types`), so a crate that links it lends one to its island where the island reaches
+what it holds. Within the declaring crate, whatever reads or builds its fields or tells
 its variants apart is set aside with it (`representations`), and so is such code of a crate that
 links it, which reaches only the fields Rust lets it: the program's one island compiles each
 crate's set-aside code beside the crates it links, and a handle is an address any of them reads.
