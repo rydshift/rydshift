@@ -1,8 +1,8 @@
-//! Functions of the standard library each called as a program would: unwrapping and counting
-//! shared values, borrowing a cell that may be borrowed, inspecting and combining options and
-//! results, trimming and splitting text by ASCII, making hashers, filling, rotating and
-//! splitting slices, copying within a slice and reaching into one unchecked, a byte's ASCII
-//! escape, what a slice's iterator has left, and a `char` made unchecked.
+//! Functions of the standard library each called as a program would: unwrapping and counting shared
+//! values, borrowing a cell that may be borrowed, inspecting and combining options and results,
+//! trimming and splitting text by ASCII, making hashers, filling, rotating and splitting slices,
+//! copying within a slice and reaching into one and a `str` unchecked, a byte's ASCII escape, what
+//! a slice's iterator has left, and a `char` made unchecked.
 
 use std::cell::RefCell;
 use std::hash::{BuildHasherDefault, DefaultHasher, RandomState};
@@ -162,6 +162,16 @@ fn slices() {
     // SAFETY: the vector has a first element.
     unsafe { *overlapping.get_unchecked_mut(0) = 9 };
     println!("{overlapping:?}");
+    let text = "añb✓c";
+    // SAFETY: each range ends on a character boundary of the text.
+    let (head, tail, whole) = unsafe {
+        (
+            text.get_unchecked(..3),
+            text.get_unchecked(3..),
+            text.get_unchecked(..),
+        )
+    };
+    println!("{head} {tail} {whole}");
     let from: Vec<u8> = Vec::from([4, 5]);
     println!("{from:?} {}", [1, 2, 3].len());
     let mut left = vec![1];

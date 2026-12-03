@@ -2,9 +2,9 @@
 //! What a binary reaches in its package's library (the `uses_library` binary), and standard
 //! functions called as a program would: unwrapping and counting shared values, borrowing a cell
 //! that may be borrowed, inspecting and combining options and results and dropping what they
-//! discard, trimming and splitting text by ASCII, making hashers, filling, rotating and
-//! splitting slices, a fill whose maker panics included, copying within a slice and reaching
-//! into one unchecked, a byte's ASCII escape, what a slice's iterator has left, and a `char` made
+//! discard, trimming and splitting text by ASCII, making hashers, filling, rotating and splitting
+//! slices, a fill whose maker panics included, copying within a slice and reaching into one and a
+//! `str` unchecked, a byte's ASCII escape, what a slice's iterator has left, and a `char` made
 //! unchecked.
 
 use crate::kit::{Brittle, Loud};
@@ -324,6 +324,16 @@ fn text_and_slices() {
     // SAFETY: the vector has a first element.
     unsafe { *overlapping.get_unchecked_mut(0) = 9 };
     println!("{overlapping:?}");
+    let text = "añb✓c";
+    // SAFETY: each range ends on a character boundary of the text.
+    let (head, tail, whole) = unsafe {
+        (
+            text.get_unchecked(..3),
+            text.get_unchecked(3..),
+            text.get_unchecked(..),
+        )
+    };
+    println!("{head} {tail} {whole}");
     let mut left = vec![1];
     let mut right = vec![2, 3];
     left.append(&mut right);

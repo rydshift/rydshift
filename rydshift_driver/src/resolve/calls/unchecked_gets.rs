@@ -1,6 +1,7 @@
-//! `get_unchecked` and `get_unchecked_mut` of a slice. Each is defined only where what it is
-//! indexed by is in the slice, and of such an index it gives what `get` and `get_mut` hold in
-//! their `Some`, so it is that call unwrapped on the author's word, as `unwrap_unchecked` is.
+//! `get_unchecked` and `get_unchecked_mut` of a slice, and `get_unchecked` of a `str`. Each is
+//! defined only where what it is indexed by is in the slice, and for a `str` on its character
+//! boundaries, and of such an index it gives what `get` and `get_mut` hold in their `Some`, so it
+//! is that call unwrapped on the author's word, as `unwrap_unchecked` is.
 
 use rustc_middle::ty::GenericArgsRef;
 use rustc_span::def_id::DefId;
@@ -10,6 +11,7 @@ use rydshift_ir::std_item::StdType;
 use rydshift_ir::std_item::item::StdItem;
 use rydshift_ir::std_item::library::LibraryFunction;
 use rydshift_ir::std_item::slice::SliceFunction;
+use rydshift_ir::std_item::string::StringFunction;
 use rydshift_ir::types::Type;
 
 use super::super::body::BodyResolver;
@@ -17,17 +19,24 @@ use super::super::paths::std_key;
 use super::site::{CallOperands, CallSite};
 
 /// The key of each unchecked access, with the access it is on the author's word.
-const UNCHECKED: [(&str, SliceFunction); 2] = [
-    ("core::slice::slice::get_unchecked", SliceFunction::Get),
+const UNCHECKED: [(&str, StdItem); 3] = [
+    (
+        "core::slice::slice::get_unchecked",
+        StdItem::Slice(SliceFunction::Get),
+    ),
     (
         "core::slice::slice::get_unchecked_mut",
-        SliceFunction::GetMut,
+        StdItem::Slice(SliceFunction::GetMut),
+    ),
+    (
+        "core::str::str::get_unchecked",
+        StdItem::String(StringFunction::Get),
     ),
 ];
 
 impl<'tcx> BodyResolver<'_, 'tcx> {
-    /// The call at `site` of `callee`, where `callee` is a slice's `get_unchecked` or
-    /// `get_unchecked_mut`: the checked access, unwrapped unchecked.
+    /// The call at `site` of `callee`, where `callee` is an unchecked access of a slice or a
+    /// `str`: the checked access, unwrapped unchecked.
     pub(super) fn unchecked_get<'operands>(
         &mut self,
         site: &CallSite<'tcx>,
@@ -36,13 +45,12 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
         operands: CallOperands<'operands>,
     ) -> Result<Expression, CallOperands<'operands>> {
         let key = std_key(self.resolver.tcx, callee);
-        let Some(function) = UNCHECKED
+        let Some(item) = UNCHECKED
             .iter()
-            .find_map(|(unchecked, function)| (*unchecked == key).then_some(*function))
+            .find_map(|(unchecked, item)| (*unchecked == key).then_some(*item))
         else {
             return Err(operands);
         };
-        let item = StdItem::Slice(function);
         let span = self.resolver.span(site.span);
         let reached = self.ty(site.output, site.span);
         let checked = Expression {
