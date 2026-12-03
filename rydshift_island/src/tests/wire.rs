@@ -1,7 +1,10 @@
 //! The island's half of the byte codec, against the corpus both halves share.
 
 use std::collections::{BTreeMap, BTreeSet};
+use std::ffi::OsString;
 use std::fmt::Debug;
+use std::os::unix::ffi::OsStringExt;
+use std::path::PathBuf;
 
 use crate::wire::lend::{Lent, LentMut, LentString, LentVec};
 use crate::wire::{Decode, Encode, Fault, Input, Malformed, TooLong};
@@ -132,6 +135,18 @@ fn every_line_of_the_corpus_is_the_value_it_is_here() {
         BTreeMap::<u8, String>::new(),
     );
     crosses(seen, "set", "btreeset_u16", BTreeSet::from([3_u16, 1]));
+    crosses(
+        seen,
+        "path",
+        "pathbuf",
+        PathBuf::from(OsString::from_vec(vec![b'a', b'/', b'b'])),
+    );
+    crosses(
+        seen,
+        "unspoken_path",
+        "pathbuf",
+        PathBuf::from(OsString::from_vec(vec![0xFF, b'/'])),
+    );
     let named: Vec<&str> = lines().map(|(name, _, _, _)| name).collect();
     assert_eq!(checked, named, "a line of the corpus is checked by no half");
 }

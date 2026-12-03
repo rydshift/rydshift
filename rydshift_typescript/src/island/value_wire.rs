@@ -109,7 +109,6 @@ impl<'a> TsCodegen<'_, 'a> {
             Value::DecodeUtf16Error => constant(IslandMember::DecodeUtf16Error),
             Value::Utf8Chunk => constant(IslandMember::Utf8Chunk),
             Value::PathBytes => constant(IslandMember::OsBytes),
-            Value::PathBuffer => constant(IslandMember::OsBuffer),
             Value::PathComponent => constant(IslandMember::PathComponent),
             Value::PathPrefix => constant(IslandMember::PathPrefix),
             Value::PrefixComponent => constant(IslandMember::PrefixComponent),

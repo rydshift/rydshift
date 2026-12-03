@@ -19,6 +19,7 @@ pub mod island_options;
 pub mod island_ordered;
 pub mod island_output;
 pub mod island_panics;
+pub mod island_paths;
 pub mod island_places;
 pub mod island_pointer_sized;
 pub mod island_program;

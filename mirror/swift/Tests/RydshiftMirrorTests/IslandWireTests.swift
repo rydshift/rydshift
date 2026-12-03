@@ -212,6 +212,14 @@ private func islandEqual<Value: Equatable>(_ expected: Value) -> (Value) -> Swif
     try crosses("set", "btreeset_u16", IslandCodecs.btreeSet(IslandCodecs.u16, Ordered<UInt16>.self), set) {
         (read: BTreeSet<UInt16>) in read.map.pairs.map { (pair: (UInt16, ())) in pair.0 } == [1, 3]
     }
+    // A path is the runtime's vector of its bytes.
+    let paths = IslandCodecs.vec(IslandCodecs.u8)
+    try crosses("path", "pathbuf", paths, Vec(elements: [0x61, 0x2F, 0x62], growth: VecGrowth(size: 1, align: 1))) {
+        (read: Vec<UInt8>) in read.elements == [0x61, 0x2F, 0x62] && read.cap == 3
+    }
+    try crosses("unspoken_path", "pathbuf", paths, Vec(elements: [0xFF, 0x2F], growth: VecGrowth(size: 1, align: 1))) {
+        (read: Vec<UInt8>) in read.elements == [0xFF, 0x2F]
+    }
     #expect(checked == corpus.map { (line: IslandCorpusLine) in line.name }, "a line of the corpus is checked by no half")
 }
 

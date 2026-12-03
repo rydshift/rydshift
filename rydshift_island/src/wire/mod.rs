@@ -9,7 +9,8 @@
 //! vector follows those with its capacity, element size and element alignment as `u64`s, both
 //! ways, so that a host that keeps no layout for a vector writes an alignment of 0. An array is
 //! its elements alone, since its length is its type. An ordered map or set is its length as a
-//! `u32` and then each key and its value, or each element, in order (`ordered`).
+//! `u32` and then each key and its value, or each element, in order (`ordered`). Text of the
+//! operating system and a path are bytes, borrowed as a slice and owned as a vector (`paths`).
 //! A tuple is its fields in order. An `Option` is a byte, 0 for `None` and 1 for `Some`, and
 //! then the value; a `Result` is a byte, 0 for `Ok` and 1 for `Err`, and then the value.
 //! A value that stays in the island is the address the host holds it by (`handle`), and a
@@ -22,6 +23,8 @@ pub mod format;
 pub mod handle;
 pub mod lend;
 pub mod ordered;
+#[cfg(any(unix, target_os = "wasi"))]
+pub mod paths;
 
 use std::fmt;
 

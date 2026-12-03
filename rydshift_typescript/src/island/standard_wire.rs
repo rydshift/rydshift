@@ -87,6 +87,8 @@ impl<'a> TsCodegen<'_, 'a> {
             Shared::Vec => member(IslandMember::OwnedVec, vec![part(0)]),
             Shared::Option => member(IslandMember::Option, vec![part(0)]),
             Shared::Result => member(IslandMember::Result, vec![part(0), part(1)]),
+            Shared::OsBytes => self.island_member(IslandMember::OsBytes),
+            Shared::OsBuffer => self.island_member(IslandMember::OsBuffer),
             Shared::BTreeMap => member(
                 IslandMember::BtreeMap,
                 vec![part(0), part(1), self.key_order(arguments, crossing, span)],

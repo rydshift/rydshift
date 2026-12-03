@@ -13,6 +13,7 @@ use rydshift_ir::island::classification::{
 };
 use rydshift_ir::island::home::{DirectParam, Scalar};
 use rydshift_ir::std_item::StdType;
+use rydshift_ir::std_item::path::PathType;
 use rydshift_ir::symbol::SymbolId;
 use rydshift_ir::types::{FloatType, IntType};
 
@@ -119,6 +120,15 @@ fn compared_plainly<'tcx>(tcx: TyCtxt<'tcx>, ty: Ty<'tcx>) -> bool {
         }
         _ => false,
     }
+}
+
+/// Whether `ty` is borrowed text of the operating system, an `OsStr` or a `Path`, which crosses
+/// as its bytes.
+fn os_text<'tcx>(tcx: TyCtxt<'tcx>, ty: Ty<'tcx>) -> bool {
+    matches!(ty.kind(), TyKind::Adt(adt, _) if matches!(
+        StdType::parse(&std_path(tcx, adt.did())),
+        Some(StdType::Path(PathType::OsStr | PathType::Path))
+    ))
 }
 
 /// Whether `ty` is a reference or has one in it.
@@ -253,7 +263,11 @@ impl<'r, 'tcx> Crosser<'r, 'tcx> {
                 // boxes and vectors have.
                 let standard = StdType::parse(&std_path(tcx, adt.did()));
                 let (held, allocated) = match standard {
-                    Some(StdType::String | StdType::FmtError) => (0, false),
+                    Some(
+                        StdType::String
+                        | StdType::FmtError
+                        | StdType::Path(PathType::OsString | PathType::PathBuf),
+                    ) => (0, false),
                     Some(StdType::Option) => (1, false),
                     Some(StdType::Result) => (2, false),
                     Some(StdType::Vec | StdType::Box | StdType::BTreeSet) => (1, true),
@@ -289,6 +303,7 @@ impl<'r, 'tcx> Crosser<'r, 'tcx> {
             TyKind::Ref(_, borrowed, _) => match borrowed.kind() {
                 TyKind::Str => Ok(()),
                 TyKind::Slice(element) => self.value(*element, walked),
+                _ if os_text(tcx, *borrowed) => Ok(()),
                 _ => self.value(*borrowed, walked),
             },
             TyKind::Bool | TyKind::Char | TyKind::Int(_) | TyKind::Uint(_) | TyKind::Float(_) => {

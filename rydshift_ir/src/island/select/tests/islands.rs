@@ -109,8 +109,15 @@ fn the_build_exports_each_island_from_its_module_and_gives_the_root_what_they_st
         .collect();
     assert_eq!(
         files,
-        ["mod.rs", "format.rs", "handle.rs", "lend.rs", "ordered.rs"]
-            .map(|name| PathBuf::from("__rydshift_wire").join(name))
+        [
+            "mod.rs",
+            "format.rs",
+            "handle.rs",
+            "lend.rs",
+            "ordered.rs",
+            "paths.rs"
+        ]
+        .map(|name| PathBuf::from("__rydshift_wire").join(name))
     );
     assert_eq!(
         build.map(|build| build.exports.clone()),

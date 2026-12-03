@@ -5,7 +5,7 @@ use rustc_middle::ty::{Region, Ty, TyKind};
 use rydshift_ir::island::classification::{Given, Lend, Why};
 use rydshift_ir::std_item::StdType;
 
-use super::{Crosser, LONGEST_TUPLE, Refused, Walked, borrows};
+use super::{Crosser, LONGEST_TUPLE, Refused, Walked, borrows, os_text};
 use crate::resolve::paths::std_path;
 
 impl<'tcx> Crosser<'_, 'tcx> {
@@ -54,6 +54,7 @@ impl<'tcx> Crosser<'_, 'tcx> {
                 match borrowed.kind() {
                     TyKind::Str => Ok(()),
                     TyKind::Slice(element) => self.encoded(*element, walked),
+                    _ if os_text(tcx, *borrowed) => Ok(()),
                     _ => self.encoded(*borrowed, walked),
                 }
                 .map(|()| Given::Encoded)

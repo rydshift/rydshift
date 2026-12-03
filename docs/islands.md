@@ -58,12 +58,12 @@ program's own elements (`shim.rs`), and what it changes is changed in place, als
 panic. A WebAssembly island has a memory of its own, so a slice crosses to it as bytes, and so
 does every value of a function that has any other. Otherwise everything crosses as bytes:
 those, 128-bit integers, `String`, `Vec`, arrays, tuples to eight fields, `Option`, `Result`, `Box`,
-`BTreeMap` and `BTreeSet`, and a struct or an enum of the crate that is not generic, has no
+`BTreeMap` and `BTreeSet`, `OsString` and `PathBuf`, and a struct or an enum of the crate that is not generic, has no
 destructor and is made of the same. An ordered collection is written in order and built again on
 the other side from its keys in that order, so its keys must be ones the standard library
 compares, with no code of the program a comparison could run (`Why::ComparedKey`); the island
-refuses keys that are out of order. A parameter may borrow: `&T`, `&str`, `&[T]`, and those under options and
-tuples; the export holds what is borrowed and lends it for the call, so a borrow for
+refuses keys that are out of order. A parameter may borrow: `&T`, `&str`, `&[T]`, `&OsStr`, `&Path`, and those under options
+and tuples; the export holds what is borrowed and lends it for the call, so a borrow for
 `'static` does not cross as bytes. A parameter may be
 `&mut T` or `&mut [T]` itself: crossing as bytes, what it borrows is written back when the
 call ends, also when it ends in a panic, and read into the place that was lent before the panic goes on

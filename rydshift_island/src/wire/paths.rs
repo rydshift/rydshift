@@ -1,0 +1,95 @@
+//! Text of the operating system and paths, on the Unix and WASI an island is compiled for, where
+//! both are bytes that need not be UTF-8. A borrowed one, `&OsStr` or `&Path`, is its bytes as a
+//! slice is; an owned one, `OsString` or `PathBuf`, is them as a `Vec<u8>` is, with its capacity
+//! and the layout of a byte.
+
+use std::ffi::{OsStr, OsString};
+use std::path::{Path, PathBuf};
+
+#[cfg(unix)]
+use std::os::unix::ffi::OsStringExt;
+#[cfg(target_os = "wasi")]
+use std::os::wasi::ffi::OsStringExt;
+
+use super::lend::Lent;
+use super::{Decode, Encode, Input, Malformed, TooLong, encode_length};
+
+impl Encode for OsStr {
+    fn encode(&self, output: &mut Vec<u8>) -> Result<(), TooLong> {
+        let bytes = self.as_encoded_bytes();
+        encode_length(bytes.len(), output)?;
+        output.extend_from_slice(bytes);
+        Ok(())
+    }
+}
+
+impl Encode for Path {
+    fn encode(&self, output: &mut Vec<u8>) -> Result<(), TooLong> {
+        self.as_os_str().encode(output)
+    }
+}
+
+impl Encode for OsString {
+    fn encode(&self, output: &mut Vec<u8>) -> Result<(), TooLong> {
+        self.as_os_str().encode(output)?;
+        u64::try_from(self.capacity())
+            .map_err(|_| TooLong(self.capacity()))?
+            .encode(output)?;
+        // The layout of the bytes it holds, as a vector of them writes it.
+        1_u64.encode(output)?;
+        1_u64.encode(output)
+    }
+}
+
+impl Encode for PathBuf {
+    fn encode(&self, output: &mut Vec<u8>) -> Result<(), TooLong> {
+        // A `PathBuf` is its `OsString`, whose capacity is the path's.
+        let text: &OsStr = self.as_os_str();
+        text.encode(output)?;
+        u64::try_from(self.capacity())
+            .map_err(|_| TooLong(self.capacity()))?
+            .encode(output)?;
+        1_u64.encode(output)?;
+        1_u64.encode(output)
+    }
+}
+
+impl Decode for OsString {
+    fn decode(input: &mut Input<'_>) -> Result<Self, Malformed> {
+        Ok(OsString::from_vec(Vec::<u8>::decode(input)?))
+    }
+}
+
+impl Decode for PathBuf {
+    fn decode(input: &mut Input<'_>) -> Result<Self, Malformed> {
+        Ok(PathBuf::from(OsString::decode(input)?))
+    }
+}
+
+/// The bytes held for a borrowed `OsStr` or `Path`, whose wire form has no owned capacity.
+pub struct LentOsString(OsString);
+
+impl Decode for LentOsString {
+    fn decode(input: &mut Input<'_>) -> Result<Self, Malformed> {
+        let length = input.length()?;
+        Ok(LentOsString(OsString::from_vec(
+            input.take(length)?.to_vec(),
+        )))
+    }
+}
+
+impl<'held> Lent<'held> for &'held OsStr {
+    type Held = LentOsString;
+
+    fn lend(held: &'held LentOsString) -> Self {
+        held.0.as_os_str()
+    }
+}
+
+impl<'held> Lent<'held> for &'held Path {
+    type Held = LentOsString;
+
+    fn lend(held: &'held LentOsString) -> Self {
+        Path::new(&held.0)
+    }
+}

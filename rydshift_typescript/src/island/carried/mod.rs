@@ -26,6 +26,10 @@ pub(super) enum Shared {
     HashMap,
     BTreeMap,
     BTreeSet,
+    /// Text of the operating system or a path, borrowed: its bytes.
+    OsBytes,
+    /// An `OsString` or a `PathBuf`: its bytes and the room they grow in.
+    OsBuffer,
 }
 
 /// A standard type only a worker's message carries.
@@ -135,10 +139,8 @@ pub(super) enum Value {
     ParseCharError,
     DecodeUtf16Error,
     Utf8Chunk,
-    /// Operating-system text or a path, as its bytes; a buffer of either, with its room; and
-    /// what a path is made of.
+    /// A path's `Display`, as the path's bytes, and what a path is made of.
     PathBytes,
-    PathBuffer,
     PathComponent,
     PathPrefix,
     PrefixComponent,

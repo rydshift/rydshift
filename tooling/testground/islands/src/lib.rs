@@ -8,6 +8,7 @@
 mod aside;
 
 pub mod crossed_ordered;
+pub mod crossed_paths;
 pub mod crossed_scalars;
 pub mod crossed_sequences;
 pub mod crossed_shapes;

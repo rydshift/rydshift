@@ -108,6 +108,8 @@ pub(crate) enum Codec {
     BTreeMap,
     /// `BTreeSet`, of the codec of its elements and their `Ord`.
     BTreeSet,
+    /// `&OsStr` or `&Path`, the runtime's vector of its bytes, as its bytes.
+    OsBytes,
 }
 
 impl Codec {
@@ -130,6 +132,7 @@ impl Codec {
             Codec::Handle => "handle",
             Codec::BTreeMap => "btreeMap",
             Codec::BTreeSet => "btreeSet",
+            Codec::OsBytes => "osBytes",
         }
     }
 }

@@ -11,8 +11,9 @@ use std::collections::BTreeSet;
 use rydshift_ir::island::home::Scalar;
 use rydshift_ir::item::{Code, Function, Item};
 use rydshift_ir::std_item::StdType;
+use rydshift_ir::std_item::path::PathType;
 use rydshift_ir::symbol::{SpanId, SymbolId};
-use rydshift_ir::types::{ArrayLength, Type};
+use rydshift_ir::types::{ArrayLength, IntType, Type};
 
 use crate::SwiftCodegen;
 use crate::runtime::Runtime;
@@ -101,6 +102,13 @@ impl SwiftCodegen<'_> {
                 Some(payload) => applied(Codec::Option, std::slice::from_ref(payload)),
                 None => self.uncrossed(span, "an option of nothing"),
             },
+            // An owned path is the vector of its bytes, and a borrowed one those bytes.
+            Type::Std(StdType::Path(PathType::OsString | PathType::PathBuf), _) => {
+                Some(codecs(Codec::Vec).call(vec![codecs(Codec::Scalar(Scalar::Int(IntType::U8)))]))
+            }
+            Type::Std(StdType::Path(PathType::OsStr | PathType::Path), _) => {
+                Some(codecs(Codec::OsBytes))
+            }
             // An ordered collection is built again with how its keys compare.
             Type::Std(standard @ (StdType::BTreeMap | StdType::BTreeSet), arguments) => {
                 let held = if *standard == StdType::BTreeMap { 2 } else { 1 };

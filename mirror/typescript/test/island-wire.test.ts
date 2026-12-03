@@ -10,6 +10,7 @@ import { bufferOf, capacity, made } from "../src/vec/capacity.ts";
 import { built } from "../src/collections/btree-map/building.ts";
 import { BTreeSet } from "../src/collections/btree-set/btree-set.ts";
 import { btreeMap, btreeSet } from "../src/island/messages.ts";
+import { osBuffer } from "../src/island/paths.ts";
 import type { Ord } from "../src/lang/traits.ts";
 
 /** How integers compare, which an ordered collection of them is built with. */
@@ -114,6 +115,8 @@ describe("the program's half of the byte codec", () => {
 		crosses("tree", "btreemap_u8_text", tree, built(NumberOrd, [[1, "a"], [2, ""]]));
 		crosses("empty_tree", "btreemap_u8_text", tree, built<number, string>(NumberOrd, []));
 		crosses("set", "btreeset_u16", btreeSet(u16, NumberOrd), new BTreeSet(built(NumberOrd, [[1, true], [3, true]]), NumberOrd));
+		crosses("path", "pathbuf", osBuffer, made([0x61, 0x2f, 0x62], bytes));
+		crosses("unspoken_path", "pathbuf", osBuffer, made([0xff, 0x2f], bytes));
 		expect(checked).toStrictEqual(CORPUS.map((line) => line.name));
 	});
 

@@ -8,10 +8,11 @@ pub const SUPPORT: &str = include_str!("support.rs");
 pub const WIDE_ATOMICS: &str = include_str!("wide_atomics.rs");
 
 /// The island's half of the byte codec, a module tree: each file by its path in the tree.
-pub const WIRE: [(&str, &str); 5] = [
+pub const WIRE: [(&str, &str); 6] = [
     ("mod.rs", include_str!("wire/mod.rs")),
     ("format.rs", include_str!("wire/format.rs")),
     ("handle.rs", include_str!("wire/handle.rs")),
     ("lend.rs", include_str!("wire/lend.rs")),
     ("ordered.rs", include_str!("wire/ordered.rs")),
+    ("paths.rs", include_str!("wire/paths.rs")),
 ];
