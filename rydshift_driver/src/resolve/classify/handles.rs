@@ -79,9 +79,10 @@ fn dependency_handle_types(resolver: &Resolver<'_>) -> Vec<(SymbolId, Result<Han
         .collect()
 }
 
-/// The struct, enum or union of the crate that each of `items` in an impl of a trait is
-/// implemented for.
-pub(super) fn implemented_types(
+/// The struct, enum or union of the crate whose destructor is one of `items`. Drop glue runs
+/// wherever a value is dropped, so a destructor that must run in the island takes its type's
+/// values there; any other trait impl's method is an island function of its own.
+pub(super) fn destroyed_types(
     resolver: &Resolver<'_>,
     items: &BTreeSet<SymbolId>,
 ) -> BTreeSet<SymbolId> {
@@ -95,6 +96,12 @@ pub(super) fn implemented_types(
             let implementation = tcx
                 .opt_local_parent(def.as_local()?)
                 .filter(|parent| tcx.def_kind(*parent) == (DefKind::Impl { of_trait: true }))?;
+            let destructor = tcx
+                .impl_opt_trait_ref(implementation)
+                .map(|trait_ref| trait_ref.skip_binder().def_id);
+            if destructor.is_none() || destructor != tcx.lang_items().drop_trait() {
+                return None;
+            }
             let implemented = tcx
                 .type_of(implementation)
                 .instantiate_identity()

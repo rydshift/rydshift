@@ -33,7 +33,7 @@ use super::thread_local::ThreadLocalPart;
 use crossing::Crosser;
 use forced::forced_items;
 use foreign::foreign_imports;
-use handles::{destructors, handle_types, implemented, implemented_types, trait_impls};
+use handles::{destroyed_types, destructors, handle_types, implemented, trait_impls};
 use home::{root_file, shared_files};
 use layout::layout_facts;
 use scan::{scan_body, type_needs};
@@ -281,14 +281,14 @@ pub fn classify(
         .collect();
     let shared = shared_files(tcx, modules);
     let implemented = implemented(resolver);
-    // A type that has a need, and one whose trait impl names a static that holds state: its
-    // values stay in the island that holds the static where that impl runs there.
+    // A type that has a need, and one whose destructor names a static that holds state: its
+    // values stay in the island that holds the static, where the destructor runs.
     let needy: BTreeSet<Owner> = found
         .sites
         .keys()
         .copied()
         .chain(
-            implemented_types(resolver, &sharing)
+            destroyed_types(resolver, &sharing)
                 .into_iter()
                 .map(Owner::Item),
         )

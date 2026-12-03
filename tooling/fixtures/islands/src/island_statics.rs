@@ -1,6 +1,7 @@
 //! A static that holds state, named by island code and by code that is translated: the island
 //! holds the one value, and whatever else names it runs there too, as an island function where
-//! translated code calls it. A destructor that names it takes its type's values to the island.
+//! translated code calls it. A destructor that names it takes its type's values to the island;
+//! another trait impl's method that names it is an island function, and its type's values cross.
 
 use std::sync::Mutex;
 
@@ -50,6 +51,24 @@ fn hold_in_the_island() {
     let _entry = Entry("held");
 }
 
+/// A level parsed by an impl that names the static: the parse runs in the island, and a level,
+/// which nothing else keeps there, crosses as bytes.
+#[derive(Debug, Clone, Copy, PartialEq)]
+struct Level(u8);
+
+impl std::str::FromStr for Level {
+    type Err = String;
+
+    fn from_str(text: &str) -> Result<Self, Self::Err> {
+        if let Ok(mut log) = LOG.lock() {
+            log.push(format!("parsed {text}"));
+        }
+        text.parse::<u8>()
+            .map(Level)
+            .map_err(|error| error.to_string())
+    }
+}
+
 pub fn main() {
     println!("before: {}", read_in_the_program());
     log_in_the_island("first");
@@ -57,4 +76,11 @@ pub fn main() {
     println!("after: {} {:?}", read_in_the_program(), last_entry());
     hold_in_the_island();
     println!("dropped: {} {:?}", read_in_the_program(), last_entry());
+    let level: Result<Level, String> = "7".parse();
+    let bad = "seven".parse::<Level>();
+    println!(
+        "parsed: {level:?} {bad:?} {:?}",
+        level.as_ref().map(|held| held.0 + 1)
+    );
+    println!("logged: {} {:?}", read_in_the_program(), last_entry());
 }

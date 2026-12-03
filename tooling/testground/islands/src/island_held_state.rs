@@ -1,7 +1,8 @@
 //! Covers: fixtures_islands::island_statics, fixtures_islands::island_thread_locals,
 //! fixtures_islands::island_capacities.
 //! State an island holds: a static named by island code and translated code alike, which the
-//! island holds once, so whatever names it runs there, a destructor naming it included;
+//! island holds once, so whatever names it runs there, a destructor naming it included, and a
+//! trait impl's method, whose type's values cross;
 //! `thread_local!` values with destructors made by island code and translated code in turn,
 //! which the thread drops in one list, the last made first; and the capacities of vectors and
 //! strings given, returned and lent mutably across the boundary.
@@ -98,12 +99,37 @@ fn grown(words: &mut Vec<u32>, text: &mut String) -> (u64, u64) {
     before
 }
 
+/// A level parsed by an impl that names the static: the parse runs in the island, and a level,
+/// which nothing else keeps there, crosses as bytes.
+#[derive(Debug, Clone, Copy, PartialEq)]
+struct Level(u8);
+
+impl std::str::FromStr for Level {
+    type Err = String;
+
+    fn from_str(text: &str) -> Result<Self, Self::Err> {
+        if let Ok(mut log) = LOG.lock() {
+            log.push(format!("parsed {text}"));
+        }
+        text.parse::<u8>()
+            .map(Level)
+            .map_err(|error| error.to_string())
+    }
+}
+
 pub fn main() {
     println!("{:?}", logged());
     log_in_the_island("first");
     log_in_the_island("second");
     println!("{:?}", logged());
     hold_in_the_island();
+    println!("{:?}", logged());
+    let level: Result<Level, String> = "7".parse();
+    let bad = "seven".parse::<Level>();
+    println!(
+        "parsed: {level:?} {bad:?} {:?}",
+        level.as_ref().map(|held| held.0 + 1)
+    );
     println!("{:?}", logged());
     let (mut words, mut bytes, mut units, mut text) = roomy();
     println!(
