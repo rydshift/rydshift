@@ -1,12 +1,15 @@
 //! How what a function gives back crosses, and the values in it that stay in the island.
 
 use rustc_hir::def_id::LocalDefId;
-use rustc_middle::ty::{Region, Ty, TyKind};
-use rydshift_ir::island::classification::{Given, Lend, Why};
-use rydshift_ir::std_item::StdType;
+use rustc_middle::ty::{IsRigid, Region, Ty, TyKind, TypingEnv, Unnormalized};
+use rydshift_ir::island::classification::{Given, Lend, Ways, Why};
+use rydshift_ir::std_item::{StdTrait, StdType};
+use rydshift_ir::types::StdAssociatedType;
 
-use super::{Crosser, LONGEST_TUPLE, Refused, Walked, borrows, os_text};
+use super::records::holds_borrow;
+use super::{Crosser, LONGEST_TUPLE, Refused, Walked, os_text};
 use crate::resolve::paths::std_path;
+use crate::resolve::selection::std_trait_def;
 
 impl<'tcx> Crosser<'_, 'tcx> {
     /// Whether `ty` is a type whose values stay in an island: the type, when one can be held
@@ -69,7 +72,7 @@ impl<'tcx> Crosser<'_, 'tcx> {
                 .iter()
                 .try_for_each(|field| self.encoded(field, walked))
                 .map(|()| Given::Encoded),
-            TyKind::Array(element, _) if borrows(ty) => {
+            TyKind::Array(element, _) if holds_borrow(tcx, ty, &mut Vec::new()) => {
                 self.encoded(*element, walked).map(|()| Given::Encoded)
             }
             TyKind::Adt(adt, arguments) => {
@@ -79,6 +82,7 @@ impl<'tcx> Crosser<'_, 'tcx> {
                     None => Err(Refused::of(ty, None)),
                 };
                 match StdType::parse(&std_path(tcx, adt.did())) {
+                    Some(StdType::Cow) => self.cow(ty, walked).map(|()| Given::Encoded),
                     Some(StdType::Option) => {
                         let value = next(self)?;
                         Ok(if value.is_encoded() {
@@ -95,15 +99,26 @@ impl<'tcx> Crosser<'_, 'tcx> {
                             Given::Result(Box::new(value), Box::new(failure))
                         })
                     }
-                    Some(StdType::Vec | StdType::Box) if borrows(ty) => match next(self)? {
-                        Given::Encoded => Ok(Given::Encoded),
-                        Given::Handle
-                        | Given::Shown
-                        | Given::ShownElements
-                        | Given::Option(_)
-                        | Given::Result(..) => Err(Refused::of(ty, Some(Why::Held))),
-                    },
-                    _ if borrows(ty) => Err(Refused::of(ty, None).seeding(self.holdable(*adt))),
+                    Some(StdType::Vec | StdType::Box) if holds_borrow(tcx, ty, &mut Vec::new()) => {
+                        match next(self)? {
+                            Given::Encoded => Ok(Given::Encoded),
+                            Given::Handle
+                            | Given::Shown
+                            | Given::ShownElements
+                            | Given::Option(_)
+                            | Given::Result(..) => Err(Refused::of(ty, Some(Why::Held))),
+                        }
+                    }
+                    // A struct or an enum that borrows, at any depth, is written field by field,
+                    // each as what it borrows. One that cannot be could be kept in the island.
+                    _ if holds_borrow(tcx, ty, &mut Vec::new()) => {
+                        let TyKind::Adt(_, all) = ty.kind() else {
+                            return Err(Refused::of(ty, None));
+                        };
+                        self.borrowing_record(ty, *adt, all, walked, Ways::Given)
+                            .map(|()| Given::Encoded)
+                            .map_err(|refused| refused.seeding(self.holdable(*adt)))
+                    }
                     _ => self.value(ty, walked).map(|()| Given::Encoded),
                 }
             }
@@ -152,6 +167,46 @@ impl<'tcx> Crosser<'_, 'tcx> {
                     Some(Why::BorrowsLent),
                 ))
             })
+    }
+
+    /// Checks that `ty`, a `Cow` given back, is written as which it is and then what it borrows
+    /// or owns: what `ToOwned` of what it borrows makes.
+    fn cow(&mut self, ty: Ty<'tcx>, walked: &mut Walked) -> Result<(), Refused> {
+        let tcx = self.tcx();
+        let TyKind::Adt(_, arguments) = ty.kind() else {
+            return Err(Refused::of(ty, None));
+        };
+        let Some(borrowed) = arguments.types().next() else {
+            return Err(Refused::of(ty, None));
+        };
+        let owned = std_trait_def(tcx, StdTrait::ToOwned)
+            .and_then(|to_owned| {
+                tcx.associated_item_def_ids(to_owned)
+                    .iter()
+                    .copied()
+                    .find(|item| {
+                        StdAssociatedType::parse(tcx.item_name(*item).as_str())
+                            == Some(StdAssociatedType::Owned)
+                    })
+            })
+            .and_then(|owned| {
+                tcx.try_normalize_erasing_regions(
+                    TypingEnv::fully_monomorphized(),
+                    Unnormalized::new_wip(Ty::new_projection(
+                        tcx,
+                        IsRigid::No,
+                        owned,
+                        [tcx.erase_and_anonymize_regions(borrowed)],
+                    )),
+                )
+                .ok()
+            })
+            .ok_or_else(|| Refused::of(ty, None))?;
+        self.encoded(
+            Ty::new_imm_ref(tcx, tcx.lifetimes.re_erased, borrowed),
+            walked,
+        )?;
+        self.encoded(owned, walked)
     }
 
     /// Checks that `ty`, a part of what a function gives back, crosses as bytes.

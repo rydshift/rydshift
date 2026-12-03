@@ -1,12 +1,12 @@
 //! The island's half of the byte codec, against the corpus both halves share.
 
+use std::borrow::Cow;
 use std::collections::{BTreeMap, BTreeSet};
 use std::ffi::OsString;
 use std::fmt::Debug;
 use std::os::unix::ffi::OsStringExt;
 use std::path::PathBuf;
 
-use crate::wire::lend::{Lent, LentMut, LentString, LentVec};
 use crate::wire::{Decode, Encode, Fault, Input, Malformed, TooLong};
 
 const CORPUS: &str = include_str!("../../corpus.txt");
@@ -37,14 +37,14 @@ fn unhex(hex: &str) -> Option<Vec<u8>> {
         .collect()
 }
 
-fn encoded<Value: Encode + ?Sized>(value: &Value) -> Result<Vec<u8>, TooLong> {
+pub(super) fn encoded<Value: Encode + ?Sized>(value: &Value) -> Result<Vec<u8>, TooLong> {
     let mut output = Vec::new();
     value.encode(&mut output)?;
     Ok(output)
 }
 
 /// The one value `bytes` are, with none left over.
-fn decoded<Value: Decode>(bytes: &[u8]) -> Result<Value, Malformed> {
+pub(super) fn decoded<Value: Decode>(bytes: &[u8]) -> Result<Value, Malformed> {
     let mut input = Input::new(bytes);
     let value = Value::decode(&mut input)?;
     input.finish()?;
@@ -71,6 +71,24 @@ fn crosses<Value: Encode + Decode + PartialEq + Debug>(
         "`{name}` read and written again"
     );
     assert_eq!(decoded::<Value>(&into), Ok(value), "`{name}` from bytes");
+    checked.push(name);
+}
+
+/// Checks the corpus line `name` against `value`, which only comes from the island.
+fn given_back<Value: Encode>(
+    checked: &mut Vec<&'static str>,
+    name: &'static str,
+    ty: &str,
+    value: Value,
+) {
+    let line = lines().find(|(found, found_ty, _, _)| *found == name && *found_ty == ty);
+    assert!(line.is_some(), "the corpus has no `{name}` of type `{ty}`");
+    let (_, _, _, from_hex) = line.unwrap_or(("", "", "", ""));
+    assert_eq!(
+        encoded(&value),
+        Ok(unhex(from_hex).unwrap_or_default()),
+        "`{name}` as bytes"
+    );
     checked.push(name);
 }
 
@@ -146,6 +164,13 @@ fn every_line_of_the_corpus_is_the_value_it_is_here() {
         "unspoken_path",
         "pathbuf",
         PathBuf::from(OsString::from_vec(vec![0xFF, b'/'])),
+    );
+    given_back(seen, "borrowed_cow", "cow_text", Cow::Borrowed("ab"));
+    given_back(
+        seen,
+        "owned_cow",
+        "cow_text",
+        Cow::<str>::Owned("ab".to_owned()),
     );
     let named: Vec<&str> = lines().map(|(name, _, _, _)| name).collect();
     assert_eq!(checked, named, "a line of the corpus is checked by no half");
@@ -247,67 +272,6 @@ fn a_fault_says_which_way_the_bytes_were_going() {
 }
 
 /// What a function that borrows text is handed.
-fn letters(text: &str) -> usize {
-    text.chars().count()
-}
-
-fn total(numbers: &[u16]) -> u32 {
-    numbers.iter().map(|number| u32::from(*number)).sum()
-}
-
-fn described(named: Option<&str>, pair: (&str, u8), row: &(u8, String)) -> String {
-    format!("{named:?} {pair:?} {row:?}")
-}
-
-#[test]
-fn what_an_export_holds_is_lent_as_the_parameter_the_function_declares() {
-    // The export never names the type it holds: it is whatever the parameter borrows.
-    let text: Result<LentString, Malformed> = decoded(&[2, 0, 0, 0, 0xC3, 0xA9]);
-    assert_eq!(text.as_ref().map(|held| letters(Lent::lend(held))), Ok(1));
-    let numbers: Result<LentVec<u16>, Malformed> = decoded(&[2, 0, 0, 0, 1, 0, 2, 1]);
-    assert_eq!(
-        numbers.as_ref().map(|held| total(Lent::lend(held))),
-        Ok(259)
-    );
-    let named: Result<Option<LentString>, Malformed> = decoded(&[1, 1, 0, 0, 0, b'a']);
-    let pair: Result<(LentString, u8), Malformed> = decoded(&[1, 0, 0, 0, b'b', 7]);
-    let row: Result<(u8, String), Malformed> =
-        decoded(&[9, 1, 0, 0, 0, b'c', 1, 0, 0, 0, 0, 0, 0, 0]);
-    if let (Ok(named), Ok(pair), Ok(row)) = (&named, &pair, &row) {
-        assert_eq!(
-            described(Lent::lend(named), Lent::lend(pair), Lent::lend(row)),
-            "Some(\"a\") (\"b\", 7) (9, \"c\")"
-        );
-    }
-}
-
-fn pushed(numbers: &mut Vec<u8>, value: u8) -> usize {
-    numbers.push(value);
-    numbers.capacity()
-}
-
-#[test]
-fn a_vector_lent_to_change_is_read_with_its_capacity_and_written_back_with_it() {
-    // As the host writes `&mut vec![1, 2]` made with room for exactly two, with the size and
-    // alignment of a `u8`, then a `u8`.
-    let mut input = Input::new(&[
-        2, 0, 0, 0, 1, 2, 2, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 3,
-    ]);
-    let held: Result<Vec<u8>, Malformed> = Decode::decode(&mut input);
-    let value: Result<u8, Malformed> = Decode::decode(&mut input);
-    let (Ok(mut held), Ok(value)) = (held, value) else {
-        panic!("the arguments were not read");
-    };
-    assert_eq!(pushed(LentMut::lend(&mut held), value), 8);
-    assert_eq!(
-        encoded(&held),
-        Ok(vec![
-            3, 0, 0, 0, 1, 2, 3, 8, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0,
-            0, 0
-        ])
-    );
-}
-
 /// Numbers that look random and are the same on every run.
 struct Sequence(u64);
 

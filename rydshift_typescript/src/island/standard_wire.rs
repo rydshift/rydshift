@@ -89,6 +89,7 @@ impl<'a> TsCodegen<'_, 'a> {
             Shared::Result => member(IslandMember::Result, vec![part(0), part(1)]),
             Shared::OsBytes => self.island_member(IslandMember::OsBytes),
             Shared::OsBuffer => self.island_member(IslandMember::OsBuffer),
+            Shared::Cow => member(IslandMember::Cow, vec![part(0), part(1)]),
             Shared::BTreeMap => member(
                 IslandMember::BtreeMap,
                 vec![part(0), part(1), self.key_order(arguments, crossing, span)],
@@ -373,7 +374,6 @@ impl<'a> TsCodegen<'_, 'a> {
             ),
             Message::Reverse => member(IslandMember::Reverse, vec![part(0)]),
             Message::Bound => member(IslandMember::Bound, vec![part(0)]),
-            Message::Cow => member(IslandMember::Cow, vec![part(0), part(1)]),
             Message::Duration => self.island_member(IslandMember::Duration),
             Message::RandomState => self.island_member(IslandMember::RandomState),
             Message::BuildHasherDefault => self.island_member(IslandMember::BuildHasherDefault),

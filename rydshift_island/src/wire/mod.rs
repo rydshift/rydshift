@@ -48,6 +48,8 @@ pub enum Malformed {
     Capacity,
     /// An ordered collection's keys are not each greater than the one before.
     Unordered,
+    /// What an export holds for a field it lends is not what the field's type holds.
+    Lent,
 }
 
 impl fmt::Display for Malformed {
@@ -66,6 +68,7 @@ impl fmt::Display for Malformed {
             Malformed::Unordered => {
                 formatter.write_str("an ordered collection's keys are not in order")
             }
+            Malformed::Lent => formatter.write_str("a field is lent from what it does not hold"),
         }
     }
 }
@@ -399,6 +402,26 @@ impl<Value: Encode + ?Sized> Encode for &Value {
 impl<Value: Encode + ?Sized> Encode for &mut Value {
     fn encode(&self, output: &mut Vec<u8>) -> Result<(), TooLong> {
         (**self).encode(output)
+    }
+}
+
+/// A `Cow` is which it is, borrowed or owned, then what it borrows or owns. It is given back
+/// and never read: the island has nothing to borrow for one it would read.
+impl<Borrowed: Encode + ToOwned + ?Sized> Encode for std::borrow::Cow<'_, Borrowed>
+where
+    Borrowed::Owned: Encode,
+{
+    fn encode(&self, output: &mut Vec<u8>) -> Result<(), TooLong> {
+        match self {
+            std::borrow::Cow::Borrowed(borrowed) => {
+                encode_variant(0, output)?;
+                borrowed.encode(output)
+            }
+            std::borrow::Cow::Owned(owned) => {
+                encode_variant(1, output)?;
+                owned.encode(output)
+            }
+        }
     }
 }
 

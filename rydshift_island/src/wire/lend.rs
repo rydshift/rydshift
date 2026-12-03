@@ -1,5 +1,8 @@
 //! How an export lends a function what it read for a parameter that borrows.
 
+use std::any::Any;
+use std::marker::PhantomData;
+
 use super::{Decode, Encode, Input, Malformed, TooLong, encode_length};
 
 /// Text held for a borrowed `str`, whose wire form has no owned capacity.
@@ -42,38 +45,122 @@ pub trait Lent<'held>: Sized {
     /// What the export holds.
     type Held: Decode;
 
-    fn lend(held: &'held Self::Held) -> Self;
+    fn lend(held: &'held Self::Held) -> Result<Self, Malformed>;
 }
 
 impl<'held, Value: Decode> Lent<'held> for &'held Value {
     type Held = Value;
 
-    fn lend(held: &'held Value) -> Self {
-        held
+    fn lend(held: &'held Value) -> Result<Self, Malformed> {
+        Ok(held)
     }
 }
 
 impl<'held> Lent<'held> for &'held str {
     type Held = LentString;
 
-    fn lend(held: &'held LentString) -> Self {
-        held.0.as_str()
+    fn lend(held: &'held LentString) -> Result<Self, Malformed> {
+        Ok(held.0.as_str())
     }
 }
 
 impl<'held, Element: Decode> Lent<'held> for &'held [Element] {
     type Held = LentVec<Element>;
 
-    fn lend(held: &'held LentVec<Element>) -> Self {
-        held.0.as_slice()
+    fn lend(held: &'held LentVec<Element>) -> Result<Self, Malformed> {
+        Ok(held.0.as_slice())
     }
 }
 
 impl<'held, Value: Lent<'held>> Lent<'held> for Option<Value> {
     type Held = Option<Value::Held>;
 
-    fn lend(held: &'held Self::Held) -> Self {
-        held.as_ref().map(Value::lend)
+    fn lend(held: &'held Self::Held) -> Result<Self, Malformed> {
+        held.as_ref().map(Value::lend).transpose()
+    }
+}
+
+/// What an export holds for a struct or an enum of the crate's that borrows: the variant read,
+/// and what each of its fields borrows, in order. The codec names no field's type, so each is
+/// held as whatever its field's type holds, and found again by that type as it is lent.
+/// `Record` is the type at `'static`, which says how its fields are read
+/// (`LentRecord::held`).
+pub struct LentFields<Record> {
+    variant: u32,
+    fields: Vec<Box<dyn Any>>,
+    record: PhantomData<fn() -> Record>,
+}
+
+/// A struct or an enum of the crate's whose values an export lends, at `'static`: reads what
+/// each field of the variant read borrows, through `LentFields::read`.
+pub trait LentRecord: Sized {
+    fn held(input: &mut Input<'_>) -> Result<LentFields<Self>, Malformed>;
+}
+
+impl<Record: LentRecord> Decode for LentFields<Record> {
+    fn decode(input: &mut Input<'_>) -> Result<Self, Malformed> {
+        Record::held(input)
+    }
+}
+
+/// The type of what a field holds, inferred from the field: never a value.
+pub struct Held<Value>(PhantomData<fn() -> Value>);
+
+impl<Value> Held<Value> {
+    /// The type a pattern that does not bind the field leaves to the one that does.
+    pub fn new() -> Self {
+        Held(PhantomData)
+    }
+}
+
+impl<Value> Default for Held<Value> {
+    fn default() -> Self {
+        Self::new()
+    }
+}
+
+/// What `field`, a field bound by a pattern of a record's type at `'static`, holds when lent.
+pub fn held_of<Field: Lent<'static>>(_field: &Field) -> Held<Field::Held> {
+    Held::new()
+}
+
+impl<Record> LentFields<Record> {
+    /// Nothing yet read of the variant numbered `variant`.
+    pub fn new(variant: u32) -> Self {
+        LentFields {
+            variant,
+            fields: Vec::new(),
+            record: PhantomData,
+        }
+    }
+
+    /// The variant read, by its number.
+    pub fn variant(&self) -> u32 {
+        self.variant
+    }
+
+    /// Reads the next field, of the type `_field` says, which is never called: it binds the
+    /// field by a pattern of the record's type.
+    pub fn read<Value: Decode + 'static>(
+        mut self,
+        input: &mut Input<'_>,
+        _field: impl FnOnce(&Record) -> Held<Value>,
+    ) -> Result<Self, Malformed> {
+        self.fields.push(Box::new(Value::decode(input)?));
+        Ok(self)
+    }
+
+    /// The field numbered `index`, lent as its type at the length of the hold.
+    pub fn field<'held, Field: Lent<'held>>(&'held self, index: usize) -> Result<Field, Malformed>
+    where
+        Field::Held: 'static,
+    {
+        let held = self
+            .fields
+            .get(index)
+            .and_then(|held| held.downcast_ref::<Field::Held>())
+            .ok_or(Malformed::Lent)?;
+        Field::lend(held)
     }
 }
 
@@ -109,8 +196,8 @@ macro_rules! lent_as_themselves {
         impl<'held> Lent<'held> for $scalar {
             type Held = $scalar;
 
-            fn lend(held: &'held $scalar) -> Self {
-                *held
+            fn lend(held: &'held $scalar) -> Result<Self, Malformed> {
+                Ok(*held)
             }
         }
     )*};
@@ -125,8 +212,8 @@ macro_rules! lent_tuples {
         impl<'held, $($field: Lent<'held>),+> Lent<'held> for ($($field,)+) {
             type Held = ($($field::Held,)+);
 
-            fn lend(held: &'held Self::Held) -> Self {
-                ($($field::lend(&held.$index),)+)
+            fn lend(held: &'held Self::Held) -> Result<Self, Malformed> {
+                Ok(($($field::lend(&held.$index)?,)+))
             }
         }
     )*};

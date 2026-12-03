@@ -3,7 +3,9 @@
 
 use super::super::exports_module;
 use super::{place, record};
-use crate::island::classification::{Fields, Record, RecordParameter, RecordShape};
+use crate::island::classification::{
+    Fields, Record, RecordCrossing, RecordParameter, RecordShape, Ways,
+};
 
 #[test]
 fn a_struct_is_its_fields_in_order_whatever_they_are_named() {
@@ -60,6 +62,7 @@ fn a_linked_type_has_a_codec_generic_over_it_requiring_what_it_requires() {
         bounds: vec!["T: core::marker::Copy".to_owned()],
         place: place(),
         shape: RecordShape::Struct(Fields::Tuple(1)),
+        crossing: RecordCrossing::Bytes,
     };
     let written = exports_module(&[], &[&reading], &[]);
     assert!(
@@ -99,5 +102,89 @@ fn an_enum_of_no_variants_has_no_value_to_write_and_none_to_read() {
         written.contains("{ match *self {} }")
             && written.contains("{ index => ::core::result::Result::Err(crate::__rydshift_wire::Malformed::Variant(index)) }"),
         "{written}"
+    );
+}
+
+#[test]
+fn a_struct_that_borrows_is_lent_from_what_is_held_for_each_field_at_every_lifetime() {
+    let mut rules = record(
+        "Rules",
+        RecordShape::Struct(Fields::Named(vec!["names".to_owned(), "limit".to_owned()])),
+    );
+    rules.crossing = RecordCrossing::Borrowing {
+        lifetimes: 2,
+        ways: Ways::Lent,
+    };
+    let written = exports_module(&[], &[&rules], &[]);
+    let lend = "crate::__rydshift_wire::lend";
+    for expected in [
+        format!(
+            "impl<'held> {lend}::Lent<'held> for super::Rules<'held, 'held> {{ type Held = {lend}::LentFields<super::Rules<'static, 'static>>;"
+        ),
+        "::core::result::Result::Ok(Self { names: held.field(0)?, limit: held.field(1)? })"
+            .to_owned(),
+        format!("impl {lend}::LentRecord for super::Rules<'static, 'static> {{"),
+        format!(
+            "let held = held.read(input, |record: &Self| {{ let Self {{ limit: field, .. }} = record; {lend}::held_of(field) }})?;"
+        ),
+    ] {
+        assert!(written.contains(&expected), "{expected} in {written}");
+    }
+    // No codec that writes one: a value that borrows is only ever lent.
+    assert!(!written.contains("Encode for"), "{written}");
+}
+
+#[test]
+fn an_enum_that_borrows_reads_the_fields_of_the_variant_it_is() {
+    let mut shape = record(
+        "Shape",
+        RecordShape::Enum(vec![
+            ("Empty".to_owned(), Fields::Unit),
+            ("Named".to_owned(), Fields::Tuple(2)),
+        ]),
+    );
+    shape.crossing = RecordCrossing::Borrowing {
+        lifetimes: 1,
+        ways: Ways::Lent,
+    };
+    let written = exports_module(&[], &[&shape], &[]);
+    let lend = "crate::__rydshift_wire::lend";
+    for expected in [
+        "match held.variant() { 0 => ::core::result::Result::Ok(Self::Empty), 1 => ::core::result::Result::Ok(Self::Named(held.field(0)?, held.field(1)?)), index => ::core::result::Result::Err(crate::__rydshift_wire::Malformed::Variant(index)) }".to_owned(),
+        format!(
+            "1 => {{ let held = {lend}::LentFields::new(1); let held = held.read(input, |record: &Self| {{ if let Self::Named(field, ..) = record {{ {lend}::held_of(field) }} else {{ {lend}::Held::new() }} }})?; let held = held.read(input, |record: &Self| {{ if let Self::Named(_, field, ..) = record {{ {lend}::held_of(field) }} else {{ {lend}::Held::new() }} }})?; ::core::result::Result::Ok(held) }}"
+        ),
+    ] {
+        assert!(written.contains(&expected), "{expected} in {written}");
+    }
+}
+
+#[test]
+fn a_struct_that_borrows_given_back_is_written_as_what_it_borrows_and_never_read() {
+    let mut finding = record(
+        "Finding",
+        RecordShape::Struct(Fields::Named(vec!["name".to_owned()])),
+    );
+    finding.crossing = RecordCrossing::Borrowing {
+        lifetimes: 0,
+        ways: Ways::Given,
+    };
+    let written = exports_module(&[], &[&finding], &[]);
+    assert!(
+        written.contains("impl crate::__rydshift_wire::Encode for super::Finding {"),
+        "{written}"
+    );
+    assert!(!written.contains("Decode for"), "{written}");
+    assert!(!written.contains("Lent<'held>"), "{written}");
+    // Both ways, it is written and lent.
+    finding.crossing = RecordCrossing::Borrowing {
+        lifetimes: 1,
+        ways: Ways::Both,
+    };
+    let both = exports_module(&[], &[&finding], &[]);
+    assert!(both.contains("Encode for super::Finding {"), "{both}");
+    assert!(
+        both.contains("Lent<'held> for super::Finding<'held>"),
+        "{both}"
     );
 }

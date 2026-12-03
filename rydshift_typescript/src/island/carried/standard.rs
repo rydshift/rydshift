@@ -49,7 +49,7 @@ pub(in super::super) fn carried(standard: StdType) -> Carried {
         StdType::IoSink => Carried::Value(Value::IoSink),
         StdType::Reverse => Carried::Message(Message::Reverse),
         StdType::Bound => Carried::Message(Message::Bound),
-        StdType::Cow => Carried::Message(Message::Cow),
+        StdType::Cow => Carried::Shared(Shared::Cow),
         StdType::Duration => Carried::Message(Message::Duration),
         StdType::RandomState => Carried::Message(Message::RandomState),
         StdType::BuildHasherDefault => Carried::Message(Message::BuildHasherDefault),

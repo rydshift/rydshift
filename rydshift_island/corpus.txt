@@ -2,6 +2,7 @@
 # this file: each decodes the bytes of a line to the value its own test names for it, and
 # encodes that value back to the same bytes. A line is a name, a type and the bytes in
 # hexadecimal, or `-` for none. The first bytes go to the island; the second come from it.
+# A `Cow` only comes from the island, which has nothing to borrow for one it would read.
 byte u8 ff ff
 negative i32 feffffff feffffff
 short i16 0080 0080
@@ -36,3 +37,5 @@ empty_tree btreemap_u8_text 00000000 00000000
 set btreeset_u16 0200000001000300 0200000001000300
 path pathbuf 03000000612f62030000000000000001000000000000000100000000000000 03000000612f62030000000000000001000000000000000100000000000000
 unspoken_path pathbuf 02000000ff2f020000000000000001000000000000000100000000000000 02000000ff2f020000000000000001000000000000000100000000000000
+borrowed_cow cow_text 00000000020000006162 00000000020000006162
+owned_cow cow_text 010000000200000061620200000000000000 010000000200000061620200000000000000

@@ -299,6 +299,35 @@ describe("a call that lends an island what it borrows", () => {
 	});
 });
 
+describe("a call that lends an island a struct or an enum that borrows", () => {
+	it("hands over what each field borrows, and the variant", async () => {
+		const island = await probe();
+		const writeRules = (writer: ReturnType<typeof begin>, names: number[], message: OptionType<string>): void => {
+			vec(u16).encode(writer, names);
+			option(text).encode(writer, message);
+		};
+		const described = (named: OptionType<[string, number[], OptionType<string>]>, names: number[], message: OptionType<string>): string => {
+			const writer = begin();
+			if (named === null) {
+				writeVariant(writer, 0);
+			} else {
+				writeVariant(writer, 1);
+				text.encode(writer, named[0]);
+				writeRules(writer, named[1], named[2]);
+			}
+			writeRules(writer, names, message);
+			const answer = send(island, "probe_described", writer);
+			const value = string.decode(answer);
+			finish(answer);
+			return value;
+		};
+		expect(described(["n\u{E9}", [1, 2], "m"], [], null)).toBe(
+			"Named(\"n\u{E9}\", Rules { names: [1, 2], message: Some(\"m\") }) Rules { names: [], message: None }",
+		);
+		expect(described(null, [3], "x")).toBe("Empty Rules { names: [3], message: Some(\"x\") }");
+	});
+});
+
 describe("a call that lends an island a value to change", () => {
 	/** `push_checked` of the probe, as the compiler binds it. */
 	function pushChecked(island: Island, numbers: number[], value: number, name: string): number {

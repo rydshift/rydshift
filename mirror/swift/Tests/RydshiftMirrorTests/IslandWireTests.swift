@@ -220,6 +220,14 @@ private func islandEqual<Value: Equatable>(_ expected: Value) -> (Value) -> Swif
     try crosses("unspoken_path", "pathbuf", paths, Vec(elements: [0xFF, 0x2F], growth: VecGrowth(size: 1, align: 1))) {
         (read: Vec<UInt8>) in read.elements == [0xFF, 0x2F]
     }
+    // A `Cow` is which it is, then what it borrows or owns.
+    let cows = IslandCodecs.cow(IslandCodecs.text, IslandCodecs.string)
+    try crosses("borrowed_cow", "cow_text", cows, .Borrowed(str("ab"))) { (read: Cow<Str, RustString>) in
+        read.isBorrowed && CowText.text(read).bytes.elementsEqual("ab".utf8)
+    }
+    try crosses("owned_cow", "cow_text", cows, .Owned(RustString(str("ab")))) { (read: Cow<Str, RustString>) in
+        read.isOwned && CowText.text(read).bytes.elementsEqual("ab".utf8)
+    }
     #expect(checked == corpus.map { (line: IslandCorpusLine) in line.name }, "a line of the corpus is checked by no half")
 }
 

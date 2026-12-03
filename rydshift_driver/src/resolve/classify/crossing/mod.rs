@@ -9,7 +9,8 @@ use rustc_hir::def_id::{DefId, LocalDefId};
 use rustc_middle::ty::{FloatTy, GenericParamDefKind, IntTy, Ty, TyCtxt, TyKind, UintTy};
 use rydshift_ir::backend::IslandMemory;
 use rydshift_ir::island::classification::{
-    Access, Borrowed, Candidate, CannotCross, Crossing, HandleType, Lend, Record, Uncrossed, Why,
+    Access, Borrowed, Candidate, CannotCross, Crossing, HandleType, Lend, Record, Uncrossed, Ways,
+    Why,
 };
 use rydshift_ir::island::home::{DirectParam, Scalar};
 use rydshift_ir::std_item::StdType;
@@ -132,11 +133,15 @@ fn os_text<'tcx>(tcx: TyCtxt<'tcx>, ty: Ty<'tcx>) -> bool {
     ))
 }
 
-/// Whether `ty` is a reference or has one in it.
+/// Whether `ty` is a reference, has one in it, or is generic over a lifetime, whose fields may
+/// borrow for it.
 fn borrows(ty: Ty<'_>) -> bool {
-    ty.walk()
-        .filter_map(|part| part.as_type())
-        .any(|part| matches!(part.kind(), TyKind::Ref(..)))
+    ty.walk().any(|part| {
+        part.as_region().is_some()
+            || part
+                .as_type()
+                .is_some_and(|part| matches!(part.kind(), TyKind::Ref(..)))
+    })
 }
 
 /// What is learned of one signature while its types are walked.
@@ -305,7 +310,7 @@ impl<'r, 'tcx> Crosser<'r, 'tcx> {
     }
 
     /// Checks that a value of type `ty` is one an export can lend: a shared reference, or
-    /// references and numbers under options and tuples.
+    /// references and numbers under options, tuples, structs and enums.
     fn lent(&mut self, ty: Ty<'tcx>, walked: &mut Walked) -> Result<(), Refused> {
         let tcx = self.tcx();
         match ty.kind() {
@@ -329,6 +334,10 @@ impl<'r, 'tcx> Crosser<'r, 'tcx> {
                 arguments
                     .types()
                     .try_for_each(|argument| self.lent(argument, walked))
+            }
+            // A struct or an enum that borrows is lent field by field.
+            TyKind::Adt(adt, arguments) if borrows(ty) => {
+                self.borrowing_record(ty, *adt, arguments, walked, Ways::Lent)
             }
             _ if borrows(ty) => Err(Refused::of(ty, None)),
             _ => Err(Refused::of(ty, Some(Why::OwnedInBorrow))),

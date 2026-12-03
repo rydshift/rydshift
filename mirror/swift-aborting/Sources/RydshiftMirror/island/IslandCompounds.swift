@@ -166,6 +166,32 @@ extension IslandCodecs {
             })
     }
 
+    /// `Cow<B>`: which it is, borrowed or owned, then what it borrows or owns. An island only
+    /// gives one back.
+    public static func cow<Borrowed, Owned>(
+        _ borrowed: IslandCodec<Borrowed>, _ owned: IslandCodec<Owned>
+    ) -> IslandCodec<Cow<Borrowed, Owned>> {
+        IslandCodec(
+            encode: { (value: Cow<Borrowed, Owned>, writer: inout IslandWriter) in
+                switch value {
+                case .Borrowed(let held):
+                    writer.variant(0)
+                    borrowed.encode(held, &writer)
+                case .Owned(let held):
+                    writer.variant(1)
+                    owned.encode(held, &writer)
+                }
+            },
+            decode: { (reader: inout IslandReader) -> Cow<Borrowed, Owned> in
+                switch reader.variant() {
+                case 0: return .Borrowed(borrowed.decode(&reader))
+                case 1: return .Owned(owned.decode(&reader))
+                case let variant:
+                    fatalError("rydshift: the variant \(variant) of the island's answer names no case of a Cow")
+                }
+            })
+    }
+
     /// `Box<T>`, which crosses as what it holds.
     public static func box<Inner>(_ inner: IslandCodec<Inner>) -> IslandCodec<Box<Inner>> {
         IslandCodec(

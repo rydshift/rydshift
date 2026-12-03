@@ -9,12 +9,12 @@ use rustc_middle::ty::{
     AdtDef, Clause, ClauseKind, GenericArgsRef, GenericParamDefKind, Ty, TyCtxt, TyKind, VariantDef,
 };
 use rydshift_ir::island::classification::{
-    Fields, Place, Record, RecordParameter, RecordShape, Why,
+    Fields, Place, Record, RecordCrossing, RecordParameter, RecordShape, Ways, Why,
 };
 use rydshift_ir::symbol::SymbolId;
 
 use super::super::home::place;
-use super::{Crosser, Refused, Walked, is_generic};
+use super::{Crosser, Refused, Walked, borrows, is_generic};
 
 /// How the codec of a struct or an enum names it from where it is written, what it is generic
 /// over and requires of that, and where it is written.
@@ -40,17 +40,7 @@ impl<'tcx> Crosser<'_, 'tcx> {
         for field in &variant.fields {
             self.value(field.ty(tcx, arguments).skip_normalization(), walked)?;
         }
-        Ok(match variant.ctor_kind() {
-            Some(CtorKind::Const) => Fields::Unit,
-            Some(CtorKind::Fn) => Fields::Tuple(variant.fields.len()),
-            None => Fields::Named(
-                variant
-                    .fields
-                    .iter()
-                    .map(|field| field.ident(tcx).to_string())
-                    .collect(),
-            ),
-        })
+        Ok(field_names(tcx, variant))
     }
 
     /// The struct or enum of the crate `adt` is, when a handle could hold its values: one that
@@ -111,20 +101,7 @@ impl<'tcx> Crosser<'_, 'tcx> {
             return Ok(());
         }
         let named = match local {
-            Some(local) => {
-                let module = tcx.local_parent(local);
-                if tcx.def_kind(module) != DefKind::Mod {
-                    return Err(refused(Why::Local));
-                }
-                let place = place(tcx, module, self.shared)
-                    .map_err(|reason| refused(Why::Unplaced(Box::new(reason))))?;
-                Named {
-                    name: format!("super::{}", tcx.item_ident(local)),
-                    parameters: Vec::new(),
-                    bounds: Vec::new(),
-                    place,
-                }
-            }
+            Some(_) => self.local_named(ty, adt)?,
             None => self.linked_record(ty, adt)?,
         };
         self.walking.push(adt.did());
@@ -152,15 +129,130 @@ impl<'tcx> Crosser<'_, 'tcx> {
                 bounds: named.bounds,
                 place: named.place,
                 shape: shape?,
+                crossing: RecordCrossing::Bytes,
             },
         );
         Ok(())
     }
 
-    /// How the codec of `adt`, a linked crate's type, names it from the crate's root, what it
-    /// is generic over and where it is written: the root, whose codec's traits are the crate's
-    /// own. The crate builds a value of it only where it names every field.
-    fn linked_record(&self, ty: Ty<'tcx>, adt: AdtDef<'tcx>) -> Result<Named, Refused> {
+    /// How the codec of `adt`, a type of the crate, names it from the module that declares it,
+    /// which is where it is written.
+    fn local_named(&self, ty: Ty<'tcx>, adt: AdtDef<'tcx>) -> Result<Named, Refused> {
+        let tcx = self.tcx();
+        let refused = |why| Refused::of(ty, Some(why));
+        let Some(local) = adt.did().as_local() else {
+            return Err(Refused::of(ty, None));
+        };
+        let module = tcx.local_parent(local);
+        if tcx.def_kind(module) != DefKind::Mod {
+            return Err(refused(Why::Local));
+        }
+        let place = place(tcx, module, self.shared)
+            .map_err(|reason| refused(Why::Unplaced(Box::new(reason))))?;
+        Ok(Named {
+            name: format!("super::{}", tcx.item_ident(local)),
+            parameters: Vec::new(),
+            bounds: Vec::new(),
+            place,
+        })
+    }
+
+    /// A struct or an enum that borrows, crossing `way`: one generic over lifetimes alone, whose
+    /// fields are each lent, or each given back as what it borrows. A value of it lent borrows
+    /// what the program holds, so a handle never holds one: what keeps one from being lent is
+    /// what a field holds.
+    pub(super) fn borrowing_record(
+        &mut self,
+        ty: Ty<'tcx>,
+        adt: AdtDef<'tcx>,
+        arguments: GenericArgsRef<'tcx>,
+        walked: &mut Walked,
+        way: Ways,
+    ) -> Result<(), Refused> {
+        let tcx = self.tcx();
+        if adt.is_union() {
+            return Err(Refused::of(ty, None));
+        }
+        // A value the island keeps is held by a handle, never written field by field.
+        if self.handle(ty, walked).is_some() {
+            return Err(Refused::of(ty, Some(Why::Held)));
+        }
+        let parameters = &tcx.generics_of(adt.did()).own_params;
+        if parameters
+            .iter()
+            .any(|parameter| !matches!(parameter.kind, GenericParamDefKind::Lifetime))
+        {
+            return Err(Refused::of(ty, Some(Why::Generic)));
+        }
+        let Some(symbol) = self.resolver.symbol_of(adt.did()) else {
+            return Err(Refused::of(ty, None));
+        };
+        walked.records.insert(symbol);
+        if self.walking.contains(&adt.did()) {
+            return Ok(());
+        }
+        let known = match self.records.get(&symbol).map(|record| record.crossing) {
+            Some(RecordCrossing::Borrowing { ways, .. }) => Some(ways),
+            Some(RecordCrossing::Bytes) => return Err(Refused::of(ty, None)),
+            None => None,
+        };
+        if known.is_some_and(|ways| ways.and(way) == ways) {
+            return Ok(());
+        }
+        let named = match adt.did().as_local() {
+            Some(_) => self.local_named(ty, adt)?,
+            None => self.linked_named(ty, adt)?,
+        };
+        self.walking.push(adt.did());
+        let mut crossing_fields = |variant: &VariantDef| -> Result<Fields, Refused> {
+            for field in &variant.fields {
+                let field = field.ty(tcx, arguments).skip_normalization();
+                match way {
+                    // The export holds what it lends for the call alone.
+                    Ways::Lent | Ways::Both
+                        if field
+                            .walk()
+                            .filter_map(|part| part.as_region())
+                            .any(|region| region.is_static()) =>
+                    {
+                        return Err(Refused::of(field, Some(Why::Static)));
+                    }
+                    Ways::Lent | Ways::Both => self.lent(field, walked)?,
+                    Ways::Given => self.encoded(field, walked)?,
+                }
+            }
+            Ok(field_names(tcx, variant))
+        };
+        let shape = if adt.is_enum() {
+            adt.variants()
+                .iter()
+                .map(|variant| Ok((variant.name.to_string(), crossing_fields(variant)?)))
+                .collect::<Result<Vec<(String, Fields)>, Refused>>()
+                .map(RecordShape::Enum)
+        } else {
+            crossing_fields(adt.non_enum_variant()).map(RecordShape::Struct)
+        };
+        self.walking.pop();
+        self.records.insert(
+            symbol,
+            Record {
+                name: named.name,
+                parameters: named.parameters,
+                bounds: named.bounds,
+                place: named.place,
+                shape: shape?,
+                crossing: RecordCrossing::Borrowing {
+                    lifetimes: parameters.len(),
+                    ways: known.map_or(way, |ways| ways.and(way)),
+                },
+            },
+        );
+        Ok(())
+    }
+
+    /// How the codec of `adt`, a linked crate's type, names it from the crate's root, where it
+    /// is written. The crate lends or writes a value of it only where it names every field.
+    fn linked_named(&self, ty: Ty<'tcx>, adt: AdtDef<'tcx>) -> Result<Named, Refused> {
         let tcx = self.tcx();
         let did = adt.did();
         if STANDARD_CRATES.contains(&tcx.crate_name(did.krate).as_str()) {
@@ -169,6 +261,24 @@ impl<'tcx> Crosser<'_, 'tcx> {
         if sealed(tcx, adt) {
             return Err(Refused::of(ty, Some(Why::Sealed)));
         }
+        let name = with_no_trimmed_paths!(with_crate_prefix!(tcx.def_path_str(did)));
+        let place = place(tcx, CRATE_DEF_ID, self.shared)
+            .map_err(|reason| Refused::of(ty, Some(Why::Unplaced(Box::new(reason)))))?;
+        Ok(Named {
+            name: format!("::{name}"),
+            parameters: Vec::new(),
+            bounds: Vec::new(),
+            place,
+        })
+    }
+
+    /// How the codec of `adt`, a linked crate's type, names it from the crate's root, what it
+    /// is generic over and where it is written: the root, whose codec's traits are the crate's
+    /// own. The crate builds a value of it only where it names every field.
+    fn linked_record(&self, ty: Ty<'tcx>, adt: AdtDef<'tcx>) -> Result<Named, Refused> {
+        let tcx = self.tcx();
+        let did = adt.did();
+        let Named { name, place, .. } = self.linked_named(ty, adt)?;
         let bounds = tcx.param_env(did).caller_bounds();
         let sized = tcx.lang_items().sized_trait();
         // Whether the declaration requires the type parameter numbered `index` to be sized,
@@ -207,16 +317,34 @@ impl<'tcx> Crosser<'_, 'tcx> {
         let required = bounds
             .filter_map(|clause| required(tcx, clause, sized))
             .collect();
-        let name = with_no_trimmed_paths!(with_crate_prefix!(tcx.def_path_str(did)));
-        let place = place(tcx, CRATE_DEF_ID, self.shared)
-            .map_err(|reason| Refused::of(ty, Some(Why::Unplaced(Box::new(reason)))))?;
         Ok(Named {
-            name: format!("::{name}"),
+            name,
             parameters,
             bounds: required,
             place,
         })
     }
+}
+
+/// Whether a value of `ty` may borrow: `ty` borrows, or a struct or an enum in it of no crate
+/// of the standard library has a field that does, at any depth. `seen` is what is looked into.
+pub(super) fn holds_borrow<'tcx>(tcx: TyCtxt<'tcx>, ty: Ty<'tcx>, seen: &mut Vec<DefId>) -> bool {
+    borrows(ty)
+        || ty
+            .walk()
+            .filter_map(|part| part.as_type())
+            .any(|part| match part.kind() {
+                TyKind::Adt(adt, arguments)
+                    if !STANDARD_CRATES.contains(&tcx.crate_name(adt.did().krate).as_str())
+                        && !seen.contains(&adt.did()) =>
+                {
+                    seen.push(adt.did());
+                    adt.all_fields().any(|field| {
+                        holds_borrow(tcx, field.ty(tcx, arguments).skip_normalization(), seen)
+                    })
+                }
+                _ => false,
+            })
 }
 
 /// What `clause` of a linked type's declaration requires, as a predicate of a `where` clause:
@@ -269,4 +397,19 @@ pub(in crate::resolve::classify) fn sealed(tcx: TyCtxt<'_>, adt: AdtDef<'_>) -> 
             variant.is_field_list_non_exhaustive()
                 || variant.fields.iter().any(|field| !field.vis.is_public())
         })
+}
+
+/// The fields of `variant` as a pattern names them.
+fn field_names(tcx: TyCtxt<'_>, variant: &VariantDef) -> Fields {
+    match variant.ctor_kind() {
+        Some(CtorKind::Const) => Fields::Unit,
+        Some(CtorKind::Fn) => Fields::Tuple(variant.fields.len()),
+        None => Fields::Named(
+            variant
+                .fields
+                .iter()
+                .map(|field| field.ident(tcx).to_string())
+                .collect(),
+        ),
+    }
 }

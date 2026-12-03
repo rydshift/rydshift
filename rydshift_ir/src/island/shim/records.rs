@@ -55,55 +55,68 @@ fn writes(fields: &Fields) -> String {
         .collect()
 }
 
-/// The island's half of the codec of a struct or an enum: its fields in the order they are
-/// declared, after the number of the variant for an enum. No field's type is named; each is
-/// whatever the type declares.
-pub(super) fn record_codec(record: &Record) -> String {
+/// The island's half of the codec of a struct or an enum that writes one: its fields in the
+/// order they are declared, after the number of the variant for an enum. No field's type is
+/// named; each is whatever the type declares, and a field that borrows is written as what it
+/// borrows.
+pub(super) fn record_encoding(record: &Record) -> String {
     let wire = format!("crate::{WIRE_MODULE}");
     let ok = "::core::result::Result::Ok";
-    let (encode, decode) = match &record.shape {
-        RecordShape::Struct(fields) => (
-            format!(
-                "match self {{ {} => {{ {}{ok}(()) }} }}",
-                pattern("Self", fields),
-                writes(fields)
-            ),
-            format!("{ok}({})", construction("Self", fields)),
+    let encode = match &record.shape {
+        RecordShape::Struct(fields) => format!(
+            "match self {{ {} => {{ {}{ok}(()) }} }}",
+            pattern("Self", fields),
+            writes(fields)
         ),
         // An enum of no variants has no value to write.
-        RecordShape::Enum(variants) if variants.is_empty() => (
-            "match *self {}".to_owned(),
-            format!(
-                "match {wire}::decode_variant(input)? {{ index => ::core::result::Result::Err({wire}::Malformed::Variant(index)) }}"
-            ),
-        ),
+        RecordShape::Enum(variants) if variants.is_empty() => "match *self {}".to_owned(),
         RecordShape::Enum(variants) => {
-            let mut written = String::new();
-            let mut read = String::new();
-            for (index, (variant, fields)) in variants.iter().enumerate() {
-                let path = format!("Self::{variant}");
-                written.push_str(&format!(
-                    "{} => {{ {wire}::encode_variant({index}, output)?; {}{ok}(()) }} ",
-                    pattern(&path, fields),
-                    writes(fields)
-                ));
-                read.push_str(&format!(
-                    "{index} => {ok}({}), ",
-                    construction(&path, fields)
-                ));
-            }
-            (
-                format!("match self {{ {written}}}"),
-                format!(
-                    "match {wire}::decode_variant(input)? {{ {read}index => ::core::result::Result::Err({wire}::Malformed::Variant(index)) }}"
-                ),
-            )
+            let written: String = variants
+                .iter()
+                .enumerate()
+                .map(|(index, (variant, fields))| {
+                    format!(
+                        "{} => {{ {wire}::encode_variant({index}, output)?; {}{ok}(()) }} ",
+                        pattern(&format!("Self::{variant}"), fields),
+                        writes(fields)
+                    )
+                })
+                .collect();
+            format!("match self {{ {written}}}")
         }
     };
     let (encoding, encoded, required) = generics(record, &format!("{wire}::Encode"));
-    let (decoding, decoded, _) = generics(record, &format!("{wire}::Decode"));
     format!(
-        "impl{encoding} {wire}::Encode for {encoded}{required} {{ fn encode(&self, output: &mut ::std::vec::Vec<u8>) -> ::core::result::Result<(), {wire}::TooLong> {{ {encode} }} }} impl{decoding} {wire}::Decode for {decoded}{required} {{ fn decode(input: &mut {wire}::Input<'_>) -> ::core::result::Result<Self, {wire}::Malformed> {{ {decode} }} }}"
+        "impl{encoding} {wire}::Encode for {encoded}{required} {{ fn encode(&self, output: &mut ::std::vec::Vec<u8>) -> ::core::result::Result<(), {wire}::TooLong> {{ {encode} }} }}"
+    )
+}
+
+/// The island's half of the codec of a struct or an enum that reads one, in the order
+/// `record_encoding` writes it.
+pub(super) fn record_decoding(record: &Record) -> String {
+    let wire = format!("crate::{WIRE_MODULE}");
+    let ok = "::core::result::Result::Ok";
+    let refused =
+        format!("index => ::core::result::Result::Err({wire}::Malformed::Variant(index))");
+    let decode = match &record.shape {
+        RecordShape::Struct(fields) => format!("{ok}({})", construction("Self", fields)),
+        RecordShape::Enum(variants) => {
+            let read: String = variants
+                .iter()
+                .enumerate()
+                .map(|(index, (variant, fields))| {
+                    format!(
+                        "{index} => {ok}({}), ",
+                        construction(&format!("Self::{variant}"), fields)
+                    )
+                })
+                .collect();
+            format!("match {wire}::decode_variant(input)? {{ {read}{refused} }}")
+        }
+    };
+    let (decoding, decoded, required) = generics(record, &format!("{wire}::Decode"));
+    format!(
+        "impl{decoding} {wire}::Decode for {decoded}{required} {{ fn decode(input: &mut {wire}::Input<'_>) -> ::core::result::Result<Self, {wire}::Malformed> {{ {decode} }} }}"
     )
 }
 
@@ -142,5 +155,112 @@ fn generics(record: &Record, bound: &str) -> (String, String, String) {
         format!("<{}>", declared.join(", ")),
         format!("{}<{}>", record.name, named.join(", ")),
         required,
+    )
+}
+
+/// The pattern that binds the field numbered `index` of `fields` alone, as `field`, after
+/// `path`.
+fn one_field(path: &str, fields: &Fields, index: usize) -> String {
+    match fields {
+        Fields::Unit => path.to_owned(),
+        Fields::Tuple(_) => format!("{path}({}field, ..)", "_, ".repeat(index)),
+        Fields::Named(names) => names.get(index).map_or_else(
+            || path.to_owned(),
+            |name| format!("{path} {{ {name}: field, .. }}"),
+        ),
+    }
+}
+
+/// The value of `fields` after `path`, each field lent from what the export holds for it.
+fn lent_construction(path: &str, fields: &Fields) -> String {
+    let lent = |index: usize| format!("held.field({index})?");
+    match fields {
+        Fields::Unit => path.to_owned(),
+        Fields::Tuple(count) => {
+            let values: Vec<String> = (0..*count).map(lent).collect();
+            format!("{path}({})", values.join(", "))
+        }
+        Fields::Named(names) => {
+            let values: Vec<String> = names
+                .iter()
+                .enumerate()
+                .map(|(index, name)| format!("{name}: {}", lent(index)))
+                .collect();
+            format!("{path} {{ {} }}", values.join(", "))
+        }
+    }
+}
+
+/// The statements that read what each of `fields` borrows into `held`, each of the type its
+/// field's type holds, which a closure that binds the field by a pattern of `path` says and
+/// that is never called. A pattern a value of another variant may not match leaves the type
+/// to the one that does.
+fn lent_reads(path: &str, fields: &Fields, refutable: bool) -> String {
+    let lend = format!("crate::{WIRE_MODULE}::lend");
+    (0..field_count(fields))
+        .map(|index| {
+            let pattern = one_field(path, fields, index);
+            let bound = if refutable {
+                format!(
+                    "if let {pattern} = record {{ {lend}::held_of(field) }} else {{ {lend}::Held::new() }}"
+                )
+            } else {
+                format!("let {pattern} = record; {lend}::held_of(field)")
+            };
+            format!("let held = held.read(input, |record: &Self| {{ {bound} }})?; ")
+        })
+        .collect()
+}
+
+/// The island's half of the lending of a struct or an enum that borrows: what an export holds
+/// for one, the variant and what each of its fields borrows, read in the order the host writes
+/// them, and the value lent from it. The type at `'static` says how what it holds is read; no
+/// field's type is named.
+pub(super) fn lent_codec(record: &Record, lifetimes: usize) -> String {
+    let wire = format!("crate::{WIRE_MODULE}");
+    let lend = format!("{wire}::lend");
+    let ok = "::core::result::Result::Ok";
+    let refused =
+        format!("index => ::core::result::Result::Err({wire}::Malformed::Variant(index))");
+    let at = |lifetime: &str| {
+        if lifetimes == 0 {
+            record.name.clone()
+        } else {
+            format!("{}<{}>", record.name, vec![lifetime; lifetimes].join(", "))
+        }
+    };
+    let (lent, read) = match &record.shape {
+        RecordShape::Struct(fields) => (
+            format!("{ok}({})", lent_construction("Self", fields)),
+            format!(
+                "let held = {lend}::LentFields::new(0); {}{ok}(held)",
+                lent_reads("Self", fields, false)
+            ),
+        ),
+        RecordShape::Enum(variants) => {
+            let refutable = variants.len() > 1;
+            let mut lent = String::new();
+            let mut read = String::new();
+            for (index, (variant, fields)) in variants.iter().enumerate() {
+                let path = format!("Self::{variant}");
+                lent.push_str(&format!(
+                    "{index} => {ok}({}), ",
+                    lent_construction(&path, fields)
+                ));
+                read.push_str(&format!(
+                    "{index} => {{ let held = {lend}::LentFields::new({index}); {}{ok}(held) }} ",
+                    lent_reads(&path, fields, refutable)
+                ));
+            }
+            (
+                format!("match held.variant() {{ {lent}{refused} }}"),
+                format!("match {wire}::decode_variant(input)? {{ {read}{refused} }}"),
+            )
+        }
+    };
+    format!(
+        "impl<'held> {lend}::Lent<'held> for {held} {{ type Held = {lend}::LentFields<{fixed}>; fn lend(held: &'held Self::Held) -> ::core::result::Result<Self, {wire}::Malformed> {{ {lent} }} }} impl {lend}::LentRecord for {fixed} {{ fn held(input: &mut {wire}::Input<'_>) -> ::core::result::Result<{lend}::LentFields<Self>, {wire}::Malformed> {{ {read} }} }}",
+        held = at("'held"),
+        fixed = at("'static"),
     )
 }

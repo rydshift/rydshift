@@ -139,6 +139,10 @@ impl SwiftCodegen<'_> {
                 parts.push(Expression::Metatype(self.key_ord_witness(key, span)?));
                 Some(codecs(codec).call(parts))
             }
+            Type::Std(StdType::Cow, arguments) => match arguments.as_slice() {
+                [_, _] => applied(Codec::Cow, arguments),
+                _ => self.uncrossed(span, "a `Cow` without what it borrows and owns"),
+            },
             Type::Std(StdType::Result, arguments) => match arguments.as_slice() {
                 [_, _] => applied(Codec::Result, arguments),
                 _ => self.uncrossed(span, "a result of other than two types"),

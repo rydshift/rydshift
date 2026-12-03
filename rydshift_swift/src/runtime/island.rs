@@ -112,6 +112,8 @@ pub(crate) enum Codec {
     BTreeSet,
     /// `&OsStr` or `&Path`, the runtime's vector of its bytes, as its bytes.
     OsBytes,
+    /// `Cow`, of the codecs of what it borrows and what it owns.
+    Cow,
 }
 
 impl Codec {
@@ -136,6 +138,7 @@ impl Codec {
             Codec::BTreeMap => "btreeMap",
             Codec::BTreeSet => "btreeSet",
             Codec::OsBytes => "osBytes",
+            Codec::Cow => "cow",
         }
     }
 }

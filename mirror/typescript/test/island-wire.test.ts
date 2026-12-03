@@ -9,7 +9,7 @@ import { RustString } from "../src/string/rust-string.ts";
 import { bufferOf, capacity, made } from "../src/vec/capacity.ts";
 import { built } from "../src/collections/btree-map/building.ts";
 import { BTreeSet } from "../src/collections/btree-set/btree-set.ts";
-import { btreeMap, btreeSet } from "../src/island/messages.ts";
+import { btreeMap, btreeSet, cow } from "../src/island/messages.ts";
 import { osBuffer } from "../src/island/paths.ts";
 import type { Ord } from "../src/lang/traits.ts";
 
@@ -117,6 +117,8 @@ describe("the program's half of the byte codec", () => {
 		crosses("set", "btreeset_u16", btreeSet(u16, NumberOrd), new BTreeSet(built(NumberOrd, [[1, true], [3, true]]), NumberOrd));
 		crosses("path", "pathbuf", osBuffer, made([0x61, 0x2f, 0x62], bytes));
 		crosses("unspoken_path", "pathbuf", osBuffer, made([0xff, 0x2f], bytes));
+		crosses("borrowed_cow", "cow_text", cow(text, ownedString), { tag: "Borrowed", 0: "ab" });
+		crosses("owned_cow", "cow_text", cow(text, ownedString), { tag: "Owned", 0: "ab" });
 		expect(checked).toStrictEqual(CORPUS.map((line) => line.name));
 	});
 

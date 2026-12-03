@@ -7,7 +7,8 @@ use super::{
     wire_files, wire_module,
 };
 use crate::island::classification::{
-    Access, Borrowed, Crossing, Fields, Given, Home, Lend, Place, Record, RecordShape, Safety,
+    Access, Borrowed, Crossing, Fields, Given, Home, Lend, Place, Record, RecordCrossing,
+    RecordShape, Safety,
 };
 use crate::island::home::{DirectParam, Scalar};
 use crate::island::manifest::Position;
@@ -37,6 +38,7 @@ fn record(name: &str, shape: RecordShape) -> Record {
         bounds: Vec::new(),
         place: place(),
         shape,
+        crossing: RecordCrossing::Bytes,
     }
 }
 
@@ -150,7 +152,7 @@ fn an_export_in_bytes_holds_what_it_reads_and_hands_it_on_or_lends_it() {
             &crossing,
             &home("<Counter as shapes::Shape>::label", Safety::Safe)
         ),
-        "mod __rydshift_exports { use super::*; #[unsafe(export_name = \"__rydshift_island_4\")] pub extern \"C\" fn island_4() { crate::__rydshift_support::answered(|input, output| { let mut input = crate::__rydshift_wire::Input::new(input); let held0 = crate::__rydshift_wire::Decode::decode(&mut input)?; let held1 = crate::__rydshift_wire::Decode::decode(&mut input)?; input.finish()?; let answer = <Counter as shapes::Shape>::label(held0, crate::__rydshift_wire::lend::Lent::lend(&held1)); crate::__rydshift_wire::Encode::encode(&answer, output)?; ::core::result::Result::<(), crate::__rydshift_wire::Fault>::Ok(()) }) } }"
+        "mod __rydshift_exports { use super::*; #[unsafe(export_name = \"__rydshift_island_4\")] pub extern \"C\" fn island_4() { crate::__rydshift_support::answered(|input, output| { let mut input = crate::__rydshift_wire::Input::new(input); let held0 = crate::__rydshift_wire::Decode::decode(&mut input)?; let held1 = crate::__rydshift_wire::Decode::decode(&mut input)?; let lent1 = crate::__rydshift_wire::lend::Lent::lend(&held1)?; input.finish()?; let answer = <Counter as shapes::Shape>::label(held0, lent1); crate::__rydshift_wire::Encode::encode(&answer, output)?; ::core::result::Result::<(), crate::__rydshift_wire::Fault>::Ok(()) }) } }"
     );
 }
 
@@ -166,7 +168,7 @@ fn what_a_function_is_lent_to_change_is_written_back_however_the_call_ends() {
             &crossing,
             &home("super::push", Safety::Safe)
         ),
-        "mod __rydshift_exports { use super::*; #[unsafe(export_name = \"__rydshift_island_6\")] pub extern \"C\" fn island_6() { crate::__rydshift_support::answered(|input, output| { let mut input = crate::__rydshift_wire::Input::new(input); let mut held0 = crate::__rydshift_wire::Decode::decode(&mut input)?; let held1 = crate::__rydshift_wire::Decode::decode(&mut input)?; input.finish()?; let outcome = ::std::panic::catch_unwind(::std::panic::AssertUnwindSafe(|| -> ::core::result::Result<::std::vec::Vec<u8>, crate::__rydshift_wire::TooLong> { let answer = super::push(crate::__rydshift_wire::lend::LentMut::lend(&mut held0), crate::__rydshift_wire::lend::Lent::lend(&held1)); let mut written = ::std::vec::Vec::new(); crate::__rydshift_wire::Encode::encode(&answer, &mut written)?; ::core::result::Result::Ok(written) })); crate::__rydshift_wire::Encode::encode(&held0, output)?; match outcome { ::core::result::Result::Ok(written) => output.extend(written?), ::core::result::Result::Err(panic) => ::std::panic::resume_unwind(panic) } ::core::result::Result::<(), crate::__rydshift_wire::Fault>::Ok(()) }) } }"
+        "mod __rydshift_exports { use super::*; #[unsafe(export_name = \"__rydshift_island_6\")] pub extern \"C\" fn island_6() { crate::__rydshift_support::answered(|input, output| { let mut input = crate::__rydshift_wire::Input::new(input); let mut held0 = crate::__rydshift_wire::Decode::decode(&mut input)?; let held1 = crate::__rydshift_wire::Decode::decode(&mut input)?; let lent1 = crate::__rydshift_wire::lend::Lent::lend(&held1)?; input.finish()?; let outcome = ::std::panic::catch_unwind(::std::panic::AssertUnwindSafe(|| -> ::core::result::Result<::std::vec::Vec<u8>, crate::__rydshift_wire::TooLong> { let answer = super::push(crate::__rydshift_wire::lend::LentMut::lend(&mut held0), lent1); let mut written = ::std::vec::Vec::new(); crate::__rydshift_wire::Encode::encode(&answer, &mut written)?; ::core::result::Result::Ok(written) })); crate::__rydshift_wire::Encode::encode(&held0, output)?; match outcome { ::core::result::Result::Ok(written) => output.extend(written?), ::core::result::Result::Err(panic) => ::std::panic::resume_unwind(panic) } ::core::result::Result::<(), crate::__rydshift_wire::Fault>::Ok(()) }) } }"
     );
 }
 

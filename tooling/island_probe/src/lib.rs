@@ -13,6 +13,7 @@ mod wire;
 
 mod copied;
 mod entries;
+mod lent_records;
 mod rows;
 
 use std::cell::Cell;
@@ -265,16 +266,15 @@ pub extern "C" fn probe_label() {
     support::answered(|input, output| {
         let mut input = wire::Input::new(input);
         let held0 = wire::Decode::decode(&mut input)?;
+        let lent0 = wire::lend::Lent::lend(&held0)?;
         let held1 = wire::Decode::decode(&mut input)?;
+        let lent1 = wire::lend::Lent::lend(&held1)?;
         let held2 = wire::Decode::decode(&mut input)?;
+        let lent2 = wire::lend::Lent::lend(&held2)?;
         let held3 = wire::Decode::decode(&mut input)?;
+        let lent3 = wire::lend::Lent::lend(&held3)?;
         input.finish()?;
-        let answer = label(
-            wire::lend::Lent::lend(&held0),
-            wire::lend::Lent::lend(&held1),
-            wire::lend::Lent::lend(&held2),
-            wire::lend::Lent::lend(&held3),
-        );
+        let answer = label(lent0, lent1, lent2, lent3);
         wire::Encode::encode(&answer, output)?;
         Result::<(), wire::Fault>::Ok(())
     });
@@ -296,13 +296,10 @@ pub extern "C" fn probe_push_checked() {
         let mut held0 = wire::Decode::decode(&mut input)?;
         let held1 = wire::Decode::decode(&mut input)?;
         let held2 = wire::Decode::decode(&mut input)?;
+        let lent2 = wire::lend::Lent::lend(&held2)?;
         input.finish()?;
         let outcome = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-            let answer = push_checked(
-                wire::lend::LentMut::lend(&mut held0),
-                held1,
-                wire::lend::Lent::lend(&held2),
-            );
+            let answer = push_checked(wire::lend::LentMut::lend(&mut held0), held1, lent2);
             let mut written = Vec::new();
             wire::Encode::encode(&answer, &mut written).map(|()| written)
         }));

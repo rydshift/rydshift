@@ -74,7 +74,15 @@ the other side from its keys in that order, so its keys must be ones the standar
 compares, with no code of the program a comparison could run (`Why::ComparedKey`); the island
 refuses keys that are out of order. A parameter may borrow: `&T`, `&str`, `&[T]`, `&OsStr`, `&Path`, and those under options
 and tuples; the export holds what is borrowed and lends it for the call, so a borrow for
-`'static` does not cross as bytes. A parameter may be
+`'static` does not cross as bytes. So may a struct or an enum generic over lifetimes alone whose
+fields are each of those or another such type, a linked crate's where this crate can build it:
+the host writes it field by field, and the export holds what each field borrows and builds the
+value over it (`RecordCrossing::Borrowing`, `LentFields`). Its codec names no field's type, so
+each field is held as whatever its type holds, which a pattern of the type at `'static` says, and
+found again by that type as it is lent. Given back, such a type is written field by field, each
+as what it borrows, for `'static` among it (`Ways`), and so is one that is not generic but
+holds such a field at any depth. A `Cow` given back is which it is, then what it borrows or what
+`ToOwned` makes of it; one is never read, as the island has nothing to borrow for it. A parameter may be
 `&mut T` or `&mut [T]` itself: crossing as bytes, what it borrows is written back when the
 call ends, also when it ends in a panic, and read into the place that was lent before the panic goes on
 (`Island.sendChanging`). A struct, an enum or a union with a need of its own keeps its

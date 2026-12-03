@@ -5,7 +5,9 @@ use std::path::Path;
 
 use rydshift_island::source;
 
-use super::classification::{Access, Borrowed, Crossing, Given, Home, Lend, Record, Safety};
+use super::classification::{
+    Access, Borrowed, Crossing, Given, Home, Lend, Record, RecordCrossing, Safety,
+};
 use super::manifest::{SourceFile, export_name};
 use crate::island::home::{DirectParam, Scalar};
 
@@ -263,6 +265,13 @@ fn bytes_export(exported: &Exported<'_>, params: &[Lend], output: &Given) -> Str
         held.push_str(&format!(
             "let {mutable}held{index}{ty} = {wire}::Decode::decode(&mut input)?; "
         ));
+        // What is lent is lent before the call, which it may not be: a field held as another
+        // type than its own is a fault of the codec.
+        if *lend == Lend::Lent {
+            held.push_str(&format!(
+                "let lent{index} = {wire}::lend::Lent::lend(&held{index})?; "
+            ));
+        }
         // What a formatter is lent writes into text the export holds, and gives back.
         if *lend == Lend::Formatter {
             held.push_str(&format!(
@@ -273,7 +282,7 @@ fn bytes_export(exported: &Exported<'_>, params: &[Lend], output: &Given) -> Str
             |function: &str| format!("unsafe {{ {wire}::handle::{function}(held{index}) }}");
         arguments.push(match lend {
             Lend::Owned => format!("held{index}"),
-            Lend::Lent => format!("{wire}::lend::Lent::lend(&held{index})"),
+            Lend::Lent => format!("lent{index}"),
             Lend::Changed => format!("{wire}::lend::LentMut::lend(&mut held{index})"),
             Lend::Handle(Access::Moved) => handed("take"),
             // A copy is read out of the box, which the host keeps.
@@ -367,7 +376,22 @@ pub fn exports_module(
         source.push(' ');
     }
     for record in records {
-        source.push_str(&record_codec(record));
+        match record.crossing {
+            RecordCrossing::Bytes => {
+                source.push_str(&record_encoding(record));
+                source.push(' ');
+                source.push_str(&record_decoding(record));
+            }
+            RecordCrossing::Borrowing { lifetimes, ways } => {
+                if ways.gives() {
+                    source.push_str(&record_encoding(record));
+                    source.push(' ');
+                }
+                if ways.lends() {
+                    source.push_str(&lent_codec(record, lifetimes));
+                }
+            }
+        }
         source.push(' ');
     }
     for type_released in released {
@@ -382,4 +406,4 @@ mod records;
 #[cfg(test)]
 mod tests;
 
-use records::record_codec;
+use records::{lent_codec, record_decoding, record_encoding};

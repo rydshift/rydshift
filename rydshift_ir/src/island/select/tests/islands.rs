@@ -11,7 +11,7 @@ use super::{
 use crate::island::classification::Hosting;
 use crate::island::classification::{
     Candidate, CannotCross, Classification, Crossing, Fields, Given, Lend, Owner, Reach, Record,
-    RecordShape, Session,
+    RecordCrossing, RecordShape, Session,
 };
 use crate::island::home::{Convention, Scalar};
 use crate::island::manifest::{Injection, LayoutFact, Position};
@@ -277,6 +277,7 @@ fn a_struct_that_crosses_has_its_codec_written_beside_it_once() {
         bounds: Vec::new(),
         place: place("rows.rs", Position::End),
         shape: RecordShape::Struct(Fields::Tuple(1)),
+        crossing: RecordCrossing::Bytes,
     };
     let unused = Record {
         name: "super::Unused".to_owned(),
@@ -284,6 +285,7 @@ fn a_struct_that_crosses_has_its_codec_written_beside_it_once() {
         bounds: Vec::new(),
         place: place("rows.rs", Position::End),
         shape: RecordShape::Struct(Fields::Unit),
+        crossing: RecordCrossing::Bytes,
     };
     crate_facts.records = BTreeMap::from([(symbol_id(5), row), (symbol_id(6), unused)]);
     let in_bytes = |file: &str| Candidate {

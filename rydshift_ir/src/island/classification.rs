@@ -320,6 +320,41 @@ pub struct Record {
     /// The end of the module the codec is written into.
     pub place: Place,
     pub shape: RecordShape,
+    pub crossing: RecordCrossing,
+}
+
+/// How a value of a record's type crosses.
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub enum RecordCrossing {
+    /// Field by field, both ways.
+    Bytes,
+    /// A type generic over `lifetimes` lifetimes and nothing else, whose fields borrow: lent to
+    /// a function as what each field borrows, which the export holds for the call, or given
+    /// back field by field, each as what it borrows, or both.
+    Borrowing { lifetimes: usize, ways: Ways },
+}
+
+/// Which ways a value that borrows crosses.
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub enum Ways {
+    Lent,
+    Given,
+    Both,
+}
+
+impl Ways {
+    /// Both these ways and `other`'s.
+    pub fn and(self, other: Ways) -> Ways {
+        if self == other { self } else { Ways::Both }
+    }
+
+    pub fn lends(self) -> bool {
+        matches!(self, Ways::Lent | Ways::Both)
+    }
+
+    pub fn gives(self) -> bool {
+        matches!(self, Ways::Given | Ways::Both)
+    }
 }
 
 /// A parameter of a linked type a record's codec is generic over, by the name its declaration

@@ -81,15 +81,15 @@ impl Decode for LentOsString {
 impl<'held> Lent<'held> for &'held OsStr {
     type Held = LentOsString;
 
-    fn lend(held: &'held LentOsString) -> Self {
-        held.0.as_os_str()
+    fn lend(held: &'held LentOsString) -> Result<Self, Malformed> {
+        Ok(held.0.as_os_str())
     }
 }
 
 impl<'held> Lent<'held> for &'held Path {
     type Held = LentOsString;
 
-    fn lend(held: &'held LentOsString) -> Self {
-        Path::new(&held.0)
+    fn lend(held: &'held LentOsString) -> Result<Self, Malformed> {
+        Ok(Path::new(&held.0))
     }
 }

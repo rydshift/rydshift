@@ -30,6 +30,8 @@ pub(super) enum Shared {
     OsBytes,
     /// An `OsString` or a `PathBuf`: its bytes and the room they grow in.
     OsBuffer,
+    /// A `Cow`, which an island only gives back.
+    Cow,
 }
 
 /// A standard type only a worker's message carries.
@@ -53,7 +55,6 @@ pub(super) enum Message {
     IoChain,
     Reverse,
     Bound,
-    Cow,
     Duration,
     RandomState,
     BuildHasherDefault,
