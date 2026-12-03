@@ -167,6 +167,7 @@ pub mod string_splices;
 pub mod strings;
 pub mod terminations;
 pub mod text_iterators;
+pub mod trait_families;
 pub mod traits_generics;
 pub mod try_operator;
 pub mod try_reserve;

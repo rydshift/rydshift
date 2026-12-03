@@ -145,6 +145,33 @@ pub(super) struct Naming {
     /// The name, or the member of its type's object, of the promise a JavaScript caller gets
     /// from a function that gives a future; the function itself is named for Rust's callers.
     pub(super) promised: HashMap<SymbolId, String>,
+    /// The names of each trait's record types, which its module declares and exports with it.
+    pub(super) records: HashMap<SymbolId, RecordNames>,
+}
+
+/// The names of a trait's record types: of every record of it, and of the part of one a trait
+/// object calls through, which a trait whose objects can be made declares.
+pub(super) struct RecordNames {
+    record: String,
+    object: String,
+}
+
+/// Which of a trait's record types is meant.
+#[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Debug)]
+pub(super) enum RecordForm {
+    /// Every record of the trait.
+    Record,
+    /// What a trait object of it calls through: the record without its generic methods.
+    Object,
+}
+
+impl RecordNames {
+    pub(super) fn get(&self, form: RecordForm) -> &str {
+        match form {
+            RecordForm::Record => &self.record,
+            RecordForm::Object => &self.object,
+        }
+    }
 }
 
 pub(super) struct ItemName {
@@ -162,6 +189,7 @@ impl Naming {
             exports: BTreeSet::new(),
             runtime_aliases: HashMap::new(),
             promised: HashMap::new(),
+            records: HashMap::new(),
         };
         let runtime = runtime_names();
         for module in krate.all_modules() {
@@ -291,6 +319,18 @@ impl Naming {
                     naming
                         .runtime_aliases
                         .insert((module.id, name), scope.fresh(&mirror_alias(name)));
+                }
+            }
+            // A trait's record types take their names last, so that no item gives up its own.
+            for item in &module.items {
+                if let Item::Trait(trait_item) = item
+                    && let Some(symbol) = krate.symbols.get(trait_item.symbol)
+                {
+                    let record = scope.fresh(&format!("{}Record", symbol.name));
+                    let object = scope.fresh(&format!("{}ObjectRecord", symbol.name));
+                    naming
+                        .records
+                        .insert(trait_item.symbol, RecordNames { record, object });
                 }
             }
         }

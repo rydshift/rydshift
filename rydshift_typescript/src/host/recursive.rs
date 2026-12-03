@@ -25,7 +25,7 @@ impl<'a> TsCodegen<'_, 'a> {
         let handed = self.handed_type(value, ty, span);
         self.recursive_statements
             .borrow_mut()
-            .push(self.js.type_alias(&name, false, &[], handed));
+            .push(self.js.type_alias(&name, false, Vec::new(), handed));
         self.js.ty_ref(&name, Vec::new())
     }
 

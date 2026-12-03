@@ -387,6 +387,14 @@ impl TsCodegen<'_, '_> {
         found
     }
 
+    /// The associated types a record of `bound` is written with, as far as `NESTED_BOUNDS`
+    /// follows its trait's supertraits and the bounds it declares on its associated types.
+    pub(super) fn record_projections(&self, bound: &TraitRef) -> Vec<Type> {
+        let mut found = Vec::new();
+        self.collect_dictionary_projections(bound, &mut found, NESTED_BOUNDS);
+        found
+    }
+
     /// The associated types the dictionary of `bound` is written with, and those of the
     /// records it keeps for its trait's supertraits and for the bounds its trait declares on its
     /// associated types.

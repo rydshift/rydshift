@@ -47,7 +47,7 @@ use island::{has_island, island_loader};
 use js::Js;
 use kernels::KernelUse;
 use names::NameScope;
-use naming::Naming;
+use naming::{Naming, RecordForm};
 use oxc_allocator::Allocator;
 use oxc_ast::ast::{Expression as JsExpression, Statement, TSType};
 use paths::module_file;
@@ -207,6 +207,11 @@ pub struct TsCodegen<'ir, 'a> {
     imports: RefCell<BTreeMap<SymbolId, String>>,
     /// Types of other modules this one refers to, with the name each is imported under.
     type_imports: RefCell<BTreeMap<SymbolId, String>>,
+    /// Record types of traits of other modules this one refers to, with the name each is
+    /// imported under.
+    record_imports: RefCell<BTreeMap<(SymbolId, RecordForm), String>>,
+    /// The projections each trait's record types are generic over, after its parameters.
+    record_parameters: RefCell<HashMap<SymbolId, std::rc::Rc<Vec<Type>>>>,
     /// The name the crate's island is imported under, once a function of the module reaches it.
     island_local: RefCell<Option<String>>,
     /// The body of the function being generated.
@@ -313,8 +318,6 @@ pub struct TsCodegen<'ir, 'a> {
     /// The binding that formats the trait object inside the wrappers of a fat pointer, while
     /// the record of those wrappers is being built.
     dyn_record: RefCell<Option<String>>,
-    /// The traits whose record types are being written, outermost first.
-    expanding_records: RefCell<Vec<SymbolId>>,
     /// The code is written into a file beside the module's own, a worker's module, which
     /// imports what the module declares as any other module does.
     beside: Cell<bool>,
@@ -339,6 +342,8 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
             runtime_types: RefCell::default(),
             imports: RefCell::default(),
             type_imports: RefCell::default(),
+            record_imports: RefCell::default(),
+            record_parameters: RefCell::default(),
             island_local: RefCell::default(),
             body: Cell::new(None),
             item: Cell::new(None),
@@ -395,7 +400,6 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
             erase_dyn: Cell::new(false),
             erased_objects: RefCell::default(),
             guarded_bindings: Cell::new(false),
-            expanding_records: RefCell::default(),
             beside: Cell::new(false),
             dyn_record: RefCell::default(),
         }

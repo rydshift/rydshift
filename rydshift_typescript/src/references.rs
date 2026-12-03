@@ -5,6 +5,7 @@ use oxc_ast::ast::Expression as JsExpression;
 use rydshift_ir::symbol::{SpanId, SymbolId};
 
 use super::TsCodegen;
+use super::naming::RecordForm;
 
 impl<'a> TsCodegen<'_, 'a> {
     /// The key a field of the type `adt` has in the object that is a value of the type.
@@ -72,6 +73,29 @@ impl<'a> TsCodegen<'_, 'a> {
         imports
             .entry(name.host)
             .or_insert_with(|| self.names.borrow_mut().fresh(&name.binding))
+            .clone()
+    }
+
+    /// The name of the record type `form` of the trait `id` in this module, importing it where
+    /// it is another module's.
+    pub(super) fn record_name(&self, id: SymbolId, form: RecordForm, span: SpanId) -> String {
+        let (Some(symbol), Some(names)) =
+            (self.krate.symbols.get(id), self.naming.records.get(&id))
+        else {
+            self.error(
+                span,
+                "rydshift: reference to the record of a trait that was not named",
+            );
+            return "never".to_string();
+        };
+        let binding = names.get(form);
+        if symbol.module == self.module.id && !self.beside.get() {
+            return binding.to_owned();
+        }
+        self.record_imports
+            .borrow_mut()
+            .entry((id, form))
+            .or_insert_with(|| self.names.borrow_mut().fresh(binding))
             .clone()
     }
 }

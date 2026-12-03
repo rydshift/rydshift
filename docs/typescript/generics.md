@@ -22,6 +22,14 @@ selects the object-safe record when that parameter is instantiated with `Dyn`, a
 otherwise. A parameter known to be `Sized`, or a trait whose generic methods make it unavailable as
 a trait object, takes the full record directly, so its generic methods remain callable.
 
+A trait of the crate's declares its record types once, beside it: `TraitRecord`, every record of it,
+and where its objects can be made `TraitObjectRecord`, what an object calls through. Each is generic
+over `Self`, the trait's type parameters, and a parameter for each associated type of those the
+record is written with that the trait does not fix itself, in an order every crate that names it
+agrees on (`items/dictionaries/records.rs`). A record handed anywhere names the alias at its bound,
+so a record whose generic methods are bounded by other traits of a family, as serde's are, names
+each of theirs rather than repeating it, which would multiply with every trait the family holds.
+
 Trait-object vtables carry the records of every runtime supertrait transitively, so a standard trait
 such as `Debug` remains directly reachable through multiple user-trait steps, and an `Iterator`
 supertrait can be called or upcast to its runtime iterator. The record of `Any` of a trait object

@@ -143,6 +143,16 @@ impl<'a> TsCodegen<'_, 'a> {
                     .push((exported.binding.clone(), local.clone()));
             }
         }
+        for ((id, form), local) in self.record_imports.borrow().iter() {
+            if let (Some(symbol), Some(names)) =
+                (self.krate.symbols.get(*id), self.naming.records.get(id))
+            {
+                type_by_module
+                    .entry(symbol.module)
+                    .or_default()
+                    .push((names.get(*form).to_owned(), local.clone()));
+            }
+        }
         for (module, names) in by_module {
             if let Some(source) = self.index.module(module) {
                 let specifier =

@@ -14,6 +14,7 @@ use rydshift_ir::symbol::SymbolId;
 use rydshift_ir::types::{TraitObject, Type};
 
 use super::super::super::TsCodegen;
+use super::super::super::js::TypeParam;
 
 /// The name of the vtable alias's parameter for the associated type at `index` among those an
 /// object fixes: no Rust parameter's name holds a `$`.
@@ -160,7 +161,7 @@ impl<'a> TsCodegen<'_, 'a> {
         Some(self.js.type_alias(
             &name.binding,
             self.naming.exports.contains(&trait_item.symbol),
-            &type_params,
+            TypeParam::unconstrained(&type_params),
             vtable,
         ))
     }

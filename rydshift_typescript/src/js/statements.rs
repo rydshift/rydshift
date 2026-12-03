@@ -246,13 +246,13 @@ impl<'a> Js<'a> {
         &self,
         name: &str,
         exported: bool,
-        type_params: &[String],
+        type_params: Vec<TypeParam<'a>>,
         ty: TSType<'a>,
     ) -> Statement<'a> {
         let declaration = Declaration::new_ts_type_alias_declaration(
             SPAN,
             BindingIdentifier::new(SPAN, self.ident_str(name), self),
-            self.type_parameters(type_params),
+            self.constrained_type_parameters(type_params),
             ty,
             false,
             self,

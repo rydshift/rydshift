@@ -7,6 +7,7 @@ mod named;
 pub(crate) mod objects;
 mod place_records;
 mod record_vtables;
+pub(crate) mod records;
 mod std_records;
 mod std_vtables;
 
@@ -21,12 +22,14 @@ use super::super::TsCodegen;
 use super::super::calls::records::members::runtime_bound;
 use super::super::js::{Param as JsParam, TypeParam};
 use super::super::names::value_case;
+use super::super::naming::RecordForm;
 use super::super::runtime::dynamic::{AnyMember, DynDrop};
 use super::super::runtime::iterator::IteratorRecordMethod;
 use super::super::runtime::records::RecordParameter;
 use super::super::runtime::trait_records::{IteratorSupertrait, TraitMethod, TraitRecordMember};
 use super::super::runtime::{RuntimeType, RuntimeValue};
 use super::substitutions::{substitute_trait_ref, substitute_trait_type};
+use records::dyn_compatible;
 
 impl<'a> TsCodegen<'_, 'a> {
     /// The type of a trait object's vtable. `None` for a standard trait whose objects are only
@@ -236,68 +239,35 @@ impl<'a> TsCodegen<'_, 'a> {
         }
     }
 
-    /// The type of a record of `bound`. A record of a trait met again inside its own record
-    /// type, as the bound of one of the trait's generic methods, is an `object` there: the
-    /// record type is otherwise endless, and a method's parameters are checked both ways, so
-    /// every record of the trait fits.
+    /// The type of a record of `bound`: the trait's record type, by its name, at the bound. One
+    /// for a type that may be unsized carries what an object of the trait calls through beside
+    /// it, and one of a trait object is only that.
     pub(super) fn user_dictionary_type(&self, trait_id: SymbolId, bound: &TraitRef) -> TSType<'a> {
-        if self.expanding_records.borrow().contains(&trait_id) {
-            return self.js.ty_object_keyword();
-        }
-        let before = self.projections.borrow().clone();
-        if let Some(declaration) = self.index.user_trait(TraitId::User(trait_id)) {
-            self.projections
-                .borrow_mut()
-                .extend(declaration.generics.projections.iter().map(|equality| {
-                    (
-                        substitute_trait_type(&equality.projection, declaration, bound),
-                        substitute_trait_type(&equality.value, declaration, bound),
-                    )
-                }));
-        }
-        self.expanding_records.borrow_mut().push(trait_id);
-        let record = self.expanded_dictionary_type(trait_id, bound, false);
+        let Some(trait_item) = self.index.user_trait(TraitId::User(trait_id)) else {
+            return self.js.ty_never();
+        };
         let known_sized = self.bounds.borrow().iter().any(|candidate| {
             candidate.trait_id == TraitId::Std(StdTrait::Sized)
                 && candidate.self_ty == bound.self_ty
         });
-        let dyn_compatible = self
-            .index
-            .user_trait(TraitId::User(trait_id))
-            .is_some_and(|item| {
-                item.methods.iter().all(|method| {
-                    let generic_method = method
-                        .generics
-                        .params
-                        .iter()
-                        .any(|parameter| matches!(parameter.kind, GenericParamKind::Type));
-                    !generic_method
-                        || method.generics.bounds.iter().any(|candidate| {
-                            candidate.trait_id == TraitId::Std(StdTrait::Sized)
-                                && matches!(
-                                    &candidate.self_ty,
-                                    Type::Parameter(parameter) if parameter.is_self
-                                )
-                        })
-                })
-            });
-        let record = if matches!(bound.self_ty, Type::Parameter(_) | Type::Projection { .. })
+        let objects = dyn_compatible(trait_item);
+        if matches!(bound.self_ty, Type::Parameter(_) | Type::Projection { .. })
             && !known_sized
-            && dyn_compatible
+            && objects
         {
-            let object = self.expanded_dictionary_type(trait_id, bound, true);
             self.runtime_type_with_arguments(
                 RuntimeType::DynBound,
-                vec![self.compile_type(&bound.self_ty), object, record],
+                vec![
+                    self.compile_type(&bound.self_ty),
+                    self.record_reference(trait_item, bound, RecordForm::Object),
+                    self.record_reference(trait_item, bound, RecordForm::Record),
+                ],
             )
-        } else if matches!(bound.self_ty.peel_references(), Type::TraitObject(_)) {
-            self.expanded_dictionary_type(trait_id, bound, true)
+        } else if objects && matches!(bound.self_ty.peel_references(), Type::TraitObject(_)) {
+            self.record_reference(trait_item, bound, RecordForm::Object)
         } else {
-            record
-        };
-        let _expanded = self.expanding_records.borrow_mut().pop();
-        *self.projections.borrow_mut() = before;
-        record
+            self.record_reference(trait_item, bound, RecordForm::Record)
+        }
     }
 
     fn expanded_dictionary_type(

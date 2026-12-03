@@ -61,6 +61,7 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
     pub(super) fn generate_trait(&self, trait_item: &'ir Trait) -> Vec<Statement<'a>> {
         self.vtable_alias(trait_item)
             .into_iter()
+            .chain(self.record_aliases(trait_item))
             .chain(
                 trait_item
                     .methods

@@ -60,7 +60,7 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
         Some(self.js.type_alias(
             &name.binding,
             self.naming.exports.contains(&alias.symbol),
-            &type_params,
+            TypeParam::unconstrained(&type_params),
             self.compile_type(&alias.ty),
         ))
     }

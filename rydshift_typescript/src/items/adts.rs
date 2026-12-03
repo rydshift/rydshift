@@ -8,6 +8,7 @@ use rydshift_ir::item::{Function, Item};
 use rydshift_ir::types::Type;
 
 use super::super::TsCodegen;
+use super::super::js::TypeParam;
 use super::super::names::Positional;
 use super::super::runtime::dynamic::DestructorMember;
 use super::super::runtime::javascript::AdtField;
@@ -171,10 +172,12 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
             })
             .chain(projected)
             .collect();
-        let mut statements = vec![
-            self.js
-                .type_alias(&name.binding, exported, &type_params, ty),
-        ];
+        let mut statements = vec![self.js.type_alias(
+            &name.binding,
+            exported,
+            TypeParam::unconstrained(&type_params),
+            ty,
+        )];
         // The methods of a type are members of one object beside it, whichever module each of
         // its impls is written in.
         let methods: Vec<(String, Expression<'a>)> = self

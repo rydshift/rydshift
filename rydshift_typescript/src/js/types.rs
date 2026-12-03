@@ -38,10 +38,6 @@ impl<'a> Js<'a> {
         TSType::new_ts_never_keyword(SPAN, self)
     }
 
-    pub fn ty_object_keyword(&self) -> TSType<'a> {
-        TSType::new_ts_object_keyword(SPAN, self)
-    }
-
     pub fn ty_null(&self) -> TSType<'a> {
         TSType::new_ts_null_keyword(SPAN, self)
     }
