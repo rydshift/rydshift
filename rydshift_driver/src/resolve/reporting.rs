@@ -57,6 +57,14 @@ impl Resolver<'_> {
         self.failure.set(Some(self.tcx.dcx().err(message.into())));
     }
 
+    /// Runs `body` with nothing it reports reported.
+    pub fn quietly<T>(&self, body: impl FnOnce() -> T) -> T {
+        let loud = self.quiet.replace(true);
+        let result = body();
+        self.quiet.set(loud);
+        result
+    }
+
     /// Reports a need the back end does not express, met while resolving. Classification finds
     /// every need before anything is resolved and the item that has it is set aside or rejected
     /// then, so meeting one here is a defect of the classifier, and is said as one.

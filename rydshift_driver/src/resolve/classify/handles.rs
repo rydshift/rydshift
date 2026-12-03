@@ -104,14 +104,12 @@ pub(super) fn implemented_types(
         .collect()
 }
 
-/// Every impl of a trait for each of `handles`, and everything in it.
-pub(super) fn trait_impls(
-    resolver: &Resolver<'_>,
-    handles: &BTreeMap<SymbolId, Result<HandleType, Why>>,
-) -> BTreeMap<SymbolId, BTreeSet<SymbolId>> {
+/// The struct, enum or union each impl of a trait of the crate is for, and each item in one: of
+/// the crate, or a linked type whose values stay in its crate's island.
+pub(super) fn implemented(resolver: &Resolver<'_>) -> BTreeMap<SymbolId, SymbolId> {
     let tcx = resolver.tcx;
     let of_trait = |def: LocalDefId| tcx.def_kind(def) == (DefKind::Impl { of_trait: true });
-    let mut impls: BTreeMap<SymbolId, BTreeSet<SymbolId>> = BTreeMap::new();
+    let mut implemented = BTreeMap::new();
     for (def, symbol) in resolver.symbol_ids.borrow().iter() {
         let Some(local) = def.as_local() else {
             continue;
@@ -124,16 +122,29 @@ pub(super) fn trait_impls(
                 Some(_) | None => continue,
             }
         };
-        let implemented = tcx
+        let ty = tcx
             .type_of(implementation)
             .instantiate_identity()
             .skip_normalization();
-        if let Some(adt) = implemented
+        if let Some(adt) = ty
             .ty_adt_def()
             .and_then(|adt| resolver.symbol_of(adt.did()))
-            .filter(|adt| handles.contains_key(adt))
         {
-            impls.entry(adt).or_default().insert(*symbol);
+            implemented.insert(*symbol, adt);
+        }
+    }
+    implemented
+}
+
+/// Every impl of a trait for each of `handles`, and everything in it.
+pub(super) fn trait_impls(
+    implemented: &BTreeMap<SymbolId, SymbolId>,
+    handles: &BTreeMap<SymbolId, Result<HandleType, Why>>,
+) -> BTreeMap<SymbolId, BTreeSet<SymbolId>> {
+    let mut impls: BTreeMap<SymbolId, BTreeSet<SymbolId>> = BTreeMap::new();
+    for (item, adt) in implemented {
+        if handles.contains_key(adt) {
+            impls.entry(*adt).or_default().insert(*item);
         }
     }
     impls

@@ -159,6 +159,11 @@ impl SymbolTable {
         self.crates.retain(|krate, _| *krate == own);
     }
 
+    /// Whether `id` is an item of the table's own crate.
+    pub fn is_own(&self, id: SymbolId) -> bool {
+        id.krate == self.own
+    }
+
     /// The items of the table's own crate, in the order they were named.
     pub fn own(&self) -> &[Symbol] {
         self.crates.get(&self.own).map_or(&[], Vec::as_slice)

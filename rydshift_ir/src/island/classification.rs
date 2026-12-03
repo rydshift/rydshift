@@ -58,6 +58,12 @@ pub struct Classification {
     /// For each of those, every impl of a trait for it and everything in that impl: what
     /// reaches one holds a value of the type, or names the type.
     pub trait_impls: BTreeMap<SymbolId, BTreeSet<SymbolId>>,
+    /// For each impl of a trait for a struct, an enum or a union of the crate, and each item in
+    /// one, that type.
+    pub implemented: BTreeMap<SymbolId, SymbolId>,
+    /// The types whose values stay in the island because an item of a trait impl of each could
+    /// not be an island function, as an earlier selection found (`Selection::seeds`).
+    pub seeded: BTreeSet<SymbolId>,
     /// For each of those that has one, its destructor and the impl it is in.
     pub destructors: BTreeMap<SymbolId, BTreeSet<SymbolId>>,
     /// The functions and methods the build's configuration sets aside by name, whatever they

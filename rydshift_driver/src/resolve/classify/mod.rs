@@ -33,7 +33,7 @@ use super::thread_local::ThreadLocalPart;
 use crossing::Crosser;
 use forced::forced_items;
 use foreign::foreign_imports;
-use handles::{destructors, handle_types, implemented_types, trait_impls};
+use handles::{destructors, handle_types, implemented, implemented_types, trait_impls};
 use home::{root_file, shared_files};
 use layout::layout_facts;
 use scan::{scan_body, type_needs};
@@ -158,12 +158,14 @@ impl<'tcx> Found<'_, 'tcx> {
 
 /// Finds the needs of every item of the crate, and what `forced` sets aside by name. Symbols
 /// must already be declared. `memory` is whether the build's islands share the program's
-/// memory, where it has them.
+/// memory, where it has them. The values of each type of `seeded` stay in the island, as an
+/// earlier selection found (`Selection::seeds`).
 pub fn classify(
     resolver: &Resolver<'_>,
     modules: &[LocalDefId],
     forced: &Forced,
     memory: Option<IslandMemory>,
+    seeded: &BTreeSet<SymbolId>,
 ) -> Classification {
     let tcx = resolver.tcx;
     let forced = forced_items(resolver, forced);
@@ -278,6 +280,7 @@ pub fn classify(
         })
         .collect();
     let shared = shared_files(tcx, modules);
+    let implemented = implemented(resolver);
     // A type that has a need, and one whose trait impl names a static that holds state: its
     // values stay in the island that holds the static where that impl runs there.
     let needy: BTreeSet<Owner> = found
@@ -289,6 +292,7 @@ pub fn classify(
                 .into_iter()
                 .map(Owner::Item),
         )
+        .chain(seeded.iter().copied().map(Owner::Item))
         .collect();
     let handles = handle_types(resolver, &needy, &shared);
     // What reaches the representation of a type whose values may stay in an island, and what
@@ -405,7 +409,9 @@ pub fn classify(
         stateful,
         thread_local_drops,
         records: crosser.records,
-        trait_impls: trait_impls(resolver, &handles),
+        trait_impls: trait_impls(&implemented, &handles),
+        implemented,
+        seeded: seeded.clone(),
         destructors: destructors(resolver, &handles),
         handles,
         representations,

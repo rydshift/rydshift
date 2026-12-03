@@ -51,9 +51,15 @@ pub struct Selection {
     /// The types whose values stay in the island, translated code holding each by a handle,
     /// and the exports that drop and copy a value of each when some island function gives one.
     pub opaque: BTreeMap<SymbolId, Opaque>,
-    /// The public generic functions set aside that code outside the crate reaches from its own
-    /// island, which instantiates each there.
+    /// The public functions set aside that code outside the crate reaches from its own island,
+    /// which calls each there.
     pub instantiated: BTreeSet<SymbolId>,
+    /// The types an item of a trait impl of which is set aside and cannot be an island function,
+    /// and whose values do not stay in the island yet. Translated code reaches such an item
+    /// through the trait, by no name a caller could be set aside for, so the type's values stay
+    /// in the island, where the item runs: the crate is classified again with them seeded,
+    /// until there are none.
+    pub seeds: BTreeSet<SymbolId>,
     /// How the island those are exports of is built, when there are any.
     pub build: Option<IslandBuild>,
     pub rejections: Vec<Rejection>,
@@ -247,6 +253,14 @@ pub fn select(
                         Owner::Module(_) => None,
                     }),
             );
+        // A seeded type that cannot be held by a handle keeps its values translated, and the
+        // item of its impl that could not be an island function says why.
+        selection.set_aside.extend(
+            classification
+                .seeded
+                .iter()
+                .filter(|adt| matches!(classification.handles.get(adt), Some(Ok(_)))),
+        );
         promote_callers(classification, &mut selection.set_aside);
     }
     // A type that is set aside keeps its values in the island when there is one, and
@@ -339,6 +353,17 @@ pub fn select(
         selection.islands = chosen.islands;
         refused = chosen.refused;
         selection.instantiated = instantiated(classification, &mut refused, &selection.set_aside);
+        selection.seeds = refused
+            .keys()
+            .filter_map(|item| classification.implemented.get(item))
+            .filter(|adt| {
+                symbols.is_own(**adt)
+                    && !classification.seeded.contains(adt)
+                    && !opaque.contains(adt)
+                    && !matches!(classification.handles.get(adt), Some(Err(_)))
+            })
+            .copied()
+            .collect();
         let exported: Vec<(&Export, &Candidate)> = selection
             .islands
             .iter()

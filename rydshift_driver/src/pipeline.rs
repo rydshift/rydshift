@@ -119,11 +119,13 @@ impl<'tcx> Analyzed<'tcx> {
             self.absent,
             self.translation,
         );
-        let classification = classify(&resolver, &modules, forced, memory);
+        let classification = classify(&resolver, &modules, forced, memory, &BTreeSet::new());
         Classified {
             resolver,
             modules,
             classification,
+            forced: forced.clone(),
+            memory,
             origin: self.origin,
         }
     }
@@ -135,18 +137,41 @@ pub struct Classified<'tcx> {
     resolver: Resolver<'tcx>,
     modules: Vec<LocalDefId>,
     classification: Classification,
+    /// What it was classified with, which a classification seeded by selection is again.
+    forced: Forced,
+    memory: Option<IslandMemory>,
     origin: Origin,
 }
 
 impl<'tcx> Classified<'tcx> {
     /// Decides, against what a back end can do, which items are translated. What the back
-    /// end can neither express nor set aside is reported at its span.
-    pub fn select(self, capabilities: &Capabilities) -> Selected<'tcx> {
-        let selection = select(
-            &self.classification,
-            capabilities,
-            &self.resolver.symbol_table(),
-        );
+    /// end can neither express nor set aside is reported at its span. A selection that finds
+    /// types whose values stay in the island has the crate classified again with them seeded,
+    /// as what crosses to the island is decided by the types whose values stay there, until
+    /// one finds none.
+    pub fn select(mut self, capabilities: &Capabilities) -> Selected<'tcx> {
+        let selection = loop {
+            let selection = select(
+                &self.classification,
+                capabilities,
+                &self.resolver.symbol_table(),
+            );
+            if selection.seeds.is_empty() {
+                break selection;
+            }
+            let mut seeded = self.classification.seeded.clone();
+            seeded.extend(selection.seeds);
+            // The configuration's errors were reported by the first classification.
+            self.classification = self.resolver.quietly(|| {
+                classify(
+                    &self.resolver,
+                    &self.modules,
+                    &self.forced,
+                    self.memory,
+                    &seeded,
+                )
+            });
+        };
         for rejection in &selection.rejections {
             self.resolver.reject(rejection);
         }

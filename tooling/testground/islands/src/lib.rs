@@ -15,6 +15,7 @@ pub mod crossed_types;
 pub mod decisions;
 pub mod forced_aside;
 pub mod generic_channels;
+pub mod held_by_impls;
 pub mod held_in_island;
 pub mod island_crates;
 pub mod island_held_state;

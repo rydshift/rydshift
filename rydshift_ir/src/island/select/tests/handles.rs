@@ -388,3 +388,51 @@ fn what_is_set_aside_by_name_has_nowhere_to_go_without_islands() {
         )]
     );
 }
+
+/// A crate whose type `item2` has no need of its own, and `item6`, a method of a trait's impl
+/// for it, which needs the island and cannot be an island function.
+fn implemented() -> Classification {
+    Classification {
+        needs: vec![item(6, 1, vec![site(Need::RawPointer, 9)])],
+        candidates: BTreeMap::from([(
+            symbol_id(6),
+            Err(CannotCross::Translated {
+                name: "Ledger".to_owned(),
+            }),
+        )]),
+        reach: BTreeMap::from([(symbol_id(6), Reach::Everywhere)]),
+        implemented: BTreeMap::from([(symbol_id(6), symbol_id(2))]),
+        session: analysed(),
+        ..Classification::default()
+    }
+}
+
+#[test]
+fn a_type_whose_trait_impl_cannot_be_an_island_function_is_seeded() {
+    let selection = select(&implemented(), &enabled(), &symbols());
+    assert_eq!(selection.seeds, ids(&[2]));
+    // Seeded, and held by a handle, its values stay in the island and the method is the island's.
+    let mut seeded = implemented();
+    seeded.seeded = ids(&[2]);
+    seeded.handles = BTreeMap::from([(
+        symbol_id(2),
+        Ok(HandleType {
+            name: "Ledger".to_owned(),
+            hosting: HandleHosting::Local {
+                place: place("ledger.rs", Position::End),
+                lifetimes: 0,
+            },
+            exposed: true,
+            copied: false,
+        }),
+    )]);
+    let selection = select(&seeded, &enabled(), &symbols());
+    assert!(selection.seeds.is_empty());
+    assert!(selection.set_aside.contains(&symbol_id(2)));
+    assert!(selection.opaque.contains_key(&symbol_id(2)));
+    // One that cannot be held by a handle is not seeded again, and keeps its values translated.
+    seeded.handles = BTreeMap::from([(symbol_id(2), Err(Why::Generic))]);
+    let selection = select(&seeded, &enabled(), &symbols());
+    assert!(selection.seeds.is_empty());
+    assert!(!selection.set_aside.contains(&symbol_id(2)));
+}

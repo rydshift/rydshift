@@ -10,6 +10,7 @@ pub mod island_floats;
 pub mod island_forced;
 pub mod island_handles;
 pub mod island_helpers;
+pub mod island_impl_handles;
 pub mod island_layouts;
 pub mod island_methods;
 pub mod island_modules;
