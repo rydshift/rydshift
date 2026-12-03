@@ -42,13 +42,14 @@ caller takes and gives crosses (`select/promote.rs`). A public one of a dependen
 or a method of a type's own impl, is reached the same way by each crate that names it: its
 library lists it as code only an island runs (`Library::island_only`), and an item of another
 crate that names one is set aside with it (`Classification::island_callers`), an export at its
-own types in the program's island. A generic method of a trait's impl for a struct or an enum is
-in no vtable, so it is reached only by what calls it and by what calls generic code with a bound
-that requires the trait of the type (`Scanned::bounds`): those are its callers, and a
-dependency's is code only an island runs like its public functions. Any other method of a
-trait's impl, reached through the trait by no name, an item a module names outside any item, and
-a public item of the package, which the program's own code names (`Audience`), are still reached
-only through an export of their own.
+own types in the program's island. A method of a trait's impl is reached through the trait only
+where something calls generic code with a bound that requires the trait of the impl's type, makes
+a trait object of the trait of a value of the type, or, for `main`'s `Termination`, returns one:
+those reach it, with what calls it, a blanket impl by any bound on its trait (`Scanned::bounds`).
+So a dependency's is code only an island runs like its public functions, and the crates that
+reach it call it from their island. A destructor, which every drop reaches, an item a module names
+outside any item, and a public item of the package, which the program's own code names
+(`Audience`), are still reached only through an export of their own.
 
 The outermost set-aside item is reached
 through an export when it is a function of a module or a method of an impl, not generic,

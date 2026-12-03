@@ -5,6 +5,7 @@ use std::collections::BTreeSet;
 
 use rustc_hir::def::DefKind;
 use rustc_hir::def_id::{DefId, LocalDefId};
+use rustc_middle::ty::fast_reject::{SimplifiedType, TreatParams, simplify_type};
 use rydshift_ir::island::classification::{Owner, Reach};
 use rydshift_ir::symbol::SymbolId;
 
@@ -66,11 +67,11 @@ impl Found<'_, '_> {
 
     /// What reaches `def`, which `named` names. A function, a constant or a static that
     /// code outside the crate cannot name is reached only by what names it, and one it can
-    /// name by that code too; a method of a trait's impl is also reached through the trait, by
-    /// whatever is generic over it. A binary's `main` is reached by what runs the program.
-    /// A generic method of a trait's impl for a struct or an enum is in no vtable, so generic
-    /// code reaches it only where something calls it with a bound that requires the trait of
-    /// the type, and that is what reaches it.
+    /// name by that code too. A method of a trait's impl is reached as well through the trait,
+    /// by generic code, but only where something calls that code with a bound that requires
+    /// the trait of the impl's type, or makes a trait object of the trait of a value of the
+    /// type: those reach it too. A destructor is reached wherever a value is dropped, and a
+    /// binary's `main` by what runs the program.
     pub(super) fn reach(&self, def: LocalDefId, mut named: BTreeSet<Owner>) -> Reach {
         let tcx = self.resolver.tcx;
         if tcx
@@ -79,46 +80,88 @@ impl Found<'_, '_> {
         {
             return Reach::Everywhere;
         }
-        let generic_method = self.generic_method(def);
-        if let Some(bound) = generic_method {
-            named.extend(self.bound.get(&bound).into_iter().flatten().copied());
-        }
-        let only_by_name = generic_method.is_some()
-            || match tcx.def_kind(def) {
-                DefKind::Fn | DefKind::Const | DefKind::Static { .. } => true,
-                DefKind::AssocFn | DefKind::AssocConst => matches!(
-                    tcx.def_kind(tcx.local_parent(def)),
-                    DefKind::Impl { of_trait: false }
-                ),
-                _ => false,
-            };
+        let only_by_name = match tcx.def_kind(def) {
+            DefKind::Fn | DefKind::Const | DefKind::Static { .. } => true,
+            DefKind::AssocFn => match self.implemented(def) {
+                Some(Implemented::Destructor) => false,
+                Some(Implemented::Trait(bound, Some(ty))) => {
+                    named.extend(self.bound.get(&(bound, ty)).into_iter().flatten().copied());
+                    true
+                }
+                Some(Implemented::Trait(bound, None)) => {
+                    named.extend(self.bound_trait.get(&bound).into_iter().flatten().copied());
+                    true
+                }
+                None => true,
+            },
+            DefKind::AssocConst => matches!(
+                tcx.def_kind(tcx.local_parent(def)),
+                DefKind::Impl { of_trait: false }
+            ),
+            _ => false,
+        };
         if !only_by_name {
             Reach::Everywhere
-        } else if tcx.effective_visibilities(()).is_reachable(def) {
+        } else if self.outside(def) {
             Reach::Public(named)
         } else {
             Reach::Named(named)
         }
     }
 
-    /// Of a generic method of a trait's impl for a struct or an enum, the trait and the type.
-    fn generic_method(&self, def: LocalDefId) -> Option<(DefId, DefId)> {
+    /// Whether code outside the crate can reach `def`: an item it can name, or a method of an
+    /// impl of a trait it can name for a type it can name, which rustc's visibilities leave
+    /// out.
+    fn outside(&self, def: LocalDefId) -> bool {
         let tcx = self.resolver.tcx;
-        if tcx.def_kind(def) != DefKind::AssocFn
-            || !tcx.generics_of(def).own_requires_monomorphization()
-        {
-            return None;
+        let visibilities = tcx.effective_visibilities(());
+        let implementation = tcx.local_parent(def);
+        if tcx.def_kind(implementation) != (DefKind::Impl { of_trait: true }) {
+            return visibilities.is_reachable(def);
         }
+        let named = |item: DefId| {
+            item.as_local()
+                .is_none_or(|local| visibilities.is_reachable(local))
+        };
+        let bound = tcx
+            .impl_opt_trait_ref(implementation)
+            .is_some_and(|bound| named(bound.skip_binder().def_id));
+        bound
+            && tcx
+                .type_of(implementation)
+                .instantiate_identity()
+                .skip_normalization()
+                .walk()
+                .filter_map(|part| part.as_type())
+                .filter_map(|part| part.ty_adt_def())
+                .all(|adt| named(adt.did()))
+    }
+
+    /// Of a method of a trait's impl, the trait and the impl's type as rustc simplifies it,
+    /// which a blanket impl has none of. `None` for a method of a type's own impl.
+    fn implemented(&self, def: LocalDefId) -> Option<Implemented> {
+        let tcx = self.resolver.tcx;
         let implementation = tcx.local_parent(def);
         if tcx.def_kind(implementation) != (DefKind::Impl { of_trait: true }) {
             return None;
         }
         let bound = tcx.impl_opt_trait_ref(implementation)?.skip_binder().def_id;
-        let adt = tcx
+        if tcx.lang_items().drop_trait() == Some(bound) {
+            return Some(Implemented::Destructor);
+        }
+        let ty = tcx
             .type_of(implementation)
             .instantiate_identity()
-            .skip_normalization()
-            .ty_adt_def()?;
-        Some((bound, adt.did()))
+            .skip_normalization();
+        Some(Implemented::Trait(
+            bound,
+            simplify_type(tcx, ty, TreatParams::InstantiateWithInfer),
+        ))
     }
+}
+
+/// What a method of a trait's impl implements.
+enum Implemented {
+    Destructor,
+    Trait(DefId, Option<SimplifiedType>),
 }

@@ -1,6 +1,7 @@
 //! A dependency that owns a type whose raw pointer makes every value stay in an island. A
 //! generic method of a trait's impl for such a type, which no export can take, and what holds
-//! such a value in a public field, are reached from the island of the crate that names them.
+//! such a value in a public field, and an impl of a trait for text that gives such a value
+//! borrowing the text, are reached from the island of the crate that names them.
 
 pub struct IslandValue {
     pointer: *const u8,
@@ -91,4 +92,43 @@ pub fn fill<Target: Extend<u32>>(into: &mut Target, upto: u32) {
 pub struct Sack {
     pub label: String,
     pub bag: Bag,
+}
+
+/// The letters of a text, read through a raw pointer to it: its values stay in the island, and
+/// borrow the text.
+pub struct Letters<'text> {
+    rest: &'text str,
+    start: *const u8,
+}
+
+impl Iterator for Letters<'_> {
+    type Item = char;
+
+    fn next(&mut self) -> Option<char> {
+        debug_assert!(!self.start.is_null());
+        let letter = self.rest.chars().next()?;
+        self.rest = self.rest.get(letter.len_utf8()..)?;
+        Some(letter)
+    }
+}
+
+/// What has letters.
+pub trait Lettered {
+    fn letters(&self) -> Letters<'_>;
+}
+
+/// Gives what borrows the text it is lent, which no export can: the crate that reaches it calls
+/// it from its own island.
+impl Lettered for str {
+    fn letters(&self) -> Letters<'_> {
+        Letters {
+            rest: self,
+            start: self.as_ptr(),
+        }
+    }
+}
+
+/// Generic code that reaches the impl for text through the trait.
+pub fn first_letter<Text: Lettered + ?Sized>(text: &Text) -> Option<char> {
+    text.letters().next()
 }

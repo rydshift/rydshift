@@ -6,11 +6,14 @@ use rustc_hir::def::DefKind;
 use rustc_hir::def_id::{DefId, LocalDefId};
 use rustc_middle::thir::visit::{Visitor, walk_expr, walk_pat};
 use rustc_middle::thir::{AdtExprBase, Expr, ExprKind, Pat, PatKind, Thir};
+use rustc_middle::ty::adjustment::PointerCoercion;
+use rustc_middle::ty::fast_reject::{SimplifiedType, TreatParams, simplify_type};
 use rustc_middle::ty::{
     EarlyBinder, GenericArgsRef, Instance, InstanceKind, Ty, TyCtxt, TyKind, TypingEnv,
     Unnormalized,
 };
 use rustc_span::{DUMMY_SP, Span};
+use rustc_type_ir::elaborate::supertrait_def_ids;
 use rydshift_ir::need::Need;
 
 use crate::resolve::host::has_host_attribute;
@@ -83,10 +86,11 @@ pub(super) struct Scanned {
     /// The functions of other crates that the body names, a trait's method as the method of
     /// the impl it selects where the body's types select one.
     pub linked: Vec<DefId>,
-    /// Each trait that what the body calls requires of a struct or an enum, by its bounds at
-    /// the body's types, with that type: generic code reaches the methods of that impl
-    /// through the trait, and only through such a bound.
-    pub bounds: Vec<(DefId, DefId)>,
+    /// Each trait that what the body calls requires of a type, by its bounds at the body's
+    /// types, or that the body makes a trait object of a value of a type for, with that type
+    /// as rustc simplifies it: generic code reaches the methods of that impl through the trait,
+    /// and only so.
+    pub bounds: Vec<(DefId, SimplifiedType)>,
     /// Each value of a struct or an enum the body builds of fields alone.
     pub built: Vec<Built>,
     /// The structs, enums and unions whose representation the body reaches, whose fields it
@@ -176,21 +180,30 @@ impl<'tcx> BodyScan<'_, 'tcx> {
         let TyKind::FnDef(function, arguments) = ty.kind() else {
             return None;
         };
-        let arguments = revealed(self.tcx, arguments.skip_binder());
-        if self.tcx.trait_of_assoc(*function).is_none() {
-            return Some((*function, arguments));
+        Some(self.selected(*function, revealed(self.tcx, arguments.skip_binder())))
+    }
+
+    /// The function a call of `function` at `arguments` reaches: itself, or the method of the
+    /// impl a trait's method selects where the arguments select one.
+    fn selected(
+        &self,
+        function: DefId,
+        arguments: GenericArgsRef<'tcx>,
+    ) -> (DefId, GenericArgsRef<'tcx>) {
+        if self.tcx.trait_of_assoc(function).is_none() {
+            return (function, arguments);
         }
         // An error resolving it is one rustc has reported, and the trait's method stands.
-        let selected = Instance::try_resolve(self.tcx, self.typing_env, *function, arguments)
+        let selected = Instance::try_resolve(self.tcx, self.typing_env, function, arguments)
             .ok()
             .flatten();
-        Some(match selected {
+        match selected {
             Some(Instance {
                 def: InstanceKind::Item(target),
                 args,
             }) => (target, args),
-            Some(_) | None => (*function, arguments),
-        })
+            Some(_) | None => (function, arguments),
+        }
     }
 
     /// Records each trait that `function`, reached at `arguments`, requires of a struct or an
@@ -211,11 +224,83 @@ impl<'tcx> BodyScan<'_, 'tcx> {
             let bounded = tcx
                 .try_normalize_erasing_regions(self.typing_env, Unnormalized::new_wip(bounded))
                 .unwrap_or(bounded);
-            if let TyKind::Adt(adt, _) = bounded.kind()
-                && !self.scanned.bounds.contains(&(bound.def_id(), adt.did()))
-            {
-                self.scanned.bounds.push((bound.def_id(), adt.did()));
+            self.bound(bound.def_id(), bounded);
+        }
+    }
+
+    /// Records that the body reaches the impl of `bound` for `ty` through the trait, where
+    /// `ty` is a type of its own and no parameter of the body's.
+    fn bound(&mut self, bound: DefId, ty: Ty<'tcx>) {
+        if let Some(simplified) = simplify_type(self.tcx, ty, TreatParams::InstantiateWithInfer)
+            && !self.scanned.bounds.contains(&(bound, simplified))
+        {
+            self.scanned.bounds.push((bound, simplified));
+        }
+    }
+
+    /// Records the traits of the trait object that `source` is made into as `target`, and the
+    /// traits those require: the impls of each for the type behind `source` are reached through
+    /// the object's vtable.
+    fn made_object(&mut self, source: Ty<'tcx>, target: Ty<'tcx>) {
+        let (mut source, mut target) = (source, target);
+        loop {
+            match (source.kind(), target.kind()) {
+                (TyKind::Ref(_, behind, _), TyKind::Ref(_, object, _))
+                | (TyKind::RawPtr(behind, _), TyKind::RawPtr(object, _)) => {
+                    (source, target) = (*behind, *object);
+                }
+                (TyKind::Adt(held, behind), TyKind::Adt(holder, object))
+                    if held.did() == holder.did() =>
+                {
+                    let (Some(behind), Some(object)) =
+                        (behind.types().next(), object.types().next())
+                    else {
+                        return;
+                    };
+                    (source, target) = (behind, object);
+                }
+                (TyKind::Dynamic(..), _) => return,
+                (_, TyKind::Dynamic(traits, ..)) => {
+                    let Some(principal) = traits.principal_def_id() else {
+                        return;
+                    };
+                    for bound in supertrait_def_ids(self.tcx, principal) {
+                        self.bound(bound, source);
+                    }
+                    return;
+                }
+                _ => return,
             }
+        }
+    }
+
+    /// For `main`, the method of the impl of `Termination` for what it returns, which what
+    /// runs the program calls with what it gives back, and what that impl requires.
+    fn terminated(&mut self, owner: LocalDefId) {
+        let tcx = self.tcx;
+        let Some(termination) = tcx.lang_items().termination() else {
+            return;
+        };
+        let Some(report) = tcx
+            .associated_item_def_ids(termination)
+            .iter()
+            .copied()
+            .find(|item| tcx.item_name(*item).as_str() == "report")
+        else {
+            return;
+        };
+        let output = tcx.instantiate_bound_regions_with_erased(
+            tcx.fn_sig(owner)
+                .instantiate_identity()
+                .skip_normalization()
+                .output(),
+        );
+        let (callee, at) = self.selected(report, tcx.mk_args(&[output.into()]));
+        self.bounds(callee, at);
+        if callee.is_local() {
+            self.scanned.named.push(callee);
+        } else {
+            self.scanned.linked.push(callee);
         }
     }
 
@@ -302,6 +387,11 @@ impl<'scan, 'tcx> Visitor<'scan, 'tcx> for BodyScan<'scan, 'tcx> {
             self.scanned.platform.push((binding, expr.span));
         }
         match &expr.kind {
+            ExprKind::PointerCoercion {
+                cast: PointerCoercion::Unsize,
+                source,
+                ..
+            } => self.made_object(self.thir[*source].ty, expr.ty),
             ExprKind::Field { lhs, .. } => self.touch_type(self.thir[*lhs].ty, expr.span),
             // A value built of fields alone may be built by a constructor in the island, where
             // the type keeps its values; one that takes the rest of another reads its fields.
@@ -396,5 +486,11 @@ pub(super) fn scan_body(tcx: TyCtxt<'_>, owner: LocalDefId) -> Scanned {
         }
     }
     scan.visit_expr(&thir[root]);
+    if tcx
+        .entry_fn(())
+        .is_some_and(|(main, _)| main == owner.to_def_id())
+    {
+        scan.terminated(owner);
+    }
     scan.scanned
 }

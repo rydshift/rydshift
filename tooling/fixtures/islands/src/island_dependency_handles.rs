@@ -2,9 +2,12 @@
 //! this crate reads, builds and matches in its own code, which is set aside for the island. A
 //! generic method of the dependency's impl for one, called here or reached through generic code
 //! that requires its trait, and a type of the dependency that holds one, are reached from this
-//! crate's island.
+//! crate's island; so is the dependency's impl of its trait for text, which gives a value the
+//! island keeps that borrows the text, called here or through generic code.
 
-use fixtures_islands_handle_dependency::{Bag, IslandValue, Marked, Sack, fill};
+use fixtures_islands_handle_dependency::{
+    Bag, IslandValue, Lettered, Marked, Sack, fill, first_letter,
+};
 
 /// Builds a value the dependency's island keeps, from this crate's own island code.
 fn marked(label: &str, count: u32) -> Marked {
@@ -54,6 +57,16 @@ fn sacked(sack: &Sack) -> String {
     format!("{} holds {}", sack.label, sack.bag.total())
 }
 
+/// Counts letters through the dependency's impl of its trait for text, in this crate's island.
+fn letter_count(text: &str) -> usize {
+    text.letters().count()
+}
+
+/// Reaches that impl through generic code that requires the trait of text, in the island too.
+fn initial(text: &str) -> Option<char> {
+    first_letter(text)
+}
+
 fn moved(value: IslandValue) -> IslandValue {
     println!("moving value");
     value
@@ -75,4 +88,10 @@ pub fn main() {
     println!("{} {}", extended(), filled());
     let held = sack("sack");
     println!("{}", sacked(&held));
+    println!(
+        "{} {:?} {:?}",
+        letter_count("héllo"),
+        initial("ünder"),
+        initial("")
+    );
 }

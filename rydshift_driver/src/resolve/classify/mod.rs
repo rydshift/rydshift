@@ -20,6 +20,7 @@ use rustc_data_structures::fx::FxHashMap;
 use rustc_hir::def::DefKind;
 use rustc_hir::def_id::{DefId, LOCAL_CRATE, LocalDefId};
 use rustc_middle::ty::Ty;
+use rustc_middle::ty::fast_reject::SimplifiedType;
 use rustc_span::Span;
 use rydshift_ir::backend::IslandMemory;
 use rydshift_ir::island::classification::{
@@ -57,8 +58,10 @@ struct Found<'r, 'tcx> {
     touched: BTreeMap<SymbolId, BTreeMap<Owner, Span>>,
     /// For each struct, enum and union of the crate, what has a value of it.
     mentioned: BTreeMap<SymbolId, BTreeSet<Owner>>,
-    /// For each trait and struct or enum, what calls code that requires the trait of it.
-    bound: FxHashMap<(DefId, DefId), BTreeSet<Owner>>,
+    /// For each trait and type, what reaches the type's impl of it through the trait; and for
+    /// each trait, what reaches any impl of it so.
+    bound: FxHashMap<(DefId, SimplifiedType), BTreeSet<Owner>>,
+    bound_trait: FxHashMap<DefId, BTreeSet<Owner>>,
     /// For each struct and enum of the crate, what builds a value of it of fields alone.
     built: BTreeMap<SymbolId, Vec<(Owner, Built)>>,
 }
@@ -191,6 +194,7 @@ pub fn classify(
         touched: BTreeMap::new(),
         mentioned: BTreeMap::new(),
         bound: FxHashMap::default(),
+        bound_trait: FxHashMap::default(),
         built: BTreeMap::new(),
     };
     for module in modules {
@@ -238,15 +242,16 @@ pub fn classify(
                 scanned
                     .bounds
                     .iter()
-                    .find_map(|(bound, adt)| through.island_only(*bound, *adt))
+                    .find_map(|(bound, ty)| through.island_only(*bound, *ty))
             });
         if let Some(symbol) = island_only {
             island_callers
                 .entry(by)
                 .or_insert_with(|| (symbol, resolver.span(tcx.def_span(def))));
         }
-        for pair in scanned.bounds {
-            found.bound.entry(pair).or_default().insert(by);
+        for (bound, ty) in scanned.bounds {
+            found.bound_trait.entry(bound).or_default().insert(by);
+            found.bound.entry((bound, ty)).or_default().insert(by);
         }
         for built in scanned.built {
             if let Some(adt) = resolver.symbol_of(built.adt) {

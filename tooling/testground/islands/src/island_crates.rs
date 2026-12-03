@@ -6,7 +6,8 @@
 //! ones, which this crate's functions that name them instantiate as its exports; a dependency's
 //! types whose values stay in the program's island, one of whose public fields this crate's own
 //! island code reads, builds and matches, a generic method of its impl for one, called here or
-//! through generic code that requires the trait, and a type of it that holds one; a library's island state its binaries share
+//! through generic code that requires the trait, a type of it that holds one, and its impl of a
+//! trait for text that gives a kept value borrowing the text; a library's island state its binaries share
 //! (`tickets`); what only island code names (raw pointers, a generic reader, a constant and a
 //! static sized by layouts), which needs no export of its own; and the float functions the
 //! runtime runs on Rust's own code compiled to WebAssembly, at the edges and between them,
@@ -14,7 +15,9 @@
 
 use crate::aside::set_aside;
 use fixtures_islands_dependency::{Parcel, checksum, label, stamped, summed, tally, update};
-use fixtures_islands_handle_dependency::{Bag, IslandValue, Marked, Sack, fill};
+use fixtures_islands_handle_dependency::{
+    Bag, IslandValue, Lettered, Marked, Sack, fill, first_letter,
+};
 use std::sync::atomic::{AtomicU32, Ordering};
 
 /// Tallies in the island, through the dependency's own function there.
@@ -89,6 +92,16 @@ fn sack(label: &str) -> Sack {
 /// Reads it where the island keeps it.
 fn sacked(sack: &Sack) -> String {
     format!("{} holds {}", sack.label, sack.bag.total())
+}
+
+/// Counts letters through the dependency's impl of its trait for text, in this crate's island.
+fn letter_count(text: &str) -> usize {
+    text.letters().count()
+}
+
+/// Reaches that impl through generic code that requires the trait of text, in the island too.
+fn initial(text: &str) -> Option<char> {
+    first_letter(text)
 }
 
 fn moved(value: IslandValue) -> IslandValue {
@@ -285,6 +298,12 @@ pub fn main() {
     println!("{} {}", extended(), filled());
     let held = sack("sack");
     println!("{}", sacked(&held));
+    println!(
+        "{} {:?} {:?}",
+        letter_count("héllo"),
+        initial("ünder"),
+        initial("")
+    );
     let (ticket, another) = (next_ticket(), next_ticket());
     println!(
         "tickets: {ticket} {another}, {} handed out",
