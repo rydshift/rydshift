@@ -460,6 +460,7 @@ pub fn select(
         &Refused {
             reasons: &refused,
             explained: &explained,
+            island: &selection.set_aside,
         },
         &opaque,
         root_of,

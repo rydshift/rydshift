@@ -5,7 +5,7 @@
 use std::collections::{BTreeMap, BTreeSet};
 
 use super::super::classification::refusals::CannotCross;
-use super::super::classification::{Classification, ItemNeeds, Owner};
+use super::super::classification::{Classification, ItemNeeds, Owner, Reach};
 use super::Rejection;
 use super::kept::representation_rejections;
 use crate::backend::{Capabilities, IslandSupport};
@@ -25,11 +25,45 @@ fn unshown(others: usize, owner: Owner) -> Option<String> {
     }
 }
 
-/// Why each outermost item that translated code reaches cannot be an island function, and which
-/// of those another error explains already.
+/// Why each outermost item that translated code reaches cannot be an island function, which of
+/// those another error explains already, and what the island compiles.
 pub(super) struct Refused<'s> {
     pub reasons: &'s BTreeMap<SymbolId, CannotCross>,
     pub explained: &'s BTreeSet<SymbolId>,
+    pub island: &'s BTreeSet<SymbolId>,
+}
+
+/// What translated code reaches `root` from, which `island` does not compile: an item that
+/// names it, or calls generic code with a bound its impl answers, a module, or another crate.
+fn reached_from(
+    classification: &Classification,
+    symbols: &SymbolTable,
+    island: &BTreeSet<SymbolId>,
+    root: SymbolId,
+) -> Option<String> {
+    let (owners, public) = match classification.reach.get(&root)? {
+        Reach::Named(owners) => (owners, false),
+        Reach::Public(owners) => (owners, true),
+        Reach::Everywhere => return None,
+    };
+    let translated = owners.iter().find(|owner| match owner {
+        Owner::Item(item) => !island.contains(item),
+        Owner::Module(_) => true,
+    });
+    match translated {
+        Some(Owner::Item(item)) => Some(symbols.get(*item).map_or_else(
+            || "translated code reaches it".to_owned(),
+            |symbol| format!("`{}` reaches it, and is translated", symbol.name),
+        )),
+        Some(Owner::Module(_)) => {
+            Some("a module reaches it outside any item, and is translated".to_owned())
+        }
+        None => public.then(|| {
+            "another crate reaches it as a public item of this one, and instantiates nothing in \
+             this crate's island"
+                .to_owned()
+        }),
+    }
 }
 
 /// Every error of what was set aside and could not be reached through an island.
@@ -154,7 +188,7 @@ pub(super) fn reported(
                     item.name
                 ),
                 help: None,
-                note: None,
+                note: reached_from(classification, symbols, refused.island, *root),
             });
         }
     }
