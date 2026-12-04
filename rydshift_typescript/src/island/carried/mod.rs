@@ -32,6 +32,8 @@ pub(super) enum Shared {
     OsBuffer,
     /// A `Cow`, which an island only gives back.
     Cow,
+    /// A `Range`: its start, then its end.
+    Range,
 }
 
 /// A standard type only a worker's message carries.
@@ -59,7 +61,6 @@ pub(super) enum Message {
     RandomState,
     BuildHasherDefault,
     RangeFull,
-    Range,
     RangeInclusive,
     RangeFrom,
     RangeTo,

@@ -31,16 +31,22 @@ struct Named {
 const STANDARD_CRATES: [&str; 3] = ["core", "alloc", "std"];
 
 impl<'tcx> Crosser<'_, 'tcx> {
-    /// The fields of a variant as a pattern names them, each checked to cross.
+    /// The fields of a variant as a pattern names them, each checked to cross `ways`: a field
+    /// only given back may be anything a function gives back as bytes.
     fn fields(
         &mut self,
         variant: &VariantDef,
         arguments: GenericArgsRef<'tcx>,
         walked: &mut Walked,
+        ways: Ways,
     ) -> Result<Fields, Refused> {
         let tcx = self.tcx();
         for field in &variant.fields {
-            self.value(field.ty(tcx, arguments).skip_normalization(), walked)?;
+            let field = field.ty(tcx, arguments).skip_normalization();
+            match ways {
+                Ways::Given => self.encoded(field, walked)?,
+                Ways::Lent | Ways::Both => self.value(field, walked, ways)?,
+            }
         }
         Ok(field_names(tcx, variant))
     }
@@ -55,17 +61,18 @@ impl<'tcx> Crosser<'_, 'tcx> {
             .flatten()
     }
 
-    /// A struct or an enum, as a value that crosses field by field. Where one of the crate's
-    /// does not, its values could cross by their handles were they kept in the island.
+    /// A struct or an enum, as a value that crosses field by field `ways`. Where one of the
+    /// crate's does not, its values could cross by their handles were they kept in the island.
     pub(super) fn record(
         &mut self,
         ty: Ty<'tcx>,
         adt: AdtDef<'tcx>,
         arguments: GenericArgsRef<'tcx>,
         walked: &mut Walked,
+        ways: Ways,
     ) -> Result<(), Refused> {
         let seed = self.holdable(adt);
-        self.record_fields(ty, adt, arguments, walked)
+        self.record_fields(ty, adt, arguments, walked, ways)
             .map_err(|refused| refused.seeding(seed))
     }
 
@@ -75,6 +82,7 @@ impl<'tcx> Crosser<'_, 'tcx> {
         adt: AdtDef<'tcx>,
         arguments: GenericArgsRef<'tcx>,
         walked: &mut Walked,
+        ways: Ways,
     ) -> Result<(), Refused> {
         let tcx = self.tcx();
         let refused = |why| Refused::of(ty, Some(why));
@@ -95,13 +103,18 @@ impl<'tcx> Crosser<'_, 'tcx> {
         // A type holds itself only behind a box or in a collection, so each value of it is
         // finite and its codec reaches its own type only as a value is written or read. Whether
         // it crosses is decided where its walk began. A linked type generic over types is
-        // checked at each of its instantiations.
+        // checked at each of its instantiations. One known to cross some ways is walked again
+        // for the ways it crosses with these.
         let instantiated = arguments.types().next().is_some();
-        if (self.records.contains_key(&symbol) && !instantiated)
-            || self.walking.contains(&adt.did())
-        {
+        let (known, covered) = match self.records.get(&symbol).map(|record| record.crossing) {
+            Some(RecordCrossing::Bytes { ways: known }) => (Some(known), known.and(ways) == known),
+            Some(RecordCrossing::Borrowing { .. }) => (None, true),
+            None => (None, false),
+        };
+        if (covered && !instantiated) || self.walking.contains(&adt.did()) {
             return Ok(());
         }
+        let ways = known.map_or(ways, |known| known.and(ways));
         let named = match local {
             Some(_) => self.local_named(ty, adt)?,
             None => self.linked_record(ty, adt)?,
@@ -113,13 +126,13 @@ impl<'tcx> Crosser<'_, 'tcx> {
                 .map(|variant| {
                     Ok((
                         variant.name.to_string(),
-                        self.fields(variant, arguments, walked)?,
+                        self.fields(variant, arguments, walked, ways)?,
                     ))
                 })
                 .collect::<Result<Vec<(String, Fields)>, Refused>>()
                 .map(RecordShape::Enum)
         } else {
-            self.fields(adt.non_enum_variant(), arguments, walked)
+            self.fields(adt.non_enum_variant(), arguments, walked, ways)
                 .map(RecordShape::Struct)
         };
         self.walking.pop();
@@ -131,7 +144,7 @@ impl<'tcx> Crosser<'_, 'tcx> {
                 bounds: named.bounds,
                 place: named.place,
                 shape: shape?,
-                crossing: RecordCrossing::Bytes,
+                crossing: RecordCrossing::Bytes { ways },
             },
         );
         Ok(())
@@ -195,7 +208,7 @@ impl<'tcx> Crosser<'_, 'tcx> {
         }
         let known = match self.records.get(&symbol).map(|record| record.crossing) {
             Some(RecordCrossing::Borrowing { ways, .. }) => Some(ways),
-            Some(RecordCrossing::Bytes) => return Err(Refused::of(ty, None)),
+            Some(RecordCrossing::Bytes { .. }) => return Err(Refused::of(ty, None)),
             None => None,
         };
         if known.is_some_and(|ways| ways.and(way) == ways) {

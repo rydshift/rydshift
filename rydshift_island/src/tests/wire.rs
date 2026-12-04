@@ -172,6 +172,14 @@ fn every_line_of_the_corpus_is_the_value_it_is_here() {
         "cow_text",
         Cow::<str>::Owned("ab".to_owned()),
     );
+    crosses(seen, "boxed_text", "box_text", Box::<str>::from("ab"));
+    crosses(
+        seen,
+        "boxed_slice",
+        "box_slice_u16",
+        Box::<[u16]>::from([1, 2]),
+    );
+    crosses(seen, "range", "range_u32", 3_u32..7);
     let named: Vec<&str> = lines().map(|(name, _, _, _)| name).collect();
     assert_eq!(checked, named, "a line of the corpus is checked by no half");
 }

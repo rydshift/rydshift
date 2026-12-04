@@ -90,6 +90,19 @@ impl<'a> TsCodegen<'_, 'a> {
             Shared::OsBytes => self.island_member(IslandMember::OsBytes),
             Shared::OsBuffer => self.island_member(IslandMember::OsBuffer),
             Shared::Cow => member(IslandMember::Cow, vec![part(0), part(1)]),
+            // A range of the ends that crossed is made as the program makes one of its type.
+            Shared::Range => {
+                let Some(element) = arguments.first() else {
+                    return self.uncrossed(span, crossing, "a range of no type");
+                };
+                let start = self.names.borrow_mut().fresh("start");
+                let end = self.names.borrow_mut().fresh("end");
+                let made = self.range_of(element, vec![self.js.ident(&start), self.js.ident(&end)]);
+                let make = self
+                    .js
+                    .arrow_expr(vec![untyped(&start), untyped(&end)], made);
+                member(IslandMember::Range, vec![part(0), make])
+            }
             Shared::BTreeMap => member(
                 IslandMember::BtreeMap,
                 vec![part(0), part(1), self.key_order(arguments, crossing, span)],
@@ -381,25 +394,18 @@ impl<'a> TsCodegen<'_, 'a> {
             Message::RangeTo => member(IslandMember::RangeTo, vec![part(0)]),
             Message::RangeToInclusive => member(IslandMember::RangeToInclusive, vec![part(0)]),
             // A range of the ends a message carries is made as the program makes one of its type.
-            Message::Range | Message::RangeInclusive => {
+            Message::RangeInclusive => {
                 let Some(element) = element else {
                     return self.uncrossed(span, crossing, "a range of no type");
                 };
                 let start = self.names.borrow_mut().fresh("start");
                 let end = self.names.borrow_mut().fresh("end");
                 let values = vec![self.js.ident(&start), self.js.ident(&end)];
-                let (codec, made) = if message == Message::Range {
-                    (IslandMember::Range, self.range_of(element, values))
-                } else {
-                    (
-                        IslandMember::RangeInclusive,
-                        self.inclusive_range_of(Some(element), values),
-                    )
-                };
+                let made = self.inclusive_range_of(Some(element), values);
                 let make = self
                     .js
                     .arrow_expr(vec![untyped(&start), untyped(&end)], made);
-                member(codec, vec![part(0), make])
+                member(IslandMember::RangeInclusive, vec![part(0), make])
             }
             Message::RangeFrom => {
                 let Some(element) = element else {

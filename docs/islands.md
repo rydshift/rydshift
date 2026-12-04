@@ -63,9 +63,12 @@ program's own elements (`shim.rs`), and what it changes is changed in place, als
 panic. A WebAssembly island has a memory of its own, so a slice crosses to it as bytes, and so
 does every value of a function that has any other. Otherwise everything crosses as bytes:
 those, 128-bit integers, `String`, `Vec`, arrays, tuples to eight fields, `Option`, `Result`, `Box`,
-`BTreeMap` and `BTreeSet`, `OsString` and `PathBuf`, and a struct or an enum of the crate that is not generic, has no
+a `Box` of text or of a slice, `Range`, `BTreeMap` and `BTreeSet`, `OsString` and `PathBuf`, and a struct or an enum of the crate that is not generic, has no
 destructor and is made of the same, holding itself behind a box or in a collection among them:
-its codec reaches its own only as a value is written or read. A linked crate's struct or enum
+its codec reaches its own only as a value is written or read. Each has written only the half of
+its codec the ways it crosses take (`RecordCrossing::Bytes`, `Ways`): one only given back is
+written by the island and never read there, and its fields may be anything a function gives back
+as bytes, a borrow for `'static` among them; one only lent is read and never written. A linked crate's struct or enum
 crosses the same way, generic or not, where this crate can build it: it is public, with every
 field public and nothing `#[non_exhaustive]` (`Why::Sealed`). Its island half is written into
 the crate's root, generic over what the type is and requiring what its declaration requires, and

@@ -54,7 +54,7 @@ pub(in super::super) fn carried(standard: StdType) -> Carried {
         StdType::RandomState => Carried::Message(Message::RandomState),
         StdType::BuildHasherDefault => Carried::Message(Message::BuildHasherDefault),
         StdType::RangeFull => Carried::Message(Message::RangeFull),
-        StdType::Range => Carried::Message(Message::Range),
+        StdType::Range => Carried::Shared(Shared::Range),
         StdType::RangeInclusive => Carried::Message(Message::RangeInclusive),
         StdType::RangeFrom => Carried::Message(Message::RangeFrom),
         StdType::RangeTo => Carried::Message(Message::RangeTo),

@@ -241,8 +241,9 @@ impl<'r, 'tcx> Crosser<'r, 'tcx> {
         }
     }
 
-    /// Checks that a value of type `ty` crosses as bytes, by itself and not borrowed.
-    fn value(&mut self, ty: Ty<'tcx>, walked: &mut Walked) -> Result<(), Refused> {
+    /// Checks that a value of type `ty` crosses as bytes `ways`, by itself and not borrowed:
+    /// lent to the island, given back, or both.
+    fn value(&mut self, ty: Ty<'tcx>, walked: &mut Walked, ways: Ways) -> Result<(), Refused> {
         let tcx = self.tcx();
         if let Some(handle) = self.handle(ty, &mut Walked::default()) {
             handle?;
@@ -261,15 +262,15 @@ impl<'r, 'tcx> Crosser<'r, 'tcx> {
             }
             TyKind::Tuple(fields) => fields
                 .iter()
-                .try_for_each(|field| self.value(field, walked)),
+                .try_for_each(|field| self.value(field, walked, ways)),
             TyKind::Array(element, length) => {
                 if length.try_to_target_usize(tcx).is_none() {
                     return Err(Refused::of(ty, Some(Why::UnknownLength)));
                 }
-                self.value(*element, walked)
+                self.value(*element, walked, ways)
             }
             TyKind::Adt(adt, arguments) if adt.did().is_local() => {
-                self.record(ty, *adt, arguments, walked)
+                self.record(ty, *adt, arguments, walked, ways)
             }
             TyKind::Adt(adt, arguments) => {
                 // How many of the type's arguments are values it holds. A box and a vector
@@ -282,12 +283,12 @@ impl<'r, 'tcx> Crosser<'r, 'tcx> {
                         | StdType::FmtError
                         | StdType::Path(PathType::OsString | PathType::PathBuf),
                     ) => (0, false),
-                    Some(StdType::Option) => (1, false),
+                    Some(StdType::Option | StdType::Range) => (1, false),
                     Some(StdType::Result) => (2, false),
                     Some(StdType::Vec | StdType::Box | StdType::BTreeSet) => (1, true),
                     Some(StdType::BTreeMap) => (2, true),
                     // A linked crate's own type crosses field by field.
-                    None => return self.record(ty, *adt, arguments, walked),
+                    None => return self.record(ty, *adt, arguments, walked, ways),
                     Some(_) => return Err(Refused::of(ty, None)),
                 };
                 // An ordered collection is rebuilt on the other side by comparing its keys.
@@ -304,7 +305,14 @@ impl<'r, 'tcx> Crosser<'r, 'tcx> {
                 arguments
                     .types()
                     .take(held)
-                    .try_for_each(|argument| self.value(argument, walked))
+                    .try_for_each(|argument| match argument.kind() {
+                        // A box holds text or a slice as their bytes, with no room beyond them.
+                        TyKind::Str if standard == Some(StdType::Box) => Ok(()),
+                        TyKind::Slice(element) if standard == Some(StdType::Box) => {
+                            self.value(*element, walked, ways)
+                        }
+                        _ => self.value(argument, walked, ways),
+                    })
             }
             _ => Err(Refused::of(ty, None)),
         }
@@ -318,12 +326,12 @@ impl<'r, 'tcx> Crosser<'r, 'tcx> {
             TyKind::Ref(_, _, mutability) if mutability.is_mut() => Err(Refused::of(ty, None)),
             TyKind::Ref(_, borrowed, _) => match borrowed.kind() {
                 TyKind::Str => Ok(()),
-                TyKind::Slice(element) => self.value(*element, walked),
+                TyKind::Slice(element) => self.value(*element, walked, Ways::Lent),
                 _ if os_text(tcx, *borrowed) => Ok(()),
-                _ => self.value(*borrowed, walked),
+                _ => self.value(*borrowed, walked, Ways::Lent),
             },
             TyKind::Bool | TyKind::Char | TyKind::Int(_) | TyKind::Uint(_) | TyKind::Float(_) => {
-                self.value(ty, walked)
+                self.value(ty, walked, Ways::Lent)
             }
             TyKind::Tuple(fields) if fields.len() > LONGEST_TUPLE => {
                 Err(Refused::of(ty, Some(Why::LongTuple)))
@@ -390,17 +398,18 @@ impl<'r, 'tcx> Crosser<'r, 'tcx> {
             && mutability.is_mut()
         {
             return match borrowed.kind() {
-                // Text is changed in place only by what knows its bytes.
+                // Text is changed in place only by what knows its bytes. What is changed is
+                // written back.
                 TyKind::Str => Err(Refused::of(ty, None)),
-                TyKind::Slice(element) => self.value(*element, walked),
-                _ => self.value(*borrowed, walked),
+                TyKind::Slice(element) => self.value(*element, walked, Ways::Both),
+                _ => self.value(*borrowed, walked, Ways::Both),
             }
             .map(|()| Lend::Changed);
         }
         if borrows(ty) {
             self.lent(ty, walked).map(|()| Lend::Lent)
         } else {
-            self.value(ty, walked).map(|()| Lend::Owned)
+            self.value(ty, walked, Ways::Lent).map(|()| Lend::Owned)
         }
     }
 

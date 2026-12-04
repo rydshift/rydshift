@@ -9,7 +9,8 @@ import { RustString } from "../src/string/rust-string.ts";
 import { bufferOf, capacity, made } from "../src/vec/capacity.ts";
 import { built } from "../src/collections/btree-map/building.ts";
 import { BTreeSet } from "../src/collections/btree-set/btree-set.ts";
-import { btreeMap, btreeSet, cow } from "../src/island/messages.ts";
+import { btreeMap, btreeSet, cow, range } from "../src/island/messages.ts";
+import { numericRange } from "../src/ops/range.ts";
 import { lazy } from "../src/island/makers.ts";
 import { osBuffer } from "../src/island/paths.ts";
 import type { Ord } from "../src/lang/traits.ts";
@@ -120,6 +121,9 @@ describe("the program's half of the byte codec", () => {
 		crosses("unspoken_path", "pathbuf", osBuffer, made([0xff, 0x2f], bytes));
 		crosses("borrowed_cow", "cow_text", cow(text, ownedString), { tag: "Borrowed", 0: "ab" });
 		crosses("owned_cow", "cow_text", cow(text, ownedString), { tag: "Owned", 0: "ab" });
+		crosses("boxed_text", "box_text", text, "ab");
+		crosses("boxed_slice", "box_slice_u16", vec(u16), [1, 2]);
+		crosses("range", "range_u32", range(u32, numericRange), numericRange(3, 7));
 		expect(checked).toStrictEqual(CORPUS.map((line) => line.name));
 	});
 

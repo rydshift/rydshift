@@ -23,6 +23,24 @@ fn a_struct_is_its_fields_in_order_whatever_they_are_named() {
 }
 
 #[test]
+fn a_struct_crossing_one_way_has_only_that_half_of_its_codec() {
+    let given = Record {
+        crossing: RecordCrossing::Bytes { ways: Ways::Given },
+        ..record("Given", RecordShape::Struct(Fields::Tuple(1)))
+    };
+    let written = exports_module(&[], &[&given], &[]);
+    assert!(written.contains("crate::__rydshift_wire::Encode for super::Given {"));
+    assert!(!written.contains("Decode for super::Given"));
+    let lent = Record {
+        crossing: RecordCrossing::Bytes { ways: Ways::Lent },
+        ..record("Lent", RecordShape::Struct(Fields::Tuple(1)))
+    };
+    let written = exports_module(&[], &[&lent], &[]);
+    assert!(written.contains("crate::__rydshift_wire::Decode for super::Lent {"));
+    assert!(!written.contains("Encode for super::Lent"));
+}
+
+#[test]
 fn a_struct_of_positions_and_one_of_nothing() {
     let pair = record("Pair", RecordShape::Struct(Fields::Tuple(2)));
     let written = exports_module(&[], &[&pair], &[]);
@@ -62,7 +80,7 @@ fn a_linked_type_has_a_codec_generic_over_it_requiring_what_it_requires() {
         bounds: vec!["T: core::marker::Copy".to_owned()],
         place: place(),
         shape: RecordShape::Struct(Fields::Tuple(1)),
-        crossing: RecordCrossing::Bytes,
+        crossing: RecordCrossing::Bytes { ways: Ways::Both },
     };
     let written = exports_module(&[], &[&reading], &[]);
     assert!(

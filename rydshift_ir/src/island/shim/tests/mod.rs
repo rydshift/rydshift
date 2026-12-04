@@ -8,7 +8,7 @@ use super::{
 };
 use crate::island::classification::crossing::{Access, Borrowed, Crossing, Given, Lend};
 use crate::island::classification::homes::{Home, Place, Safety};
-use crate::island::classification::records::{Fields, Record, RecordCrossing, RecordShape};
+use crate::island::classification::records::{Fields, Record, RecordCrossing, RecordShape, Ways};
 use crate::island::home::{DirectParam, Scalar};
 use crate::island::manifest::Position;
 use crate::types::{FloatType, IntType};
@@ -37,7 +37,7 @@ fn record(name: &str, shape: RecordShape) -> Record {
         bounds: Vec::new(),
         place: place(),
         shape,
-        crossing: RecordCrossing::Bytes,
+        crossing: RecordCrossing::Bytes { ways: Ways::Both },
     }
 }
 
@@ -220,7 +220,7 @@ fn the_support_and_the_codec_are_the_sources_the_exports_name() {
             .map(|file| file.source.as_str())
             .unwrap_or_default()
     };
-    assert_eq!(files.len(), 6);
+    assert_eq!(files.len(), 7);
     for (name, named) in [
         ("mod.rs", "pub trait Encode"),
         ("mod.rs", "pub trait Decode"),
@@ -235,6 +235,8 @@ fn the_support_and_the_codec_are_the_sources_the_exports_name() {
         ("mod.rs", "pub mod handle;"),
         ("format.rs", "pub struct Spec("),
         ("format.rs", "pub fn formatter<"),
+        ("mod.rs", "pub mod boxed;"),
+        ("boxed.rs", "impl Decode for Box<str> {"),
         ("mod.rs", "pub mod lend;"),
         ("lend.rs", "pub trait Lent<"),
         ("lend.rs", "pub trait LentMut<"),

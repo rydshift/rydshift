@@ -19,6 +19,7 @@
 //! The directory is injected as the module tree it is, so each child names its parent as
 //! `super` and nothing else.
 
+pub mod boxed;
 pub mod format;
 pub mod handle;
 pub mod lend;
@@ -442,18 +443,6 @@ where
                 owned.encode(output)
             }
         }
-    }
-}
-
-impl<Value: Encode + ?Sized> Encode for Box<Value> {
-    fn encode(&self, output: &mut Vec<u8>) -> Result<(), TooLong> {
-        (**self).encode(output)
-    }
-}
-
-impl<Value: Decode> Decode for Box<Value> {
-    fn decode(input: &mut Input<'_>) -> Result<Self, Malformed> {
-        Value::decode(input).map(Box::new)
     }
 }
 

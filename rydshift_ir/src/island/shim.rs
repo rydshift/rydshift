@@ -415,10 +415,14 @@ pub fn exports_module(
     }
     for record in records {
         match record.crossing {
-            RecordCrossing::Bytes => {
-                source.push_str(&record_encoding(record));
-                source.push(' ');
-                source.push_str(&record_decoding(record));
+            RecordCrossing::Bytes { ways } => {
+                if ways.gives() {
+                    source.push_str(&record_encoding(record));
+                    source.push(' ');
+                }
+                if ways.lends() {
+                    source.push_str(&record_decoding(record));
+                }
             }
             RecordCrossing::Borrowing { lifetimes, ways } => {
                 if ways.gives() {

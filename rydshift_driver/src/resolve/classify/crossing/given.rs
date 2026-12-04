@@ -116,7 +116,16 @@ impl<'tcx> Crosser<'_, 'tcx> {
                     }
                     // What makes room for the elements must be the codec's own.
                     Some(standard @ (StdType::Vec | StdType::Box)) => {
-                        let element = next(self)?;
+                        // A box holds text or a slice as their bytes.
+                        let element = match arguments.next().map(|held| (held, held.kind())) {
+                            Some((_, TyKind::Str)) if standard == StdType::Box => Given::Encoded,
+                            Some((_, TyKind::Slice(element))) if standard == StdType::Box => {
+                                self.encoded(*element, walked)?;
+                                Given::Encoded
+                            }
+                            Some((held, _)) => self.given(held, walked)?,
+                            None => return Err(Refused::of(ty, None)),
+                        };
                         if arguments
                             .next()
                             .is_some_and(|allocator| !is_global_allocator(tcx, allocator))
@@ -139,10 +148,10 @@ impl<'tcx> Crosser<'_, 'tcx> {
                             .map(|()| Given::Encoded)
                             .map_err(|refused| refused.seeding(self.holdable(*adt)))
                     }
-                    _ => self.value(ty, walked).map(|()| Given::Encoded),
+                    _ => self.value(ty, walked, Ways::Given).map(|()| Given::Encoded),
                 }
             }
-            _ => self.value(ty, walked).map(|()| Given::Encoded),
+            _ => self.value(ty, walked, Ways::Given).map(|()| Given::Encoded),
         }
     }
 

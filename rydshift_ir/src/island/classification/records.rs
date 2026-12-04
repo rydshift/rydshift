@@ -24,15 +24,17 @@ pub struct Record {
 /// How a value of a record's type crosses.
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub enum RecordCrossing {
-    /// Field by field, both ways.
-    Bytes,
+    /// Field by field, the ways functions take and give it: only what crosses a way has that
+    /// half of its codec written.
+    Bytes { ways: Ways },
     /// A type generic over `lifetimes` lifetimes and nothing else, whose fields borrow: lent to
     /// a function as what each field borrows, which the export holds for the call, or given
     /// back field by field, each as what it borrows, or both.
     Borrowing { lifetimes: usize, ways: Ways },
 }
 
-/// Which ways a value that borrows crosses.
+/// Which ways a value crosses: lent to the island, which takes it or borrows it for a call,
+/// given back, or both.
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub enum Ways {
     Lent,
