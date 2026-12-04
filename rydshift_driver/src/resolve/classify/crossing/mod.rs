@@ -7,6 +7,7 @@ use std::path::PathBuf;
 use rustc_hir::def_id::{DefId, LocalDefId};
 use rustc_middle::ty::{FloatTy, GenericParamDefKind, IntTy, Ty, TyCtxt, TyKind, UintTy};
 use rydshift_ir::backend::IslandMemory;
+use rydshift_ir::call::TypeIdentity;
 use rydshift_ir::island::classification::crossing::{Access, Borrowed, Lend};
 use rydshift_ir::island::classification::handles::HandleType;
 use rydshift_ir::island::classification::records::{Record, RecordKey, Ways, Writer};
@@ -25,6 +26,7 @@ mod candidate;
 mod constructor;
 mod given;
 mod normalized;
+mod payloads;
 pub(super) mod records;
 
 /// How many fields the longest tuple the codec knows has.
@@ -206,6 +208,12 @@ pub(super) struct Crosser<'r, 'tcx> {
     /// For each record whose fields are being walked, outermost first, the records its fields
     /// reach.
     using: Vec<BTreeSet<RecordKey>>,
+    /// The crate's types an `io::Error` holds as its payload that cross as their values, by
+    /// rustc's identity of each.
+    pub(super) payloads: BTreeMap<SymbolId, TypeIdentity>,
+    /// The crate's types that may be the payload of an `io::Error`, found the first time one
+    /// crosses.
+    payload_types: Option<Vec<Ty<'tcx>>>,
 }
 
 impl<'r, 'tcx> Crosser<'r, 'tcx> {
@@ -229,6 +237,8 @@ impl<'r, 'tcx> Crosser<'r, 'tcx> {
             walking: Vec::new(),
             writer: Writer::Own,
             using: Vec::new(),
+            payloads: BTreeMap::new(),
+            payload_types: None,
         }
     }
 
@@ -288,6 +298,13 @@ impl<'r, 'tcx> Crosser<'r, 'tcx> {
                         | StdType::FmtError
                         | StdType::Path(PathType::OsString | PathType::PathBuf),
                     ) => (0, false),
+                    // Given back, what these hold is moved out by what gives the value they are
+                    // part of; given back by reference, an error's payload stays where it is.
+                    Some(StdType::IoError) => {
+                        self.payloads_crossing(walked);
+                        (0, false)
+                    }
+                    Some(StdType::FromUtf8Error) => (0, false),
                     Some(StdType::Option | StdType::Range) => (1, false),
                     Some(StdType::Result) => (2, false),
                     Some(StdType::Vec | StdType::Box | StdType::BTreeSet) => (1, true),

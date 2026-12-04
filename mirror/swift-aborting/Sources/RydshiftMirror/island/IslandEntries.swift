@@ -3,8 +3,9 @@
 /// (`rydshift_island/src/support.rs`): how the last call on this thread ended, its message and the
 /// location of its panic, and
 /// the bytes of a call's arguments and of its answer, and the island's standard output, which
-/// the program writes through once it calls into the island (`Io.route`), and what the program
-/// calls the thread that calls, which an island that aborts reports a panic on.
+/// the program writes through once it calls into the island (`Io.route`), what the program
+/// calls the thread that calls, which an island that aborts reports a panic on, and the
+/// formatting, the source and the release of an error trait object it keeps.
 public struct IslandEntries {
     /// The crate's key, which the support's exports are named under.
     public let key: StaticString
@@ -21,6 +22,9 @@ public struct IslandEntries {
     public let writeOut: @convention(c) () -> Void
     public let flushOut: @convention(c) () -> Void
     public let nameThread: @convention(c) () -> Void
+    public let errorFormat: @convention(c) () -> Void
+    public let errorSource: @convention(c) () -> Void
+    public let errorRelease: @convention(c) (Swift.UInt) -> Void
 
     public init(
         key: StaticString,
@@ -36,7 +40,10 @@ public struct IslandEntries {
         outputLength: @escaping @convention(c) () -> Swift.UInt,
         writeOut: @escaping @convention(c) () -> Void,
         flushOut: @escaping @convention(c) () -> Void,
-        nameThread: @escaping @convention(c) () -> Void
+        nameThread: @escaping @convention(c) () -> Void,
+        errorFormat: @escaping @convention(c) () -> Void,
+        errorSource: @escaping @convention(c) () -> Void,
+        errorRelease: @escaping @convention(c) (Swift.UInt) -> Void
     ) {
         self.key = key
         self.outcome = outcome
@@ -52,6 +59,9 @@ public struct IslandEntries {
         self.writeOut = writeOut
         self.flushOut = flushOut
         self.nameThread = nameThread
+        self.errorFormat = errorFormat
+        self.errorSource = errorSource
+        self.errorRelease = errorRelease
     }
 }
 

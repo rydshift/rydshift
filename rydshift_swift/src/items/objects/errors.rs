@@ -30,7 +30,7 @@ enum Sourced {
 }
 
 /// `dyn Error`.
-fn error_object() -> Type {
+pub(super) fn error_object() -> Type {
     Type::TraitObject(Box::new(TraitObject {
         trait_id: TraitId::Std(StdTrait::Error),
         arguments: Vec::new(),
@@ -297,6 +297,9 @@ impl<'ir> Lowering<'ir, '_> {
         };
         let layout =
             SwiftExpression::TypeName(self.module.handed_layout_kind(site, span)?).member("rust");
+        if let Some(identity) = self.payload_identity(source) {
+            return self.payload_error(value, source, identity, proof, layout, span);
+        }
         let boxed = Type::Std(StdType::Box, vec![source.clone()]);
         let making = Making {
             pointer: Pointer::Boxed,

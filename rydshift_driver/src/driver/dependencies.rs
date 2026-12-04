@@ -230,6 +230,7 @@ impl Crates<'_> {
             composed_identities: Vec::new(),
             origin,
             island: IslandHome::None,
+            island_payloads: Vec::new(),
             kind: CrateKind::Library,
             decisions,
             program,

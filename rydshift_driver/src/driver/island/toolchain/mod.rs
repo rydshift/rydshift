@@ -7,6 +7,7 @@
 
 mod bindings;
 mod fetch;
+mod host_errors;
 mod libc;
 pub(in crate::driver) mod provided;
 pub(in crate::driver) mod spec;
@@ -90,6 +91,7 @@ fn kept() -> Result<PathBuf, String> {
         (pinned.repository, pinned.commit, pinned.paths).hash(&mut sources);
     }
     PATCH.hash(&mut sources);
+    host_errors::PATCHED.hash(&mut sources);
     Ok(root.join(format!("{version}-{:016x}", sources.finish())))
 }
 
@@ -159,7 +161,7 @@ fn copied(from: &Path, to: &Path) -> Result<(), String> {
 
 /// The sources every island toolchain is made of, made once: wasi-libc with what it lacks
 /// applied, LLVM's libunwind, and the toolchain's standard library with its bindings of WASI as
-/// wide as the target's pointers.
+/// wide as the target's pointers and its errors of the operating system the host's.
 fn sources(toolchain: &Toolchain, kept: &Path) -> Result<PathBuf, String> {
     let sources = kept.join("sources");
     made_whole(&sources, |partial| {
@@ -172,7 +174,8 @@ fn sources(toolchain: &Toolchain, kept: &Path) -> Result<PathBuf, String> {
         fetched(&LIBUNWIND, "llvm")?;
         let library = partial.join("library");
         copied(&toolchain.library(), &library)?;
-        widen_bindings(&library, &libc)
+        widen_bindings(&library, &libc)?;
+        host_errors::hosted(&library)
     })?;
     Ok(sources)
 }

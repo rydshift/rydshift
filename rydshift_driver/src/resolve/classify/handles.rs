@@ -15,7 +15,7 @@ use rydshift_ir::item::Item;
 use rydshift_ir::symbol::SymbolId;
 
 use super::crossing::is_generic;
-use super::crossing::records::sealed;
+use super::crossing::records::named::sealed;
 use super::home::place;
 use crate::resolve::Resolver;
 

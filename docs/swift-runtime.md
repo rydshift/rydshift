@@ -257,7 +257,16 @@ throw a panic the island caught as the program's own; `Island.lendSlice` and its
 holds them in a program of one thread and otherwise a copy written back under their lock;
 `IslandCodecs` is the host's half of
 `rydshift_island/src/wire/`, held to `corpus.txt` (`IslandWireTests`), and a formatter crosses
-as its options (`Island.formatter`, `Island.formatted`).
+as its options (`Island.formatter`, `Island.formatted`). An error crosses as `docs/islands.md`
+says: the island reaches a payload of the program's through the C functions
+`IslandHostErrors.swift` exports, `rydshift_error_*`, and the program one the island keeps through
+`IslandErrorKept` (`IslandErrors.swift`), a `DynError` whose glue drops it there. A payload of a
+type of the island's crate crosses as its value: generated code makes its `DynError` through
+`IslandPayloads.made`, which keeps on the object how the type's island codec writes the value and
+registers, by rustc's identity of the type, how to make the object of one read back, which
+`rydshift_payload_known` answers the island by (`IslandPayloads.swift`). A panic the
+program raises while formatting for the island waits in `ThreadState.hostPanic` until the island
+has returned (`Island.calling`, `Island.outcome`), and one on a thread the island spawned aborts.
 `panic/AssertUnwindSafe.swift` holds the marked value and supplies the witnesses for its
 formatting, default, dereference and future impls; its mutable projection writes the field back
 through the wrapper's place. Its asserted-callable witnesses use `Owning`, generic at the

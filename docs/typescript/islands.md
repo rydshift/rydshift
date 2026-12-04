@@ -22,11 +22,30 @@ a mutable slice view and decodes an owned array; `Option` and `Result` preserve 
 nested slices. Only the `write*` functions of `wire.ts` touch a writer's buffer, since making room
 may replace it.
 
-What the host provides is listed twice, here and as `WasiFunction` in the back end's
-`runtime/island.rs`, which is what a built island's imports are checked against (`island/check.rs`):
-add to both. The host writes what the island writes through the io module, behind whatever of a line
-the program has waiting, so the two keep their order. A host import never throws, since Rust code is
-on the stack: it answers with a WASI error number. `proc_exit` is the one that cannot return, so
+What the host provides is listed twice, here and in the back end's `runtime/island_imports.rs`
+(`WasiFunction`, `ErrorFunction`, `ThreadImport`), which is what a built island's imports are checked
+against (`island/check.rs`): add to both. The host writes what the island writes through the io
+module, behind whatever of a line the program has waiting, so the two keep their order. A host import
+never throws, since Rust code is on the stack: one of the system interface answers with a WASI error
+number, and one of the module `rydshift` with what says it failed, keeping what was thrown for the
+island's caller, which throws it once the island has returned (`host-errors.ts`).
+
+The module `rydshift` reaches the program's errors and the host's errors of the operating system. The
+island holds an error of the program's, the payload of an `io::Error` it was handed or lent, by a
+handle into a table of its instance (`HostErrors`), and formats it, asks for its source and lets go of
+it through `error_format`, `error_text`, `error_source` and `error_release`, which says whether the
+island owned it: a lent one stays the program's. The program holds an error the island keeps by its
+address (`errors.ts`): one it owns drops through the island's `error_release` export, and the slot of
+a reference to one the island gave back is let go of once a `FinalizationRegistry` finds nothing holds
+it. A payload of a type of the island's crate crosses as its value (`docs/islands.md`): the program
+finds the type by rustc's identity in the layout of the object copy a worker's message registers
+(`registered.ts`, `errorCopy`), answers the island's `payload_known` by it, and writes and reads the
+value by that copy's codec. A thread the island spawned has no program to reach, so one that reaches
+an error of the program's aborts. The island's standard library numbers an error of the operating system as the host does:
+`os_code` gives the host's number of WASI's, by the platform's table (`wasi-errnos.ts`, written by
+`pixi run generate:wasi-errnos` from the `libc` crate the toolchain vendors), and `os_kind` and
+`os_text` give the host's kind and text of one, by the table of `io/os-errors.ts`, as the program's
+own do (`docs/islands.md`). `proc_exit` is the one that cannot return, so
 `std::process::exit` inside an island is exact where there is a process to end and not in a browser,
 where it unwinds through the island.
 

@@ -69,8 +69,12 @@ pub enum Borrowed {
 /// How what a function gives back is written for the host.
 #[derive(Clone, PartialEq, Eq, Debug)]
 pub enum Given {
-    /// As bytes, through its codec.
+    /// As bytes, through its codec, by value: what holds an `io::Error` keeps the error's
+    /// payload in the island, and what holds a `FromUtf8Error` gives up its bytes.
     Encoded,
+    /// A reference to an error trait object, kept as where it is for the host to format and ask
+    /// for its source.
+    ShownError,
     /// A value the island keeps, written as the handle the host holds it by from then on.
     Handle,
     /// A reference to a value the island keeps, written as where the value is.

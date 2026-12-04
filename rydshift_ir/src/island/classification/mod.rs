@@ -4,6 +4,7 @@ use std::collections::{BTreeMap, BTreeSet};
 use std::path::PathBuf;
 
 use super::manifest::{ForeignImport, LayoutFact, Unit};
+use crate::call::TypeIdentity;
 use crate::need::NeedSite;
 use crate::symbol::{ModuleId, SpanId, SymbolId};
 use crate::translation::Panics;
@@ -58,6 +59,9 @@ pub struct Classification {
     /// The structs and enums a candidate's values are made of, as each crate whose codec
     /// writes one writes it.
     pub records: BTreeMap<RecordKey, Record>,
+    /// The structs and enums of the crate an `io::Error` a candidate's values hold may have as
+    /// its payload, which cross as their values, by rustc's identity of each type.
+    pub payloads: BTreeMap<SymbolId, TypeIdentity>,
     /// Each struct, enum and union of the crate that has a need, and each linked type whose
     /// values stay in its crate's island: what it is as a handle, or why it cannot be one.
     pub handles: BTreeMap<SymbolId, Result<HandleType, Why>>,

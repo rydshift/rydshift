@@ -9,13 +9,12 @@ use rustc_middle::thir::{AdtExprBase, Expr, ExprKind, Pat, PatKind, Thir};
 use rustc_middle::ty::adjustment::PointerCoercion;
 use rustc_middle::ty::fast_reject::{SimplifiedType, TreatParams, simplify_type};
 use rustc_middle::ty::{
-    EarlyBinder, GenericArgsRef, Instance, InstanceKind, Ty, TyCtxt, TyKind, TypingEnv,
-    Unnormalized,
+    EarlyBinder, GenericArgsRef, Instance, InstanceKind, TraitRef, Ty, TyCtxt, TyKind, TypingEnv,
 };
 use rustc_span::{DUMMY_SP, Span};
-use rustc_type_ir::elaborate::supertrait_def_ids;
 use rydshift_ir::need::Need;
 
+use super::implied::implied;
 use crate::resolve::host::has_host_attribute;
 use crate::resolve::paths::std_key;
 use crate::resolve::selection::revealed;
@@ -207,7 +206,7 @@ impl<'tcx> BodyScan<'_, 'tcx> {
     }
 
     /// Records each trait that `function`, reached at `arguments`, requires of a struct or an
-    /// enum: its bounds at those arguments, with what they project normalized.
+    /// enum: its bounds at those arguments, and what each of those requires in turn.
     fn bounds(&mut self, function: DefId, arguments: GenericArgsRef<'tcx>) {
         let tcx = self.tcx;
         for clause in tcx.param_env(function).caller_bounds() {
@@ -218,23 +217,23 @@ impl<'tcx> BodyScan<'_, 'tcx> {
             else {
                 continue;
             };
-            let bounded = tcx.instantiate_bound_regions_with_erased(bound.self_ty());
-            // A type rustc cannot normalize here is one it has reported, or one no impl of
-            // the crate's selects, and the bound stands as written.
-            let bounded = tcx
-                .try_normalize_erasing_regions(self.typing_env, Unnormalized::new_wip(bounded))
-                .unwrap_or(bounded);
-            self.bound(bound.def_id(), bounded);
+            self.bound(tcx.instantiate_bound_regions_with_erased(bound).trait_ref);
         }
     }
 
-    /// Records that the body reaches the impl of `bound` for `ty` through the trait, where
-    /// `ty` is a type of its own and no parameter of the body's.
-    fn bound(&mut self, bound: DefId, ty: Ty<'tcx>) {
-        if let Some(simplified) = simplify_type(self.tcx, ty, TreatParams::InstantiateWithInfer)
-            && !self.scanned.bounds.contains(&(bound, simplified))
-        {
-            self.scanned.bounds.push((bound, simplified));
+    /// Records that the body reaches the impl of `bound` for its type through the trait, and
+    /// the impls of what that requires, where the type is one of its own and no parameter of
+    /// the body's.
+    fn bound(&mut self, bound: TraitRef<'tcx>) {
+        for required in implied(self.tcx, self.typing_env, bound) {
+            if let Some(simplified) = simplify_type(
+                self.tcx,
+                required.self_ty(),
+                TreatParams::InstantiateWithInfer,
+            ) && !self.scanned.bounds.contains(&(required.def_id, simplified))
+            {
+                self.scanned.bounds.push((required.def_id, simplified));
+            }
         }
     }
 
@@ -261,12 +260,11 @@ impl<'tcx> BodyScan<'_, 'tcx> {
                 }
                 (TyKind::Dynamic(..), _) => return,
                 (_, TyKind::Dynamic(traits, ..)) => {
-                    let Some(principal) = traits.principal_def_id() else {
+                    let Some(principal) = traits.principal() else {
                         return;
                     };
-                    for bound in supertrait_def_ids(self.tcx, principal) {
-                        self.bound(bound, source);
-                    }
+                    let principal = principal.with_self_ty(self.tcx, source);
+                    self.bound(self.tcx.instantiate_bound_regions_with_erased(principal));
                     return;
                 }
                 _ => return,

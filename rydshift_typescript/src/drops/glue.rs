@@ -30,6 +30,9 @@ use mentions::{glue_function_drops, opaque_types};
 
 /// The namespace whose `drop` gives back what a value of the type holds: the type's own for a
 /// guard, a pointer or a future, and `Iter` for everything that is an iterator.
+/// The runtime's drop of an `io::Error`, in `RuntimeValue::Io`.
+const IO_DROP_ERROR: &str = "dropError";
+
 fn release_namespace(std_type: StdType) -> RuntimeValue {
     if std_type == StdType::Ref {
         RuntimeValue::BorrowRef
@@ -86,6 +89,11 @@ impl<'a> TsCodegen<'_, 'a> {
                     let release = self
                         .runtime_member(release_namespace(*std_type), GuardMember::Drop.as_str());
                     return Some(self.js.expr_stmt(self.js.call(release, [value])));
+                }
+                // The error an `io::Error` was made of drops by its vtable's glue.
+                StdDrop::Erased => {
+                    let drop = self.runtime_member(RuntimeValue::Io, IO_DROP_ERROR);
+                    return Some(self.js.expr_stmt(self.js.call(drop, [value])));
                 }
                 // A box is the value it holds.
                 StdDrop::Boxed => return self.drop_call(arguments.first()?, value),

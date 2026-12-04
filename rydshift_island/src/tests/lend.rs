@@ -1,6 +1,7 @@
 //! How an export lends a function what it read for a parameter that borrows, and lends it to
 //! change.
 
+use crate::wire::forget::Copied;
 use crate::wire::lend::{
     Held, Lent, LentFields, LentMut, LentRecord, LentString, LentVec, held_of,
 };
@@ -32,7 +33,7 @@ fn what_an_export_holds_is_lent_as_the_parameter_the_function_declares() {
     );
     let named: Result<Option<LentString>, Malformed> = decoded(&[1, 1, 0, 0, 0, b'a']);
     let pair: Result<(LentString, u8), Malformed> = decoded(&[1, 0, 0, 0, b'b', 7]);
-    let row: Result<(u8, String), Malformed> =
+    let row: Result<Copied<(u8, String)>, Malformed> =
         decoded(&[9, 1, 0, 0, 0, b'c', 1, 0, 0, 0, 0, 0, 0, 0]);
     let (Ok(named), Ok(pair), Ok(row)) = (&named, &pair, &row) else {
         panic!("the arguments were not read");

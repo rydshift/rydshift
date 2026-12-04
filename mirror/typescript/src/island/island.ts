@@ -70,7 +70,7 @@ function exported(exports: WebAssembly.Exports, name: string): Function {
 }
 
 /** The name of the export of the support of `island`'s crate that is called `name`. */
-function entryName(island: Island, name: string): string {
+export function entryName(island: Island, name: string): string {
 	return `rydshift:${island.key}:${name}`;
 }
 
@@ -174,6 +174,9 @@ export async function load(location: URL, key: string): Promise<Island> {
 /** The instances whose main thread ends with the program's, each once. */
 const ending = new WeakSet<Instance>();
 
+/** The instances whose main thread has ended, which run nothing of the program's after. */
+const ended = new WeakSet<Instance>();
+
 /**
  * `island`, whose instance's main thread ends as the program's does: the island drops the
  * `thread_local!` values it made on it then, as a native program drops its main thread's.
@@ -182,6 +185,7 @@ function endingWithMainThread(island: Island): Island {
 	if (!ending.has(island.instance)) {
 		ending.add(island.instance);
 		atMainThreadEnd(() => {
+			ended.add(island.instance);
 			// The island's thread has no values left to keep an outcome in.
 			run(island, entryName(island, END_MAIN_THREAD), []);
 		});
@@ -235,6 +239,17 @@ export function call(island: Island, name: string, ...values: Scalar[]): unknown
 	if (outcome === PANICKED) panic(message(island), FORMATTED, "report", panicLocation(island));
 	if (outcome === FAILED) throw new Error(message(island));
 	throw new Error(`the island reported an outcome it has no name for: ${String(outcome)}`);
+}
+
+/**
+ * Lets go of what the island keeps at `address` through its export `name`, once the program no
+ * longer reaches it. Once the island's main thread has ended, the process is ending, and as a
+ * Rust process frees nothing after `main`, nothing is let go of then.
+ */
+export function collected(island: Island, name: string, address: bigint): undefined {
+	if (ended.has(island.instance)) return undefined;
+	call(island, name, address);
+	return undefined;
 }
 
 /** Runs the export `name` of the island, which stops the program where the island stops. */

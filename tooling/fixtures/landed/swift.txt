@@ -19,6 +19,7 @@ fail::host_unreached
 fail::island_config_crate
 fail::island_config_no_opt_in
 fail::island_config_paths
+fail::island_errors
 fail::island_handles
 fail::island_helpers
 fail::island_platform_apple
@@ -574,7 +575,9 @@ fixtures_islands::island_bytes
 fixtures_islands::island_capacities
 fixtures_islands::island_dependency
 fixtures_islands::island_dependency_handles
+fixtures_islands::island_destructors
 fixtures_islands::island_enums
+fixtures_islands::island_errors
 fixtures_islands::island_floats
 fixtures_islands::island_forced
 fixtures_islands::island_given_handles
@@ -825,6 +828,8 @@ testground_islands::bin::island_panic
 testground_islands::bin::tickets
 testground_islands::crossed_borrowing_records
 testground_islands::crossed_built
+testground_islands::crossed_destructors
+testground_islands::crossed_errors
 testground_islands::crossed_given_handles
 testground_islands::crossed_linked
 testground_islands::crossed_ordered

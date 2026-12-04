@@ -37,6 +37,8 @@ publish = { depends-on = ["publish:jsr", "publish:npm", "publish:swift", "publis
 "generate:numeric" = "node tooling/generate-numeric-modules.ts"
 "generate:libm" = "deno run -A tooling/generate-libm.ts"
 "generate:exp2-table" = "deno run -A tooling/generate-exp2-table.ts"
+"generate:io-messages" = "deno run -A tooling/generate-io-messages.ts"
+"generate:wasi-errnos" = "deno run -A tooling/generate-wasi-errnos.ts"
 "generate:browser" = "deno run -A tooling/browser/generate.ts"
 "generate:apple" = "deno run -A tooling/apple/generate.ts"
 "generate:erased-iterators" = "cargo run --quiet -p cli --bin erased-iterators -- $PIXI_PROJECT_ROOT"

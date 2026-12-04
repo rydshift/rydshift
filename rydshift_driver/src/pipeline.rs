@@ -224,8 +224,9 @@ impl<'tcx> Selected<'tcx> {
                 || (self.hosts == Hosting::Dependencies
                     && reaches_dependency_islands(&resolution.krate))
         });
-        if island.is_some() {
+        if let Some(built) = &island {
             resolution.krate.island = IslandHome::Own;
+            resolution.krate.island_payloads = built.payloads.clone();
         }
         Resolved {
             tcx,

@@ -44,8 +44,11 @@ library lists it as code only an island runs (`Library::island_only`), and an it
 crate that names one is set aside with it (`Classification::island_callers`), an export at its
 own types in the program's island. A method of a trait's impl is reached through the trait only
 where something calls generic code with a bound that requires the trait of the impl's type, makes
-a trait object of the trait of a value of the type, or, for `main`'s `Termination`, returns one:
-those reach it, with what calls it, a blanket impl by any bound on its trait (`Scanned::bounds`).
+a trait object of the trait of a value of the type, or, for `main`'s `Termination`, returns one,
+or where such a bound or trait object requires it in turn, through the trait's supertraits and
+what the impl rustc selects asks, as `io::Error::new`'s `Into<Box<dyn Error>>` requires the
+payload's `Error` through the standard library's `From` (`classify/implied.rs`): those reach it,
+with what calls it, a blanket impl by any bound on its trait (`Scanned::bounds`).
 So a dependency's is code only an island runs like its public functions, and the crates that
 reach it call it from their island. A destructor, which every drop reaches, an item a module names
 outside any item, and a public item of the package, which the program's own code names
@@ -63,9 +66,14 @@ program's own elements (`shim.rs`), and what it changes is changed in place, als
 panic. A WebAssembly island has a memory of its own, so a slice crosses to it as bytes, and so
 does every value of a function that has any other. Otherwise everything crosses as bytes:
 those, 128-bit integers, `String`, `Vec`, arrays, tuples to eight fields, `Option`, `Result`, `Box`,
-a `Box` of text or of a slice, `Range`, `BTreeMap` and `BTreeSet`, `OsString` and `PathBuf`, and a struct or an enum of the crate that is not generic, has no
-destructor and is made of the same, holding itself behind a box or in a collection among them:
-its codec reaches its own only as a value is written or read. Each has written only the half of
+a `Box` of text or of a slice, `Range`, `BTreeMap` and `BTreeSet`, `OsString` and `PathBuf`,
+`io::Error` and `FromUtf8Error` (below), and a struct or an enum of the crate that is not generic and
+is made of the same, holding itself behind a box or in a collection among them: its codec reaches
+its own only as a value is written or read. One with a destructor crosses too, and each value
+drops once, where its owner drops it: given, the other side's copy is the value; lent, the island
+reads a copy it lets go of without running a destructor of the program's, at any depth
+(`wire/forget.rs`, `Forget`, `record_forgetting`, `Copied`); and a record the island gives back
+moves each field out without running its own `Drop` (`record_giving`). Each has written only the half of
 its codec the ways it crosses take (`RecordCrossing::Bytes`, `Ways`): one only given back is
 written by the island and never read there, and its fields may be anything a function gives back
 as bytes, a borrow for `'static` among them; one only lent is read and never written. A linked crate's struct or enum
@@ -157,8 +165,8 @@ static would be held twice. A method of a trait's impl that names one is no func
 code calls, so the type it is an impl for is set aside with it: its values stay in the island,
 where the method runs, and translated code holds them by handles. The same is true of a struct
 or enum of the crate that a function set aside takes or gives and that keeps it from being an
-island function, a value that has a destructor, borrows or holds what does not cross as bytes: a
-handle holds any value. Selection gives each such type as a seed (`Selection::seeds`), and the
+island function, a value that borrows or holds what does not cross as bytes: a handle holds any
+value. Selection gives each such type as a seed (`Selection::seeds`), and the
 crate is classified again with it seeded, since what crosses is decided by the types whose
 values stay in the island, until a selection seeds nothing. A thread drops its
 `thread_local!` values in one list, the last made first, so once the island holds one whose value
@@ -175,3 +183,60 @@ file, or on the line of a module's closing brace, and a function that reads its 
 location cannot be an island. What is written names no type: an export's held values and
 a codec's fields are whatever the function and the type declare, so a private type in a
 private module crosses like any other.
+
+## Errors
+
+An `io::Error` crosses as the form it holds (`wire/io.rs`): the operating system's number, a
+kind, a kind and the library's message, a kind and text the program made, a kind and the handle
+of a payload of the program's, or a kind and the address of a payload the island keeps, which
+the island follows with the payload's size and alignment as it gives one back, so `size_of_val`
+and `align_of_val` read them. A kind crosses as its name. A payload stays on the side that made
+it and drops there as its owner drops it. The island holds one of the program's by its handle
+(`HostError`), and formats it, asks for its source and lets go of it through the host's functions
+(`wire/error.rs`): the module `rydshift`'s imports in a WebAssembly island, the C functions
+`rydshift_error_*` the Swift runtime exports to a native one. Letting go says whether the island
+owned it, as one it was lent stays the program's. The program holds one the island keeps by its
+address, and formats it, asks for its source and drops it through the support's exports
+(`shim/entries.rs`). Handed back to the island that keeps it, by value, it is that island's again;
+another crate's island keeps it in a slot of its own crate's type, so to this one it is the
+program's, as any.
+
+A payload of a type of the crate's crosses as its value, so either side tells it apart by its
+type, `is` and `downcast` among it. Classification walks, wherever an `io::Error` crosses, each
+struct and enum of the crate that is not generic and implements `Error`, `Send` and `Sync`, as a
+record that crosses both ways (`crossing/payloads.rs`, `Classification::payloads`), and the island
+reads, gives back and lets go of each through functions written beside its codec and exported by
+names rustc's identity of the type makes, which the crate's root table declares
+(`shim/payloads.rs`, `__rydshift_payloads`, `wire/payload.rs`). The program writes such a payload
+as a kind, its handle, the identity and its value's bytes after their length: an island that
+holds the type reads the value and lets go of the handle, given or lent, and one that does not
+holds the handle as any. The island gives one back as a kind, the identity and the value only
+where the program holds the type, which it asks through the host's `payload_known`, and keeps it
+by its address otherwise. The TypeScript runtime finds a type by the copy of an object a worker's
+message registers (`registered.ts`); the Swift back end makes the object of such a type through
+the runtime's `IslandPayloads`, which registers how to make one read back (`Crate::island_payloads`).
+
+What the island gives back, and what it was lent to change, it gives by value (`wire/give.rs`,
+`Give`): a value that holds nothing that moves is written as it encodes, an `io::Error` moves its
+payload into the island's keeping, a `FromUtf8Error` gives up its bytes, and a container, a struct
+or an enum gives each of its parts the same way (`record_giving`), so what holds an error at any
+depth crosses as the error does. A reference to an `io::Error` the island gives back keeps its
+payload where it is: the program reads one of its own by its handle, and holds one of the island's
+by a reference the island keeps until nothing of the program holds it, one to a payload lent for
+the call being to the payload the host keeps. So it is refused where it may borrow a parameter
+lent for the call alone (`Why::ShowsLent`), and so is a `&dyn Error` given back, which the island
+keeps the same way (`Given::ShownError`, `Why::BorrowsLent`). A `FromUtf8Error` crosses as its
+bytes, which a reference to one copies, and the other side finds the error in them again.
+
+A panic the program raises while it formats an error for the island waits until the island has
+returned, and goes on from there: the island is told formatting failed. A thread the island
+spawned has no program to reach, so it aborts where it reaches an error of the program's.
+
+A native island's errors of the operating system are its host's already. A WebAssembly island's
+standard library is compiled with what makes them its host's (`toolchain/host_errors.rs`): where
+WASI's number of a failed call enters an error it becomes the host's (`errno`, `err2io`, a thread's
+start and join), what compares an error's number with one of WASI's names compares it with the
+host's number of that name, and an error's kind and text are what the host gives (`os_code`,
+`os_kind`, `os_text`). So an island reads `from_raw_os_error` and `raw_os_error` as the program
+does, and an error's number crosses as it is. What it changes is hashed into where the island
+toolchain is kept, so a change to it builds the toolchain again.

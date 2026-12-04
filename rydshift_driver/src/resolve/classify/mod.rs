@@ -9,6 +9,7 @@ mod foreign;
 mod found;
 mod handles;
 mod home;
+mod implied;
 pub(crate) mod layout;
 mod linked_place;
 mod placement;
@@ -341,6 +342,7 @@ pub fn classify(
         stateful,
         thread_local_drops,
         records: crosser.records,
+        payloads: crosser.payloads,
         trait_impls: trait_impls(&implemented, &handles),
         seeded,
         sealed: sealed_types(resolver),

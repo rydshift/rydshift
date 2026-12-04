@@ -83,23 +83,24 @@ fn the_build_exports_each_island_from_its_module_and_gives_the_root_what_they_st
         Some(&crate_facts.layouts),
         "what the crate asks of layouts goes with the build"
     );
-    // The codec and the support's exports are written into the root with the support, and
-    // the codec's files are put beside the root.
-    let last_three: Vec<&str> = build
+    // The codec, the table of payloads and the support's exports are written into the root with
+    // the support, and the codec's files are put beside the root.
+    let last_four: Vec<&str> = build
         .map(|build| {
             build
                 .injections
                 .iter()
                 .rev()
-                .take(3)
+                .take(4)
                 .map(|injection| injection.source.get(..22).unwrap_or(&injection.source))
                 .collect()
         })
         .unwrap_or_default();
     assert_eq!(
-        last_three,
+        last_four,
         [
             "mod __rydshift_entries",
+            "#[doc(hidden)] pub mod",
             "#[doc(hidden)] pub mod",
             "mod __rydshift_support"
         ]
@@ -115,11 +116,17 @@ fn the_build_exports_each_island_from_its_module_and_gives_the_root_what_they_st
             "mod.rs",
             "boxed.rs",
             "composed.rs",
+            "error.rs",
+            "forget.rs",
             "format.rs",
+            "give.rs",
             "handle.rs",
+            "io.rs",
             "lend.rs",
+            "messages.rs",
             "ordered.rs",
-            "paths.rs"
+            "paths.rs",
+            "payload.rs"
         ]
         .map(|name| PathBuf::from("__rydshift_wire").join(name))
     );
@@ -149,12 +156,13 @@ fn the_build_exports_each_island_from_its_module_and_gives_the_root_what_they_st
         })
         .unwrap_or_default();
     // Two modules of one file each get their own exports, and the root comes last, with
-    // what the exports stand on and then the codec.
+    // what the exports stand on, the codec and the table of payloads, which holds none.
     assert_eq!(
         placed,
         vec![
             (PathBuf::from("a.rs"), Position::Brace(40)),
             (PathBuf::from("a.rs"), Position::End),
+            (PathBuf::from("lib.rs"), Position::End),
             (PathBuf::from("lib.rs"), Position::End),
             (PathBuf::from("lib.rs"), Position::End),
             (PathBuf::from("lib.rs"), Position::End),
@@ -170,11 +178,12 @@ fn the_build_exports_each_island_from_its_module_and_gives_the_root_what_they_st
         })
         .unwrap_or_default();
     assert!(
-        matches!(sources.as_slice(), [in_braces, at_end, support, wire, entries]
+        matches!(sources.as_slice(), [in_braces, at_end, support, wire, payloads, entries]
             if in_braces.contains("rydshift:lib:fixture:island:9") && in_braces.contains("super::declared(")
                 && at_end.contains("rydshift:lib:fixture:island:3") && at_end.contains("super::declared(")
                 && support.starts_with("mod __rydshift_support {")
                 && *wire == "#[doc(hidden)] pub mod __rydshift_wire;"
+                && *payloads == "#[doc(hidden)] pub mod __rydshift_payloads { pub static PAYLOADS: &[crate::__rydshift_wire::payload::Payload] = &[]; }"
                 && entries.contains("rydshift:lib:fixture:outcome")),
         "{sources:?}"
     );
@@ -362,7 +371,7 @@ fn a_struct_that_crosses_has_its_codec_written_once_with_those_it_reaches() {
         .collect();
     assert_eq!(
         files,
-        ["a.rs", "b.rs", "lib.rs", "lib.rs", "lib.rs"].map(PathBuf::from)
+        ["a.rs", "b.rs", "lib.rs", "lib.rs", "lib.rs", "lib.rs"].map(PathBuf::from)
     );
 }
 

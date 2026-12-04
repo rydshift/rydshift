@@ -56,6 +56,10 @@ impl<'tcx> Crosser<'_, 'tcx> {
                 if let Some(handle) = self.handle(*borrowed, walked) {
                     return handle.map(|()| Given::Shown);
                 }
+                // An error trait object stays where it is, for the host to format.
+                if self.error_object(*borrowed) {
+                    return Ok(Given::ShownError);
+                }
                 // A slice of values the island keeps stays where it is.
                 if let TyKind::Slice(element) = borrowed.kind()
                     && let Some(handle) = self.handle(*element, walked)
@@ -98,6 +102,11 @@ impl<'tcx> Crosser<'_, 'tcx> {
                 };
                 match StdType::parse(&std_path(tcx, adt.did())) {
                     Some(StdType::Cow) => self.cow(ty, walked).map(|()| Given::Encoded),
+                    Some(StdType::IoError) => {
+                        self.payloads_crossing(walked);
+                        Ok(Given::Encoded)
+                    }
+                    Some(StdType::FromUtf8Error) => Ok(Given::Encoded),
                     Some(StdType::Option) => {
                         let value = next(self)?;
                         Ok(if value.is_encoded() {
@@ -157,9 +166,10 @@ impl<'tcx> Crosser<'_, 'tcx> {
 
     /// Checks that no value the island keeps, among what `def` gives back, is generic over a
     /// lifetime of a parameter lent as bytes, as `lends` lends them: such a value may borrow
-    /// what the export holds, which is gone once the call returns. A reference to a value the
-    /// island keeps, or to a slice of them, borrows nothing lent as bytes, which never holds
-    /// one.
+    /// what the export holds, which is gone once the call returns. So may a reference to an
+    /// error trait object, which stays in the island, and one to what holds an `io::Error`,
+    /// given back as a reference to the error's payload. A reference to a value the island keeps,
+    /// or to a slice of them, borrows nothing lent as bytes, which never holds one.
     pub(super) fn borrows_lent(&self, def: LocalDefId, lends: &[Lend]) -> Result<(), Refused> {
         let tcx = self.tcx();
         let declared = tcx
@@ -179,23 +189,72 @@ impl<'tcx> Crosser<'_, 'tcx> {
         output
             .walk()
             .filter_map(|part| part.as_type())
-            .filter(|part| {
-                let mut walked = Walked::default();
-                self.handle(*part, &mut walked)
-                    .is_some_and(|handle| handle.is_ok())
+            .filter_map(|part| {
+                let why = match part.kind() {
+                    TyKind::Ref(_, borrowed, _) if self.error_object(*borrowed) => Why::BorrowsLent,
+                    TyKind::Ref(_, borrowed, _) if self.holds_io_error(*borrowed) => Why::ShowsLent,
+                    _ if self
+                        .handle(part, &mut Walked::default())
+                        .is_some_and(|handle| handle.is_ok()) =>
+                    {
+                        Why::BorrowsLent
+                    }
+                    _ => return None,
+                };
+                Some((part, why))
             })
-            .find(|handle| {
-                handle
-                    .walk()
+            .find(|(kept, _)| {
+                kept.walk()
                     .filter_map(|part| part.as_region())
                     .any(|region| lent.contains(&region))
             })
-            .map_or(Ok(()), |handle| {
+            .map_or(Ok(()), |(kept, why)| {
                 Err(Refused::of(
-                    tcx.erase_and_anonymize_regions(handle),
-                    Some(Why::BorrowsLent),
+                    tcx.erase_and_anonymize_regions(kept),
+                    Some(why),
                 ))
             })
+    }
+
+    /// Whether `ty` holds an `io::Error` at any depth, in what it is generic over or in the
+    /// fields of a struct or an enum.
+    fn holds_io_error(&self, ty: Ty<'tcx>) -> bool {
+        self.holds_io_error_within(ty, &mut Vec::new())
+    }
+
+    fn holds_io_error_within(&self, ty: Ty<'tcx>, seen: &mut Vec<Ty<'tcx>>) -> bool {
+        if seen.contains(&ty) {
+            return false;
+        }
+        seen.push(ty);
+        let tcx = self.tcx();
+        ty.walk().filter_map(|part| part.as_type()).any(|part| {
+            if self.std_type(part) == Some(StdType::IoError) {
+                return true;
+            }
+            match part.kind() {
+                TyKind::Adt(adt, arguments) if self.std_type(part).is_none() => {
+                    adt.all_fields().any(|field| {
+                        self.holds_io_error_within(
+                            field.ty(tcx, arguments).skip_normalization(),
+                            seen,
+                        )
+                    })
+                }
+                _ => false,
+            }
+        })
+    }
+
+    /// Whether `ty` is `dyn Error`, with no trait but auto traits beside it.
+    fn error_object(&self, ty: Ty<'tcx>) -> bool {
+        let tcx = self.tcx();
+        let TyKind::Dynamic(predicates, _) = ty.kind() else {
+            return false;
+        };
+        predicates
+            .principal_def_id()
+            .is_some_and(|principal| std_trait_def(tcx, StdTrait::Error) == Some(principal))
     }
 
     /// Checks that `ty`, a `Cow` given back, is written as which it is and then what it borrows

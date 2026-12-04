@@ -264,3 +264,53 @@ describe("what an island is given in place of an operating system", () => {
 		expect(written.errors()).toContain("`std::process::exit(4)` on a thread the island spawned");
 	});
 });
+
+/** What the host gives an island's standard library under `name`, of the module `rydshift`. */
+function hostErrors(host: Host, name: string): Function {
+	const value = host.imports["rydshift"]?.[name];
+	if (typeof value !== "function") throw new Error(`the host provides no \`${name}\``);
+	return value;
+}
+
+describe("the errors of the operating system an island reads as its host's", () => {
+	it("gives the host's number of each of WASI's, and none for none", () => {
+		const target = hosted();
+		const code = hostErrors(target.host, "os_code");
+		// EBADF and EINVAL are 9 and 22 on every platform the runtime has a table for.
+		expect(code(BAD_DESCRIPTOR)).toBe(9);
+		expect(code(INVALID)).toBe(22);
+		expect(code(SUCCESS)).toBe(0);
+		expect(target.host.failure).toBeUndefined();
+	});
+
+	it("keeps for the island's caller a number of WASI's that names nothing", () => {
+		const target = hosted();
+		expect(hostErrors(target.host, "os_code")(200)).toBe(200);
+		expect(String(target.host.failure?.cause)).toContain("WASI's error 200");
+	});
+
+	it("gives where `ErrorKind` declares the kind of each of the host's", () => {
+		const kind = hostErrors(hosted().host, "os_kind");
+		// NotFound, then PermissionDenied, then Uncategorized for a number the host names nothing.
+		expect(kind(2)).toBe(0);
+		expect(kind(13)).toBe(1);
+		expect(kind(100000)).toBe(43);
+	});
+
+	it("writes as much of the text as fits, and gives its whole length", () => {
+		const target = hosted();
+		const text = hostErrors(target.host, "os_text");
+		const whole = new TextEncoder().encode("No such file or directory");
+		expect(text(2, 64n, 256n)).toBe(BigInt(whole.length));
+		expect([...new Uint8Array(target.memory.buffer, 64, whole.length)]).toStrictEqual([...whole]);
+		new Uint8Array(target.memory.buffer).fill(0, 512, 600);
+		expect(text(2, 512n, 5n)).toBe(BigInt(whole.length));
+		expect([...new Uint8Array(target.memory.buffer, 512, 6)]).toStrictEqual([...whole.subarray(0, 5), 0]);
+	});
+
+	it("is read from a thread the island spawned too", () => {
+		const target = spawnedThread();
+		expect(hostErrors(target.host, "os_code")(BAD_DESCRIPTOR)).toBe(9);
+		expect(target.host.failure).toBeUndefined();
+	});
+});

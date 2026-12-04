@@ -3,7 +3,8 @@
 use std::any::Any;
 use std::marker::PhantomData;
 
-use super::{Decode, Encode, Input, Malformed, TooLong, encode_length};
+use super::forget::{Copied, Forget};
+use super::{Decode, Give, Input, Malformed, TooLong, encode_length};
 
 /// Text held for a borrowed `str`, whose wire form has no owned capacity.
 pub struct LentString(String);
@@ -17,10 +18,23 @@ impl Decode for LentString {
     }
 }
 
-/// Elements held for a borrowed slice, whose wire form has no owned capacity or layout.
-pub struct LentVec<Element>(Vec<Element>);
+/// Elements held for a borrowed slice, whose wire form has no owned capacity or layout. What is
+/// left of them once the call is over is a copy of the program's, let go of without its
+/// destructors.
+pub struct LentVec<Element: Forget>(Vec<Element>);
 
-impl<Element: Decode> Decode for LentVec<Element> {
+/// Held inside another holder, it lets go of its elements as it drops.
+impl<Element: Forget> Forget for LentVec<Element> {
+    fn forget(self) {}
+}
+
+impl<Element: Forget> Drop for LentVec<Element> {
+    fn drop(&mut self) {
+        std::mem::take(&mut self.0).forget();
+    }
+}
+
+impl<Element: Decode + Forget> Decode for LentVec<Element> {
     fn decode(input: &mut Input<'_>) -> Result<Self, Malformed> {
         let length = input.length()?;
         let mut elements = Vec::with_capacity(length.min(input.bytes.len()));
@@ -31,10 +45,14 @@ impl<Element: Decode> Decode for LentVec<Element> {
     }
 }
 
-impl<Element: Encode> Encode for LentVec<Element> {
-    fn encode(&self, output: &mut Vec<u8>) -> Result<(), TooLong> {
-        encode_length(self.0.len(), output)?;
-        self.0.iter().try_for_each(|element| element.encode(output))
+/// A slice lent to change is written back as a slice is, each element moved.
+impl<Element: Give + Forget> Give for LentVec<Element> {
+    fn give(mut self, output: &mut Vec<u8>) -> Result<(), TooLong> {
+        let elements = std::mem::take(&mut self.0);
+        encode_length(elements.len(), output)?;
+        elements
+            .into_iter()
+            .try_for_each(|element| element.give(output))
     }
 }
 
@@ -48,11 +66,18 @@ pub trait Lent<'held>: Sized {
     fn lend(held: &'held Self::Held) -> Result<Self, Malformed>;
 }
 
-impl<'held, Value: Decode> Lent<'held> for &'held Value {
-    type Held = Value;
+/// What is read for a shared borrow is a copy of the program's value, which the program drops.
+impl<Value: Decode + Forget> Decode for Copied<Value> {
+    fn decode(input: &mut Input<'_>) -> Result<Self, Malformed> {
+        Value::decode(input).map(Copied::new)
+    }
+}
 
-    fn lend(held: &'held Value) -> Result<Self, Malformed> {
-        Ok(held)
+impl<'held, Value: Decode + Forget> Lent<'held> for &'held Value {
+    type Held = Copied<Value>;
+
+    fn lend(held: &'held Copied<Value>) -> Result<Self, Malformed> {
+        held.get().ok_or(Malformed::Lent)
     }
 }
 
@@ -64,7 +89,7 @@ impl<'held> Lent<'held> for &'held str {
     }
 }
 
-impl<'held, Element: Decode> Lent<'held> for &'held [Element] {
+impl<'held, Element: Decode + Forget> Lent<'held> for &'held [Element] {
     type Held = LentVec<Element>;
 
     fn lend(held: &'held LentVec<Element>) -> Result<Self, Malformed> {
@@ -87,8 +112,39 @@ impl<'held, Value: Lent<'held>> Lent<'held> for Option<Value> {
 /// (`LentRecord::held`).
 pub struct LentFields<Record> {
     variant: u32,
-    fields: Vec<Box<dyn Any>>,
+    fields: Vec<Box<dyn HeldField>>,
     record: PhantomData<fn() -> Record>,
+}
+
+/// What a field of a record lent for the call holds: a copy of the program's, let go of without
+/// its destructors once the call is over.
+trait HeldField: Any {
+    fn forget(self: Box<Self>);
+
+    fn held(&self) -> &dyn Any;
+}
+
+impl<Value: Forget + Any> HeldField for Value {
+    fn forget(self: Box<Self>) {
+        (*self).forget();
+    }
+
+    fn held(&self) -> &dyn Any {
+        self
+    }
+}
+
+/// Held inside another holder, it lets go of its fields as it drops.
+impl<Record> Forget for LentFields<Record> {
+    fn forget(self) {}
+}
+
+impl<Record> Drop for LentFields<Record> {
+    fn drop(&mut self) {
+        std::mem::take(&mut self.fields)
+            .into_iter()
+            .for_each(HeldField::forget);
+    }
 }
 
 /// A struct or an enum of the crate's whose values an export lends, at `'static`: reads what
@@ -141,7 +197,7 @@ impl<Record> LentFields<Record> {
 
     /// Reads the next field, of the type `_field` says, which is never called: it binds the
     /// field by a pattern of the record's type.
-    pub fn read<Value: Decode + 'static>(
+    pub fn read<Value: Decode + Forget + 'static>(
         mut self,
         input: &mut Input<'_>,
         _field: impl FnOnce(&Record) -> Held<Value>,
@@ -158,7 +214,7 @@ impl<Record> LentFields<Record> {
         let held = self
             .fields
             .get(index)
-            .and_then(|held| held.downcast_ref::<Field::Held>())
+            .and_then(|held| held.held().downcast_ref::<Field::Held>())
             .ok_or(Malformed::Lent)?;
         Field::lend(held)
     }
@@ -169,12 +225,12 @@ impl<Record> LentFields<Record> {
 /// for whoever lent it.
 pub trait LentMut<'held>: Sized {
     /// What the export holds.
-    type Held: Decode + Encode;
+    type Held: Decode + Give;
 
     fn lend(held: &'held mut Self::Held) -> Self;
 }
 
-impl<'held, Value: Decode + Encode> LentMut<'held> for &'held mut Value {
+impl<'held, Value: Decode + Give> LentMut<'held> for &'held mut Value {
     type Held = Value;
 
     fn lend(held: &'held mut Value) -> Self {
@@ -182,7 +238,7 @@ impl<'held, Value: Decode + Encode> LentMut<'held> for &'held mut Value {
     }
 }
 
-impl<'held, Element: Decode + Encode> LentMut<'held> for &'held mut [Element] {
+impl<'held, Element: Decode + Give + Forget> LentMut<'held> for &'held mut [Element] {
     type Held = LentVec<Element>;
 
     fn lend(held: &'held mut LentVec<Element>) -> Self {

@@ -485,6 +485,8 @@ pub(crate) enum Runtime {
     /// A slice of values that stay in an island, by where its elements are and how many.
     IslandElements,
     IslandKept,
+    /// What makes an error object whose value crosses to an island as itself.
+    IslandPayloads,
     IslandReader,
     IslandWriter,
     PanicHookInfo,

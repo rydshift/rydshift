@@ -115,6 +115,11 @@ pub enum IslandMember {
     DynObject,
     /// The codec of an `io::Error` in a message.
     IoError,
+    /// The codecs of an `io::Error`, of an error trait object given back by reference, and of
+    /// text that is not UTF-8, that cross to an island.
+    IslandIoError,
+    IslandErrorObject,
+    IslandFromUtf8Error,
     /// The codecs of the buffered readers and writers in a message.
     BufReader,
     BufWriter,
@@ -293,6 +298,9 @@ impl IslandMember {
             Self::RegisterObject => "registerObject",
             Self::DynObject => "dynObject",
             Self::IoError => "ioError",
+            Self::IslandIoError => "islandIoError",
+            Self::IslandErrorObject => "islandErrorObject",
+            Self::IslandFromUtf8Error => "islandFromUtf8Error",
             Self::BufReader => "bufReader",
             Self::BufWriter => "bufWriter",
             Self::LineWriter => "lineWriter",

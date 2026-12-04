@@ -106,29 +106,6 @@ pub fn never_returns() -> ! {
     //~^ ERROR rydshift: raw pointers need an island, and `never_returns` cannot be one: it returns a `!`
 }
 
-pub struct Guard;
-
-impl Drop for Guard {
-    fn drop(&mut self) {
-        println!("dropped");
-    }
-}
-
-pub fn takes_a_guard(guard: Guard) -> u32 {
-    drop(guard);
-    std::ptr::null::<u8>().is_null() as u32
-    //~^ ERROR rydshift: raw pointers need an island, and `takes_a_guard` cannot be one: its parameter `guard` is a `Guard`, which has a destructor
-}
-
-pub struct Guarded {
-    pub guards: Vec<Guard>,
-}
-
-pub fn takes_what_holds_guards(guarded: &Guarded) -> u32 {
-    guarded.guards.len() as u32 + std::ptr::null::<u8>().is_null() as u32
-    //~^ ERROR rydshift: raw pointers need an island, and `takes_what_holds_guards` cannot be one: its parameter `guarded` is a `&Guarded`, and a `Guard` has a destructor
-}
-
 pub struct Wrapper<T>(pub T);
 
 pub fn takes_a_wrapper(wrapper: Wrapper<u8>) -> u32 {
@@ -178,9 +155,19 @@ impl<'text> View<'text> {
     }
 }
 
-macro_rules! measured {
-    ($name:ident) => {
-        impl $name {
+// An impl a macro wrote is named by the path rustc gives its type, which here passes through a
+// module its own module cannot name.
+pub mod gauges {
+    mod inner {
+        pub struct Gauge;
+    }
+
+    pub use inner::Gauge;
+}
+
+macro_rules! gauged {
+    () => {
+        impl gauges::Gauge {
             pub fn from_a_macro() -> u32 {
                 std::ptr::null::<u8>().is_null() as u32
                 //~^ ERROR rydshift: raw pointers need an island, and `from_a_macro` cannot be one: its impl is written by a macro
@@ -189,7 +176,7 @@ macro_rules! measured {
     };
 }
 
-measured!(Meter);
+gauged!();
 
 // An impl written in the value of a constant is in no module the export could be written
 // into, and its method can still be called from anywhere.

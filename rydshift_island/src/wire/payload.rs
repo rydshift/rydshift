@@ -1,0 +1,110 @@
+//! The payload of an `io::Error` that crosses as its value: one of a struct or an enum of the
+//! crate's that the program and the island both hold, which each side knows by rustc's identity
+//! of its type. It moves with the error, as Rust's payload does, so the side that holds the error
+//! holds the payload as the very type the program made: `downcast` and `is` find it there. Lent
+//! for a call, the island holds a copy, which it lets go of without the program's destructors.
+//!
+//! The codec of the type's module writes how each is read, given back and let go of, and exports
+//! them by name, which the crate's table in `__rydshift_payloads` declares: a module's codec may
+//! name a type no path from the root reaches.
+
+use std::error::Error;
+
+use super::error::HostError;
+use super::{Decode, Encode, Input, Malformed, TooLong};
+
+/// A payload as an `io::Error` holds it.
+pub type Boxed = Box<dyn Error + Send + Sync>;
+
+/// How the island reads, gives back and lets go of a payload of one type of the crate's.
+pub struct Payload {
+    /// rustc's identity of the type in the program, as hexadecimal digits.
+    pub identity: &'static str,
+    /// Whether `payload` is of the type.
+    pub is: fn(&(dyn Error + 'static)) -> bool,
+    pub decode: fn(&mut Input<'_>) -> Result<Boxed, Malformed>,
+    /// Writes `payload`, moved, where it is of the type; hands it back where it is not.
+    pub give: fn(Boxed, &mut Vec<u8>) -> Result<Result<(), TooLong>, Boxed>,
+    /// Lets go of `payload`, a copy, without its destructors where it is of the type; hands it
+    /// back where it is not.
+    pub forget: fn(Boxed) -> Result<(), Boxed>,
+}
+
+#[cfg(target_family = "wasm")]
+#[link(wasm_import_module = "rydshift")]
+unsafe extern "C" {
+    #[link_name = "payload_known"]
+    fn host_payload_known(identity: *const u8, length: usize) -> u32;
+}
+
+#[cfg(not(target_family = "wasm"))]
+unsafe extern "C" {
+    #[link_name = "rydshift_payload_known"]
+    fn host_payload_known(identity: *const u8, length: usize) -> u32;
+}
+
+/// Whether the program can hold a payload of the type `identity` names as its value.
+fn known(identity: &str) -> bool {
+    // SAFETY: the host reads the identity's bytes for the call alone.
+    unsafe { host_payload_known(identity.as_ptr(), identity.len()) != 0 }
+}
+
+/// The payloads of the crate's types.
+fn payloads() -> &'static [Payload] {
+    crate::__rydshift_payloads::PAYLOADS
+}
+
+/// Reads what follows the kind of a payload the host wrote as its value: the handle the host
+/// holds it by, the identity of its type, and its value, which the island reads where it holds
+/// the type and otherwise holds the host's by its handle. The host lets go of the handle of one
+/// read as its value: given, it moved; lent, the island holds a copy and the payload stays the
+/// program's.
+pub(super) fn read(input: &mut Input<'_>, lending: bool) -> Result<Boxed, Malformed> {
+    let handle = u64::decode(input)?;
+    let identity = super::io::text(input)?;
+    let length = input.length()?;
+    let bytes = input.take(length)?;
+    let Some(payload) = payloads()
+        .iter()
+        .find(|payload| payload.identity == identity)
+    else {
+        return Ok(if lending {
+            Box::new(HostError::lent(handle))
+        } else {
+            Box::new(HostError::new(handle))
+        });
+    };
+    let mut value = Input::new(bytes);
+    let read = (payload.decode)(&mut value)?;
+    value.finish()?;
+    drop(HostError::lent(handle));
+    Ok(read)
+}
+
+/// Writes `payload` as its value, moved, where it is of a type of the crate's the program can
+/// hold as its value: the identity of its type, then its value. Hands it back where it is not.
+pub(super) fn give(payload: Boxed, output: &mut Vec<u8>) -> Result<Result<(), TooLong>, Boxed> {
+    let Some(found) = payloads()
+        .iter()
+        .find(|found| (found.is)(&*payload) && known(found.identity))
+    else {
+        return Err(payload);
+    };
+    if let Err(too_long) = found.identity.encode(output) {
+        return Ok(Err(too_long));
+    }
+    (found.give)(payload, output)
+}
+
+/// Lets go of `payload`, a copy of the program's lent for a call, without its destructors where
+/// it is of a type of the crate's; any other is the island's own handle or text, dropped.
+pub(super) fn forget(payload: Boxed) {
+    let mut left = payload;
+    for found in payloads() {
+        match (found.forget)(left) {
+            Ok(()) => return,
+            Err(other) => left = other,
+        }
+    }
+    drop(left);
+}

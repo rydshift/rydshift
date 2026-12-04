@@ -3,22 +3,26 @@
 
 use rydshift_ir::island::home::Scalar;
 
-/// The label of each support entry `IslandEntries` is made of, in the order the island's
-/// support declares them (`rydshift_ir`'s `shim.rs`).
-pub(crate) const ENTRY_LABELS: [&str; 13] = [
-    "outcome",
-    "message",
-    "messageLength",
-    "locationFile",
-    "locationFileLength",
-    "locationLine",
-    "locationColumn",
-    "input",
-    "output",
-    "outputLength",
-    "writeOut",
-    "flushOut",
-    "nameThread",
+/// The label of each support entry `IslandEntries` is made of, and the name the island's support
+/// exports it under (`rydshift_ir`'s `shim/entries.rs`). A native island's main thread is the
+/// process's, so `end_main_thread` is none of them.
+pub(crate) const ENTRY_LABELS: [(&str, &str); 16] = [
+    ("outcome", "outcome"),
+    ("message", "message"),
+    ("messageLength", "message_length"),
+    ("locationFile", "location_file"),
+    ("locationFileLength", "location_file_length"),
+    ("locationLine", "location_line"),
+    ("locationColumn", "location_column"),
+    ("input", "input"),
+    ("output", "output"),
+    ("outputLength", "output_length"),
+    ("writeOut", "write_out"),
+    ("flushOut", "flush_out"),
+    ("nameThread", "name_thread"),
+    ("errorFormat", "error_format"),
+    ("errorSource", "error_source"),
+    ("errorRelease", "error_release"),
 ];
 
 /// A member of `Island`, of an `IslandCodec`, or of an `IslandWriter` or `IslandReader`.
@@ -114,6 +118,12 @@ pub(crate) enum Codec {
     OsBytes,
     /// `Cow`, of the codecs of what it borrows and what it owns.
     Cow,
+    /// `io::Error`, of the island's entries, which reach a payload it keeps.
+    IoError,
+    /// `string::FromUtf8Error`, as its bytes.
+    FromUtf8Error,
+    /// A reference to an error trait object the island gives back, of its entries.
+    ErrorObject,
 }
 
 impl Codec {
@@ -139,6 +149,9 @@ impl Codec {
             Codec::BTreeSet => "btreeSet",
             Codec::OsBytes => "osBytes",
             Codec::Cow => "cow",
+            Codec::IoError => "ioError",
+            Codec::FromUtf8Error => "fromUtf8Error",
+            Codec::ErrorObject => "errorObject",
         }
     }
 }

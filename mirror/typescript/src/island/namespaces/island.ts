@@ -173,3 +173,4 @@ export { escapeByte } from "../../vec/ascii.ts";
 export { cloneShared } from "../../lang/closure.ts";
 export { addrParseError, ipAddr, ipv4Addr, ipv6Addr, socketAddr, socketAddrV4, socketAddrV6 } from "../net-messages.ts";
 export { foldCodec, HANDLED as handled, setTabledCodecs, tabledCodec } from "../handles.ts";
+export { islandErrorObject, islandFromUtf8Error, islandIoError } from "../errors.ts";

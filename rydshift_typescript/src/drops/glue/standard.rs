@@ -317,6 +317,7 @@ impl<'a> TsCodegen<'_, 'a> {
             }
             StdDrop::Nothing
             | StdDrop::Releases
+            | StdDrop::Erased
             | StdDrop::Boxed
             | StdDrop::Field
             | StdDrop::Iterator

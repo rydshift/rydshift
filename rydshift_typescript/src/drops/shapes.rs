@@ -10,6 +10,9 @@ pub(super) enum StdDrop {
     Nothing,
     /// It gives something back and holds nothing to drop: a borrow guard, a weak pointer.
     Releases,
+    /// An `io::Error`, which drops the error it was made of, where it was made of one: a trait
+    /// object, whose glue is its vtable's.
+    Erased,
     /// A shared pointer: its count goes down, and the last one drops the value inside.
     Shared,
     /// A box or a pin, which is the value it holds.
@@ -206,7 +209,6 @@ pub(super) fn std_drop(std_type: StdType) -> StdDrop {
         )
         // An empty stream, a variant, or what no value of exists.
         | StdType::ProcMacro(_)
-        | StdType::IoError
         | StdType::WriterPanicked
         | StdType::IoSlice
         | StdType::IoSliceMut
@@ -230,6 +232,7 @@ pub(super) fn std_drop(std_type: StdType) -> StdDrop {
         | StdType::Stderr
         | StdType::StderrLock => StdDrop::Nothing,
         StdType::PoisonError => StdDrop::Poisoned,
+        StdType::IoError => StdDrop::Erased,
         StdType::TryLockError => StdDrop::TryLocked,
         StdType::RangeInclusive
         | StdType::Range

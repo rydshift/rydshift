@@ -2,7 +2,15 @@
 //! function, over the support source it injects. The runtime that hosts an island is tested
 //! against this, built for the island target.
 
-#![feature(formatting_options)]
+#![feature(
+    formatting_options,
+    io_const_error,
+    io_error_more,
+    io_error_inprogress,
+    io_error_too_many_open_files,
+    io_error_input_output_error,
+    io_error_uncategorized
+)]
 
 /// The support source as a module of this crate, which is how a crate with islands has it.
 #[path = "../../../rydshift_island/src/support.rs"]
@@ -12,6 +20,11 @@ mod support;
 #[doc(hidden)]
 #[path = "../../../rydshift_island/src/wire/mod.rs"]
 pub mod wire;
+/// The table of the payloads of `io::Error` that cross as their values: none of this crate's.
+#[doc(hidden)]
+pub mod __rydshift_payloads {
+    pub static PAYLOADS: &[crate::wire::payload::Payload] = &[];
+}
 
 mod copied;
 mod entries;
@@ -303,9 +316,9 @@ pub extern "C" fn probe_push_checked() {
         let outcome = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
             let answer = push_checked(wire::lend::LentMut::lend(&mut held0), held1, lent2);
             let mut written = Vec::new();
-            wire::Encode::encode(&answer, &mut written).map(|()| written)
+            wire::Give::give(answer, &mut written).map(|()| written)
         }));
-        wire::Encode::encode(&held0, output)?;
+        wire::Give::give(held0, output)?;
         match outcome {
             Ok(written) => output.extend(written?),
             Err(panic) => std::panic::resume_unwind(panic),
@@ -323,7 +336,7 @@ pub extern "C" fn probe_reverse_lent() {
         input.finish()?;
         let lent: &mut [u16] = wire::lend::LentMut::lend(&mut held0);
         lent.reverse();
-        wire::Encode::encode(&held0, output)?;
+        wire::Give::give(held0, output)?;
         Result::<(), wire::Fault>::Ok(())
     });
 }

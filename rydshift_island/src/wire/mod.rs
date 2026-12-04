@@ -14,21 +14,32 @@
 //! A tuple is its fields in order. An `Option` is a byte, 0 for `None` and 1 for `Some`, and
 //! then the value; a `Result` is a byte, 0 for `Ok` and 1 for `Err`, and then the value.
 //! A value that stays in the island is the address the host holds it by (`handle`), and a
-//! formatter is lent as how it formats and given back as what it wrote (`format`).
+//! formatter is lent as how it formats and given back as what it wrote (`format`). An
+//! `io::Error` is which it is and what it holds (`io`), its payload an error the island keeps
+//! or one of the host's (`error`).
 //!
 //! The directory is injected as the module tree it is, so each child names its parent as
 //! `super` and nothing else.
 
 pub mod boxed;
 pub mod composed;
+pub mod error;
+pub mod forget;
 pub mod format;
+pub mod give;
 pub mod handle;
+pub mod io;
 pub mod lend;
+pub mod messages;
 pub mod ordered;
 #[cfg(any(unix, target_os = "wasi"))]
 pub mod paths;
+pub mod payload;
 
 use std::fmt;
+
+pub use forget::Forget;
+pub use give::Give;
 
 /// Why bytes are not the value they were read as. The host wrote them, so this is a fault
 /// between the two halves of the codec and never one of the program.
@@ -55,6 +66,13 @@ pub enum Malformed {
     /// A linked crate's codec, which reads a type only that crate can build, found a fault of
     /// a kind this codec has no case for.
     Unknown(u8),
+    /// Text names no `io::ErrorKind`.
+    Kind,
+    /// A kind and a message make no error the library makes.
+    Message,
+    /// An error the island kept was moved out of where the host holds it, which it was handed
+    /// again.
+    Moved,
 }
 
 impl Malformed {
@@ -74,6 +92,9 @@ impl Malformed {
             Malformed::Unordered => (8, 0),
             Malformed::Lent => (9, 0),
             Malformed::Unknown(kind) => (10, u64::from(*kind)),
+            Malformed::Kind => (11, 0),
+            Malformed::Moved => (12, 0),
+            Malformed::Message => (13, 0),
         }
     }
 
@@ -92,6 +113,9 @@ impl Malformed {
             8 => Malformed::Unordered,
             9 => Malformed::Lent,
             10 => u8::try_from(detail).map_or(unknown, Malformed::Unknown),
+            11 => Malformed::Kind,
+            12 => Malformed::Moved,
+            13 => Malformed::Message,
             _ => unknown,
         }
     }
@@ -119,6 +143,13 @@ impl fmt::Display for Malformed {
                     formatter,
                     "a linked crate's codec found a fault of kind {kind}"
                 )
+            }
+            Malformed::Kind => formatter.write_str("text names no kind of an I/O error"),
+            Malformed::Message => {
+                formatter.write_str("a kind and a message make no error the library makes")
+            }
+            Malformed::Moved => {
+                formatter.write_str("an error the island lent was handed over as one it owns")
             }
         }
     }
@@ -314,7 +345,11 @@ impl Decode for String {
         let text = std::str::from_utf8(bytes).map_err(|_| Malformed::Text)?;
         let capacity = usize::try_from(u64::decode(input)?).map_err(|_| Malformed::Capacity)?;
         valid_capacity::<u8>(length, capacity)?;
-        let mut owned = String::with_capacity(capacity);
+        // A capacity there is no room for is malformed, not a reason to abort.
+        let mut owned = String::new();
+        owned
+            .try_reserve_exact(capacity)
+            .map_err(|_| Malformed::Capacity)?;
         owned.push_str(text);
         Ok(owned)
     }
@@ -384,7 +419,10 @@ impl<Element: Decode> Decode for Vec<Element> {
             usize::try_from(raw_capacity).map_err(|_| Malformed::Capacity)?
         };
         valid_capacity::<Element>(length, capacity)?;
-        let mut exact = Vec::with_capacity(capacity);
+        let mut exact = Vec::new();
+        exact
+            .try_reserve_exact(capacity)
+            .map_err(|_| Malformed::Capacity)?;
         exact.extend(elements);
         Ok(exact)
     }

@@ -143,8 +143,6 @@ pub struct Uncrossed {
 /// What keeps a type of the crate from crossing as bytes.
 #[derive(Clone, PartialEq, Eq, Debug)]
 pub enum Why {
-    /// Dropping one is something the program can see, and a value that crosses is a copy.
-    Destructor,
     Generic,
     /// It is declared in a function, where nothing outside can name it.
     Local,
@@ -165,6 +163,9 @@ pub enum Why {
     /// A value of it stays in an island, and may borrow what the export holds for the call
     /// alone.
     BorrowsLent,
+    /// It is a reference to what holds an `io::Error`, given back as a reference to the error's
+    /// payload where it is, and may borrow what the export holds for the call alone.
+    ShowsLent,
     /// It is a linked crate's type whose fields the crate cannot all name, or cannot build a
     /// value of from them.
     Sealed,
@@ -176,7 +177,6 @@ pub enum Why {
 impl fmt::Display for Why {
     fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self {
-            Why::Destructor => formatter.write_str("has a destructor"),
             Why::Generic => formatter.write_str("is generic"),
             Why::Local => formatter.write_str("is declared in a function"),
             Why::Unplaced(reason) => write!(formatter, "has nowhere for its codec: {reason}"),
@@ -189,6 +189,9 @@ impl fmt::Display for Why {
             Why::Static => formatter.write_str("borrows for as long as the program runs"),
             Why::BorrowsLent => formatter.write_str(
                 "stays in the island, and may borrow a parameter the island holds for the call alone",
+            ),
+            Why::ShowsLent => formatter.write_str(
+                "is given back as a reference to its error's payload, and may borrow a parameter the island holds for the call alone",
             ),
             Why::Sealed => {
                 formatter.write_str("is a type of another crate that this crate cannot build")

@@ -1,6 +1,6 @@
 import { debugStruct, debugTuple, fieldDebugStruct, fieldDebugTuple, finishDebugStruct, finishDebugTuple } from "../fmt/builders.ts";
 import { writeStrFormatter } from "../fmt/fmt.ts";
-import type { Dyn, ErrorVtable } from "../lang/dyn.ts";
+import { type Dyn, drop, type ErrorVtable } from "../lang/dyn.ts";
 import type { Ordering } from "../cmp/cmp.ts";
 import { type Hasher, writeIsize } from "../hash/hash.ts";
 import type {
@@ -55,24 +55,31 @@ const descriptions: Readonly<Record<ErrorKind, string>> = {
 	InputOutputError: "input/output error", Uncategorized: "uncategorized error",
 };
 
-function isErrorKind(name: string): name is ErrorKind {
+export function isErrorKind(name: string): name is ErrorKind {
 	return Object.hasOwn(descriptions, name);
 }
 
 declare const Deno: { build: { os: string } } | undefined;
 declare const process: { platform: string } | undefined;
 
-/** The table of the platform the program runs on; without one, a browser's, the table of the
- * first platform written, as a code there comes only from `from_raw_os_error`. */
-function osTable(): OsErrorTable {
+/** The platform the program runs on, by the name its table of errors has; without one, a
+ * browser's, the first platform written, as a code there comes only from `from_raw_os_error`. */
+export function osPlatform(): string {
 	const platform = typeof Deno !== "undefined" ? Deno.build.os : typeof process !== "undefined" ? process.platform : undefined;
-	const table = (platform === undefined ? undefined : OS_ERRORS[platform]) ?? Object.values(OS_ERRORS)[0];
+	if (platform !== undefined && Object.hasOwn(OS_ERRORS, platform)) return platform;
+	const first = Object.keys(OS_ERRORS)[0];
+	if (first === undefined) throw new globalThis.Error("rydshift: no table of the operating system's errors; run `pixi run generate:errors`");
+	return first;
+}
+
+function osTable(): OsErrorTable {
+	const table = OS_ERRORS[osPlatform()];
 	if (table === undefined) throw new globalThis.Error("rydshift: no table of the operating system's errors; run `pixi run generate:errors`");
 	return table;
 }
 
 /** `decode_error_kind` of `code` and the text `strerror_r` gives it, by the platform's table. */
-function osError(code: number): readonly [ErrorKind, string] {
+export function osError(code: number): readonly [ErrorKind, string] {
 	const table = osTable();
 	const entry = table.codes[String(code)];
 	if (entry === undefined) return ["Uncategorized", table.unknown.replace("{code}", String(code))];
@@ -111,9 +118,14 @@ export function newError(kind: ErrorKind, error: Dyn<ErrorVtable>): IoError {
 }
 export function other(error: Dyn<ErrorVtable>): IoError { return newError("Other", error); }
 
+/** Drops `error`: the error it was made of, where it was made of one, by its vtable's glue. */
+export function dropError(error: IoError): undefined {
+	if (error.repr.tag === "Custom") drop(error.repr.error);
+}
+
 /** The vtable of the `StringError` that `From<&str> for Box<dyn Error>` makes: the text written
  * by its own `Debug` and `Display`, and no source. */
-const STRING_ERROR: ErrorVtable = {
+export const STRING_ERROR: ErrorVtable = {
 	source: () => null,
 	Error: { source: () => null },
 	Debug: { fmt: (value, formatter) => (typeof value === "string" ? DebugStr.fmt(value, formatter) : undefined) },
@@ -148,6 +160,11 @@ const DISCRIMINANTS: Readonly<Record<ErrorKind, number>> = {
 	Unsupported: 36, UnexpectedEof: 37, OutOfMemory: 38, InProgress: 39, TooManyOpenFiles: 40,
 	InputOutputError: 41, Other: 42, Uncategorized: 43,
 };
+
+/** Where `ErrorKind` declares `kind`. */
+export function discriminant(kind: ErrorKind): number {
+	return DISCRIMINANTS[kind];
+}
 
 /** `Clone`, and `Copy`: a kind is its name, which nothing changes. */
 export const ErrorKindClone: CloneRecord<ErrorKind> = { clone: (value) => value };

@@ -14,7 +14,7 @@ use super::super::runtime::island::IslandMember;
 use super::super::runtime::trait_records::TraitRecordMember;
 use super::super::runtime::types::RuntimeType;
 use super::carried::standard::carried;
-use super::carried::{Carried, Half, Lent, Message, Shared};
+use super::carried::{Carried, Half, Lent, Message, Shared, Value};
 use super::wire::{Crossing, untyped};
 
 impl<'a> TsCodegen<'_, 'a> {
@@ -52,6 +52,14 @@ impl<'a> TsCodegen<'_, 'a> {
             }
             (Carried::Value(value), Crossing::Message(proofs)) => {
                 self.value_wire(value, ty, arguments, proofs, span)
+            }
+            // A payload of the program's stays the program's, held by the island's host.
+            (Carried::Value(Value::IoError), Crossing::Island) => self.js.call(
+                self.island_member(IslandMember::IslandIoError),
+                [self.island_instance()],
+            ),
+            (Carried::Value(Value::FromUtf8Error), Crossing::Island) => {
+                self.island_member(IslandMember::IslandFromUtf8Error)
             }
             (Carried::Message(_) | Carried::Value(_), Crossing::Island)
             | (Carried::Uncrossed, _) => self.uncrossed(

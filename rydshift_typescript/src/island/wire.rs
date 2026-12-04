@@ -4,8 +4,9 @@
 
 use oxc_ast::ast::{Expression as JsExpression, Statement};
 use rydshift_ir::adt::Adt;
-use rydshift_ir::call::{ConstArgument, Proof};
+use rydshift_ir::call::{ConstArgument, Proof, TraitId};
 use rydshift_ir::island::home::Scalar;
+use rydshift_ir::std_item::StdTrait;
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
@@ -156,6 +157,16 @@ impl<'a> TsCodegen<'_, 'a> {
             // A value of no value, which no message holds.
             Type::Never if matches!(crossing, Crossing::Message(_)) => {
                 self.island_member(IslandMember::Never)
+            }
+            // An error the island gives back a reference to stays where it is.
+            Type::TraitObject(object)
+                if matches!(crossing, Crossing::Island)
+                    && object.trait_id == TraitId::Std(StdTrait::Error) =>
+            {
+                self.js.call(
+                    self.island_member(IslandMember::IslandErrorObject),
+                    [self.island_instance()],
+                )
             }
             // A trait object crosses as the key of the place it was made at, then its value.
             Type::TraitObject(_) if matches!(crossing, Crossing::Message(_)) => self.js.call_typed(

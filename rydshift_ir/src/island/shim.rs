@@ -10,7 +10,7 @@ use super::classification::crossing::{Access, Borrowed, Crossing, Given, Lend};
 use super::classification::homes::Place;
 use super::classification::homes::{Home, Safety};
 use super::classification::records::{Record, RecordCodec, RecordCrossing};
-use super::manifest::{Injection, SourceFile, export_name};
+use super::manifest::{Injection, SourceFile};
 use crate::island::home::{DirectParam, Scalar};
 
 /// The module the support source is written into, at the root of the crate.
@@ -27,6 +27,10 @@ const EXPORTS_MODULE: &str = "__rydshift_exports";
 const CODECS_MODULE: &str = "__rydshift_codecs";
 
 /// What the exports stand on, as a module of the crate.
+/// The features of the standard library every crate an island is compiled from turns on, for
+/// what is written into it.
+pub const ISLAND_FEATURES: [&str; 7] = source::FEATURES;
+
 pub fn support_module() -> String {
     format!(
         "mod {SUPPORT_MODULE} {{\n{}\n#[cfg(target_family = \"wasm\")]\nmod wide_atomics {{\n{}}}\n}}",
@@ -52,49 +56,6 @@ pub fn wire_files(root: &Path) -> Vec<SourceFile> {
             source: (*source).to_owned(),
         })
         .collect()
-}
-
-/// What the host reaches of the support: the name of each function, which is also the name
-/// of its export after the crate's key, its parameters and what it gives back.
-const ENTRIES: [(&str, &str, &str); 14] = [
-    ("outcome", "", "u32"),
-    ("message", "", "*const u8"),
-    ("message_length", "", "usize"),
-    ("location_file", "", "*const u8"),
-    ("location_file_length", "", "usize"),
-    ("location_line", "", "u32"),
-    ("location_column", "", "u32"),
-    ("input", "length: usize", "*mut u8"),
-    ("output", "", "*const u8"),
-    ("output_length", "", "usize"),
-    ("write_out", "", "()"),
-    ("flush_out", "", "()"),
-    ("name_thread", "", "()"),
-    ("end_main_thread", "", "()"),
-];
-
-/// The exports of the support of the crate that the island of a program knows as `key`.
-pub fn entry_exports(key: &str) -> Vec<String> {
-    ENTRIES
-        .iter()
-        .map(|(name, _, _)| export_name(key, name))
-        .collect()
-}
-
-/// The support as the host reaches it, under names that are the crate's own. A program's
-/// island holds the support of each of its crates that has island functions, and each is
-/// reached by its own names.
-pub fn entries_module(key: &str) -> String {
-    let mut source = format!("mod {ENTRIES_MODULE} {{ ");
-    for (name, params, output) in ENTRIES {
-        let arguments = params.split(':').next().unwrap_or_default();
-        source.push_str(&format!(
-            "#[unsafe(export_name = \"{export}\")] pub extern \"C\" fn {name}({params}) -> {output} {{ crate::{SUPPORT_MODULE}::{name}({arguments}) }} ",
-            export = export_name(key, name),
-        ));
-    }
-    source.push('}');
-    source
 }
 
 /// An island function as its export is written.
@@ -220,6 +181,9 @@ fn direct_export(
 fn give(given: &Given, value: &str, output: &str, depth: usize) -> String {
     let wire = format!("crate::{WIRE_MODULE}");
     let encode = |what: &str| format!("{wire}::Encode::encode(&{what}, {output})?; ");
+    // What the function gave back is moved into what is written: an error's payload stays in
+    // the island.
+    let given_value = |what: &str| format!("{wire}::Give::give({what}, {output})?; ");
     // A value of either side of an option or a result, after the byte that says which.
     let side = |path: &str, tag: u8, inner: Option<&Given>| {
         let part = format!("given{depth}");
@@ -234,7 +198,8 @@ fn give(given: &Given, value: &str, output: &str, depth: usize) -> String {
         }
     };
     match given {
-        Given::Encoded => encode(value),
+        Given::Encoded => given_value(value),
+        Given::ShownError => encode(&format!("{wire}::error::show({value})")),
         Given::Handle => encode(&format!("{wire}::handle::give({value})")),
         Given::Shown => encode(&format!("{wire}::handle::show({value})")),
         Given::ShownElements => encode(&format!("{wire}::handle::show_elements({value})")),
@@ -307,9 +272,15 @@ fn bytes_export(exported: &Exported<'_>, params: &[Lend], output: &Given) -> Str
             Lend::Formatter => ("", format!(": {wire}::format::Spec")),
             Lend::Owned | Lend::Lent => ("", String::new()),
         };
-        held.push_str(&format!(
-            "let {mutable}held{index}{ty} = {wire}::Decode::decode(&mut input)?; "
-        ));
+        // What is lent for the call alone is read as such: an error the island keeps stays
+        // where the host holds it.
+        let read = format!("{wire}::Decode::decode(&mut input)");
+        let read = if *lend == Lend::Lent {
+            format!("{wire}::io::lending(|| {read})")
+        } else {
+            read
+        };
+        held.push_str(&format!("let {mutable}held{index}{ty} = {read}?; "));
         // What is lent is lent before the call, which it may not be: a field held as another
         // type than its own is a fault of the codec.
         if *lend == Lend::Lent {
@@ -340,7 +311,7 @@ fn bytes_export(exported: &Exported<'_>, params: &[Lend], output: &Given) -> Str
         });
         match lend {
             Lend::Changed => {
-                changed.push_str(&format!("{wire}::Encode::encode(&held{index}, output)?; "));
+                changed.push_str(&format!("{wire}::Give::give(held{index}, output)?; "));
             }
             // What was written is text: the buffer it was written into is the island's own.
             Lend::Formatter => {
@@ -439,9 +410,13 @@ pub fn codecs_module(records: &[&Record]) -> String {
                 if gives {
                     source.push_str(&record_encoding(record, shape));
                     source.push(' ');
+                    source.push_str(&record_giving(record, shape));
+                    source.push(' ');
                 }
                 if lends {
                     source.push_str(&record_decoding(record, shape));
+                    source.push(' ');
+                    source.push_str(&record_forgetting(record, shape));
                 }
             }
             RecordCodec::Fields {
@@ -450,6 +425,8 @@ pub fn codecs_module(records: &[&Record]) -> String {
             } => {
                 if gives {
                     source.push_str(&record_encoding(record, shape));
+                    source.push(' ');
+                    source.push_str(&record_giving(record, shape));
                     source.push(' ');
                 }
                 if lends {
@@ -460,9 +437,13 @@ pub fn codecs_module(records: &[&Record]) -> String {
                 if gives {
                     source.push_str(&bridged_encoding(record));
                     source.push(' ');
+                    source.push_str(&bridged_giving(record));
+                    source.push(' ');
                 }
                 if lends {
                     source.push_str(&bridged_decoding(record));
+                    source.push(' ');
+                    source.push_str(&bridged_forgetting(record));
                 }
             }
         }
@@ -490,8 +471,15 @@ pub fn record_injections<'record>(
         .collect()
 }
 
+mod entries;
+mod payloads;
 mod records;
 #[cfg(test)]
 mod tests;
 
-use records::{bridged_decoding, bridged_encoding, lent_codec, record_decoding, record_encoding};
+pub use entries::{entries_module, entry_exports};
+pub use payloads::{payload_module, payloads_module};
+use records::{
+    bridged_decoding, bridged_encoding, bridged_forgetting, bridged_giving, lent_codec,
+    record_decoding, record_encoding, record_forgetting, record_giving,
+};

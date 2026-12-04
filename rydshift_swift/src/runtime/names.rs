@@ -452,6 +452,7 @@ impl Runtime {
             Runtime::IslandHandle => "IslandHandle",
             Runtime::IslandElements => "IslandElements",
             Runtime::IslandKept => "IslandKept",
+            Runtime::IslandPayloads => "IslandPayloads",
             Runtime::IslandReader => "IslandReader",
             Runtime::IslandWriter => "IslandWriter",
             Runtime::PanicHookInfo => "PanicHookInfo",

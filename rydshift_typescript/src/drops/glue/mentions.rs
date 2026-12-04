@@ -12,6 +12,7 @@ pub(super) fn glue_function_drops(ty: &Type) -> bool {
         Type::Std(std_type, _) => match std_drop(*std_type) {
             StdDrop::Releases
             | StdDrop::Splices
+            | StdDrop::Erased
             | StdDrop::Iterator
             | StdDrop::Boxed
             | StdDrop::Field => false,

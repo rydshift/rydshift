@@ -70,7 +70,7 @@ impl Found<'_, '_> {
     /// name by that code too. A method of a trait's impl is reached as well through the trait,
     /// by generic code, but only where something calls that code with a bound that requires
     /// the trait of the impl's type, or makes a trait object of the trait of a value of the
-    /// type: those reach it too. A destructor is reached wherever a value is dropped, and a
+    /// type, or where such a bound requires it in turn (`implied`): those reach it too. A destructor is reached wherever a value is dropped, and a
     /// binary's `main` by what runs the program.
     pub(super) fn reach(&self, def: LocalDefId, mut named: BTreeSet<Owner>) -> Reach {
         let tcx = self.resolver.tcx;

@@ -1,4 +1,4 @@
-import { call, type Island } from "./island.ts";
+import { call, collected, type Island } from "./island.ts";
 import { readU64, type Wire, writeU64 } from "./wire.ts";
 
 /**
@@ -51,7 +51,7 @@ interface Unreached {
  * destructor, so when the island frees it is nothing the program can see.
  */
 const unreached = new FinalizationRegistry<Unreached>(({ island, release, address }) => {
-	call(island, release, address);
+	collected(island, release, address);
 });
 
 /** The value of a `Copy` type at `address`, which the program holds until it no longer reaches it. */

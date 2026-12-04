@@ -172,13 +172,18 @@ pub fn guarded<T: Default>(body: impl FnOnce() -> T) -> T {
     CALLED.set(called);
     let (value, ended) = match result {
         Ok(value) => (value, Outcome::Returned),
-        Err(payload) => (
-            T::default(),
-            Outcome::Panicked(PanicReport {
-                message: message_of(payload.as_ref()),
-                location: PANIC_LOCATION.take(),
-            }),
-        ),
+        Err(payload) => {
+            // The location is taken before the message is written, which may format an error
+            // of the host's that calls into the island again, and that call keeps its own.
+            let location = PANIC_LOCATION.take();
+            (
+                T::default(),
+                Outcome::Panicked(PanicReport {
+                    message: message_of(payload.as_ref()),
+                    location,
+                }),
+            )
+        }
     };
     // A native island shares the program's standard output (`write_out`), whose line buffer
     // holds a line until it ends, as Rust's does; a WebAssembly island's host writes its own.

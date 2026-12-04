@@ -1,5 +1,5 @@
-//! What the runtime gives an island: the system interface, and what a threaded one starts threads
-//! and shares memory by.
+//! What the runtime gives an island: the system interface, the program's errors and the host's
+//! errors of the operating system, and what a threaded one starts threads and shares memory by.
 
 use crate::island::wasm::HostImport;
 
@@ -55,6 +55,52 @@ impl WasiFunction {
     }
 }
 
+/// The module an island reaches the program's errors and the host's errors of the operating
+/// system through.
+const ERROR_MODULE: &str = "rydshift";
+
+/// A function of the module `rydshift`: the island's support reaches an error of the program's
+/// through the first four, asks whether the program holds a payload of a type of its crate as its
+/// value through the fifth, and its standard library numbers, kinds and words an error of the
+/// operating system as the host does through the rest (`host-errors.ts`).
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub enum ErrorFunction {
+    ErrorFormat,
+    ErrorText,
+    ErrorSource,
+    ErrorRelease,
+    PayloadKnown,
+    OsCode,
+    OsKind,
+    OsText,
+}
+
+impl ErrorFunction {
+    pub const ALL: [Self; 8] = [
+        Self::ErrorFormat,
+        Self::ErrorText,
+        Self::ErrorSource,
+        Self::ErrorRelease,
+        Self::PayloadKnown,
+        Self::OsCode,
+        Self::OsKind,
+        Self::OsText,
+    ];
+
+    pub const fn as_str(self) -> &'static str {
+        match self {
+            Self::ErrorFormat => "error_format",
+            Self::ErrorText => "error_text",
+            Self::ErrorSource => "error_source",
+            Self::ErrorRelease => "error_release",
+            Self::PayloadKnown => "payload_known",
+            Self::OsCode => "os_code",
+            Self::OsKind => "os_kind",
+            Self::OsText => "os_text",
+        }
+    }
+}
+
 /// What the runtime gives an island compiled for threads, beside the system interface.
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub enum ThreadImport {
@@ -90,6 +136,10 @@ pub fn host_imports() -> Vec<HostImport> {
             module: WASI_MODULE.to_owned(),
             name: function.as_str().to_owned(),
         })
+        .chain(ErrorFunction::ALL.iter().map(|function| HostImport {
+            module: ERROR_MODULE.to_owned(),
+            name: function.as_str().to_owned(),
+        }))
         .chain(ThreadImport::ALL.iter().map(|import| HostImport {
             module: import.module().to_owned(),
             name: import.as_str().to_owned(),

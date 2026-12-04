@@ -8,6 +8,7 @@ use serde::{Deserialize, Serialize};
 
 use super::classification::records::Record;
 use crate::backend::IslandTarget;
+use crate::call::TypeIdentity;
 use crate::symbol::SymbolId;
 use crate::translation::Panics;
 
@@ -213,6 +214,8 @@ pub struct IslandBuild {
     pub files: Vec<SourceFile>,
     /// The structs and enums whose codecs are written into the crate.
     pub records: Vec<(SymbolId, Record)>,
+    /// Those of them that cross as the payload of an `io::Error`, by rustc's identity of each.
+    pub payloads: Vec<(SymbolId, TypeIdentity)>,
     /// What is written into linked crates.
     pub hosted: Vec<Hosted>,
     pub layouts: Vec<LayoutFact>,

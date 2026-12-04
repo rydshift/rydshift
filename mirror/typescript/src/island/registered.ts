@@ -5,7 +5,7 @@
 // Rust's pointer names the same one in the one process.
 
 import { COPY_KEY } from "../lang/dyn.ts";
-import type { Dyn } from "../lang/dyn.ts";
+import type { Dyn, ErrorVtable } from "../lang/dyn.ts";
 import { panic } from "../lang/panic.ts";
 import type { SortLayout } from "../slice/sort/layout.ts";
 import { LocalKey } from "../thread/local.ts";
@@ -189,7 +189,7 @@ export function localKey<T>(): Wire<LocalKey<T>> {
 
 
 /** What a trait object of a message is copied by: its value's codec, its vtable and its layout. */
-interface ObjectCopy {
+export interface ObjectCopy {
 	readonly wire: Wire<unknown>;
 	readonly vtable: () => object;
 	readonly layout: SortLayout | undefined;
@@ -198,12 +198,61 @@ interface ObjectCopy {
 /** Each object copy registered, by the key its vtables carry. */
 const objects = new Map<string, ObjectCopy>();
 
+/** Each object copy registered, by rustc's identity of the type of the value it is made of. */
+const identified = new Map<string, ObjectCopy[]>();
+
+/** What an error of a type is copied by, by its identity, found the first time: none where no object of it is an error. */
+const errorCopies = new Map<string, ErrorCopy | null>();
+
+/** What an error trait object of one type is copied by: its value's codec, its vtable and its layout. */
+export interface ErrorCopy {
+	readonly wire: Wire<unknown>;
+	readonly vtable: ErrorVtable;
+	readonly layout: SortLayout | undefined;
+}
+
 /**
  * Registers how a trait object made at one place is copied: `wire`, the codec of the value it is
  * made of, `vtable`, what makes its vtable, and `layout`, its value's.
  */
 export function registerObject(key: string, wire: Wire<unknown>, vtable: () => object, layout: SortLayout | undefined): undefined {
-	objects.set(key, { wire, vtable, layout });
+	const copy = { wire, vtable, layout };
+	objects.set(key, copy);
+	const identity = layout?.identity;
+	if (identity === undefined || identity === null) return;
+	const known = identified.get(identity);
+	if (known === undefined) identified.set(identity, [copy]);
+	else known.push(copy);
+	errorCopies.delete(identity);
+}
+
+/** Whether `vtable` is an error trait object's: an object of one type may be made of several traits. */
+function isErrorVtable(vtable: object): vtable is ErrorVtable {
+	return ["Error", "Debug", "Display"].every((record) => typeof Reflect.get(vtable, record) === "object");
+}
+
+/** What an error trait object made of a value of the type rustc identifies as `identity` is copied by, where the program made one. */
+export function errorCopy(identity: string): ErrorCopy | undefined {
+	const found = errorCopies.get(identity);
+	if (found !== undefined) return found ?? undefined;
+	let made: ErrorCopy | null = null;
+	for (const copy of identified.get(identity) ?? []) {
+		const vtable = copy.vtable();
+		if (isErrorVtable(vtable)) {
+			made = { wire: copy.wire, vtable, layout: copy.layout };
+			break;
+		}
+	}
+	errorCopies.set(identity, made);
+	return made ?? undefined;
+}
+
+/** The copy `object` is made by, and the identity of the type of its value, where one was registered. */
+export function objectCopy(object: Dyn<unknown>): { readonly identity: string; readonly copy: ObjectCopy } | undefined {
+	const key: unknown = Reflect.get(Object(object.vtable), COPY_KEY);
+	const copy = typeof key === "string" ? objects.get(key) : undefined;
+	const identity = copy?.layout?.identity;
+	return copy === undefined || identity === undefined || identity === null ? undefined : { identity, copy };
 }
 
 /** Whether `value`, a trait object made of a registered copy, is an object of the trait `D` names. */

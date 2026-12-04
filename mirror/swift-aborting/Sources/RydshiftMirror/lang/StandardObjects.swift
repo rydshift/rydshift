@@ -43,6 +43,10 @@ public struct DynError: DynamicLayout {
     let cause: () -> DynError?
     let glue: () -> Void
     let layout: RustLayout
+    /// Where an island keeps the error, which goes back to it as itself.
+    let kept: IslandErrorKept?
+    /// How the value it was made of crosses to an island that holds its type, as itself.
+    let payload: IslandPayload?
 
     public init(
         _ display: @escaping (Formatter) -> FmtResult,
@@ -55,6 +59,35 @@ public struct DynError: DynamicLayout {
         self.cause = cause
         self.glue = glue
         self.layout = layout
+        self.kept = nil
+        self.payload = nil
+    }
+
+    private init(_ error: DynError, payload: IslandPayload) {
+        display = error.display
+        debug = error.debug
+        cause = error.cause
+        glue = error.glue
+        layout = error.layout
+        kept = error.kept
+        self.payload = payload
+    }
+
+    /// The same error, whose value crosses to an island that holds its type as `payload` writes it.
+    func carrying(_ payload: IslandPayload) -> DynError {
+        DynError(self, payload: payload)
+    }
+
+    /// An error an island keeps at `kept`, of the size and alignment `layout` gives, which it
+    /// formats, finds the source of and, where the program owns it, drops.
+    init(kept: IslandErrorKept, owned: Swift.Bool, layout: RustLayout) {
+        display = { (formatter: Formatter) -> FmtResult in kept.format(debug: false, formatter) }
+        debug = { (formatter: Formatter) -> FmtResult in kept.format(debug: true, formatter) }
+        cause = { () -> DynError? in kept.source() }
+        glue = owned ? { () -> Void in kept.release() } : { () -> Void in }
+        self.layout = layout
+        self.kept = kept
+        self.payload = nil
     }
 
     /// The standard library's error of text, which the `From` of a `String` or a `&str` boxes as

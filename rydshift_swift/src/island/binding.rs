@@ -12,7 +12,7 @@ mod slices;
 use std::collections::BTreeSet;
 
 use rydshift_ir::island::home::{Convention, DirectParam, Island, Scalar};
-use rydshift_ir::island::shim::entry_exports;
+use rydshift_ir::island::manifest::export_name;
 use rydshift_ir::item::{Function, Lending};
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::{IntType, Type};
@@ -122,15 +122,10 @@ impl SwiftCodegen<'_> {
             label: Some("key".to_owned()),
             value: Expression::Literal(Literal::String(key.clone())),
         }];
-        arguments.extend(
-            ENTRY_LABELS
-                .iter()
-                .zip(entry_exports(&key))
-                .map(|(label, export)| Argument {
-                    label: Some((*label).to_owned()),
-                    value: Expression::Name(c_function(&export)),
-                }),
-        );
+        arguments.extend(ENTRY_LABELS.iter().map(|(label, name)| Argument {
+            label: Some((*label).to_owned()),
+            value: Expression::Name(c_function(&export_name(&key, name))),
+        }));
         Runtime::IslandEntries.value().call_with(arguments)
     }
 

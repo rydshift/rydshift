@@ -164,6 +164,9 @@ pub struct Crate {
     pub origin: Origin,
     /// Where the island its generated code calls into is.
     pub island: island::home::IslandHome,
+    /// The structs and enums of the crate an `io::Error` that crosses to its own island holds as
+    /// its payload that cross as their values, by rustc's identity of each type.
+    pub island_payloads: Vec<(symbol::SymbolId, call::TypeIdentity)>,
     pub kind: CrateKind,
     /// What its items are translated with, of what a scope narrower than the build decides.
     pub decisions: Decisions,

@@ -407,6 +407,17 @@ fn malformed_owned_capacities_are_refused() {
     bytes.extend(2u64.to_le_bytes());
     bytes.extend(2u64.to_le_bytes());
     assert_eq!(decoded::<Vec<u16>>(&bytes), Err(Malformed::Capacity));
+    // A capacity that fits the address space but that no allocator gives is refused, not
+    // a reason to abort.
+    let unallocatable = u64::try_from(isize::MAX.unsigned_abs() / 4).unwrap_or(u64::MAX);
+    let mut text = vec![0, 0, 0, 0];
+    text.extend(unallocatable.to_le_bytes());
+    assert_eq!(decoded::<String>(&text), Err(Malformed::Capacity));
+    let mut numbers = vec![0, 0, 0, 0];
+    numbers.extend(unallocatable.to_le_bytes());
+    numbers.extend(2u64.to_le_bytes());
+    numbers.extend(2u64.to_le_bytes());
+    assert_eq!(decoded::<Vec<u16>>(&numbers), Err(Malformed::Capacity));
 }
 
 #[test]
@@ -439,13 +450,16 @@ fn a_fault_crosses_from_another_crates_codec_as_its_parts() {
         Malformed::Unordered,
         Malformed::Lent,
         Malformed::Unknown(200),
+        Malformed::Kind,
+        Malformed::Moved,
+        Malformed::Message,
     ];
     for fault in faults {
         let (kind, detail) = fault.parts();
         assert_eq!(Malformed::from_parts(kind, detail), fault);
     }
     // A kind this codec has no case for, or a number its case cannot hold, is kept as unknown.
-    assert_eq!(Malformed::from_parts(11, 0), Malformed::Unknown(11));
+    assert_eq!(Malformed::from_parts(14, 0), Malformed::Unknown(14));
     assert_eq!(Malformed::from_parts(2, 256), Malformed::Unknown(2));
     assert_eq!(Malformed::from_parts(6, u64::MAX), Malformed::Unknown(6));
 }

@@ -83,7 +83,9 @@ impl<'a> TsCodegen<'_, 'a> {
             }
             Type::Std(std_type, arguments) => match std_drop(*std_type) {
                 StdDrop::Nothing => DropSupport::None,
-                StdDrop::Releases | StdDrop::Splices | StdDrop::Closes => DropSupport::Plain,
+                StdDrop::Releases | StdDrop::Splices | StdDrop::Closes | StdDrop::Erased => {
+                    DropSupport::Plain
+                }
                 // What an iterator or a future owns is listed after the type it yields.
                 StdDrop::Iterator => {
                     self.parts_support(Type::owned_by_iterator(*std_type, arguments), visiting)

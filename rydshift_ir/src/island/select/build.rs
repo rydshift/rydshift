@@ -10,8 +10,8 @@ use super::super::classification::records::{Record, RecordKey, Writer};
 use super::super::classification::{Candidate, Classification};
 use super::super::manifest::{Hosted, Injection, IslandBuild, Position, crate_key};
 use super::super::shim::{
-    Copied, Exported, Released, entries_module, exports_module, support_module, wire_files,
-    wire_module,
+    Copied, Exported, Released, entries_module, exports_module, payload_module, payloads_module,
+    support_module, wire_files, wire_module,
 };
 use super::Export;
 use crate::adt::Opaque;
@@ -121,8 +121,31 @@ pub(super) fn build<'selection>(
             source: exports_module(&written.functions, &written.released),
         })
         .collect();
+    // Each payload of an `io::Error` that crosses as its value is read, given back and let go of
+    // beside its type's codec, and the crate's table names each.
+    let mut payloads = Vec::new();
+    for (symbol, identity) in &classification.payloads {
+        if let Some((_, record)) = records.iter().find(|(written, _)| written == symbol) {
+            payloads.push((*symbol, *identity));
+            injections.push(Injection {
+                file: record.place.file.clone(),
+                position: record.place.position,
+                source: payload_module(record, *identity),
+            });
+        }
+    }
     let key = crate_key(session.unit, &session.crate_name);
-    for source in [support_module(), wire_module(), entries_module(&key)] {
+    for source in [
+        support_module(),
+        wire_module(),
+        payloads_module(
+            &payloads
+                .iter()
+                .map(|(_, identity)| *identity)
+                .collect::<Vec<_>>(),
+        ),
+        entries_module(&key),
+    ] {
         injections.push(Injection {
             file: root.to_path_buf(),
             position: Position::End,
@@ -157,6 +180,7 @@ pub(super) fn build<'selection>(
         files: wire_files(root),
         records,
         hosted,
+        payloads,
         layouts: classification.layouts.clone(),
         foreign: classification.foreign.clone(),
     }

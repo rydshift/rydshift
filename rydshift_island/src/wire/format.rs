@@ -2,7 +2,8 @@
 //! formats it with a formatter of the same options into text of its own, and the host writes
 //! that text where its formatter writes. A spec is its fill as a `char`, its alignment, its
 //! sign, whether it is alternate, whether it pads with zeros, its width and its precision as
-//! options of `u16`, and how it writes integers in `Debug`.
+//! options of `u16`, and how it writes integers in `Debug`. The island writes the options of a
+//! formatter of its own the same way, for the host to format an error of its own with.
 
 use std::fmt::{self, Alignment, DebugAsHex, Formatter, FormattingOptions, Sign};
 
@@ -45,7 +46,36 @@ impl Decode for Spec {
     }
 }
 
+/// The byte that names `option`, of those `options` lists, with 0 for none.
+fn naming<Named: Copy + PartialEq>(option: Option<Named>, options: &[Named]) -> u8 {
+    option
+        .and_then(|option| options.iter().position(|listed| *listed == option))
+        .and_then(|index| u8::try_from(index).ok())
+        .map_or(0, |index| index.saturating_add(1))
+}
+
+/// The options of a formatter of the island's, written for the host to format with, the same
+/// way the host writes its own: an error of the host's that the island formats.
+impl Encode for Spec {
+    fn encode(&self, output: &mut Vec<u8>) -> Result<(), TooLong> {
+        let options = self.0;
+        options.get_fill().encode(output)?;
+        naming(options.get_align(), &ALIGNMENTS).encode(output)?;
+        naming(options.get_sign(), &SIGNS).encode(output)?;
+        options.get_alternate().encode(output)?;
+        options.get_sign_aware_zero_pad().encode(output)?;
+        options.get_width().encode(output)?;
+        options.get_precision().encode(output)?;
+        naming(options.get_debug_as_hex(), &HEXES).encode(output)
+    }
+}
+
 impl Spec {
+    /// The options `formatter` formats by.
+    pub fn of(formatter: &Formatter<'_>) -> Spec {
+        Spec(formatter.options())
+    }
+
     /// A formatter of these options that writes into `written`.
     pub fn formatter<'written>(&self, written: &'written mut String) -> Formatter<'written> {
         self.0.create_formatter(written)

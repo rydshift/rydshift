@@ -15,7 +15,9 @@ use rydshift_ir::host::HostPlatform;
 use rydshift_ir::island::manifest::{
     Hosted, Injection, Manifest, Position, SourceFile, Unit, inject, manifest_file_name,
 };
-use rydshift_ir::island::shim::{record_injections, wire_files, wire_module};
+use rydshift_ir::island::shim::{
+    ISLAND_FEATURES, payloads_module, record_injections, wire_files, wire_module,
+};
 
 use super::super::BINARY_ENV;
 use super::super::tool::{PLATFORMS_ENV, declare_tool, for_target, platforms_of};
@@ -230,8 +232,13 @@ pub(in crate::driver) fn run(mut args: Vec<String>, manifests: &Path) -> ExitCod
     }
     // The bodies are read again after analysis, for what they ask of layouts.
     args.push("-Zno-steal-thir".to_string());
-    // A formatter lent to the island is made from the options the host hands over.
-    args.push("-Zcrate-attr=feature(formatting_options)".to_string());
+    // A formatter lent to the island is made from the options the host hands over, an
+    // `io::Error` made as the library makes one, and every kind of one is named.
+    args.extend(
+        ISLAND_FEATURES
+            .iter()
+            .map(|feature| format!("-Zcrate-attr=feature({feature})")),
+    );
     // The support's atomics of 128 bits are written by every crate of the island, weakly.
     args.push("-Zcrate-attr=feature(linkage)".to_string());
     // The island compiles the code the analysis read.
@@ -294,11 +301,13 @@ fn find_written(manifests: &Path, name: &str, args: &[String]) -> Result<Option<
     }
     let written: Hosted = read_json(&hosted)?;
     let mut injections = record_injections(written.records.iter().map(|(_, record)| record));
-    injections.push(Injection {
-        file: written.root.clone(),
-        position: Position::End,
-        source: wire_module(),
-    });
+    for source in [wire_module(), payloads_module(&[])] {
+        injections.push(Injection {
+            file: written.root.clone(),
+            position: Position::End,
+            source,
+        });
+    }
     let files = wire_files(&written.root);
     Ok(Some((None, written.root, injections, files)))
 }

@@ -1,6 +1,7 @@
 import { abort, exit, ProcessAbort, writeStderr } from "../io/io.ts";
 import { flushStdout, writeStdout } from "../io/streams.ts";
 import { CANNOT_BLOCK, block, canBlock } from "./blocking.ts";
+import { ERROR_MODULE, errorImports, HostErrors } from "./host-errors.ts";
 import { buffer, bytes, place } from "./memory.ts";
 
 /**
@@ -65,9 +66,10 @@ export class Host {
 	/** What the host itself threw while the island called it, kept for the island's caller. */
 	failure: { cause: unknown } | undefined = undefined;
 
-
 	constructor(
 		readonly imports: WebAssembly.Imports,
+		/** The errors of the program the island holds. */
+		readonly errors: HostErrors,
 	) {}
 }
 
@@ -133,6 +135,7 @@ export function wasiHost(memory: () => WebAssembly.Memory, threaded?: Threaded):
 	/** The memory up to `end`, which another thread may have grown. */
 	const view = (end: number): DataView => new DataView(buffer(memory(), end));
 
+	const errors = new HostErrors();
 	const host = new Host({
 		[MODULE]: {
 			fd_write(descriptor: number, vectorsAt: bigint, countGiven: bigint, writtenAt: bigint): number {
@@ -269,12 +272,16 @@ export function wasiHost(memory: () => WebAssembly.Memory, threaded?: Threaded):
 				exit(code);
 			},
 		},
+		[ERROR_MODULE]: errorImports(errors, memory, threaded?.spawned === true, (cause) => {
+			host.failure = { cause };
+			return undefined;
+		}),
 		...(threaded === undefined
 			? {}
 			: {
 				[MEMORY_MODULE]: { [MEMORY]: threaded.memory },
 				[THREADS_MODULE]: { [THREAD_SPAWN]: (argument: bigint): number => threaded.spawn(argument) },
 			}),
-	});
+	}, errors);
 	return host;
 }

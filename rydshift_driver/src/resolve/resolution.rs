@@ -170,6 +170,7 @@ pub fn resolve_crate<'tcx>(
             composed_identities: composed_identities.into_values().collect(),
             origin,
             island: IslandHome::None,
+            island_payloads: Vec::new(),
             kind,
             decisions,
             program,

@@ -153,6 +153,13 @@ final class ThreadState: @unchecked Sendable {
     var inHook = false
     /// The keys of the crates whose island support knows what this thread is called.
     var namedIslands: Set<String> = []
+    /// How deep the thread is in calls into an island, which a panic raised formatting an error
+    /// the island holds goes on from once it returns.
+    var callingIsland = 0
+    /// The first such panic of the call into the island the thread is in.
+    var hostPanic: Panic? = nil
+    /// The text of the last error of the program's the island had formatted on this thread.
+    var errorText: [UInt8] = []
 
     init(_ thread: RustThread) {
         self.thread = thread

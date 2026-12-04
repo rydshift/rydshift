@@ -40,6 +40,10 @@ environment: rydshift: the standard library passes `{part}` to the WASI import `
 environment: rydshift: the standard library vendors {} versions of the `wasip1` crate, where the island's bindings widen one
 environment: rydshift: the standard library's `wasip1` crate has no imports of `{MODULE}`
 environment: rydshift: the standard library's `wasip1` crate narrows a pointer the island's bindings do not widen
+environment: rydshift: the island's standard library holds {count} of the text it is changed at, where it changes one: {from}
+environment: rydshift: the island's standard library has no one function that starts {start}
+environment: rydshift: the island's standard library has no end to the function that starts {start}
+environment: rydshift: the standard library declares no `ErrorKind`
 environment: rydshift: wasi-libc declares an argument of WASI as `{declaration}`, which the island's bindings have no width for
 environment: rydshift: wasi-libc's `__wasilibc_real.c` declares no import of `{MODULE}`
 environment: rydshift: no plugin of the back end `{name}` is installed: install it with `cargo rydshift install <crate>`

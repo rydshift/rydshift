@@ -49,10 +49,70 @@ fn field_count(fields: &Fields) -> usize {
     }
 }
 
+/// How a record is written: by reference, moved into what is written, or let go of, a copy,
+/// without the program's destructors. Moved or let go of, the record's own `Drop` never runs:
+/// each field is moved out of it once, and the record is never used again.
+#[derive(Clone, Copy)]
+enum Writing {
+    Encode,
+    Give,
+    Forget,
+}
+
+impl Writing {
+    /// The statement that writes, or lets go of, the field bound as `field`.
+    fn field(self, field: &str) -> String {
+        match self {
+            Writing::Encode => format!("crate::{WIRE_MODULE}::Encode::encode({field}, output)?; "),
+            Writing::Give => format!(
+                "crate::{WIRE_MODULE}::Give::give(unsafe {{ ::core::ptr::read({field}) }}, output)?; "
+            ),
+            Writing::Forget => format!(
+                "crate::{WIRE_MODULE}::Forget::forget(unsafe {{ ::core::ptr::read({field}) }}); "
+            ),
+        }
+    }
+
+    /// What the value is matched as: itself by reference, or what it holds once it is never
+    /// dropped as a whole.
+    fn scrutinee(self) -> &'static str {
+        match self {
+            Writing::Encode => "self",
+            Writing::Give | Writing::Forget => "&*value",
+        }
+    }
+
+    /// What binds `value`, the record never dropped as a whole.
+    fn binding(self) -> &'static str {
+        match self {
+            Writing::Encode => "",
+            Writing::Give | Writing::Forget => "let value = ::core::mem::ManuallyDrop::new(self); ",
+        }
+    }
+
+    /// What ends each arm.
+    fn ending(self) -> &'static str {
+        match self {
+            Writing::Encode | Writing::Give => "::core::result::Result::Ok(())",
+            Writing::Forget => "",
+        }
+    }
+
+    /// What says which variant is written, before its fields.
+    fn variant(self, index: usize) -> String {
+        match self {
+            Writing::Encode | Writing::Give => {
+                format!("crate::{WIRE_MODULE}::encode_variant({index}, output)?; ")
+            }
+            Writing::Forget => String::new(),
+        }
+    }
+}
+
 /// The statements that write each of `fields`, bound by `pattern`, in order.
-fn writes(fields: &Fields) -> String {
+fn writes(fields: &Fields, writing: Writing) -> String {
     (0..field_count(fields))
-        .map(|index| format!("crate::{WIRE_MODULE}::Encode::encode(field{index}, output)?; "))
+        .map(|index| writing.field(&format!("field{index}")))
         .collect()
 }
 
@@ -62,34 +122,78 @@ fn writes(fields: &Fields) -> String {
 /// borrows.
 pub(super) fn record_encoding(record: &Record, shape: &RecordShape) -> String {
     let wire = format!("crate::{WIRE_MODULE}");
-    let ok = "::core::result::Result::Ok";
-    let encode = match shape {
+    let (encoding, encoded, required) = generics(record, &format!("{wire}::Encode"));
+    format!(
+        "impl{encoding} {wire}::Encode for {encoded}{required} {{ fn encode(&self, output: &mut ::std::vec::Vec<u8>) -> ::core::result::Result<(), {wire}::TooLong> {{ {} }} }}",
+        written(shape, Writing::Encode)
+    )
+}
+
+/// The island's half of the codec of a struct or an enum that gives one back by value, as
+/// `record_encoding` writes it, each field moved into what it writes: a field that holds an
+/// `io::Error` gives the error's payload, and the record's own `Drop` never runs, as a value
+/// moved runs none.
+pub(super) fn record_giving(record: &Record, shape: &RecordShape) -> String {
+    let wire = format!("crate::{WIRE_MODULE}");
+    let (giving, given, required) = generics(record, &format!("{wire}::Give"));
+    format!(
+        "impl{giving} {wire}::Give for {given}{required} {{ fn give(self, output: &mut ::std::vec::Vec<u8>) -> ::core::result::Result<(), {wire}::TooLong> {{ {} }} }}",
+        written(shape, Writing::Give)
+    )
+}
+
+/// How the island lets go of a copy of a struct or an enum the program lent it, which the
+/// program drops: each field let go of the same way, and no `Drop` of the record's run.
+pub(super) fn record_forgetting(record: &Record, shape: &RecordShape) -> String {
+    let wire = format!("crate::{WIRE_MODULE}");
+    let (forgetting, forgotten, required) = generics(record, &format!("{wire}::Forget"));
+    format!(
+        "impl{forgetting} {wire}::Forget for {forgotten}{required} {{ fn forget(self) {{ {} }} }}",
+        written(shape, Writing::Forget)
+    )
+}
+
+/// `statements` as a block.
+fn block(statements: &str) -> String {
+    match statements.trim_end() {
+        "" => "{}".to_owned(),
+        statements => format!("{{ {statements} }}"),
+    }
+}
+
+/// The body that writes a value of `shape`, bound as `self`, as `writing` says.
+fn written(shape: &RecordShape, writing: Writing) -> String {
+    let (binding, scrutinee, ending) = (writing.binding(), writing.scrutinee(), writing.ending());
+    match shape {
         RecordShape::Struct(fields) => format!(
-            "match self {{ {} => {{ {}{ok}(()) }} }}",
+            "{binding}match {scrutinee} {{ {} => {} }}",
             pattern("Self", fields),
-            writes(fields)
+            block(&format!("{}{ending}", writes(fields, writing)))
         ),
         // An enum of no variants has no value to write.
-        RecordShape::Enum(variants) if variants.is_empty() => "match *self {}".to_owned(),
+        RecordShape::Enum(variants) if variants.is_empty() => match writing {
+            Writing::Encode => "match *self {}".to_owned(),
+            Writing::Give | Writing::Forget => "match self {}".to_owned(),
+        },
         RecordShape::Enum(variants) => {
             let written: String = variants
                 .iter()
                 .enumerate()
                 .map(|(index, (variant, fields))| {
                     format!(
-                        "{} => {{ {wire}::encode_variant({index}, output)?; {}{ok}(()) }} ",
+                        "{} => {} ",
                         pattern(&format!("Self::{variant}"), fields),
-                        writes(fields)
+                        block(&format!(
+                            "{}{}{ending}",
+                            writing.variant(index),
+                            writes(fields, writing)
+                        ))
                     )
                 })
                 .collect();
-            format!("match self {{ {written}}}")
+            format!("{binding}match {scrutinee} {{ {written}}}")
         }
-    };
-    let (encoding, encoded, required) = generics(record, &format!("{wire}::Encode"));
-    format!(
-        "impl{encoding} {wire}::Encode for {encoded}{required} {{ fn encode(&self, output: &mut ::std::vec::Vec<u8>) -> ::core::result::Result<(), {wire}::TooLong> {{ {encode} }} }}"
-    )
+    }
 }
 
 /// The island's half of the codec of a struct or an enum that reads one, in the order
@@ -281,6 +385,28 @@ pub(super) fn bridged_encoding(record: &Record) -> String {
     let (encoding, encoded, required) = generics(record, &format!("{wire}::Encode"));
     format!(
         "impl{encoding} {wire}::Encode for {encoded}{required} {{ fn encode(&self, output: &mut ::std::vec::Vec<u8>) -> ::core::result::Result<(), {wire}::TooLong> {{ {host}::Encode::encode(self, output).map_err(|too_long| {wire}::TooLong(too_long.0)) }} }}"
+    )
+}
+
+/// The island's half of the codec of a linked type that only its crate can build, giving a
+/// value back as that crate's codec does.
+pub(super) fn bridged_giving(record: &Record) -> String {
+    let wire = format!("crate::{WIRE_MODULE}");
+    let host = host_wire(record);
+    let (giving, given, required) = generics(record, &format!("{wire}::Give"));
+    format!(
+        "impl{giving} {wire}::Give for {given}{required} {{ fn give(self, output: &mut ::std::vec::Vec<u8>) -> ::core::result::Result<(), {wire}::TooLong> {{ {host}::Give::give(self, output).map_err(|too_long| {wire}::TooLong(too_long.0)) }} }}"
+    )
+}
+
+/// How the island lets go of a copy of a linked type that only its crate can build, as that
+/// crate's codec does.
+pub(super) fn bridged_forgetting(record: &Record) -> String {
+    let wire = format!("crate::{WIRE_MODULE}");
+    let host = host_wire(record);
+    let (forgetting, forgotten, required) = generics(record, &format!("{wire}::Forget"));
+    format!(
+        "impl{forgetting} {wire}::Forget for {forgotten}{required} {{ fn forget(self) {{ {host}::Forget::forget(self) }} }}"
     )
 }
 

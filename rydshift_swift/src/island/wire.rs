@@ -8,10 +8,11 @@ mod records;
 
 use std::collections::BTreeSet;
 
+use rydshift_ir::call::TraitId;
 use rydshift_ir::island::home::Scalar;
 use rydshift_ir::item::{Code, Function, Item};
-use rydshift_ir::std_item::StdType;
 use rydshift_ir::std_item::path::PathType;
+use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::{SpanId, SymbolId};
 use rydshift_ir::types::{ArrayLength, IntType, Type};
 
@@ -90,6 +91,17 @@ impl SwiftCodegen<'_> {
             Type::Str => Some(codecs(Codec::Text)),
             Type::Std(StdType::String, _) => Some(codecs(Codec::String)),
             Type::Std(StdType::FmtError, _) => Some(codecs(Codec::FmtError)),
+            Type::Std(StdType::FromUtf8Error, _) => Some(codecs(Codec::FromUtf8Error)),
+            // A payload the island keeps, or the program's that it holds, is reached through the
+            // island's entries.
+            Type::Std(StdType::IoError, _) => {
+                self.import_island()?;
+                Some(codecs(Codec::IoError).call(vec![self.island_entries()]))
+            }
+            Type::TraitObject(object) if object.trait_id == TraitId::Std(StdTrait::Error) => {
+                self.import_island()?;
+                Some(codecs(Codec::ErrorObject).call(vec![self.island_entries()]))
+            }
             // A slice of values that stay in the island is lent where they are, however it is
             // borrowed.
             Type::Reference { pointee, .. } if self.kept_elements(pointee) => {
@@ -197,9 +209,13 @@ impl SwiftCodegen<'_> {
     }
 
     /// Whether values of `symbol`, a type of the crate's, cross to its island as bytes: the
-    /// signature of an island function of the crate names it, or a field of a type that does.
+    /// signature of an island function of the crate names it, or the payload of an `io::Error`
+    /// that crosses as its value does, or a field of a type that does.
     fn crosses(&self, symbol: SymbolId) -> bool {
         let mut found = BTreeSet::new();
+        for (payload, _) in &self.context.krate.island_payloads {
+            self.crossing_types(&Type::Adt(*payload, Vec::new(), Box::default()), &mut found);
+        }
         let mut signature = |function: &Function| {
             if let Code::Island(island) = &function.code {
                 for param in &island.params {

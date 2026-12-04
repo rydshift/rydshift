@@ -5,9 +5,17 @@ public enum Island {
     /// Calls an export whose values cross as themselves, and gives what it gave back.
     public static func call<Answer>(_ entries: IslandEntries, _ export: () -> Answer) throws(Panic) -> Answer {
         try entered(entries)
-        let answer = export()
+        let answer = calling(export)
         try ended(entries, try outcome(entries))
         return answer
+    }
+
+    /// Runs `export`, an export of the island, as a call into it.
+    static func calling<Answer>(_ export: () -> Answer) -> Answer {
+        let state = ThreadState.current
+        state.callingIsland += 1
+        defer { state.callingIsland -= 1 }
+        return export()
     }
 
     /// What the arguments of a call that crosses as bytes are written into.
@@ -37,7 +45,7 @@ public enum Island {
     ) throws(Panic) -> IslandReader {
         try entered(entries)
         try hand(entries, writer)
-        export()
+        calling(export)
         switch try outcome(entries) {
         case .returned:
             var reader = try answer(entries)
@@ -91,7 +99,14 @@ public enum Island {
         state.namedIslands.insert(key)
     }
 
+    /// How the last call into the island ended. A panic the program raised while the island had
+    /// it format an error goes on from here, as the island has returned.
     static func outcome(_ entries: IslandEntries) throws(Panic) -> IslandOutcome {
+        let state = ThreadState.current
+        if state.callingIsland == 0, let panic = state.hostPanic {
+            state.hostPanic = nil
+            throw panic
+        }
         let number = entries.outcome()
         guard let outcome = IslandOutcome(number) else {
             fatalError("rydshift: the island reported an outcome it has no name for: \(number)")
