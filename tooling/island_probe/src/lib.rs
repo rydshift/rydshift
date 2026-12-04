@@ -354,6 +354,26 @@ pub extern "C" fn probe_tally() {
     });
 }
 
+/// Makes a tally for each name it is handed, and gives them back in a vector of room for one more,
+/// each beside its place: the vector crosses as bytes, and each tally as the handle it is held by.
+#[unsafe(no_mangle)]
+pub extern "C" fn probe_tallies() {
+    support::answered(|input, output| -> Result<(), wire::Fault> {
+        let mut input = wire::Input::new(input);
+        let names: Vec<String> = wire::Decode::decode(&mut input)?;
+        input.finish()?;
+        let mut tallies = Vec::with_capacity(names.len().saturating_add(1));
+        for (place, name) in (0_u32..).zip(names) {
+            tallies.push((place, Tally { name, count: place }));
+        }
+        wire::give_vec(tallies, output, |(place, tally), output| {
+            wire::Encode::encode(&place, output)?;
+            wire::Encode::encode(&wire::handle::give(tally), output)
+        })?;
+        Ok(())
+    });
+}
+
 /// Counts one more on the tally whose handle it is handed, and gives the count.
 #[unsafe(no_mangle)]
 pub extern "C" fn probe_count() {

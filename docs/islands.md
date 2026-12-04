@@ -118,7 +118,9 @@ taken as a value, is refused there, and code of a module that reaches them where
 (`reject_linked_fields`). A
 handle crosses as `T`, `&T` or `&mut T`, borrowed for as long as the program likes, `'static`
 among it, since what it reaches is kept by the island until the program lets go of it,
-and comes back as `T`, `&T`, or inside an `Option` or a `Result`. A handle that comes back
+and comes back as `T`, `&T`, or inside an `Option`, a `Result`, a tuple, a `Vec`, a `Box` or an
+array, any of them inside another, each value the island keeps moved into a box of its own as the
+rest is written (`Given`, `give_vec`). A handle that comes back
 generic over a lifetime may borrow what the island keeps, and is refused where that lifetime is
 also one of a parameter lent as bytes, which the export holds for the call alone (`BorrowsLent`). A `&mut Formatter`
 crosses as its options (`wire/format.rs`, `Island.formatter`): the island formats with a

@@ -72,6 +72,8 @@ fn lends_rows(crossing: &Crossing) -> bool {
             Given::ShownElements => true,
             Given::Option(inner) => gives(inner),
             Given::Result(success, failure) => gives(success) || gives(failure),
+            Given::Tuple(fields) => fields.iter().any(gives),
+            Given::Vec(inner) | Given::Box(inner) | Given::Array(inner) => gives(inner),
             Given::Encoded | Given::Handle | Given::Shown => false,
         }
     }

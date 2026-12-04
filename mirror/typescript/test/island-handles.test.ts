@@ -10,11 +10,45 @@ import {
 	release,
 } from "../src/island/handle.ts";
 import { begin, send } from "../src/island/island.ts";
-import { finish, string, vec } from "../src/island/wire.ts";
+import { finish, of, ownedVec, string, vec, type Wire } from "../src/island/wire.ts";
 import { RustPanic } from "../src/lang/panic.ts";
 import { probe, thrown, written } from "./island-probe.ts";
 
+/** A place beside a tally the island keeps, as `probe_tallies` gives them back. */
+const placed: Wire<[number, Handle]> = of<[number, Handle]>({
+	encode(writer, [place, tally]) {
+		u32.encode(writer, place);
+		handle.encode(writer, tally);
+	},
+	decode: (reader) => [u32.decode(reader), handle.decode(reader)],
+});
+
 describe("a value that stays in an island", () => {
+	it("is given back in a vector beside what crosses as bytes, each held by its own handle", async () => {
+		const island = await probe();
+		const made = begin();
+		vec(string).encode(made, ["pears", "plums"]);
+		const answer = send(island, "probe_tallies", made);
+		const tallies = ownedVec(placed).decode(answer);
+		finish(answer);
+		expect(tallies.map(([place]) => place)).toEqual([0, 1]);
+		const names = tallies.map(([, tally]) => {
+			const asked = begin();
+			handle.encode(asked, tally);
+			const named = send(island, "probe_name", asked);
+			const name = string.decode(named);
+			expect(handle.decode(named).address).toBe(tally.address);
+			finish(named);
+			return name;
+		});
+		expect(names).toEqual(["pears", "plums"]);
+		expect(new Set(tallies.map(([, tally]) => tally.address)).size).toBe(2);
+		const { output } = written(() => {
+			for (const [, tally] of tallies) release(island, "probe_release_tally", tally);
+		});
+		expect(output).toBe("pears dropped at 0\n0 each\nplums dropped at 1\n1 each\n");
+	});
+
 	it("is held by its handle, lent by it, and changed where it is", async () => {
 		const island = await probe();
 		const made = begin();

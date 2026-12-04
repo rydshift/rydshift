@@ -274,19 +274,39 @@ impl<Element: Encode> Encode for [Element] {
 impl<Element: Encode> Encode for Vec<Element> {
     fn encode(&self, output: &mut Vec<u8>) -> Result<(), TooLong> {
         self.as_slice().encode(output)?;
-        let capacity = if std::mem::size_of::<Element>() == 0 {
-            u64::MAX
-        } else {
-            u64::try_from(self.capacity()).map_err(|_| TooLong(self.capacity()))?
-        };
-        capacity.encode(output)?;
-        u64::try_from(std::mem::size_of::<Element>())
-            .map_err(|_| TooLong(std::mem::size_of::<Element>()))?
-            .encode(output)?;
-        u64::try_from(std::mem::align_of::<Element>())
-            .map_err(|_| TooLong(std::mem::align_of::<Element>()))?
-            .encode(output)
+        encode_vector_layout::<Element>(self.capacity(), output)
     }
+}
+
+/// Writes `elements`, given back, as a vector's codec writes one, each element moved into
+/// what `give` writes of it: a value the island keeps among it is held from then on.
+pub fn give_vec<Element>(
+    elements: Vec<Element>,
+    output: &mut Vec<u8>,
+    mut give: impl FnMut(Element, &mut Vec<u8>) -> Result<(), TooLong>,
+) -> Result<(), TooLong> {
+    let capacity = elements.capacity();
+    encode_length(elements.len(), output)?;
+    for element in elements {
+        give(element, output)?;
+    }
+    encode_vector_layout::<Element>(capacity, output)
+}
+
+/// What follows a vector's elements: its capacity, and the size and alignment of an element.
+fn encode_vector_layout<Element>(capacity: usize, output: &mut Vec<u8>) -> Result<(), TooLong> {
+    let capacity = if std::mem::size_of::<Element>() == 0 {
+        u64::MAX
+    } else {
+        u64::try_from(capacity).map_err(|_| TooLong(capacity))?
+    };
+    capacity.encode(output)?;
+    u64::try_from(std::mem::size_of::<Element>())
+        .map_err(|_| TooLong(std::mem::size_of::<Element>()))?
+        .encode(output)?;
+    u64::try_from(std::mem::align_of::<Element>())
+        .map_err(|_| TooLong(std::mem::align_of::<Element>()))?
+        .encode(output)
 }
 
 impl<Element: Decode> Decode for Vec<Element> {

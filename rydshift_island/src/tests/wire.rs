@@ -198,6 +198,26 @@ fn a_tuple_is_its_fields_in_order_up_to_eight() {
 }
 
 #[test]
+fn a_vector_given_element_by_element_is_written_as_its_codec_writes_it() {
+    let mut elements = Vec::with_capacity(6);
+    elements.extend([(1_u16, 2_u8), (3, 4)]);
+    let expected = encoded(&elements);
+    let mut given = Vec::new();
+    let written = crate::wire::give_vec(elements, &mut given, |(left, right), output| {
+        left.encode(output)?;
+        right.encode(output)
+    });
+    assert_eq!(written, Ok(()));
+    assert_eq!(Ok(given), expected);
+    let mut empty = Vec::new();
+    assert_eq!(
+        crate::wire::give_vec(Vec::<()>::new(), &mut empty, |(), _| Ok(())),
+        Ok(())
+    );
+    assert_eq!(Ok(empty), encoded(&Vec::<()>::new()));
+}
+
+#[test]
 fn bytes_that_end_early_or_run_on_are_refused() {
     assert_eq!(decoded::<u32>(&[1, 2, 3]), Err(Malformed::Truncated));
     assert_eq!(decoded::<u8>(&[]), Err(Malformed::Truncated));

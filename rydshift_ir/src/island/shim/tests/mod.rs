@@ -338,6 +338,27 @@ fn either_side_of_a_result_is_given_as_it_crosses() {
 }
 
 #[test]
+fn kept_values_inside_tuples_vectors_boxes_and_arrays_are_each_given() {
+    let crossing = Crossing::Bytes {
+        params: Vec::new(),
+        output: Given::Tuple(vec![
+            Given::Vec(Box::new(Given::Tuple(vec![Given::Encoded, Given::Handle]))),
+            Given::Box(Box::new(Given::Handle)),
+            Given::Array(Box::new(Given::Handle)),
+        ]),
+    };
+    let written = export(
+        "__rydshift_island_9",
+        &crossing,
+        &home("super::made", Safety::Safe),
+    );
+    assert!(
+        written.contains("{ let (given0_0, given0_1, given0_2,) = answer; crate::__rydshift_wire::give_vec(given0_0, output, |given1, written1| { { let (given2_0, given2_1,) = given1; crate::__rydshift_wire::Encode::encode(&given2_0, written1)?; crate::__rydshift_wire::Encode::encode(&crate::__rydshift_wire::handle::give(given2_1), written1)?; } ::core::result::Result::Ok(()) })?; { let given1 = *given0_1; crate::__rydshift_wire::Encode::encode(&crate::__rydshift_wire::handle::give(given1), output)?; } for given1 in given0_2 { crate::__rydshift_wire::Encode::encode(&crate::__rydshift_wire::handle::give(given1), output)?; } } "),
+        "{written}"
+    );
+}
+
+#[test]
 fn a_value_the_host_lets_go_of_is_dropped_in_the_island() {
     assert_eq!(
         exports_module(

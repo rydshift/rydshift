@@ -244,6 +244,14 @@ pub enum Given {
     Option(Box<Given>),
     /// A result of what is given on each side.
     Result(Box<Given>, Box<Given>),
+    /// A tuple of what is given in each field, one of them at least no bytes alone.
+    Tuple(Vec<Given>),
+    /// A vector, each element given as this, then its capacity as its codec writes it.
+    Vec(Box<Given>),
+    /// A box of what is given.
+    Box(Box<Given>),
+    /// An array, each element given as this.
+    Array(Box<Given>),
 }
 
 impl Given {

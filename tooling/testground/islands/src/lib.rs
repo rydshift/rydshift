@@ -9,6 +9,7 @@ mod aside;
 
 pub mod crossed_borrowing_records;
 pub mod crossed_built;
+pub mod crossed_given_handles;
 pub mod crossed_linked;
 pub mod crossed_ordered;
 pub mod crossed_paths;

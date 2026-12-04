@@ -7,7 +7,7 @@ use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::types::StdAssociatedType;
 
 use super::records::holds_borrow;
-use super::{Crosser, LONGEST_TUPLE, Refused, Walked, os_text};
+use super::{Crosser, LONGEST_TUPLE, Refused, Walked, is_global_allocator, os_text};
 use crate::resolve::paths::std_path;
 use crate::resolve::selection::std_trait_def;
 
@@ -41,8 +41,8 @@ impl<'tcx> Crosser<'_, 'tcx> {
 
     /// How what a function gives back crosses: a value, which may borrow from what the
     /// function was lent at any depth, since it is written out before that is gone. A value
-    /// the island keeps, or a reference to one, is given by itself or as the value of an
-    /// option or a result.
+    /// the island keeps, or a reference to one, is given by itself or as a part of an option, a
+    /// result, a tuple, a vector, a box or an array, each moved into a box of its own.
     pub(super) fn given(&mut self, ty: Ty<'tcx>, walked: &mut Walked) -> Result<Given, Refused> {
         let tcx = self.tcx();
         if let Some(handle) = self.handle(ty, walked) {
@@ -68,12 +68,25 @@ impl<'tcx> Crosser<'_, 'tcx> {
                 }
                 .map(|()| Given::Encoded)
             }
-            TyKind::Tuple(fields) if fields.len() <= LONGEST_TUPLE => fields
-                .iter()
-                .try_for_each(|field| self.encoded(field, walked))
-                .map(|()| Given::Encoded),
-            TyKind::Array(element, _) if holds_borrow(tcx, ty, &mut Vec::new()) => {
-                self.encoded(*element, walked).map(|()| Given::Encoded)
+            TyKind::Tuple(fields) if fields.len() <= LONGEST_TUPLE => {
+                let fields = fields
+                    .iter()
+                    .map(|field| self.given(field, walked))
+                    .collect::<Result<Vec<_>, _>>()?;
+                Ok(if fields.iter().all(Given::is_encoded) {
+                    Given::Encoded
+                } else {
+                    Given::Tuple(fields)
+                })
+            }
+            TyKind::Array(element, length) => {
+                if length.try_to_target_usize(tcx).is_none() {
+                    return Err(Refused::of(ty, Some(Why::UnknownLength)));
+                }
+                Ok(match self.given(*element, walked)? {
+                    Given::Encoded => Given::Encoded,
+                    element => Given::Array(Box::new(element)),
+                })
             }
             TyKind::Adt(adt, arguments) => {
                 let mut arguments = arguments.types();
@@ -99,15 +112,20 @@ impl<'tcx> Crosser<'_, 'tcx> {
                             Given::Result(Box::new(value), Box::new(failure))
                         })
                     }
-                    Some(StdType::Vec | StdType::Box) if holds_borrow(tcx, ty, &mut Vec::new()) => {
-                        match next(self)? {
-                            Given::Encoded => Ok(Given::Encoded),
-                            Given::Handle
-                            | Given::Shown
-                            | Given::ShownElements
-                            | Given::Option(_)
-                            | Given::Result(..) => Err(Refused::of(ty, Some(Why::Held))),
+                    // What makes room for the elements must be the codec's own.
+                    Some(standard @ (StdType::Vec | StdType::Box)) => {
+                        let element = next(self)?;
+                        if arguments
+                            .next()
+                            .is_some_and(|allocator| !is_global_allocator(tcx, allocator))
+                        {
+                            return Err(Refused::of(ty, None));
                         }
+                        Ok(match (element, standard) {
+                            (Given::Encoded, _) => Given::Encoded,
+                            (element, StdType::Box) => Given::Box(Box::new(element)),
+                            (element, _) => Given::Vec(Box::new(element)),
+                        })
                     }
                     // A struct or an enum that borrows, at any depth, is written field by field,
                     // each as what it borrows. One that cannot be could be kept in the island.

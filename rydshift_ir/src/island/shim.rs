@@ -241,6 +241,44 @@ fn give(given: &Given, value: &str, output: &str, depth: usize) -> String {
             side("::core::result::Result::Ok", 0, Some(success)),
             side("::core::result::Result::Err", 1, Some(failure))
         ),
+        Given::Tuple(fields) => {
+            let names = (0..fields.len())
+                .map(|index| format!("given{depth}_{index}"))
+                .collect::<Vec<_>>();
+            let written = fields
+                .iter()
+                .zip(&names)
+                .map(|(field, name)| give(field, name, output, depth.saturating_add(1)))
+                .collect::<String>();
+            format!("{{ let ({},) = {value}; {written}}} ", names.join(", "))
+        }
+        Given::Vec(inner) => format!(
+            "{wire}::give_vec({value}, {output}, |given{depth}, written{depth}| {{ {}::core::result::Result::Ok(()) }})?; ",
+            give(
+                inner,
+                &format!("given{depth}"),
+                &format!("written{depth}"),
+                depth.saturating_add(1)
+            )
+        ),
+        Given::Box(inner) => format!(
+            "{{ let given{depth} = *{value}; {}}} ",
+            give(
+                inner,
+                &format!("given{depth}"),
+                output,
+                depth.saturating_add(1)
+            )
+        ),
+        Given::Array(inner) => format!(
+            "for given{depth} in {value} {{ {}}} ",
+            give(
+                inner,
+                &format!("given{depth}"),
+                output,
+                depth.saturating_add(1)
+            )
+        ),
     }
 }
 

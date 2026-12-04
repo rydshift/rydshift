@@ -10,6 +10,7 @@ pub mod island_dependency_handles;
 pub mod island_enums;
 pub mod island_floats;
 pub mod island_forced;
+pub mod island_given_handles;
 pub mod island_handles;
 pub mod island_helpers;
 pub mod island_impl_handles;

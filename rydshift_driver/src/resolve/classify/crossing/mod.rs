@@ -98,7 +98,7 @@ pub(super) fn is_generic(tcx: TyCtxt<'_>, def: LocalDefId) -> bool {
 /// The path of the allocator a box or a vector has when none is named.
 const GLOBAL_ALLOCATOR: &str = "alloc::alloc::Global";
 
-fn is_global_allocator(tcx: TyCtxt<'_>, ty: Ty<'_>) -> bool {
+pub(super) fn is_global_allocator(tcx: TyCtxt<'_>, ty: Ty<'_>) -> bool {
     matches!(ty.kind(), TyKind::Adt(adt, _) if std_path(tcx, adt.did()) == GLOBAL_ALLOCATOR)
 }
 
