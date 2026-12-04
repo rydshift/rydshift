@@ -284,6 +284,12 @@ impl<'r, 'tcx> Crosser<'r, 'tcx> {
                 }
                 self.value(*element, walked, ways)
             }
+            // Text that lives for the rest of the run is kept once for each text read.
+            TyKind::Ref(region, borrowed, mutability)
+                if !mutability.is_mut() && region.is_static() && borrowed.is_str() =>
+            {
+                Ok(())
+            }
             TyKind::Adt(adt, arguments) if adt.did().is_local() => {
                 self.record(ty, *adt, arguments, walked, ways)
             }

@@ -472,3 +472,22 @@ fn another_crates_codec_reads_on_from_what_is_left() -> Result<(), Malformed> {
     assert_eq!(input.rest(), &[9, 8]);
     Ok(())
 }
+
+#[test]
+fn text_that_lives_for_the_run_is_kept_once_for_each_text() {
+    let bytes = [&3_u32.to_le_bytes()[..], b"key"].concat();
+    let first: &'static str = decoded(&bytes).expect("the text decodes");
+    let again: &'static str = decoded(&bytes).expect("the text decodes again");
+    assert_eq!(first, "key");
+    assert!(
+        std::ptr::eq(first, again),
+        "a text read again borrows the one kept"
+    );
+    let other: &'static str =
+        decoded(&[&5_u32.to_le_bytes()[..], b"value"].concat()).expect("another text decodes");
+    assert_eq!(other, "value");
+    assert_eq!(
+        decoded::<&'static str>(&[&1_u32.to_le_bytes()[..], &[0xff]].concat()),
+        Err(Malformed::Text)
+    );
+}

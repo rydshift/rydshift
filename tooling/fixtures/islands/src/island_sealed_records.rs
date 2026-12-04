@@ -3,11 +3,12 @@
 //! crate that hands one to its island writes the codec into that crate, and its own reaches it
 //! there. Given, given back, lent and changed through a mutable borrow; one holds a type private
 //! to its crate, one is declared in a module between braces, one is re-exported, and one is of a
-//! crate with island functions of its own.
+//! crate with island functions of its own. Text that lives for the run crosses in one and in a
+//! struct of the crate's: read by the island, kept once for each text, and given back.
 
 use fixtures_islands_dependency::Receipt;
 use fixtures_islands_sealed_dependency::inner::Stamp;
-use fixtures_islands_sealed_dependency::{Level, Note, Sample};
+use fixtures_islands_sealed_dependency::{Level, Note, Sample, Unsupported};
 
 /// Reads through a raw pointer, which sets the function around it aside.
 macro_rules! set_aside {
@@ -71,6 +72,42 @@ fn settled(receipt: Receipt) -> (u32, u64) {
     (receipt.total, receipt.stamp())
 }
 
+fn unsupported_named(error: Unsupported) -> String {
+    set_aside!();
+    format!("{:?} {:?}", error.named(), error)
+}
+
+fn unsupported(name: Option<&'static str>) -> Unsupported {
+    set_aside!();
+    match name {
+        Some(name) => Unsupported::of_type(Some(name)),
+        None => Unsupported::message("no type"),
+    }
+}
+
+/// A tag that lives for the run, and how many carry it.
+#[derive(Debug, Clone, Copy, PartialEq)]
+struct Tagged {
+    tag: &'static str,
+    count: u32,
+}
+
+fn retagged(tagged: Tagged, tag: &'static str) -> Tagged {
+    set_aside!();
+    Tagged {
+        tag,
+        count: tagged.count + 1,
+    }
+}
+
+fn island_tag() -> Tagged {
+    set_aside!();
+    Tagged {
+        tag: "from the island",
+        count: 0,
+    }
+}
+
 fn receipt(total: u32) -> Receipt {
     set_aside!();
     Receipt::new(total)
@@ -94,4 +131,16 @@ pub fn main() {
     println!("{:?}", settled(Receipt::new(6)));
     let made = receipt(3);
     println!("{made:?} {}", made.stamp());
+    println!("{}", unsupported_named(Unsupported::of_type(Some("u128"))));
+    println!("{}", unsupported_named(Unsupported::of_type(Some("u128"))));
+    println!("{}", unsupported_named(Unsupported::of_type(None)));
+    println!("{}", unsupported_named(Unsupported::message("plain")));
+    let leaked: &'static str = String::from("leaked").leak();
+    println!("{}", unsupported_named(Unsupported::of_type(Some(leaked))));
+    println!("{:?} {:?}", unsupported(Some("map key")), unsupported(None));
+    println!("{:?}", unsupported(Some("map key")).named());
+    let tagged = retagged(Tagged { tag: "first", count: 1 }, "second");
+    println!("{tagged:?} {}", tagged.tag.len());
+    println!("{:?}", retagged(tagged, tagged.tag));
+    println!("{:?}", island_tag());
 }

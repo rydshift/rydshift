@@ -42,6 +42,39 @@ pub enum Level {
     High,
 }
 
+/// An error whose cause only this crate can name, which may hold text that lives for the run.
+#[derive(Debug, Clone, PartialEq)]
+pub struct Unsupported {
+    cause: Cause,
+}
+
+#[derive(Debug, Clone, PartialEq)]
+enum Cause {
+    Type(Option<&'static str>),
+    Message(String),
+}
+
+impl Unsupported {
+    pub fn of_type(name: Option<&'static str>) -> Unsupported {
+        Unsupported {
+            cause: Cause::Type(name),
+        }
+    }
+
+    pub fn message(text: &str) -> Unsupported {
+        Unsupported {
+            cause: Cause::Message(text.to_owned()),
+        }
+    }
+
+    pub fn named(&self) -> Option<&'static str> {
+        match self.cause {
+            Cause::Type(name) => name,
+            Cause::Message(_) => None,
+        }
+    }
+}
+
 /// A module written between braces, whose codecs are written before its closing brace.
 pub mod inner {
     /// A stamp whose author only this crate can name.

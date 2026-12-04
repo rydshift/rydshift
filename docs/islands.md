@@ -94,7 +94,9 @@ the other side from its keys in that order, so its keys must be ones the standar
 compares, with no code of the program a comparison could run (`Why::ComparedKey`); the island
 refuses keys that are out of order. A parameter may borrow: `&T`, `&str`, `&[T]`, `&OsStr`, `&Path`, and those under options
 and tuples; the export holds what is borrowed and lends it for the call, so a borrow for
-`'static` does not cross as bytes. So may a struct or an enum generic over lifetimes alone whose
+`'static` does not cross as bytes, save text: a `&'static str` read by the island, a field among
+any value's, is kept for the rest of the run once for each text it holds, and every later read of
+the same text borrows the one kept (`wire/interned.rs`). So may a struct or an enum generic over lifetimes alone whose
 fields are each of those or another such type, a linked crate's where this crate can build it:
 the host writes it field by field, and the export holds what each field borrows and builds the
 value over it (`RecordCrossing::Borrowing`, `LentFields`). Its codec names no field's type, so

@@ -121,6 +121,7 @@ fn the_build_exports_each_island_from_its_module_and_gives_the_root_what_they_st
             "format.rs",
             "give.rs",
             "handle.rs",
+            "interned.rs",
             "io.rs",
             "lend.rs",
             "messages.rs",

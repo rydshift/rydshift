@@ -227,7 +227,7 @@ fn the_support_and_the_codec_are_the_sources_the_exports_name() {
             .map(|file| file.source.as_str())
             .unwrap_or_default()
     };
-    assert_eq!(files.len(), 14);
+    assert_eq!(files.len(), 15);
     for (name, named) in [
         ("mod.rs", "pub trait Encode"),
         ("mod.rs", "pub mod give;"),
@@ -236,6 +236,8 @@ fn the_support_and_the_codec_are_the_sources_the_exports_name() {
         ("forget.rs", "pub trait Forget"),
         ("mod.rs", "pub mod payload;"),
         ("payload.rs", "pub struct Payload"),
+        ("mod.rs", "pub mod interned;"),
+        ("interned.rs", "impl Decode for &'static str"),
         ("mod.rs", "pub trait Decode"),
         ("mod.rs", "pub struct Input<"),
         ("mod.rs", "pub fn finish("),

@@ -28,6 +28,7 @@ pub mod forget;
 pub mod format;
 pub mod give;
 pub mod handle;
+pub mod interned;
 pub mod io;
 pub mod lend;
 pub mod messages;
