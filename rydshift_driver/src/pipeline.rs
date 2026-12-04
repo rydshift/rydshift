@@ -26,8 +26,7 @@ use rydshift_ir::island::path::Forced;
 use rydshift_ir::island::select::select;
 use rydshift_ir::layout::IdentityEntry;
 use rydshift_ir::link::{
-    Failure, ItemKey, ItemPath, Library, LibraryRef, PackageId, PortableNeed, PortableTemplate,
-    PortableType,
+    Failure, ItemKey, ItemPath, Library, LibraryRef, PortableNeed, PortableTemplate, PortableType,
 };
 use rydshift_ir::reach::{UnitIndex, item_uses, reach_from};
 use rydshift_ir::symbol::{CrateKey, Location, SpanId, SymbolId};
@@ -279,12 +278,8 @@ impl Resolved<'_> {
         self.spans.locations(self.tcx)
     }
 
-    /// The crate as the crates that link it read it, its spans at `locations`, of `package`.
-    pub fn library<'r>(
-        &'r self,
-        locations: &'r [Location],
-        package: Option<PackageId>,
-    ) -> LibraryRef<'r> {
+    /// The crate as the crates that link it read it, its spans at `locations`.
+    pub fn library<'r>(&'r self, locations: &'r [Location]) -> LibraryRef<'r> {
         LibraryRef {
             key: self.krate.key,
             name: &self.krate.name,
@@ -303,7 +298,6 @@ impl Resolved<'_> {
             keys: &self.keys,
             failures: &self.failures,
             island_only: &self.island_only,
-            package,
             island: self.island.as_ref(),
             layouts: &self.krate.layouts,
             needs: &self.needs,

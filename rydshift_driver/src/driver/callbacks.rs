@@ -12,7 +12,7 @@ use rydshift_ir::Origin;
 use rydshift_ir::capacity::StringCapacity;
 use rydshift_ir::island::manifest::{Manifest, Unit};
 use rydshift_ir::island::path::Forced;
-use rydshift_ir::link::{ItemPath, PackageId};
+use rydshift_ir::link::ItemPath;
 use rydshift_ir::symbol::CrateKey;
 use rydshift_ir::translation::Translation;
 
@@ -154,15 +154,10 @@ impl Callbacks {
         if let Some(links) = &self.links
             && tcx.entry_fn(()).is_none()
         {
-            // Cargo names the package a crate is of in every session it runs.
-            let package = std::env::var("CARGO_PKG_NAME")
-                .ok()
-                .zip(std::env::var("CARGO_PKG_VERSION").ok())
-                .map(|(name, version)| PackageId { name, version });
             write_library(
                 links,
                 local_crate_key(tcx),
-                &resolved.library(&resolved.locations(), package),
+                &resolved.library(&resolved.locations()),
             )
             .map_err(|message| format!("rydshift: {message}"))?;
         }

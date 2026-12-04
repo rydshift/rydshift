@@ -250,20 +250,6 @@ pub enum PortableConst {
     Unportable(String),
 }
 
-/// A package of cargo's, by its name and version.
-#[derive(Serialize, Deserialize, Clone, PartialEq, Eq, Debug)]
-pub struct PackageId {
-    pub name: String,
-    pub version: String,
-}
-
-impl PackageId {
-    /// The specification cargo names the package by.
-    pub fn spec(&self) -> String {
-        format!("{}@{}", self.name, self.version)
-    }
-}
-
 /// A crate as the crates that link it read it.
 #[derive(Deserialize, Debug)]
 pub struct Library {
@@ -295,8 +281,6 @@ pub struct Library {
     /// instantiates in its own island, none of which is in its modules.
     #[serde(default)]
     pub island_only: Vec<SymbolId>,
-    /// The package it is of.
-    pub package: Option<PackageId>,
     /// How its island is built, when it has island functions or hosts its dependencies'.
     pub island: Option<IslandBuild>,
     /// The layouts its items need and hand on.
@@ -390,7 +374,6 @@ pub struct LibraryRef<'ir> {
     pub keys: &'ir [(ItemKey, SymbolId)],
     pub failures: &'ir [Failure],
     pub island_only: &'ir [SymbolId],
-    pub package: Option<PackageId>,
     pub island: Option<&'ir IslandBuild>,
     pub layouts: &'ir Layouts,
     pub needs: &'ir [(SymbolId, Vec<PortableNeed>)],

@@ -20,6 +20,7 @@
 //! `super` and nothing else.
 
 pub mod boxed;
+pub mod composed;
 pub mod format;
 pub mod handle;
 pub mod lend;
@@ -51,6 +52,49 @@ pub enum Malformed {
     Unordered,
     /// What an export holds for a field it lends is not what the field's type holds.
     Lent,
+    /// A linked crate's codec, which reads a type only that crate can build, found a fault of
+    /// a kind this codec has no case for.
+    Unknown(u8),
+}
+
+impl Malformed {
+    /// The fault as the kind it is and a number it carries, which another crate's codec rebuilds
+    /// it from.
+    pub fn parts(&self) -> (u8, u64) {
+        let wide = |value: usize| u64::try_from(value).unwrap_or(u64::MAX);
+        match self {
+            Malformed::Truncated => (0, 0),
+            Malformed::Trailing(count) => (1, wide(*count)),
+            Malformed::Bool(byte) => (2, u64::from(*byte)),
+            Malformed::Char(scalar) => (3, u64::from(*scalar)),
+            Malformed::Text => (4, 0),
+            Malformed::Tag(byte) => (5, u64::from(*byte)),
+            Malformed::Variant(index) => (6, u64::from(*index)),
+            Malformed::Capacity => (7, 0),
+            Malformed::Unordered => (8, 0),
+            Malformed::Lent => (9, 0),
+            Malformed::Unknown(kind) => (10, u64::from(*kind)),
+        }
+    }
+
+    /// The fault another crate's codec gave as `parts`.
+    pub fn from_parts(kind: u8, detail: u64) -> Malformed {
+        let unknown = Malformed::Unknown(kind);
+        match kind {
+            0 => Malformed::Truncated,
+            1 => usize::try_from(detail).map_or(unknown, Malformed::Trailing),
+            2 => u8::try_from(detail).map_or(unknown, Malformed::Bool),
+            3 => u32::try_from(detail).map_or(unknown, Malformed::Char),
+            4 => Malformed::Text,
+            5 => u8::try_from(detail).map_or(unknown, Malformed::Tag),
+            6 => u32::try_from(detail).map_or(unknown, Malformed::Variant),
+            7 => Malformed::Capacity,
+            8 => Malformed::Unordered,
+            9 => Malformed::Lent,
+            10 => u8::try_from(detail).map_or(unknown, Malformed::Unknown),
+            _ => unknown,
+        }
+    }
 }
 
 impl fmt::Display for Malformed {
@@ -70,6 +114,12 @@ impl fmt::Display for Malformed {
                 formatter.write_str("an ordered collection's keys are not in order")
             }
             Malformed::Lent => formatter.write_str("a field is lent from what it does not hold"),
+            Malformed::Unknown(kind) => {
+                write!(
+                    formatter,
+                    "a linked crate's codec found a fault of kind {kind}"
+                )
+            }
         }
     }
 }
@@ -127,6 +177,11 @@ pub struct Input<'bytes> {
 impl<'bytes> Input<'bytes> {
     pub fn new(bytes: &'bytes [u8]) -> Self {
         Input { bytes }
+    }
+
+    /// What is left to read, which a linked crate's codec reads on from.
+    pub fn rest(&self) -> &'bytes [u8] {
+        self.bytes
     }
 
     fn take(&mut self, length: usize) -> Result<&'bytes [u8], Malformed> {
@@ -365,113 +420,6 @@ impl<Element: Decode, const LENGTH: usize> Decode for [Element; LENGTH] {
         // As many elements were read as the array has.
         elements.try_into().map_err(|_| Malformed::Truncated)
     }
-}
-
-impl<Value: Encode> Encode for Option<Value> {
-    fn encode(&self, output: &mut Vec<u8>) -> Result<(), TooLong> {
-        match self {
-            None => 0_u8.encode(output),
-            Some(value) => {
-                1_u8.encode(output)?;
-                value.encode(output)
-            }
-        }
-    }
-}
-
-impl<Value: Decode> Decode for Option<Value> {
-    fn decode(input: &mut Input<'_>) -> Result<Self, Malformed> {
-        match u8::decode(input)? {
-            0 => Ok(None),
-            1 => Value::decode(input).map(Some),
-            byte => Err(Malformed::Tag(byte)),
-        }
-    }
-}
-
-impl<Value: Encode, Failure: Encode> Encode for Result<Value, Failure> {
-    fn encode(&self, output: &mut Vec<u8>) -> Result<(), TooLong> {
-        match self {
-            Ok(value) => {
-                0_u8.encode(output)?;
-                value.encode(output)
-            }
-            Err(failure) => {
-                1_u8.encode(output)?;
-                failure.encode(output)
-            }
-        }
-    }
-}
-
-impl<Value: Decode, Failure: Decode> Decode for Result<Value, Failure> {
-    fn decode(input: &mut Input<'_>) -> Result<Self, Malformed> {
-        match u8::decode(input)? {
-            0 => Value::decode(input).map(Ok),
-            1 => Failure::decode(input).map(Err),
-            byte => Err(Malformed::Tag(byte)),
-        }
-    }
-}
-
-impl<Value: Encode + ?Sized> Encode for &Value {
-    fn encode(&self, output: &mut Vec<u8>) -> Result<(), TooLong> {
-        (**self).encode(output)
-    }
-}
-
-impl<Value: Encode + ?Sized> Encode for &mut Value {
-    fn encode(&self, output: &mut Vec<u8>) -> Result<(), TooLong> {
-        (**self).encode(output)
-    }
-}
-
-/// A `Cow` is which it is, borrowed or owned, then what it borrows or owns. It is given back
-/// and never read: the island has nothing to borrow for one it would read.
-impl<Borrowed: Encode + ToOwned + ?Sized> Encode for std::borrow::Cow<'_, Borrowed>
-where
-    Borrowed::Owned: Encode,
-{
-    fn encode(&self, output: &mut Vec<u8>) -> Result<(), TooLong> {
-        match self {
-            std::borrow::Cow::Borrowed(borrowed) => {
-                encode_variant(0, output)?;
-                borrowed.encode(output)
-            }
-            std::borrow::Cow::Owned(owned) => {
-                encode_variant(1, output)?;
-                owned.encode(output)
-            }
-        }
-    }
-}
-
-macro_rules! tuples {
-    ($(($($field:ident $index:tt),+))*) => {$(
-        impl<$($field: Encode),+> Encode for ($($field,)+) {
-            fn encode(&self, output: &mut Vec<u8>) -> Result<(), TooLong> {
-                $(self.$index.encode(output)?;)+
-                Ok(())
-            }
-        }
-
-        impl<$($field: Decode),+> Decode for ($($field,)+) {
-            fn decode(input: &mut Input<'_>) -> Result<Self, Malformed> {
-                Ok(($($field::decode(input)?,)+))
-            }
-        }
-    )*};
-}
-
-tuples! {
-    (First 0)
-    (First 0, Second 1)
-    (First 0, Second 1, Third 2)
-    (First 0, Second 1, Third 2, Fourth 3)
-    (First 0, Second 1, Third 2, Fourth 3, Fifth 4)
-    (First 0, Second 1, Third 2, Fourth 3, Fifth 4, Sixth 5)
-    (First 0, Second 1, Third 2, Fourth 3, Fifth 4, Sixth 5, Seventh 6)
-    (First 0, Second 1, Third 2, Fourth 3, Fifth 4, Sixth 5, Seventh 6, Eighth 7)
 }
 
 /// The number of an enum's variant, which goes before the variant's fields.

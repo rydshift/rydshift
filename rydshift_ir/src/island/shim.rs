@@ -1,14 +1,16 @@
 //! The Rust an island is compiled with that the crate does not have: an export for each
 //! island function, the codec of each struct and enum that crosses, and what those stand on.
 
+use std::collections::BTreeMap;
 use std::path::Path;
 
 use rydshift_island::source;
 
 use super::classification::crossing::{Access, Borrowed, Crossing, Given, Lend};
+use super::classification::homes::Place;
 use super::classification::homes::{Home, Safety};
-use super::classification::records::{Record, RecordCrossing};
-use super::manifest::{SourceFile, export_name};
+use super::classification::records::{Record, RecordCodec, RecordCrossing};
+use super::manifest::{Injection, SourceFile, export_name};
 use crate::island::home::{DirectParam, Scalar};
 
 /// The module the support source is written into, at the root of the crate.
@@ -20,6 +22,9 @@ const ENTRIES_MODULE: &str = "__rydshift_entries";
 /// The module of what is written into a module. It is a child of the module whose items it
 /// names, so it can name them whatever their visibility.
 const EXPORTS_MODULE: &str = "__rydshift_exports";
+/// The module of the codecs written into a module, a child of it as the exports are, which
+/// names the module's types as `super::`.
+const CODECS_MODULE: &str = "__rydshift_codecs";
 
 /// What the exports stand on, as a module of the crate.
 pub fn support_module() -> String {
@@ -32,7 +37,9 @@ pub fn support_module() -> String {
 
 /// The island's half of the byte codec, as a module of the crate whose files are not on disk.
 pub fn wire_module() -> String {
-    format!("mod {WIRE_MODULE};")
+    // Public, since a crate whose codec writes a linked crate's type that only that crate can
+    // build writes it through that crate's codec.
+    format!("#[doc(hidden)] pub mod {WIRE_MODULE};")
 }
 
 /// The files of the codec's module, where the module tree of a crate whose root module is the
@@ -394,15 +401,11 @@ fn release_export(released: &Released<'_>) -> String {
     )
 }
 
-/// What is written into one module: the exports of its island functions, the codecs of its
-/// structs and enums that cross, and the exports that drop values of its types that stay in
-/// the island. It is one line, so that it can be written before the module's closing brace
-/// without moving anything to another line.
-pub fn exports_module(
-    functions: &[Exported<'_>],
-    records: &[&Record],
-    released: &[Released<'_>],
-) -> String {
+/// What is written into one module for its island functions and its types that stay in the
+/// island: the exports of those functions, and the exports that drop values of those types. It
+/// is one line, so that it can be written before the module's closing brace without moving
+/// anything to another line.
+pub fn exports_module(functions: &[Exported<'_>], released: &[Released<'_>]) -> String {
     // An impl names its type and its trait as its module does, and so does the export of a
     // method of it: everything the module can name is named here the same way.
     let mut source = format!("mod {EXPORTS_MODULE} {{ use super::*; ");
@@ -413,29 +416,6 @@ pub fn exports_module(
         });
         source.push(' ');
     }
-    for record in records {
-        match record.crossing {
-            RecordCrossing::Bytes { ways } => {
-                if ways.gives() {
-                    source.push_str(&record_encoding(record));
-                    source.push(' ');
-                }
-                if ways.lends() {
-                    source.push_str(&record_decoding(record));
-                }
-            }
-            RecordCrossing::Borrowing { lifetimes, ways } => {
-                if ways.gives() {
-                    source.push_str(&record_encoding(record));
-                    source.push(' ');
-                }
-                if ways.lends() {
-                    source.push_str(&lent_codec(record, lifetimes));
-                }
-            }
-        }
-        source.push(' ');
-    }
     for type_released in released {
         source.push_str(&release_export(type_released));
         source.push(' ');
@@ -444,8 +424,74 @@ pub fn exports_module(
     source
 }
 
+/// The codecs of the structs and enums written into one module, in one line as the exports
+/// are: each half its type crosses by.
+pub fn codecs_module(records: &[&Record]) -> String {
+    let mut source = format!("mod {CODECS_MODULE} {{ ");
+    for record in records {
+        let gives = record.crossing().ways().gives();
+        let lends = record.crossing().ways().lends();
+        match &record.codec {
+            RecordCodec::Fields {
+                shape,
+                crossing: RecordCrossing::Bytes { .. },
+            } => {
+                if gives {
+                    source.push_str(&record_encoding(record, shape));
+                    source.push(' ');
+                }
+                if lends {
+                    source.push_str(&record_decoding(record, shape));
+                }
+            }
+            RecordCodec::Fields {
+                shape,
+                crossing: RecordCrossing::Borrowing { lifetimes, .. },
+            } => {
+                if gives {
+                    source.push_str(&record_encoding(record, shape));
+                    source.push(' ');
+                }
+                if lends {
+                    source.push_str(&lent_codec(record, shape, *lifetimes));
+                }
+            }
+            RecordCodec::Bridged { .. } => {
+                if gives {
+                    source.push_str(&bridged_encoding(record));
+                    source.push(' ');
+                }
+                if lends {
+                    source.push_str(&bridged_decoding(record));
+                }
+            }
+        }
+        source.push(' ');
+    }
+    source.push('}');
+    source
+}
+
+/// What `records` write into the crate they are written into: the codecs of each module's.
+pub fn record_injections<'record>(
+    records: impl IntoIterator<Item = &'record Record>,
+) -> Vec<Injection> {
+    let mut modules: BTreeMap<&Place, Vec<&Record>> = BTreeMap::new();
+    for record in records {
+        modules.entry(&record.place).or_default().push(record);
+    }
+    modules
+        .into_iter()
+        .map(|(place, records)| Injection {
+            file: place.file.clone(),
+            position: place.position,
+            source: codecs_module(&records),
+        })
+        .collect()
+}
+
 mod records;
 #[cfg(test)]
 mod tests;
 
-use records::{lent_codec, record_decoding, record_encoding};
+use records::{bridged_decoding, bridged_encoding, lent_codec, record_decoding, record_encoding};

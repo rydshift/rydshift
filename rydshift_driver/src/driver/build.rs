@@ -411,11 +411,6 @@ pub(super) fn build(
         .filter(|target| target.kind.iter().any(|kind| kind == "bin"))
         .map(|target| target.name.clone())
         .collect();
-    let dependency_packages: Vec<String> = dependency_islands
-        .manifests
-        .iter()
-        .filter_map(|(package, _)| package.as_ref().map(rydshift_ir::link::PackageId::spec))
-        .collect();
     let cargo = island::build::Cargo {
         toolchain: &toolchain,
         back_end: &plugin,
@@ -427,7 +422,6 @@ pub(super) fn build(
         target_dir: &target_dir,
         targets: &target_dir.join("targets"),
         binaries: &binaries,
-        dependencies: &dependency_packages,
     };
     island::program::build_islands(&cargo, &manifests, &out, &dependency_islands)?;
     eprintln!("rydshift: wrote {}", out.display());

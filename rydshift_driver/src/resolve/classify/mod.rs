@@ -10,6 +10,7 @@ mod found;
 mod handles;
 mod home;
 pub(crate) mod layout;
+mod linked_place;
 mod placement;
 pub(in crate::resolve) mod scan;
 mod statics;

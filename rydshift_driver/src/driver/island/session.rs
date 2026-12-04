@@ -1,25 +1,26 @@
 //! The rustc session that compiles an island: the crate as it is, with an export for each
 //! island function and what the exports stand on written into the source as it is read.
 
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
 use std::io;
 use std::path::{Path, PathBuf};
 use std::process::ExitCode;
 use std::sync::Arc;
-
-use std::collections::BTreeSet;
 
 use rustc_driver::Compilation;
 use rustc_interface::interface::{Compiler, Config};
 use rustc_middle::ty::TyCtxt;
 use rustc_span::source_map::{FileLoader, RealFileLoader};
 use rydshift_ir::host::HostPlatform;
-use rydshift_ir::island::manifest::{Injection, Manifest, Unit, inject, manifest_file_name};
+use rydshift_ir::island::manifest::{
+    Hosted, Injection, Manifest, Position, SourceFile, Unit, inject, manifest_file_name,
+};
+use rydshift_ir::island::shim::{record_injections, wire_files, wire_module};
 
 use super::super::BINARY_ENV;
 use super::super::tool::{PLATFORMS_ENV, declare_tool, for_target, platforms_of};
 use super::binary::BinaryArtifact;
-use super::{DEPENDENCIES, read_manifest};
+use super::{DEPENDENCIES, HOSTED, read_json};
 use crate::resolve::classify::layout::layout_facts;
 
 /// Reads source files from disk, writes into the ones the manifest names, and serves the
@@ -32,29 +33,32 @@ struct Loader {
 }
 
 impl Loader {
-    /// The loader of the crate `manifest` describes, whose root rustc is given as `given`. The
-    /// analysis knows the root by its resolved path, and rustc looks for the modules a root
-    /// declares beside the path it is given, which is another where the root is a symbolic link.
-    fn new(manifest: &Manifest, given: Option<&Path>) -> Self {
+    /// The loader of a crate whose root module is the file `root`, with `injections` written
+    /// into it and `files` served, whose root rustc is given as `given`. The analysis knows the
+    /// root by its resolved path, and rustc looks for the modules a root declares beside the
+    /// path it is given, which is another where the root is a symbolic link.
+    fn new(
+        root: &Path,
+        written: Vec<Injection>,
+        served: &[SourceFile],
+        given: Option<&Path>,
+    ) -> Self {
         let mut injections: BTreeMap<PathBuf, Vec<Injection>> = BTreeMap::new();
-        for injection in &manifest.injections {
+        for injection in written {
             injections
                 .entry(injection.file.clone())
                 .or_default()
-                .push(injection.clone());
+                .push(injection);
         }
         let beside = given
             .and_then(Path::parent)
             .and_then(|directory| std::fs::canonicalize(directory).ok());
-        let files = manifest
-            .files
+        let files = served
             .iter()
             .map(|file| {
                 let path = match (
                     &beside,
-                    manifest
-                        .root
-                        .parent()
+                    root.parent()
                         .and_then(|directory| file.path.strip_prefix(directory).ok()),
                 ) {
                     (Some(beside), Some(relative)) => beside.join(relative),
@@ -118,7 +122,10 @@ impl FileLoader for Loader {
 }
 
 struct Callbacks {
-    manifest: Manifest,
+    /// What the crate's island functions were analysed with, which the island is held to. A
+    /// crate with no island of its own, which only has codecs written into it, runs nothing the
+    /// analysis decided and is held to nothing.
+    manifest: Option<Manifest>,
     /// The loader, until the session takes it.
     loader: Option<Loader>,
     failed: bool,
@@ -136,9 +143,12 @@ impl rustc_driver::Callbacks for Callbacks {
         compiler: &Compiler,
         _krate: &mut rustc_ast::Crate,
     ) -> Compilation {
+        let Some(manifest) = &self.manifest else {
+            return Compilation::Continue;
+        };
         let session = &compiler.sess;
-        let same = session.overflow_checks() == self.manifest.overflow_checks
-            && session.opts.debug_assertions == self.manifest.debug_assertions;
+        let same = session.overflow_checks() == manifest.overflow_checks
+            && session.opts.debug_assertions == manifest.debug_assertions;
         if same {
             return Compilation::Continue;
         }
@@ -155,10 +165,12 @@ impl rustc_driver::Callbacks for Callbacks {
         }
         // A type is laid out for the island's target here, and was laid out for another when
         // the crate was analysed.
+        let analysed = self
+            .manifest
+            .as_ref()
+            .map_or(&[][..], |manifest| &manifest.layouts[..]);
         for (fact, span) in layout_facts(tcx) {
-            let disagreement = self
-                .manifest
-                .layouts
+            let disagreement = analysed
                 .iter()
                 .filter(|analysed| fact.is_asked_where(analysed))
                 .find_map(|analysed| fact.disagreement(analysed));
@@ -201,17 +213,11 @@ pub(in crate::driver) fn run(mut args: Vec<String>, manifests: &Path) -> ExitCod
         eprintln!("error: {message}");
         return ExitCode::FAILURE;
     }
-    // A crate of the package's manifest, or else a dependency's.
-    let Some(path) = [
-        manifests.join(&name),
-        manifests.join(DEPENDENCIES).join(&name),
-    ]
-    .into_iter()
-    .find(|path| path.is_file()) else {
-        return compiled_as_it_is(args);
-    };
-    let manifest = match read_manifest(&path) {
-        Ok(manifest) => manifest,
+    // A crate of the package's manifest, or else a dependency's, or else one that has only
+    // codecs written into it.
+    let (manifest, root, injections, files) = match find_written(manifests, &name, &args) {
+        Ok(Some(found)) => found,
+        Ok(None) => return compiled_as_it_is(args),
         Err(message) => {
             eprintln!("error: {message}");
             return ExitCode::FAILURE;
@@ -238,7 +244,12 @@ pub(in crate::driver) fn run(mut args: Vec<String>, manifests: &Path) -> ExitCod
     };
     declare_tool(&mut args, &platforms);
     let mut callbacks = Callbacks {
-        loader: Some(Loader::new(&manifest, given_root(&args, &manifest.root))),
+        loader: Some(Loader::new(
+            &root,
+            injections,
+            &files,
+            given_root(&args, &root),
+        )),
         manifest,
         failed: false,
     };
@@ -249,6 +260,47 @@ pub(in crate::driver) fn run(mut args: Vec<String>, manifests: &Path) -> ExitCod
         return ExitCode::FAILURE;
     }
     code
+}
+
+/// What is written into the crate whose manifest is kept as `name`, compiled with `args`: its
+/// manifest when it has an island of its own, the source file of its root module, what is
+/// written into its source and the files served beside it. A crate the host compiles, a build
+/// script's or a procedural macro's, has nothing written into it for codecs alone.
+type Written = (Option<Manifest>, PathBuf, Vec<Injection>, Vec<SourceFile>);
+
+fn find_written(manifests: &Path, name: &str, args: &[String]) -> Result<Option<Written>, String> {
+    let own = [
+        manifests.join(name),
+        manifests.join(DEPENDENCIES).join(name),
+    ]
+    .into_iter()
+    .find(|path| path.is_file());
+    if let Some(path) = own {
+        let manifest: Manifest = read_json(&path)?;
+        let mut injections = manifest.injections.clone();
+        injections.extend(record_injections(
+            manifest.records.iter().map(|(_, record)| record),
+        ));
+        return Ok(Some((
+            Some(manifest.clone()),
+            manifest.root,
+            injections,
+            manifest.files,
+        )));
+    }
+    let hosted = manifests.join(HOSTED).join(name);
+    if !hosted.is_file() || !for_target(args) {
+        return Ok(None);
+    }
+    let written: Hosted = read_json(&hosted)?;
+    let mut injections = record_injections(written.records.iter().map(|(_, record)| record));
+    injections.push(Injection {
+        file: written.root.clone(),
+        position: Position::End,
+        source: wire_module(),
+    });
+    let files = wire_files(&written.root);
+    Ok(Some((None, written.root, injections, files)))
 }
 
 /// The crate's root as rustc is given it among `args`: the file that resolves to `root`.

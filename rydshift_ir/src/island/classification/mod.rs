@@ -17,7 +17,7 @@ pub mod refusals;
 use crossing::Crossing;
 use handles::HandleType;
 use homes::Home;
-use records::Record;
+use records::{Record, RecordKey};
 use refusals::{CannotCross, Why};
 
 /// What a need is charged to: the item it is in, or the module for something that is not an
@@ -55,8 +55,9 @@ pub struct Classification {
     /// Each `thread_local!` key whose value has a destructor: a thread drops them in one list,
     /// in the reverse of the order it made them.
     pub thread_local_drops: BTreeSet<SymbolId>,
-    /// The structs and enums of the crate that a candidate's values are made of.
-    pub records: BTreeMap<SymbolId, Record>,
+    /// The structs and enums a candidate's values are made of, as each crate whose codec
+    /// writes one writes it.
+    pub records: BTreeMap<RecordKey, Record>,
     /// Each struct, enum and union of the crate that has a need, and each linked type whose
     /// values stay in its crate's island: what it is as a handle, or why it cannot be one.
     pub handles: BTreeMap<SymbolId, Result<HandleType, Why>>,
@@ -169,8 +170,8 @@ pub struct Candidate {
     pub home: Home,
     /// A type in what it takes and gives that is as wide as a pointer, as Rust names it.
     pub pointer_sized: Option<String>,
-    /// The structs and enums of the crate that what it takes and gives is made of.
-    pub records: BTreeSet<SymbolId>,
+    /// The structs and enums what it takes and gives is made of, as the crate writes them.
+    pub records: BTreeSet<RecordKey>,
     /// The types whose values it takes or gives by their handles.
     pub handles: BTreeSet<SymbolId>,
 }

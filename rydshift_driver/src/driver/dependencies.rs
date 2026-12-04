@@ -10,7 +10,7 @@ use rydshift_ir::backend::{Codegen, Diagnostics, Items};
 use rydshift_ir::capacity::StringCapacity;
 use rydshift_ir::island::home::{IslandHome, reaches_island_functions};
 use rydshift_ir::island::manifest::{IslandBuild, Manifest, Unit};
-use rydshift_ir::link::{Library, PackageId, read_library};
+use rydshift_ir::link::{Library, read_library};
 use rydshift_ir::reach::{UnitIndex, reach_from};
 use rydshift_ir::symbol::{CrateKey, Location, SpanId, SymbolId, SymbolTable};
 use rydshift_ir::{Crate, CrateKind, LinkedLocations, Origin};
@@ -30,8 +30,8 @@ pub(super) struct Generated {
 /// islands of the package's crates: a program has one island.
 #[derive(Default)]
 pub(super) struct DependencyIslands {
-    /// How each such dependency's island functions are compiled, and the package it is of.
-    pub manifests: Vec<(Option<PackageId>, Manifest)>,
+    /// How each such dependency's island functions are compiled.
+    pub manifests: Vec<Manifest>,
     /// For each crate of the package, the dependencies its island holds, by crate name.
     pub held: BTreeMap<(Unit, String), BTreeSet<String>>,
 }
@@ -109,10 +109,10 @@ pub(super) fn generate(
                 .map_err(|error| format!("rydshift: cannot write {}: {error}", path.display()))?;
             output.push(file.path);
         }
-        if let (true, Some((package, build))) = (reaches_island, built) {
+        if let (true, Some(build)) = (reaches_island, built) {
             with_islands.insert(*key, name.clone());
             let manifest = build.manifest(name, Unit::Library, PathBuf::new(), output);
-            islands.manifests.push((package, manifest));
+            islands.manifests.push(manifest);
         }
     }
     // A crate's island holds the dependencies it reaches whose island functions are reached; a
@@ -146,11 +146,7 @@ fn program_island(reaches: &[Reach]) -> Option<PathBuf> {
 }
 
 /// A dependency as a crate of its own, where its spans are, and how its island is built.
-type Assembled = (
-    Crate,
-    Vec<Location>,
-    Option<(Option<PackageId>, IslandBuild)>,
-);
+type Assembled = (Crate, Vec<Location>, Option<IslandBuild>);
 
 /// The crates of the build, read from their link files as they are needed.
 struct Crates<'path> {
@@ -222,7 +218,7 @@ impl Crates<'_> {
         let integer_sites = own.integer_sites.clone();
         let target_family = own.target_family;
         let table_group = own.table_group;
-        let built = own.island.clone().map(|build| (own.package.clone(), build));
+        let built = own.island.clone();
         let parts = own.into_linked();
         symbols.link(key, parts.symbols);
         let krate = Crate {

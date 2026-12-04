@@ -1,6 +1,7 @@
 //! The island's half of the codec of a struct or an enum of plain data: impls of the codec's
-//! traits, written beside the exports of the module that declares the type, or of the crate's
-//! root for a linked type, generic over what that type is.
+//! traits, written in a module of the module that declares the type, or of the root of the crate
+//! that writes a linked type, generic over what that type is. A linked type only its own crate
+//! can build is written and read through that crate's codec.
 
 use super::super::classification::records::{Fields, Record, RecordParameter, RecordShape};
 use super::WIRE_MODULE;
@@ -59,10 +60,10 @@ fn writes(fields: &Fields) -> String {
 /// order they are declared, after the number of the variant for an enum. No field's type is
 /// named; each is whatever the type declares, and a field that borrows is written as what it
 /// borrows.
-pub(super) fn record_encoding(record: &Record) -> String {
+pub(super) fn record_encoding(record: &Record, shape: &RecordShape) -> String {
     let wire = format!("crate::{WIRE_MODULE}");
     let ok = "::core::result::Result::Ok";
-    let encode = match &record.shape {
+    let encode = match shape {
         RecordShape::Struct(fields) => format!(
             "match self {{ {} => {{ {}{ok}(()) }} }}",
             pattern("Self", fields),
@@ -93,12 +94,12 @@ pub(super) fn record_encoding(record: &Record) -> String {
 
 /// The island's half of the codec of a struct or an enum that reads one, in the order
 /// `record_encoding` writes it.
-pub(super) fn record_decoding(record: &Record) -> String {
+pub(super) fn record_decoding(record: &Record, shape: &RecordShape) -> String {
     let wire = format!("crate::{WIRE_MODULE}");
     let ok = "::core::result::Result::Ok";
     let refused =
         format!("index => ::core::result::Result::Err({wire}::Malformed::Variant(index))");
-    let decode = match &record.shape {
+    let decode = match shape {
         RecordShape::Struct(fields) => format!("{ok}({})", construction("Self", fields)),
         RecordShape::Enum(variants) => {
             let read: String = variants
@@ -216,7 +217,7 @@ fn lent_reads(path: &str, fields: &Fields, refutable: bool) -> String {
 /// for one, the variant and what each of its fields borrows, read in the order the host writes
 /// them, and the value lent from it. The type at `'static` says how what it holds is read; no
 /// field's type is named.
-pub(super) fn lent_codec(record: &Record, lifetimes: usize) -> String {
+pub(super) fn lent_codec(record: &Record, shape: &RecordShape, lifetimes: usize) -> String {
     let wire = format!("crate::{WIRE_MODULE}");
     let lend = format!("{wire}::lend");
     let ok = "::core::result::Result::Ok";
@@ -229,7 +230,7 @@ pub(super) fn lent_codec(record: &Record, lifetimes: usize) -> String {
             format!("{}<{}>", record.name, vec![lifetime; lifetimes].join(", "))
         }
     };
-    let (lent, read) = match &record.shape {
+    let (lent, read) = match shape {
         RecordShape::Struct(fields) => (
             format!("{ok}({})", lent_construction("Self", fields)),
             format!(
@@ -262,5 +263,34 @@ pub(super) fn lent_codec(record: &Record, lifetimes: usize) -> String {
         "impl<'held> {lend}::Lent<'held> for {held} {{ type Held = {lend}::LentFields<{fixed}>; fn lend(held: &'held Self::Held) -> ::core::result::Result<Self, {wire}::Malformed> {{ {lent} }} }} impl {lend}::LentRecord for {fixed} {{ fn held(input: &mut {wire}::Input<'_>) -> ::core::result::Result<{lend}::LentFields<Self>, {wire}::Malformed> {{ {read} }} }}",
         held = at("'held"),
         fixed = at("'static"),
+    )
+}
+
+/// The path of the codec of the crate whose type `record` names from the root.
+fn host_wire(record: &Record) -> String {
+    let name = record.name.trim_start_matches("::");
+    let krate = name.split("::").next().unwrap_or(name);
+    format!("::{krate}::{WIRE_MODULE}")
+}
+
+/// The island's half of the codec of a linked type that only its crate can build, writing a
+/// value as that crate's codec does.
+pub(super) fn bridged_encoding(record: &Record) -> String {
+    let wire = format!("crate::{WIRE_MODULE}");
+    let host = host_wire(record);
+    let (encoding, encoded, required) = generics(record, &format!("{wire}::Encode"));
+    format!(
+        "impl{encoding} {wire}::Encode for {encoded}{required} {{ fn encode(&self, output: &mut ::std::vec::Vec<u8>) -> ::core::result::Result<(), {wire}::TooLong> {{ {host}::Encode::encode(self, output).map_err(|too_long| {wire}::TooLong(too_long.0)) }} }}"
+    )
+}
+
+/// The island's half of the codec of a linked type that only its crate can build, reading a
+/// value as that crate's codec does from what is left of the input.
+pub(super) fn bridged_decoding(record: &Record) -> String {
+    let wire = format!("crate::{WIRE_MODULE}");
+    let host = host_wire(record);
+    let (decoding, decoded, required) = generics(record, &format!("{wire}::Decode"));
+    format!(
+        "impl{decoding} {wire}::Decode for {decoded}{required} {{ fn decode(input: &mut {wire}::Input<'_>) -> ::core::result::Result<Self, {wire}::Malformed> {{ let mut bridged = {host}::Input::new(input.rest()); let value = <Self as {host}::Decode>::decode(&mut bridged).map_err(|malformed| {{ let (kind, detail) = malformed.parts(); {wire}::Malformed::from_parts(kind, detail) }})?; *input = {wire}::Input::new(bridged.rest()); ::core::result::Result::Ok(value) }} }}"
     )
 }

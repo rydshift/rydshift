@@ -4,7 +4,7 @@
 use std::path::Path;
 use std::process::Command as Process;
 
-use rydshift_ir::backend::{BuiltIsland, Codegen, IslandTarget};
+use rydshift_ir::backend::{BuiltIsland, Codegen};
 use rydshift_ir::island::manifest::{Manifest, held_target};
 
 use super::super::toolchain::Toolchain;
@@ -35,9 +35,6 @@ pub(in crate::driver) struct Cargo<'build> {
     pub targets: &'build Path,
     /// The package's binary targets, by the names cargo knows them by.
     pub binaries: &'build [String],
-    /// The dependencies whose island functions an island holds, by the specifications cargo
-    /// knows them by.
-    pub dependencies: &'build [String],
 }
 
 fn run(mut cargo: Process, what: &str) -> Result<(), String> {
@@ -49,30 +46,6 @@ fn run(mut cargo: Process, what: &str) -> Result<(), String> {
     } else {
         Err(format!("rydshift: {what} failed"))
     }
-}
-
-/// Cleans what cargo kept of the dependencies the islands hold, for the islands' target `target`
-/// with atomics of `atomic_width` bits at the widest: cargo does not know what is written into
-/// their source. Every island of a build writes the same into a dependency, so the first island
-/// compiles it for all of them.
-pub(super) fn clean_dependencies(
-    cargo: &Cargo<'_>,
-    target: &IslandTarget,
-    atomic_width: u64,
-) -> Result<(), String> {
-    if cargo.dependencies.is_empty() {
-        return Ok(());
-    }
-    let compiled = compiled_target(cargo.toolchain, target, cargo.targets, atomic_width)?;
-    let mut clean = cargo.toolchain.cargo();
-    clean
-        .arg("clean")
-        .args(cargo.common)
-        .args(compiled.arguments());
-    for package in cargo.dependencies {
-        clean.args(["-p", package]);
-    }
-    run(clean, "`cargo clean` for the islands' dependencies")
 }
 
 /// Which target of the package an island is built from.

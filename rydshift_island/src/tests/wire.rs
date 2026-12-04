@@ -424,3 +424,37 @@ fn every_start_of_a_value_is_refused_and_never_read_as_another() {
         }
     }
 }
+
+#[test]
+fn a_fault_crosses_from_another_crates_codec_as_its_parts() {
+    let faults = [
+        Malformed::Truncated,
+        Malformed::Trailing(usize::MAX),
+        Malformed::Bool(7),
+        Malformed::Char(0xD800),
+        Malformed::Text,
+        Malformed::Tag(2),
+        Malformed::Variant(u32::MAX),
+        Malformed::Capacity,
+        Malformed::Unordered,
+        Malformed::Lent,
+        Malformed::Unknown(200),
+    ];
+    for fault in faults {
+        let (kind, detail) = fault.parts();
+        assert_eq!(Malformed::from_parts(kind, detail), fault);
+    }
+    // A kind this codec has no case for, or a number its case cannot hold, is kept as unknown.
+    assert_eq!(Malformed::from_parts(11, 0), Malformed::Unknown(11));
+    assert_eq!(Malformed::from_parts(2, 256), Malformed::Unknown(2));
+    assert_eq!(Malformed::from_parts(6, u64::MAX), Malformed::Unknown(6));
+}
+
+#[test]
+fn another_crates_codec_reads_on_from_what_is_left() -> Result<(), Malformed> {
+    let bytes = [1, 0, 0, 0, 9, 8];
+    let mut input = Input::new(&bytes);
+    assert_eq!(u32::decode(&mut input)?, 1);
+    assert_eq!(input.rest(), &[9, 8]);
+    Ok(())
+}

@@ -6,7 +6,9 @@ use std::path::PathBuf;
 
 use serde::{Deserialize, Serialize};
 
+use super::classification::records::Record;
 use crate::backend::IslandTarget;
+use crate::symbol::SymbolId;
 use crate::translation::Panics;
 
 /// Which target of a package a crate is.
@@ -165,6 +167,32 @@ pub struct ForeignImport {
     pub column: usize,
 }
 
+/// The codecs a crate's island writes into a linked crate: the types that only that crate can
+/// build, which the crate's own codec writes and reads through that crate's.
+#[derive(Serialize, Deserialize, Clone, PartialEq, Eq, Debug)]
+#[serde(deny_unknown_fields)]
+pub struct Hosted {
+    pub crate_name: String,
+    /// The source file of the linked crate's root module.
+    pub root: PathBuf,
+    pub records: Vec<(SymbolId, Record)>,
+}
+
+/// `records` with each of `more` merged in: the codec of a type one crate writes crosses every
+/// way any crate that writes it there needs.
+pub fn merge_records(
+    records: &mut Vec<(SymbolId, Record)>,
+    more: &[(SymbolId, Record)],
+) -> Result<(), String> {
+    for (symbol, record) in more {
+        match records.iter_mut().find(|(known, _)| known == symbol) {
+            Some((_, known)) => known.merge(record)?,
+            None => records.push((*symbol, record.clone())),
+        }
+    }
+    Ok(())
+}
+
 /// What selection knows of the build of a crate's island: everything but what the crate is
 /// and where the back end wants the result.
 #[derive(Serialize, Deserialize, Clone, PartialEq, Eq, Debug)]
@@ -183,6 +211,10 @@ pub struct IslandBuild {
     pub root: PathBuf,
     pub injections: Vec<Injection>,
     pub files: Vec<SourceFile>,
+    /// The structs and enums whose codecs are written into the crate.
+    pub records: Vec<(SymbolId, Record)>,
+    /// What is written into linked crates.
+    pub hosted: Vec<Hosted>,
     pub layouts: Vec<LayoutFact>,
     pub foreign: Vec<ForeignImport>,
 }
@@ -211,6 +243,8 @@ impl IslandBuild {
             root: self.root,
             injections: self.injections,
             files: self.files,
+            records: self.records,
+            hosted: self.hosted,
             layouts: self.layouts,
             foreign: self.foreign,
             output,
@@ -244,6 +278,11 @@ pub struct Manifest {
     pub root: PathBuf,
     pub injections: Vec<Injection>,
     pub files: Vec<SourceFile>,
+    /// The structs and enums whose codecs are written into the crate, its own and those of the
+    /// crates that write into it.
+    pub records: Vec<(SymbolId, Record)>,
+    /// What the crate's island writes into linked crates.
+    pub hosted: Vec<Hosted>,
     /// The layout of every type the crate asks the layout of, as it was analysed.
     pub layouts: Vec<LayoutFact>,
     /// What the crate declares in `extern` blocks.
@@ -274,7 +313,100 @@ pub fn held_target<'held>(held: &[&'held Manifest]) -> Option<&'held IslandTarge
 mod tests {
     use std::path::PathBuf;
 
-    use super::{Injection, LayoutFact, Misplaced, Position, inject};
+    use std::collections::BTreeSet;
+
+    use super::{Injection, LayoutFact, Misplaced, Position, inject, merge_records};
+    use crate::island::classification::homes::Place;
+    use crate::island::classification::records::{
+        Fields, Record, RecordCodec, RecordCrossing, RecordKey, RecordShape, Ways, Writer,
+    };
+    use crate::symbol::{CrateKey, SymbolId};
+
+    fn symbol(index: usize) -> SymbolId {
+        SymbolId {
+            krate: CrateKey(3),
+            index,
+        }
+    }
+
+    /// The record of `Note`, written into its own crate, crossing as `codec` and reaching the
+    /// record of the symbol `uses`.
+    fn note(codec: RecordCodec, uses: usize) -> Record {
+        Record {
+            name: "super::Note".to_owned(),
+            parameters: Vec::new(),
+            bounds: Vec::new(),
+            place: Place {
+                file: PathBuf::from("notes.rs"),
+                position: Position::End,
+            },
+            codec,
+            uses: BTreeSet::from([RecordKey {
+                symbol: symbol(uses),
+                writer: Writer::Linked {
+                    crate_name: "notes".to_owned(),
+                    root: PathBuf::from("lib.rs"),
+                },
+            }]),
+        }
+    }
+
+    fn fields(crossing: RecordCrossing) -> RecordCodec {
+        RecordCodec::Fields {
+            shape: RecordShape::Struct(Fields::Named(vec!["title".to_owned()])),
+            crossing,
+        }
+    }
+
+    #[test]
+    fn what_two_crates_write_into_a_third_is_one_codec_crossing_the_ways_of_both() {
+        let lent = fields(RecordCrossing::Bytes { ways: Ways::Lent });
+        let given = fields(RecordCrossing::Bytes { ways: Ways::Given });
+        let mut records = vec![(symbol(0), note(lent, 1))];
+        let lent_again = fields(RecordCrossing::Bytes { ways: Ways::Lent });
+        assert_eq!(
+            merge_records(
+                &mut records,
+                &[
+                    (symbol(0), note(given, 2)),
+                    (symbol(1), note(lent_again, 2))
+                ],
+            ),
+            Ok(())
+        );
+        let [(first, merged), (second, _)] = records.as_slice() else {
+            panic!("two records, one merged: {records:?}");
+        };
+        assert_eq!((*first, *second), (symbol(0), symbol(1)));
+        assert_eq!(
+            merged.crossing(),
+            RecordCrossing::Bytes { ways: Ways::Both }
+        );
+        assert_eq!(
+            merged.uses.iter().map(|key| key.symbol).collect::<Vec<_>>(),
+            vec![symbol(1), symbol(2)]
+        );
+    }
+
+    #[test]
+    fn a_type_two_crates_write_differently_is_a_bug() {
+        let bytes = fields(RecordCrossing::Bytes { ways: Ways::Lent });
+        let borrowing = fields(RecordCrossing::Borrowing {
+            lifetimes: 1,
+            ways: Ways::Lent,
+        });
+        let bridged = RecordCodec::Bridged {
+            host: "::notes::__rydshift_wire".to_owned(),
+            ways: Ways::Lent,
+        };
+        for other in [borrowing, bridged] {
+            let mut records = vec![(symbol(0), note(bytes.clone(), 1))];
+            assert_eq!(
+                merge_records(&mut records, &[(symbol(0), note(other, 1))]),
+                Err("rydshift: two crates write the codec of `super::Note` differently; this is a bug in rydshift".to_owned())
+            );
+        }
+    }
 
     fn injection(position: Position, source: &str) -> Injection {
         Injection {

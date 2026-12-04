@@ -10,11 +10,13 @@ use super::{
 };
 use crate::island::classification::Hosting;
 use crate::island::classification::crossing::{Crossing, Given, Lend};
-use crate::island::classification::records::{Fields, Record, RecordCrossing, RecordShape, Ways};
+use crate::island::classification::records::{
+    Fields, Record, RecordCodec, RecordCrossing, RecordKey, RecordShape, Ways, Writer,
+};
 use crate::island::classification::refusals::CannotCross;
 use crate::island::classification::{Candidate, Classification, Owner, Reach, Session};
 use crate::island::home::{Convention, Scalar};
-use crate::island::manifest::{Injection, LayoutFact, Position};
+use crate::island::manifest::{Hosted, Injection, LayoutFact, Position};
 use crate::island::select::{Export, select};
 use crate::need::Need;
 use crate::symbol::SymbolId;
@@ -98,7 +100,7 @@ fn the_build_exports_each_island_from_its_module_and_gives_the_root_what_they_st
         last_three,
         [
             "mod __rydshift_entries",
-            "mod __rydshift_wire;",
+            "#[doc(hidden)] pub mod",
             "mod __rydshift_support"
         ]
     );
@@ -112,6 +114,7 @@ fn the_build_exports_each_island_from_its_module_and_gives_the_root_what_they_st
         [
             "mod.rs",
             "boxed.rs",
+            "composed.rs",
             "format.rs",
             "handle.rs",
             "lend.rs",
@@ -171,7 +174,7 @@ fn the_build_exports_each_island_from_its_module_and_gives_the_root_what_they_st
             if in_braces.contains("rydshift:lib:fixture:island:9") && in_braces.contains("super::declared(")
                 && at_end.contains("rydshift:lib:fixture:island:3") && at_end.contains("super::declared(")
                 && support.starts_with("mod __rydshift_support {")
-                && *wire == "mod __rydshift_wire;"
+                && *wire == "#[doc(hidden)] pub mod __rydshift_wire;"
                 && entries.contains("rydshift:lib:fixture:outcome")),
         "{sources:?}"
     );
@@ -268,29 +271,50 @@ fn a_declaration_that_is_no_item_goes_into_the_island_unreported() {
     assert!(selection.rejections.is_empty());
 }
 
+/// A record of plain data named `name`, declared at the end of `file`, whose codec reaches `uses`.
+fn plain(name: &str, file: &str, uses: &[RecordKey]) -> Record {
+    Record {
+        name: name.to_owned(),
+        parameters: Vec::new(),
+        bounds: Vec::new(),
+        place: place(file, Position::End),
+        codec: RecordCodec::Fields {
+            shape: RecordShape::Struct(Fields::Tuple(1)),
+            crossing: RecordCrossing::Bytes { ways: Ways::Both },
+        },
+        uses: uses.iter().cloned().collect(),
+    }
+}
+
 #[test]
-fn a_struct_that_crosses_has_its_codec_written_beside_it_once() {
+fn a_struct_that_crosses_has_its_codec_written_once_with_those_it_reaches() {
     let mut crate_facts = nested();
     crate_facts.session = analysed();
-    let row = Record {
-        name: "super::Row".to_owned(),
-        parameters: Vec::new(),
-        bounds: Vec::new(),
-        place: place("rows.rs", Position::End),
-        shape: RecordShape::Struct(Fields::Tuple(1)),
-        crossing: RecordCrossing::Bytes { ways: Ways::Both },
+    let own = |index: usize| RecordKey {
+        symbol: symbol_id(index),
+        writer: Writer::Own,
     };
-    let unused = Record {
-        name: "super::Unused".to_owned(),
-        parameters: Vec::new(),
-        bounds: Vec::new(),
-        place: place("rows.rs", Position::End),
-        shape: RecordShape::Struct(Fields::Unit),
-        crossing: RecordCrossing::Bytes { ways: Ways::Both },
+    let parser = Writer::Linked {
+        crate_name: "parser".to_owned(),
+        root: PathBuf::from("parser/lib.rs"),
     };
-    crate_facts.records = BTreeMap::from([(symbol_id(5), row), (symbol_id(6), unused)]);
+    let hosted = RecordKey {
+        symbol: symbol_id(8),
+        writer: parser.clone(),
+    };
+    // A `Row` holds a `Cell`, and a linked crate's `Error` only that crate can build.
+    let row = plain("super::Row", "rows.rs", &[own(7), hosted.clone()]);
+    let cell = plain("super::Cell", "rows.rs", &[]);
+    let error = plain("super::Error", "parser/error.rs", &[]);
+    let unused = plain("super::Unused", "rows.rs", &[]);
+    crate_facts.records = BTreeMap::from([
+        (own(5), row.clone()),
+        (own(6), unused),
+        (own(7), cell.clone()),
+        (hosted, error.clone()),
+    ]);
     let in_bytes = |file: &str| Candidate {
-        records: BTreeSet::from([symbol_id(5)]),
+        records: BTreeSet::from([own(5)]),
         ..declared(
             Crossing::Bytes {
                 params: vec![Lend::Owned],
@@ -314,30 +338,31 @@ fn a_struct_that_crosses_has_its_codec_written_beside_it_once() {
             params: vec!["value".to_owned()],
         })
     );
-    let written: Vec<(PathBuf, bool, bool)> = selection
-        .build
-        .iter()
-        .flat_map(|build| &build.injections)
-        .map(|injection| {
-            (
-                injection.file.clone(),
-                injection.source.contains("for super::Row "),
-                injection.source.contains("super::Unused"),
-            )
-        })
-        .collect();
-    // Two functions take a `Row`, and its codec is written once, where it is declared. A
-    // struct no island function takes or gives has none.
+    let Some(build) = selection.build else {
+        panic!("the crate has an island");
+    };
+    // Two functions take a `Row`, and its codec is written once, with the `Cell` it holds. A
+    // struct no island function reaches has none, and the `Error` is written into its crate.
     assert_eq!(
-        written,
-        vec![
-            (PathBuf::from("a.rs"), false, false),
-            (PathBuf::from("b.rs"), false, false),
-            (PathBuf::from("rows.rs"), true, false),
-            (PathBuf::from("lib.rs"), false, false),
-            (PathBuf::from("lib.rs"), false, false),
-            (PathBuf::from("lib.rs"), false, false),
-        ]
+        build.records,
+        vec![(symbol_id(5), row), (symbol_id(7), cell)]
+    );
+    assert_eq!(
+        build.hosted,
+        vec![Hosted {
+            crate_name: "parser".to_owned(),
+            root: PathBuf::from("parser/lib.rs"),
+            records: vec![(symbol_id(8), error)],
+        }]
+    );
+    let files: Vec<PathBuf> = build
+        .injections
+        .iter()
+        .map(|injection| injection.file.clone())
+        .collect();
+    assert_eq!(
+        files,
+        ["a.rs", "b.rs", "lib.rs", "lib.rs", "lib.rs"].map(PathBuf::from)
     );
 }
 

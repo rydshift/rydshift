@@ -29,6 +29,7 @@ pub mod island_pointer_sized;
 pub mod island_program;
 pub mod island_rows;
 pub mod island_scalars;
+pub mod island_sealed_records;
 pub mod island_slices;
 pub mod island_statics;
 pub mod island_structs;

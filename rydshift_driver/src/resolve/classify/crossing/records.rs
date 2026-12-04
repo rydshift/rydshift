@@ -1,21 +1,25 @@
 //! The structs and enums whose values cross field by field: the crate's, which a handle could
 //! hold where they do not, and a linked crate's whose fields the crate can name.
 
+use std::collections::BTreeSet;
+
 use rustc_hir::def::{CtorKind, DefKind};
-use rustc_hir::def_id::CRATE_DEF_ID;
-use rustc_hir::def_id::DefId;
+use rustc_hir::def_id::{CRATE_DEF_ID, DefId, LOCAL_CRATE};
 use rustc_middle::ty::print::{PrintTraitRefExt, with_crate_prefix, with_no_trimmed_paths};
 use rustc_middle::ty::{
     AdtDef, Clause, ClauseKind, GenericArgsRef, GenericParamDefKind, Ty, TyCtxt, TyKind, VariantDef,
 };
 use rydshift_ir::island::classification::homes::Place;
 use rydshift_ir::island::classification::records::{
-    Fields, Record, RecordCrossing, RecordParameter, RecordShape, Ways,
+    Fields, Record, RecordCodec, RecordCrossing, RecordKey, RecordParameter, RecordShape, Ways,
+    Writer,
 };
 use rydshift_ir::island::classification::refusals::Why;
+use rydshift_ir::island::manifest::Position;
 use rydshift_ir::symbol::SymbolId;
 
 use super::super::home::place;
+use super::super::linked_place::{linked_place, linked_root};
 use super::{Crosser, Refused, Walked, borrows, is_generic};
 
 /// How the codec of a struct or an enum names it from where it is written, what it is generic
@@ -99,14 +103,19 @@ impl<'tcx> Crosser<'_, 'tcx> {
         let Some(symbol) = self.resolver.symbol_of(adt.did()) else {
             return Err(Refused::of(ty, None));
         };
-        walked.records.insert(symbol);
+        let declaring = self.declaring(ty, adt)?;
+        let key = RecordKey {
+            symbol,
+            writer: self.writer.clone(),
+        };
+        self.note(&key, walked);
         // A type holds itself only behind a box or in a collection, so each value of it is
         // finite and its codec reaches its own type only as a value is written or read. Whether
         // it crosses is decided where its walk began. A linked type generic over types is
         // checked at each of its instantiations. One known to cross some ways is walked again
         // for the ways it crosses with these.
         let instantiated = arguments.types().next().is_some();
-        let (known, covered) = match self.records.get(&symbol).map(|record| record.crossing) {
+        let (known, covered) = match self.records.get(&key).map(Record::crossing) {
             Some(RecordCrossing::Bytes { ways: known }) => (Some(known), known.and(ways) == known),
             Some(RecordCrossing::Borrowing { .. }) => (None, true),
             None => (None, false),
@@ -115,11 +124,20 @@ impl<'tcx> Crosser<'_, 'tcx> {
             return Ok(());
         }
         let ways = known.map_or(ways, |known| known.and(ways));
-        let named = match local {
-            Some(_) => self.local_named(ty, adt)?,
-            None => self.linked_record(ty, adt)?,
+        // A linked type only its own crate can build crosses through that crate's codec, which
+        // the crate that writes it here reaches by its path.
+        if local.is_none() && declaring != self.writer && sealed(tcx, adt) {
+            return self.bridged(ty, adt, arguments, walked, ways, key);
+        }
+        let named = match (local, &declaring) {
+            (Some(_), _) => self.local_named(ty, adt)?,
+            (None, Writer::Linked { .. }) if declaring == self.writer => {
+                self.hosted_named(ty, adt)?
+            }
+            (None, Writer::Own | Writer::Linked { .. }) => self.linked_record(ty, adt)?,
         };
         self.walking.push(adt.did());
+        self.using.push(BTreeSet::new());
         let shape = if adt.is_enum() {
             adt.variants()
                 .iter()
@@ -135,19 +153,132 @@ impl<'tcx> Crosser<'_, 'tcx> {
             self.fields(adt.non_enum_variant(), arguments, walked, ways)
                 .map(RecordShape::Struct)
         };
+        let uses = self.using.pop().unwrap_or_default();
         self.walking.pop();
         self.records.insert(
-            symbol,
+            key,
             Record {
                 name: named.name,
                 parameters: named.parameters,
                 bounds: named.bounds,
                 place: named.place,
-                shape: shape?,
-                crossing: RecordCrossing::Bytes { ways },
+                codec: RecordCodec::Fields {
+                    shape: shape?,
+                    crossing: RecordCrossing::Bytes { ways },
+                },
+                uses,
             },
         );
         Ok(())
+    }
+
+    /// Notes that `key` is a record what is being walked is made of.
+    fn note(&mut self, key: &RecordKey, walked: &mut Walked) {
+        walked.records.insert(key.clone());
+        if let Some(using) = self.using.last_mut() {
+            using.insert(key.clone());
+        }
+    }
+
+    /// The crate that declares `adt`, as a crate a codec is written into.
+    fn declaring(&self, ty: Ty<'tcx>, adt: AdtDef<'tcx>) -> Result<Writer, Refused> {
+        let tcx = self.tcx();
+        let krate = adt.did().krate;
+        if krate == LOCAL_CRATE {
+            return Ok(Writer::Own);
+        }
+        let root = linked_root(tcx, krate)
+            .map_err(|reason| Refused::of(ty, Some(Why::Unplaced(Box::new(reason)))))?;
+        Ok(Writer::Linked {
+            crate_name: tcx.crate_name(krate).to_string(),
+            root,
+        })
+    }
+
+    /// `adt`, a linked type only its own crate can build, crossing `ways` as `key` writes it:
+    /// its codec written into that crate, and one here that writes and reads it through that one.
+    fn bridged(
+        &mut self,
+        ty: Ty<'tcx>,
+        adt: AdtDef<'tcx>,
+        arguments: GenericArgsRef<'tcx>,
+        walked: &mut Walked,
+        ways: Ways,
+        key: RecordKey,
+    ) -> Result<(), Refused> {
+        let tcx = self.tcx();
+        let declaring = self.declaring(ty, adt)?;
+        let Writer::Linked { crate_name, .. } = &declaring else {
+            return Err(Refused::of(ty, None));
+        };
+        // A type another crate cannot name, or one generic over what the crate that writes it
+        // gives it, is not written through another crate's codec.
+        if !tcx.visibility(adt.did()).is_public()
+            || tcx
+                .generics_of(adt.did())
+                .own_params
+                .iter()
+                .any(|parameter| !matches!(parameter.kind, GenericParamDefKind::Lifetime))
+        {
+            return Err(Refused::of(ty, Some(Why::Sealed)));
+        }
+        let host = crate_name.clone();
+        let place = self.root_place(ty)?;
+        let writer = std::mem::replace(&mut self.writer, declaring);
+        self.using.push(BTreeSet::new());
+        let hosted = self.record_fields(ty, adt, arguments, walked, ways);
+        let uses = self.using.pop().unwrap_or_default();
+        self.writer = writer;
+        hosted?;
+        let name = with_no_trimmed_paths!(with_crate_prefix!(tcx.def_path_str(adt.did())));
+        self.records.insert(
+            key,
+            Record {
+                name: format!("::{name}"),
+                parameters: Vec::new(),
+                bounds: Vec::new(),
+                place,
+                codec: RecordCodec::Bridged { host, ways },
+                uses,
+            },
+        );
+        Ok(())
+    }
+
+    /// The root of the crate whose codec writes the values being walked, where the codecs of
+    /// linked types are written.
+    fn root_place(&self, ty: Ty<'tcx>) -> Result<Place, Refused> {
+        match &self.writer {
+            Writer::Own => place(self.tcx(), CRATE_DEF_ID, self.shared)
+                .map_err(|reason| Refused::of(ty, Some(Why::Unplaced(Box::new(reason))))),
+            Writer::Linked { root, .. } => Ok(Place {
+                file: root.clone(),
+                position: Position::End,
+            }),
+        }
+    }
+
+    /// How the codec of `adt`, a linked crate's type written into that crate, names it from the
+    /// module that declares it, which is where it is written.
+    fn hosted_named(&self, ty: Ty<'tcx>, adt: AdtDef<'tcx>) -> Result<Named, Refused> {
+        let tcx = self.tcx();
+        let refused = |why| Refused::of(ty, Some(why));
+        if tcx
+            .generics_of(adt.did())
+            .own_params
+            .iter()
+            .any(|parameter| !matches!(parameter.kind, GenericParamDefKind::Lifetime))
+        {
+            return Err(refused(Why::Generic));
+        }
+        let place = linked_place(tcx, adt.did())
+            .map_err(|reason| refused(Why::Unplaced(Box::new(reason))))?;
+        Ok(Named {
+            name: format!("super::{}", tcx.item_name(adt.did())),
+            parameters: Vec::new(),
+            bounds: Vec::new(),
+            place,
+        })
     }
 
     /// How the codec of `adt`, a type of the crate, names it from the module that declares it,
@@ -202,11 +333,16 @@ impl<'tcx> Crosser<'_, 'tcx> {
         let Some(symbol) = self.resolver.symbol_of(adt.did()) else {
             return Err(Refused::of(ty, None));
         };
-        walked.records.insert(symbol);
+        let declaring = self.declaring(ty, adt)?;
+        let key = RecordKey {
+            symbol,
+            writer: self.writer.clone(),
+        };
+        self.note(&key, walked);
         if self.walking.contains(&adt.did()) {
             return Ok(());
         }
-        let known = match self.records.get(&symbol).map(|record| record.crossing) {
+        let known = match self.records.get(&key).map(Record::crossing) {
             Some(RecordCrossing::Borrowing { ways, .. }) => Some(ways),
             Some(RecordCrossing::Bytes { .. }) => return Err(Refused::of(ty, None)),
             None => None,
@@ -214,11 +350,15 @@ impl<'tcx> Crosser<'_, 'tcx> {
         if known.is_some_and(|ways| ways.and(way) == ways) {
             return Ok(());
         }
-        let named = match adt.did().as_local() {
-            Some(_) => self.local_named(ty, adt)?,
-            None => self.linked_named(ty, adt)?,
+        let named = match (adt.did().as_local(), &declaring) {
+            (Some(_), _) => self.local_named(ty, adt)?,
+            (None, Writer::Linked { .. }) if declaring == self.writer => {
+                self.hosted_named(ty, adt)?
+            }
+            (None, Writer::Own | Writer::Linked { .. }) => self.linked_named(ty, adt)?,
         };
         self.walking.push(adt.did());
+        self.using.push(BTreeSet::new());
         let mut crossing_fields = |variant: &VariantDef| -> Result<Fields, Refused> {
             for field in &variant.fields {
                 let field = field.ty(tcx, arguments).skip_normalization();
@@ -247,19 +387,23 @@ impl<'tcx> Crosser<'_, 'tcx> {
         } else {
             crossing_fields(adt.non_enum_variant()).map(RecordShape::Struct)
         };
+        let uses = self.using.pop().unwrap_or_default();
         self.walking.pop();
         self.records.insert(
-            symbol,
+            key,
             Record {
                 name: named.name,
                 parameters: named.parameters,
                 bounds: named.bounds,
                 place: named.place,
-                shape: shape?,
-                crossing: RecordCrossing::Borrowing {
-                    lifetimes: parameters.len(),
-                    ways: known.map_or(way, |ways| ways.and(way)),
+                codec: RecordCodec::Fields {
+                    shape: shape?,
+                    crossing: RecordCrossing::Borrowing {
+                        lifetimes: parameters.len(),
+                        ways: known.map_or(way, |ways| ways.and(way)),
+                    },
                 },
+                uses,
             },
         );
         Ok(())
@@ -277,8 +421,7 @@ impl<'tcx> Crosser<'_, 'tcx> {
             return Err(Refused::of(ty, Some(Why::Sealed)));
         }
         let name = with_no_trimmed_paths!(with_crate_prefix!(tcx.def_path_str(did)));
-        let place = place(tcx, CRATE_DEF_ID, self.shared)
-            .map_err(|reason| Refused::of(ty, Some(Why::Unplaced(Box::new(reason)))))?;
+        let place = self.root_place(ty)?;
         Ok(Named {
             name: format!("::{name}"),
             parameters: Vec::new(),

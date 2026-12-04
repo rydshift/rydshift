@@ -1,14 +1,39 @@
 //! The structs and enums whose values cross field by field.
 
+use std::collections::BTreeSet;
+use std::path::PathBuf;
+
+use serde::{Deserialize, Serialize};
+
 use super::homes::Place;
+use crate::symbol::SymbolId;
+
+/// The crate a codec is written into, whose codec's traits it implements: the crate classified,
+/// or a linked crate, by its name and the source file of its root module.
+#[derive(Serialize, Deserialize, Clone, PartialEq, Eq, PartialOrd, Ord, Debug)]
+pub enum Writer {
+    Own,
+    Linked { crate_name: String, root: PathBuf },
+}
+
+/// A struct or an enum as the codec of one crate writes it: a type crosses through the codec of
+/// every crate whose codec writes a value that holds it.
+#[derive(Serialize, Deserialize, Clone, PartialEq, Eq, PartialOrd, Ord, Debug)]
+#[serde(deny_unknown_fields)]
+pub struct RecordKey {
+    pub symbol: SymbolId,
+    pub writer: Writer,
+}
 
 /// A struct or an enum of plain data whose values cross as bytes: its own half of the codec
-/// is written into the module that declares it, or for a linked type into the crate's root,
-/// where the codec's traits are the crate's own.
-#[derive(Clone, PartialEq, Eq, Debug)]
+/// is written into the module that declares it, or for a linked type into the root of the crate
+/// that writes it, where the codec's traits are that crate's own.
+#[derive(Serialize, Deserialize, Clone, PartialEq, Eq, Debug)]
+#[serde(deny_unknown_fields)]
 pub struct Record {
-    /// The type as the module of the exports beside it names it, without its parameters:
-    /// `super::Row` for a type of the crate, the path of a linked type from the root.
+    /// The type as the module the codec is written in names it, without its parameters:
+    /// `super::Row` for a type of the crate that writes it, the path of a linked type from the
+    /// root.
     pub name: String,
     /// What a linked type is generic over, in order, each a parameter of its codec's impls.
     pub parameters: Vec<RecordParameter>,
@@ -17,12 +42,71 @@ pub struct Record {
     pub bounds: Vec<String>,
     /// The end of the module the codec is written into.
     pub place: Place,
-    pub shape: RecordShape,
-    pub crossing: RecordCrossing,
+    pub codec: RecordCodec,
+    /// The records the codec reaches through the fields of the type, each written with it.
+    pub uses: BTreeSet<RecordKey>,
+}
+
+impl Record {
+    /// How a value of the type crosses.
+    pub fn crossing(&self) -> RecordCrossing {
+        match self.codec {
+            RecordCodec::Fields { crossing, .. } => crossing,
+            RecordCodec::Bridged { ways, .. } => RecordCrossing::Bytes { ways },
+        }
+    }
+
+    /// The record crossing the ways it does and those `other` does, which is the same type as
+    /// the same crate writes it.
+    pub fn merge(&mut self, other: &Record) -> Result<(), String> {
+        let differs = || {
+            format!(
+                "rydshift: two crates write the codec of `{}` differently; this is a bug in rydshift",
+                other.name
+            )
+        };
+        if self.name != other.name || self.place != other.place {
+            return Err(differs());
+        }
+        match (&mut self.codec, &other.codec) {
+            (
+                RecordCodec::Fields { shape, crossing },
+                RecordCodec::Fields {
+                    shape: others_shape,
+                    crossing: others,
+                },
+            ) if shape == others_shape => *crossing = crossing.and(*others).ok_or_else(differs)?,
+            (
+                RecordCodec::Bridged { host, ways },
+                RecordCodec::Bridged {
+                    host: others_host,
+                    ways: others,
+                },
+            ) if host == others_host => *ways = ways.and(*others),
+            (RecordCodec::Fields { .. } | RecordCodec::Bridged { .. }, _) => {
+                return Err(differs());
+            }
+        }
+        self.uses.extend(other.uses.iter().cloned());
+        Ok(())
+    }
+}
+
+/// How a record's codec reads and writes a value.
+#[derive(Serialize, Deserialize, Clone, PartialEq, Eq, Debug)]
+pub enum RecordCodec {
+    /// Field by field, crossing as `crossing` says.
+    Fields {
+        shape: RecordShape,
+        crossing: RecordCrossing,
+    },
+    /// As plain data crossing `ways`, through the codec of the linked crate `host`, which
+    /// declares the type and alone can name its fields.
+    Bridged { host: String, ways: Ways },
 }
 
 /// How a value of a record's type crosses.
-#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+#[derive(Serialize, Deserialize, Clone, Copy, PartialEq, Eq, Debug)]
 pub enum RecordCrossing {
     /// Field by field, the ways functions take and give it: only what crosses a way has that
     /// half of its codec written.
@@ -33,9 +117,40 @@ pub enum RecordCrossing {
     Borrowing { lifetimes: usize, ways: Ways },
 }
 
+impl RecordCrossing {
+    /// The ways a value of the type crosses.
+    pub fn ways(self) -> Ways {
+        match self {
+            RecordCrossing::Bytes { ways } | RecordCrossing::Borrowing { ways, .. } => ways,
+        }
+    }
+
+    /// Crossing the ways this does and those `other` does, when the two are values of one kind.
+    pub fn and(self, other: RecordCrossing) -> Option<RecordCrossing> {
+        match (self, other) {
+            (RecordCrossing::Bytes { ways }, RecordCrossing::Bytes { ways: others }) => {
+                Some(RecordCrossing::Bytes {
+                    ways: ways.and(others),
+                })
+            }
+            (
+                RecordCrossing::Borrowing { lifetimes, ways },
+                RecordCrossing::Borrowing {
+                    lifetimes: others_lifetimes,
+                    ways: others,
+                },
+            ) if lifetimes == others_lifetimes => Some(RecordCrossing::Borrowing {
+                lifetimes,
+                ways: ways.and(others),
+            }),
+            (RecordCrossing::Bytes { .. } | RecordCrossing::Borrowing { .. }, _) => None,
+        }
+    }
+}
+
 /// Which ways a value crosses: lent to the island, which takes it or borrows it for a call,
 /// given back, or both.
-#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+#[derive(Serialize, Deserialize, Clone, Copy, PartialEq, Eq, Debug)]
 pub enum Ways {
     Lent,
     Given,
@@ -59,7 +174,7 @@ impl Ways {
 
 /// A parameter of a linked type a record's codec is generic over, by the name its declaration
 /// gives it, which its bounds name it by.
-#[derive(Clone, PartialEq, Eq, Debug)]
+#[derive(Serialize, Deserialize, Clone, PartialEq, Eq, Debug)]
 pub enum RecordParameter {
     /// A type, which crosses by the codec's traits; `sized` where the declaration does not
     /// relax that.
@@ -68,7 +183,7 @@ pub enum RecordParameter {
     Const { name: String, ty: String },
 }
 
-#[derive(Clone, PartialEq, Eq, Debug)]
+#[derive(Serialize, Deserialize, Clone, PartialEq, Eq, Debug)]
 pub enum RecordShape {
     Struct(Fields),
     /// The variants in the order they are declared, each by its name.
@@ -76,7 +191,7 @@ pub enum RecordShape {
 }
 
 /// The fields of a struct or of a variant, as a pattern names them.
-#[derive(Clone, PartialEq, Eq, Debug)]
+#[derive(Serialize, Deserialize, Clone, PartialEq, Eq, Debug)]
 pub enum Fields {
     Unit,
     /// How many, by position.

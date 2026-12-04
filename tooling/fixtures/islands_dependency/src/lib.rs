@@ -54,6 +54,27 @@ pub fn stamped(label: &'static str) -> usize {
     label.len()
 }
 
+/// A receipt whose stamp only this crate can name: a crate that hands one to its own island
+/// writes its codec into this crate's island, beside this crate's own island functions.
+#[derive(Debug, Clone, PartialEq)]
+pub struct Receipt {
+    pub total: u32,
+    stamp: u64,
+}
+
+impl Receipt {
+    pub fn new(total: u32) -> Receipt {
+        Receipt {
+            total,
+            stamp: u64::from(total) * 7,
+        }
+    }
+
+    pub fn stamp(&self) -> u64 {
+        self.stamp
+    }
+}
+
 /// Plain data generic over what it holds, which no island function of this crate names: a
 /// crate that hands one to its own island writes its codec.
 #[derive(Debug, Clone, Copy, PartialEq)]

@@ -79,6 +79,8 @@ mod tests {
             root: PathBuf::from("lib.rs"),
             injections: Vec::new(),
             files: Vec::new(),
+            records: Vec::new(),
+            hosted: Vec::new(),
             foreign: Vec::new(),
             output: Vec::new(),
             layouts: Vec::new(),

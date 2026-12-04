@@ -70,9 +70,18 @@ its codec the ways it crosses take (`RecordCrossing::Bytes`, `Ways`): one only g
 written by the island and never read there, and its fields may be anything a function gives back
 as bytes, a borrow for `'static` among them; one only lent is read and never written. A linked crate's struct or enum
 crosses the same way, generic or not, where this crate can build it: it is public, with every
-field public and nothing `#[non_exhaustive]` (`Why::Sealed`). Its island half is written into
-the crate's root, generic over what the type is and requiring what its declaration requires, and
-the back ends write theirs where it crosses, at its arguments. An ordered collection is written in order and built again on
+field public and nothing `#[non_exhaustive]`. Its island half is written into the root of the
+crate that writes it, generic over what the type is and requiring what its declaration requires,
+and the back ends write theirs where it crosses, at its arguments. One only its own crate can
+build crosses through that crate's codec: its island half is written into the module that
+declares it, in that crate's source, with those of the types its fields hold, and the crate that
+hands it to its island writes one that writes and reads it through that crate's
+(`RecordCodec::Bridged`, whose crate's `__rydshift_wire` is public for it). Each record is keyed
+by the crate that writes it (`RecordKey`, `Writer`) and lists the records its fields reach, which
+are written with it. What a crate writes into another travels in its manifest (`Hosted`); the
+build merges what every crate writes into one into that crate's manifest, or, for a crate with no
+island of its own, into a file of `hosted/` that its session alone reads. A generic one, or one
+that borrows, does not cross (`Why::Sealed`). An ordered collection is written in order and built again on
 the other side from its keys in that order, so its keys must be ones the standard library
 compares, with no code of the program a comparison could run (`Why::ComparedKey`); the island
 refuses keys that are out of order. A parameter may borrow: `&T`, `&str`, `&[T]`, `&OsStr`, `&Path`, and those under options

@@ -13,24 +13,36 @@ pub(in crate::driver) mod toolchain;
 use std::path::Path;
 
 use rydshift_ir::island::manifest::Manifest;
+use serde::Serialize;
+use serde::de::DeserializeOwned;
 
 /// The directory of the manifests where the manifests of the dependencies whose island
 /// functions an island holds are.
 const DEPENDENCIES: &str = "dependencies";
 
-/// The manifest the session that analysed a crate left at `path`.
-fn read_manifest(path: &Path) -> Result<Manifest, String> {
+/// The directory of the manifests where what is written into each crate with no island of its
+/// own is: codecs of its types only it can build, which crates whose islands cross them write
+/// through it.
+const HOSTED: &str = "hosted";
+
+/// What a session or a build left at `path`.
+fn read_json<Value: DeserializeOwned>(path: &Path) -> Result<Value, String> {
     let text = std::fs::read_to_string(path)
         .map_err(|error| format!("cannot read {}: {error}", path.display()))?;
     serde_json::from_str(&text).map_err(|error| format!("invalid {}: {error}", path.display()))
 }
 
-/// Keeps `manifest` in `directory` for the build that follows the analysis.
-pub(super) fn write_manifest(directory: &Path, manifest: &Manifest) -> Result<(), String> {
-    let path = directory.join(manifest.file_name());
-    let text = serde_json::to_string_pretty(manifest)
+/// Keeps `value` in `directory`, as the file `name`, for the build that follows the analysis.
+fn write_json<Value: Serialize>(directory: &Path, name: &str, value: &Value) -> Result<(), String> {
+    let path = directory.join(name);
+    let text = serde_json::to_string_pretty(value)
         .map_err(|error| format!("cannot write {}: {error}", path.display()))?;
     std::fs::create_dir_all(directory)
         .and_then(|()| std::fs::write(&path, text))
         .map_err(|error| format!("cannot write {}: {error}", path.display()))
+}
+
+/// Keeps `manifest` in `directory` for the build that follows the analysis.
+pub(super) fn write_manifest(directory: &Path, manifest: &Manifest) -> Result<(), String> {
+    write_json(directory, &manifest.file_name(), manifest)
 }

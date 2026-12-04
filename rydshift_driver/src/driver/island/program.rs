@@ -1,14 +1,14 @@
 //! Which islands the crates of a package get, and what each holds: a library's its own island
 //! functions and those of the dependencies it reaches, a binary's the program's.
 
-use std::collections::BTreeMap;
 use std::path::{Path, PathBuf};
 
-use rydshift_ir::backend::IslandTarget;
-use rydshift_ir::island::manifest::{Injection, Manifest, Position, Unit, held_target};
+use rydshift_ir::island::manifest::{
+    Hosted, Injection, Manifest, Position, Unit, manifest_file_name, merge_records,
+};
 
-use super::build::{Built, Cargo, build_or_leave_out, clean_dependencies};
-use super::{DEPENDENCIES, read_manifest, write_manifest};
+use super::build::{Built, Cargo, build_or_leave_out};
+use super::{DEPENDENCIES, HOSTED, read_json, write_json, write_manifest};
 use crate::driver::dependencies::DependencyIslands;
 
 /// Builds the island of every crate the analysis left a manifest for in `manifests`, and
@@ -21,19 +21,6 @@ pub(in crate::driver) fn build_islands(
     out: &Path,
     dependencies: &DependencyIslands,
 ) -> Result<(), String> {
-    let dependency_manifests = manifests.join(DEPENDENCIES);
-    for (_, manifest) in &dependencies.manifests {
-        write_manifest(&dependency_manifests, manifest)?;
-    }
-    let held_of = |unit: Unit, name: &str| -> Vec<&Manifest> {
-        let held = dependencies.held.get(&(unit, name.to_owned()));
-        dependencies
-            .manifests
-            .iter()
-            .map(|(_, manifest)| manifest)
-            .filter(|manifest| held.is_some_and(|held| held.contains(&manifest.crate_name)))
-            .collect()
-    };
     let entries = match std::fs::read_dir(manifests) {
         Ok(entries) => entries,
         // No crate of the package has an island.
@@ -47,10 +34,43 @@ pub(in crate::driver) fn build_islands(
     // The dependencies' manifests are in a directory of their own.
     paths.retain(|path| path.is_file());
     paths.sort();
-    let read = paths
+    let mut read = paths
         .iter()
-        .map(|path| read_manifest(path))
+        .map(|path| read_json(path))
         .collect::<Result<Vec<Manifest>, String>>()?;
+    let mut dependency_manifests = dependencies.manifests.clone();
+    let hosted = host(&mut read, &mut dependency_manifests)?;
+    for manifest in &read {
+        write_manifest(manifests, manifest)?;
+    }
+    for manifest in &dependency_manifests {
+        write_manifest(&manifests.join(DEPENDENCIES), manifest)?;
+    }
+    let hosted_manifests = manifests.join(HOSTED);
+    match std::fs::remove_dir_all(&hosted_manifests) {
+        Ok(()) => {}
+        Err(error) if error.kind() == std::io::ErrorKind::NotFound => {}
+        Err(error) => {
+            return Err(format!(
+                "cannot empty {}: {error}",
+                hosted_manifests.display()
+            ));
+        }
+    }
+    for written in &hosted {
+        write_json(
+            &hosted_manifests,
+            &manifest_file_name(Unit::Library, &written.crate_name),
+            written,
+        )?;
+    }
+    let held_of = |unit: Unit, name: &str| -> Vec<&Manifest> {
+        let held = dependencies.held.get(&(unit, name.to_owned()));
+        dependency_manifests
+            .iter()
+            .filter(|manifest| held.is_some_and(|held| held.contains(&manifest.crate_name)))
+            .collect()
+    };
     let library = read.iter().find(|manifest| manifest.unit == Unit::Library);
     let mut islands: Vec<(Built<'_>, Vec<&Manifest>)> = Vec::new();
     if let Some(library) = library {
@@ -95,18 +115,39 @@ pub(in crate::driver) fn build_islands(
             .collect();
         islands.push((Built::Binary(target), held));
     }
-    // What is written into a dependency is compiled once for each target an island is
-    // compiled for, by the first island of that target.
-    let targets: BTreeMap<&str, (&IslandTarget, u64)> = islands
-        .iter()
-        .filter_map(|(_, held)| Some((held_target(held)?, held.last()?.atomic_width)))
-        .map(|(target, width)| (target.triple.as_str(), (target, width)))
-        .collect();
-    for (target, width) in targets.values() {
-        clean_dependencies(cargo, target, *width)?;
-    }
     for (built, held) in &islands {
         build_or_leave_out(cargo, manifests, built, held, out)?;
     }
     Ok(())
+}
+
+/// Merges what each crate's island writes into linked crates into the manifest of each such
+/// crate that has an island of its own, among the package's `own` and its `dependencies`, and
+/// gives what is written into each other crate.
+fn host(own: &mut [Manifest], dependencies: &mut [Manifest]) -> Result<Vec<Hosted>, String> {
+    let all: Vec<Hosted> = own
+        .iter()
+        .chain(dependencies.iter())
+        .flat_map(|manifest| manifest.hosted.iter().cloned())
+        .collect();
+    let mut alone: Vec<Hosted> = Vec::new();
+    for written in all {
+        let with_island = own
+            .iter_mut()
+            .chain(dependencies.iter_mut())
+            .find(|manifest| {
+                manifest.unit == Unit::Library && manifest.crate_name == written.crate_name
+            });
+        match with_island {
+            Some(manifest) => merge_records(&mut manifest.records, &written.records)?,
+            None => match alone
+                .iter_mut()
+                .find(|known| known.crate_name == written.crate_name)
+            {
+                Some(known) => merge_records(&mut known.records, &written.records)?,
+                None => alone.push(written),
+            },
+        }
+    }
+    Ok(alone)
 }

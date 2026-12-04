@@ -7,9 +7,11 @@
 /// The support source as a module of this crate, which is how a crate with islands has it.
 #[path = "../../../rydshift_island/src/support.rs"]
 mod support;
-/// The island's half of the byte codec, likewise.
+/// The island's half of the byte codec, likewise, public as an injected crate has it for the
+/// crates whose codecs write through it.
+#[doc(hidden)]
 #[path = "../../../rydshift_island/src/wire/mod.rs"]
-mod wire;
+pub mod wire;
 
 mod copied;
 mod entries;

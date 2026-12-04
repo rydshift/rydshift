@@ -99,8 +99,11 @@ the text of `rydshift_island`'s sources.
     a back end expresses. `home.rs` is where the IR has an island function compiled.
     `select/` decides which items are set aside and which of them an export reaches
     (`kept.rs`: the types whose values stay in the island; `build.rs`: what the island's
-    build is told); `shim.rs` writes the exports as Rust, and the codec of each struct and
-    enum that crosses; `manifest.rs` is what the analysis hands the island's build.
+    build is told: the records the exports reach, through those each record reaches, each
+    into the crate that writes it); `shim.rs` writes the exports as Rust, and the codec of each
+    struct and enum that crosses, in a module of its own beside them; `manifest.rs` is what the
+    analysis hands the island's build, the records included, which the island's session writes
+    out once the build has merged in what other crates write into the crate.
   - `src/plugin/`: the contract between the driver and a back end: one request on the
     plugin's standard input and one answer on its standard output, each JSON, with the
     build's options (`Islands`); `serve` is a plugin's `main`. A crate crosses without the

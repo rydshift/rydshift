@@ -15,6 +15,7 @@ pub mod crossed_ordered;
 pub mod crossed_paths;
 pub mod crossed_rows;
 pub mod crossed_scalars;
+pub mod crossed_sealed;
 pub mod crossed_sequences;
 pub mod crossed_shapes;
 pub mod crossed_threads;

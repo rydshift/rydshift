@@ -6,7 +6,7 @@ use crate::island::manifest::Position;
 
 /// The end of a module, as a place in a source file: where something is written that must
 /// be able to name what the module declares, whatever its visibility.
-#[derive(Clone, PartialEq, Eq, PartialOrd, Ord, Debug)]
+#[derive(serde::Serialize, serde::Deserialize, Clone, PartialEq, Eq, PartialOrd, Ord, Debug)]
 pub struct Place {
     /// The source file the module is written in, as it is found on disk.
     pub file: PathBuf,

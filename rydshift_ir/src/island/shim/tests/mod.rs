@@ -1,14 +1,17 @@
 //! The Rust written into a crate with islands, as text.
 
+use std::collections::BTreeSet;
 use std::path::{Path, PathBuf};
 
 use super::{
-    Copied, Exported, Released, entries_module, entry_exports, exports_module, support_module,
-    wire_files, wire_module,
+    Copied, Exported, Released, codecs_module, entries_module, entry_exports, exports_module,
+    support_module, wire_files, wire_module,
 };
 use crate::island::classification::crossing::{Access, Borrowed, Crossing, Given, Lend};
 use crate::island::classification::homes::{Home, Place, Safety};
-use crate::island::classification::records::{Fields, Record, RecordCrossing, RecordShape, Ways};
+use crate::island::classification::records::{
+    Fields, Record, RecordCodec, RecordCrossing, RecordShape, Ways,
+};
 use crate::island::home::{DirectParam, Scalar};
 use crate::island::manifest::Position;
 use crate::types::{FloatType, IntType};
@@ -36,8 +39,11 @@ fn record(name: &str, shape: RecordShape) -> Record {
         parameters: Vec::new(),
         bounds: Vec::new(),
         place: place(),
-        shape,
-        crossing: RecordCrossing::Bytes { ways: Ways::Both },
+        codec: RecordCodec::Fields {
+            shape,
+            crossing: RecordCrossing::Bytes { ways: Ways::Both },
+        },
+        uses: BTreeSet::new(),
     }
 }
 
@@ -55,7 +61,6 @@ fn export(name: &str, crossing: &Crossing, home: &Home) -> String {
             crossing,
             home,
         }],
-        &[],
         &[],
     )
 }
@@ -106,7 +111,7 @@ fn a_function_that_returns_nothing_and_an_unsafe_one() {
         },
     ];
     assert_eq!(
-        exports_module(&functions, &[], &[]),
+        exports_module(&functions, &[]),
         "mod __rydshift_exports { use super::*; #[unsafe(export_name = \"__rydshift_island_1\")] pub extern \"C\" fn island_1() { crate::__rydshift_support::guarded(|| super::pulse()) } #[unsafe(export_name = \"__rydshift_island_2\")] pub extern \"C\" fn island_2(argument0: char) { crate::__rydshift_support::guarded(|| unsafe { super::r#match(argument0) }) } }"
     );
 }
@@ -202,7 +207,8 @@ fn what_is_written_into_a_module_is_one_line() {
         crossing: &crossing,
         home: &pulse,
     }];
-    assert!(!exports_module(&functions, &[&row], &[]).contains('\n'));
+    assert!(!exports_module(&functions, &[]).contains('\n'));
+    assert!(!codecs_module(&[&row]).contains('\n'));
 }
 
 #[test]
@@ -211,7 +217,7 @@ fn the_support_and_the_codec_are_the_sources_the_exports_name() {
     assert!(support.starts_with("mod __rydshift_support {\n"));
     assert!(support.contains("pub fn guarded<") && support.contains("pub fn answered<"));
     assert!(support.ends_with('}'));
-    assert_eq!(wire_module(), "mod __rydshift_wire;");
+    assert_eq!(wire_module(), "#[doc(hidden)] pub mod __rydshift_wire;");
     let files = wire_files(Path::new("/crate/src/lib.rs"));
     let file = |name: &str| {
         files
@@ -220,7 +226,7 @@ fn the_support_and_the_codec_are_the_sources_the_exports_name() {
             .map(|file| file.source.as_str())
             .unwrap_or_default()
     };
-    assert_eq!(files.len(), 7);
+    assert_eq!(files.len(), 8);
     for (name, named) in [
         ("mod.rs", "pub trait Encode"),
         ("mod.rs", "pub trait Decode"),
@@ -364,7 +370,6 @@ fn a_value_the_host_lets_go_of_is_dropped_in_the_island() {
     assert_eq!(
         exports_module(
             &[],
-            &[],
             &[Released {
                 export: "rydshift:lib:buffers:drop:2",
                 function: "drop_2".to_owned(),
@@ -380,7 +385,6 @@ fn a_value_the_host_lets_go_of_is_dropped_in_the_island() {
 #[test]
 fn a_value_that_borrows_is_dropped_with_its_lifetimes_elided() {
     let written = exports_module(
-        &[],
         &[],
         &[Released {
             export: "rydshift:lib:readers:drop:3",
@@ -399,7 +403,6 @@ fn a_value_that_borrows_is_dropped_with_its_lifetimes_elided() {
 #[test]
 fn a_value_of_a_copy_type_is_copied_into_a_box_of_its_own() {
     let written = exports_module(
-        &[],
         &[],
         &[Released {
             export: "rydshift:lib:starts:drop:4",

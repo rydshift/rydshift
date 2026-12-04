@@ -1,11 +1,26 @@
 //! The codec of a struct or an enum: its fields in order, after the number of its variant,
 //! and for a linked type generic over what the type is.
 
-use super::super::exports_module;
+use std::collections::BTreeSet;
+
+use super::super::{codecs_module, record_injections};
 use super::{place, record};
+use crate::island::classification::homes::Place;
 use crate::island::classification::records::{
-    Fields, Record, RecordCrossing, RecordParameter, RecordShape, Ways,
+    Fields, Record, RecordCodec, RecordCrossing, RecordParameter, RecordShape, Ways,
 };
+use crate::island::manifest::Position;
+
+/// `record`, crossing as `crossing`.
+fn crossing_as(mut record: Record, crossing: RecordCrossing) -> Record {
+    if let RecordCodec::Fields {
+        crossing: known, ..
+    } = &mut record.codec
+    {
+        *known = crossing;
+    }
+    record
+}
 
 #[test]
 fn a_struct_is_its_fields_in_order_whatever_they_are_named() {
@@ -17,25 +32,25 @@ fn a_struct_is_its_fields_in_order_whatever_they_are_named() {
         ])),
     );
     assert_eq!(
-        exports_module(&[], &[&named], &[]),
-        "mod __rydshift_exports { use super::*; impl crate::__rydshift_wire::Encode for super::Row { fn encode(&self, output: &mut ::std::vec::Vec<u8>) -> ::core::result::Result<(), crate::__rydshift_wire::TooLong> { match self { Self { output: field0, r#type: field1 } => { crate::__rydshift_wire::Encode::encode(field0, output)?; crate::__rydshift_wire::Encode::encode(field1, output)?; ::core::result::Result::Ok(()) } } } } impl crate::__rydshift_wire::Decode for super::Row { fn decode(input: &mut crate::__rydshift_wire::Input<'_>) -> ::core::result::Result<Self, crate::__rydshift_wire::Malformed> { ::core::result::Result::Ok(Self { output: crate::__rydshift_wire::Decode::decode(input)?, r#type: crate::__rydshift_wire::Decode::decode(input)? }) } } }"
+        codecs_module(&[&named]),
+        "mod __rydshift_codecs { impl crate::__rydshift_wire::Encode for super::Row { fn encode(&self, output: &mut ::std::vec::Vec<u8>) -> ::core::result::Result<(), crate::__rydshift_wire::TooLong> { match self { Self { output: field0, r#type: field1 } => { crate::__rydshift_wire::Encode::encode(field0, output)?; crate::__rydshift_wire::Encode::encode(field1, output)?; ::core::result::Result::Ok(()) } } } } impl crate::__rydshift_wire::Decode for super::Row { fn decode(input: &mut crate::__rydshift_wire::Input<'_>) -> ::core::result::Result<Self, crate::__rydshift_wire::Malformed> { ::core::result::Result::Ok(Self { output: crate::__rydshift_wire::Decode::decode(input)?, r#type: crate::__rydshift_wire::Decode::decode(input)? }) } } }"
     );
 }
 
 #[test]
 fn a_struct_crossing_one_way_has_only_that_half_of_its_codec() {
-    let given = Record {
-        crossing: RecordCrossing::Bytes { ways: Ways::Given },
-        ..record("Given", RecordShape::Struct(Fields::Tuple(1)))
-    };
-    let written = exports_module(&[], &[&given], &[]);
+    let given = crossing_as(
+        record("Given", RecordShape::Struct(Fields::Tuple(1))),
+        RecordCrossing::Bytes { ways: Ways::Given },
+    );
+    let written = codecs_module(&[&given]);
     assert!(written.contains("crate::__rydshift_wire::Encode for super::Given {"));
     assert!(!written.contains("Decode for super::Given"));
-    let lent = Record {
-        crossing: RecordCrossing::Bytes { ways: Ways::Lent },
-        ..record("Lent", RecordShape::Struct(Fields::Tuple(1)))
-    };
-    let written = exports_module(&[], &[&lent], &[]);
+    let lent = crossing_as(
+        record("Lent", RecordShape::Struct(Fields::Tuple(1))),
+        RecordCrossing::Bytes { ways: Ways::Lent },
+    );
+    let written = codecs_module(&[&lent]);
     assert!(written.contains("crate::__rydshift_wire::Decode for super::Lent {"));
     assert!(!written.contains("Encode for super::Lent"));
 }
@@ -43,7 +58,7 @@ fn a_struct_crossing_one_way_has_only_that_half_of_its_codec() {
 #[test]
 fn a_struct_of_positions_and_one_of_nothing() {
     let pair = record("Pair", RecordShape::Struct(Fields::Tuple(2)));
-    let written = exports_module(&[], &[&pair], &[]);
+    let written = codecs_module(&[&pair]);
     assert!(
         written.contains("match self { Self(field0, field1) => { ") && written.contains(
             "::core::result::Result::Ok(Self(crate::__rydshift_wire::Decode::decode(input)?, crate::__rydshift_wire::Decode::decode(input)?))"
@@ -51,7 +66,7 @@ fn a_struct_of_positions_and_one_of_nothing() {
         "{written}"
     );
     let marker = record("Marker", RecordShape::Struct(Fields::Unit));
-    let written = exports_module(&[], &[&marker], &[]);
+    let written = codecs_module(&[&marker]);
     assert!(
         written.contains("match self { Self => { ::core::result::Result::Ok(()) } }")
             && written.contains("{ ::core::result::Result::Ok(Self) }"),
@@ -79,10 +94,13 @@ fn a_linked_type_has_a_codec_generic_over_it_requiring_what_it_requires() {
         ],
         bounds: vec!["T: core::marker::Copy".to_owned()],
         place: place(),
-        shape: RecordShape::Struct(Fields::Tuple(1)),
-        crossing: RecordCrossing::Bytes { ways: Ways::Both },
+        codec: RecordCodec::Fields {
+            shape: RecordShape::Struct(Fields::Tuple(1)),
+            crossing: RecordCrossing::Bytes { ways: Ways::Both },
+        },
+        uses: BTreeSet::new(),
     };
-    let written = exports_module(&[], &[&reading], &[]);
+    let written = codecs_module(&[&reading]);
     assert!(
         written.contains(
             "impl<T: crate::__rydshift_wire::Encode, U: crate::__rydshift_wire::Encode + ?::core::marker::Sized, const N: usize> crate::__rydshift_wire::Encode for ::dependency::Reading<T, U, N> where T: core::marker::Copy {"
@@ -107,15 +125,15 @@ fn an_enum_is_the_number_of_its_variant_and_then_the_variant() {
         ]),
     );
     assert_eq!(
-        exports_module(&[], &[&shape], &[]),
-        "mod __rydshift_exports { use super::*; impl crate::__rydshift_wire::Encode for super::Shape { fn encode(&self, output: &mut ::std::vec::Vec<u8>) -> ::core::result::Result<(), crate::__rydshift_wire::TooLong> { match self { Self::Empty => { crate::__rydshift_wire::encode_variant(0, output)?; ::core::result::Result::Ok(()) } Self::Circle(field0) => { crate::__rydshift_wire::encode_variant(1, output)?; crate::__rydshift_wire::Encode::encode(field0, output)?; ::core::result::Result::Ok(()) } Self::Rectangle { width: field0, height: field1 } => { crate::__rydshift_wire::encode_variant(2, output)?; crate::__rydshift_wire::Encode::encode(field0, output)?; crate::__rydshift_wire::Encode::encode(field1, output)?; ::core::result::Result::Ok(()) } } } } impl crate::__rydshift_wire::Decode for super::Shape { fn decode(input: &mut crate::__rydshift_wire::Input<'_>) -> ::core::result::Result<Self, crate::__rydshift_wire::Malformed> { match crate::__rydshift_wire::decode_variant(input)? { 0 => ::core::result::Result::Ok(Self::Empty), 1 => ::core::result::Result::Ok(Self::Circle(crate::__rydshift_wire::Decode::decode(input)?)), 2 => ::core::result::Result::Ok(Self::Rectangle { width: crate::__rydshift_wire::Decode::decode(input)?, height: crate::__rydshift_wire::Decode::decode(input)? }), index => ::core::result::Result::Err(crate::__rydshift_wire::Malformed::Variant(index)) } } } }"
+        codecs_module(&[&shape]),
+        "mod __rydshift_codecs { impl crate::__rydshift_wire::Encode for super::Shape { fn encode(&self, output: &mut ::std::vec::Vec<u8>) -> ::core::result::Result<(), crate::__rydshift_wire::TooLong> { match self { Self::Empty => { crate::__rydshift_wire::encode_variant(0, output)?; ::core::result::Result::Ok(()) } Self::Circle(field0) => { crate::__rydshift_wire::encode_variant(1, output)?; crate::__rydshift_wire::Encode::encode(field0, output)?; ::core::result::Result::Ok(()) } Self::Rectangle { width: field0, height: field1 } => { crate::__rydshift_wire::encode_variant(2, output)?; crate::__rydshift_wire::Encode::encode(field0, output)?; crate::__rydshift_wire::Encode::encode(field1, output)?; ::core::result::Result::Ok(()) } } } } impl crate::__rydshift_wire::Decode for super::Shape { fn decode(input: &mut crate::__rydshift_wire::Input<'_>) -> ::core::result::Result<Self, crate::__rydshift_wire::Malformed> { match crate::__rydshift_wire::decode_variant(input)? { 0 => ::core::result::Result::Ok(Self::Empty), 1 => ::core::result::Result::Ok(Self::Circle(crate::__rydshift_wire::Decode::decode(input)?)), 2 => ::core::result::Result::Ok(Self::Rectangle { width: crate::__rydshift_wire::Decode::decode(input)?, height: crate::__rydshift_wire::Decode::decode(input)? }), index => ::core::result::Result::Err(crate::__rydshift_wire::Malformed::Variant(index)) } } } }"
     );
 }
 
 #[test]
 fn an_enum_of_no_variants_has_no_value_to_write_and_none_to_read() {
     let never = record("Never", RecordShape::Enum(Vec::new()));
-    let written = exports_module(&[], &[&never], &[]);
+    let written = codecs_module(&[&never]);
     assert!(
         written.contains("{ match *self {} }")
             && written.contains("{ index => ::core::result::Result::Err(crate::__rydshift_wire::Malformed::Variant(index)) }"),
@@ -129,11 +147,14 @@ fn a_struct_that_borrows_is_lent_from_what_is_held_for_each_field_at_every_lifet
         "Rules",
         RecordShape::Struct(Fields::Named(vec!["names".to_owned(), "limit".to_owned()])),
     );
-    rules.crossing = RecordCrossing::Borrowing {
-        lifetimes: 2,
-        ways: Ways::Lent,
-    };
-    let written = exports_module(&[], &[&rules], &[]);
+    rules = crossing_as(
+        rules,
+        RecordCrossing::Borrowing {
+            lifetimes: 2,
+            ways: Ways::Lent,
+        },
+    );
+    let written = codecs_module(&[&rules]);
     let lend = "crate::__rydshift_wire::lend";
     for expected in [
         format!(
@@ -161,11 +182,14 @@ fn an_enum_that_borrows_reads_the_fields_of_the_variant_it_is() {
             ("Named".to_owned(), Fields::Tuple(2)),
         ]),
     );
-    shape.crossing = RecordCrossing::Borrowing {
-        lifetimes: 1,
-        ways: Ways::Lent,
-    };
-    let written = exports_module(&[], &[&shape], &[]);
+    shape = crossing_as(
+        shape,
+        RecordCrossing::Borrowing {
+            lifetimes: 1,
+            ways: Ways::Lent,
+        },
+    );
+    let written = codecs_module(&[&shape]);
     let lend = "crate::__rydshift_wire::lend";
     for expected in [
         "match held.variant() { 0 => ::core::result::Result::Ok(Self::Empty), 1 => ::core::result::Result::Ok(Self::Named(held.field(0)?, held.field(1)?)), index => ::core::result::Result::Err(crate::__rydshift_wire::Malformed::Variant(index)) }".to_owned(),
@@ -183,11 +207,14 @@ fn a_struct_that_borrows_given_back_is_written_as_what_it_borrows_and_never_read
         "Finding",
         RecordShape::Struct(Fields::Named(vec!["name".to_owned()])),
     );
-    finding.crossing = RecordCrossing::Borrowing {
-        lifetimes: 0,
-        ways: Ways::Given,
-    };
-    let written = exports_module(&[], &[&finding], &[]);
+    finding = crossing_as(
+        finding,
+        RecordCrossing::Borrowing {
+            lifetimes: 0,
+            ways: Ways::Given,
+        },
+    );
+    let written = codecs_module(&[&finding]);
     assert!(
         written.contains("impl crate::__rydshift_wire::Encode for super::Finding {"),
         "{written}"
@@ -195,14 +222,63 @@ fn a_struct_that_borrows_given_back_is_written_as_what_it_borrows_and_never_read
     assert!(!written.contains("Decode for"), "{written}");
     assert!(!written.contains("Lent<'held>"), "{written}");
     // Both ways, it is written and lent.
-    finding.crossing = RecordCrossing::Borrowing {
-        lifetimes: 1,
-        ways: Ways::Both,
-    };
-    let both = exports_module(&[], &[&finding], &[]);
+    finding = crossing_as(
+        finding,
+        RecordCrossing::Borrowing {
+            lifetimes: 1,
+            ways: Ways::Both,
+        },
+    );
+    let both = codecs_module(&[&finding]);
     assert!(both.contains("Encode for super::Finding {"), "{both}");
     assert!(
         both.contains("Lent<'held> for super::Finding<'held>"),
         "{both}"
     );
+}
+
+#[test]
+fn a_linked_type_only_its_crate_can_build_crosses_through_that_crates_codec() {
+    let error = Record {
+        name: "::parser::Error".to_owned(),
+        parameters: Vec::new(),
+        bounds: Vec::new(),
+        place: place(),
+        codec: RecordCodec::Bridged {
+            host: "parser".to_owned(),
+            ways: Ways::Both,
+        },
+        uses: BTreeSet::new(),
+    };
+    let wire = "crate::__rydshift_wire";
+    let host = "::parser::__rydshift_wire";
+    assert_eq!(
+        codecs_module(&[&error]),
+        format!(
+            "mod __rydshift_codecs {{ impl {wire}::Encode for ::parser::Error {{ fn encode(&self, output: &mut ::std::vec::Vec<u8>) -> ::core::result::Result<(), {wire}::TooLong> {{ {host}::Encode::encode(self, output).map_err(|too_long| {wire}::TooLong(too_long.0)) }} }} impl {wire}::Decode for ::parser::Error {{ fn decode(input: &mut {wire}::Input<'_>) -> ::core::result::Result<Self, {wire}::Malformed> {{ let mut bridged = {host}::Input::new(input.rest()); let value = <Self as {host}::Decode>::decode(&mut bridged).map_err(|malformed| {{ let (kind, detail) = malformed.parts(); {wire}::Malformed::from_parts(kind, detail) }})?; *input = {wire}::Input::new(bridged.rest()); ::core::result::Result::Ok(value) }} }} }}"
+        )
+    );
+}
+
+#[test]
+fn the_codecs_of_one_module_are_written_together_before_its_end() {
+    let row = record("Row", RecordShape::Struct(Fields::Unit));
+    let column = record("Column", RecordShape::Struct(Fields::Unit));
+    let mut elsewhere = record("Cell", RecordShape::Struct(Fields::Unit));
+    elsewhere.place = Place {
+        file: "cells.rs".into(),
+        position: Position::Brace(12),
+    };
+    let injections = record_injections([&row, &elsewhere, &column]);
+    assert_eq!(injections.len(), 2);
+    let together = injections
+        .iter()
+        .find(|injection| injection.file == place().file)
+        .map(|injection| injection.source.as_str())
+        .unwrap_or_default();
+    assert!(
+        together.contains("for super::Row {") && together.contains("for super::Column {"),
+        "{together}"
+    );
+    assert!(!together.contains('\n'), "{together}");
 }

@@ -264,7 +264,8 @@ which depends on the other; `dependency_base` has an item that cannot be transla
 nothing reaches, and a build script. `dependency_derive/` is a derive both use, which runs on
 the host. `either_two/` is a crate named `either` of a later major version than the one from
 crates.io `fixtures_dependent` also uses: two crates of one name in one build. `islands_dependency/` is a dependency of `fixtures_islands` with functions
-set aside for an island. `threads/` (`fixtures_threads`) opts in to islands and runs
+set aside for an island, and `islands_sealed_dependency/` one with none, whose types only it can
+build, so that the codecs a crate's island writes into it are its only island source. `threads/` (`fixtures_threads`) opts in to islands and runs
 threads: a back end that expresses them (Swift) translates them, and for one that does not
 (TypeScript) its island is compiled for threads, apart from `fixtures_islands`, whose island
 is not.

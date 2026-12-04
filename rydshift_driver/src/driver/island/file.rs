@@ -154,7 +154,6 @@ impl FileCrate {
             target_dir: &target_dir,
             targets: &targets,
             binaries: &binaries,
-            dependencies: &[],
         };
         // A single file has no dependencies.
         build_islands(&cargo, &manifests, out, &DependencyIslands::default())
