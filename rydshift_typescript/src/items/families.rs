@@ -16,7 +16,7 @@ use super::super::TsCodegen;
 use super::super::calls::instantiate::instantiate_type;
 use super::super::js::TypeParam;
 use super::super::names::Positional;
-use super::super::runtime::RuntimeType;
+use super::super::runtime::types::RuntimeType;
 use super::projections::collect_projections;
 
 /// The member of a `TypeLambda` its arguments are read from, and the one that gives the type.

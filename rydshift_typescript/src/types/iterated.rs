@@ -5,7 +5,7 @@ use rydshift_ir::std_item::iterator_type::{Owner, StdIterator};
 use rydshift_ir::types::Type;
 
 use super::super::TsCodegen;
-use super::super::runtime::RuntimeType;
+use super::super::runtime::types::RuntimeType;
 use crate::decisions::IntegerHolding;
 
 impl<'a> TsCodegen<'_, 'a> {

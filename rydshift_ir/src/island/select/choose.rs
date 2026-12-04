@@ -3,7 +3,8 @@
 
 use std::collections::{BTreeMap, BTreeSet};
 
-use super::super::classification::{Candidate, CannotCross, Classification};
+use super::super::classification::refusals::CannotCross;
+use super::super::classification::{Candidate, Classification};
 use super::{Export, follow, is_reached, island_export};
 use crate::backend::IslandHost;
 use crate::symbol::SymbolId;

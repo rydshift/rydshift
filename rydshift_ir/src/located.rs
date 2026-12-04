@@ -1,7 +1,8 @@
 //! The location a call hands what a back end lowers it to: the runtime of each back end models a
 //! trait whose standard impls track their caller as one whose methods take a location.
 
-use crate::call::{Call, CallItem, StdTraitMethodName, TraitMethodId};
+use crate::call::std_methods::StdTraitMethodName;
+use crate::call::{Call, CallItem, TraitMethodId};
 use crate::operator::{BinaryOp, UnaryOp};
 use crate::std_item::StdTrait;
 use crate::std_item::clone::CloneFunction;

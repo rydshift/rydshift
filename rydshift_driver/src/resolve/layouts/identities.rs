@@ -303,11 +303,11 @@ impl<'tcx> Resolver<'tcx> {
             .iter()
             .filter(|template| template.owner == symbol && template.associated.is_none())
         {
-            let rebuilt = portable::rebuild(self.tcx, &template.ty).and_then(|ty| {
+            let rebuilt = portable::rebuilt::rebuild(self.tcx, &template.ty).and_then(|ty| {
                 template
                     .atoms
                     .iter()
-                    .map(|atom| portable::rebuild(self.tcx, atom))
+                    .map(|atom| portable::rebuilt::rebuild(self.tcx, atom))
                     .collect::<Result<Vec<_>, _>>()
                     .map(|atoms| (ty, atoms))
             });

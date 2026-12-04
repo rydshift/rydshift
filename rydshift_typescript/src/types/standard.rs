@@ -5,7 +5,7 @@ use rydshift_ir::std_item::StdType;
 use rydshift_ir::types::{IntType, Type};
 
 use super::super::runtime::records::AssertKind;
-use super::super::{TsCodegen, runtime::RuntimeType};
+use super::super::{TsCodegen, runtime::types::RuntimeType};
 
 mod platform;
 

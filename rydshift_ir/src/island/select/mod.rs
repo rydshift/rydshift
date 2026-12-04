@@ -9,10 +9,9 @@ mod shared;
 
 use std::collections::{BTreeMap, BTreeSet};
 
-use super::classification::{
-    Candidate, CannotCross, Classification, HandleHosting, Hosting, ItemNeeds, Owner, Reach,
-    Session,
-};
+use super::classification::handles::HandleHosting;
+use super::classification::refusals::CannotCross;
+use super::classification::{Candidate, Classification, Hosting, ItemNeeds, Owner, Reach, Session};
 use super::manifest::{IslandBuild, crate_key, export_name};
 use crate::adt::Opaque;
 use crate::backend::{Capabilities, IslandSupport};

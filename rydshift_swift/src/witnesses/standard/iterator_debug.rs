@@ -29,7 +29,7 @@ impl SwiftCodegen<'_> {
         };
         match ty {
             Type::Std(StdType::SliceIter | StdType::SliceIterMut, _) => {
-                let Some(item_type) = types::yielded(ty) else {
+                let Some(item_type) = types::iterators::yielded(ty) else {
                     self.error(
                         span,
                         "rydshift: an iterator's `Debug` without its item type",
@@ -60,7 +60,7 @@ impl SwiftCodegen<'_> {
                 .member("BytesDebug", Vec::new()),
             ),
             Type::Std(StdType::OptionIter, _) => {
-                let Some(item_type) = types::yielded(ty) else {
+                let Some(item_type) = types::iterators::yielded(ty) else {
                     self.error(
                         span,
                         "rydshift: an iterator's `Debug` without its item type",
@@ -380,7 +380,7 @@ impl SwiftCodegen<'_> {
             );
             return None;
         };
-        let Some(item) = types::yielded(&inner.trait_ref.self_ty) else {
+        let Some(item) = types::iterators::yielded(&inner.trait_ref.self_ty) else {
             self.error(
                 span,
                 "rydshift: an iterator's `Debug` without its nested item type",

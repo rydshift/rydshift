@@ -17,7 +17,7 @@ use super::{Held, Instantiation, Toward};
 use crate::body::Lowering;
 use crate::runtime::{Runtime, Viewed};
 use crate::swift::{Expression as SwiftExpression, Statement};
-use crate::types::yielded;
+use crate::types::iterators::yielded;
 
 mod objects;
 pub(crate) mod recorded;

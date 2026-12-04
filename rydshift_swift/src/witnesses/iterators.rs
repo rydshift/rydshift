@@ -55,7 +55,7 @@ impl SwiftCodegen<'_> {
         span: SpanId,
     ) -> Option<SwiftType> {
         let ty = &proof.trait_ref.self_ty;
-        if types::yielded(ty).is_none() {
+        if types::iterators::yielded(ty).is_none() {
             return Some(runtime_type(
                 Runtime::SteppedClone,
                 vec![item, self.witness_type(proof, span)?],
@@ -69,7 +69,9 @@ impl SwiftCodegen<'_> {
     /// at the arguments its type puts in its impl of `Iterator`, or one whose `Item` the code
     /// holds as a parameter of its type's or a bound proves.
     fn iterated(&self, ty: &Type, span: SpanId) -> Option<SwiftType> {
-        if let Some(item) = types::yielded(ty).or_else(|| self.context.index.iterator_item(ty)) {
+        if let Some(item) =
+            types::iterators::yielded(ty).or_else(|| self.context.index.iterator_item(ty))
+        {
             return self.swift_type(&item, Some(span));
         }
         let projection = Type::Projection {

@@ -143,9 +143,11 @@ impl<'tcx> Resolver<'tcx> {
                     written
                         .iter()
                         .map(|need| {
-                            super::portable::rebuild(self.tcx, &need.ty).map(|ty| LayoutNeed {
-                                ty,
-                                kind: need.kind,
+                            super::portable::rebuilt::rebuild(self.tcx, &need.ty).map(|ty| {
+                                LayoutNeed {
+                                    ty,
+                                    kind: need.kind,
+                                }
                             })
                         })
                         .collect::<Result<Vec<_>, _>>()

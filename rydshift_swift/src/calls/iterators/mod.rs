@@ -4,6 +4,7 @@ mod accumulated;
 mod coerced;
 pub(in crate::calls) mod collect;
 mod given_up;
+mod handed;
 mod methods;
 pub(in crate::calls) mod owning;
 pub(in crate::calls) mod receivers;
@@ -26,8 +27,9 @@ use crate::body::Lowering;
 use crate::runtime::Runtime;
 use crate::runtime::thrown::panics;
 use crate::swift::{Expression as SwiftExpression, Literal, Statement, Type as SwiftType};
+use crate::types::integer;
 use crate::types::iterators::Asked;
-use crate::types::{integer, yielded};
+use crate::types::iterators::yielded;
 
 /// How a method of the runtime's `Iter` is called: whether it may panic, and so is tried.
 #[derive(Clone, Copy, PartialEq, Eq)]

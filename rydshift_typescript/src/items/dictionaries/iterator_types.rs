@@ -7,10 +7,10 @@ use rydshift_ir::types::{IntType, Type};
 
 use crate::TsCodegen;
 use crate::js::{Param as JsParam, TypeParam};
-use crate::runtime::RuntimeType;
 use crate::runtime::iterator::IteratorRecordMethod;
 use crate::runtime::iterator_overrides::{IteratorOverride, OwnConsumer};
 use crate::runtime::records::RecordParameter;
+use crate::runtime::types::RuntimeType;
 use crate::types::size_hint_type;
 
 /// The type parameter of what an iterator's own `fold` accumulates.

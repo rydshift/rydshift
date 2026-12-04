@@ -15,10 +15,11 @@ use crate::calls::records::members::runtime_bound;
 use crate::items::substitutions::{substitute_trait_ref, substitute_trait_type};
 use crate::js::Param as JsParam;
 use crate::names::value_case;
+use crate::runtime::RuntimeValue;
 use crate::runtime::dynamic::{DynField, DynRecord};
 use crate::runtime::records::RecordParameter;
 use crate::runtime::trait_records::TraitMethod;
-use crate::runtime::{RuntimeType, RuntimeValue};
+use crate::runtime::types::RuntimeType;
 
 impl<'a> TsCodegen<'_, 'a> {
     /// `{ method }` of a view or of `ToString` of a trait object, borrowed mutably where `lent`:

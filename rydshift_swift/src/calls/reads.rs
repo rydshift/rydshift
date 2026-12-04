@@ -2,7 +2,8 @@
 //! and `split`, each the runtime's, handed the witness of the reader's impl where it reads
 //! through it.
 
-use rydshift_ir::call::{Call, StdTraitMethodName};
+use rydshift_ir::call::Call;
+use rydshift_ir::call::std_methods::StdTraitMethodName;
 use rydshift_ir::expression::Expression;
 use rydshift_ir::std_item::io::{BufReadMethod, IoReadMethod};
 use rydshift_ir::symbol::SpanId;

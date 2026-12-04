@@ -3,7 +3,7 @@
 
 use super::super::exports_module;
 use super::{place, record};
-use crate::island::classification::{
+use crate::island::classification::records::{
     Fields, Record, RecordCrossing, RecordParameter, RecordShape, Ways,
 };
 

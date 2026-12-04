@@ -19,7 +19,7 @@ use crate::generics::proofs::Taken;
 use crate::items::objects::{Bounded, CrossingWay, ORIGINAL, Slot, SlotKind};
 use crate::runtime::Runtime;
 use crate::swift::{Argument, Cast, Expression as SwiftExpression, Statement, Type as SwiftType};
-use crate::types::yielded;
+use crate::types::iterators::yielded;
 
 /// What a crossing site meets where the body holds no proof of a method's own bounds at the object
 /// it crosses: the driver proves those of every object a body's values hold.

@@ -5,10 +5,10 @@ use std::collections::{BTreeMap, BTreeSet};
 
 use super::{analysed, declared, enabled, ids, item, place, site, span_id, symbol_id, symbols};
 use crate::adt::Opaque;
-use crate::island::classification::{
-    Access, Candidate, CannotCross, Classification, Crossing, Given, HandleHosting, HandleType,
-    Lend, Owner, Reach, Uncrossed, Why,
-};
+use crate::island::classification::crossing::{Access, Crossing, Given, Lend};
+use crate::island::classification::handles::{HandleHosting, HandleType};
+use crate::island::classification::refusals::{CannotCross, Uncrossed, Why};
+use crate::island::classification::{Candidate, Classification, Owner, Reach};
 use crate::island::manifest::Position;
 use crate::island::select::select;
 use crate::need::Need;

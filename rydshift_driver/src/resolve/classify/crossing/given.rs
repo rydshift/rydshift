@@ -2,7 +2,9 @@
 
 use rustc_hir::def_id::LocalDefId;
 use rustc_middle::ty::{IsRigid, Region, Ty, TyKind, TypingEnv, Unnormalized};
-use rydshift_ir::island::classification::{Given, Lend, Ways, Why};
+use rydshift_ir::island::classification::crossing::{Given, Lend};
+use rydshift_ir::island::classification::records::Ways;
+use rydshift_ir::island::classification::refusals::Why;
 use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::types::StdAssociatedType;
 

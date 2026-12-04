@@ -38,7 +38,7 @@ impl<'a> TsCodegen<'_, 'a> {
             let parameter_type = self.js.ty_union(vec![
                 self_type,
                 self.runtime_type_with_arguments(
-                    super::super::runtime::RuntimeType::Ref,
+                    super::super::runtime::types::RuntimeType::Ref,
                     vec![self.compile_type(self_ty)],
                 ),
             ]);
@@ -167,7 +167,7 @@ impl<'a> TsCodegen<'_, 'a> {
             self.js.ty_union(vec![
                 borrowed,
                 self.runtime_type_with_arguments(
-                    super::super::runtime::RuntimeType::Ref,
+                    super::super::runtime::types::RuntimeType::Ref,
                     vec![self.compile_type(self_ty)],
                 ),
             ])

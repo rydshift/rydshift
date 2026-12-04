@@ -5,9 +5,9 @@ use std::path::Path;
 
 use rydshift_island::source;
 
-use super::classification::{
-    Access, Borrowed, Crossing, Given, Home, Lend, Record, RecordCrossing, Safety,
-};
+use super::classification::crossing::{Access, Borrowed, Crossing, Given, Lend};
+use super::classification::homes::{Home, Safety};
+use super::classification::records::{Record, RecordCrossing};
 use super::manifest::{SourceFile, export_name};
 use crate::island::home::{DirectParam, Scalar};
 

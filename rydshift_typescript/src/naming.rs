@@ -14,8 +14,9 @@ use rydshift_ir::types::Type;
 use rydshift_ir::{Crate, CrateKind};
 
 use super::names::{NameScope, Positional, is_positional, is_reserved, value_case};
+use super::runtime::RuntimeValue;
 use super::runtime::javascript::AdtField;
-use super::runtime::{RuntimeType, RuntimeValue};
+use super::runtime::types::RuntimeType;
 
 /// How an item's Rust name becomes its output name.
 enum NameCase {

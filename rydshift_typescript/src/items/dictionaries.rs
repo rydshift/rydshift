@@ -23,11 +23,12 @@ use super::super::calls::records::members::runtime_bound;
 use super::super::js::{Param as JsParam, TypeParam};
 use super::super::names::value_case;
 use super::super::naming::RecordForm;
+use super::super::runtime::RuntimeValue;
 use super::super::runtime::dynamic::{AnyMember, DynDrop};
 use super::super::runtime::iterator::IteratorRecordMethod;
 use super::super::runtime::records::RecordParameter;
 use super::super::runtime::trait_records::{IteratorSupertrait, TraitMethod, TraitRecordMember};
-use super::super::runtime::{RuntimeType, RuntimeValue};
+use super::super::runtime::types::RuntimeType;
 use super::substitutions::{substitute_trait_ref, substitute_trait_type};
 use records::dyn_compatible;
 

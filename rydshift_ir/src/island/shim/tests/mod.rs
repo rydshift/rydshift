@@ -6,10 +6,9 @@ use super::{
     Copied, Exported, Released, entries_module, entry_exports, exports_module, support_module,
     wire_files, wire_module,
 };
-use crate::island::classification::{
-    Access, Borrowed, Crossing, Fields, Given, Home, Lend, Place, Record, RecordCrossing,
-    RecordShape, Safety,
-};
+use crate::island::classification::crossing::{Access, Borrowed, Crossing, Given, Lend};
+use crate::island::classification::homes::{Home, Place, Safety};
+use crate::island::classification::records::{Fields, Record, RecordCrossing, RecordShape};
 use crate::island::home::{DirectParam, Scalar};
 use crate::island::manifest::Position;
 use crate::types::{FloatType, IntType};

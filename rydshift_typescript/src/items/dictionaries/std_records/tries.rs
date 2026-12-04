@@ -7,7 +7,7 @@ use rydshift_ir::types::tried::standard_projections;
 use rydshift_ir::types::{AssociatedTypeId, StdAssociatedType, Type};
 
 use crate::TsCodegen;
-use crate::runtime::RuntimeType;
+use crate::runtime::types::RuntimeType;
 
 impl<'a> TsCodegen<'_, 'a> {
     /// What generic code makes, takes apart and makes again of a `Try` type, by `trait_id`, one

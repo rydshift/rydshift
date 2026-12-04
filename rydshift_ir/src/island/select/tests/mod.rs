@@ -8,9 +8,10 @@ use crate::backend::{
     Capabilities, CrateType, IslandArtifact, IslandHost, IslandMemory, IslandSupport, IslandTarget,
     LayoutHanding, OptInHint,
 };
+use crate::island::classification::crossing::Crossing;
+use crate::island::classification::homes::{Home, Place, Safety};
 use crate::island::classification::{
-    Audience, Candidate, Classification, Crossing, Home, Hosting, ItemNeeds, Owner, Place, Safety,
-    Session,
+    Audience, Candidate, Classification, Hosting, ItemNeeds, Owner, Session,
 };
 use crate::island::home::{Convention, DirectParam, Scalar};
 use crate::island::manifest::{Position, Unit};

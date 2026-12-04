@@ -1,7 +1,8 @@
 //! Methods of the standard library's traits, called by name: `Index::index`, `From::from`,
 //! `ToString::to_string` and their kin, by the impl their proof selects.
 
-use rydshift_ir::call::{Call, ProofSource, StdTraitMethod, StdTraitMethodName, TraitId};
+use rydshift_ir::call::std_methods::{StdTraitMethod, StdTraitMethodName};
+use rydshift_ir::call::{Call, ProofSource, TraitId};
 use rydshift_ir::expression::Expression;
 use rydshift_ir::std_item::fmt::Written;
 use rydshift_ir::std_item::{StdTrait, StdType};

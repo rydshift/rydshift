@@ -11,7 +11,7 @@ use super::super::runtime_type;
 use crate::SwiftCodegen;
 use crate::runtime::{Concurrency, Runtime};
 use crate::swift::Type as SwiftType;
-use crate::types::yielded;
+use crate::types::iterators::yielded;
 
 impl SwiftCodegen<'_> {
     /// The witness of the standard library's `IntoIterator` that `proof` selects: an iterator is

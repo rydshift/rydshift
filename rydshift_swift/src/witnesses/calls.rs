@@ -2,7 +2,8 @@
 //! proof selects: an impl a bound hands in or the crate writes, whose witness has its methods,
 //! and the runtime's witness of a view, of the ends of a range and of a type's identity.
 
-use rydshift_ir::call::{Call, Proof, ProofSource, RangeBoundsMethod, StdTraitMethodName, TraitId};
+use rydshift_ir::call::std_methods::{RangeBoundsMethod, StdTraitMethodName};
+use rydshift_ir::call::{Call, Proof, ProofSource, TraitId};
 use rydshift_ir::expression::Expression;
 use rydshift_ir::std_item::StdTrait;
 use rydshift_ir::std_item::fmt::Written;

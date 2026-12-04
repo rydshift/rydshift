@@ -10,9 +10,10 @@ use rydshift_ir::types::Type;
 use super::super::TsCodegen;
 use super::super::js::TypeParam;
 use super::super::names::Positional;
+use super::super::runtime::RuntimeValue;
 use super::super::runtime::dynamic::DestructorMember;
 use super::super::runtime::javascript::AdtField;
-use super::super::runtime::{RuntimeType, RuntimeValue};
+use super::super::runtime::types::RuntimeType;
 
 impl<'ir, 'a> TsCodegen<'ir, 'a> {
     pub(crate) fn checked_adt_literal(

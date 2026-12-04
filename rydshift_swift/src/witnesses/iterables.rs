@@ -15,7 +15,7 @@ use super::runtime_type;
 use crate::SwiftCodegen;
 use crate::runtime::Runtime;
 use crate::swift::Type as SwiftType;
-use crate::types::yielded;
+use crate::types::iterators::yielded;
 
 mod extended;
 mod gathered;

@@ -10,7 +10,7 @@ use rydshift_ir::std_item::proc_macro::ProcMacroType;
 use rydshift_ir::types::{IntType, Type};
 
 use crate::TsCodegen;
-use crate::runtime::RuntimeType;
+use crate::runtime::types::RuntimeType;
 
 impl<'a> TsCodegen<'_, 'a> {
     /// Operating-system text and a path are their bytes, and what owns them the vector of them.

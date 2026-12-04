@@ -12,9 +12,10 @@ use crate::expressions::properties::is_inert;
 use crate::js::Param as JsParam;
 use crate::names::Positional;
 use crate::naming::associated_drop_member;
+use crate::runtime::RuntimeValue;
 use crate::runtime::records::HasherForwarding;
 use crate::runtime::records::RecordParameter;
-use crate::runtime::{RuntimeType, RuntimeValue};
+use crate::runtime::types::RuntimeType;
 
 /// The type parameters of an item, its parent's first, and whether each is handed glue: one
 /// that may have some is.

@@ -9,7 +9,8 @@ pub(super) mod streams;
 mod types;
 
 use oxc_ast::ast::Expression as JsExpression;
-use rydshift_ir::call::{Proof, StdTraitMethodName};
+use rydshift_ir::call::Proof;
+use rydshift_ir::call::std_methods::StdTraitMethodName;
 use rydshift_ir::expression::Expression;
 use rydshift_ir::symbol::SpanId;
 

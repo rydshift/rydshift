@@ -1,7 +1,8 @@
 //! Standard trait methods selected from their resolved self type and proof.
 
 use oxc_ast::ast::Expression as JsExpression;
-use rydshift_ir::call::{Proof, ProofSource, StdTraitMethodName, TraitId};
+use rydshift_ir::call::std_methods::StdTraitMethodName;
+use rydshift_ir::call::{Proof, ProofSource, TraitId};
 use rydshift_ir::expression::Expression;
 use rydshift_ir::layout::LayoutSite;
 use rydshift_ir::std_item::item::StdItem;

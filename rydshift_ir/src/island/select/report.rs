@@ -4,7 +4,8 @@
 
 use std::collections::{BTreeMap, BTreeSet};
 
-use super::super::classification::{CannotCross, Classification, ItemNeeds, Owner};
+use super::super::classification::refusals::CannotCross;
+use super::super::classification::{Classification, ItemNeeds, Owner};
 use super::Rejection;
 use super::kept::representation_rejections;
 use crate::backend::{Capabilities, IslandSupport};

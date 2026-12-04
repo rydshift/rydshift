@@ -82,7 +82,7 @@ impl SwiftCodegen<'_> {
         proof: &Proof,
         span: SpanId,
     ) -> Option<Option<SwiftType>> {
-        let item = types::yielded(ty)?;
+        let item = types::iterators::yielded(ty)?;
         if let Some(name) = collection_default(ty) {
             return Some(self.iter_default(&item, name, Vec::new(), span));
         }
@@ -151,7 +151,7 @@ impl SwiftCodegen<'_> {
         // through its impl, which `Default` of the adapter is not handed.
         let mut sources = Vec::new();
         for part in parts {
-            let Some(source) = types::yielded(part) else {
+            let Some(source) = types::iterators::yielded(part) else {
                 return self
                     .unsupported(Some(span), "the standard library's `Default` of this type");
             };
@@ -211,7 +211,7 @@ impl SwiftCodegen<'_> {
             .nested
             .iter()
             .any(|nested| nested.trait_ref.trait_id == TraitId::Std(StdTrait::FusedIterator));
-        if inner.and_then(types::yielded).is_none() {
+        if inner.and_then(types::iterators::yielded).is_none() {
             return self.unsupported(Some(span), "the standard library's `Default` of this type");
         }
         let Some(making) = proof.nested.iter().find(|nested| {

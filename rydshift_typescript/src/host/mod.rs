@@ -24,7 +24,8 @@ use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
 use super::TsCodegen;
-use super::runtime::{RuntimeType, RuntimeValue};
+use super::runtime::RuntimeValue;
+use super::runtime::types::RuntimeType;
 pub(crate) use worker::worker_modules;
 
 /// A runtime function of `Browser`, by the name it is exported under.

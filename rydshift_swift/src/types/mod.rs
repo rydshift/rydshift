@@ -14,7 +14,6 @@ use rydshift_ir::call::TraitId;
 use rydshift_ir::generics::GenericParamId;
 use rydshift_ir::host::HostType;
 use rydshift_ir::host::swift::SwiftHostType;
-use rydshift_ir::std_item::proc_macro::ProcMacroType;
 use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::types::{AssociatedTypeId, FloatType, IntType, StdAssociatedType, Type};
 
@@ -142,7 +141,7 @@ pub(crate) fn changed_in_place(ty: &Type) -> bool {
                 | StdType::DebugMap,
             _
         )
-    ) || yielded(ty).is_some()
+    ) || iterators::yielded(ty).is_some()
         // Operating-system text and a path are the runtime's vector of their bytes.
         || matches!(ty, Type::Std(StdType::Path(path), _) if path.is_text())
         // So is a C string.
@@ -169,229 +168,6 @@ pub(crate) fn timed(ty: &Type) -> bool {
 /// `char`, which the runtime's `RustStep` is.
 pub(crate) fn stepped(ty: &Type) -> bool {
     matches!(ty, Type::Int(_) | Type::Char)
-}
-
-/// What `ty` yields, where it is an iterator of the standard library's: an adapter, a source, a
-/// slice's or a string's, or a range of integers, which is its own.
-pub(crate) fn yielded(ty: &Type) -> Option<Type> {
-    // A `dyn Iterator` is the runtime's iterator of its items.
-    if let Type::TraitObject(object) = ty {
-        return object.iterator_item().cloned();
-    }
-    let Type::Std(std_type, arguments) = ty else {
-        return None;
-    };
-    let first = arguments.first();
-    match std_type {
-        StdType::Iterated(_) | StdType::Iterator | StdType::Peekable => first.cloned(),
-        StdType::SliceIter => first.map(|element| Type::Reference {
-            mutable: false,
-            pointee: Box::new(element.clone()),
-        }),
-        StdType::SliceIterMut => first.map(|element| Type::Reference {
-            mutable: true,
-            pointee: Box::new(element.clone()),
-        }),
-        StdType::Chars | StdType::CharToLowercase | StdType::CharToUppercase => Some(Type::Char),
-        StdType::CharIndices => Some(Type::Tuple(vec![Type::Int(IntType::Usize), Type::Char])),
-        StdType::Bytes => Some(Type::Int(IntType::U8)),
-        // The trees of a stream, of which there are none.
-        StdType::ProcMacro(ProcMacroType::TokenStreamIntoIter) => Some(Type::Std(
-            StdType::ProcMacro(ProcMacroType::TokenTree),
-            Vec::new(),
-        )),
-        StdType::Lines | StdType::StrSplit | StdType::SplitWhitespace => Some(Type::Reference {
-            mutable: false,
-            pointee: Box::new(Type::Str),
-        }),
-        StdType::Windows | StdType::Chunks => first.map(|element| Type::Reference {
-            mutable: false,
-            pointee: Box::new(Type::Slice(Box::new(element.clone()))),
-        }),
-        StdType::OptionIter => first.map(|payload| Type::Reference {
-            mutable: false,
-            pointee: Box::new(payload.clone()),
-        }),
-        StdType::VecSplice => first.cloned(),
-        StdType::Range | StdType::RangeInclusive | StdType::RangeFrom => {
-            first.filter(|bound| stepped(bound)).cloned()
-        }
-        // A map's iterators borrow or give up its keys and values, which a borrow of is the
-        // value it borrows.
-        StdType::HashMapIter | StdType::HashMapIntoIter | StdType::BTreeMapRange => {
-            Some(Type::Tuple(arguments.iter().take(2).cloned().collect()))
-        }
-        StdType::MapKeys | StdType::MapIntoKeys => first.cloned(),
-        StdType::MapValues | StdType::MapIntoValues => arguments.get(1).cloned(),
-        StdType::Option
-        | StdType::Result
-        | StdType::ControlFlow
-        | StdType::String
-        | StdType::Vec
-        | StdType::Box
-        | StdType::Rc
-        | StdType::Weak
-        | StdType::Mutex
-        | StdType::MutexGuard
-        | StdType::RwLock
-        | StdType::RwLockReadGuard
-        | StdType::RwLockWriteGuard
-        | StdType::PoisonError
-        | StdType::TryLockError
-        | StdType::IpAddr
-        | StdType::Ipv4Addr
-        | StdType::Ipv6Addr
-        | StdType::SocketAddr
-        | StdType::SocketAddrV4
-        | StdType::SocketAddrV6
-        | StdType::AddrParseError
-        | StdType::TryReserveError
-        | StdType::Path(_)
-        | StdType::CStr(_)
-        | StdType::Env(_)
-        | StdType::Fs(_)
-        | StdType::IntoInnerError
-        | StdType::WriterPanicked
-        | StdType::IoSlice
-        | StdType::IoSliceMut
-        | StdType::BorrowedBuf
-        | StdType::BorrowedCursor
-        | StdType::Stdout
-        | StdType::StdoutLock
-        | StdType::Stdin
-        | StdType::StdinLock
-        | StdType::Stderr
-        | StdType::StderrLock
-        | StdType::Instant
-        | StdType::SystemTime
-        | StdType::SystemTimeError
-        | StdType::DefaultHasher
-        | StdType::RandomState
-        | StdType::BuildHasherDefault
-        | StdType::Cell
-        | StdType::RefCell
-        | StdType::OnceCell
-        | StdType::OnceLock
-        | StdType::LazyCell
-        | StdType::LazyLock
-        | StdType::Ref
-        | StdType::RefMut
-        | StdType::MaybeUninit
-        | StdType::ManuallyDrop
-        | StdType::UnsafeCell
-        | StdType::Assume
-        | StdType::ExitCode
-        | StdType::FmtArguments
-        | StdType::FmtArgument
-        | StdType::ParseIntError
-        | StdType::BorrowError
-        | StdType::BorrowMutError
-        | StdType::Utf8Error
-        | StdType::FromUtf8Error
-        | StdType::TryFromIntError
-        | StdType::TryFromCharError
-        | StdType::CharTryFromError
-        | StdType::TryFromSliceError
-        | StdType::Duration
-        | StdType::ParseFloatError
-        | StdType::ParseBoolError
-        | StdType::ParseCharError
-        | StdType::DecodeUtf16Error
-        | StdType::Utf8Chunk
-        | StdType::FpCategory
-        | StdType::Once
-        | StdType::OnceState
-        | StdType::ProcMacro(
-            ProcMacroType::TokenStream
-            | ProcMacroType::Delimiter
-            | ProcMacroType::Spacing
-            | ProcMacroType::ExpandError
-            | ProcMacroType::Span
-            | ProcMacroType::Group
-            | ProcMacroType::Punct
-            | ProcMacroType::Ident
-            | ProcMacroType::Literal
-            | ProcMacroType::TokenTree
-            | ProcMacroType::LexError,
-        )
-        | StdType::Ordering
-        | StdType::Alignment
-        | StdType::AssertKind
-        | StdType::RangeFull
-        | StdType::PhantomData
-        | StdType::Future
-        | StdType::Context
-        | StdType::Waker
-        | StdType::Poll
-        | StdType::Bound
-        | StdType::Cow
-        | StdType::RangeView
-        | StdType::Pin
-        | StdType::FmtError
-        | StdType::Formatter
-        | StdType::Layout
-        | StdType::DebugStruct
-        | StdType::DebugTuple
-        | StdType::DebugList
-        | StdType::DebugSet
-        | StdType::DebugMap
-        | StdType::HashMap
-        | StdType::HashSet
-        | StdType::BTreeMap
-        | StdType::BTreeSet
-        | StdType::VecDeque
-        | StdType::LinkedList
-        | StdType::BinaryHeap
-        | StdType::PeekMut
-        | StdType::Reverse
-        | StdType::Wrapping
-        | StdType::Saturating
-        | StdType::AssertUnwindSafe
-        | StdType::HashEntry(_)
-        | StdType::BTreeEntry(_)
-        | StdType::RangeTo
-        | StdType::RangeToInclusive
-        | StdType::TypeId
-        | StdType::Discriminant
-        | StdType::NonZero
-        | StdType::JoinHandle
-        | StdType::ScopedJoinHandle
-        | StdType::ThreadScope
-        | StdType::ThreadBuilder
-        | StdType::Thread
-        | StdType::ThreadId
-        | StdType::LocalKey
-        | StdType::Condvar
-        | StdType::WaitTimeoutResult
-        | StdType::Barrier
-        | StdType::BarrierWaitResult
-        | StdType::Cursor
-        | StdType::SeekFrom
-        | StdType::IoEmpty
-        | StdType::IoRepeat
-        | StdType::IoSink
-        | StdType::IoTake
-        | StdType::BufReader
-        | StdType::BufWriter
-        | StdType::LineWriter
-        | StdType::IoChain
-        | StdType::Sender
-        | StdType::SyncSender
-        | StdType::Receiver
-        | StdType::SendError
-        | StdType::TrySendError
-        | StdType::RecvError
-        | StdType::TryRecvError
-        | StdType::RecvTimeoutError
-        | StdType::Atomic
-        | StdType::AtomicOrdering
-        | StdType::Ipv6MulticastScope
-        | StdType::IoErrorKind
-        | StdType::IoError
-        | StdType::AccessError
-        | StdType::PanicHookInfo
-        | StdType::PanicLocation => None,
-    }
 }
 
 /// What a Rust future of `ty` gives, where it is the runtime's future already: an async body's,
@@ -485,7 +261,7 @@ pub(crate) fn replaceable(ty: &Type) -> bool {
                 | StdType::DebugMap,
             _
         )
-    ) || yielded(ty).is_some()
+    ) || iterators::yielded(ty).is_some()
         || matches!(ty, Type::Std(StdType::Path(path), _) if path.is_text())
         || matches!(ty, Type::Std(StdType::CStr(text), _) if text.is_text())
         || runtime_future_output(ty).is_some()

@@ -3,7 +3,8 @@
 //! string's capacity at no cost carries it only for a program that can.
 
 use crate::Module;
-use crate::call::{CallItem, Proof, StdTraitMethodName, TraitId, TraitMethodId};
+use crate::call::std_methods::StdTraitMethodName;
+use crate::call::{CallItem, Proof, TraitId, TraitMethodId};
 use crate::expression::{Expression, ExpressionKind};
 use crate::std_item::collection::CollectionKind;
 use crate::std_item::collection_method::CollectionOperation;

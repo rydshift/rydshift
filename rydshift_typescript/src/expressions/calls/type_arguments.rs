@@ -11,7 +11,7 @@ use rydshift_ir::types::Type;
 
 use super::super::super::TsCodegen;
 use super::super::super::items::projections::collect_projections;
-use super::super::super::runtime::RuntimeType;
+use super::super::super::runtime::types::RuntimeType;
 
 impl<'a> TsCodegen<'_, 'a> {
     /// The type arguments a call writes out, of a callee that takes `given` and gives `output`

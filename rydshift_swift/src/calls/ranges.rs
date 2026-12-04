@@ -15,7 +15,8 @@ use crate::SwiftCodegen;
 use crate::body::Lowering;
 use crate::runtime::Runtime;
 use crate::swift::{Expression as SwiftExpression, Statement, Type as SwiftType};
-use crate::types::{stepped, yielded};
+use crate::types::iterators::yielded;
+use crate::types::stepped;
 
 impl SwiftCodegen<'_> {
     /// The runtime's witness of `RangeBounds<bounded>` of `range`, a range of the standard

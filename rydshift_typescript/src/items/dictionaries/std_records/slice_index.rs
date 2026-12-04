@@ -6,7 +6,7 @@ use rydshift_ir::generics::TraitRef;
 use rydshift_ir::types::Type;
 
 use crate::TsCodegen;
-use crate::runtime::RuntimeType;
+use crate::runtime::types::RuntimeType;
 
 impl<'a> TsCodegen<'_, 'a> {
     pub(super) fn slice_index_record_type(&self, bound: &TraitRef) -> TSType<'a> {

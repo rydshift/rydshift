@@ -10,10 +10,10 @@
 use crate::kit::{Brittle, Loud};
 use std::cell::RefCell;
 use std::fmt;
-use std::hash::{BuildHasherDefault, DefaultHasher, RandomState};
-use std::ops::Bound;
 use std::rc::Rc;
 use std::sync::{Arc, Mutex};
+
+mod text_and_slices;
 
 pub const LIMIT: u32 = 3;
 
@@ -281,83 +281,6 @@ fn dropping() {
     println!("filled {} {}", louds[0].name(), louds[1].name());
 }
 
-fn text_and_slices() {
-    println!(
-        "{:?} {:?} {:?} {:?}",
-        " a  b\tc ".split_ascii_whitespace().collect::<Vec<&str>>(),
-        "  x  ".trim_ascii(),
-        "  x  ".trim_ascii_start(),
-        "  x  ".trim_ascii_end()
-    );
-    println!(
-        "{:?} {:?} {:?} {:?}",
-        "[x]".strip_circumfix("[", "]"),
-        "x]".strip_circumfix("[", "]"),
-        "pre-x".trim_prefix("pre-"),
-        "x.rs".trim_suffix(".rs")
-    );
-    println!(
-        "{} {} {}",
-        "héllo".floor_char_boundary(2),
-        "héllo".ceil_char_boundary(2),
-        '\n'.escape_debug().collect::<String>()
-    );
-    let _state = RandomState::new();
-    let _default: BuildHasherDefault<DefaultHasher> = BuildHasherDefault::new();
-    let mut target = [0_u8; 3];
-    target.copy_from_slice(&[1, 2, 3]);
-    let mut moved = [1, 2, 3, 4, 5];
-    moved.copy_within(1..4, 0);
-    println!("{moved:?}");
-    moved.copy_within(..2, 3);
-    println!("{moved:?}");
-    let mut overlapping = vec![1, 2, 3, 4, 5, 6];
-    overlapping.copy_within(0..=2, 2);
-    println!("{overlapping:?}");
-    overlapping[1..].copy_within(3.., 0);
-    println!("{overlapping:?}");
-    overlapping.copy_within((Bound::Excluded(0), Bound::Included(2)), 4);
-    println!("{overlapping:?}");
-    // SAFETY: the index and the range are in the array.
-    let (third, middle) = unsafe { (*moved.get_unchecked(2), moved.get_unchecked(1..3)) };
-    println!("{third} {middle:?}");
-    // SAFETY: the vector has a first element.
-    unsafe { *overlapping.get_unchecked_mut(0) = 9 };
-    println!("{overlapping:?}");
-    let text = "añb✓c";
-    // SAFETY: each range ends on a character boundary of the text.
-    let (head, tail, whole) = unsafe {
-        (
-            text.get_unchecked(..3),
-            text.get_unchecked(3..),
-            text.get_unchecked(..),
-        )
-    };
-    println!("{head} {tail} {whole}");
-    let mut left = vec![1];
-    let mut right = vec![2, 3];
-    left.append(&mut right);
-    println!(
-        "{target:?} {:?} {left:?} {right:?} {:?} {:?}",
-        Vec::from([4_u8, 5]),
-        left.first(),
-        left.last()
-    );
-    let mut counter = 0;
-    let mut filled = [0; 4];
-    filled.fill_with(|| {
-        counter += 1;
-        counter
-    });
-    let mut rotated = [1, 2, 3, 4];
-    rotated.rotate_right(1);
-    println!(
-        "{filled:?} {rotated:?} {:?} {:?}",
-        rotated.split_first(),
-        rotated.split_last()
-    );
-}
-
 pub fn main() {
     let point = Point::new(3, -4);
     println!(
@@ -377,7 +300,7 @@ pub fn main() {
     dropping();
     shared_and_cells();
     options_and_results();
-    text_and_slices();
+    text_and_slices::text_and_slices();
     escapes_and_views();
 }
 

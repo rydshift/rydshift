@@ -8,9 +8,11 @@ use rustc_middle::ty::print::{PrintTraitRefExt, with_crate_prefix, with_no_trimm
 use rustc_middle::ty::{
     AdtDef, Clause, ClauseKind, GenericArgsRef, GenericParamDefKind, Ty, TyCtxt, TyKind, VariantDef,
 };
-use rydshift_ir::island::classification::{
-    Fields, Place, Record, RecordCrossing, RecordParameter, RecordShape, Ways, Why,
+use rydshift_ir::island::classification::homes::Place;
+use rydshift_ir::island::classification::records::{
+    Fields, Record, RecordCrossing, RecordParameter, RecordShape, Ways,
 };
+use rydshift_ir::island::classification::refusals::Why;
 use rydshift_ir::symbol::SymbolId;
 
 use super::super::home::place;

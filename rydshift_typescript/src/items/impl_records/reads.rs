@@ -12,9 +12,10 @@ use crate::TsCodegen;
 use crate::calls::records::held::Counting;
 use crate::decisions::IntegerHolding;
 use crate::js::Param as JsParam;
+use crate::runtime::RuntimeValue;
 use crate::runtime::crossing::CrossingMethod;
 use crate::runtime::trait_records::TraitMethod;
-use crate::runtime::{RuntimeType, RuntimeValue};
+use crate::runtime::types::RuntimeType;
 
 /// An operand of a default, by what Rust's signature takes.
 #[derive(Clone, Copy)]

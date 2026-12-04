@@ -8,10 +8,11 @@ use rustc_hir::def::DefKind;
 use rustc_hir::def_id::{DefId, LocalDefId};
 use rustc_middle::ty::{FloatTy, GenericParamDefKind, IntTy, Ty, TyCtxt, TyKind, UintTy};
 use rydshift_ir::backend::IslandMemory;
-use rydshift_ir::island::classification::{
-    Access, Borrowed, Candidate, CannotCross, Crossing, HandleType, Lend, Record, Uncrossed, Ways,
-    Why,
-};
+use rydshift_ir::island::classification::Candidate;
+use rydshift_ir::island::classification::crossing::{Access, Borrowed, Crossing, Lend};
+use rydshift_ir::island::classification::handles::HandleType;
+use rydshift_ir::island::classification::records::{Record, Ways};
+use rydshift_ir::island::classification::refusals::{CannotCross, Uncrossed, Why};
 use rydshift_ir::island::home::{DirectParam, Scalar};
 use rydshift_ir::std_item::StdType;
 use rydshift_ir::std_item::path::PathType;

@@ -3,7 +3,8 @@
 //! neither.
 
 use oxc_ast::ast::Expression as JsExpression;
-use rydshift_ir::call::{Proof, StdTraitMethodName, TraitId};
+use rydshift_ir::call::std_methods::StdTraitMethodName;
+use rydshift_ir::call::{Proof, TraitId};
 use rydshift_ir::expression::Expression;
 use rydshift_ir::std_item::extension::ReferencedItems;
 use rydshift_ir::std_item::item::StdItem;

@@ -1,6 +1,6 @@
 //! The standard library's trait methods a call names, parsed from their paths.
 
-use super::{RangeBoundsMethod, StdTraitMethod, StdTraitMethodName};
+use super::std_methods::{RangeBoundsMethod, StdTraitMethod, StdTraitMethodName};
 use crate::std_item::StdTrait;
 use crate::std_item::fmt::{FmtTrait, Written};
 use crate::std_item::hasher::HasherMethod;

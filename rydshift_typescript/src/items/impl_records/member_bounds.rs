@@ -2,7 +2,8 @@
 //! hands a member of a standard trait's impl in an order of its own.
 
 use oxc_ast::ast::Expression as JsExpression;
-use rydshift_ir::call::{RangeBoundsMethod, TraitId};
+use rydshift_ir::call::TraitId;
+use rydshift_ir::call::std_methods::RangeBoundsMethod;
 use rydshift_ir::generics::{GenericParamKind, Generics, TraitRef};
 use rydshift_ir::item::Function;
 use rydshift_ir::std_item::StdTrait;

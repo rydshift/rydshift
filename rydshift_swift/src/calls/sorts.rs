@@ -1,7 +1,8 @@
 //! Rust's sorts: the runtime's ports, handed the elements a slice borrows in place and the layout
 //! of what they sort, which decides how they compare.
 
-use rydshift_ir::call::{Call, CallItem, StdTraitMethodName, TraitId, TraitMethodId};
+use rydshift_ir::call::std_methods::StdTraitMethodName;
+use rydshift_ir::call::{Call, CallItem, TraitId, TraitMethodId};
 use rydshift_ir::coercion::CoercionKind;
 use rydshift_ir::expression::{Expression, ExpressionKind};
 use rydshift_ir::layout::LayoutSite;

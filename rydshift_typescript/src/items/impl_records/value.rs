@@ -18,8 +18,9 @@ use crate::index::CrateIndex;
 use crate::index_number;
 use crate::js::Param as JsParam;
 use crate::names::{Positional, value_case};
+use crate::runtime::RuntimeValue;
 use crate::runtime::island::IslandMember;
-use crate::runtime::{RuntimeType, RuntimeValue};
+use crate::runtime::types::RuntimeType;
 use crate::types::boxed::boxed_mutable_reference;
 
 use super::member_bounds::std_member_contract;

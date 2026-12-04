@@ -1,7 +1,8 @@
 //! The methods of the operator traits and of `PartialEq`, called by name, and the discriminant an
 //! enum's derived comparisons read.
 
-use rydshift_ir::call::{Call, Proof, ProofSource, StdTraitMethod, StdTraitMethodName, TraitId};
+use rydshift_ir::call::std_methods::{StdTraitMethod, StdTraitMethodName};
+use rydshift_ir::call::{Call, Proof, ProofSource, TraitId};
 use rydshift_ir::expression::{Expression, ExpressionKind};
 use rydshift_ir::operator::BinaryOp;
 use rydshift_ir::std_item::cmp::CmpFunction;

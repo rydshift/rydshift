@@ -19,7 +19,7 @@ use crate::SwiftCodegen;
 use crate::generics::proofs::Taken;
 use crate::items::traits::forwarder::converted::FormMember;
 use crate::swift::Type as SwiftType;
-use crate::types::yielded;
+use crate::types::iterators::yielded;
 use crate::witnesses::Witnessed;
 
 /// A side a slot's witness is written at: the original's object, of the terms of the side's

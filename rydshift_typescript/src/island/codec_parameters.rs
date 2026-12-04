@@ -12,8 +12,8 @@ use rydshift_ir::types::Type;
 use super::super::TsCodegen;
 use super::super::js::Param as JsParam;
 use super::super::names::Positional;
-use super::super::runtime::RuntimeType;
 use super::super::runtime::island::IslandMember;
+use super::super::runtime::types::RuntimeType;
 
 /// The member of a `MessageCodec` that holds the record of each trait it holds one of.
 const RECORD_MEMBERS: [(StdTrait, &str); 5] = [

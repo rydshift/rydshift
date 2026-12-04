@@ -12,7 +12,7 @@ use rydshift_ir::std_item::StdType;
 use rydshift_ir::types::Type;
 use rydshift_ir::types::folded::{Folded, folded};
 
-use crate::runtime::RuntimeType;
+use crate::runtime::types::RuntimeType;
 
 use super::super::TsCodegen;
 impl TsCodegen<'_, '_> {

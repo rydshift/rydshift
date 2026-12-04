@@ -8,8 +8,9 @@ use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
 use super::super::super::TsCodegen;
+use super::super::super::runtime::RuntimeValue;
 use super::super::super::runtime::trait_records::TraitRecordMember;
-use super::super::super::runtime::{RuntimeType, RuntimeValue};
+use super::super::super::runtime::types::RuntimeType;
 
 impl<'a> TsCodegen<'_, 'a> {
     pub(super) fn standard_type_record(

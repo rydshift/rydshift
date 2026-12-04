@@ -3,7 +3,8 @@
 
 use std::collections::{BTreeMap, BTreeSet};
 
-use super::super::classification::{CannotCross, Classification, Owner};
+use super::super::classification::refusals::CannotCross;
+use super::super::classification::{Classification, Owner};
 use super::{Rejection, follow};
 use crate::symbol::{SymbolId, SymbolTable};
 

@@ -379,7 +379,7 @@ impl SwiftCodegen<'_> {
                 _,
             ) => {
                 let range = self.swift_type(ty, Some(span))?;
-                let steps = types::yielded(ty).is_some();
+                let steps = types::iterators::yielded(ty).is_some();
                 let copied = matches!(std_type, StdType::RangeTo | StdType::RangeToInclusive);
                 match witnessed {
                     Witnessed::Clone | Witnessed::PartialEq if steps => {
@@ -405,7 +405,9 @@ impl SwiftCodegen<'_> {
                 self.swift_type(ty, Some(span))?.member(name, Vec::new())
             }
             // A standard iterator's is the runtime's of the class it is.
-            Type::Std(..) if witnessed == Witnessed::Clone && types::yielded(ty).is_some() => {
+            Type::Std(..)
+                if witnessed == Witnessed::Clone && types::iterators::yielded(ty).is_some() =>
+            {
                 return self.iterator_clone_witness(ty, proof, span);
             }
             Type::Std(StdType::Reverse, _) => {

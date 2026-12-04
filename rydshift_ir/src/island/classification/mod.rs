@@ -1,0 +1,176 @@
+//! What classification learns about a crate before any of it is resolved.
+
+use std::collections::{BTreeMap, BTreeSet};
+use std::path::PathBuf;
+
+use super::manifest::{ForeignImport, LayoutFact, Unit};
+use crate::need::NeedSite;
+use crate::symbol::{ModuleId, SpanId, SymbolId};
+use crate::translation::Panics;
+
+pub mod crossing;
+pub mod handles;
+pub mod homes;
+pub mod records;
+pub mod refusals;
+
+use crossing::Crossing;
+use handles::HandleType;
+use homes::Home;
+use records::Record;
+use refusals::{CannotCross, Why};
+
+/// What a need is charged to: the item it is in, or the module for something that is not an
+/// item of the IR.
+#[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Debug)]
+pub enum Owner {
+    Item(SymbolId),
+    Module(ModuleId),
+}
+
+/// An item that does something an output language may have no exact form for, and where.
+#[derive(Debug)]
+pub struct ItemNeeds {
+    pub owner: Owner,
+    /// The module the owner is in.
+    pub module: ModuleId,
+    pub sites: Vec<NeedSite>,
+}
+
+/// What is known of a crate's items before any is resolved.
+#[derive(Default, Debug)]
+pub struct Classification {
+    /// Every item that has a need.
+    pub needs: Vec<ItemNeeds>,
+    /// For each item written inside the body of another, that other item. Nothing outside
+    /// the body can name such an item, so whatever it needs, the item around it needs too.
+    pub enclosing: BTreeMap<SymbolId, SymbolId>,
+    /// For each item that has a need, and each item one is written in: what it would be as
+    /// an island, or why it cannot be one.
+    pub candidates: BTreeMap<SymbolId, Result<Candidate, CannotCross>>,
+    /// For each item of the crate, what can reach it.
+    pub reach: BTreeMap<SymbolId, Reach>,
+    /// Each static that holds state, and what names it.
+    pub stateful: BTreeMap<SymbolId, BTreeSet<Owner>>,
+    /// Each `thread_local!` key whose value has a destructor: a thread drops them in one list,
+    /// in the reverse of the order it made them.
+    pub thread_local_drops: BTreeSet<SymbolId>,
+    /// The structs and enums of the crate that a candidate's values are made of.
+    pub records: BTreeMap<SymbolId, Record>,
+    /// Each struct, enum and union of the crate that has a need, and each linked type whose
+    /// values stay in its crate's island: what it is as a handle, or why it cannot be one.
+    pub handles: BTreeMap<SymbolId, Result<HandleType, Why>>,
+    /// For each of those, every local item whose body reaches its representation, reading its
+    /// fields, building a value of it or telling its variants apart, and where it first does.
+    pub representations: BTreeMap<SymbolId, BTreeMap<Owner, SpanId>>,
+    /// For each of those, every local item whose body has a value of it.
+    pub mentions: BTreeMap<SymbolId, BTreeSet<Owner>>,
+    /// For each of those, every impl of a trait for it and everything in that impl: what
+    /// reaches one holds a value of the type, or names the type.
+    pub trait_impls: BTreeMap<SymbolId, BTreeSet<SymbolId>>,
+    /// The types whose values stay in the island because a function could not cross with them
+    /// otherwise, as an earlier selection found (`Selection::seeds`).
+    pub seeded: BTreeSet<SymbolId>,
+    /// The crate's structs and enums that another crate cannot build a value of: one that a
+    /// function only an island runs takes or gives is kept, since no crate could cross it.
+    pub sealed: BTreeSet<SymbolId>,
+    /// For each of those that has one, its destructor and the impl it is in.
+    pub destructors: BTreeMap<SymbolId, BTreeSet<SymbolId>>,
+    /// The functions and methods the build's configuration sets aside by name, whatever they
+    /// need.
+    pub forced: BTreeSet<SymbolId>,
+    /// What names a linked crate's function that only an island runs, generic code another
+    /// crate instantiates in its own island, with the first such function and where it is
+    /// named: each is set aside with it.
+    pub island_callers: BTreeMap<Owner, (SymbolId, SpanId)>,
+    /// The constructors of the types whose values may stay in the island, each with its type:
+    /// each builds a value there of fields that cross, for code that cannot run in the island.
+    /// One is a candidate, reached by what builds such a value.
+    pub constructors: BTreeMap<SymbolId, SymbolId>,
+    /// The layout of every type the crate asks the layout of.
+    pub layouts: Vec<LayoutFact>,
+    /// What the crate declares in `extern` blocks.
+    pub foreign: Vec<ForeignImport>,
+    /// For each item whose body calls or names a host binding, the first it does.
+    pub platform: BTreeMap<SymbolId, PlatformCall>,
+    pub session: Session,
+}
+
+/// A host binding an item calls or names: an operation on the platform.
+#[derive(Clone, PartialEq, Eq, Debug)]
+pub struct PlatformCall {
+    /// The binding's path.
+    pub binding: String,
+    pub span: SpanId,
+}
+
+/// How the crate was compiled when it was analysed. An island is the same program only when
+/// it is compiled the same way.
+#[derive(Default, Clone, PartialEq, Eq, Debug)]
+pub struct Session {
+    pub crate_name: String,
+    /// Whether the crate is a package's library or one of its binaries.
+    pub unit: Unit,
+    /// The source file of the crate's root module, when it is a file that can be found.
+    pub root: Option<PathBuf>,
+    /// How many bits a pointer is.
+    pub pointer_width: u32,
+    /// How many bits the widest atomic is, which `target_has_atomic` answers by.
+    pub atomic_width: u64,
+    pub overflow_checks: bool,
+    pub debug_assertions: bool,
+    /// What a panic does, which the island does as the rest of the program does.
+    pub panics: Panics,
+    /// Whether a dependency the crate links has island functions, which the crate's island
+    /// holds where the crate reaches them: a program has one island.
+    pub hosts: Hosting,
+    /// What names the crate's public items.
+    pub audience: Audience,
+}
+
+/// What names a crate's public items.
+#[derive(Default, Clone, Copy, PartialEq, Eq, Debug)]
+pub enum Audience {
+    /// The program's own code in the output language: the crate is the package's.
+    #[default]
+    Program,
+    /// Only the Rust crates that link it: the crate is a dependency.
+    Crates,
+}
+
+/// Whether a crate's island may hold island functions of its dependencies.
+#[derive(Default, Clone, Copy, PartialEq, Eq, Debug)]
+pub enum Hosting {
+    #[default]
+    Itself,
+    /// A dependency it links has island functions.
+    Dependencies,
+}
+
+/// What can reach an item of the crate.
+#[derive(Clone, PartialEq, Eq, Debug)]
+pub enum Reach {
+    /// More than what names it: a trait it is a method of, or what runs the program.
+    Everywhere,
+    /// The items that name it, and code outside the crate, which names it as a public function
+    /// or a method of a type's own impl.
+    Public(BTreeSet<Owner>),
+    /// Only the items that name it.
+    Named(BTreeSet<Owner>),
+}
+
+/// What an item would be as an island.
+#[derive(Clone, PartialEq, Eq, Debug)]
+pub struct Candidate {
+    /// The name each parameter was given.
+    pub names: Vec<String>,
+    /// How what it takes and gives crosses.
+    pub crossing: Crossing,
+    pub home: Home,
+    /// A type in what it takes and gives that is as wide as a pointer, as Rust names it.
+    pub pointer_sized: Option<String>,
+    /// The structs and enums of the crate that what it takes and gives is made of.
+    pub records: BTreeSet<SymbolId>,
+    /// The types whose values it takes or gives by their handles.
+    pub handles: BTreeSet<SymbolId>,
+}

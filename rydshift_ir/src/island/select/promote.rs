@@ -3,9 +3,9 @@
 
 use std::collections::{BTreeMap, BTreeSet};
 
-use super::super::classification::{
-    Audience, Candidate, CannotCross, Classification, Crossing, Given, Lend, Owner, Reach,
-};
+use super::super::classification::crossing::{Crossing, Given, Lend};
+use super::super::classification::refusals::CannotCross;
+use super::super::classification::{Audience, Candidate, Classification, Owner, Reach};
 use super::Rejection;
 use crate::backend::{Capabilities, IslandSupport};
 use crate::symbol::{SymbolId, SymbolTable};

@@ -2,7 +2,8 @@
 //! function's own integers are crosses only at those the program holds otherwise than the runtime
 //! (`IntegerHolding::crosses`), and is the value itself where it has none.
 
-use rydshift_ir::call::{CallItem, ProofSource, StdTraitMethod, StdTraitMethodName, TraitMethodId};
+use rydshift_ir::call::std_methods::{StdTraitMethod, StdTraitMethodName};
+use rydshift_ir::call::{CallItem, ProofSource, TraitMethodId};
 use rydshift_ir::coercion::CoercionKind;
 use rydshift_ir::crossing::{Crossing, StdCallee};
 use rydshift_ir::expression::{Expression, ExpressionKind};

@@ -12,7 +12,8 @@ use rustc_middle::ty::print::{PrintTraitRefExt, with_crate_prefix, with_no_trimm
 use rustc_middle::ty::{TyCtxt, TyKind};
 use rustc_span::def_id::LocalModId;
 use rustc_span::{BytePos, FileName, Span};
-use rydshift_ir::island::classification::{CannotCross, Home, Place, Safety};
+use rydshift_ir::island::classification::homes::{Home, Place, Safety};
+use rydshift_ir::island::classification::refusals::CannotCross;
 use rydshift_ir::island::manifest::Position;
 
 use crate::resolve::paths::std_path;
@@ -292,7 +293,7 @@ pub(super) fn home(
 
 #[cfg(test)]
 mod tests {
-    use rydshift_ir::island::classification::CannotCross;
+    use rydshift_ir::island::classification::refusals::CannotCross;
 
     use super::rebased;
 

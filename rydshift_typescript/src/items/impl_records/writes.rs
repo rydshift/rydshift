@@ -9,8 +9,9 @@ use rydshift_ir::types::{IntType, Type};
 
 use crate::TsCodegen;
 use crate::js::Param as JsParam;
+use crate::runtime::RuntimeValue;
 use crate::runtime::trait_records::TraitMethod;
-use crate::runtime::{RuntimeType, RuntimeValue};
+use crate::runtime::types::RuntimeType;
 
 use super::reads::io_result;
 

@@ -3,7 +3,8 @@
 //! made one through the record of its impl.
 
 use oxc_ast::ast::Expression as JsExpression;
-use rydshift_ir::call::{Proof, RangeBoundsMethod, TraitId};
+use rydshift_ir::call::std_methods::RangeBoundsMethod;
+use rydshift_ir::call::{Proof, TraitId};
 use rydshift_ir::expression::Expression;
 use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;

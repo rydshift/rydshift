@@ -2,7 +2,8 @@
 
 use rustc_middle::ty::{GenericArgsRef, Ty, TyKind};
 use rustc_span::{Span, sym};
-use rydshift_ir::call::{Proof, StdTraitMethodName};
+use rydshift_ir::call::Proof;
+use rydshift_ir::call::std_methods::StdTraitMethodName;
 use rydshift_ir::layout::LayoutSite;
 use rydshift_ir::std_item::collection::{CollectionFunction, CollectionKind};
 use rydshift_ir::std_item::collection_method::{CollectionCall, CollectionOperation, DequeBound};

@@ -15,7 +15,8 @@ use crate::body::references::mut_ref;
 use crate::runtime::Runtime;
 use crate::swift::{Expression as SwiftExpression, Statement};
 use crate::types::iterators::Asked;
-use crate::types::{mutable_reference_is_object, yielded};
+use crate::types::iterators::yielded;
+use crate::types::mutable_reference_is_object;
 
 impl<'ir> Lowering<'ir, '_> {
     /// `operand`, an iterator whose impl of an iterator trait `proof` selects, as a `dyn Iterator`

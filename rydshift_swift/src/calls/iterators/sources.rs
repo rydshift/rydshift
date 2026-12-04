@@ -11,7 +11,7 @@ use crate::body::Lowering;
 use crate::calls::proof_of;
 use crate::runtime::Runtime;
 use crate::swift::{Argument, Expression as SwiftExpression};
-use crate::types::yielded;
+use crate::types::iterators::yielded;
 
 impl Lowering<'_, '_> {
     /// What a function that makes an iterator of values makes, where `function` is one.

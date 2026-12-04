@@ -11,7 +11,7 @@ use super::receivers::trait_proof;
 use crate::body::Lowering;
 use crate::runtime::Runtime;
 use crate::swift::Expression as SwiftExpression;
-use crate::types::yielded;
+use crate::types::iterators::yielded;
 use crate::witnesses::associated::associated_bound_member;
 
 /// Whether `proof` is an impl of the crate's or one a bound hands in, which the witness of makes

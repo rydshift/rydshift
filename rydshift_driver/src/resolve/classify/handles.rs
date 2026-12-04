@@ -8,7 +8,9 @@ use rustc_hir::def::DefKind;
 use rustc_hir::def_id::LocalDefId;
 use rustc_middle::ty::{GenericParamDefKind, TyCtxt, TyKind, TypingEnv};
 use rydshift_ir::adt::Representation;
-use rydshift_ir::island::classification::{HandleHosting, HandleType, Owner, Why};
+use rydshift_ir::island::classification::Owner;
+use rydshift_ir::island::classification::handles::{HandleHosting, HandleType};
+use rydshift_ir::island::classification::refusals::Why;
 use rydshift_ir::item::Item;
 use rydshift_ir::symbol::SymbolId;
 

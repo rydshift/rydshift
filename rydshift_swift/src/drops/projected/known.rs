@@ -11,8 +11,9 @@ use rydshift_ir::types::{AssociatedTypeId, StdAssociatedType, Type};
 
 use super::given;
 use crate::SwiftCodegen;
+use crate::types::iterators::yielded;
+use crate::types::runtime_future_output;
 use crate::types::substituted::substituted_arguments;
-use crate::types::{runtime_future_output, yielded};
 
 impl SwiftCodegen<'_> {
     /// What `projected`, a projection of what a bound by the standard library gives, is where the

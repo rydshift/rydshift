@@ -5,7 +5,7 @@ use rydshift_ir::std_item::proc_macro::ProcMacroType;
 use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::types::{AssociatedTypeId, StdAssociatedType, Type};
 
-use crate::types::yielded;
+use crate::types::iterators::yielded;
 
 pub(super) fn iterator_proof<'proof>(proofs: &'proof [Proof], ty: &Type) -> Option<&'proof Proof> {
     vtable_iterator_proof(proofs).or_else(|| trait_proof(proofs, StdTrait::Iterator, ty))

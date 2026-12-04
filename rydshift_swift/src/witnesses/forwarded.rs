@@ -130,7 +130,9 @@ impl SwiftCodegen<'_> {
             | Type::TraitObject(_)
             | Type::Adt(..)
             | Type::Std(..)
-            | Type::Host(_) => types::yielded(ty).or_else(|| self.context.index.iterator_item(ty)),
+            | Type::Host(_) => {
+                types::iterators::yielded(ty).or_else(|| self.context.index.iterator_item(ty))
+            }
         }
     }
 }

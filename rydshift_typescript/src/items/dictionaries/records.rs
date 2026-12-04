@@ -17,7 +17,7 @@ use super::super::super::TsCodegen;
 use super::super::super::js::TypeParam;
 use super::super::super::names::Positional;
 use super::super::super::naming::RecordForm;
-use super::super::super::runtime::RuntimeType;
+use super::super::super::runtime::types::RuntimeType;
 use super::super::super::types::held_as_runtime_hasher;
 use super::super::projections::collect_projections;
 use super::super::substitutions::substitute_trait_type;

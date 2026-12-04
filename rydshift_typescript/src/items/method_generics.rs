@@ -9,7 +9,7 @@ use rydshift_ir::types::Type;
 use super::super::TsCodegen;
 use super::super::js::{Js, Param as JsParam};
 use super::super::names::Positional;
-use super::super::runtime::RuntimeType;
+use super::super::runtime::types::RuntimeType;
 
 /// The parameters a record's member takes for its method's own generics.
 pub(super) struct MemberGenerics<'a> {

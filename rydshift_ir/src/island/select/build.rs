@@ -4,7 +4,10 @@
 use std::collections::{BTreeMap, BTreeSet};
 use std::path::Path;
 
-use super::super::classification::{Candidate, Classification, HandleHosting, Place, Record};
+use super::super::classification::handles::HandleHosting;
+use super::super::classification::homes::Place;
+use super::super::classification::records::Record;
+use super::super::classification::{Candidate, Classification};
 use super::super::manifest::{Injection, IslandBuild, Position, crate_key};
 use super::super::shim::{
     Copied, Exported, Released, entries_module, exports_module, support_module, wire_files,

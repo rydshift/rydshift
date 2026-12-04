@@ -5,7 +5,8 @@ mod type_arguments;
 
 use oxc_ast::ast::Expression as JsExpression;
 use oxc_span::SPAN;
-use rydshift_ir::call::{Call, CallItem, ProofSource, StdTraitMethodName, TraitId, TraitMethodId};
+use rydshift_ir::call::std_methods::StdTraitMethodName;
+use rydshift_ir::call::{Call, CallItem, ProofSource, TraitId, TraitMethodId};
 use rydshift_ir::expression::Expression;
 use rydshift_ir::host::HostCall;
 use rydshift_ir::std_item::StdTrait;

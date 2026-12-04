@@ -9,10 +9,10 @@ use super::{
     symbol_id, symbols, takes,
 };
 use crate::island::classification::Hosting;
-use crate::island::classification::{
-    Candidate, CannotCross, Classification, Crossing, Fields, Given, Lend, Owner, Reach, Record,
-    RecordCrossing, RecordShape, Session,
-};
+use crate::island::classification::crossing::{Crossing, Given, Lend};
+use crate::island::classification::records::{Fields, Record, RecordCrossing, RecordShape};
+use crate::island::classification::refusals::CannotCross;
+use crate::island::classification::{Candidate, Classification, Owner, Reach, Session};
 use crate::island::home::{Convention, Scalar};
 use crate::island::manifest::{Injection, LayoutFact, Position};
 use crate::island::select::{Export, select};

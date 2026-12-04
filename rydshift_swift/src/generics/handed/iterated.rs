@@ -23,7 +23,7 @@ use crate::body::Lowering;
 use crate::items::traits::forwarder::viewed::ForwardedInstances;
 use crate::runtime::{Runtime, Viewed};
 use crate::swift::{Expression as SwiftExpression, Statement, Type as SwiftType};
-use crate::types::yielded;
+use crate::types::iterators::yielded;
 
 pub(crate) mod converted;
 mod forwarded;

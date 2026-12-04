@@ -188,7 +188,7 @@ impl<'tcx> Resolver<'tcx> {
         };
         written
             .iter()
-            .map(|ty| super::portable::rebuild(self.tcx, ty))
+            .map(|ty| super::portable::rebuilt::rebuild(self.tcx, ty))
             .collect()
     }
 }

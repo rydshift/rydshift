@@ -4,7 +4,8 @@ use rustc_middle::ty::{self, TyCtxt};
 use rustc_span::Symbol;
 use rydshift_ir::link::{PortableBoundRegionKind, PortableRegion};
 
-use super::{item_key, item_of};
+use super::item_key;
+use super::rebuilt::item_of;
 
 pub(super) fn portable_bound_regions<'tcx>(
     tcx: TyCtxt<'tcx>,

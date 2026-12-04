@@ -13,9 +13,9 @@ use rydshift_ir::types::Type;
 use super::TsCodegen;
 use super::js::Param as JsParam;
 use super::names::Positional;
-use super::runtime::RuntimeType;
 use super::runtime::RuntimeValue;
 use super::runtime::methods::DiscriminantMember;
+use super::runtime::types::RuntimeType;
 use super::runtime::vec::SortLayoutField;
 
 mod composed;

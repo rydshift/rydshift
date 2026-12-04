@@ -16,7 +16,7 @@ use rydshift_ir::types::operated::primitive_operator_output;
 use rydshift_ir::types::{AssociatedTypeId, Cloning, IntType, StdAssociatedType, Type};
 
 use super::TsCodegen;
-use super::runtime::RuntimeType;
+use super::runtime::types::RuntimeType;
 use crate::decisions::IntegerHolding;
 use boxed::boxed_mutable_reference;
 

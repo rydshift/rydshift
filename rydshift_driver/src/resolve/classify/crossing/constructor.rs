@@ -4,7 +4,9 @@
 use rustc_abi::{FieldIdx, VariantIdx};
 use rustc_hir::def::DefKind;
 use rustc_middle::ty::{AdtDef, GenericArgs, Ty};
-use rydshift_ir::island::classification::{Access, Candidate, Crossing, Home, Lend, Safety};
+use rydshift_ir::island::classification::Candidate;
+use rydshift_ir::island::classification::crossing::{Access, Crossing, Lend};
+use rydshift_ir::island::classification::homes::{Home, Safety};
 
 use super::super::home::place;
 use super::normalized::normalized;

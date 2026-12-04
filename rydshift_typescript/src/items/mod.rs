@@ -33,7 +33,8 @@ use super::body::Dest;
 use super::body::diverges;
 use super::js::{Function as JsFunction, Param as JsParam, TypeParam, Visibility};
 use super::names::{Positional, value_case};
-use super::runtime::{RuntimeType, RuntimeValue};
+use super::runtime::RuntimeValue;
+use super::runtime::types::RuntimeType;
 use super::types::held_as_runtime_hasher;
 
 /// What a generated function returns: its own body, or an expression written in it.

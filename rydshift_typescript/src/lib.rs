@@ -51,7 +51,8 @@ use naming::{Naming, RecordForm};
 use oxc_allocator::Allocator;
 use oxc_ast::ast::{Expression as JsExpression, Statement, TSType};
 use paths::module_file;
-use runtime::{RuntimeType, RuntimeValue};
+use runtime::RuntimeValue;
+use runtime::types::RuntimeType;
 use rydshift_ir::backend::{
     BuiltIsland, Capabilities, Codegen, Described, Diagnostics, GeneratedCrate, Items, OutputFile,
     Package,

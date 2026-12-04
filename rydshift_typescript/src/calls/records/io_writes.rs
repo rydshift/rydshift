@@ -11,9 +11,10 @@ use rydshift_ir::types::{IntType, Type};
 
 use super::super::super::TsCodegen;
 use super::super::super::js::Param as JsParam;
+use super::super::super::runtime::RuntimeValue;
 use super::super::super::runtime::dynamic::DynField;
 use super::super::super::runtime::trait_records::{TraitMethod, TraitRecordMember};
-use super::super::super::runtime::{RuntimeType, RuntimeValue};
+use super::super::super::runtime::types::RuntimeType;
 use super::held::Counting;
 
 /// A writer of the standard library whose record the runtime holds.

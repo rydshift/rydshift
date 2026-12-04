@@ -2,7 +2,7 @@
 //! traits, written beside the exports of the module that declares the type, or of the crate's
 //! root for a linked type, generic over what that type is.
 
-use super::super::classification::{Fields, Record, RecordParameter, RecordShape};
+use super::super::classification::records::{Fields, Record, RecordParameter, RecordShape};
 use super::WIRE_MODULE;
 
 /// The pattern that takes `fields` apart as `field0`, `field1` and so on, after `path`.

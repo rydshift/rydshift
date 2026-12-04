@@ -6,8 +6,8 @@ use rydshift_ir::types::Type;
 
 use super::super::TsCodegen;
 use super::super::js::Param as JsParam;
-use super::super::runtime::RuntimeType;
 use super::super::runtime::javascript::CallableMember;
+use super::super::runtime::types::RuntimeType;
 use crate::locations::caller_parameter;
 
 impl<'a> TsCodegen<'_, 'a> {

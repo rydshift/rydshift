@@ -7,7 +7,7 @@ use rydshift_ir::std_item::proc_macro::ProcMacroType;
 use rydshift_ir::types::{IntType, Type};
 
 use super::super::TsCodegen;
-use super::super::runtime::RuntimeType;
+use super::super::runtime::types::RuntimeType;
 use crate::decisions::IntegerHolding;
 
 impl<'a> TsCodegen<'_, 'a> {

@@ -12,13 +12,14 @@ use rydshift_ir::types::{FloatType, IntType, Type};
 use super::super::super::TsCodegen;
 use super::super::super::format::StdCall;
 use super::super::super::js::Param as JsParam;
+use super::super::super::runtime::RuntimeValue;
 use super::super::super::runtime::collection::CollectionMethod;
 use super::super::super::runtime::integer::IntMethod;
 use super::super::super::runtime::iterator::IterMethod;
 use super::super::super::runtime::javascript::ReferenceField;
 use super::super::super::runtime::records::RecordParameter;
 use super::super::super::runtime::trait_records::{TraitMethod, TraitRecordMember};
-use super::super::super::runtime::{RuntimeType, RuntimeValue};
+use super::super::super::runtime::types::RuntimeType;
 use crate::calls::std_trait_items::from_iterator_item;
 use crate::decisions::Single;
 

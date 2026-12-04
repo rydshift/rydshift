@@ -16,7 +16,7 @@ use super::element_of;
 use crate::body::Lowering;
 use crate::generics::handed::iterated::objects::conversions::Proved;
 use crate::swift::Statement;
-use crate::types::yielded;
+use crate::types::iterators::yielded;
 
 impl Lowering<'_, '_> {
     /// The registrations, to `out`, of what a converted forwarder crosses for the objects

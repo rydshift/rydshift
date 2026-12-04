@@ -1,6 +1,7 @@
 //! The standard library's conversions: `From` and `Into`, and `TryFrom` and `TryInto`.
 
-use rydshift_ir::call::{Call, Proof, ProofSource, StdTraitMethodName, TraitId};
+use rydshift_ir::call::std_methods::StdTraitMethodName;
+use rydshift_ir::call::{Call, Proof, ProofSource, TraitId};
 use rydshift_ir::expression::Expression;
 use rydshift_ir::std_item::collection::CollectionKind;
 use rydshift_ir::std_item::non_zero::held_integer;

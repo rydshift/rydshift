@@ -6,7 +6,8 @@
 mod crate_iterators;
 mod owned;
 
-use rydshift_ir::call::{CallItem, Proof, StdTraitMethodName, TraitMethodId};
+use rydshift_ir::call::std_methods::StdTraitMethodName;
+use rydshift_ir::call::{CallItem, Proof, TraitMethodId};
 use rydshift_ir::expression::{Expression, ExpressionKind};
 use rydshift_ir::item::Param;
 use rydshift_ir::std_item::collection::CollectionKind;
@@ -19,7 +20,8 @@ use super::patterns::{Matched, tested};
 use super::{Dest, Lowering, Target};
 use crate::runtime::Runtime;
 use crate::swift::{Expression as SwiftExpression, Statement, Type as SwiftType};
-use crate::types::{changed_in_place, yielded};
+use crate::types::changed_in_place;
+use crate::types::iterators::yielded;
 
 /// A parameter or a loop's item bound: the name Swift binds it to, what the code it binds it for
 /// begins with, and the locals with glue its pattern binds, with their Swift names.

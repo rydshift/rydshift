@@ -8,7 +8,8 @@ use super::{
     analysed, declared, enabled, module_id, nested, opt_in, refused, span_id, symbol_id, symbols,
     takes,
 };
-use crate::island::classification::{Audience, CannotCross, Classification, Owner, Reach};
+use crate::island::classification::refusals::CannotCross;
+use crate::island::classification::{Audience, Classification, Owner, Reach};
 use crate::island::home::Scalar;
 use crate::island::manifest::Position;
 use crate::symbol::SymbolId;

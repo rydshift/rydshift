@@ -14,7 +14,8 @@ use super::{Viewed, viewed};
 use crate::SwiftCodegen;
 use crate::runtime::Runtime;
 use crate::swift::Type as SwiftType;
-use crate::types::{mutable_reference_is_object, yielded};
+use crate::types::iterators::yielded;
+use crate::types::mutable_reference_is_object;
 
 impl SwiftCodegen<'_> {
     /// The witness of the standard library's impl of `view` that `proof` selects.

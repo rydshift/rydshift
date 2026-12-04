@@ -9,11 +9,12 @@ use rydshift_ir::types::Type;
 use super::super::TsCodegen;
 use super::super::calls::string_objects::STRING_TEXT;
 use super::super::js::Param as JsParam;
+use super::super::runtime::RuntimeValue;
 use super::super::runtime::cells::GuardMember;
 use super::super::runtime::javascript::RcField;
 use super::super::runtime::option_result::OptionResultMethod;
 use super::super::runtime::trait_records::TraitMethod;
-use super::super::runtime::{RuntimeType, RuntimeValue};
+use super::super::runtime::types::RuntimeType;
 
 impl<'a> TsCodegen<'_, 'a> {
     /// `as_deref_mut` first borrows the option's payload, then calls its selected `DerefMut`.

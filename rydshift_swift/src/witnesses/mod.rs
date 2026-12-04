@@ -203,7 +203,7 @@ impl SwiftCodegen<'_> {
             ProofSource::Standard
                 if proof.trait_ref.trait_id == TraitId::Std(StdTrait::Iterator)
                     && let Some(item) =
-                        types::yielded(proof.trait_ref.self_ty.peel_references()) =>
+                        types::iterators::yielded(proof.trait_ref.self_ty.peel_references()) =>
             {
                 let iterator = proof.trait_ref.self_ty.peel_references();
                 // One behind a `&mut` is Rust's `impl Iterator for &mut I`, whose consumers leave
@@ -438,7 +438,7 @@ impl SwiftCodegen<'_> {
             // A `dyn Iterator` is the runtime's iterator of its items, which is its own impl of
             // each iterator trait.
             ProofSource::Vtable { .. }
-                if let Some(item) = types::yielded(&proof.trait_ref.self_ty)
+                if let Some(item) = types::iterators::yielded(&proof.trait_ref.self_ty)
                     && let TraitId::Std(
                         library @ (StdTrait::Iterator
                         | StdTrait::DoubleEndedIterator

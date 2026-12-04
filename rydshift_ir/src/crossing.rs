@@ -2,7 +2,7 @@
 //! integer otherwise than its runtime does converts it at the call. A value of a type parameter
 //! that happens to be one is the crate's own, and is not a site.
 
-use super::call::StdTraitMethod;
+use super::call::std_methods::StdTraitMethod;
 use super::std_item::item::StdItem;
 use super::types::IntType;
 

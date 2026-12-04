@@ -10,9 +10,9 @@ use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::{IntType, Type};
 
 use super::super::TsCodegen;
-use super::super::runtime::RuntimeType;
 use super::super::runtime::island::IslandMember;
 use super::super::runtime::trait_records::TraitRecordMember;
+use super::super::runtime::types::RuntimeType;
 use super::carried::standard::carried;
 use super::carried::{Carried, Half, Lent, Message, Shared};
 use super::wire::{Crossing, untyped};

@@ -4,9 +4,8 @@
 use rustc_hir::def_id::DefId;
 use rustc_middle::ty::{GenericArgsRef, TraitRef, Ty, TyKind};
 use rustc_span::{Span, sym};
-use rydshift_ir::call::{
-    Call, CallItem, ProofSource, StdTraitMethod, StdTraitMethodName, TraitId, TraitMethodId,
-};
+use rydshift_ir::call::std_methods::{StdTraitMethod, StdTraitMethodName};
+use rydshift_ir::call::{Call, CallItem, ProofSource, TraitId, TraitMethodId};
 use rydshift_ir::std_item::StdTrait;
 use rydshift_ir::std_item::item::StdItem;
 use rydshift_ir::std_item::iter::IterFunction;

@@ -163,7 +163,7 @@ impl<'tcx> Resolver<'tcx> {
                     written
                         .iter()
                         .map(|need| {
-                            portable::rebuild(self.tcx, &need.ty).map(|ty| LayoutNeed {
+                            portable::rebuilt::rebuild(self.tcx, &need.ty).map(|ty| LayoutNeed {
                                 ty,
                                 kind: need.kind,
                             })

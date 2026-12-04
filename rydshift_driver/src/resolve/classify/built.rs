@@ -4,7 +4,8 @@
 
 use std::collections::{BTreeMap, BTreeSet};
 
-use rydshift_ir::island::classification::{Candidate, CannotCross, Owner, Reach};
+use rydshift_ir::island::classification::refusals::CannotCross;
+use rydshift_ir::island::classification::{Candidate, Owner, Reach};
 use rydshift_ir::symbol::SymbolId;
 
 use super::Found;
