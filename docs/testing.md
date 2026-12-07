@@ -105,7 +105,8 @@ An error nothing expects fails the fixture, and so does a compiler crash. A pack
 `test_runner/published.rs` lists is built against some of its dependencies packaged and named by
 a registry, or is packaged with `rydshift package` in place of being built. A reject fixture is
 a single file, which may start with `//@ flags: --islands` or `//@ kind: bin` and must leave no
-output, or a package directory built through its manifest and its `rydshift.toml`. A fixture
+output, and whose island is built under `target/test-runner/compile` (`RYDSHIFT_COMPILE_DIR`), or
+a package directory built through its manifest and its `rydshift.toml`. A fixture
 whose expectations are one back end's, worded by it or following from what it expresses, says
 so with `//@ backend: <name>`, in the file or in any source of the package, and only that back
 end is held to it.

@@ -84,6 +84,9 @@ pub(super) fn required_binary(root: &Path, name: &str) -> Result<PathBuf, Runner
 pub(super) struct Compiler {
     launcher: PathBuf,
     driver: PathBuf,
+    /// Where a file compiled alone has its island built: under the tree's target directory,
+    /// not the user's cache.
+    compile_dir: PathBuf,
 }
 
 impl Compiler {
@@ -91,6 +94,7 @@ impl Compiler {
         Ok(Compiler {
             launcher: required_binary(root, "cargo-rydshift")?,
             driver: required_binary(root, "rydshift-driver")?,
+            compile_dir: root.join("target").join("test-runner").join("compile"),
         })
     }
 
@@ -101,7 +105,8 @@ impl Compiler {
             .arg(subcommand)
             .args(["--backend", &back_end.name])
             .env("RYDSHIFT_DRIVER", &self.driver)
-            .env("RYDSHIFT_PLUGIN", &back_end.plugin);
+            .env("RYDSHIFT_PLUGIN", &back_end.plugin)
+            .env("RYDSHIFT_COMPILE_DIR", &self.compile_dir);
         command
     }
 }
