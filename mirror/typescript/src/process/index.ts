@@ -1,2 +1,14 @@
+import type { Command as CommandObject } from "./command.ts";
+import type { ExitStatus as ExitStatusValue } from "./exit-status.ts";
+import type { Output as OutputObject } from "./output.ts";
+import type { Stdio as StdioValue } from "./stdio.ts";
 export * as Process from "./namespaces/process.ts";
 export * as ExitCode from "./namespaces/exit-code.ts";
+export * as ProcessCommand from "./namespaces/command.ts";
+export type ProcessCommandType = CommandObject;
+export * as ProcessStdio from "./namespaces/stdio.ts";
+export type ProcessStdioType = StdioValue;
+export * as ProcessExitStatus from "./namespaces/exit-status.ts";
+export type ProcessExitStatusType = ExitStatusValue;
+export * as ProcessOutput from "./namespaces/output.ts";
+export type ProcessOutputType = OutputObject;

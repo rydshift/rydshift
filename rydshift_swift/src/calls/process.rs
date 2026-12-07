@@ -1,0 +1,168 @@
+//! A call of a function of `std::process` that runs a child, or of a method of one of its types:
+//! a static of the runtime's `Process`, handed the bytes of each text and path it views by
+//! `AsRef`, and the stream it takes as the `Stdio` it is. What it takes by value to view drops as
+//! it returns.
+
+use rydshift_ir::call::{Call, Proof, TraitId};
+use rydshift_ir::expression::Expression;
+use rydshift_ir::std_item::path::PathType;
+use rydshift_ir::std_item::process::{ProcessFunction, ProcessType, ProcessViewed};
+use rydshift_ir::std_item::traits::ViewTrait;
+use rydshift_ir::std_item::{StdTrait, StdType};
+use rydshift_ir::symbol::SpanId;
+use rydshift_ir::types::Type;
+
+use super::library::called::{Called, Panics};
+use crate::body::Lowering;
+use crate::runtime::Runtime;
+use crate::swift::{Expression as SwiftExpression, Statement};
+
+/// Whether `proof` is of `AsRef` of what `viewed` names.
+fn views_as(proof: &Proof, viewed: ProcessViewed) -> bool {
+    proof.trait_ref.trait_id == TraitId::Std(StdTrait::View(ViewTrait::AsRef))
+        && match (viewed, proof.trait_ref.types().next()) {
+            (ProcessViewed::OsStr, Some(Type::Std(StdType::Path(PathType::OsStr), _)))
+            | (ProcessViewed::Path, Some(Type::Std(StdType::Path(PathType::Path), _))) => true,
+            (ProcessViewed::OsStr | ProcessViewed::Path, _) => false,
+        }
+}
+
+/// Whether the runtime's function may panic: those that run a view or drop glue of the
+/// program's, and those that grow a vector of what a child wrote.
+const fn may_panic(function: ProcessFunction) -> bool {
+    matches!(
+        function,
+        ProcessFunction::CommandArgs
+            | ProcessFunction::CommandEnvs
+            | ProcessFunction::CommandStatus
+            | ProcessFunction::CommandOutput
+    )
+}
+
+impl<'ir> Lowering<'ir, '_> {
+    pub(super) fn process_call(
+        &mut self,
+        function: ProcessFunction,
+        call: &'ir Call,
+        arguments: &'ir [Expression],
+        output: &Type,
+        span: SpanId,
+        out: &mut Vec<Statement>,
+    ) -> Option<SwiftExpression> {
+        if function.takes_iterator() {
+            return self.process_iterated(function, call, arguments, span, out);
+        }
+        if function.takes_stream() {
+            // A stream made of anything but a `Stdio` holds a descriptor the command would own.
+            let streamed = arguments.get(1).map(|argument| &argument.ty);
+            if streamed != Some(&Type::Std(StdType::Process(ProcessType::Stdio), Vec::new())) {
+                self.module.error(
+                    span,
+                    "rydshift: a child's stream made of anything but a `Stdio`",
+                );
+                return None;
+            }
+        }
+        let mut values = self.operands(arguments.iter(), out)?;
+        let first = usize::from(function.has_receiver());
+        let mut dropped = Vec::new();
+        for ((argument, value), viewed) in arguments
+            .iter()
+            .zip(values.iter_mut())
+            .skip(first)
+            .zip(function.viewed().iter().copied())
+        {
+            let Some(proof) = call
+                .proofs
+                .iter()
+                .find(|proof| proof.trait_ref.self_ty == argument.ty && views_as(proof, viewed))
+            else {
+                self.module.error(
+                    span,
+                    "rydshift: a process function without the `AsRef` it views its operand by",
+                );
+                return None;
+            };
+            let held = if self.module.has_glue(&argument.ty, span)? {
+                let held = self.spill(value.clone(), out);
+                dropped.extend(self.module.drop_value(&argument.ty, held.clone(), span)?);
+                held
+            } else {
+                value.clone()
+            };
+            *value = SwiftExpression::TypeName(self.module.witness_type(proof, span)?)
+                .member("asRef")
+                .call(vec![held])
+                .tried();
+        }
+        let panics = if may_panic(function) {
+            Panics::May
+        } else {
+            Panics::Never
+        };
+        let made = self.runtime_call_values(
+            Called::Made(Runtime::Process, function.runtime_name()),
+            panics,
+            values,
+            span,
+        )?;
+        self.dropping_after(made, dropped, output, span)
+    }
+
+    /// `args` or `envs` of the command and the iterable `arguments` hold, handed the witnesses
+    /// of its `IntoIterator`, of the `AsRef` each part of an item is viewed by, an argument or a
+    /// name and its value, and its items' glue.
+    fn process_iterated(
+        &mut self,
+        function: ProcessFunction,
+        call: &'ir Call,
+        arguments: &'ir [Expression],
+        span: SpanId,
+        out: &mut Vec<Statement>,
+    ) -> Option<SwiftExpression> {
+        let iterable = call
+            .proofs
+            .iter()
+            .find(|proof| proof.trait_ref.trait_id == TraitId::Std(StdTrait::IntoIterator));
+        // The bounds are in the order the function declares them: the argument's, or the
+        // name's and then the value's.
+        let views: Vec<&Proof> = call
+            .proofs
+            .iter()
+            .filter(|proof| views_as(proof, ProcessViewed::OsStr))
+            .collect();
+        let item = match (function == ProcessFunction::CommandEnvs, views.as_slice()) {
+            (true, [name, value]) => Some(Type::Tuple(vec![
+                name.trait_ref.self_ty.clone(),
+                value.trait_ref.self_ty.clone(),
+            ])),
+            (false, [view]) => Some(view.trait_ref.self_ty.clone()),
+            (true | false, _) => None,
+        };
+        let (Some(iterable), Some(item)) = (iterable, item) else {
+            self.module.error(
+                span,
+                "rydshift: a command's `args` or `envs` without its iterator or the views of its items",
+            );
+            return None;
+        };
+        let mut values = self.operands(arguments.iter(), out)?;
+        values.push(SwiftExpression::Metatype(
+            self.module.witness_type(iterable, span)?,
+        ));
+        for view in views {
+            values.push(SwiftExpression::Metatype(
+                self.module.witness_type(view, span)?,
+            ));
+        }
+        values.push(SwiftExpression::Metatype(
+            self.module.drop_glue_type(&item, span)?,
+        ));
+        self.runtime_call_values(
+            Called::Made(Runtime::Process, function.runtime_name()),
+            Panics::May,
+            values,
+            span,
+        )
+    }
+}

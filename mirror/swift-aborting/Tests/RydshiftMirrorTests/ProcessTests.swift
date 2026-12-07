@@ -2,7 +2,38 @@
 import Testing
 @testable import RydshiftMirror
 
+private func text(_ value: Swift.String) -> Vec<UInt8> { OsStrs.made(Swift.Array(value.utf8)) }
+
+private func decoded(_ bytes: Vec<UInt8>) -> Swift.String { Swift.String(decoding: bytes.elements, as: UTF8.self) }
+
+private func ran(_ output: RustResult<ProcessOutput, IoError>) -> ProcessOutput? {
+    if case .ok(let finished) = output { return finished }
+    Issue.record("the child did not run")
+    return nil
+}
+
 @Test func processIdentityIsNonzeroAndStable() {
     #expect(Process.id() != 0)
     #expect(Process.id() == Process.id())
+}
+
+@Test func aWaitStatusIsShownAsRustsUnixLibraryShowsIt() throws {
+    let shown = try [0, 256, 0x8b, 0x137f, 0xffff, -1].map { (raw: Int32) in
+        try formatted { ProcessExitStatus.Display.fmt(Process.exitStatusFromRaw(raw), $0) }
+    }
+    #expect(
+        shown == [
+            "exit status: 0",
+            "exit status: 1",
+            "signal: 11 (SIGSEGV) (core dumped)",
+            "stopped (not terminated) by signal: 19 (SIGSTOP)",
+            "continued (WIFCONTINUED)",
+            "unrecognised wait status: -1 0xffffffff",
+        ])
+    let debugged = try formatted { ProcessExitStatus.Debug.fmt(ProcessExitStatus(raw: 256), $0) }
+    #expect(debugged == "ExitStatus(unix_wait_status(256))")
+    #expect(Process.exitStatusCode(ProcessExitStatus(raw: 768)) == 3)
+    #expect(Process.exitStatusSignal(ProcessExitStatus(raw: 15)) == 15)
+    #expect(Process.exitStatusStoppedSignal(ProcessExitStatus(raw: 0x137f)) == 19)
+    #expect(Process.exitStatusCode(ProcessExitStatus(raw: 15)) == nil)
 }
