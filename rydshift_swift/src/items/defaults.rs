@@ -1,18 +1,39 @@
-//! The defaults of a trait handed more than their arguments: the constants the trait is generic
-//! over, or layouts. Its protocol declares such a default beside the requirement it meets, and the
-//! witness of each impl that takes it meets the requirement with a member that calls it, handing it
-//! the constants the impl gives the trait and the layouts the impl's record hands it.
+//! The defaults of a trait handed more than their arguments, the constants the trait is generic
+//! over or layouts, and those whose requirement gives a type generic code holds as `Any`. Its
+//! protocol declares such a default beside the requirement it meets, and the witness of each impl
+//! that takes it meets the requirement with a member that calls it, handing it the constants the
+//! impl gives the trait and the layouts the impl's record hands it.
 
 use rydshift_ir::call::ConstArgument;
 use rydshift_ir::generics::{GenericParamKind, TraitRef};
-use rydshift_ir::item::{Code, Impl, RequirementCaller, Trait};
+use rydshift_ir::item::{Code, Impl, RequirementCaller, Trait, TraitMethod};
 use rydshift_ir::layout::ArgumentLayout;
 use rydshift_ir::symbol::SpanId;
+use rydshift_ir::types::Type;
 
 use super::names::{laid_default, shim_name};
 use crate::SwiftCodegen;
 use crate::generics::own_bound;
 use crate::swift::{Declaration, Expression, Statement, Type as SwiftType};
+
+/// Whether `method`'s requirement gives a type of the trait's generic over types of its own,
+/// which generic code holds as `Any` where its default gives the type it is: the default is then
+/// reached through the member each impl that takes it writes.
+pub(crate) fn erases_output(trait_item: &Trait, method: &TraitMethod) -> bool {
+    let erased = std::cell::Cell::new(false);
+    method.output.replaced(&|part| {
+        if let Type::Projection { associated, .. } = part
+            && trait_item
+                .associated_types
+                .iter()
+                .any(|declaration| declaration.id == *associated && declaration.has_own_generics)
+        {
+            erased.set(true);
+        }
+        None
+    });
+    erased.get()
+}
 
 impl<'ir> SwiftCodegen<'ir> {
     /// The member of the witness of `implementation` that meets each requirement of
@@ -46,7 +67,7 @@ impl<'ir> SwiftCodegen<'ir> {
             let written = implementation.functions.iter().any(|function| {
                 self.symbol_name(function.symbol).as_deref() == Some(name.as_str())
             });
-            if (needs.is_empty() && !constant) || written {
+            if (needs.is_empty() && !constant && !erases_output(trait_item, method)) || written {
                 continue;
             }
             let handed: &[ArgumentLayout] = if needs.is_empty() {
@@ -168,6 +189,22 @@ impl<'ir> SwiftCodegen<'ir> {
                 members.push(Declaration::Function(direct));
             }
             requirement.body = Some(calling(unlocated.into_iter().chain(caller).collect()));
+            // A call of the method on the impl's type is given the type the default gives, as
+            // an impl's own method is beside the member that meets its requirement.
+            if erases_output(trait_item, method) {
+                let written = own_bound(trait_item).and_then(|bound| {
+                    self.trait_scoped(trait_item, bound, || {
+                        self.function(default, super::Member::TraitDefault(trait_item))
+                    })
+                });
+                let Some(Declaration::Function(written)) = written else {
+                    self.error(place, "rydshift: a default of a trait that is no function");
+                    return None;
+                };
+                let mut given = requirement.clone();
+                given.output = written.output;
+                members.push(Declaration::Function(given));
+            }
             members.push(Declaration::Function(requirement));
         }
         Some(members)

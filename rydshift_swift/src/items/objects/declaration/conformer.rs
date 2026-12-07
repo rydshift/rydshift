@@ -8,6 +8,7 @@ use rydshift_ir::call::TraitId;
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::{TraitObject, Type};
 
+use super::super::IDENTITY_FIELD;
 use super::super::layout::{LAYOUT, LAYOUT_FIELD, layout_implementation};
 use super::super::shape::{Inherited, ObjectMember, ObjectShape};
 use super::super::standard_kinds::Standard;
@@ -83,6 +84,23 @@ impl<'ir> SwiftCodegen<'ir> {
                 ],
             },
         ];
+        // Only a `dyn Error` made of the object reads the identity of its value's type, which
+        // generic code that makes no such object may have no way to know.
+        if self.object_holds_error(shape) {
+            members.push(Declaration::Stored {
+                name: IDENTITY_FIELD.to_owned(),
+                ty: Runtime::TypeId.ty(Vec::new()),
+            });
+            for member in &mut members {
+                if let Declaration::Initializer { params, body } = member {
+                    params.push(param(IDENTITY_FIELD, Runtime::TypeId.ty(Vec::new())));
+                    body.push(Statement::Assign {
+                        target: Expression::SelfValue.member(IDENTITY_FIELD),
+                        value: Expression::name(IDENTITY_FIELD),
+                    });
+                }
+            }
+        }
         // The function of each function supertrait, which the object is made with.
         for callable in self.reached_callables(shape, opened, place)? {
             let ty = self.swift_type(&callable.function, Some(place))?;

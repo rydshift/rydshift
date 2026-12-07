@@ -68,6 +68,10 @@ the text of `rydshift_island`'s sources.
     keeps the selecting item's overflow decision for standard operator records.
     Each step through supertraits a proof's source takes is a `SupertraitStep`: the trait it reaches
     and its place among the supertraits of that trait, which a trait may have at several arguments.
+    A proof the driver meets again inside itself, as a supertrait of a trait that bounds a blanket
+    impl of its own reaches it (`impl<T: Sub> Super for T` where `trait Sub: Super`), is
+    `Recurrence::Enclosing`: its record is the enclosing proof's, and it carries what chooses its
+    impl but no supertraits. It is made where it is met, never reused from elsewhere.
     A call of a method of a trait of the crate's on a trait object holds, after the proofs of the
     method's own bounds, the proof at the call's types of each function-trait bound the trait
     declares on one of its parameters (`Call::proofs`): what a back end that holds a value of the

@@ -90,14 +90,32 @@ impl BuildHasher for Overriding {
     }
 
     fn hash_one<T: Hash>(&self, value: T) -> u64 {
+        println!("own hash_one");
         value.hash(&mut self.build_hasher());
         99
     }
 }
 
+/// What `state` hashes `value` to through its bound alone: the impl's own `hash_one`, or Rust's,
+/// which hashes with a hasher the state makes.
+fn hashed_through<State: BuildHasher>(state: &State, value: u64) -> u64 {
+    state.hash_one(value)
+}
+
 fn overridden_hash_one() {
     let state = Overriding;
     println!("{}", state.hash_one(7u64));
+    println!("{}", hashed_through(&Overriding, 7));
+    let defaulted = BuildHasherDefault::<DefaultHasher>::default();
+    println!(
+        "{} {}",
+        defaulted.hash_one(7u64),
+        hashed_through(&defaulted, 7)
+    );
+    println!(
+        "{}",
+        BuildHasherDefault::<Identity>::default().hash_one(7u64)
+    );
     let mut map = HashMap::with_hasher(state);
     map.insert(7u64, "seven");
     println!("{:?}", map.get(&7));

@@ -5,7 +5,7 @@ use oxc_span::SPAN;
 use rydshift_ir::adt::AdtKind;
 use rydshift_ir::call::Proof;
 use rydshift_ir::constructor::StdConstructor;
-use rydshift_ir::expression::{Destructor, Expression, RepeatedValue};
+use rydshift_ir::expression::{Destructor, Expression, RepeatedValue, StdField};
 use rydshift_ir::symbol::{SpanId, SymbolId};
 use rydshift_ir::types::{ArrayLength, IntType, Type};
 
@@ -16,7 +16,9 @@ use super::super::runtime::atomic::AtomicOrderingMember;
 use super::super::runtime::collection::CollectionMethod;
 use super::super::runtime::fmt::FmtMethod;
 use super::super::runtime::format_spec::AlignmentName;
-use super::super::runtime::javascript::{AdtField, ArrayMember, JavaScriptGlobal};
+use super::super::runtime::javascript::{
+    AdtField, ArrayMember, JavaScriptGlobal, std_field_member,
+};
 use super::super::runtime::ordering::OrderingMember;
 use super::super::runtime::records::AssertKind;
 use super::super::runtime::scalars::RangeMethod;
@@ -256,6 +258,7 @@ impl<'a> TsCodegen<'_, 'a> {
                     | StdConstructor::AssertMatch
                     | StdConstructor::Reverse
                     | StdConstructor::SendError
+                    | StdConstructor::ProcessOutput
                     | StdConstructor::AssertUnwindSafe
                     | StdConstructor::Wrapping
                     | StdConstructor::Saturating
@@ -296,6 +299,18 @@ impl<'a> TsCodegen<'_, 'a> {
                 values,
             ),
             StdConstructor::SendError => self.reject_untranslated(Untranslated::Channels, span),
+            // An output is an object of its fields by their names.
+            StdConstructor::ProcessOutput => js.object(
+                [
+                    StdField::OutputStatus,
+                    StdField::OutputStdout,
+                    StdField::OutputStderr,
+                ]
+                .into_iter()
+                .filter_map(std_field_member)
+                .map(str::to_string)
+                .zip(values),
+            ),
             StdConstructor::AssertUnwindSafe => self.js.call(
                 self.runtime_member(
                     RuntimeValue::AssertUnwindSafe,

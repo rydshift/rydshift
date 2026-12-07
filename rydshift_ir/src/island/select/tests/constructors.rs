@@ -4,6 +4,7 @@
 use std::collections::{BTreeMap, BTreeSet};
 
 use super::{analysed, declared, enabled, ids, item, place, site, span_id, symbol_id, symbols};
+use crate::adt::Pointer;
 use crate::island::classification::crossing::{Crossing, Given, Lend};
 use crate::island::classification::handles::{HandleHosting, HandleType};
 use crate::island::classification::refusals::CannotCross;
@@ -60,6 +61,7 @@ fn failures(kept: bool) -> Classification {
                 },
                 exposed: true,
                 copied: false,
+                pointer: Pointer::Thin,
             }),
         )]),
         representations: BTreeMap::from([(

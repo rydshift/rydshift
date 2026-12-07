@@ -63,13 +63,21 @@ impl<'a> TsCodegen<'_, 'a> {
         let Site {
             provided,
             arguments,
-            ..
+            span,
         } = site;
         let js = &self.js;
         let operands: Vec<&Expression> = arguments.iter().collect();
         let mut values = self.operands(&operands).into_iter();
         let receiver = values.next().unwrap_or_else(|| js.undefined());
-        let closure = values.next().unwrap_or_else(|| js.undefined());
+        // A value of the program's that implements the function trait is called, and handed on,
+        // as the function made of it.
+        let closure = match (values.next(), arguments.get(1)) {
+            (Some(closure), Some(argument)) => {
+                self.program_callable(closure, &argument.ty, &provided.arguments.proofs, span)
+            }
+            (Some(closure), None) => closure,
+            (None, _) => js.undefined(),
+        };
         let types = &provided.arguments.type_arguments;
         let item = Type::Projection {
             trait_ref: Box::new(provided.receiver.trait_ref.clone()),

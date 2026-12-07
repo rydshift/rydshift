@@ -4,7 +4,7 @@
 
 import { unwinding } from "../../../lang/panic.ts";
 import { type Count, exactCount } from "../../../vec/capacity.ts";
-import { bucketsFor, hashCapacityOverflow, reservation } from "./capacity.ts";
+import { bucketsFor, checkedBuckets, hashCapacityOverflow, reservation } from "./capacity.ts";
 import {
   DELETED,
   EMPTY,
@@ -362,7 +362,9 @@ export function shrinkTo<T>(table: RawTable<T>, minimum: number, hasher: (item: 
     forsake(table);
     return;
   }
-  if (bucketsFor(wanted, table.group, table.itemSize) >= bucketsOf(table)) return;
+  // A size whose buckets cannot be counted leaves the table as it is, as one it already fits does.
+  const buckets = checkedBuckets(exactCount(wanted), table.group, table.itemSize);
+  if (buckets === undefined || buckets >= bucketsOf(table)) return;
   if (table.items === 0) adopt(table, withCapacity(wanted, table.group, table.itemSize));
   else resize(table, wanted, hasher);
 }

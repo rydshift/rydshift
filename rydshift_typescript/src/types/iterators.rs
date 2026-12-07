@@ -253,6 +253,7 @@ impl<'a> TsCodegen<'_, 'a> {
             | StdType::CStr(_)
             | StdType::Env(_)
             | StdType::Fs(_)
+            | StdType::Process(_)
             | StdType::ProcMacro(_)
             | StdType::Once
             | StdType::OnceState
@@ -448,6 +449,7 @@ impl<'a> TsCodegen<'_, 'a> {
             | StdType::CStr(_)
             | StdType::Env(_)
             | StdType::Fs(_)
+            | StdType::Process(_)
             | StdType::ProcMacro(_)
             | StdType::Once
             | StdType::OnceState

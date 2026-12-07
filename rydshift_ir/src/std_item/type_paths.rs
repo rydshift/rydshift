@@ -5,6 +5,7 @@ use super::env::EnvType;
 use super::fs::FsType;
 use super::path::PathType;
 use super::proc_macro::ProcMacroType;
+use super::process::ProcessType;
 use super::{EntryVariant, StdType};
 
 impl StdType {
@@ -220,6 +221,7 @@ impl StdType {
                     .or_else(|| CStrType::parse(path).map(Self::CStr))
                     .or_else(|| EnvType::parse(path).map(Self::Env))
                     .or_else(|| FsType::parse(path).map(Self::Fs))
+                    .or_else(|| ProcessType::parse(path).map(Self::Process))
                     .or_else(|| ProcMacroType::parse(path).map(Self::ProcMacro));
             }
         })

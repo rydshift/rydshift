@@ -5,7 +5,8 @@
 //! `pub(in path)`), re-exports renamed and gathered in a facade, nested `use` groups with `self`
 //! and renames, an enum's variants imported together; constants and statics made of each other's
 //! across modules that name each other; items of one name in different modules; and names
-//! JavaScript keeps for itself, raw identifiers among them, as locals and functions.
+//! JavaScript keeps for itself, raw identifiers among them, as locals and functions; and a module
+//! declared inside a method, which no path names.
 
 mod shapes {
     #[derive(Debug)]
@@ -317,6 +318,18 @@ fn reserved() {
     );
 }
 
+struct Gauge(u32);
+
+impl Gauge {
+    /// Holds a module of its own, which no path from the crate's root names.
+    fn tripled(&self) -> u32 {
+        mod factor {
+            pub const TIMES: u32 = 3;
+        }
+        self.0 * factor::TIMES
+    }
+}
+
 pub fn main() {
     use facade::Level::{High, Low, Medium};
     use facade::Reading as Measurement;
@@ -382,4 +395,5 @@ pub fn main() {
     );
     println!("{} {:?}", first::describe(), second::TABLE);
     reserved();
+    println!("{}", Gauge(5).tripled());
 }

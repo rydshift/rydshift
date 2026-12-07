@@ -8,13 +8,18 @@
 //! them by name, which the crate's table in `__rydshift_payloads` declares: a module's codec may
 //! name a type no path from the root reaches.
 
-use std::error::Error;
+use crate::__rydshift_extern_std::error::Error;
+use crate::__rydshift_extern_std::{boxed::Box, vec::Vec};
 
 use super::error::HostError;
 use super::{Decode, Encode, Input, Malformed, TooLong};
 
 /// A payload as an `io::Error` holds it.
 pub type Boxed = Box<dyn Error + Send + Sync>;
+
+/// What giving back a payload comes to: written, too long to write, or handed back where it is
+/// not of the type.
+pub type Given = Result<Result<(), TooLong>, Boxed>;
 
 /// How the island reads, gives back and lets go of a payload of one type of the crate's.
 pub struct Payload {
@@ -24,7 +29,7 @@ pub struct Payload {
     pub is: fn(&(dyn Error + 'static)) -> bool,
     pub decode: fn(&mut Input<'_>) -> Result<Boxed, Malformed>,
     /// Writes `payload`, moved, where it is of the type; hands it back where it is not.
-    pub give: fn(Boxed, &mut Vec<u8>) -> Result<Result<(), TooLong>, Boxed>,
+    pub give: fn(Boxed, &mut Vec<u8>) -> Given,
     /// Lets go of `payload`, a copy, without its destructors where it is of the type; hands it
     /// back where it is not.
     pub forget: fn(Boxed) -> Result<(), Boxed>,
@@ -83,7 +88,7 @@ pub(super) fn read(input: &mut Input<'_>, lending: bool) -> Result<Boxed, Malfor
 
 /// Writes `payload` as its value, moved, where it is of a type of the crate's the program can
 /// hold as its value: the identity of its type, then its value. Hands it back where it is not.
-pub(super) fn give(payload: Boxed, output: &mut Vec<u8>) -> Result<Result<(), TooLong>, Boxed> {
+pub(super) fn give(payload: Boxed, output: &mut Vec<u8>) -> Given {
     let Some(found) = payloads()
         .iter()
         .find(|found| (found.is)(&*payload) && known(found.identity))

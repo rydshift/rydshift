@@ -1,7 +1,7 @@
 //! Covers: fixtures::item_values, fixtures::constants, fixtures::const_values, fixtures::const_arguments,
 //! fixtures::standard_hints, fixtures::index.
 //! Items used as values: struct update, constants and statics, impls written by macros, const
-//! items computed at compile time, const arguments, writes into local arrays, standard hints,
+//! items computed at compile time, a standard constant that is a tuple, const arguments, writes into local arrays, standard hints,
 //! and indexing.
 
 use std::marker::ConstParamTy;
@@ -256,7 +256,7 @@ static CONSTANTS_GREETING: &str = "hello";
 static CONSTANTS_TABLE: [u8; 4] = [1, 2, 4, 8];
 
 fn constants_section() {
-    println!("{} {}", LIMIT, SQUARE);
+    println!("{} {} {:?}", LIMIT, SQUARE, char::UNICODE_VERSION);
     for name in NAMES {
         println!("{name}");
     }

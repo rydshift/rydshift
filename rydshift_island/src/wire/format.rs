@@ -5,7 +5,10 @@
 //! options of `u16`, and how it writes integers in `Debug`. The island writes the options of a
 //! formatter of its own the same way, for the host to format an error of its own with.
 
-use std::fmt::{self, Alignment, DebugAsHex, Formatter, FormattingOptions, Sign};
+use crate::__rydshift_extern_std::fmt::{
+    self, Alignment, DebugAsHex, Formatter, FormattingOptions, Sign,
+};
+use crate::__rydshift_extern_std::{convert::TryFrom, string::String, vec::Vec};
 
 use super::{Decode, Encode, Input, Malformed, TooLong};
 

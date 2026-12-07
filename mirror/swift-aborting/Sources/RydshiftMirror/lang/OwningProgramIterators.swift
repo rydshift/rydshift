@@ -340,16 +340,16 @@ public struct ProgramExtend<Own: ExtendWitness, Held: ProgramHolder>: ExtendWitn
     public typealias Value = Held
     public typealias A = Own.A
 
-    public static func extend<I, Witness0: IntoIteratorWitness>(_ value: MutRef<Held>, _ iterable: I, _ witness0: Witness0.Type) where Witness0.Value == I, Witness0.Item == A {
-        Own.extend(value.value.programPlace(Own.Value.self), iterable, witness0)
+    public static func extend<I, Witness0: IntoIteratorWitness>(_ value: MutRef<Held>, _ iterable: I, _ witness0: Witness0.Type, at location: Location) where Witness0.Value == I, Witness0.Item == A {
+        Own.extend(value.value.programPlace(Own.Value.self), iterable, witness0, at: location)
     }
 
-    public static func extendOne(_ value: MutRef<Held>, _ item: A, _ dropItem: ((A) -> Void)?) {
-        Own.extendOne(value.value.programPlace(Own.Value.self), item, dropItem)
+    public static func extendOne(_ value: MutRef<Held>, _ item: A, _ dropItem: ((A) -> Void)?, at location: Location) {
+        Own.extendOne(value.value.programPlace(Own.Value.self), item, dropItem, at: location)
     }
 
-    public static func extendReserve(_ value: MutRef<Held>, _ additional: Swift.UInt) {
-        Own.extendReserve(value.value.programPlace(Own.Value.self), additional)
+    public static func extendReserve(_ value: MutRef<Held>, _ additional: Swift.UInt, at location: Location) {
+        Own.extendReserve(value.value.programPlace(Own.Value.self), additional, at: location)
     }
 }
 

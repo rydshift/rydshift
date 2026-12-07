@@ -97,9 +97,9 @@ public struct ProgramFromIterator<Own: FromIteratorWitness, Making: ProgramMakin
     public typealias Value = Making.Held
     public typealias A = Own.A
 
-    public static func fromIter<I, Witness0: IntoIteratorWitness>(_ iterable: I, _ witness0: Witness0.Type)-> Making.Held where Witness0.Value == I, Witness0.Item == A
+    public static func fromIter<I, Witness0: IntoIteratorWitness>(_ iterable: I, _ witness0: Witness0.Type, at location: Location)-> Making.Held where Witness0.Value == I, Witness0.Item == A
     {
-        Making.made(Own.fromIter(iterable, witness0))
+        Making.made(Own.fromIter(iterable, witness0, at: location))
     }
 }
 
@@ -110,9 +110,9 @@ public struct ProgramSum<Own: SumWitness, Making: ProgramMaking>: SumWitness
     public typealias Value = Making.Held
     public typealias A = Own.A
 
-    public static func sum<I, Witness0: IteratorWitness>(_ iterator: I, _ witness0: Witness0.Type)-> Making.Held where Witness0.Value == I, Witness0.Item == A
+    public static func sum<I, Witness0: IteratorWitness>(_ iterator: I, _ witness0: Witness0.Type, at location: Location)-> Making.Held where Witness0.Value == I, Witness0.Item == A
     {
-        Making.made(Own.sum(iterator, witness0))
+        Making.made(Own.sum(iterator, witness0, at: location))
     }
 }
 
@@ -123,9 +123,9 @@ public struct ProgramProduct<Own: ProductWitness, Making: ProgramMaking>: Produc
     public typealias Value = Making.Held
     public typealias A = Own.A
 
-    public static func product<I, Witness0: IteratorWitness>(_ iterator: I, _ witness0: Witness0.Type)-> Making.Held where Witness0.Value == I, Witness0.Item == A
+    public static func product<I, Witness0: IteratorWitness>(_ iterator: I, _ witness0: Witness0.Type, at location: Location)-> Making.Held where Witness0.Value == I, Witness0.Item == A
     {
-        Making.made(Own.product(iterator, witness0))
+        Making.made(Own.product(iterator, witness0, at: location))
     }
 }
 

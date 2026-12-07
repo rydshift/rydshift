@@ -16,6 +16,9 @@ import type { Result } from "../result/result.ts";
 import type { Debug, Display } from "../lang/traits.ts";
 import { DebugBool } from "../bool/bool.ts";
 import { DebugStr, DisplayStr } from "../str/records.ts";
+import { type Dyn, type ErrorVtable, errorRecord } from "../lang/dyn.ts";
+import type { Option } from "../option/option.ts";
+import type { SortLayout } from "../slice/sort/layout.ts";
 
 /** `std::sync::TryLockError<T>`, shaped like any other Rust enum with a payload. */
 export type TryLockError<T> = { readonly tag: "Poisoned"; readonly 0: PoisonError<T> } | { readonly tag: "WouldBlock" };
@@ -73,6 +76,22 @@ export const DisplayTryLockError = {
 	fmt: (value: TryLockError<unknown>, formatter: Formatter): FmtResult =>
 		DisplayStr.fmt(value.tag === "WouldBlock" ? "try_lock failed because the operation would block" : POISONED, formatter),
 } satisfies Display<TryLockError<unknown>>;
+
+/** The vtable of a `PoisonError` as `dyn Error`, which writes the same whatever it holds and has no source. */
+const POISON_ERROR: ErrorVtable = {
+	...errorRecord((_value: unknown): null => null),
+	Error: errorRecord((_value: unknown): null => null),
+	Debug: { fmt: (value, formatter) => (value instanceof PoisonError ? DebugPoisonError.fmt(value, formatter) : undefined) },
+	Display: { fmt: (value, formatter) => (value instanceof PoisonError ? DisplayPoisonError.fmt(value, formatter) : undefined) },
+};
+
+/**
+ * The deprecated `cause` of a `TryLockError`, which has no source: the `PoisonError` it holds,
+ * whose layout is `layout`.
+ */
+export function causeTryLockError(value: TryLockError<unknown>, layout: SortLayout): Option<Dyn<ErrorVtable>> {
+	return value.tag === "Poisoned" ? { data: value[0], layout, vtable: POISON_ERROR } : null;
+}
 
 /**
  * Rust's `Flag::done`: a lock is poisoned where a guard given while no panic unwound

@@ -30,18 +30,18 @@ import Testing
         let place = MutRef(get: { text }, set: { (written: RustString) in text = written })
         let characters = Elements<Unicode.Scalar>(["a", "b"], .sequential)
         try RustString.ExtendChars.extend(
-            place, characters, Iterable<IteratingAs<Unicode.Scalar, Elements<Unicode.Scalar>>>.self)
+            place, characters, Iterable<IteratingAs<Unicode.Scalar, Elements<Unicode.Scalar>>>.self, at: gatheringCall)
         let parts = Elements<Str>([Str("cd")], .sequential)
         try RustString.ExtendStrs.extend(
-            place, parts, Iterable<IteratingAs<Str, Elements<Str>>>.self)
+            place, parts, Iterable<IteratingAs<Str, Elements<Str>>>.self, at: gatheringCall)
         let boxes = Elements<Box<Str>>([Box(Str("ef"))], .sequential)
         try RustString.ExtendBoxes.extend(
-            place, boxes, Iterable<IteratingAs<Box<Str>, Elements<Box<Str>>>>.self)
+            place, boxes, Iterable<IteratingAs<Box<Str>, Elements<Box<Str>>>>.self, at: gatheringCall)
         let cows = Elements<Cow<Str, RustString>>(
             [.Borrowed(Str("g")), .Owned(RustString(Str("h")))], .sequential)
         try RustString.ExtendCows.extend(
             place, cows,
-            Iterable<IteratingAs<Cow<Str, RustString>, Elements<Cow<Str, RustString>>>>.self)
+            Iterable<IteratingAs<Cow<Str, RustString>, Elements<Cow<Str, RustString>>>>.self, at: gatheringCall)
         #expect(Array(text.str.bytes) == Array("abcdefgh".utf8))
     }
 

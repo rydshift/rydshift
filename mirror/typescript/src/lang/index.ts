@@ -19,6 +19,7 @@ export type { PanicHook, PanicHookInfo } from "./panic.ts";
 export type DynBound<Value, ObjectRecord, Record> = Value extends DynObject<unknown> ? ObjectRecord : Record;
 
 export { abortImmediatelyOnPanic, abortOnPanic, continued, continueUnwinding, LITERAL, panic, panicFormatted, panicLiteral, RustPanic, unwinding } from "./panic.ts";
+export { knot } from "./knot.ts";
 export { asRef, assignInPlace, assignThrough, cell, deref, fieldRef, indexRef, isRef, ref, REF_BRAND } from "./ref.ts";
 export type { Ref } from "./ref.ts";
 export type { DynVtable, ErrorVtable } from "./dyn.ts";

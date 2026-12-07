@@ -116,6 +116,7 @@ impl Resolver<'_> {
                         export: export.name.clone(),
                         convention: export.convention,
                         params,
+                        proxied: None,
                     }),
                     reachable: false,
                     declared: None,

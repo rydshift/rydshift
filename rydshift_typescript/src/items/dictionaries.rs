@@ -30,7 +30,6 @@ use super::super::runtime::records::RecordParameter;
 use super::super::runtime::trait_records::{IteratorSupertrait, TraitMethod, TraitRecordMember};
 use super::super::runtime::types::RuntimeType;
 use super::substitutions::{substitute_trait_ref, substitute_trait_type};
-use records::dyn_compatible;
 
 impl<'a> TsCodegen<'_, 'a> {
     /// The type of a trait object's vtable. `None` for a standard trait whose objects are only
@@ -233,7 +232,7 @@ impl<'a> TsCodegen<'_, 'a> {
     }
 
     /// The type of a record of `bound`, whichever trait it is of.
-    pub(super) fn record_type(&self, bound: &TraitRef) -> TSType<'a> {
+    pub(crate) fn record_type(&self, bound: &TraitRef) -> TSType<'a> {
         match bound.trait_id {
             TraitId::User(symbol) => self.user_dictionary_type(symbol, bound),
             TraitId::Std(_) => self.std_dictionary_type(bound),
@@ -251,7 +250,7 @@ impl<'a> TsCodegen<'_, 'a> {
             candidate.trait_id == TraitId::Std(StdTrait::Sized)
                 && candidate.self_ty == bound.self_ty
         });
-        let objects = dyn_compatible(trait_item);
+        let objects = trait_item.dyn_compatible;
         if matches!(bound.self_ty, Type::Parameter(_) | Type::Projection { .. })
             && !known_sized
             && objects
@@ -280,12 +279,7 @@ impl<'a> TsCodegen<'_, 'a> {
         let Some(trait_item) = self.index.user_trait(TraitId::User(trait_id)) else {
             return self.js.ty_never();
         };
-        // The parameters the bound names, which a method's own must not hide.
-        let mut outer = Vec::new();
-        bound.self_ty.collect_parameters(&mut outer);
-        for argument in bound.types() {
-            argument.collect_parameters(&mut outer);
-        }
+        let outer = self.bound_parameters(bound);
         let methods = trait_item
             .methods
             .iter()
@@ -372,12 +366,15 @@ impl<'a> TsCodegen<'_, 'a> {
                     Some((name, ty, true))
                 })
         });
-        // The glue of each associated type, where the impl's type for it has some.
-        let associated_drops = trait_item
-            .associated_types
-            .iter()
-            .filter(|associated| !associated.has_own_generics)
-            .filter_map(|associated| self.associated_drop_signature(bound, &associated.id));
+        // The glue of each associated type, where the impl's type for it has some, and of one
+        // generic over parameters of its own what makes it of their glue.
+        let associated_drops = trait_item.associated_types.iter().filter_map(|associated| {
+            if associated.has_own_generics {
+                self.associated_family_drop_signature(bound, associated)
+            } else {
+                self.associated_drop_signature(bound, &associated.id)
+            }
+        });
         self.js.ty_literal(
             methods
                 .chain(

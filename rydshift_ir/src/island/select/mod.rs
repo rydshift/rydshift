@@ -13,7 +13,7 @@ use super::classification::handles::HandleHosting;
 use super::classification::refusals::CannotCross;
 use super::classification::{Candidate, Classification, Hosting, ItemNeeds, Owner, Reach, Session};
 use super::manifest::{IslandBuild, crate_key, export_name};
-use crate::adt::Opaque;
+use crate::adt::{Opaque, Pointer};
 use crate::backend::{Capabilities, IslandSupport};
 use crate::island::home::Convention;
 use crate::need::NeedSite;
@@ -71,6 +71,9 @@ pub struct Export {
     pub name: String,
     pub convention: Convention,
     pub params: Vec<String>,
+    /// The ordinal of each method the function's proxies forward, in the order the island
+    /// numbers them: empty where the function is not generic.
+    pub forwarded: Vec<u32>,
 }
 
 /// The export an island function is reached through.
@@ -238,7 +241,7 @@ pub fn select(
         capabilities,
         symbols,
     ));
-    if matches!(capabilities.islands, IslandSupport::Enabled(_)) {
+    if let IslandSupport::Enabled(host) = &capabilities.islands {
         selection
             .set_aside
             .extend(
@@ -258,7 +261,7 @@ pub fn select(
                 .iter()
                 .filter(|adt| matches!(classification.handles.get(adt), Some(Ok(_)))),
         );
-        promote_callers(classification, &mut selection.set_aside);
+        promote_callers(classification, host, &mut selection.set_aside);
     }
     // A type that is set aside keeps its values in the island when there is one, and
     // translated code holds them by handles: whatever reaches the representation of one is
@@ -342,8 +345,8 @@ pub fn select(
                 .map(|symbol| root_of(*symbol))
                 .filter(|root| !opaque.contains(root) && !internal.contains(root))
                 .collect();
-            let chosen =
-                choose(classification, host, &roots, &opaque).reached(classification, &set_aside);
+            let chosen = choose(classification, host, &roots, &opaque, &set_aside)
+                .reached(classification, &set_aside);
             // A caller that would lend a row it holds as a slice of kept values runs in the
             // island instead, with whatever only it names.
             let callers = row_callers(classification, &chosen.candidates, &set_aside);
@@ -403,19 +406,24 @@ pub fn select(
                             copy: handle
                                 .copied
                                 .then(|| copy_export(&classification.session, *adt)),
+                            pointer: handle.pointer,
                         },
                         HandleHosting::Local { .. } => Opaque {
                             drop: None,
                             copy: None,
+                            pointer: handle.pointer,
                         },
                         HandleHosting::Dependency { release, copy } => Opaque {
                             drop: release.clone(),
                             copy: copy.clone(),
+                            pointer: handle.pointer,
                         },
                     },
+                    // Generated code holds no value of a type refused as one an island keeps.
                     Some(Err(_)) | None => Opaque {
                         drop: None,
                         copy: None,
+                        pointer: Pointer::Thin,
                     },
                 };
                 (*adt, exports)

@@ -5,7 +5,8 @@
 //! narrowed and several to a call, `f32` and `f64` bit for bit (signed zeros, subnormals,
 //! infinities, NaN), arithmetic that must stay single precision, and truncating casts. `usize`
 //! and `isize` are as wide in the island as in the program: alone, in a sequence and a struct,
-//! and as the island's own answers to what depends on the width of a pointer.
+//! and as the island's own answers to what depends on the width of a pointer. A number that is
+//! never zero crosses as its integer, and as one in an option, and an exit code as its status.
 
 use crate::aside::through_memory;
 
@@ -177,6 +178,21 @@ fn span_end(span: &Span) -> isize {
 fn halves(value: usize) -> Vec<usize> {
     let value = through_memory!(value);
     vec![value / 2, value - value / 2]
+}
+
+/// A number that is never zero, halved in the island and given back where the half is not
+/// zero: it crosses as its integer both ways, and as one in an option.
+/// An exit code the island makes of a status, crossed back as the status it holds.
+fn exit_of(status: u8) -> std::process::ExitCode {
+    std::process::ExitCode::from(through_memory!(status))
+}
+
+fn same_exit(code: std::process::ExitCode) -> std::process::ExitCode {
+    through_memory!(code)
+}
+
+fn halved(value: std::num::NonZero<i32>) -> Option<std::num::NonZero<i32>> {
+    std::num::NonZero::new(through_memory!(value).get() / 2)
 }
 
 pub fn main() {
@@ -367,5 +383,18 @@ pub fn main() {
             start: isize::MAX,
             length: 1
         })
+    );
+    for value in [i32::MIN, -3, 1, 9] {
+        println!(
+            "halved {value}: {:?}",
+            std::num::NonZero::new(value).map(halved)
+        );
+    }
+    println!(
+        "exit codes: {:?} {:?} {} {}",
+        exit_of(3),
+        same_exit(std::process::ExitCode::FAILURE),
+        same_exit(exit_of(255)) == std::process::ExitCode::from(255),
+        same_exit(std::process::ExitCode::SUCCESS) == exit_of(1)
     );
 }

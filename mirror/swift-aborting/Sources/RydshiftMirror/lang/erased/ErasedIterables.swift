@@ -256,26 +256,26 @@ extension ErasedExtend {
     }
 
     public static func extend<I, Witness0: IntoIteratorWitness>(
-        _ value: MutRef<Value>, _ iterable: I, _ witness0: Witness0.Type
+        _ value: MutRef<Value>, _ iterable: I, _ witness0: Witness0.Type, at location: Location
     ) where Witness0.Value == I, Witness0.Item == A {
         func forwarded<Opened: ExtendWitness<A>>(_: Opened.Type) {
-            Opened.extend(value.recast(Opened.Value.self), iterable, witness0)
+            Opened.extend(value.recast(Opened.Value.self), iterable, witness0, at: location)
         }
         forwarded(openedExtend)
     }
 
     public static func extendOne(
-        _ value: MutRef<Value>, _ item: A, _ dropItem: ((A) -> Void)?
+        _ value: MutRef<Value>, _ item: A, _ dropItem: ((A) -> Void)?, at location: Location
     ) {
         func forwarded<Opened: ExtendWitness<A>>(_: Opened.Type) {
-            Opened.extendOne(value.recast(Opened.Value.self), item, dropItem)
+            Opened.extendOne(value.recast(Opened.Value.self), item, dropItem, at: location)
         }
         forwarded(openedExtend)
     }
 
-    public static func extendReserve(_ value: MutRef<Value>, _ additional: Swift.UInt) {
+    public static func extendReserve(_ value: MutRef<Value>, _ additional: Swift.UInt, at location: Location) {
         func forwarded<Opened: ExtendWitness<A>>(_: Opened.Type) {
-            Opened.extendReserve(value.recast(Opened.Value.self), additional)
+            Opened.extendReserve(value.recast(Opened.Value.self), additional, at: location)
         }
         forwarded(openedExtend)
     }
@@ -297,10 +297,10 @@ extension ErasedFromIterator {
     }
 
     public static func fromIter<I, Witness0: IntoIteratorWitness>(
-        _ iterable: I, _ witness0: Witness0.Type
+        _ iterable: I, _ witness0: Witness0.Type, at location: Location
     ) -> Value where Witness0.Value == I, Witness0.Item == A {
         func forwarded<Opened: FromIteratorWitness<A>>(_: Opened.Type) -> Value {
-            Opened.fromIter(iterable, witness0) as! Value
+            Opened.fromIter(iterable, witness0, at: location) as! Value
         }
         return forwarded(openedFromIterator)
     }
@@ -322,10 +322,10 @@ extension ErasedSum {
     }
 
     public static func sum<I, Witness0: IteratorWitness>(
-        _ iterator: I, _ witness0: Witness0.Type
+        _ iterator: I, _ witness0: Witness0.Type, at location: Location
     ) -> Value where Witness0.Value == I, Witness0.Item == A {
         func forwarded<Opened: SumWitness<A>>(_: Opened.Type) -> Value {
-            Opened.sum(iterator, witness0) as! Value
+            Opened.sum(iterator, witness0, at: location) as! Value
         }
         return forwarded(openedSum)
     }
@@ -347,10 +347,10 @@ extension ErasedProduct {
     }
 
     public static func product<I, Witness0: IteratorWitness>(
-        _ iterator: I, _ witness0: Witness0.Type
+        _ iterator: I, _ witness0: Witness0.Type, at location: Location
     ) -> Value where Witness0.Value == I, Witness0.Item == A {
         func forwarded<Opened: ProductWitness<A>>(_: Opened.Type) -> Value {
-            Opened.product(iterator, witness0) as! Value
+            Opened.product(iterator, witness0, at: location) as! Value
         }
         return forwarded(openedProduct)
     }

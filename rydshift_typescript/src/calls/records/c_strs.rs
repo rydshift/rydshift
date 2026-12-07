@@ -84,7 +84,6 @@ impl<'a> TsCodegen<'_, 'a> {
                 TraitRecordMember::Display,
                 TraitRecordMember::Clone,
                 TraitRecordMember::PartialEq,
-                TraitRecordMember::Error,
             ];
             return derived
                 .contains(&name)

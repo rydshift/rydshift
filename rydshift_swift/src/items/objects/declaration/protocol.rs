@@ -11,7 +11,7 @@ use super::super::shape::{Inherited, ObjectMember, ObjectShape, fixing, inherite
 use super::super::viewed::ViewForm;
 use super::iterator;
 use super::support::{
-    ObjectIterator, any_requirement, counted_receiver, drop_requirement, error_source_requirement,
+    ObjectIterator, any_requirement, counted_receiver, drop_requirement, error_requirements,
     format_requirement, iterator_requirement,
 };
 use super::{object_method_name, param};
@@ -159,7 +159,7 @@ impl<'ir> SwiftCodegen<'ir> {
             .iter()
             .any(|supertrait| matches!(supertrait.inherited, Inherited::Error))
         {
-            members.push(Declaration::Function(error_source_requirement()));
+            members.extend(error_requirements().map(Declaration::Function));
         }
         for callable in &shape.callables {
             let function = fixing(&callable.function, shape.symbol, &shape.associated, opened);

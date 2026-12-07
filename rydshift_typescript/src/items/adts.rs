@@ -2,7 +2,7 @@
 
 use oxc_ast::ast::{Expression, Statement, TSType};
 use oxc_span::SPAN;
-use rydshift_ir::adt::{Adt, AdtKind, Fields, Representation};
+use rydshift_ir::adt::{Adt, AdtKind, Fields, Pointer, Representation};
 use rydshift_ir::generics::{GenericParamKind, Generics};
 use rydshift_ir::item::{Function, Item};
 use rydshift_ir::types::Type;
@@ -156,8 +156,12 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
         );
         let ty = match &adt.representation {
             Representation::Fields(fields) => self.fields_type(adt, fields),
-            // A value that stays in an island is the handle generated code holds it by.
-            Representation::Opaque(_) => self.runtime_type(RuntimeType::Handle),
+            // A value that stays in an island is the handle generated code holds it by, which
+            // holds a pointer's metadata where only that knows the value's size.
+            Representation::Opaque(opaque) => self.runtime_type(match opaque.pointer {
+                Pointer::Thin => RuntimeType::Handle,
+                Pointer::Wide => RuntimeType::WideHandle,
+            }),
         };
         *self.projection_names.borrow_mut() = before;
         self.applied_names.replace(applied_before);
@@ -173,9 +177,11 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
             })
             .chain(projected)
             .collect();
+        // The type is exported whatever Rust's visibility: the glue and codecs other modules and
+        // crates write of a type walk its fields' types, private ones among them.
         let mut statements = vec![self.js.type_alias(
             &name.binding,
-            exported,
+            true,
             TypeParam::unconstrained(&type_params),
             ty,
         )];

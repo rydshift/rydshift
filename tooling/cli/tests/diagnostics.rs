@@ -28,8 +28,10 @@ fn every_diagnostic_is_expected_by_a_program_or_listed() -> Result<(), String> {
         sources.extend(files(&root.join(krate).join("src"))?);
     }
     for file in sources {
-        // A module of unit tests holds their inputs.
-        if file.components().any(|part| part.as_os_str() == "tests") {
+        // A module of unit tests holds their inputs, as a directory or as one file.
+        if file.components().any(|part| part.as_os_str() == "tests")
+            || file.file_stem().is_some_and(|stem| stem == "tests")
+        {
             continue;
         }
         let source = std::fs::read_to_string(&file).expect("a compiler source is readable");

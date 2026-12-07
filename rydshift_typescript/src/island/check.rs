@@ -52,28 +52,32 @@ fn check(
             ));
         }
     }
-    if let Some(import) = declared
+    // Every import the host lacks is named at once, each where its crate declares it.
+    let missing: Vec<String> = declared
         .imports
         .iter()
-        .find(|import| !provided.contains(import))
-    {
-        // An import the crate declares is reported where it is declared.
-        let declaration = held
-            .iter()
-            .flat_map(|manifest| &manifest.foreign)
-            .find(|foreign| foreign.module == import.module && foreign.name == import.name)
-            .map_or_else(String::new, |foreign| {
-                format!(
-                    "\n --> {}:{}:{}",
-                    foreign.file.display(),
-                    foreign.line,
-                    foreign.column
-                )
-            });
-        return Err(format!(
-            "rydshift: the island of `{name}` takes `{}` from `{}`, which its host does not provide{declaration}",
-            import.name, import.module
-        ));
+        .filter(|import| !provided.contains(import))
+        .map(|import| {
+            let declaration = held
+                .iter()
+                .flat_map(|manifest| &manifest.foreign)
+                .find(|foreign| foreign.module == import.module && foreign.name == import.name)
+                .map_or_else(String::new, |foreign| {
+                    format!(
+                        "\n --> {}:{}:{}",
+                        foreign.file.display(),
+                        foreign.line,
+                        foreign.column
+                    )
+                });
+            format!(
+                "rydshift: the island of `{name}` takes `{}` from `{}`, which its host does not provide{declaration}",
+                import.name, import.module
+            )
+        })
+        .collect();
+    if !missing.is_empty() {
+        return Err(missing.join("\n"));
     }
     if built.panics == Panics::Throw && !declared.tags {
         return Err(format!(
@@ -87,6 +91,7 @@ fn check(
 mod tests {
     use std::path::PathBuf;
 
+    use rydshift_ir::TableGroup;
     use rydshift_ir::island::manifest::{Manifest, Unit};
     use rydshift_ir::island::shim::entry_exports;
     use rydshift_ir::translation::Panics;
@@ -108,11 +113,13 @@ mod tests {
 
     fn manifest() -> Manifest {
         Manifest {
+            features: Vec::new(),
             crate_name: "codec".to_owned(),
             unit: Unit::Library,
             target: wasm_target(WASM),
             threads: false,
             atomic_width: 64,
+            table_group: TableGroup::Wide,
             overflow_checks: true,
             debug_assertions: true,
             panics: Panics::Throw,
@@ -206,9 +213,10 @@ mod tests {
     fn what_the_host_does_not_provide_is_named() {
         let mut declared = island();
         declared.imports.push(import("random_get"));
+        declared.imports.push(import("path_rename"));
         assert_eq!(
             check(&[&manifest()], WASM.triple, &provided(), &declared),
-            Err("rydshift: the island of `codec` takes `random_get` from `host`, which its host does not provide".to_owned())
+            Err("rydshift: the island of `codec` takes `random_get` from `host`, which its host does not provide\nrydshift: the island of `codec` takes `path_rename` from `host`, which its host does not provide".to_owned())
         );
     }
 

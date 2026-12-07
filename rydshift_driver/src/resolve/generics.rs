@@ -209,6 +209,20 @@ impl<'tcx> Resolver<'tcx> {
         let mut elaborated = Vec::with_capacity(clauses.len());
         for (clause, span) in clauses {
             elaborated.push((clause, span));
+            // A user bound's record holds its standard supertraits' records, and not what those
+            // imply in turn, which the bound takes beside it as a standard bound does.
+            if let Some(bound) = trait_ref_of(tcx, clause)
+                .filter(|bound| local && self.is_user(bound.def_id) && dictionary_bound(*bound))
+            {
+                for implied in self.implied_through_standard(bound) {
+                    let key = type_key(tcx, implied);
+                    if !present.contains(&key) {
+                        present.push(key);
+                        elaborated.push((implied.upcast(tcx), span));
+                    }
+                }
+                continue;
+            }
             let Some(bound) = trait_ref_of(tcx, clause)
                 .filter(|bound| !self.is_user(bound.def_id) && dictionary_bound(*bound))
             else {
@@ -234,6 +248,50 @@ impl<'tcx> Resolver<'tcx> {
             }
         }
         elaborated
+    }
+
+    /// The standard traits with records of their own that the standard supertraits of `bound`,
+    /// a user trait's, imply and that no user trait of its supertraits names itself: `Debug` and
+    /// `Display` of `Error`, `PartialOrd` of `Ord`.
+    fn implied_through_standard(&self, bound: RustTraitRef<'tcx>) -> Vec<RustTraitRef<'tcx>> {
+        let tcx = self.tcx;
+        let mut named = Vec::new();
+        let mut users = vec![bound];
+        let mut seen = vec![bound.def_id];
+        while let Some(user) = users.pop() {
+            for clause in self.clauses(user.def_id, user.args) {
+                let Some(trait_clause) = clause.as_trait_clause() else {
+                    continue;
+                };
+                let supertrait = tcx
+                    .instantiate_bound_regions_with_erased(trait_clause)
+                    .trait_ref;
+                if supertrait.def_id == user.def_id
+                    || type_key(tcx, supertrait.self_ty()) != type_key(tcx, user.self_ty())
+                {
+                    continue;
+                }
+                if !self.is_user(supertrait.def_id) {
+                    named.push(supertrait);
+                } else if !seen.contains(&supertrait.def_id) {
+                    seen.push(supertrait.def_id);
+                    users.push(supertrait);
+                }
+            }
+        }
+        let mut implied: Vec<RustTraitRef<'tcx>> = Vec::new();
+        for standard in &named {
+            for supertrait in supertraits(tcx, ty::Binder::dummy(*standard)) {
+                let supertrait = tcx.instantiate_bound_regions_with_erased(supertrait);
+                if self.record_supertrait(supertrait.def_id)
+                    && !named.iter().any(|own| own.def_id == supertrait.def_id)
+                    && !implied.iter().any(|own| own.def_id == supertrait.def_id)
+                {
+                    implied.push(supertrait);
+                }
+            }
+        }
+        implied
     }
 
     /// Whether a standard trait that another one implies has a record of its own.
@@ -381,11 +439,12 @@ fn trait_ref_of<'tcx>(
     )
 }
 
-/// Dictionary parameters exist for a bound that names a type parameter or a projection
-/// anywhere, in its type or its arguments, which only the caller can prove. A concrete bound is
-/// proved where it is written and is not a record the item receives.
+/// Dictionary parameters exist for a bound that names a type or const parameter or a projection
+/// anywhere, in its type or its arguments, which only the caller can prove. A concrete bound, one
+/// that names no parameter but a lifetime among them, is proved where it is written and is not a
+/// record the item receives.
 fn dictionary_bound(trait_ref: RustTraitRef<'_>) -> bool {
-    trait_ref.args.has_param() || trait_ref.args.has_aliases()
+    trait_ref.args.has_non_region_param() || trait_ref.args.has_aliases()
 }
 
 /// Whether `path` is of a trait a short-circuiting fold an impl writes its own of bounds its result

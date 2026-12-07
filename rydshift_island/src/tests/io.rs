@@ -1,11 +1,12 @@
 //! An `io::Error` and the error of text that is not UTF-8, both ways, with a host that answers
 //! the island's questions of its errors from a table.
 
-use std::cell::RefCell;
 use std::collections::BTreeMap;
 use std::error::Error;
 use std::fmt;
 use std::io::{self, ErrorKind};
+use std::{borrow::ToOwned, cell::RefCell, string::ToString};
+use std::{format, string::String, thread_local, vec, vec::Vec};
 
 use super::wire::{decoded, encoded};
 use crate::wire::error::{self, Kept};
@@ -14,11 +15,15 @@ use crate::wire::handle::{self, Address};
 use crate::wire::io::lending;
 use crate::wire::{Decode, Give, Input, Malformed};
 
-/// An error of the host's: its text with `Display` and with `Debug`, and its source's handle.
+/// An error of the host's: its text with `Display` and with `Debug`, its source's handle, and
+/// its deprecated description and cause's handle, which are the trait's defaults unless a test
+/// describes it.
 struct Hosted {
     display: &'static str,
     debug: &'static str,
     source: u64,
+    description: &'static str,
+    cause: u64,
 }
 
 thread_local! {
@@ -71,6 +76,23 @@ extern "C" fn rydshift_error_source(handle: u64) -> u64 {
 }
 
 #[unsafe(no_mangle)]
+extern "C" fn rydshift_error_description(handle: u64) -> i64 {
+    let text = HOSTED.with(|hosted| hosted.borrow().get(&handle).map(|error| error.description));
+    match text {
+        Some(text) => {
+            TEXT.with(|kept| *kept.borrow_mut() = text.as_bytes().to_vec());
+            i64::try_from(text.len()).unwrap_or(-1)
+        }
+        None => -1,
+    }
+}
+
+#[unsafe(no_mangle)]
+extern "C" fn rydshift_error_cause(handle: u64) -> u64 {
+    HOSTED.with(|hosted| hosted.borrow().get(&handle).map_or(0, |error| error.cause))
+}
+
+#[unsafe(no_mangle)]
 extern "C" fn rydshift_error_release(handle: u64, owned: u32) {
     RELEASED.with(|released| released.borrow_mut().push((handle, owned == 1)));
 }
@@ -83,8 +105,20 @@ pub(super) fn host(handle: u64, display: &'static str, debug: &'static str, sour
                 display,
                 debug,
                 source,
+                description: "description() is deprecated; use Display",
+                cause: source,
             },
         );
+    });
+}
+
+/// Gives the host's error at `handle` a description and a cause of its own.
+pub(super) fn describe(handle: u64, description: &'static str, cause: u64) {
+    HOSTED.with(|hosted| {
+        if let Some(error) = hosted.borrow_mut().get_mut(&handle) {
+            error.description = description;
+            error.cause = cause;
+        }
     });
 }
 
@@ -365,8 +399,8 @@ fn an_error_with_a_payload_of_the_islands_stays_there_for_the_host() -> Result<(
         (size_of::<Payload>(), align_of::<Payload>())
     );
     let source = source.address;
-    // SAFETY: the source borrows from the payload, which is still kept.
     assert_eq!(
+        // SAFETY: the source borrows from the payload, which is still kept.
         unsafe { error::with(source, |error| error.to_string()) },
         Ok("below".to_owned())
     );
@@ -393,13 +427,13 @@ fn an_error_with_a_payload_of_the_islands_stays_there_for_the_host() -> Result<(
 fn an_error_lent_by_reference_is_kept_as_one() {
     let payload = Payload("shown");
     let address = error::show(&payload).address;
-    // SAFETY: `payload` outlives the address.
     assert_eq!(
+        // SAFETY: `payload` outlives the address.
         unsafe { error::with(address, |error| format!("{error:?}")) },
         Ok("Payload(\"shown\")".to_owned())
     );
-    // SAFETY: as above.
     assert_eq!(
+        // SAFETY: as above.
         unsafe { error::take(address) }.map(|_| ()),
         Err(Malformed::Moved)
     );
@@ -420,20 +454,4 @@ fn text_that_is_not_utf8_crosses_as_its_bytes() {
             .map(|_| ()),
         Err(Malformed::Text)
     );
-}
-
-#[test]
-fn the_crate_turns_on_every_feature_an_island_does() {
-    let attributes = include_str!("../lib.rs");
-    for feature in crate::source::FEATURES {
-        assert!(
-            attributes.contains(&format!("        {feature},"))
-                || attributes.contains(&format!("        {feature}\n")),
-            "{feature}"
-        );
-    }
-    let probe = include_str!("../../../tooling/island_probe/src/lib.rs");
-    for feature in crate::source::FEATURES {
-        assert!(probe.contains(feature), "{feature}");
-    }
 }

@@ -4,6 +4,7 @@ use std::collections::{BTreeMap, BTreeSet};
 use std::path::PathBuf;
 
 use super::{Export, Rejection, select};
+use crate::TableGroup;
 use crate::backend::{
     Capabilities, CrateType, IslandArtifact, IslandHost, IslandMemory, IslandSupport, IslandTarget,
     LayoutHanding, OptInHint,
@@ -154,6 +155,7 @@ pub(super) fn analysed() -> Session {
         root: Some(PathBuf::from("lib.rs")),
         pointer_width: 64,
         atomic_width: 64,
+        table_group: TableGroup::Wide,
         overflow_checks: true,
         debug_assertions: false,
         panics: Panics::Throw,
@@ -182,6 +184,7 @@ pub(super) fn declared(crossing: Crossing, file: &str, position: Position) -> Ca
         pointer_sized: None,
         records: BTreeSet::new(),
         handles: BTreeSet::new(),
+        proxies: Default::default(),
     }
 }
 
@@ -232,6 +235,7 @@ pub(super) fn direct(symbol: usize) -> Export {
         name: format!("rydshift:lib:fixture:island:{symbol}"),
         convention: Convention::Direct,
         params: vec!["value".to_owned()],
+        forwarded: Vec::new(),
     }
 }
 
@@ -404,5 +408,7 @@ fn a_need_the_back_end_expresses_sets_aside_nothing_around_it() {
 
 mod constructors;
 mod handles;
+mod hosting;
 mod instantiated;
 mod islands;
+mod widths;

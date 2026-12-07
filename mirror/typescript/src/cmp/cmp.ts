@@ -175,6 +175,12 @@ export function notEqual<T, U>(record: PartialEq<T, U>, left: T, right: U, at?: 
     : !record.eq(left, right, stdAt(PARTIAL_EQ_NE_EQ));
 }
 
+/** `Eq::assert_receiver_is_total_eq` of the record's type: nothing, but where its impl of `Eq` writes its own. */
+export function assertReceiverIsTotalEq<T>(record: PartialEq<T>, value: T): undefined {
+  record.assertReceiverIsTotalEq?.(value);
+  return undefined;
+}
+
 /** `PartialOrd::lt` of the record's type: its own, or `partial_cmp` giving `Less`. */
 export function lessThan<T, U>(record: PartialOrd<T, U>, left: T, right: U, at?: Location): boolean {
   return record.lt !== undefined

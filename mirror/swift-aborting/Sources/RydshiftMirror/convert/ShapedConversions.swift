@@ -202,17 +202,24 @@ where Glue.Value == Sourced.Value {
     public typealias Source = Sourced.Value
 
     public static func from(_ value: Sourced.Value) -> Box<DynError> {
-        Box(
+        // The box the error owns its value in, which `downcast_mut` lends and every method reads.
+        let owned = Box(value)
+        return Box(
             DynError(
                 { (formatter: Formatter) -> FmtResult in
-                    Sourced.Bound1.fmt(value, formatter)
+                    Sourced.Bound1.fmt(owned.value, formatter)
                 },
                 { (formatter: Formatter) -> FmtResult in
-                    Sourced.Bound0.fmt(value, formatter)
+                    Sourced.Bound0.fmt(owned.value, formatter)
                 },
-                { () -> DynError? in Sourced.source(value) },
-                { () -> Void in Glue.drop(value) },
-                Laid.rust
+                { () -> DynError? in Sourced.source(owned.value) },
+                { () -> Str in Sourced.description(owned.value) },
+                { () -> DynError? in Sourced.cause(owned.value) },
+                { () -> Void in Glue.drop(owned.value) },
+                Laid.rust,
+                DynError.Held(
+                    Laid.id(),
+                    place: MutRef(get: { owned.value }, set: { (written: Sourced.Value) in owned.value = written }))
             ))
     }
 }

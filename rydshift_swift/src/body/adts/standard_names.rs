@@ -98,7 +98,8 @@ pub(super) fn ordering_case(constructor: &StdConstructor) -> Option<&'static str
         | StdConstructor::IoErrorKind(_)
         | StdConstructor::FpCategory(_)
         | StdConstructor::Delimiter(_)
-        | StdConstructor::Spacing(_) => None,
+        | StdConstructor::Spacing(_)
+        | StdConstructor::ProcessOutput => None,
     }
 }
 

@@ -3,14 +3,14 @@
 use super::super::callables::{callable_field, callable_requirement};
 use super::super::shape::{Inherited, ObjectMethod, ObjectShape, fixing, inherited_object};
 use super::support::{
-    any_implementation, counted_receiver, error_source_implementation, format_implementation,
-    receiver,
+    any_implementation, counted_receiver, error_held_implementation, error_implementation,
+    format_implementation, receiver,
 };
 use super::{Conformer, format_method_name, object_method_name, param, witness_value};
 use crate::SwiftCodegen;
 use crate::items::names::shim_name;
-use crate::items::objects::ERROR_SOURCE;
 use crate::items::objects::viewed::{ViewForm, viewed_requirement};
+use crate::items::objects::{ERROR_HELD, ErrorMethod};
 use crate::runtime::thrown::panics;
 use crate::swift::{Declaration, Expression, Function as SwiftFunction, Literal, Statement};
 use rydshift_ir::item::RequirementCaller;
@@ -129,13 +129,23 @@ impl<'ir> SwiftCodegen<'ir> {
                 // The conformer's iterator is the iterator source's (`iterator_members`), and a
                 // held supertrait has nothing the conformer gives (`holding.rs`).
                 Inherited::Iterator | Inherited::Held => {}
-                Inherited::Error if seen.insert(ERROR_SOURCE.to_owned()) => {
-                    members.push(Declaration::Function(error_source_implementation(
-                        holder,
-                        inherited_witness,
-                    )));
+                Inherited::Error => {
+                    for method in ErrorMethod::ALL {
+                        if seen.insert(method.requirement().to_owned()) {
+                            members.push(Declaration::Function(error_implementation(
+                                method,
+                                holder,
+                                inherited_witness.clone(),
+                            )));
+                        }
+                    }
+                    if seen.insert(ERROR_HELD.to_owned()) {
+                        members.push(Declaration::Function(error_held_implementation(
+                            holder,
+                            inherited_witness,
+                        )));
+                    }
                 }
-                Inherited::Error => {}
                 Inherited::Standard(standard) => {
                     let trait_name = self.symbol_name(shape.symbol)?;
                     if !seen.insert(viewed_requirement(&trait_name, &supertrait.witness)) {

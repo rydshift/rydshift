@@ -467,7 +467,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
     }
 
     /// Whether `ty` implements the standard trait `trait_id`.
-    fn implements(&self, trait_id: StdTrait, ty: Ty<'tcx>) -> bool {
+    pub(super) fn implements(&self, trait_id: StdTrait, ty: Ty<'tcx>) -> bool {
         let tcx = self.resolver.tcx;
         std_trait_def(tcx, trait_id).is_some_and(|definition| {
             select_impl(tcx, self.typing_env, TraitRef::new(tcx, definition, [ty])).is_some()

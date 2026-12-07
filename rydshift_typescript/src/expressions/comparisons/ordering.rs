@@ -84,6 +84,7 @@ impl<'a> TsCodegen<'_, 'a> {
             | CmpFunction::PartialCmp
             | CmpFunction::PartialEq
             | CmpFunction::PartialNe
+            | CmpFunction::AssertReceiverIsTotalEq
             | CmpFunction::OrdCmp
             | CmpFunction::OrderingThen
             | CmpFunction::OrderingThenWith

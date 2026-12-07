@@ -150,7 +150,7 @@ extension RustDuration {
         public typealias Value = RustDuration
         public typealias A = RustDuration
 
-        public static func sum<I, Witness0: IteratorWitness>(_ iterator: I, _ witness0: Witness0.Type)-> RustDuration where Witness0.Value == I, Witness0.Item == RustDuration
+        public static func sum<I, Witness0: IteratorWitness>(_ iterator: I, _ witness0: Witness0.Type, at location: Location)-> RustDuration where Witness0.Value == I, Witness0.Item == RustDuration
         {
             SteppedOwning<Witness0>(iterator, Witness0._dropValue).sumDurations()
         }

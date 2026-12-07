@@ -13,6 +13,8 @@ pub enum IoFunction {
     Other,
     Kind,
     GetRef,
+    /// `Error::get_mut`: the custom error, which a mutable borrow of changes in place.
+    GetMut,
     IntoInner,
     /// `Error::raw_os_error`, `from_raw_os_error` and `last_os_error`: an operating system's code.
     RawOsError,
@@ -147,6 +149,7 @@ impl IoFunction {
             "core::io::error::Error::from_raw_os_error" => Self::FromRawOsError,
             "core::io::error::Error::last_os_error" => Self::LastOsError,
             "core::io::error::Error::get_ref" => Self::GetRef,
+            "core::io::error::Error::get_mut" => Self::GetMut,
             "alloc::io::error::into_inner"
             | "alloc::io::error::Error::into_inner"
             | "core::io::error::Error::into_inner"

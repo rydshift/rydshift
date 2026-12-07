@@ -231,12 +231,30 @@ function isErrorVtable(vtable: object): vtable is ErrorVtable {
 	return ["Error", "Debug", "Display"].every((record) => typeof Reflect.get(vtable, record) === "object");
 }
 
-/** What an error trait object made of a value of the type rustc identifies as `identity` is copied by, where the program made one. */
+/** What the payload of an `io::Error` an island may give as its value is written in: its island's codec, by its type's identity. */
+const payloads = new Map<string, ObjectCopy>();
+
+/**
+ * Registers how an island writes the payload of an `io::Error` whose type rustc identifies as
+ * `identity`, which the island then gives as its value: `wire`, the codec of the crate's island,
+ * which may hold what stays in it, `vtable`, what makes its error vtable, and `layout`, its value's.
+ */
+export function registerPayload(identity: string, wire: Wire<unknown>, vtable: () => object, layout: SortLayout | undefined): undefined {
+	payloads.set(identity, { wire, vtable, layout });
+	errorCopies.delete(identity);
+}
+
+/**
+ * What an error trait object made of a value of the type rustc identifies as `identity` is copied
+ * by to an island and back: the island's codec where the type is a payload of the crate's, else
+ * what a message copies one by, where the program made one.
+ */
 export function errorCopy(identity: string): ErrorCopy | undefined {
 	const found = errorCopies.get(identity);
 	if (found !== undefined) return found ?? undefined;
 	let made: ErrorCopy | null = null;
-	for (const copy of identified.get(identity) ?? []) {
+	const payload = payloads.get(identity);
+	for (const copy of payload === undefined ? (identified.get(identity) ?? []) : [payload]) {
 		const vtable = copy.vtable();
 		if (isErrorVtable(vtable)) {
 			made = { wire: copy.wire, vtable, layout: copy.layout };
@@ -245,6 +263,13 @@ export function errorCopy(identity: string): ErrorCopy | undefined {
 	}
 	errorCopies.set(identity, made);
 	return made ?? undefined;
+}
+
+/** What `object`, an error trait object, is written to an island in, and the identity of the type of its value, where the program may write its value. */
+export function payloadCopy(object: Dyn<unknown>): { readonly identity: string; readonly copy: ErrorCopy | ObjectCopy } | undefined {
+	const identity = object.layout?.identity;
+	const copy = identity === undefined || identity === null || !payloads.has(identity) ? undefined : errorCopy(identity);
+	return identity === undefined || identity === null || copy === undefined ? objectCopy(object) : { identity, copy };
 }
 
 /** The copy `object` is made by, and the identity of the type of its value, where one was registered. */

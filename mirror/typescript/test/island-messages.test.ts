@@ -42,6 +42,7 @@ import { dynObject } from "../src/island/registered.ts";
 import type { ErrorVtable } from "../src/lang/dyn.ts";
 import type { DynType } from "../src/lang/index.ts";
 import { textError, textErrorLayout } from "../src/lang/text-error.ts";
+import { holdsError } from "../src/lang/dyn.ts";
 
 const NumberHash: Hash<number> = {
   primitiveKey: true,
@@ -188,6 +189,13 @@ describe("a text error a worker's message copies", () => {
     const wire = dynObject<DynType<ErrorVtable>>();
     const copy = copied(wire, wire, error);
     expect(copy.data).toBe("broken");
-    expect(copy.layout).toStrictEqual(STRING_LAYOUT);
+    expect({ ...copy.layout, identity: null }).toStrictEqual(STRING_LAYOUT);
+  });
+
+  // The standard library's error of text is a type no program names, whatever it holds.
+  it("is of no type a program names, not even the `String` it holds", () => {
+    const string = { ...STRING_LAYOUT, identity: "000000000000000000000000000000ab" };
+    const error = textError("broken", string);
+    expect(holdsError(error.data, error.layout, "000000000000000000000000000000ab")).toBe(false);
   });
 });

@@ -9,7 +9,7 @@ import { type FmtResult, type Formatter, pad, writeStrFormatter } from "../fmt/f
 import type { Hasher } from "../hash/hash.ts";
 import type { Dyn } from "../lang/dyn.ts";
 import type { Location } from "../lang/location.ts";
-import type { ErrorVtable } from "../lang/dyn.ts";
+import { type ErrorVtable, errorRecord } from "../lang/dyn.ts";
 import type { Clone, Debug, Default, Display, FromStr, Hash, Ord, PartialEq, PartialOrd } from "../lang/traits.ts";
 import { DebugUnit } from "../lang/unit.ts";
 import { Debug as DebugU8 } from "../num/integer/namespaces/u8.ts";
@@ -17,6 +17,7 @@ import { Debug as DebugUsize } from "../num/integer/namespaces/usize.ts";
 import { displayOsStr } from "../path/display.ts";
 import { compareBytes, equalBytes } from "../path/os-str.ts";
 import { CloneUtf8Error, DebugUtf8Error, DisplayUtf8Error, PartialEqUtf8Error } from "../str/utf8-error.ts";
+import type { SortLayout } from "../slice/sort/layout.ts";
 import { made } from "../vec/capacity.ts";
 import { Debug as DebugVec } from "../vec/records.ts";
 import { type CBytes, C_BYTES, content, empty, indexFrom, newOfText, toOwned } from "./c-str.ts";
@@ -93,7 +94,6 @@ export const EqNulError: PartialEq<NulError> = {
 	isEq: true,
 	eq: (left, right) => left.position === right.position && equalBytes(left.bytes, right.bytes),
 };
-export const ErrorNulError = { source: sourceless };
 
 /** The derive's, of its private kind and its bytes. */
 export const DebugFromVecWithNulError: Debug<FromVecWithNulError> = {
@@ -123,7 +123,6 @@ export const EqFromVecWithNulError: PartialEq<FromVecWithNulError> = {
 	isEq: true,
 	eq: (left, right) => left.interior === right.interior && equalBytes(left.bytes, right.bytes),
 };
-export const ErrorFromVecWithNulError = { source: sourceless };
 
 export const DebugIntoStringError: Debug<IntoStringError> = {
 	fmt: (error, formatter) =>
@@ -140,14 +139,12 @@ export const EqIntoStringError: PartialEq<IntoStringError> = {
 	isEq: true,
 	eq: (left, right) => equalBytes(left.inner, right.inner) && PartialEqUtf8Error.eq(left.error, right.error),
 };
-/** Its source is the `Utf8Error` it holds. */
-export const ErrorIntoStringError = {
-	source: (error: IntoStringError): Dyn<ErrorVtable> => ({
-		data: error.error,
-		layout: undefined,
-		vtable: { source: sourceless, Error: { source: sourceless }, Debug: DebugUtf8Error, Display: DisplayUtf8Error },
-	}),
-};
+/** `Error::source`: the `Utf8Error` it holds, of `layout`, which the compiler writes. */
+export const sourceIntoStringError = (error: IntoStringError, layout: SortLayout): Dyn<ErrorVtable> => ({
+	data: error.error,
+	layout,
+	vtable: { ...errorRecord(sourceless), Error: errorRecord(sourceless), Debug: DebugUtf8Error, Display: DisplayUtf8Error },
+});
 
 export const DebugFromBytesWithNulError: Debug<FromBytesWithNulError<number | bigint>> = {
 	fmt: (error, formatter) =>
@@ -170,7 +167,6 @@ export const EqFromBytesWithNulError: PartialEq<FromBytesWithNulError<number | b
 	isEq: true,
 	eq: (left, right) => (left.tag === "NotNulTerminated" ? right.tag === "NotNulTerminated" : right.tag === "InteriorNul" && left[0] === right[0]),
 };
-export const ErrorFromBytesWithNulError = { source: sourceless };
 
 /** The derive's, of the unit it holds. */
 export const DebugFromBytesUntilNulError: Debug<FromBytesUntilNulError> = {
@@ -181,4 +177,3 @@ export const DisplayFromBytesUntilNulError: Display<FromBytesUntilNulError> = {
 };
 export const CloneFromBytesUntilNulError: Clone<FromBytesUntilNulError> = { clone: (error) => error };
 export const EqFromBytesUntilNulError: PartialEq<FromBytesUntilNulError> = { isEq: true, eq: () => true };
-export const ErrorFromBytesUntilNulError = { source: sourceless };

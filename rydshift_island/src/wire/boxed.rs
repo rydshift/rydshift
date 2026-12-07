@@ -1,6 +1,7 @@
 //! Boxes, of a value, of text and of a slice, and ranges.
 
 use super::{Decode, Encode, Input, Malformed, TooLong};
+use crate::__rydshift_extern_std::{boxed::Box, vec::Vec};
 
 impl<Value: Encode + ?Sized> Encode for Box<Value> {
     fn encode(&self, output: &mut Vec<u8>) -> Result<(), TooLong> {

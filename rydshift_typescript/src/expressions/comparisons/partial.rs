@@ -1,7 +1,7 @@
 //! `PartialOrd` and `PartialEq` calls.
 
-use oxc_ast::ast::Expression as JsExpression;
-use rydshift_ir::call::TraitId;
+use oxc_ast::ast::{Expression as JsExpression, UnaryOperator};
+use rydshift_ir::call::{Proof, ProofSource, TraitId};
 use rydshift_ir::expression::Expression;
 use rydshift_ir::std_item::StdTrait;
 use rydshift_ir::std_item::cmp::CmpFunction;
@@ -45,6 +45,7 @@ impl<'a> TsCodegen<'_, 'a> {
             | CmpFunction::Clamp
             | CmpFunction::PartialEq
             | CmpFunction::PartialNe
+            | CmpFunction::AssertReceiverIsTotalEq
             | CmpFunction::PartialCmp
             | CmpFunction::OrdCmp
             | CmpFunction::OrderingThen
@@ -125,5 +126,58 @@ impl<'a> TsCodegen<'_, 'a> {
                 span,
             )),
         )
+    }
+
+    /// `Eq::assert_receiver_is_total_eq`: the receiver, evaluated, but where the record of
+    /// `PartialEq` carries the program's own, as a caller's or an impl's that writes one does.
+    pub(super) fn assert_receiver_is_total_eq(
+        &self,
+        impls: &[Proof],
+        mut values: std::vec::IntoIter<JsExpression<'a>>,
+        span: SpanId,
+    ) -> JsExpression<'a> {
+        let Some(receiver) = values.next() else {
+            return self.rejected(
+                span,
+                "rydshift: `assert_receiver_is_total_eq` without its receiver",
+            );
+        };
+        let carried = impls
+            .iter()
+            .find(|proof| proof.trait_ref.trait_id == TraitId::Std(StdTrait::PartialEq))
+            .is_some_and(|proof| proof.asserted.is_some() || handed(&proof.source));
+        if !carried {
+            return self.js.unary(UnaryOperator::Void, receiver);
+        }
+        let Some(record) = self.comparison_record(impls, TraitId::Std(StdTrait::PartialEq), span)
+        else {
+            return self.js.undefined();
+        };
+        self.js.call(
+            self.runtime_member(
+                RuntimeValue::Cmp,
+                TraitMethod::AssertReceiverIsTotalEq.as_str(),
+            ),
+            [record, receiver],
+        )
+    }
+}
+
+/// Whether a record proved by `source` is one a caller hands, which may carry what the program's
+/// impl writes of its own.
+const fn handed(source: &ProofSource) -> bool {
+    match source {
+        ProofSource::EnclosingBound { .. }
+        | ProofSource::AssociatedTypeBound { .. }
+        | ProofSource::Vtable { .. } => true,
+        ProofSource::Local(_)
+        | ProofSource::Standard
+        | ProofSource::Builtin
+        | ProofSource::Platform
+        | ProofSource::TypeName(_)
+        | ProofSource::HandedTypeName(_)
+        | ProofSource::TypeIdentity(_)
+        | ProofSource::HandedTypeIdentity(_)
+        | ProofSource::OpaqueZip => false,
     }
 }

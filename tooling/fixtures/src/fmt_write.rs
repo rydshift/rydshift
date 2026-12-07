@@ -1,7 +1,8 @@
 //! A crate's own `fmt::Write`: `write!`, `write_str`, `write_char` and `write_fmt` through its
 //! `write_str` and `write_char`, padded and formatted arguments split into the pieces Rust hands
 //! it, an error it returns stopping the write, and the writer handed to generic code by value and
-//! through `&mut`, plus the standard impls for `String` and a mutable writer reference.
+//! through `&mut`, plus the standard impls for `String`, a mutable writer reference and a
+//! formatter, which a `Display` hands to code generic over any writer, unsized ones too.
 
 use std::fmt::{self, Write};
 use std::sync::atomic::{AtomicUsize, Ordering};
@@ -19,6 +20,27 @@ impl fmt::Debug for Entry {
 impl Drop for Entry {
     fn drop(&mut self) {
         ENTRY_DROPS.fetch_add(1, Ordering::Relaxed);
+    }
+}
+
+/// Two digits, as `{:02}` writes a number below a hundred, to any writer, unsized ones too.
+fn write_hundreds(sink: &mut (impl Write + ?Sized), number: u8) -> fmt::Result {
+    if number >= 100 {
+        return Err(fmt::Error);
+    }
+    sink.write_char(char::from(b'0' + number / 10))?;
+    sink.write_char(char::from(b'0' + number % 10))
+}
+
+/// Written through the formatter as a writer of its own.
+struct Clock(u8, u8);
+
+impl fmt::Display for Clock {
+    fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
+        write_hundreds(formatter, self.0)?;
+        formatter.write_char(':')?;
+        emit(formatter)?;
+        write_hundreds(formatter, self.1)
     }
 }
 
@@ -103,5 +125,12 @@ pub fn main() {
     println!("string reference {:?}", through_reference(&mut text));
     println!("string text {text:?}");
     println!("owned entries {OwnedEntries:?}");
+    println!("clock [{}]", Clock(7, 5));
+    println!(
+        "clock fails {:?}",
+        write!(String::new(), "{}", Clock(7, 105))
+    );
+    let mut unsized_sink: Box<dyn Write> = Box::new(String::new());
+    println!("unsized {:?}", write_hundreds(&mut *unsized_sink, 42));
     println!("entry drops {}", ENTRY_DROPS.load(Ordering::Relaxed));
 }

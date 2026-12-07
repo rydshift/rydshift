@@ -28,6 +28,7 @@ use super::option_result::OptionResultFunction;
 use super::panic::PanicFunction;
 use super::path::PathFunction;
 use super::proc_macro::ProcMacroFunction;
+use super::process::ProcessFunction;
 use super::range::RangeFunction;
 use super::slice::SliceFunction;
 use super::slice_runs::SliceRunsFunction;
@@ -65,6 +66,7 @@ pub enum StdItem {
     CStr(CStrFunction),
     Env(EnvFunction),
     Fs(FsFunction),
+    Process(ProcessFunction),
     ProcMacro(ProcMacroFunction),
     Range(RangeFunction),
     Once(OnceFunction),

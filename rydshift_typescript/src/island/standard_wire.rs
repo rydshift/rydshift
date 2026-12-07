@@ -61,7 +61,16 @@ impl<'a> TsCodegen<'_, 'a> {
             (Carried::Value(Value::FromUtf8Error), Crossing::Island) => {
                 self.island_member(IslandMember::IslandFromUtf8Error)
             }
+            // The status `to_i32` reads, which the runtime holds an exit code as.
+            (Carried::Value(Value::ExitCode), Crossing::Island) => {
+                self.crossing_wire(&Type::Int(IntType::I32), crossing, span)
+            }
+            (Carried::Linked, Crossing::Island) => self.js.call(
+                self.island_member(IslandMember::Shared),
+                [self.island_instance(), part(0)],
+            ),
             (Carried::Message(_) | Carried::Value(_), Crossing::Island)
+            | (Carried::Linked, Crossing::Message(_))
             | (Carried::Uncrossed, _) => self.uncrossed(
                 span,
                 crossing,
@@ -95,6 +104,18 @@ impl<'a> TsCodegen<'_, 'a> {
             Shared::Vec => member(IslandMember::OwnedVec, vec![part(0)]),
             Shared::Option => member(IslandMember::Option, vec![part(0)]),
             Shared::Result => member(IslandMember::Result, vec![part(0), part(1)]),
+            Shared::Ordering => {
+                let names = self.js.array(
+                    ["Less", "Equal", "Greater"]
+                        .into_iter()
+                        .map(|name| self.js.string(name)),
+                );
+                self.js.call_typed(
+                    self.island_member(IslandMember::Names),
+                    vec![self.runtime_type(RuntimeType::Ordering)],
+                    [names],
+                )
+            }
             Shared::OsBytes => self.island_member(IslandMember::OsBytes),
             Shared::OsBuffer => self.island_member(IslandMember::OsBuffer),
             Shared::Cow => member(IslandMember::Cow, vec![part(0), part(1)]),
@@ -119,8 +140,32 @@ impl<'a> TsCodegen<'_, 'a> {
                 IslandMember::BtreeSet,
                 vec![part(0), self.key_order(arguments, crossing, span)],
             ),
+            Shared::RandomState => self.island_member(IslandMember::RandomState),
+            Shared::HashSet => match crossing {
+                Crossing::Island => self.island_hashed(IslandMember::HashSet, arguments, 1, span),
+                Crossing::Message(proofs) => {
+                    let [element, state] = arguments else {
+                        return self.uncrossed(
+                            span,
+                            crossing,
+                            "a hash set of other than two types",
+                        );
+                    };
+                    member(
+                        IslandMember::CopiedHashSet,
+                        vec![
+                            part(0),
+                            part(1),
+                            self.kept_record(proofs, StdTrait::Hash, element, span),
+                            self.kept_record(proofs, StdTrait::PartialEq, element, span),
+                            self.kept_record(proofs, StdTrait::BuildHasher, state, span),
+                            self.table_group(),
+                        ],
+                    )
+                }
+            },
             Shared::HashMap => match crossing {
-                Crossing::Island => self.island_hash_map(arguments, span),
+                Crossing::Island => self.island_hashed(IslandMember::HashMap, arguments, 2, span),
                 Crossing::Message(proofs) => {
                     let [key, _, state] = arguments else {
                         return self.uncrossed(
@@ -161,7 +206,7 @@ impl<'a> TsCodegen<'_, 'a> {
         };
         match crossing {
             Crossing::Island => self
-                .fixed_trait_record(TraitRecordMember::Ord, key)
+                .composed_trait_record(TraitRecordMember::Ord, key)
                 .unwrap_or_else(|| {
                     self.uncrossed(
                         span,
@@ -173,41 +218,44 @@ impl<'a> TsCodegen<'_, 'a> {
         }
     }
 
-    /// A hash map an island reads: Rust's default hasher, whose keys the runtime hashes and
-    /// compares by records of its own.
-    fn island_hash_map(&self, arguments: &[Type], span: SpanId) -> JsExpression<'a> {
+    /// A hash map or set an island reads by `member`: Rust's default hasher, whose keys the
+    /// runtime hashes and compares by records of its own. Its first `held` arguments are what it
+    /// holds, its keys first.
+    fn island_hashed(
+        &self,
+        member: IslandMember,
+        arguments: &[Type],
+        held: usize,
+        span: SpanId,
+    ) -> JsExpression<'a> {
         let crossing = Crossing::Island;
-        let [key, value, Type::Std(StdType::RandomState, _)] = arguments else {
+        let (Some(values @ [key, ..]), Some(Type::Std(StdType::RandomState, _))) =
+            (arguments.get(..held), arguments.get(held))
+        else {
             return self.uncrossed(
                 span,
                 crossing,
-                "a hash map without its default randomized state",
+                "a hash map or set without its default randomized state",
             );
         };
-        let Some(key_hash) = self.fixed_trait_record(TraitRecordMember::Hash, key) else {
+        let Some(key_hash) = self.composed_trait_record(TraitRecordMember::Hash, key) else {
             return self.uncrossed(
                 span,
                 crossing,
-                "a hash map whose key has no fixed hash record",
+                "a hash map or set whose key has no fixed hash record",
             );
         };
-        let Some(key_eq) = self.fixed_trait_record(TraitRecordMember::PartialEq, key) else {
+        let Some(key_eq) = self.composed_trait_record(TraitRecordMember::PartialEq, key) else {
             return self.uncrossed(
                 span,
                 crossing,
-                "a hash map whose key has no fixed equality record",
+                "a hash map or set whose key has no fixed equality record",
             );
         };
-        self.js.call(
-            self.island_member(IslandMember::HashMap),
-            [
-                self.wire(key, span),
-                self.wire(value, span),
-                key_hash,
-                key_eq,
-                self.table_group(),
-            ],
-        )
+        let mut parts: Vec<JsExpression<'a>> =
+            values.iter().map(|value| self.wire(value, span)).collect();
+        parts.extend([key_hash, key_eq, self.table_group()]);
+        self.js.call(self.island_member(member), parts)
     }
 
     /// The record of `trait_id` for `ty` a message's collection keeps, or `undefined` where
@@ -257,17 +305,6 @@ impl<'a> TsCodegen<'_, 'a> {
             Message::BinaryHeap => member(
                 IslandMember::BinaryHeap,
                 vec![part(0), record(StdTrait::PartialOrd, 0)],
-            ),
-            Message::HashSet => member(
-                IslandMember::CopiedHashSet,
-                vec![
-                    part(0),
-                    part(1),
-                    record(StdTrait::Hash, 0),
-                    record(StdTrait::PartialEq, 0),
-                    record(StdTrait::BuildHasher, 1),
-                    self.table_group(),
-                ],
             ),
             Message::Cell => member(IslandMember::Cell, vec![part(0)]),
             Message::RefCell => member(IslandMember::RefCell, vec![part(0)]),
@@ -396,7 +433,6 @@ impl<'a> TsCodegen<'_, 'a> {
             Message::Reverse => member(IslandMember::Reverse, vec![part(0)]),
             Message::Bound => member(IslandMember::Bound, vec![part(0)]),
             Message::Duration => self.island_member(IslandMember::Duration),
-            Message::RandomState => self.island_member(IslandMember::RandomState),
             Message::BuildHasherDefault => self.island_member(IslandMember::BuildHasherDefault),
             Message::RangeFull => self.island_member(IslandMember::RangeFull),
             Message::RangeTo => member(IslandMember::RangeTo, vec![part(0)]),
@@ -423,18 +459,6 @@ impl<'a> TsCodegen<'_, 'a> {
                 let made = self.range_from_of(element, self.js.ident(&start));
                 let make = self.js.arrow_expr(vec![untyped(&start)], made);
                 member(IslandMember::RangeFrom, vec![part(0), make])
-            }
-            Message::Ordering => {
-                let names = self.js.array(
-                    ["Less", "Equal", "Greater"]
-                        .into_iter()
-                        .map(|name| self.js.string(name)),
-                );
-                self.js.call_typed(
-                    self.island_member(IslandMember::Names),
-                    vec![self.compile_type(ty)],
-                    [names],
-                )
             }
             Message::LocalKey => self.js.call_typed(
                 self.island_member(IslandMember::LocalKey),

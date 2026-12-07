@@ -1,9 +1,9 @@
 /// The payloads of `io::Error` that cross to a native island as their values: an error object the
 /// program made of a value of a type of the crate's whose island holds the type carries how to
-/// write that value, and the program registers, by rustc's identity of the type, how to make an
-/// error object of one read back (`rydshift_island/src/wire/payload.rs`). The island asks, through
-/// the C function here, whether the program holds a type before it gives a payload of it as its
-/// value.
+/// write that value, and the crate registers, by rustc's identity of the type, how to make an
+/// error object of one read back before it calls its island (`rydshift_island/src/wire/payload.rs`).
+/// The island asks, through the C function here, whether the program holds a type before it gives
+/// a payload of it as its value.
 
 /// How the value an error object was made of is written to the island, and its type's identity.
 public struct IslandPayload {
@@ -46,17 +46,24 @@ public final class IslandPayloads: @unchecked Sendable {
         }
     }
 
-    /// The error object `make` makes of `value`, of the type `identity` names, which carries how
-    /// `codec` writes the value: the island that holds the type reads it as its own. What makes
-    /// the object of one read back is registered the first time.
-    public static func made<Value>(
-        _ identity: Swift.String, _ value: Value, _ codec: IslandCodec<Value>,
+    /// Registers how to make the error object of a payload of the type `identity` names read back:
+    /// `codec` reads the value and `make` makes the object of it.
+    public static func registered<Value>(
+        _ identity: Swift.String, _ codec: IslandCodec<Value>,
         _ make: @escaping (Value) throws(Panic) -> Box<DynError>
-    ) throws(Panic) -> Box<DynError> {
+    ) {
         shared.register(identity) { (input: inout IslandReader) throws(Panic) -> Box<DynError> in
             let decoded = try codec.decode(&input)
             return try IslandPayloads.made(identity, decoded, codec, make)
         }
+    }
+
+    /// The error object `make` makes of `value`, of the type `identity` names, which carries how
+    /// `codec` writes the value: the island that holds the type reads it as its own.
+    public static func made<Value>(
+        _ identity: Swift.String, _ value: Value, _ codec: IslandCodec<Value>,
+        _ make: @escaping (Value) throws(Panic) -> Box<DynError>
+    ) throws(Panic) -> Box<DynError> {
         let object = try make(value)
         let payload = IslandPayload(identity: identity) { (writer: inout IslandWriter) throws(Panic) in
             try codec.encode(value, &writer)

@@ -53,6 +53,18 @@ pub struct Opaque {
     /// generated code holds as the copy. Such a value has no destructor, so generated code lets
     /// go of it when it no longer reaches it, through `drop`.
     pub copy: Option<String>,
+    /// How a pointer to a value of the type reaches it, and so what its handle holds.
+    pub pointer: Pointer,
+}
+
+/// How a pointer reaches a value.
+#[derive(serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, Debug)]
+pub enum Pointer {
+    /// By its address alone: the value is sized.
+    Thin,
+    /// By its address and a word of metadata, the length of the slice or text the value ends
+    /// in or the vtable of the trait object it ends in: only the pointer knows its size.
+    Wide,
 }
 
 impl Fields {

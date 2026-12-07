@@ -160,6 +160,17 @@ private func islandEqual<Value: Equatable>(_ expected: Value) -> (Value) -> Swif
             == elements)
 }
 
+@Test(.stdLocations) func islandValuesOnlyAPointerKnowsTheSizeOfCrossAsTheirAddressAndMetadata() throws {
+    let handle = IslandWideHandle(address: 0x0102, extent: 6)
+    #expect(
+        islandHexOf(islandEncoded(IslandCodecs.wideHandle, handle))
+            == "02010000000000000600000000000000")
+    #expect(
+        islandDecoded(
+            IslandCodecs.wideHandle, [2, 1, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0])
+            == handle)
+}
+
 /// Whether an exit test's process wrote `message` to standard error as it ended: what broke a
 /// contract the program has no panic for.
 func endedWith(_ result: ExitTest.Result?, _ message: Swift.String) -> Swift.Bool {

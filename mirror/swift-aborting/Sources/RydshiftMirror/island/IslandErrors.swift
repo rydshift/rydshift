@@ -67,6 +67,30 @@ final class IslandErrorKept {
         return source
     }
 
+    /// The error's deprecated description, as the island gives it.
+    func description() -> Str {
+        var writer = Island.begin()
+        writer.number(address)
+        var reader = Island.send(entries, writer) { entries.errorDescription() }
+        let description = IslandCodecs.text.decode(&reader)
+        reader.finish()
+        return description
+    }
+
+    /// The error's deprecated cause, which the island keeps for as long as the program holds it.
+    func cause() -> DynError? {
+        var writer = Island.begin()
+        writer.number(address)
+        var reader = Island.send(entries, writer) { entries.errorCause() }
+        guard reader.tag(of: "an error's cause") else {
+            reader.finish()
+            return nil
+        }
+        let cause = IslandCodecs.kept(entries, &reader, owned: false)
+        reader.finish()
+        return cause
+    }
+
     /// Lets go of the error the island keeps.
     func release() {
         Island.call(entries) { entries.errorRelease(address) }
@@ -181,7 +205,15 @@ extension IslandCodecs {
     public static func errorObject(_ entries: IslandEntries) -> IslandCodec<DynError> {
         IslandCodec(
             encode: { (value: DynError, writer: inout IslandWriter) in
-                fatalError("rydshift: an error trait object crosses to an island only as what it gives back")
+                // An error this crate's support keeps goes back to it where it is. The
+                // program's is lent by a handle.
+                if let kept = value.kept, kept.entries.key.description == entries.key.description {
+                    writer.number(UInt8(0))
+                    writer.number(kept.address)
+                    return
+                }
+                writer.number(UInt8(1))
+                writer.number(IslandHostErrors.shared.lend(value))
             },
             decode: { (reader: inout IslandReader) -> DynError in
                 IslandCodecs.kept(entries, &reader, owned: false)

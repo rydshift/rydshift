@@ -1,7 +1,8 @@
 //! How an export lends a function what it read for a parameter that borrows.
 
-use std::any::Any;
-use std::marker::PhantomData;
+use crate::__rydshift_extern_std::marker::PhantomData;
+use crate::__rydshift_extern_std::{any::Any, borrow::ToOwned};
+use crate::__rydshift_extern_std::{boxed::Box, string::String, vec::Vec};
 
 use super::forget::{Copied, Forget};
 use super::{Decode, Give, Input, Malformed, TooLong, encode_length};
@@ -94,6 +95,15 @@ impl<'held, Element: Decode + Forget> Lent<'held> for &'held [Element] {
 
     fn lend(held: &'held LentVec<Element>) -> Result<Self, Malformed> {
         Ok(held.0.as_slice())
+    }
+}
+
+/// A marker holds no value, so it is lent as itself and nothing of it is read.
+impl<'held, Marked: ?Sized> Lent<'held> for PhantomData<Marked> {
+    type Held = PhantomData<Marked>;
+
+    fn lend(_held: &'held PhantomData<Marked>) -> Result<Self, Malformed> {
+        Ok(PhantomData)
     }
 }
 
@@ -214,7 +224,7 @@ impl<Record> LentFields<Record> {
         let held = self
             .fields
             .get(index)
-            .and_then(|held| held.held().downcast_ref::<Field::Held>())
+            .and_then(|held| HeldField::held(&**held).downcast_ref::<Field::Held>())
             .ok_or(Malformed::Lent)?;
         Field::lend(held)
     }
@@ -260,7 +270,24 @@ macro_rules! lent_as_themselves {
 }
 
 lent_as_themselves!(
-    bool, char, i8, i16, i32, i64, i128, isize, u8, u16, u32, u64, u128, usize, f32, f64
+    bool,
+    char,
+    i8,
+    i16,
+    i32,
+    i64,
+    i128,
+    isize,
+    u8,
+    u16,
+    u32,
+    u64,
+    u128,
+    usize,
+    f32,
+    f64,
+    std::cmp::Ordering,
+    std::process::ExitCode
 );
 
 macro_rules! lent_tuples {

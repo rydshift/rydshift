@@ -1,8 +1,14 @@
+mod corpus;
+mod deprecated;
 mod format;
 mod given;
 mod handle;
 mod io;
+mod kept;
 mod lend;
 pub(super) mod payloads;
+mod proxy;
+mod shared;
+mod source;
 mod support;
 mod wire;

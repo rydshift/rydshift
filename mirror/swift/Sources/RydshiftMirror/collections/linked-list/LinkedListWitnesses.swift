@@ -174,7 +174,7 @@ extension LinkedList {
         public typealias A = T
 
         public static func extend<I, Witness0: IntoIteratorWitness>(
-            _ value: MutRef<LinkedList<T>>, _ iterable: I, _ witness0: Witness0.Type
+            _ value: MutRef<LinkedList<T>>, _ iterable: I, _ witness0: Witness0.Type, at location: Location
         ) throws(Panic) where Witness0.Value == I, Witness0.Item == T {
             try value.value.extend(try madeIterator(iterable, witness0))
         }
@@ -186,7 +186,7 @@ extension LinkedList {
         public typealias Value = LinkedList<T>
         public typealias A = T
 
-        public static func fromIter<I, Witness0: IntoIteratorWitness>(_ iterable: I, _ witness0: Witness0.Type)
+        public static func fromIter<I, Witness0: IntoIteratorWitness>(_ iterable: I, _ witness0: Witness0.Type, at location: Location)
             throws(Panic) -> LinkedList<T> where Witness0.Value == I, Witness0.Item == T
         {
             try LinkedList<T>.gathered(try madeIterator(iterable, witness0), Glue.drop)

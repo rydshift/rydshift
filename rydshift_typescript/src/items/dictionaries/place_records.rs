@@ -97,7 +97,7 @@ impl<'a> TsCodegen<'_, 'a> {
         mutable: bool,
     ) -> TSType<'a> {
         // What an equality binds the projection to decides how it is borrowed.
-        let bound = self.projections.borrow().get(borrowed).cloned();
+        let bound = self.fixed_projection(borrowed);
         let output = if mutable || matches!(borrowed, Type::Slice(_)) {
             self.mutable_target(bound.as_ref().unwrap_or(borrowed))
         } else {

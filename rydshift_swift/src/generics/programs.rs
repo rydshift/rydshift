@@ -69,15 +69,27 @@ pub(crate) fn program_proof<'proofs>(
 
 impl SwiftCodegen<'_> {
     /// Each type parameter of a callee of `parent` and `own` generics taken as a function, which a
-    /// call at `type_arguments` with `proofs` instantiates at a type of the program's.
+    /// call at `type_arguments`, on `self_ty` where it is a trait's method, with `proofs`
+    /// instantiates at a type of the program's.
     pub(crate) fn program_callables(
         &self,
         parent: Option<&Generics>,
         own: &Generics,
-        type_arguments: &[Type],
+        (type_arguments, self_ty): (&[Type], Option<&Type>),
         proofs: &[Proof],
         span: SpanId,
     ) -> Option<Vec<ProgramCallable>> {
+        // A provided method of a trait of the standard library names the type it is called on
+        // as `Self`, which no parameter of its generics is.
+        let substituted = |ty: &Type, params: &[GenericParam], arguments: &[Type]| {
+            let substituted = substituted(ty, params, arguments);
+            match self_ty {
+                Some(self_ty) => substituted.replaced(&|part| {
+                    matches!(part, Type::Parameter(param) if param.is_self).then(|| self_ty.clone())
+                }),
+                None => substituted,
+            }
+        };
         let params: Vec<GenericParam> = parent
             .into_iter()
             .flat_map(|generics| &generics.params)

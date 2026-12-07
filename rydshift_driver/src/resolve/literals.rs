@@ -1,11 +1,12 @@
 //! Source and compiler-generated scalar literals.
 
 use rustc_ast::LitKind;
+use rustc_hir::def::DefKind;
 use rustc_hir::def_id::DefId;
 use rustc_middle::mir::UnevaluatedConst;
-use rustc_middle::ty::{FloatTy, GenericArgsRef, ScalarInt, Ty, TyKind, TypingEnv};
+use rustc_middle::ty::{self, FloatTy, GenericArgsRef, ScalarInt, Ty, TyKind, TypingEnv};
 use rustc_span::Span;
-use rydshift_ir::expression::Literal;
+use rydshift_ir::expression::{Expression, Literal};
 
 use super::body::BodyResolver;
 
@@ -82,6 +83,40 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             .ok()?
             .try_to_scalar_int()
             .and_then(|scalar| scalar_literal(scalar, ty))
+    }
+
+    /// The value of the constant `def_id`, evaluated, when it is made of numbers, `bool`s and
+    /// `char`s in tuples and arrays, as `char::UNICODE_VERSION` is.
+    pub(super) fn evaluated_value(
+        &self,
+        def_id: DefId,
+        args: GenericArgsRef<'tcx>,
+        ty: Ty<'tcx>,
+        span: Span,
+    ) -> Option<Expression> {
+        if !matches!(ty.kind(), TyKind::Tuple(_) | TyKind::Array(..)) {
+            return None;
+        }
+        let tcx = self.resolver.tcx;
+        let kind = match tcx.def_kind(def_id) {
+            DefKind::Const => ty::AliasConstKind::Free { def_id },
+            DefKind::AssocConst
+                if tcx.def_kind(tcx.parent(def_id)) == (DefKind::Impl { of_trait: false }) =>
+            {
+                ty::AliasConstKind::InherentImpl { def_id }
+            }
+            DefKind::AssocConst => ty::AliasConstKind::Projection { def_id },
+            _ => return None,
+        };
+        let valtree = tcx
+            .const_eval_resolve_for_typeck(
+                TypingEnv::fully_monomorphized(),
+                ty::AliasConst::new(tcx, kind, args),
+                span,
+            )
+            .ok()?
+            .ok()?;
+        self.resolver.const_value(ty::Value { ty, valtree }, span)
     }
 
     /// The text of a standard `&'static str` constant, as the target the crate is compiled for

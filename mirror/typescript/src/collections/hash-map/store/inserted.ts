@@ -6,8 +6,8 @@
 import { unwinding } from "../../../lang/panic.ts";
 import type { Group } from "../raw/group.ts";
 import { bucketMaskToCapacity } from "../raw/table.ts";
-import { bucketsFor, hashCapacityOverflow, reservation } from "../raw/capacity.ts";
-import type { Count } from "../../../vec/capacity.ts";
+import { bucketsFor, checkedBuckets, hashCapacityOverflow, reservation } from "../raw/capacity.ts";
+import { type Count, exactCount } from "../../../vec/capacity.ts";
 import type { Located, Pair, Rehash, Store } from "./store.ts";
 
 export class InsertedStore<K, V> implements Store<K, V> {
@@ -119,7 +119,9 @@ export class InsertedStore<K, V> implements Store<K, V> {
       this.growthLeft = 0;
       return;
     }
-    if (bucketsFor(wanted, this.group, this.entrySize) >= this.bucketMask + 1) return;
+    // A size whose buckets cannot be counted leaves the store as it is, as one it already fits does.
+    const buckets = checkedBuckets(exactCount(wanted), this.group, this.entrySize);
+    if (buckets === undefined || buckets >= this.bucketMask + 1) return;
     this.resize(wanted, rehash);
   }
 

@@ -131,3 +131,32 @@ func keyed<Hashed: HashWitness>(_ k0: UInt64, _ k1: UInt64, _ value: Hashed.Valu
     typealias State = BuildHasherDefault<DefaultHasher>
     #expect(try debugged(State(), State.Debug.self) == "BuildHasherDefault")
 }
+
+/// A state whose `BuildHasher` writes its own `hash_one`, which says it ran.
+enum OwnHashOne: BuildHasherWitness {
+    typealias Value = UInt8
+    typealias Hashing = DefaultHasher.Hasher
+    nonisolated(unsafe) static var ran = 0
+
+    static func buildHasher(_ state: UInt8) throws(Panic) -> DefaultHasher { DefaultHasher(k0: 0, k1: 0) }
+
+    static func hashOne<Hashed, HashedBy: HashWitness>(
+        _ state: UInt8, _ value: Hashed, _ hashed: HashedBy.Type
+    ) throws(Panic) -> UInt64 where HashedBy.Value == Hashed {
+        ran += 1
+        return 99
+    }
+}
+
+/// `hash_one` through the witness alone, as generic code and a map ask it.
+func hashedThrough<Building: BuildHasherWitness>(_ building: Building.Type, _ state: Building.Value) throws -> UInt64 {
+    try Building.hashOne(state, 5 as UInt32, Integer<UInt32>.Hash.self)
+}
+
+@Test func genericCodeHashesOneValueByTheImplsOwnHashOneOrRusts() throws {
+    #expect(try hashedThrough(OwnHashOne.self, 0) == 99)
+    #expect(OwnHashOne.ran == 1)
+    let state = RandomState()
+    let rusts = try keyed(state.k0, state.k1, 5, Integer<UInt32>.Hash.self)
+    #expect(try hashedThrough(RandomState.BuildHasher.self, state) == rusts)
+}

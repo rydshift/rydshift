@@ -23,24 +23,39 @@
 
 pub mod boxed;
 pub mod composed;
+pub mod elements;
 pub mod error;
+pub mod exit_code;
 pub mod forget;
 pub mod format;
 pub mod give;
 pub mod handle;
+// Only an island whose standard library keeps maps in insertion order hands over their hashers.
+#[cfg(rydshift_tables)]
+pub mod hashed;
+pub mod held;
 pub mod interned;
 pub mod io;
+pub mod island_values;
+pub mod kept;
 pub mod lend;
 pub mod messages;
 pub mod ordered;
+pub mod ordering;
 #[cfg(any(unix, target_os = "wasi"))]
 pub mod paths;
 pub mod payload;
+pub mod primitive;
+pub mod proxy;
+pub mod shared;
+pub mod taken;
 
-use std::fmt;
+use crate::__rydshift_extern_std::convert::{TryFrom, TryInto};
+use crate::__rydshift_extern_std::fmt;
+use crate::__rydshift_extern_std::{string::String, vec::Vec};
 
-pub use forget::Forget;
-pub use give::Give;
+pub use self::forget::Forget;
+pub use self::give::Give;
 
 /// Why bytes are not the value they were read as. The host wrote them, so this is a fault
 /// between the two halves of the codec and never one of the program.
@@ -74,6 +89,20 @@ pub enum Malformed {
     /// An error the island kept was moved out of where the host holds it, which it was handed
     /// again.
     Moved,
+    /// The program named a value of the island's by an entry that holds none, or another way.
+    IslandValue,
+    /// The host holds no value of the program's, or no slot's implementations, by an entry the
+    /// island named.
+    Proxy,
+    /// A `NonZero` reads as zero.
+    Zero,
+    /// A shared allocation's link names one of another type, or one neither side holds, or its
+    /// text is read over with text of another length.
+    Shared,
+    /// An exit code's status is none a `u8` makes.
+    Status(i32),
+    /// A hash map's key or a set's element is there more than once.
+    Repeated,
 }
 
 impl Malformed {
@@ -96,6 +125,12 @@ impl Malformed {
             Malformed::Kind => (11, 0),
             Malformed::Moved => (12, 0),
             Malformed::Message => (13, 0),
+            Malformed::IslandValue => (14, 0),
+            Malformed::Proxy => (15, 0),
+            Malformed::Zero => (16, 0),
+            Malformed::Shared => (17, 0),
+            Malformed::Status(status) => (18, u64::from(status.cast_unsigned())),
+            Malformed::Repeated => (19, 0),
         }
     }
 
@@ -117,6 +152,14 @@ impl Malformed {
             11 => Malformed::Kind,
             12 => Malformed::Moved,
             13 => Malformed::Message,
+            14 => Malformed::IslandValue,
+            15 => Malformed::Proxy,
+            16 => Malformed::Zero,
+            17 => Malformed::Shared,
+            18 => u32::try_from(detail)
+                .map(u32::cast_signed)
+                .map_or(unknown, Malformed::Status),
+            19 => Malformed::Repeated,
             _ => unknown,
         }
     }
@@ -151,6 +194,20 @@ impl fmt::Display for Malformed {
             }
             Malformed::Moved => {
                 formatter.write_str("an error the island lent was handed over as one it owns")
+            }
+            Malformed::IslandValue => formatter
+                .write_str("an entry names no value of the island's held the way it is read"),
+            Malformed::Proxy => formatter
+                .write_str("an entry names no value of the program's, or no slot's implementations, the host holds"),
+            Malformed::Zero => formatter.write_str("a number that is never zero reads as zero"),
+            Malformed::Shared => formatter.write_str(
+                "a shared allocation's link names none of its type, or its text changed length",
+            ),
+            Malformed::Status(status) => {
+                write!(formatter, "the status {status} is not an exit code's")
+            }
+            Malformed::Repeated => {
+                formatter.write_str("a hash map's key or a set's element is there more than once")
             }
         }
     }
@@ -258,68 +315,6 @@ fn encode_length(length: usize, output: &mut Vec<u8>) -> Result<(), TooLong> {
     u32::try_from(length)
         .map_err(|_| TooLong(length))?
         .encode(output)
-}
-
-macro_rules! numbers {
-    ($($number:ty),*) => {$(
-        impl Encode for $number {
-            fn encode(&self, output: &mut Vec<u8>) -> Result<(), TooLong> {
-                output.extend_from_slice(&self.to_le_bytes());
-                Ok(())
-            }
-        }
-
-        impl Decode for $number {
-            fn decode(input: &mut Input<'_>) -> Result<Self, Malformed> {
-                input.array().map(Self::from_le_bytes)
-            }
-        }
-    )*};
-}
-
-numbers!(
-    i8, i16, i32, i64, i128, isize, u8, u16, u32, u64, u128, usize, f32, f64
-);
-
-impl Encode for bool {
-    fn encode(&self, output: &mut Vec<u8>) -> Result<(), TooLong> {
-        u8::from(*self).encode(output)
-    }
-}
-
-impl Decode for bool {
-    fn decode(input: &mut Input<'_>) -> Result<Self, Malformed> {
-        match u8::decode(input)? {
-            0 => Ok(false),
-            1 => Ok(true),
-            byte => Err(Malformed::Bool(byte)),
-        }
-    }
-}
-
-impl Encode for char {
-    fn encode(&self, output: &mut Vec<u8>) -> Result<(), TooLong> {
-        u32::from(*self).encode(output)
-    }
-}
-
-impl Decode for char {
-    fn decode(input: &mut Input<'_>) -> Result<Self, Malformed> {
-        let scalar = u32::decode(input)?;
-        char::from_u32(scalar).ok_or(Malformed::Char(scalar))
-    }
-}
-
-impl Encode for () {
-    fn encode(&self, _output: &mut Vec<u8>) -> Result<(), TooLong> {
-        Ok(())
-    }
-}
-
-impl Decode for () {
-    fn decode(_input: &mut Input<'_>) -> Result<Self, Malformed> {
-        Ok(())
-    }
 }
 
 impl Encode for str {

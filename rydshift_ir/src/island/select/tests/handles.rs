@@ -4,7 +4,7 @@
 use std::collections::{BTreeMap, BTreeSet};
 
 use super::{analysed, declared, enabled, ids, item, place, site, span_id, symbol_id, symbols};
-use crate::adt::Opaque;
+use crate::adt::{Opaque, Pointer};
 use crate::island::classification::crossing::{Access, Crossing, Given, Lend};
 use crate::island::classification::handles::{HandleHosting, HandleType};
 use crate::island::classification::refusals::{CannotCross, Uncrossed, Why};
@@ -57,6 +57,7 @@ fn buffers() -> Classification {
                 },
                 exposed: false,
                 copied: false,
+                pointer: Pointer::Thin,
             }),
         )]),
         representations: BTreeMap::from([(
@@ -92,6 +93,7 @@ fn what_reaches_the_representation_of_a_kept_type_is_set_aside_with_it() {
             Opaque {
                 drop: Some("rydshift:lib:fixture:drop:2".to_owned()),
                 copy: None,
+                pointer: Pointer::Thin,
             }
         )])
     );
@@ -114,7 +116,7 @@ fn the_island_drops_a_kept_value_from_the_module_of_its_type() {
         .map(|injection| injection.source.as_str());
     assert!(
         written.is_some_and(|source| source.contains(
-            "pub extern \"C\" fn drop_2(address: usize) { crate::__rydshift_support::guarded(|| unsafe { crate::__rydshift_wire::handle::release::<super::Buffer>("
+            "pub extern \"C\" fn drop_2(address: usize) { crate::__rydshift_support::guarded(|| unsafe { crate::__rydshift_wire::handle::release_placed::<super::Buffer>(crate::__rydshift_wire::handle::Placed::at(crate::__rydshift_wire::handle::Address(address)))"
         )),
         "{written:?}"
     );
@@ -152,6 +154,7 @@ fn a_dependency_handle_reuses_its_dependency_release_export() {
                 },
                 exposed: true,
                 copied: false,
+                pointer: Pointer::Thin,
             }),
         )]),
         session: analysed(),
@@ -168,6 +171,7 @@ fn a_dependency_handle_reuses_its_dependency_release_export() {
             Opaque {
                 drop: Some(release),
                 copy: None,
+                pointer: Pointer::Thin,
             }
         )])
     );
@@ -194,6 +198,7 @@ fn a_kept_type_no_island_gives_a_value_of_has_nothing_to_drop() {
             Opaque {
                 drop: None,
                 copy: None,
+                pointer: Pointer::Thin,
             }
         )])
     );
@@ -318,7 +323,7 @@ fn what_reaches_into_a_kept_value_and_cannot_be_an_island_is_reported_where_it_d
             .collect::<Vec<_>>(),
         [(
             span_id(40),
-            "rydshift: the values of `item2` stay in the island, and `item4` cannot be an island function to reach into one: its parameter `buffers` is a `Vec<Buffer>`, and a `Buffer` stays in the island, and no value that crosses can hold it"
+            "rydshift: the values of `item2` stay in the island, and `item4` cannot be an island function to reach into one: its parameter `buffers` is a `Vec<Buffer>`, and a `Buffer` stays in the island, and no value that crosses but one lent behind a shared reference can hold it"
         )]
     );
 }
@@ -429,6 +434,7 @@ fn a_type_of_the_crate_that_keeps_a_function_from_crossing_is_seeded() {
             },
             exposed: true,
             copied: false,
+            pointer: Pointer::Thin,
         }),
     )]);
     let selection = select(&seeded, &enabled(), &symbols());

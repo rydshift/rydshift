@@ -30,7 +30,7 @@ impl Lowering<'_, '_> {
 
     /// Keeps body locals apart from the hidden caller parameter.
     pub(crate) fn reserve_caller(&mut self) {
-        self.names.insert(CALLER.to_owned());
+        self.names.reserve(CALLER);
     }
 
     /// The value a site hands to what may panic, recording that this call consumed it.

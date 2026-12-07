@@ -6,7 +6,7 @@ use rydshift_ir::island::home::Scalar;
 /// The label of each support entry `IslandEntries` is made of, and the name the island's support
 /// exports it under (`rydshift_ir`'s `shim/entries.rs`). A native island's main thread is the
 /// process's, so `end_main_thread` is none of them.
-pub(crate) const ENTRY_LABELS: [(&str, &str); 16] = [
+pub(crate) const ENTRY_LABELS: [(&str, &str); 22] = [
     ("outcome", "outcome"),
     ("message", "message"),
     ("messageLength", "message_length"),
@@ -14,6 +14,7 @@ pub(crate) const ENTRY_LABELS: [(&str, &str); 16] = [
     ("locationFileLength", "location_file_length"),
     ("locationLine", "location_line"),
     ("locationColumn", "location_column"),
+    ("programPanic", "program_panic"),
     ("input", "input"),
     ("output", "output"),
     ("outputLength", "output_length"),
@@ -22,7 +23,12 @@ pub(crate) const ENTRY_LABELS: [(&str, &str); 16] = [
     ("nameThread", "name_thread"),
     ("errorFormat", "error_format"),
     ("errorSource", "error_source"),
+    ("errorDescription", "error_description"),
+    ("errorCause", "error_cause"),
     ("errorRelease", "error_release"),
+    ("sharedHold", "shared_hold"),
+    ("sharedCounts", "shared_counts"),
+    ("sharedUpgrade", "shared_upgrade"),
 ];
 
 /// A member of `Island`, of an `IslandCodec`, or of an `IslandWriter` or `IslandReader`.
@@ -52,6 +58,7 @@ pub(crate) enum IslandMember {
     LendMutChars,
     /// `Island.formatter`: the codec of a formatter lent to the island.
     Formatter,
+    LentFormatter,
     /// `Island.formatted`: what the island wrote to the formatter it was lent.
     Formatted,
     Encode,
@@ -60,6 +67,35 @@ pub(crate) enum IslandMember {
     Variant,
     /// `IslandReader.finish`: that the answer holds nothing more.
     Finish,
+    /// `Island.kept`: the handle of a value of a `Copy` type, written with what holds it.
+    Kept,
+    /// `Island.proxies`: what a call of a generic export hands its proxies.
+    Proxies,
+    /// `Island.proxyMethods`: the program's implementation of each method they forward.
+    ProxyMethods,
+    /// `Island.proxySlot`: the holder of one slot's values.
+    ProxySlot,
+    /// `Island.proxyTypes`: the entry of each slot's implementations.
+    ProxyTypes,
+    /// `Island.proxyOwned`: a value of the program's the island then owns.
+    ProxyOwned,
+    /// `Island.proxyShared`: one lent to it for the call.
+    ProxyShared,
+    /// `Island.proxyMutable`: a mutable reference to one, lent for the call.
+    ProxyMutable,
+    /// `Island.proxyReferenced`: a reference a proxied method gives back, to the receiver or
+    /// to a value lent for the call.
+    ProxyReferenced,
+    /// `Island.proxyReferencedMutable`: a mutable one, as `ProxyReferenced` is.
+    ProxyReferencedMutable,
+    /// `Island.proxyMoved`: a value the island gives back.
+    ProxyMoved,
+    /// `Island.proxyRead`: a shared reference to a value the island holds.
+    ProxyRead,
+    /// `Island.proxyChanged`: a mutable reference to one.
+    ProxyChanged,
+    /// `Island.proxiesEnd`: the end of the call, which ends what the island borrowed.
+    ProxiesEnd,
 }
 
 impl IslandMember {
@@ -77,11 +113,26 @@ impl IslandMember {
             IslandMember::LendMutSlice => "lendMutSlice",
             IslandMember::LendMutChars => "lendMutChars",
             IslandMember::Formatter => "formatter",
+            IslandMember::LentFormatter => "lentFormatter",
             IslandMember::Formatted => "formatted",
             IslandMember::Encode => "encode",
             IslandMember::Decode => "decode",
             IslandMember::Variant => "variant",
             IslandMember::Finish => "finish",
+            IslandMember::Kept => "kept",
+            IslandMember::Proxies => "proxies",
+            IslandMember::ProxyMethods => "proxyMethods",
+            IslandMember::ProxySlot => "proxySlot",
+            IslandMember::ProxyTypes => "proxyTypes",
+            IslandMember::ProxyOwned => "proxyOwned",
+            IslandMember::ProxyShared => "proxyShared",
+            IslandMember::ProxyMutable => "proxyMutable",
+            IslandMember::ProxyReferenced => "proxyReferenced",
+            IslandMember::ProxyReferencedMutable => "proxyReferencedMutable",
+            IslandMember::ProxyMoved => "proxyMoved",
+            IslandMember::ProxyRead => "proxyRead",
+            IslandMember::ProxyChanged => "proxyChanged",
+            IslandMember::ProxiesEnd => "proxiesEnd",
         }
     }
 }
@@ -91,6 +142,8 @@ impl IslandMember {
 pub(crate) enum Codec {
     Scalar(Scalar),
     Unit,
+    /// `PhantomData`, the runtime's, of no bytes.
+    PhantomData,
     /// `&str`, the runtime's `Str`.
     Text,
     /// `String`, the runtime's `RustString`.
@@ -110,6 +163,9 @@ pub(crate) enum Codec {
     Handle,
     /// A slice of values that stay in the island, by where its elements are and how many.
     HandleElements,
+    /// A value that stays in the island whose size only a pointer knows, by its address and the
+    /// pointer's metadata.
+    WideHandle,
     /// `BTreeMap`, of the codecs of its keys and values and its keys' `Ord`.
     BTreeMap,
     /// `BTreeSet`, of the codec of its elements and their `Ord`.
@@ -124,6 +180,19 @@ pub(crate) enum Codec {
     FromUtf8Error,
     /// A reference to an error trait object the island gives back, of its entries.
     ErrorObject,
+    /// `Rc` or `Arc`, an allocation the program shares with the island, of its entries and the
+    /// codec of its value.
+    Shared,
+    /// What a shared reference lends the island for the call, of the codec of what it lends.
+    Lending,
+    /// `start..end` of integers or `char`s, the runtime's `RustRange`, of the codec of its ends.
+    Range,
+    /// `start..end` of anything else, the runtime's `ValueRange`, of the codec of its ends.
+    ValueRange,
+    /// `cmp::Ordering`.
+    Ordering,
+    /// `process::ExitCode`, as its status.
+    ExitCode,
 }
 
 impl Codec {
@@ -132,6 +201,7 @@ impl Codec {
         match self {
             Codec::Scalar(scalar) => scalar.rust_name(),
             Codec::Unit => "unit",
+            Codec::PhantomData => "phantomData",
             Codec::Text => "text",
             Codec::String => "string",
             Codec::FmtError => "fmtError",
@@ -145,6 +215,7 @@ impl Codec {
             Codec::Tuple => "tuple",
             Codec::Handle => "handle",
             Codec::HandleElements => "handleElements",
+            Codec::WideHandle => "wideHandle",
             Codec::BTreeMap => "btreeMap",
             Codec::BTreeSet => "btreeSet",
             Codec::OsBytes => "osBytes",
@@ -152,6 +223,56 @@ impl Codec {
             Codec::IoError => "ioError",
             Codec::FromUtf8Error => "fromUtf8Error",
             Codec::ErrorObject => "errorObject",
+            Codec::Shared => "shared",
+            Codec::Lending => "lending",
+            Codec::Range => "range",
+            Codec::ValueRange => "valueRange",
+            Codec::Ordering => "ordering",
+            Codec::ExitCode => "exitCode",
+        }
+    }
+}
+
+/// The runtime's declarations for islands that generated code names.
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub(crate) enum IslandType {
+    Island,
+    Codec,
+    Codecs,
+    Entries,
+    Handle,
+    /// A slice of values that stay in an island, by where its elements are and how many.
+    Elements,
+    /// A value that stays in an island whose size only a pointer knows, by its address and the
+    /// pointer's metadata.
+    WideHandle,
+    Kept,
+    /// What makes an error object whose value crosses to an island as itself.
+    Payloads,
+    Reader,
+    Writer,
+    /// What one call of the program's implementation by a proxy reads and writes.
+    ProxyCall,
+    /// The program's implementation of one method a proxy forwards.
+    ProxyMethod,
+}
+
+impl IslandType {
+    pub(crate) const fn as_str(self) -> &'static str {
+        match self {
+            IslandType::Island => "Island",
+            IslandType::Codec => "IslandCodec",
+            IslandType::Codecs => "IslandCodecs",
+            IslandType::Entries => "IslandEntries",
+            IslandType::Handle => "IslandHandle",
+            IslandType::Elements => "IslandElements",
+            IslandType::WideHandle => "IslandWideHandle",
+            IslandType::Kept => "IslandKept",
+            IslandType::Payloads => "IslandPayloads",
+            IslandType::Reader => "IslandReader",
+            IslandType::Writer => "IslandWriter",
+            IslandType::ProxyCall => "ProxyCall",
+            IslandType::ProxyMethod => "ProxyMethod",
         }
     }
 }

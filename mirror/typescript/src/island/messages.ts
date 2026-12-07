@@ -28,6 +28,7 @@ import { newRangeFull, newRangeTo, newRangeToInclusive } from "../ops/range_reco
 import { Duration } from "../time/duration.ts";
 import {
   ownedVec,
+  present,
   type Reader,
   readU32,
   readU64,
@@ -185,12 +186,6 @@ export function copiedHashMap<K, V, S>(
     },
   };
 }
-
-/** What a set's map holds for each of its elements. */
-const present: Wire<true> = {
-  encode() {},
-  decode: () => true,
-};
 
 /** A `HashSet<T, S>`: the map of its elements. */
 export function copiedHashSet<T, S>(

@@ -138,6 +138,18 @@ fn kind_of<T: facade::Summary>() -> &'static str {
     T::KIND
 }
 
+struct Gauge(u32);
+
+impl Gauge {
+    /// Holds a module of its own, which no path from the crate's root names.
+    fn tripled(&self) -> u32 {
+        mod factor {
+            pub const TIMES: u32 = 3;
+        }
+        self.0 * factor::TIMES
+    }
+}
+
 pub fn main() {
     use facade::{Level::*, Reading as Measurement};
     use model::Level;
@@ -174,4 +186,5 @@ pub fn main() {
     println!("cross {}", utilities::text::scaled_label(7));
     println!("nested {}", nested::first::second::report(3));
     println!("capped {} {}", model::capped(120), model::capped(-130));
+    println!("local {}", Gauge(5).tripled());
 }

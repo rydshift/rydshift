@@ -1,0 +1,505 @@
+//! Tables whose entries iterate in the order they were inserted, which is the order rydshift's
+//! translated maps keep for a hasher no program sees: a map built with the standard library's
+//! `RandomState` is one map in an island and outside it. An entry takes the next bucket in turn,
+//! so every walk of the buckets, which iteration, drops, clones and drains are, goes in insertion
+//! order. Lookups go through an index of the entries' hashes, kept after the control bytes, and
+//! the table calls the hasher only where it grows, on every entry, before anything moves.
+//!
+//! The top bit of `growth_left`, which no count of room reaches, marks such a table, so that what
+//! lays out, clears or copies a table knows its index is there.
+
+use core::alloc::Layout;
+use core::marker::PhantomData;
+use core::mem;
+use core::ptr::{self, NonNull};
+
+use super::{
+    Allocator, Bucket, Fallibility, RawTable, RawTableInner, TableLayout,
+    bucket_mask_to_capacity, capacity_to_buckets, do_alloc,
+};
+use crate::TryReserveError;
+use crate::control::{Tag, TagSliceExt};
+
+/// The bit of `growth_left` that marks a table in insertion order.
+pub(crate) const ORDERED: usize = !(usize::MAX >> 1);
+
+/// The bytes of what follows the control bytes of a table in insertion order of `buckets`: the
+/// next bucket to take, each bucket's hash, and the index, of twice as many slots as buckets.
+fn region_len(buckets: usize) -> Option<usize> {
+    let hashes = buckets.checked_mul(mem::size_of::<u64>())?;
+    let slots = buckets.checked_mul(2)?.checked_mul(mem::size_of::<usize>())?;
+    mem::size_of::<u64>().checked_add(hashes)?.checked_add(slots)
+}
+
+impl TableLayout {
+    /// The layout of a table in insertion order of `buckets`, and where its control bytes start.
+    fn ordered_layout_for(self, buckets: usize) -> Option<(Layout, usize)> {
+        let (layout, ctrl_offset) = self.calculate_layout_for(buckets)?;
+        let align = usize::max(layout.align(), HASH_ALIGN);
+        let region = layout.size().checked_add(HASH_ALIGN - 1)? & !(HASH_ALIGN - 1);
+        let len = region.checked_add(region_len(buckets)?)?;
+        if len > isize::MAX as usize - (align - 1) {
+            return None;
+        }
+        Some((Layout::from_size_align(len, align).ok()?, ctrl_offset))
+    }
+}
+
+/// What the parts after the control bytes are aligned to.
+const HASH_ALIGN: usize = mem::align_of::<u64>();
+
+impl RawTableInner {
+    /// Whether the table keeps its entries in insertion order.
+    #[inline]
+    pub(super) fn is_ordered(&self) -> bool {
+        self.growth_left & ORDERED != 0
+    }
+
+    /// The entries the table has room for before it grows.
+    #[inline]
+    fn room(&self) -> usize {
+        self.growth_left & !ORDERED
+    }
+
+    /// The layout of the table's allocation, and where its control bytes start.
+    pub(super) fn layout_of(&self, table_layout: TableLayout) -> Option<(Layout, usize)> {
+        if self.is_ordered() {
+            table_layout.ordered_layout_for(self.num_buckets())
+        } else {
+            table_layout.calculate_layout_for(self.num_buckets())
+        }
+    }
+
+    /// A table of `buckets` laid out as `like` is, its control bytes uninitialized.
+    pub(super) unsafe fn new_like<A: Allocator>(
+        like: &RawTableInner,
+        alloc: &A,
+        table_layout: TableLayout,
+        buckets: usize,
+        fallibility: Fallibility,
+    ) -> Result<Self, TryReserveError> {
+        unsafe {
+            if like.is_ordered() {
+                Self::new_ordered(alloc, table_layout, buckets, fallibility)
+            } else {
+                Self::new_uninitialized(alloc, table_layout, buckets, fallibility)
+            }
+        }
+    }
+
+    /// An empty table in insertion order of `buckets`.
+    unsafe fn new_ordered<A: Allocator>(
+        alloc: &A,
+        table_layout: TableLayout,
+        buckets: usize,
+        fallibility: Fallibility,
+    ) -> Result<Self, TryReserveError> {
+        let Some((layout, ctrl_offset)) = table_layout.ordered_layout_for(buckets) else {
+            return Err(fallibility.capacity_overflow());
+        };
+        let ptr: NonNull<u8> = match do_alloc(alloc, layout) {
+            Ok(block) => block.cast(),
+            Err(_) => return Err(fallibility.alloc_err(layout)),
+        };
+        let mut table = Self {
+            ctrl: unsafe { NonNull::new_unchecked(ptr.as_ptr().add(ctrl_offset)) },
+            bucket_mask: buckets - 1,
+            items: 0,
+            growth_left: bucket_mask_to_capacity(buckets - 1) | ORDERED,
+        };
+        table.ctrl_slice().fill_empty();
+        unsafe { table.ordered_reset() };
+        Ok(table)
+    }
+
+    /// Where what follows the control bytes starts: the first address after them aligned for
+    /// a hash, which is where the layout puts it, as the allocation is aligned at least as much.
+    unsafe fn region(&self) -> *mut u8 {
+        let end = unsafe { self.ctrl.as_ptr().add(self.num_ctrl_bytes()) };
+        end.wrapping_add(end.addr().wrapping_neg() & (HASH_ALIGN - 1))
+    }
+
+    unsafe fn next_slot(&self) -> *mut usize {
+        unsafe { self.region().cast() }
+    }
+
+    unsafe fn hash_at(&self, index: usize) -> *mut u64 {
+        unsafe { self.region().add(mem::size_of::<u64>()).cast::<u64>().add(index) }
+    }
+
+    unsafe fn slots(&self) -> *mut usize {
+        unsafe {
+            self.region()
+                .add(mem::size_of::<u64>() * (1 + self.num_buckets()))
+                .cast()
+        }
+    }
+
+    fn slot_mask(&self) -> usize {
+        self.num_buckets() * 2 - 1
+    }
+
+    /// Empties the index and takes buckets from the first again.
+    unsafe fn ordered_reset(&mut self) {
+        unsafe {
+            ptr::write(self.next_slot(), 0);
+            ptr::write_bytes(self.slots(), 0, self.num_buckets() * 2);
+        }
+    }
+
+    /// What clearing a table in insertion order leaves of its index, which `clear_no_drop` asks.
+    pub(super) fn ordered_cleared(&mut self) {
+        if !self.is_empty_singleton() {
+            unsafe { self.ordered_reset() }
+        }
+    }
+
+    /// Copies the index of `source`, a table of as many buckets, where it is in insertion order.
+    pub(super) unsafe fn ordered_copied(&mut self, source: &RawTableInner) {
+        if source.is_ordered() && !source.is_empty_singleton() {
+            unsafe {
+                let len = region_len(self.num_buckets()).unwrap_unchecked();
+                ptr::copy_nonoverlapping(source.region(), self.region(), len);
+            }
+        }
+    }
+
+    /// Indexes the entry in the bucket `index` by `hash`.
+    unsafe fn index_insert(&mut self, hash: u64, index: usize) {
+        let mask = self.slot_mask();
+        unsafe {
+            let slots = self.slots();
+            let mut slot = hash as usize & mask;
+            while *slots.add(slot) != 0 {
+                slot = (slot + 1) & mask;
+            }
+            *slots.add(slot) = index + 1;
+        }
+    }
+
+    /// Takes the entry in the bucket `index`, of `hash`, out of the index, moving those after it
+    /// back where they can be, so no slot is left marked.
+    unsafe fn index_remove(&mut self, hash: u64, index: usize) {
+        let mask = self.slot_mask();
+        unsafe {
+            let slots = self.slots();
+            let mut hole = hash as usize & mask;
+            while *slots.add(hole) != index + 1 {
+                hole = (hole + 1) & mask;
+            }
+            let mut slot = hole;
+            loop {
+                slot = (slot + 1) & mask;
+                let held = *slots.add(slot);
+                if held == 0 {
+                    break;
+                }
+                let home = *self.hash_at(held - 1) as usize & mask;
+                let stays = if hole <= slot {
+                    hole < home && home <= slot
+                } else {
+                    hole < home || home <= slot
+                };
+                if !stays {
+                    *slots.add(hole) = held;
+                    hole = slot;
+                }
+            }
+            *slots.add(hole) = 0;
+        }
+    }
+
+    /// The earliest bucket after `after` whose entry is of `hash`.
+    unsafe fn index_next(&self, hash: u64, after: Option<usize>) -> Option<usize> {
+        let mask = self.slot_mask();
+        let mut found: Option<usize> = None;
+        unsafe {
+            let slots = self.slots();
+            let mut slot = hash as usize & mask;
+            loop {
+                let held = *slots.add(slot);
+                if held == 0 {
+                    return found;
+                }
+                let index = held - 1;
+                if *self.hash_at(index) == hash
+                    && after.map_or(true, |after| index > after)
+                    && found.map_or(true, |found| index < found)
+                {
+                    found = Some(index);
+                }
+                slot = (slot + 1) & mask;
+            }
+        }
+    }
+}
+
+impl<T, A: Allocator> RawTable<T, A> {
+    /// An empty table in insertion order, of no buckets.
+    #[inline]
+    #[cfg_attr(feature = "rustc-dep-of-std", rustc_const_stable_indirect)]
+    pub(crate) const fn ordered_in(alloc: A) -> Self {
+        Self {
+            table: RawTableInner {
+                growth_left: ORDERED,
+                ..RawTableInner::NEW
+            },
+            alloc,
+            marker: PhantomData,
+        }
+    }
+
+    /// An empty table in insertion order with room for `capacity` entries.
+    pub(crate) fn ordered_with_capacity_in(capacity: usize, alloc: A) -> Self {
+        if capacity == 0 {
+            return Self::ordered_in(alloc);
+        }
+        let table = match capacity_to_buckets(capacity, Self::TABLE_LAYOUT) {
+            Some(buckets) => unsafe {
+                RawTableInner::new_ordered(
+                    &alloc,
+                    Self::TABLE_LAYOUT,
+                    buckets,
+                    Fallibility::Infallible,
+                )
+            },
+            None => Err(Fallibility::Infallible.capacity_overflow()),
+        };
+        Self {
+            table: unsafe { table.unwrap_unchecked() },
+            alloc,
+            marker: PhantomData,
+        }
+    }
+
+    /// A table of `buckets` laid out as `like` is, its control bytes uninitialized.
+    pub(super) unsafe fn new_uninitialized_like(
+        like: &RawTableInner,
+        alloc: A,
+        buckets: usize,
+        fallibility: Fallibility,
+    ) -> Result<Self, TryReserveError> {
+        Ok(Self {
+            table: unsafe {
+                RawTableInner::new_like(like, &alloc, Self::TABLE_LAYOUT, buckets, fallibility)
+            }?,
+            alloc,
+            marker: PhantomData,
+        })
+    }
+
+    /// The entry of `hash` that `eq` accepts, asking it of the entries of that hash in the order
+    /// they were inserted.
+    pub(super) fn ordered_find(
+        &self,
+        hash: u64,
+        mut eq: impl FnMut(&T) -> bool,
+    ) -> Option<Bucket<T>> {
+        if self.table.is_empty_singleton() {
+            return None;
+        }
+        let mut after = None;
+        unsafe {
+            while let Some(index) = self.table.index_next(hash, after) {
+                let bucket = self.bucket(index);
+                if eq(bucket.as_ref()) {
+                    return Some(bucket);
+                }
+                after = Some(index);
+            }
+        }
+        None
+    }
+
+    /// Stores `value`, of `hash`, in the next bucket, growing the table first where it has no
+    /// room, as `RawTable::insert` does.
+    pub(super) fn ordered_insert(
+        &mut self,
+        hash: u64,
+        value: T,
+        hasher: impl Fn(&T) -> u64,
+    ) -> Bucket<T> {
+        unsafe {
+            if self.table.room() == 0 {
+                self.ordered_reserve(1, hasher, Fallibility::Infallible)
+                    .unwrap_unchecked();
+            }
+            self.ordered_place(hash, value)
+        }
+    }
+
+    /// Stores `value`, of `hash`, in the next bucket, which the table has room for.
+    pub(super) unsafe fn ordered_place(&mut self, hash: u64, value: T) -> Bucket<T> {
+        unsafe {
+            if *self.table.next_slot() == self.table.num_buckets() {
+                self.ordered_compact();
+            }
+            let index = *self.table.next_slot();
+            *self.table.next_slot() = index + 1;
+            self.table.set_ctrl_hash(index, hash);
+            *self.table.hash_at(index) = hash;
+            self.table.index_insert(hash, index);
+            let bucket = self.bucket(index);
+            bucket.write(value);
+            self.table.items += 1;
+            self.table.growth_left -= 1;
+            bucket
+        }
+    }
+
+    /// Moves every entry down to the first buckets, in order, so the rest are free to take.
+    unsafe fn ordered_compact(&mut self) {
+        let mut to = 0;
+        unsafe {
+            for from in 0..self.table.num_buckets() {
+                if !self.table.is_bucket_full(from) {
+                    continue;
+                }
+                if from != to {
+                    ptr::copy_nonoverlapping(self.bucket(from).as_ptr(), self.bucket(to).as_ptr(), 1);
+                    let tag = *self.table.ctrl(from);
+                    self.table.set_ctrl(to, tag);
+                    self.table.set_ctrl(from, Tag::EMPTY);
+                    *self.table.hash_at(to) = *self.table.hash_at(from);
+                }
+                to += 1;
+            }
+            *self.table.next_slot() = to;
+            ptr::write_bytes(self.table.slots(), 0, self.table.num_buckets() * 2);
+            for index in 0..to {
+                let hash = *self.table.hash_at(index);
+                self.table.index_insert(hash, index);
+            }
+        }
+    }
+
+    /// Takes the entry in the bucket `index` out of the table, leaving it to the caller.
+    pub(super) unsafe fn ordered_erase(&mut self, index: usize) {
+        unsafe {
+            let hash = *self.table.hash_at(index);
+            self.table.index_remove(hash, index);
+            self.table.set_ctrl(index, Tag::EMPTY);
+            if *self.table.next_slot() == index + 1 {
+                *self.table.next_slot() = index;
+            }
+        }
+        self.table.items -= 1;
+        self.table.growth_left += 1;
+    }
+
+    /// `replace_bucket_with`: an entry `f` gives back keeps its bucket, and so its place.
+    pub(super) unsafe fn ordered_replace_bucket_with<F>(
+        &mut self,
+        bucket: Bucket<T>,
+        f: F,
+    ) -> Option<Tag>
+    where
+        F: FnOnce(T) -> Option<T>,
+    {
+        unsafe {
+            let index = self.bucket_index(&bucket);
+            let tag = *self.table.ctrl(index);
+            let hash = *self.table.hash_at(index);
+            self.ordered_erase(index);
+            match f(bucket.read()) {
+                Some(item) => {
+                    self.table.set_ctrl(index, tag);
+                    self.table.index_insert(hash, index);
+                    if *self.table.next_slot() == index {
+                        *self.table.next_slot() = index + 1;
+                    }
+                    self.table.items += 1;
+                    self.table.growth_left -= 1;
+                    self.bucket(index).write(item);
+                    None
+                }
+                None => Some(tag),
+            }
+        }
+    }
+
+    /// Makes room for `additional` more entries as `reserve_rehash` would, though such a table,
+    /// which leaves no deleted buckets, never has room to win back in place.
+    pub(super) unsafe fn ordered_reserve(
+        &mut self,
+        additional: usize,
+        hasher: impl Fn(&T) -> u64,
+        fallibility: Fallibility,
+    ) -> Result<(), TryReserveError> {
+        if additional <= self.table.room() {
+            return Ok(());
+        }
+        let Some(new_items) = self.table.items.checked_add(additional) else {
+            return Err(fallibility.capacity_overflow());
+        };
+        let full_capacity = bucket_mask_to_capacity(self.table.bucket_mask);
+        if new_items <= full_capacity / 2 {
+            return Ok(());
+        }
+        unsafe { self.ordered_resize(usize::max(new_items, full_capacity + 1), hasher, fallibility) }
+    }
+
+    /// `shrink_to`, which keeps the order of what it moves.
+    pub(super) fn ordered_shrink_to(&mut self, min_size: usize, hasher: impl Fn(&T) -> u64) {
+        let min_size = usize::max(self.table.items, min_size);
+        if min_size == 0 {
+            let empty = RawTableInner {
+                growth_left: ORDERED,
+                ..RawTableInner::NEW
+            };
+            let mut old_inner = mem::replace(&mut self.table, empty);
+            unsafe { old_inner.drop_inner_table::<T, _>(&self.alloc, Self::TABLE_LAYOUT) };
+            return;
+        }
+        let Some(min_buckets) = capacity_to_buckets(min_size, Self::TABLE_LAYOUT) else {
+            return;
+        };
+        if min_buckets < self.num_buckets() {
+            unsafe {
+                self.ordered_resize(min_size, hasher, Fallibility::Infallible)
+                    .unwrap_unchecked();
+            }
+        }
+    }
+
+    /// Moves every entry, in order, to a table with room for `capacity`. Every key is hashed
+    /// first, as the translated map hashes them, so a hash that panics leaves the table as it
+    /// was; the hashes the table keeps place them.
+    unsafe fn ordered_resize(
+        &mut self,
+        capacity: usize,
+        hasher: impl Fn(&T) -> u64,
+        fallibility: Fallibility,
+    ) -> Result<(), TryReserveError> {
+        let Some(buckets) = capacity_to_buckets(capacity, Self::TABLE_LAYOUT) else {
+            return Err(fallibility.capacity_overflow());
+        };
+        if Self::TABLE_LAYOUT.calculate_layout_for(buckets).is_none() {
+            return Err(fallibility.capacity_overflow());
+        }
+        unsafe {
+            for bucket in self.iter() {
+                hasher(bucket.as_ref());
+            }
+            let mut new_table =
+                RawTableInner::new_ordered(&self.alloc, Self::TABLE_LAYOUT, buckets, fallibility)?;
+            let mut to = 0;
+            for bucket in self.iter() {
+                let hash = *self.table.hash_at(self.bucket_index(&bucket));
+                ptr::copy_nonoverlapping(bucket.as_ptr(), new_table.bucket::<T>(to).as_ptr(), 1);
+                new_table.set_ctrl_hash(to, hash);
+                *new_table.hash_at(to) = hash;
+                new_table.index_insert(hash, to);
+                to += 1;
+            }
+            *new_table.next_slot() = to;
+            new_table.items = self.table.items;
+            new_table.growth_left -= self.table.items;
+            let mut old_inner = mem::replace(&mut self.table, new_table);
+            if !old_inner.is_empty_singleton() {
+                old_inner.free_buckets(&self.alloc, Self::TABLE_LAYOUT);
+            }
+        }
+        Ok(())
+    }
+}

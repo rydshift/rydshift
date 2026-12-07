@@ -4,6 +4,7 @@
 mod archive;
 pub(crate) mod binding;
 pub(crate) mod check;
+mod entries;
 pub(crate) mod header;
 pub(crate) mod native;
 pub(crate) mod wire;

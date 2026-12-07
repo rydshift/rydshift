@@ -114,7 +114,8 @@ target, so the back end names the 32-bit one it widens (`IslandTarget::widens`) 
 makes the rest (`driver/island/toolchain/`): the target's specification, wasi-libc built for it
 from a fork that supports 64-bit memory with what that fork lacks for threads applied, LLVM's
 WebAssembly unwinder, and the standard library, its bindings of WASI made as wide as a pointer,
-compiled once for each way a program panics into a sysroot of its own. The first island build
+compiled once for each way a program panics into a sysroot of its own, with `proc_macro`, which a
+crate may link though no macro runs (`-Zbuild-std` names it too, for the targets rustc has). The first island build
 of each rustc makes them, which needs the network, `git`, `cmake`, a clang that targets
 WebAssembly and LLVM's archiver (`RYDSHIFT_CLANG`, `RYDSHIFT_LLVM_AR` and `RYDSHIFT_LLVM_RANLIB`
 name others), takes no `CFLAGS`, `LDFLAGS` or the like of the environment, which are the
@@ -137,9 +138,13 @@ it stays one flag; they are a `build.rustflags` configuration otherwise. The res
 refused unless it exports every island function, takes nothing its host does not provide
 and can unwind, which the back end checks. It links with `--allow-undefined`, so a function the crate declares in an
 `extern` block and nothing defines becomes an import, and an import its host does not provide
-is reported where the crate declares it (`classify/foreign.rs`). When a crate's island cannot
-be built, every file generated for the crate is removed (`Manifest::output`): none of it can
-run without the island.
+is reported where the crate declares it (`classify/foreign.rs`). getrandom 0.2, 0.3 and 0.4 read
+WASI's `random_get` on the 32-bit target alone and have no backend for the widened one, so the
+island's copy of each is given one that reads it as that version's backend of the 32-bit target
+does, through its own hook: 0.2's `custom` feature, 0.3's `custom` backend, and 0.4's
+`extern_impl`, since its `custom` backend calls the symbol 0.3's does
+(`driver/island/random.rs`). When a crate's island cannot be built, every file generated for the
+crate is removed (`Manifest::output`): none of it can run without the island.
 
 Every cargo run of a build, the analysis and the islands, uses the cargo and the rustc of the
 toolchain rydshift links (`driver/toolchain.rs`, from the sysroot of its `rustc_driver`),
@@ -195,7 +200,9 @@ driver follows that through the dependencies' IR and generates what is reached, 
 else, into `deps/` (`driver/dependencies.rs`). A supported standard operation remains ordinary
 retained IR when it is called in a dependency, including when another dependency item calls it.
 A crate of the package that uses an item of a dependency that cannot be translated is rejected
-there, with the dependency's diagnostics as notes. An item with a platform's attribute (`rydshift_tool::web`) is the platform's, whatever crate
+there, with the dependency's diagnostics as notes; with the opt-in, what uses one is set aside
+instead, in the package and in a dependency alike, and the island, which compiles the dependency
+as it is, calls it (`classify::island_callers`). An item with a platform's attribute (`rydshift_tool::web`) is the platform's, whatever crate
 declares it: a call of it is the platform's operation wherever it is, and an error where the
 back end does not reach the platform. Cargo
 keeps a dependency it compiled for as long as its source is the same, so the analysis under

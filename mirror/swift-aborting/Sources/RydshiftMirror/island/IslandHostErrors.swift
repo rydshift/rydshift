@@ -126,6 +126,26 @@ func rydshiftErrorSource(_ handle: UInt64) -> UInt64 {
     }
 }
 
+/// The deprecated description of the error at `handle`, kept for `rydshift_error_text` as a
+/// formatting's text is, and its length, or -1 where it panicked.
+@_cdecl("rydshift_error_description")
+func rydshiftErrorDescription(_ handle: UInt64) -> Int64 {
+    do {
+        let description = IslandHostErrors.shared.held(handle).description()
+        ThreadState.current.errorText = Array(description.bytes)
+        return Int64(description.bytes.count)
+    }
+}
+
+/// The handle of the deprecated cause of the error at `handle`, which it lends, or 0 for none.
+@_cdecl("rydshift_error_cause")
+func rydshiftErrorCause(_ handle: UInt64) -> UInt64 {
+    do {
+        guard let cause = IslandHostErrors.shared.held(handle).cause() else { return 0 }
+        return IslandHostErrors.shared.lend(cause)
+    }
+}
+
 /// Lets go of the error at `handle`, which drops where the island owned it.
 @_cdecl("rydshift_error_release")
 func rydshiftErrorRelease(_ handle: UInt64, _ owned: UInt32) {

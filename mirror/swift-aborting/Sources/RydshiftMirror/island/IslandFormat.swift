@@ -23,6 +23,24 @@ extension Island {
             })
     }
 
+    /// A formatter the island lends the program for a call it forwards: one of the island's
+    /// options, which writes into text that goes back after the answer, for the island to write
+    /// where its own formatter writes.
+    public static var lentFormatter: IslandCodec<Formatter> {
+        IslandCodec(
+            encode: { (value: Formatter, writer: inout IslandWriter) in
+                guard let sink = value.sink as? ByteSink else {
+                    fatalError("rydshift: a formatter the island lent writes into text of its own")
+                }
+                // The text crosses as a `str`: its length, then its bytes.
+                writer.length(sink.bytes.count)
+                writer.raw(sink.bytes[...])
+            },
+            decode: { (reader: inout IslandReader) -> Formatter in
+                IslandHostErrors.formatter(&reader, into: ByteSink())
+            })
+    }
+
     /// Writes what an island formatted where `formatter` writes. Inside `{:#?}` that is a padding
     /// writer, which indents each line the island wrote as Rust's does a nested value's.
     public static func formatted(_ formatter: Formatter, _ text: Str) {

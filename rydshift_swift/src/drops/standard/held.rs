@@ -196,6 +196,7 @@ impl Held {
             | StdType::BuildHasherDefault
             | StdType::Assume
             | StdType::ExitCode
+            | StdType::Process(_)
             | StdType::FmtArguments
             | StdType::FmtArgument
             | StdType::ParseIntError

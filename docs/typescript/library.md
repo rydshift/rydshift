@@ -48,6 +48,29 @@ root as Rust does and hands the tree to the host's recursive removal, which work
 Node has no `flock`, so a lock another process held would go unseen: the back end refuses `File`'s
 locks where they are called (`untranslated.rs`).
 
+`std::process` runs a child to its end with `status` and `output` (`process/`). A `Command` holds
+what Rust's Unix `Command` holds: its arguments as C strings, each one holding a NUL replaced by
+`<string-with-nul>` and noted so the spawn fails with `InvalidInput`, and its environment changes as
+`CommandEnv` keeps them, sorted by their bytes, with whether it set or removed `PATH`. The child is
+always handed the whole environment Rust would build for it, the program's own where the command
+changed nothing, because the host's spawn merges what it is given into its own. Rust finds a bare
+program on the parent's `PATH` through `posix_spawnp`, or on the child's once the command set or
+removed `PATH`, through `execvp`, which falls back to `/usr/bin:/bin` on Darwin and `/bin:/usr/bin`
+elsewhere. Neither host searches that way, so the runtime finds the program itself, as `execvp`
+does, and hands the host its path: under Node always, with `argv0` keeping the name the program was
+given, and under Deno only where the host's search would differ, where the child's `argv[0]` is
+then the path found. Deno runs `Deno.Command` with `clearEnv`; Node runs `spawnSync`.
+
+A wait status is the raw status Rust's `ExitStatus` holds, read by each system's macros (Darwin's
+`WSTOPSIG` unmasked) and shown with the platform's own table of signal names; a host reports a
+signal's name, which is mapped back to its number. Neither host reports a core dump, so a status
+never has its core bit. `output`'s vectors grow as `read_to_end` grows one reading a pipe that holds
+everything the child wrote. The hosts take arguments and environment values only as text, so one
+that is not UTF-8 fails the spawn with `InvalidInput`. Under `status`, a stream the command pipes is
+read by the host where Rust's child would block once the pipe filled. In a browser both calls give
+Rust's `Unsupported` error. A child's stream made of a file or another child's pipe has no form
+here, and the back end refuses it where it is called.
+
 ## Capacities and strings
 
 A vector, a deque and a heap keep `RawVec`'s cap beside the array that holds their elements, grown

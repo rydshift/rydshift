@@ -35,6 +35,7 @@ pub(super) fn reaches_own(provided: &ProvidedCall) -> bool {
 #[derive(Clone)]
 struct Site<'ir> {
     provided: &'ir ProvidedCall,
+    /// What the impl's own of a method is handed, as the method takes it.
     arguments: &'ir [Expression],
     /// The witness of the receiver's impl.
     witness: SwiftType,
@@ -92,7 +93,7 @@ impl<'ir> Lowering<'ir, '_> {
         let span = expression.span;
         let site = Site {
             provided,
-            arguments,
+            arguments: &provided.operands,
             witness: self.module.witness_type(&provided.receiver, span)?,
             span,
         };
@@ -213,6 +214,7 @@ impl<'ir> Lowering<'ir, '_> {
             extra,
             caller,
             self_ty: None,
+            called_on: handed.type_arguments.first(),
             receiver: None,
         };
         self.witness_method_call(&call, site.arguments, output, site.span, out)

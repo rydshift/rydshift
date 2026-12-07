@@ -99,7 +99,7 @@ impl SwiftCodegen<'_> {
 
     /// The glue of what `trait_ref`, a bound of the standard library's no glue is handed for,
     /// gives as `associated`, which its witness drops: an iterable's iterator by its own.
-    pub(super) fn witness_glue_type(
+    pub(in crate::drops) fn witness_glue_type(
         &self,
         trait_ref: &TraitRef,
         associated: StdAssociatedType,

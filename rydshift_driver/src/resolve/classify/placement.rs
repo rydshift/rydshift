@@ -6,6 +6,7 @@ use std::collections::BTreeSet;
 use rustc_hir::def::DefKind;
 use rustc_hir::def_id::{DefId, LocalDefId};
 use rustc_middle::ty::fast_reject::{SimplifiedType, TreatParams, simplify_type};
+use rustc_span::sym;
 use rydshift_ir::island::classification::{Owner, Reach};
 use rydshift_ir::symbol::SymbolId;
 
@@ -70,10 +71,14 @@ impl Found<'_, '_> {
     /// name by that code too. A method of a trait's impl is reached as well through the trait,
     /// by generic code, but only where something calls that code with a bound that requires
     /// the trait of the impl's type, or makes a trait object of the trait of a value of the
-    /// type, or where such a bound requires it in turn (`implied`): those reach it too. A destructor is reached wherever a value is dropped, and a
-    /// binary's `main` by what runs the program.
+    /// type, or where such a bound requires it in turn (`implied`): those reach it too. A
+    /// destructor is reached wherever a value is dropped, and a binary's `main` by what runs the
+    /// program. What only a derive can name is reached by nothing (`only_derived`).
     pub(super) fn reach(&self, def: LocalDefId, mut named: BTreeSet<Owner>) -> Reach {
         let tcx = self.resolver.tcx;
+        if self.only_derived(def) {
+            return Reach::Named(BTreeSet::new());
+        }
         if tcx
             .entry_fn(())
             .is_some_and(|(main, _)| main == def.to_def_id())
@@ -107,6 +112,24 @@ impl Found<'_, '_> {
         } else {
             Reach::Named(named)
         }
+    }
+
+    /// Whether `def` is a method of an impl of `Eq` that only `#[derive(Eq)]` writes: one unstable
+    /// under a feature the crate does not enable, which only checks the type's fields and which
+    /// nothing calls, as `assert_fields_are_eq`.
+    fn only_derived(&self, def: LocalDefId) -> bool {
+        let tcx = self.resolver.tcx;
+        if tcx.def_kind(def) != DefKind::AssocFn {
+            return false;
+        }
+        let Some(declared) = tcx.associated_item(def).trait_item_def_id() else {
+            return false;
+        };
+        tcx.trait_of_assoc(declared)
+            .is_some_and(|declaring| tcx.is_diagnostic_item(sym::Eq, declaring))
+            && tcx.lookup_stability(declared).is_some_and(|stability| {
+                stability.is_unstable() && !self.resolver.enables(stability.feature)
+            })
     }
 
     /// Whether code outside the crate can reach `def`: an item it can name, or a method of an

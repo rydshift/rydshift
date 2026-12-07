@@ -6,7 +6,8 @@
 //! that type on both sides, which the island tells apart by its type. A reference to one keeps
 //! its payload where it is, the island's and the program's. Text that is not UTF-8 crosses as its
 //! bytes, and a reference to an error the island keeps stays there, formatted and asked for its
-//! source.
+//! source. An error of the crate's that holds an `io::Error` is given back as itself and crosses
+//! as the payload of one too.
 
 use std::collections::BTreeMap;
 use std::error::Error;
@@ -63,6 +64,46 @@ impl Drop for Loud {
 }
 
 static CAUSE: Cause = Cause;
+
+/// An error of the crate's that holds an `io::Error`, and that an `io::Error` holds in turn as
+/// its payload: given back as itself before it is walked as a payload.
+#[derive(Debug)]
+enum Wrapped {
+    Io(io::Error),
+    Plain(String),
+}
+
+impl fmt::Display for Wrapped {
+    fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
+        match self {
+            Wrapped::Io(error) => write!(formatter, "wrapped io: {error}"),
+            Wrapped::Plain(text) => write!(formatter, "wrapped {text}"),
+        }
+    }
+}
+
+impl Error for Wrapped {
+    fn source(&self) -> Option<&(dyn Error + 'static)> {
+        match self {
+            Wrapped::Io(error) => Some(error),
+            Wrapped::Plain(_) => None,
+        }
+    }
+}
+
+fn wrapped(inner: bool) -> Result<u8, Wrapped> {
+    set_aside!();
+    if inner {
+        Err(Wrapped::Io(io::Error::other("inner")))
+    } else {
+        Err(Wrapped::Plain("plain".to_owned()))
+    }
+}
+
+fn rewrapped(error: Wrapped) -> io::Error {
+    set_aside!();
+    io::Error::new(ErrorKind::InvalidInput, error)
+}
 
 fn os_error(code: i32) -> io::Error {
     set_aside!();
@@ -147,6 +188,10 @@ struct Failure {
     error: io::Error,
 }
 
+#[expect(
+    clippy::io_other_error,
+    reason = "the fixture holds an error made by `io::Error::new` with `ErrorKind::Other`"
+)]
 fn failed(at: u32) -> Failure {
     set_aside!();
     Failure {
@@ -160,6 +205,10 @@ fn maybe(failing: bool) -> Option<io::Error> {
     failing.then(|| io::Error::new(ErrorKind::Interrupted, Loud::new("maybe")))
 }
 
+#[expect(
+    clippy::io_other_error,
+    reason = "the fixture holds an error made by `io::Error::new` with `ErrorKind::Other`"
+)]
 fn mapped() -> BTreeMap<u8, io::Error> {
     set_aside!();
     BTreeMap::from([
@@ -222,6 +271,10 @@ pub fn main() {
     let mut changed = io::Error::new(ErrorKind::BrokenPipe, Loud::new("changed"));
     reworded(&mut changed);
     shown(&changed);
+    #[expect(
+        clippy::io_other_error,
+        reason = "the fixture holds an error made by `io::Error::new` with `ErrorKind::Other`"
+    )]
     let back = passed(io::Error::new(ErrorKind::Other, Loud::new("round trip")));
     shown(&back);
     drop(back);
@@ -261,6 +314,16 @@ pub fn main() {
         println!("{key}: {error} {:?}", error.kind());
     }
     println!("after the map");
+    println!("{:?} {:?}", wrapped(true), wrapped(false));
+    let rewrapped = rewrapped(Wrapped::Io(io::Error::other("the program's")));
+    shown(&rewrapped);
+    println!(
+        "{:?}",
+        rewrapped
+            .get_ref()
+            .and_then(|payload| payload.downcast_ref::<Wrapped>())
+            .map(ToString::to_string)
+    );
     let mut journal = Journal::new();
     println!("{:?}", journal.last().is_none());
     journal.record(io::Error::new(ErrorKind::NotFound, Loud::new("journaled")));

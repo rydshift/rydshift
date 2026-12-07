@@ -79,6 +79,14 @@ impl StdTraitMethod {
                 trait_id: StdTrait::Error,
                 method: StdTraitMethodName::Source,
             },
+            "core::error::Error::description" => Self {
+                trait_id: StdTrait::Error,
+                method: StdTraitMethodName::Description,
+            },
+            "core::error::Error::cause" => Self {
+                trait_id: StdTrait::Error,
+                method: StdTraitMethodName::Cause,
+            },
             "core::any::Any::type_id" => Self {
                 trait_id: StdTrait::Any,
                 method: StdTraitMethodName::TypeId,
@@ -98,6 +106,10 @@ impl StdTraitMethod {
             "core::hash::BuildHasher::build_hasher" => Self {
                 trait_id: StdTrait::BuildHasher,
                 method: StdTraitMethodName::BuildHasher,
+            },
+            "core::hash::BuildHasher::hash_one" => Self {
+                trait_id: StdTrait::BuildHasher,
+                method: StdTraitMethodName::HashOne,
             },
             _ if let Some(format) = formatting_method(path) => Self {
                 trait_id: StdTrait::Fmt(format),

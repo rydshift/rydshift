@@ -49,20 +49,19 @@ impl Lowering<'_, '_> {
         let (holder, value) = held?;
         self.module.proved_deferred(&needed, &recorded)?;
         let value = function.unwrap_or(value);
-        let Some(layout) = made.layout.clone() else {
-            self.module.error(
-                span,
-                "rydshift: a trait object of the crate's made without its value's layout",
-            );
-            return None;
-        };
         let mut arguments = vec![witness];
         arguments.extend(self.implied_equalities(symbol, proof, object, span)?);
         let conformer = self
             .module
             .object_namespace_type(symbol, Some(span))?
             .member(holder, arguments);
-        let mut arguments = vec![value, layout, made.glue.clone()];
+        let mut arguments = vec![value, made.layout.rust(), made.glue.clone()];
+        if self
+            .module
+            .object_holds_error(&self.module.object_shape_at(symbol, Some(span))?)
+        {
+            arguments.push(made.layout.identity());
+        }
         arguments.extend(self.object_callables(symbol, made, object, span)?);
         let made = SwiftExpression::TypeName(conformer).call(arguments);
         let Some(crossing) = crossing else {

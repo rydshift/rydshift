@@ -1,6 +1,6 @@
 //! Associated projections appearing in function signatures.
 
-use std::collections::HashMap;
+use std::collections::{HashMap, HashSet};
 
 use rydshift_ir::adt::Adt;
 use rydshift_ir::call::{ConstArgument, TraitId};
@@ -70,6 +70,7 @@ pub(crate) fn collect_projections(ty: &Type, output: &mut Vec<Type>) {
 pub(super) struct BoundProjections {
     values: HashMap<Type, Type>,
     names: HashMap<Type, String>,
+    bound_names: HashSet<Type>,
 }
 
 impl TsCodegen<'_, '_> {
@@ -85,6 +86,7 @@ impl TsCodegen<'_, '_> {
         let before = BoundProjections {
             values: self.projections.borrow().clone(),
             names: self.projection_names.borrow().clone(),
+            bound_names: self.bound_names.borrow().clone(),
         };
         self.projections.borrow_mut().extend(
             own.projections
@@ -96,15 +98,36 @@ impl TsCodegen<'_, '_> {
             collect_projections(ty, &mut unresolved);
         }
         unresolved.extend(self.bound_projections(None, own));
+        // What the traits of the method's own bounds bring, as `IntoIterator` its item: not the
+        // projections a bound is on, as `Self::Item: Ord`'s, which are the trait's own.
+        let introduced: Vec<Type> = own
+            .bounds
+            .iter()
+            .filter(|bound| runtime_bound(bound.trait_id))
+            .flat_map(|bound| self.dictionary_projections(bound))
+            .map(|projection| self.projection_key(&projection))
+            .collect();
         // A projection of the method's own type parameters is its own, whatever is bound around
         // it, and so is one a bound of the method's own introduces, which nothing around names.
+        // One a bound of the method's own introduces is fixed only by an equality of the method's,
+        // as every record of the trait writes it, whatever the scope knows of the type.
+        let own_fixed: Vec<&Type> = own
+            .projections
+            .iter()
+            .map(|equality| &equality.projection)
+            .collect();
         unresolved.retain(|projection| {
             // What TypeScript tells the projection apart by, which a type generic over types of
             // its own is not of the arguments it gives them.
+            let key = self.projection_key(projection);
             let mut mentioned = Vec::new();
-            self.projection_key(projection)
-                .collect_parameters(&mut mentioned);
-            !self.projections.borrow().contains_key(projection)
+            key.collect_parameters(&mut mentioned);
+            let fixed = if introduced.contains(&key) {
+                own_fixed.contains(&projection)
+            } else {
+                self.projections.borrow().contains_key(projection)
+            };
+            !fixed
                 && !held_as_runtime_hasher(projection)
                 && (mentioned
                     .iter()
@@ -120,10 +143,20 @@ impl TsCodegen<'_, '_> {
             .collect();
         unresolved.sort_by_key(|projection| format!("{projection:?}"));
         unresolved.dedup();
-        let offset = self.projection_names.borrow().len();
-        let names: Vec<String> = (0..unresolved.len())
-            .map(|index| Positional::Associated.name(offset.saturating_add(index)))
+        // The first names no projection bound around the method has, which an entry the scope
+        // bound again under another name may leave out of order.
+        let taken: HashSet<String> = self.projection_names.borrow().values().cloned().collect();
+        let names: Vec<String> = (0..)
+            .map(|index| Positional::Associated.name(index))
+            .filter(|name| !taken.contains(name))
+            .take(unresolved.len())
             .collect();
+        self.bound_names.borrow_mut().extend(
+            unresolved
+                .iter()
+                .filter(|key| introduced.contains(key))
+                .cloned(),
+        );
         self.projection_names
             .borrow_mut()
             .extend(unresolved.into_iter().zip(names.iter().cloned()));
@@ -236,7 +269,10 @@ impl TsCodegen<'_, '_> {
             Some(Type::Projection {
                 trait_ref: Box::new(TraitRef {
                     trait_id: trait_ref.trait_id,
-                    self_ty: self.projection_key(&trait_ref.self_ty),
+                    // A type the scope knows, projected or an argument of the trait, is that
+                    // type, as an impl's record of `Self::Output: Mode` is of what the impl fixes
+                    // `Output` at, and `G: Parser<Self::Output>` of it too.
+                    self_ty: self.projection_key(&self.known_projections(&trait_ref.self_ty)),
                     arguments: trait_ref
                         .arguments
                         .iter()
@@ -245,9 +281,9 @@ impl TsCodegen<'_, '_> {
                             trait_arguments.is_none_or(|count| *position < count)
                         })
                         .filter_map(|(_, argument)| match argument {
-                            GenericArgument::Type(ty) => {
-                                Some(GenericArgument::Type(self.projection_key(ty)))
-                            }
+                            GenericArgument::Type(ty) => Some(GenericArgument::Type(
+                                self.projection_key(&self.known_projections(ty)),
+                            )),
                             // A constant's value tells two projections apart; a parameter, a
                             // value no TypeScript type knows, does not.
                             GenericArgument::Const(ConstArgument::Parameter(_)) => None,
@@ -289,7 +325,9 @@ impl TsCodegen<'_, '_> {
         }
         unresolved.extend(self.bound_projections(parent, own));
         unresolved.retain(|projection| {
-            !bound.contains(&projection) && !held_as_runtime_hasher(projection)
+            !bound.contains(&projection)
+                && !held_as_runtime_hasher(projection)
+                && self.declared_projection(projection).is_none()
         });
         let mut unresolved: Vec<Type> = unresolved
             .iter()
@@ -304,6 +342,7 @@ impl TsCodegen<'_, '_> {
     pub(super) fn restore_projections(&self, before: BoundProjections) {
         *self.projections.borrow_mut() = before.values;
         *self.projection_names.borrow_mut() = before.names;
+        *self.bound_names.borrow_mut() = before.bound_names;
     }
 
     /// The associated types the dictionary of `bound` is written with: every one of a trait

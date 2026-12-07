@@ -35,3 +35,24 @@ struct Recorder {
     typealias State = BuildHasherDefault<DefaultHasher>
     #expect(try debugged(State(), State.Debug.self) == "BuildHasherDefault")
 }
+
+/// A state whose `BuildHasher` writes its own `hash_one`, which says it ran.
+enum OwnHashOne: BuildHasherWitness {
+    typealias Value = UInt8
+    typealias Hashing = DefaultHasher.Hasher
+    nonisolated(unsafe) static var ran = 0
+
+    static func buildHasher(_ state: UInt8) -> DefaultHasher { DefaultHasher(k0: 0, k1: 0) }
+
+    static func hashOne<Hashed, HashedBy: HashWitness>(
+        _ state: UInt8, _ value: Hashed, _ hashed: HashedBy.Type
+    ) -> UInt64 where HashedBy.Value == Hashed {
+        ran += 1
+        return 99
+    }
+}
+
+/// `hash_one` through the witness alone, as generic code and a map ask it.
+func hashedThrough<Building: BuildHasherWitness>(_ building: Building.Type, _ state: Building.Value) throws -> UInt64 {
+    Building.hashOne(state, 5 as UInt32, Integer<UInt32>.Hash.self)
+}

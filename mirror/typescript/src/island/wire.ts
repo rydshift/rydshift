@@ -2,19 +2,10 @@ import type { Option } from "../option/option.ts";
 import { some, unwrapSome } from "../option/option.ts";
 import type { Result } from "../result/result.ts";
 import { err, ok } from "../result/result.ts";
-import type { Hash, PartialEq } from "../lang/traits.ts";
 import type { RustLayout } from "../slice/sort/rust-layout.ts";
 import { textLength } from "../str/utf8.ts";
 import { RustString } from "../string/rust-string.ts";
 import { bufferOf, made } from "../vec/capacity.ts";
-import {
-  capacity,
-  HashMap,
-  insert,
-  withCapacityAndHasher,
-} from "../collections/hash-map/hash-map.ts";
-import type { Group } from "../collections/hash-map/raw/group.ts";
-import { BuildHasherRandomState, RandomState } from "../hash/random.ts";
 import type { Slice } from "../vec/indexing.ts";
 
 /**
@@ -38,6 +29,8 @@ export class Writer {
   bytes: Uint8Array<ArrayBuffer> = new Uint8Array(64);
   view: DataView<ArrayBuffer> = new DataView(this.bytes.buffer);
   length = 0;
+  /** How deep the values being written are lent for the call by shared references. */
+  lending = 0;
 }
 
 /**
@@ -66,6 +59,8 @@ export function written(writer: Writer): Uint8Array<ArrayBuffer> {
 export class Reader {
   readonly view: DataView;
   at = 0;
+  /** How deep the values being read are shown by shared references, held by the other side. */
+  showing = 0;
 
   constructor(readonly bytes: Uint8Array) {
     this.view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
@@ -276,6 +271,12 @@ export const unit: Wire<undefined> = {
   decode: () => undefined,
 };
 
+/** What a set's map holds for each of its elements, which crosses as nothing. */
+export const present: Wire<true> = {
+  encode() {},
+  decode: () => true,
+};
+
 /** A slice. */
 export function vec<T, Input = T>(element: Wire<T, Input>): Wire<T[], Slice<Input>> {
   return {
@@ -329,45 +330,6 @@ export function ownedVec<T>(element: Wire<T>): Wire<T[]> {
         align: Number(readU64(reader)),
       };
       return layout.align === 0 ? value : made(value, layout, cap);
-    },
-  };
-}
-
-/** A `HashMap<K, V>` with Rust's default randomized hasher. */
-export function hashMap<K, V>(
-  key: Wire<K>,
-  value: Wire<V>,
-  keyHash: Hash<K>,
-  keyEq: PartialEq<K>,
-  group: Group,
-): Wire<HashMap<K, V, RandomState>> {
-  return {
-    encode(writer, map) {
-      writeU64(writer, map.state.k0);
-      writeU64(writer, map.state.k1);
-      writeU64(writer, BigInt(capacity(map)));
-      writeLength(writer, map.store.len());
-      for (const [entryKey, entryValue] of map) {
-        key.encode(writer, entryKey);
-        value.encode(writer, entryValue);
-      }
-    },
-    decode(reader) {
-      const state = new RandomState(readU64(reader), readU64(reader));
-      const map = withCapacityAndHasher<K, V, RandomState>(
-        Number(readU64(reader)),
-        state,
-        keyHash,
-        keyEq,
-        BuildHasherRandomState,
-        undefined,
-        group,
-      );
-      const length = readU32(reader);
-      for (let index = 0; index < length; index += 1) {
-        insert(map, key.decode(reader), value.decode(reader));
-      }
-      return map;
     },
   };
 }

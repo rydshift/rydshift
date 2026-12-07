@@ -7,5 +7,8 @@ pub mod classification;
 pub mod home;
 pub mod manifest;
 pub mod path;
+pub mod payloads;
+pub mod renamed;
 pub mod select;
+pub mod shared;
 pub mod shim;

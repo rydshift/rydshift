@@ -12,11 +12,18 @@ const KINDS: [&str; 4] = ["core", "src", "io", "error.rs"];
 /// functions are added to.
 const ERRORS: [&str; 6] = ["std", "src", "sys", "io", "error", "unix.rs"];
 
-/// What changes where, under the standard library's source: each edit's file, the text it
-/// replaces, which the file holds once, and what it becomes. A WASI number becomes the host's
+/// A text of a file under the standard library's source, which the file holds once, and what it
+/// becomes.
+type Replacement = (&'static str, &'static str);
+
+/// An edit's file, under the standard library's source, the text it replaces, which the file holds
+/// once, and what it becomes.
+type Edit = (&'static [&'static str], &'static str, &'static str);
+
+/// What changes where, under the standard library's source. A WASI number becomes the host's
 /// where it enters an error, and what compares an error's number with one of WASI's names
 /// compares it with the host's number of that name.
-const EDITS: [(&[&str], &str, &str); 9] = [
+const EDITS: [Edit; 9] = [
     (
         &ERRORS,
         "#[cfg(target_os = \"wasi\")]\npub fn errno() -> i32 {\n    unsafe { libc_errno as i32 }\n}",
@@ -65,19 +72,19 @@ const EDITS: [(&[&str], &str, &str); 9] = [
 ];
 
 /// One more in the same file, whose old text the edit before it does not touch.
-const NOT_A_DIRECTORY: (&str, &str) = (
+const NOT_A_DIRECTORY: Replacement = (
     "Err(err) if matches!(err.raw_os_error(), Some(libc::ENOTDIR | libc::ELOOP)) => {",
     "Err(err)\n                if [libc::ENOTDIR, libc::ELOOP]\n                    .map(crate::sys::io::host_code)\n                    .iter()\n                    .any(|code| err.raw_os_error() == Some(*code)) =>\n            {",
 );
 
 /// The start of `decode_error_kind`, and what it becomes.
-const DECODE: (&str, &str) = (
+const DECODE: Replacement = (
     "pub fn decode_error_kind(errno: i32) -> io::ErrorKind {\n",
     "pub fn decode_error_kind(errno: i32) -> io::ErrorKind {\n    rydshift_host::kind(errno)\n}\n",
 );
 
 /// The start of `format_error`, and what it becomes.
-const FORMAT: (&str, &str) = (
+const FORMAT: Replacement = (
     "pub fn format_error(errno: i32, f: &mut fmt::Formatter<'_>) -> fmt::Result {\n",
     "pub fn format_error(errno: i32, f: &mut fmt::Formatter<'_>) -> fmt::Result {\n    rydshift_host::format(errno, f)\n}\n",
 );
@@ -125,16 +132,16 @@ mod rydshift_host {
 "#;
 
 /// Everything this changes, which the toolchain is kept by.
-pub(super) const PATCHED: ([(&[&str], &str, &str); 9], [(&str, &str); 3], &str) =
+pub(super) const PATCHED: ([Edit; 9], [Replacement; 3], &str) =
     (EDITS, [NOT_A_DIRECTORY, DECODE, FORMAT], HOST);
 
-fn read(path: &Path) -> Result<String, String> {
+pub(super) fn read(path: &Path) -> Result<String, String> {
     std::fs::read_to_string(path)
         .map_err(|error| format!("cannot read {}: {error}", path.display()))
 }
 
 /// Replaces `from` in `source`, which must hold it once.
-fn replaced(source: &str, (from, to): (&str, &str)) -> Result<String, String> {
+pub(super) fn replaced(source: &str, (from, to): (&str, &str)) -> Result<String, String> {
     match source.matches(from).count() {
         1 => Ok(source.replacen(from, to, 1)),
         count => Err(format!(
@@ -183,13 +190,13 @@ fn kinds(source: &str) -> Result<Vec<&str>, String> {
 }
 
 /// The file at `parts` under `library`.
-fn under(library: &Path, parts: &[&str]) -> std::path::PathBuf {
+pub(super) fn under(library: &Path, parts: &[&str]) -> std::path::PathBuf {
     parts
         .iter()
         .fold(library.to_path_buf(), |path, part| path.join(part))
 }
 
-fn write(path: &Path, source: &str) -> Result<(), String> {
+pub(super) fn write(path: &Path, source: &str) -> Result<(), String> {
     std::fs::write(path, source)
         .map_err(|error| format!("cannot write {}: {error}", path.display()))
 }

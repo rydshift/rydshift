@@ -5,7 +5,7 @@
 public protocol FromIteratorWitness<A> {
     associatedtype Value
     associatedtype A
-    static func fromIter<I, Witness0: IntoIteratorWitness>(_ iterable: I, _ witness0: Witness0.Type)
+    static func fromIter<I, Witness0: IntoIteratorWitness>(_ iterable: I, _ witness0: Witness0.Type, at location: Location)
         throws(Panic) -> Value where Witness0.Value == I, Witness0.Item == A
 }
 
@@ -13,7 +13,7 @@ public protocol FromIteratorWitness<A> {
 public protocol SumWitness<A> {
     associatedtype Value
     associatedtype A
-    static func sum<I, Witness0: IteratorWitness>(_ iterator: I, _ witness0: Witness0.Type)
+    static func sum<I, Witness0: IteratorWitness>(_ iterator: I, _ witness0: Witness0.Type, at location: Location)
         throws(Panic) -> Value where Witness0.Value == I, Witness0.Item == A
 }
 
@@ -21,7 +21,7 @@ public protocol SumWitness<A> {
 public protocol ProductWitness<A> {
     associatedtype Value
     associatedtype A
-    static func product<I, Witness0: IteratorWitness>(_ iterator: I, _ witness0: Witness0.Type)
+    static func product<I, Witness0: IteratorWitness>(_ iterator: I, _ witness0: Witness0.Type, at location: Location)
         throws(Panic) -> Value where Witness0.Value == I, Witness0.Item == A
 }
 
@@ -31,7 +31,7 @@ extension Unit {
         public typealias A = Void
 
         public static func fromIter<I, Witness0: IntoIteratorWitness>(
-            _ iterable: I, _ witness0: Witness0.Type
+            _ iterable: I, _ witness0: Witness0.Type, at location: Location
         ) throws(Panic) where Witness0.Value == I, Witness0.Item == Void {
             try madeIterator(iterable, witness0).collectUnit()
         }
@@ -46,9 +46,9 @@ extension Box {
         public typealias A = Element
 
         public static func fromIter<I, Witness0: IntoIteratorWitness>(
-            _ iterable: I, _ witness0: Witness0.Type
+            _ iterable: I, _ witness0: Witness0.Type, at location: Location
         ) throws(Panic) -> Value where Witness0.Value == I, Witness0.Item == Element {
-            let vector = try Vec<Element>.FromIterator<Items>.fromIter(iterable, witness0)
+            let vector = try Vec<Element>.FromIterator<Items>.fromIter(iterable, witness0, at: location)
             return Box(vector.elements[...])
         }
     }
@@ -62,9 +62,9 @@ extension Box {
         public typealias A = Gathering.A
 
         public static func fromIter<I, Witness0: IntoIteratorWitness>(
-            _ iterable: I, _ witness0: Witness0.Type
+            _ iterable: I, _ witness0: Witness0.Type, at location: Location
         ) throws(Panic) -> Value where Witness0.Value == I, Witness0.Item == A {
-            Box(try Gathering.fromIter(iterable, witness0).str)
+            Box(try Gathering.fromIter(iterable, witness0, at: location).str)
         }
     }
 }
@@ -78,9 +78,9 @@ extension Cow {
         public typealias A = Gathering.A
 
         public static func fromIter<I, Witness0: IntoIteratorWitness>(
-            _ iterable: I, _ witness0: Witness0.Type
+            _ iterable: I, _ witness0: Witness0.Type, at location: Location
         ) throws(Panic) -> Value where Witness0.Value == I, Witness0.Item == A {
-            .Owned(try Gathering.fromIter(iterable, witness0))
+            .Owned(try Gathering.fromIter(iterable, witness0, at: location))
         }
     }
 }
@@ -93,9 +93,9 @@ extension Rc {
         public typealias A = Element
 
         public static func fromIter<I, Witness0: IntoIteratorWitness>(
-            _ iterable: I, _ witness0: Witness0.Type
+            _ iterable: I, _ witness0: Witness0.Type, at location: Location
         ) throws(Panic) -> Value where Witness0.Value == I, Witness0.Item == Element {
-            let vector = try Vec<Element>.FromIterator<Items>.fromIter(iterable, witness0)
+            let vector = try Vec<Element>.FromIterator<Items>.fromIter(iterable, witness0, at: location)
             return Rc(vector.elements[...])
         }
     }
@@ -110,9 +110,9 @@ extension Cow {
         public typealias A = Element
 
         public static func fromIter<I, Witness0: IntoIteratorWitness>(
-            _ iterable: I, _ witness0: Witness0.Type
+            _ iterable: I, _ witness0: Witness0.Type, at location: Location
         ) throws(Panic) -> Value where Witness0.Value == I, Witness0.Item == Element {
-            .Owned(try Vec<Element>.FromIterator<Items>.fromIter(iterable, witness0))
+            .Owned(try Vec<Element>.FromIterator<Items>.fromIter(iterable, witness0, at: location))
         }
     }
 }
@@ -125,12 +125,12 @@ public struct FromDefaultExtend<
     public typealias A = Extending.A
 
     public static func fromIter<I, Witness0: IntoIteratorWitness>(
-        _ iterable: I, _ witness0: Witness0.Type
+        _ iterable: I, _ witness0: Witness0.Type, at location: Location
     ) throws(Panic) -> Value where Witness0.Value == I, Witness0.Item == A {
         var value = try Making.default()
         let place = MutRef(get: { value }, set: { (written: Value) in value = written })
         do {
-            try Extending.extend(place, iterable, witness0)
+            try Extending.extend(place, iterable, witness0, at: location)
         } catch let panic {
             Panics.unwinding(panic) { () throws(Panic) in try Glue.drop(value) }
             throw panic
@@ -166,7 +166,7 @@ extension Vec {
         public typealias Value = Vec<T>
         public typealias A = T
 
-        public static func fromIter<I, Witness0: IntoIteratorWitness>(_ iterable: I, _ witness0: Witness0.Type)
+        public static func fromIter<I, Witness0: IntoIteratorWitness>(_ iterable: I, _ witness0: Witness0.Type, at location: Location)
             throws(Panic) -> Vec<T> where Witness0.Value == I, Witness0.Item == T
         {
             try madeIterator(iterable, witness0).collectVec(VecGrowth(Items.self))
@@ -178,7 +178,7 @@ extension Vec {
         public typealias Value = Vec<T>?
         public typealias A = T?
 
-        public static func fromIter<I, Witness0: IntoIteratorWitness>(_ iterable: I, _ witness0: Witness0.Type)
+        public static func fromIter<I, Witness0: IntoIteratorWitness>(_ iterable: I, _ witness0: Witness0.Type, at location: Location)
             throws(Panic) -> Vec<T>? where Witness0.Value == I, Witness0.Item == T?
         {
             try madeIterator(iterable, witness0).collectOptionVec(VecGrowth(Items.self))
@@ -190,7 +190,7 @@ extension Vec {
         public typealias Value = RustResult<Vec<T>, E>
         public typealias A = RustResult<T, E>
 
-        public static func fromIter<I, Witness0: IntoIteratorWitness>(_ iterable: I, _ witness0: Witness0.Type)
+        public static func fromIter<I, Witness0: IntoIteratorWitness>(_ iterable: I, _ witness0: Witness0.Type, at location: Location)
             throws(Panic) -> RustResult<Vec<T>, E> where Witness0.Value == I, Witness0.Item == RustResult<T, E>
         {
             try madeIterator(iterable, witness0).collectResultVec(VecGrowth(Items.self))
@@ -204,7 +204,7 @@ extension RustString {
         public typealias Value = RustString
         public typealias A = Unicode.Scalar
 
-        public static func fromIter<I, Witness0: IntoIteratorWitness>(_ iterable: I, _ witness0: Witness0.Type)
+        public static func fromIter<I, Witness0: IntoIteratorWitness>(_ iterable: I, _ witness0: Witness0.Type, at location: Location)
             throws(Panic) -> RustString where Witness0.Value == I, Witness0.Item == Unicode.Scalar
         {
             try madeIterator(iterable, witness0).collectString()
@@ -216,7 +216,7 @@ extension RustString {
         public typealias Value = RustString
         public typealias A = Str
 
-        public static func fromIter<I, Witness0: IntoIteratorWitness>(_ iterable: I, _ witness0: Witness0.Type)
+        public static func fromIter<I, Witness0: IntoIteratorWitness>(_ iterable: I, _ witness0: Witness0.Type, at location: Location)
             throws(Panic) -> RustString where Witness0.Value == I, Witness0.Item == Str
         {
             try madeIterator(iterable, witness0).collectString()
@@ -228,7 +228,7 @@ extension RustString {
         public typealias Value = RustString
         public typealias A = RustString
 
-        public static func fromIter<I, Witness0: IntoIteratorWitness>(_ iterable: I, _ witness0: Witness0.Type)
+        public static func fromIter<I, Witness0: IntoIteratorWitness>(_ iterable: I, _ witness0: Witness0.Type, at location: Location)
             throws(Panic) -> RustString where Witness0.Value == I, Witness0.Item == RustString
         {
             try madeIterator(iterable, witness0).collectString()
@@ -240,7 +240,7 @@ extension RustString {
         public typealias Value = RustString
         public typealias A = Cow<Str, RustString>
 
-        public static func fromIter<I, Witness0: IntoIteratorWitness>(_ iterable: I, _ witness0: Witness0.Type)
+        public static func fromIter<I, Witness0: IntoIteratorWitness>(_ iterable: I, _ witness0: Witness0.Type, at location: Location)
             throws(Panic) -> RustString where Witness0.Value == I, Witness0.Item == Cow<Str, RustString>
         {
             try madeIterator(iterable, witness0).collectString()
@@ -253,7 +253,7 @@ extension RustString {
         public typealias A = Box<Str>
 
         public static func fromIter<I, Witness0: IntoIteratorWitness>(
-            _ iterable: I, _ witness0: Witness0.Type
+            _ iterable: I, _ witness0: Witness0.Type, at location: Location
         ) throws(Panic) -> RustString where Witness0.Value == I, Witness0.Item == Box<Str> {
             let result = RustString()
             try result.extendBoxes(try madeIterator(iterable, witness0))
@@ -269,7 +269,7 @@ where Adding.Value: FixedWidthInteger, Adding.Rhs == Adding.Value, Adding.Output
     public typealias Value = Adding.Value
     public typealias A = Adding.Value
 
-    public static func sum<I, Witness0: IteratorWitness>(_ iterator: I, _ witness0: Witness0.Type)
+    public static func sum<I, Witness0: IteratorWitness>(_ iterator: I, _ witness0: Witness0.Type, at location: Location)
         throws(Panic) -> Adding.Value where Witness0.Value == I, Witness0.Item == Adding.Value
     {
         try foldStepped(iterator, witness0, 0) { (total: Adding.Value, item: Adding.Value) throws(Panic) in
@@ -284,7 +284,7 @@ where Adding.Value: BinaryFloatingPoint, Adding.Rhs == Adding.Value, Adding.Outp
     public typealias Value = Adding.Value
     public typealias A = Adding.Value
 
-    public static func sum<I, Witness0: IteratorWitness>(_ iterator: I, _ witness0: Witness0.Type)
+    public static func sum<I, Witness0: IteratorWitness>(_ iterator: I, _ witness0: Witness0.Type, at location: Location)
         throws(Panic) -> Adding.Value where Witness0.Value == I, Witness0.Item == Adding.Value
     {
         try foldStepped(iterator, witness0, -Adding.Value.zero) { (total: Adding.Value, item: Adding.Value) throws(Panic) in
@@ -301,7 +301,7 @@ where Multiplying.Value: Numeric, Multiplying.Rhs == Multiplying.Value, Multiply
     public typealias Value = Multiplying.Value
     public typealias A = Multiplying.Value
 
-    public static func product<I, Witness0: IteratorWitness>(_ iterator: I, _ witness0: Witness0.Type)
+    public static func product<I, Witness0: IteratorWitness>(_ iterator: I, _ witness0: Witness0.Type, at location: Location)
         throws(Panic) -> Multiplying.Value where Witness0.Value == I, Witness0.Item == Multiplying.Value
     {
         try foldStepped(iterator, witness0, 1) { (total: Multiplying.Value, item: Multiplying.Value) throws(Panic) in
@@ -319,12 +319,12 @@ extension Option {
         public typealias Value = T?
         public typealias A = Inner.A?
 
-        public static func sum<I, Witness0: IteratorWitness>(_ iterator: I, _ witness0: Witness0.Type)
+        public static func sum<I, Witness0: IteratorWitness>(_ iterator: I, _ witness0: Witness0.Type, at location: Location)
             throws(Panic) -> T? where Witness0.Value == I, Witness0.Item == Inner.A?
         {
             let source = SteppedOwning<Witness0>(iterator, Witness0._dropValue)
             let shunt = Shunt(source, optionBranch, someOf)
-            let total = try Inner.sum(shunt, Iterating<Inner.A>.self)
+            let total = try Inner.sum(shunt, Iterating<Inner.A>.self, at: StdLocations.current.iterators.sumSum)
             return shunt.residual == nil ? total : nil
         }
     }
@@ -333,12 +333,12 @@ extension Option {
         public typealias Value = T?
         public typealias A = Inner.A?
 
-        public static func product<I, Witness0: IteratorWitness>(_ iterator: I, _ witness0: Witness0.Type)
+        public static func product<I, Witness0: IteratorWitness>(_ iterator: I, _ witness0: Witness0.Type, at location: Location)
             throws(Panic) -> T? where Witness0.Value == I, Witness0.Item == Inner.A?
         {
             let source = SteppedOwning<Witness0>(iterator, Witness0._dropValue)
             let shunt = Shunt(source, optionBranch, someOf)
-            let total = try Inner.product(shunt, Iterating<Inner.A>.self)
+            let total = try Inner.product(shunt, Iterating<Inner.A>.self, at: StdLocations.current.iterators.productProduct)
             return shunt.residual == nil ? total : nil
         }
     }
@@ -349,12 +349,12 @@ extension RustResult {
         public typealias Value = RustResult<T, E>
         public typealias A = RustResult<Inner.A, E>
 
-        public static func sum<I, Witness0: IteratorWitness>(_ iterator: I, _ witness0: Witness0.Type)
+        public static func sum<I, Witness0: IteratorWitness>(_ iterator: I, _ witness0: Witness0.Type, at location: Location)
             throws(Panic) -> Value where Witness0.Value == I, Witness0.Item == A
         {
             let source = SteppedOwning<Witness0>(iterator, Witness0._dropValue)
             let shunt = Shunt(source, resultBranch, okOf)
-            let total = try Inner.sum(shunt, Iterating<Inner.A>.self)
+            let total = try Inner.sum(shunt, Iterating<Inner.A>.self, at: StdLocations.current.iterators.sumSum)
             if let failure = shunt.residual { return .err(failure) }
             return .ok(total)
         }
@@ -364,12 +364,12 @@ extension RustResult {
         public typealias Value = RustResult<T, E>
         public typealias A = RustResult<Inner.A, E>
 
-        public static func product<I, Witness0: IteratorWitness>(_ iterator: I, _ witness0: Witness0.Type)
+        public static func product<I, Witness0: IteratorWitness>(_ iterator: I, _ witness0: Witness0.Type, at location: Location)
             throws(Panic) -> Value where Witness0.Value == I, Witness0.Item == A
         {
             let source = SteppedOwning<Witness0>(iterator, Witness0._dropValue)
             let shunt = Shunt(source, resultBranch, okOf)
-            let total = try Inner.product(shunt, Iterating<Inner.A>.self)
+            let total = try Inner.product(shunt, Iterating<Inner.A>.self, at: StdLocations.current.iterators.productProduct)
             if let failure = shunt.residual { return .err(failure) }
             return .ok(total)
         }

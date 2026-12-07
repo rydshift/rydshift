@@ -1,6 +1,9 @@
 //! What only island code names needs no export of its own: it is compiled into the island
 //! with everything else, whatever it takes and gives. Here that is a function of raw
-//! pointers, a generic one, a method that gives one back, a constant and a static.
+//! pointers, a generic one, a method that gives one back, a constant and a static, and the
+//! aliases and the static a function declares in its body to keep a routine as a raw pointer.
+
+use std::sync::atomic::{AtomicPtr, Ordering};
 
 /// How many bytes a word is, asked of a layout.
 const WORD: usize = std::mem::size_of::<u64>();
@@ -74,6 +77,28 @@ fn table_sum(scale: u32) -> u32 {
     total(TABLE.as_ptr(), TABLE.len()) * scale + WORD as u32
 }
 
+/// Finds a byte through a routine chosen once and kept as a raw pointer, as a crate that picks
+/// its fastest routine does: the aliases and the static it declares in its body name raw
+/// pointers, and are the island's with it.
+fn position(needle: u8, haystack: &[u8]) -> Option<usize> {
+    type Erased = *mut ();
+    type Found = fn(u8, &[u8]) -> Option<usize>;
+    static CHOSEN: AtomicPtr<()> = AtomicPtr::new(std::ptr::null_mut());
+
+    fn scan(needle: u8, haystack: &[u8]) -> Option<usize> {
+        haystack.iter().position(|byte| *byte == needle)
+    }
+
+    let mut chosen = CHOSEN.load(Ordering::Relaxed);
+    if chosen.is_null() {
+        chosen = scan as Found as Erased;
+        CHOSEN.store(chosen, Ordering::Relaxed);
+    }
+    // SAFETY: the static only ever holds `scan`, a `Found`.
+    let found = unsafe { std::mem::transmute::<Erased, Found>(chosen) };
+    found(needle, haystack)
+}
+
 pub fn main() {
     let bytes = Bytes(vec![1, 2, 3, 250]);
     println!("sum: {} of {}", sum(&bytes), bytes.len());
@@ -88,4 +113,10 @@ pub fn main() {
         first_half(&[9])
     );
     println!("table sum: {}", table_sum(2));
+    println!(
+        "position: {:?} {:?} {:?}",
+        position(b'c', b"abcd"),
+        position(b'z', b"abcd"),
+        position(b'a', b"abcd")
+    );
 }

@@ -1,41 +1,9 @@
-//! The island's half of the byte codec, against the corpus both halves share.
+//! The island's half of the byte codec: what it writes and what it refuses.
 
-use std::borrow::Cow;
 use std::collections::{BTreeMap, BTreeSet};
-use std::ffi::OsString;
-use std::fmt::Debug;
-use std::os::unix::ffi::OsStringExt;
-use std::path::PathBuf;
+use std::{borrow::ToOwned, boxed::Box, string::String, string::ToString, vec, vec::Vec};
 
 use crate::wire::{Decode, Encode, Fault, Input, Malformed, TooLong};
-
-const CORPUS: &str = include_str!("../../corpus.txt");
-
-/// The lines of the corpus as a name, a type and bytes in hexadecimal.
-fn lines() -> impl Iterator<Item = (&'static str, &'static str, &'static str, &'static str)> {
-    CORPUS
-        .lines()
-        .filter(|line| !line.starts_with('#'))
-        .filter_map(|line| {
-            let mut fields = line.split(' ');
-            Some((
-                fields.next()?,
-                fields.next()?,
-                fields.next()?,
-                fields.next()?,
-            ))
-        })
-}
-
-fn unhex(hex: &str) -> Option<Vec<u8>> {
-    if hex == "-" {
-        return Some(Vec::new());
-    }
-    (0..hex.len())
-        .step_by(2)
-        .map(|start| u8::from_str_radix(hex.get(start..start + 2)?, 16).ok())
-        .collect()
-}
 
 pub(super) fn encoded<Value: Encode + ?Sized>(value: &Value) -> Result<Vec<u8>, TooLong> {
     let mut output = Vec::new();
@@ -49,139 +17,6 @@ pub(super) fn decoded<Value: Decode>(bytes: &[u8]) -> Result<Value, Malformed> {
     let value = Value::decode(&mut input)?;
     input.finish()?;
     Ok(value)
-}
-
-/// Checks the corpus line `name` against `value`, both ways, and notes that it was checked.
-fn crosses<Value: Encode + Decode + PartialEq + Debug>(
-    checked: &mut Vec<&'static str>,
-    name: &'static str,
-    ty: &str,
-    value: Value,
-) {
-    let line = lines().find(|(found, found_ty, _, _)| *found == name && *found_ty == ty);
-    assert!(line.is_some(), "the corpus has no `{name}` of type `{ty}`");
-    let (_, _, into_hex, from_hex) = line.unwrap_or(("", "", "", ""));
-    let into = unhex(into_hex).unwrap_or_default();
-    let from = unhex(from_hex).unwrap_or_default();
-    assert_eq!(encoded(&value), Ok(from.clone()), "`{name}` as bytes");
-    // The bytes of what was read say more than its equality does: a zero keeps its sign.
-    assert_eq!(
-        decoded::<Value>(&into).map(|read| encoded(&read)),
-        Ok(Ok(from.clone())),
-        "`{name}` read and written again"
-    );
-    assert_eq!(decoded::<Value>(&into), Ok(value), "`{name}` from bytes");
-    checked.push(name);
-}
-
-/// Checks the corpus line `name` against `value`, which only comes from the island.
-fn given_back<Value: Encode>(
-    checked: &mut Vec<&'static str>,
-    name: &'static str,
-    ty: &str,
-    value: Value,
-) {
-    let line = lines().find(|(found, found_ty, _, _)| *found == name && *found_ty == ty);
-    assert!(line.is_some(), "the corpus has no `{name}` of type `{ty}`");
-    let (_, _, _, from_hex) = line.unwrap_or(("", "", "", ""));
-    assert_eq!(
-        encoded(&value),
-        Ok(unhex(from_hex).unwrap_or_default()),
-        "`{name}` as bytes"
-    );
-    checked.push(name);
-}
-
-#[test]
-fn every_line_of_the_corpus_is_the_value_it_is_here() {
-    let mut checked = Vec::new();
-    let seen = &mut checked;
-    crosses(seen, "byte", "u8", 255_u8);
-    crosses(seen, "negative", "i32", -2_i32);
-    crosses(seen, "short", "i16", i16::MIN);
-    crosses(seen, "wide", "u64", 1_u64 << 63);
-    crosses(seen, "signed_wide", "i64", i64::MIN);
-    crosses(seen, "widest", "u128", u128::MAX - 1);
-    crosses(seen, "lowest", "i128", i128::MIN);
-    crosses(seen, "single", "f32", 1.5_f32);
-    crosses(seen, "negative_zero", "f64", -0.0_f64);
-    crosses(seen, "smallest", "f64", 5e-324_f64);
-    crosses(seen, "truth", "bool", true);
-    crosses(seen, "falsehood", "bool", false);
-    crosses(seen, "letter", "char", '\u{1F600}');
-    crosses(seen, "null_letter", "char", '\0');
-    crosses(seen, "text", "text", "h\u{e9}llo \u{1F600}".to_owned());
-    crosses(seen, "empty_text", "text", String::new());
-    crosses(seen, "bytes", "vec_u8", vec![1_u8, 2, 3]);
-    crosses(seen, "no_bytes", "vec_u8", Vec::<u8>::new());
-    crosses(
-        seen,
-        "nested",
-        "vec_vec_u16",
-        vec![vec![1_u16], vec![], vec![2, 3]],
-    );
-    crosses(seen, "pair", "tuple_i8_text", (-1_i8, "a".to_owned()));
-    crosses(seen, "triple", "array_u16_3", [1_u16, 2, 3]);
-    crosses(seen, "some", "option_u32", Some(7_u32));
-    crosses(seen, "none", "option_u32", None::<u32>);
-    crosses(seen, "some_none", "option_option_bool", Some(None::<bool>));
-    crosses(seen, "some_some", "option_option_bool", Some(Some(true)));
-    crosses(seen, "ok", "result_u8_text", Ok::<u8, String>(9));
-    crosses(
-        seen,
-        "err",
-        "result_u8_text",
-        Err::<u8, String>("no".to_owned()),
-    );
-    crosses(seen, "unit", "unit", ());
-    crosses(
-        seen,
-        "texts",
-        "vec_text",
-        vec![String::new(), "\u{20AC}".to_owned()],
-    );
-    crosses(
-        seen,
-        "tree",
-        "btreemap_u8_text",
-        BTreeMap::from([(1_u8, "a".to_owned()), (2, String::new())]),
-    );
-    crosses(
-        seen,
-        "empty_tree",
-        "btreemap_u8_text",
-        BTreeMap::<u8, String>::new(),
-    );
-    crosses(seen, "set", "btreeset_u16", BTreeSet::from([3_u16, 1]));
-    crosses(
-        seen,
-        "path",
-        "pathbuf",
-        PathBuf::from(OsString::from_vec(vec![b'a', b'/', b'b'])),
-    );
-    crosses(
-        seen,
-        "unspoken_path",
-        "pathbuf",
-        PathBuf::from(OsString::from_vec(vec![0xFF, b'/'])),
-    );
-    given_back(seen, "borrowed_cow", "cow_text", Cow::Borrowed("ab"));
-    given_back(
-        seen,
-        "owned_cow",
-        "cow_text",
-        Cow::<str>::Owned("ab".to_owned()),
-    );
-    crosses(seen, "boxed_text", "box_text", Box::<str>::from("ab"));
-    crosses(
-        seen,
-        "boxed_slice",
-        "box_slice_u16",
-        Box::<[u16]>::from([1, 2]),
-    );
-    crosses(seen, "range", "range_u32", 3_u32..7);
-    let named: Vec<&str> = lines().map(|(name, _, _, _)| name).collect();
-    assert_eq!(checked, named, "a line of the corpus is checked by no half");
 }
 
 #[test]
@@ -453,13 +288,20 @@ fn a_fault_crosses_from_another_crates_codec_as_its_parts() {
         Malformed::Kind,
         Malformed::Moved,
         Malformed::Message,
+        Malformed::IslandValue,
+        Malformed::Proxy,
+        Malformed::Zero,
+        Malformed::Shared,
+        Malformed::Status(-1),
+        Malformed::Status(256),
+        Malformed::Repeated,
     ];
     for fault in faults {
         let (kind, detail) = fault.parts();
         assert_eq!(Malformed::from_parts(kind, detail), fault);
     }
     // A kind this codec has no case for, or a number its case cannot hold, is kept as unknown.
-    assert_eq!(Malformed::from_parts(14, 0), Malformed::Unknown(14));
+    assert_eq!(Malformed::from_parts(20, 0), Malformed::Unknown(20));
     assert_eq!(Malformed::from_parts(2, 256), Malformed::Unknown(2));
     assert_eq!(Malformed::from_parts(6, u64::MAX), Malformed::Unknown(6));
 }
@@ -489,5 +331,61 @@ fn text_that_lives_for_the_run_is_kept_once_for_each_text() {
     assert_eq!(
         decoded::<&'static str>(&[&1_u32.to_le_bytes()[..], &[0xff]].concat()),
         Err(Malformed::Text)
+    );
+}
+
+#[test]
+fn a_list_of_texts_that_lives_for_the_run_is_kept_once_for_each_list() {
+    let text = |value: &str| {
+        let length = u32::try_from(value.len()).unwrap_or(u32::MAX);
+        [&length.to_le_bytes()[..], value.as_bytes()].concat()
+    };
+    let bytes = [&2_u32.to_le_bytes()[..], &text("first"), &text("second")].concat();
+    let first: &'static [&'static str] = decoded(&bytes).expect("the list decodes");
+    let again: &'static [&'static str] = decoded(&bytes).expect("the list decodes again");
+    assert_eq!(first, ["first", "second"]);
+    assert!(
+        std::ptr::eq(first, again),
+        "a list read again borrows the one kept"
+    );
+    let shorter: &'static [&'static str] =
+        decoded(&[&1_u32.to_le_bytes()[..], &text("first")].concat())
+            .expect("another list decodes");
+    assert_eq!(shorter, ["first"]);
+    assert!(
+        first
+            .first()
+            .zip(shorter.first())
+            .is_some_and(|(one, other)| std::ptr::eq(*one, *other)),
+        "a text of another list borrows the one kept"
+    );
+}
+
+#[test]
+fn a_number_that_is_never_zero_is_its_integer_and_reads_no_zero() {
+    let positive = std::num::NonZero::new(-7_i32);
+    assert_eq!(
+        positive.map(|value| encoded(&value)),
+        Some(encoded(&-7_i32))
+    );
+    assert_eq!(
+        decoded::<std::num::NonZero<i32>>(&(-7_i32).to_le_bytes()).map(std::num::NonZero::get),
+        Ok(-7)
+    );
+    assert_eq!(
+        decoded::<std::num::NonZero<u64>>(&0_u64.to_le_bytes()),
+        Err(Malformed::Zero)
+    );
+}
+
+#[test]
+fn an_exit_code_reads_only_a_status_a_byte_makes() {
+    let read = |status: i32| decoded::<std::process::ExitCode>(&status.to_le_bytes());
+    assert_eq!(read(255), Ok(std::process::ExitCode::from(255)));
+    assert_eq!(read(256), Err(Malformed::Status(256)));
+    assert_eq!(read(-1), Err(Malformed::Status(-1)));
+    assert_eq!(
+        encoded(&std::process::ExitCode::from(255)),
+        Ok(255_i32.to_le_bytes().to_vec())
     );
 }

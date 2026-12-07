@@ -19,6 +19,27 @@ export const handle: Wire<Handle> = {
 };
 
 /**
+ * A value that stays in an island whose size only a pointer to it knows, held by its address and
+ * that pointer's metadata, each as wide as the island's pointers: the length of the slice or text
+ * the value ends in, or the vtable of the trait object it ends in.
+ */
+export class WideHandle {
+	constructor(
+		public address: bigint,
+		public extent: bigint,
+	) {}
+}
+
+/** A value that stays in the island whose size only a pointer knows, which crosses as its address and metadata. */
+export const wideHandle: Wire<WideHandle> = {
+	encode(writer, value) {
+		writeU64(writer, value.address);
+		writeU64(writer, value.extent);
+	},
+	decode: (reader) => new WideHandle(readU64(reader), readU64(reader)),
+};
+
+/**
  * A slice of values that stay in an island, lent where its elements are and how many there are,
  * each as wide as the island's pointers. The program holds it as it holds a reference; nothing
  * of it is the program's to drop.
@@ -88,6 +109,7 @@ export function copyHandle(island: Island, copy: string, release: string, value:
  * Drops the value `held` holds, through the export `name` of the island: the program has let
  * go of it. A destructor that panics in the island panics here.
  */
-export function release(island: Island, name: string, held: Handle): undefined {
-	call(island, name, held.address);
+export function release(island: Island, name: string, held: Handle | WideHandle): undefined {
+	if (held instanceof WideHandle) call(island, name, held.address, held.extent);
+	else call(island, name, held.address);
 }

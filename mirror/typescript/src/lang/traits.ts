@@ -13,6 +13,11 @@ export interface PartialEq<T, U = T> {
   isEq?: boolean | undefined;
   eq(left: T, right: U, at?: Location): boolean;
   ne?(left: T, right: U, at?: Location): boolean;
+  /**
+   * `Eq::assert_receiver_is_total_eq`, where the type's impl of `Eq` writes its own. A method, as
+   * `eq` is, so that a tuple's record takes those of its fields at `unknown`.
+   */
+  assertReceiverIsTotalEq?(value: T): undefined;
 }
 /** A type that overrides `lt`, `le`, `gt` or `ge` hands its own; the rest follow `partial_cmp`. */
 export interface PartialOrd<T, U = T> {

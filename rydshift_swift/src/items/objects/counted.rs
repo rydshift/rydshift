@@ -148,7 +148,7 @@ impl Lowering<'_, '_> {
             concrete,
             pointer: Pointer::Mutable,
             held,
-            layout: Some(implementation.layout),
+            layout: implementation.layout,
             glue,
         };
         let made_object = self.made_object(

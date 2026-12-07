@@ -3,7 +3,7 @@
 //! symbol. It declares only: the symbols are the program's island's, which the program links,
 //! with the libraries of the system the module map links wherever the module is imported.
 
-use rydshift_ir::adt::{Opaque, Representation};
+use rydshift_ir::adt::{Opaque, Pointer, Representation};
 use rydshift_ir::backend::OutputFile;
 use rydshift_ir::island::home::{Convention, DirectParam, Island, IslandHome, Scalar};
 use rydshift_ir::island::manifest::{Unit, crate_key, export_name};
@@ -20,7 +20,7 @@ const HEADER: &str = "island.h";
 /// The support entries of each crate key, each with the C type it gives and its parameters, as
 /// the island's support exports them (`rydshift_ir`'s `shim.rs`). What the support gives may be
 /// null, which the runtime reads as a failure.
-const ENTRIES: [(&str, &str, &str); 17] = [
+const ENTRIES: [(&str, &str, &str); 23] = [
     ("outcome", "uint32_t", "void"),
     ("message", "const uint8_t *_Nullable", "void"),
     ("message_length", "uintptr_t", "void"),
@@ -28,6 +28,7 @@ const ENTRIES: [(&str, &str, &str); 17] = [
     ("location_file_length", "uintptr_t", "void"),
     ("location_line", "uint32_t", "void"),
     ("location_column", "uint32_t", "void"),
+    ("program_panic", "uint64_t", "void"),
     ("input", "uint8_t *_Nullable", "uintptr_t length"),
     ("output", "const uint8_t *_Nullable", "void"),
     ("output_length", "uintptr_t", "void"),
@@ -36,10 +37,17 @@ const ENTRIES: [(&str, &str, &str); 17] = [
     ("name_thread", "void", "void"),
     // Unused here: a native island's main thread is the process's, whose values drop at exit.
     ("end_main_thread", "void", "void"),
-    // An error trait object the island keeps: formatted and its source found by bytes, and let go.
+    // An error trait object the island keeps: formatted, its source, description and cause found
+    // by bytes, and let go.
     ("error_format", "void", "void"),
     ("error_source", "void", "void"),
+    ("error_description", "void", "void"),
+    ("error_cause", "void", "void"),
     ("error_release", "void", "uintptr_t address"),
+    // The counts of an allocation the island shares with the program, by bytes.
+    ("shared_hold", "void", "void"),
+    ("shared_counts", "void", "void"),
+    ("shared_upgrade", "void", "void"),
 ];
 
 /// The C name of `export`: an export's name has colons, so it is no C identifier.
@@ -98,9 +106,19 @@ pub(crate) fn header_files(krate: &Crate) -> Result<Vec<OutputFile>, String> {
                 }
             }
             Item::Adt(adt) => {
-                if let Representation::Opaque(Opaque { drop, copy }) = &adt.representation {
+                if let Representation::Opaque(Opaque {
+                    drop,
+                    copy,
+                    pointer,
+                }) = &adt.representation
+                {
+                    // The drop of a value only a pointer knows the size of takes its metadata.
+                    let params = match pointer {
+                        Pointer::Thin => "uintptr_t address",
+                        Pointer::Wide => "uintptr_t address, uintptr_t extent",
+                    };
                     if let Some(export) = drop {
-                        declarations.push(declaration("void", export, "uintptr_t address"));
+                        declarations.push(declaration("void", export, params));
                     }
                     if let Some(export) = copy {
                         declarations.push(declaration("uintptr_t", export, "uintptr_t address"));
@@ -296,6 +314,7 @@ mod tests {
         let island = Island {
             export: "rydshift:lib:c:island:3".to_owned(),
             convention: Convention::Direct,
+            proxied: None,
             params: vec![IslandParam {
                 name: "count".to_owned(),
                 ty: Type::Int(IntType::I32),
@@ -331,6 +350,7 @@ mod tests {
         let island = Island {
             export: "rydshift:lib:c:island:4".to_owned(),
             convention: Convention::Direct,
+            proxied: None,
             params: vec![
                 param(
                     "bytes",
@@ -369,6 +389,7 @@ mod tests {
         let island = Island {
             export: "rydshift:bin:tool:island:0".to_owned(),
             convention: Convention::Bytes,
+            proxied: None,
             params: vec![IslandParam {
                 name: "text".to_owned(),
                 ty: Type::Str,
@@ -397,6 +418,7 @@ mod tests {
         let island = Island {
             export: "rydshift:lib:c:island:1".to_owned(),
             convention: Convention::Direct,
+            proxied: None,
             params: Vec::new(),
         };
         assert!(island_declaration(&island, &Type::Int(IntType::U128)).is_err());

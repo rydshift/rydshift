@@ -4,7 +4,7 @@
 use oxc_ast::ast::{BinaryOperator, Expression as JsExpression};
 use rydshift_ir::call::{Proof, ProofSource};
 use rydshift_ir::expression::Expression;
-use rydshift_ir::std_item::any::AnyFunction;
+use rydshift_ir::std_item::any::{AnyFunction, Downcast, Identified};
 use rydshift_ir::symbol::SpanId;
 
 use super::super::TsCodegen;
@@ -75,7 +75,9 @@ impl<'a> TsCodegen<'_, 'a> {
             .unwrap_or_else(|| self.js.undefined())
     }
 
-    /// A function that reads or compares a type's identity.
+    /// A function that reads or compares a type's identity: `TypeId::of`, or a downcast, which
+    /// compares the identity of the value of a `dyn Any`, its vtable's, or of a `dyn Error`, kept
+    /// with its layout, with the identity of the type it names.
     pub(crate) fn any_call(
         &self,
         function: AnyFunction,
@@ -91,9 +93,9 @@ impl<'a> TsCodegen<'_, 'a> {
         else {
             return js.undefined();
         };
-        if function == AnyFunction::TypeOf {
+        let Some((downcast, identified)) = function.downcast() else {
             return identity;
-        }
+        };
         let (Some(object), Some(argument)) = (values.into_iter().next(), arguments.first()) else {
             return self.rejected(span, "rydshift: a downcast without its trait object");
         };
@@ -102,34 +104,41 @@ impl<'a> TsCodegen<'_, 'a> {
         self.push(js.let_decl(&identity_name, None, Some(identity), true));
         let identity = || js.ident(&identity_name);
         let data = || js.member(js.ident(&pair), DynField::Data.as_str());
+        let (test, lend) = match identified {
+            Identified::Any => (AnyMember::Holds, AnyMember::DowncastMut),
+            Identified::Error => (AnyMember::HoldsError, AnyMember::DowncastErrorMut),
+        };
+        let beside = match identified {
+            Identified::Any => DynField::Vtable,
+            Identified::Error => DynField::Layout,
+        };
+        let named = impls.first().map(|proof| &proof.trait_ref.self_ty);
         let holds = js.call_typed(
-            self.runtime_member(RuntimeValue::Dyn, AnyMember::Holds.as_str()),
-            impls
-                .first()
-                .map(|proof| self.compile_type(&proof.trait_ref.self_ty))
+            self.runtime_member(RuntimeValue::Dyn, test.as_str()),
+            named
+                .map(|named| self.compile_type(named))
                 .into_iter()
                 .collect(),
             [
                 data(),
-                js.member(js.ident(&pair), DynField::Vtable.as_str()),
+                js.member(js.ident(&pair), beside.as_str()),
                 identity(),
             ],
         );
         let some = |value: JsExpression<'a>| js.call(self.runtime(RuntimeValue::Some), [value]);
-        match function {
-            AnyFunction::TypeOf => self.rejected(span, "rydshift: an identity read as a downcast"),
-            AnyFunction::Is => holds,
-            AnyFunction::DowncastRef => js.conditional(holds, some(data()), js.null()),
+        match downcast {
+            Downcast::Is => holds,
+            Downcast::Ref => js.conditional(holds, some(data()), js.null()),
             // A mutable borrow of a value-like type is a reference object, onto the pair's data.
-            AnyFunction::DowncastMut => match impls.first().map(|proof| &proof.trait_ref.self_ty) {
+            Downcast::Mut => match named {
                 Some(named) if self.reference_is_boxed(named) => js.call_typed(
-                    self.runtime_member(RuntimeValue::Dyn, AnyMember::DowncastMut.as_str()),
+                    self.runtime_member(RuntimeValue::Dyn, lend.as_str()),
                     vec![self.compile_type(named)],
                     [js.ident(&pair), identity()],
                 ),
                 Some(_) | None => js.conditional(holds, some(data()), js.null()),
             },
-            AnyFunction::BoxDowncast => js.conditional(
+            Downcast::Boxed => js.conditional(
                 holds,
                 js.call(self.runtime(RuntimeValue::Ok), [data()]),
                 js.call(self.runtime(RuntimeValue::Err), [js.ident(&pair)]),

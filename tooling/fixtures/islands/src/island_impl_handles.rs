@@ -6,7 +6,8 @@
 //! builds such a type's fields then runs in the island too, and each function is an island
 //! function that takes or gives the value by its handle. A method of an impl a macro writes,
 //! whose header no source names, is an island function that names the impl by the types rustc
-//! gives it.
+//! gives it. A derived `Eq` of a type the island keeps writes a method nothing calls and only
+//! the derive can name, which is no island function.
 
 use std::cell::RefCell;
 use std::ops::AddAssign;
@@ -136,6 +137,32 @@ macro_rules! scaled_by {
 scaled_by!(Doubled, 2);
 scaled_by!(Tripled, 3);
 
+/// A place in a text, by a raw pointer, which keeps its values in the island, with its derived
+/// equality.
+#[derive(Clone, Copy, PartialEq, Eq)]
+pub struct Place {
+    at: *const u8,
+    line: u32,
+}
+
+static TEXT: &str = "one\ntwo";
+
+pub fn place(line: u32) -> Place {
+    Place {
+        at: TEXT.as_ptr(),
+        line,
+    }
+}
+
+pub fn line(place: Place) -> u32 {
+    place.line
+}
+
+/// Compares through `Eq`, as generic code does.
+fn same<T: Eq>(left: &T, right: &T) -> bool {
+    left == right
+}
+
 /// Scales through the trait, as generic code does.
 fn scaled_generically<T: Scaled>(value: &T) -> u32 {
     value.scaled(10)
@@ -174,5 +201,13 @@ pub fn main() {
         doubled.scaled(1),
         tripled.scaled(2),
         scaled_generically(&doubled)
+    );
+    let (first, again, second) = (place(1), place(1), place(2));
+    println!(
+        "{} {} {} {}",
+        first == again,
+        first != second,
+        same(&first, &second),
+        line(second)
     );
 }

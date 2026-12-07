@@ -216,7 +216,11 @@ impl<'tcx> Resolver<'tcx> {
     /// reference as the borrow of what it points to (a slice's elements as an array it is unsized
     /// from), and a struct or an enum of the crate with no destructor, a tuple or an array as the
     /// expression that builds it of its parts.
-    fn const_value(&self, value: ty::Value<'tcx>, span: Span) -> Option<Expression> {
+    pub(in crate::resolve) fn const_value(
+        &self,
+        value: ty::Value<'tcx>,
+        span: Span,
+    ) -> Option<Expression> {
         let made = |kind, ty| Expression {
             kind,
             ty: self.resolve_type(ty, span),

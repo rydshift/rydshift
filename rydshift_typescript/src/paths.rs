@@ -169,6 +169,23 @@ pub fn tabled_layouts_file(krate: &Crate) -> PathBuf {
     island_loader_file(krate).with_file_name(format!("{}.tabled-layouts.ts", krate.name))
 }
 
+/// The modules of the crate that declare a payload of an `io::Error` its island may give back
+/// as its value, each once, which register how to copy the error object of one.
+pub fn payload_modules(krate: &Crate) -> Vec<&Module> {
+    krate
+        .modules
+        .iter()
+        .filter(|module| {
+            krate.island_payloads.iter().any(|payload| {
+                krate
+                    .symbols
+                    .get(payload.symbol)
+                    .is_some_and(|symbol| symbol.module == module.id)
+            })
+        })
+        .collect()
+}
+
 /// The module that loads every module of a crate that registers something a worker's message
 /// can name, and the same module of each crate it links: beside the module that loads its
 /// island. A worker loads it, so whatever a message names is registered on its side too.
@@ -176,10 +193,14 @@ pub fn registrations_file(krate: &Crate) -> PathBuf {
     island_loader_file(krate).with_file_name(format!("{}.registrations.ts", krate.name))
 }
 
-/// The specifier the file `from` imports the registrations module of `linked`, a crate the
-/// crate being generated links, by.
-pub fn linked_registrations_specifier(from: &Path, linked: &Linked, imports: Imports) -> String {
-    let name = format!("{}.registrations", linked.name);
+/// The specifier the file `from` imports the module `name` of `linked`, a crate the crate being
+/// generated links, by: one beside its root module, as its registrations or its island's loader.
+pub fn linked_crate_specifier(
+    from: &Path,
+    linked: &Linked,
+    name: &str,
+    imports: Imports,
+) -> String {
     match (crate_root(&linked.origin), &linked.origin) {
         (Some(root), _) => styled(
             relative_specifier(from, &root.join(format!("{name}.ts"))),

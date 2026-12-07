@@ -29,6 +29,7 @@ mod paths;
 mod places;
 mod primitives;
 mod proc_macro;
+mod process;
 mod projection_drops;
 mod ranges;
 mod readers;
@@ -146,10 +147,11 @@ impl SwiftCodegen<'_> {
         // Text, paths and C strings are the runtime's vector of their bytes, whose witnesses are
         // its own, as the environment's errors' and the file system's types' are.
         let path_witness = if matches!(proof.source, ProofSource::Standard) {
-            self.c_str_witness(proof)
+            self.c_str_witness(proof, span)
                 .or_else(|| self.path_witness(proof, span))
                 .or_else(|| self.env_witness(proof).map(Some))
                 .or_else(|| self.fs_witness(proof).map(Some))
+                .or_else(|| self.process_witness(proof).map(Some))
                 .or_else(|| self.proc_macro_witness(proof).map(Some))
         } else {
             None
@@ -161,7 +163,14 @@ impl SwiftCodegen<'_> {
         if proof.trait_ref.trait_id == TraitId::Std(StdTrait::PartialEq)
             && proof.eq == EqCapability::Yes
         {
-            witness = runtime_type(Runtime::EqPartialEq, vec![witness]);
+            // The program's `Eq` that writes its own method hands it beside.
+            witness = match &proof.asserted {
+                Some(asserted) => runtime_type(
+                    Runtime::AssertedPartialEq,
+                    vec![witness, self.witness_type(asserted, span)?],
+                ),
+                None => runtime_type(Runtime::EqPartialEq, vec![witness]),
+            };
         }
         if proof.trait_ref.trait_id == TraitId::Std(StdTrait::Fmt(FmtTrait::Debug))
             && proof.trusted == TrustedCapability::Yes

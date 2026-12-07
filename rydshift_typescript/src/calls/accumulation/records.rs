@@ -1,7 +1,7 @@
 //! The records of the standard library's impls of `Sum`, `Product`, `Extend` and
 //! `FromIterator`: each steps what it is handed through that one's record.
 
-use oxc_ast::ast::Expression as JsExpression;
+use oxc_ast::ast::{Expression as JsExpression, Statement};
 use rydshift_ir::call::{Proof, TraitId};
 use rydshift_ir::constructor::TaggedVariant;
 use rydshift_ir::expression::{Expression, ExpressionKind, Literal};
@@ -70,6 +70,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 ty: Some(self.iterator_dictionary(TAKEN, item)),
                 optional: false,
             },
+            self.location_param(),
             self.taken_glue(),
         ];
         Some(self.js.object([(
@@ -99,15 +100,21 @@ impl<'a> TsCodegen<'_, 'a> {
         if let Type::Tuple(fields) = collected {
             return self.tuple_collection_record(bound, fields, element, span);
         }
+        let iterated = self.stepped_iterable()?;
+        // An option or a result of what no standard collection is gathers by a shunt.
         let Some(item) = from_iterator_item(collected, element) else {
-            self.error(
-                span,
-                "rydshift: this impl of a standard trait is not generated",
-            );
-            return None;
+            let body = self.collect(|| {
+                match self.shunted_collection(iterated, collected, element, bound, span) {
+                    Some(made) => self.push(self.js.ret(Some(made))),
+                    None => self.error(
+                        span,
+                        "rydshift: this impl of a standard trait is not generated",
+                    ),
+                }
+            });
+            return Some(self.collection_record_of(element, collected, body));
         };
         let iterator = type_operand(Type::Std(StdType::Iterator, vec![element.clone()]), span);
-        let iterated = self.stepped_iterable()?;
         let body = self.collect(|| {
             let gathered = self.std_call_with(
                 StdCall {
@@ -124,6 +131,16 @@ impl<'a> TsCodegen<'_, 'a> {
             );
             self.push(self.js.ret(Some(self.gathered_as(collected, gathered))));
         });
+        Some(self.collection_record_of(element, collected, body))
+    }
+
+    /// The record of `FromIterator` into `collected` of `element`s whose `from_iter` is `body`.
+    fn collection_record_of(
+        &self,
+        element: &Type,
+        collected: &Type,
+        body: Vec<Statement<'a>>,
+    ) -> JsExpression<'a> {
         let params = vec![
             JsParam {
                 name: RecordParameter::Iterator.as_str().to_string(),
@@ -135,9 +152,10 @@ impl<'a> TsCodegen<'_, 'a> {
                 ty: Some(self.iterable_dictionary(element)),
                 optional: false,
             },
+            self.location_param(),
             self.taken_glue(),
         ];
-        Some(self.js.object([(
+        self.js.object([(
             TraitMethod::FromIter.as_str().to_string(),
             self.js.generic_arrow(
                 &[TAKEN.to_string(), MADE.to_string()],
@@ -145,7 +163,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 self.compile_type(collected),
                 body,
             ),
-        )]))
+        )])
     }
 
     /// `gathered`, the vector or the string a `FromIterator` into `collected` gathers, as what
@@ -257,7 +275,10 @@ impl<'a> TsCodegen<'_, 'a> {
         let iterated = self.stepped_iterable()?;
         let gathered = self.js.call_typed(
             self.runtime_member(RuntimeValue::Iter, IterMethod::CollectTuple.as_str()),
-            vec![self.compile_type(&bound.trait_ref.self_ty)],
+            vec![
+                self.compile_type(&bound.trait_ref.self_ty),
+                self.compile_type(element),
+            ],
             [
                 iterated,
                 initial,
@@ -278,6 +299,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 ty: Some(self.iterable_dictionary(element)),
                 optional: false,
             },
+            self.location_param(),
             self.taken_glue(),
         ];
         Some(self.js.object([(
@@ -322,7 +344,7 @@ impl<'a> TsCodegen<'_, 'a> {
 
 /// An operand that stands for its type alone: the standard library's calls read only the types
 /// of what they are handed.
-pub(super) fn type_operand(ty: Type, span: SpanId) -> Expression {
+pub(crate) fn type_operand(ty: Type, span: SpanId) -> Expression {
     Expression {
         kind: ExpressionKind::Literal(Literal::Unit),
         ty,

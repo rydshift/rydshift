@@ -1,12 +1,13 @@
-//! The support's exports the host reaches under a crate's key: those of every call, and those
-//! of an error trait object the island keeps.
+//! The support's exports the host reaches under a crate's key: those of every call, those of an
+//! error trait object the island keeps, and those of an allocation the program and the island
+//! share.
 
 use super::super::manifest::export_name;
 use super::{ENTRIES_MODULE, SUPPORT_MODULE};
 
 /// What the host reaches of the support: the name of each function, which is also the name
 /// of its export after the crate's key, its parameters and what it gives back.
-const ENTRIES: [(&str, &str, &str); 14] = [
+const ENTRIES: [(&str, &str, &str); 15] = [
     ("outcome", "", "u32"),
     ("message", "", "*const u8"),
     ("message_length", "", "usize"),
@@ -14,6 +15,7 @@ const ENTRIES: [(&str, &str, &str); 14] = [
     ("location_file_length", "", "usize"),
     ("location_line", "", "u32"),
     ("location_column", "", "u32"),
+    ("program_panic", "", "u64"),
     ("input", "length: usize", "*mut u8"),
     ("output", "", "*const u8"),
     ("output_length", "", "usize"),
@@ -25,7 +27,7 @@ const ENTRIES: [(&str, &str, &str); 14] = [
 
 /// What the host reaches of an error trait object the island keeps, through the codec: the
 /// name of each export after the crate's key, its parameters, and its body.
-const ERROR_ENTRIES: [(&str, &str, &str); 3] = [
+const ERROR_ENTRIES: [(&str, &str, &str); 5] = [
     (
         "error_format",
         "",
@@ -37,9 +39,39 @@ const ERROR_ENTRIES: [(&str, &str, &str); 3] = [
         "crate::__rydshift_support::answered(|input, output| crate::__rydshift_wire::error::answer_source(input, output))",
     ),
     (
+        "error_description",
+        "",
+        "crate::__rydshift_support::answered(|input, output| crate::__rydshift_wire::error::answer_description(input, output))",
+    ),
+    (
+        "error_cause",
+        "",
+        "crate::__rydshift_support::answered(|input, output| crate::__rydshift_wire::error::answer_cause(input, output))",
+    ),
+    (
         "error_release",
         "address: usize",
         "crate::__rydshift_support::guarded(|| unsafe { crate::__rydshift_wire::error::release(crate::__rydshift_wire::handle::Address(address)) })",
+    ),
+];
+
+/// What the host reaches of an allocation it shares with the island, through the codec: the name
+/// of each export after the crate's key, its parameters, and its body.
+const SHARED_ENTRIES: [(&str, &str, &str); 3] = [
+    (
+        "shared_hold",
+        "",
+        "crate::__rydshift_support::answered(|input, output| crate::__rydshift_wire::shared::answer_hold(input, output))",
+    ),
+    (
+        "shared_counts",
+        "",
+        "crate::__rydshift_support::answered(|input, output| crate::__rydshift_wire::shared::answer_counts(input, output))",
+    ),
+    (
+        "shared_upgrade",
+        "",
+        "crate::__rydshift_support::answered(|input, output| crate::__rydshift_wire::shared::answer_upgrade(input, output))",
     ),
 ];
 
@@ -49,6 +81,7 @@ pub fn entry_exports(key: &str) -> Vec<String> {
         .iter()
         .map(|(name, _, _)| *name)
         .chain(ERROR_ENTRIES.iter().map(|(name, _, _)| *name))
+        .chain(SHARED_ENTRIES.iter().map(|(name, _, _)| *name))
         .map(|name| export_name(key, name))
         .collect()
 }
@@ -65,7 +98,7 @@ pub fn entries_module(key: &str) -> String {
             export = export_name(key, name),
         ));
     }
-    for (name, params, body) in ERROR_ENTRIES {
+    for (name, params, body) in ERROR_ENTRIES.into_iter().chain(SHARED_ENTRIES) {
         source.push_str(&format!(
             "#[unsafe(export_name = \"{export}\")] pub extern \"C\" fn {name}({params}) {{ {body} }} ",
             export = export_name(key, name),

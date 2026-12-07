@@ -1,7 +1,6 @@
 //! The island's half of the codec of a struct or an enum of plain data: impls of the codec's
 //! traits, written in a module of the module that declares the type, or of the root of the crate
-//! that writes a linked type, generic over what that type is. A linked type only its own crate
-//! can build is written and read through that crate's codec.
+//! that writes a linked type, generic over what that type is.
 
 use super::super::classification::records::{Fields, Record, RecordParameter, RecordShape};
 use super::WIRE_MODULE;
@@ -41,7 +40,7 @@ fn construction(path: &str, fields: &Fields) -> String {
     }
 }
 
-fn field_count(fields: &Fields) -> usize {
+pub(super) fn field_count(fields: &Fields) -> usize {
     match fields {
         Fields::Unit => 0,
         Fields::Tuple(count) => *count,
@@ -53,7 +52,7 @@ fn field_count(fields: &Fields) -> usize {
 /// without the program's destructors. Moved or let go of, the record's own `Drop` never runs:
 /// each field is moved out of it once, and the record is never used again.
 #[derive(Clone, Copy)]
-enum Writing {
+pub(super) enum Writing {
     Encode,
     Give,
     Forget,
@@ -65,10 +64,10 @@ impl Writing {
         match self {
             Writing::Encode => format!("crate::{WIRE_MODULE}::Encode::encode({field}, output)?; "),
             Writing::Give => format!(
-                "crate::{WIRE_MODULE}::Give::give(unsafe {{ ::core::ptr::read({field}) }}, output)?; "
+                "crate::{WIRE_MODULE}::Give::give(unsafe {{ crate::__rydshift_extern_core::ptr::read({field}) }}, output)?; "
             ),
             Writing::Forget => format!(
-                "crate::{WIRE_MODULE}::Forget::forget(unsafe {{ ::core::ptr::read({field}) }}); "
+                "crate::{WIRE_MODULE}::Forget::forget(unsafe {{ crate::__rydshift_extern_core::ptr::read({field}) }}); "
             ),
         }
     }
@@ -86,14 +85,18 @@ impl Writing {
     fn binding(self) -> &'static str {
         match self {
             Writing::Encode => "",
-            Writing::Give | Writing::Forget => "let value = ::core::mem::ManuallyDrop::new(self); ",
+            Writing::Give | Writing::Forget => {
+                "let value = crate::__rydshift_extern_core::mem::ManuallyDrop::new(self); "
+            }
         }
     }
 
     /// What ends each arm.
     fn ending(self) -> &'static str {
         match self {
-            Writing::Encode | Writing::Give => "::core::result::Result::Ok(())",
+            Writing::Encode | Writing::Give => {
+                "crate::__rydshift_extern_core::result::Result::Ok(())"
+            }
             Writing::Forget => "",
         }
     }
@@ -122,9 +125,9 @@ fn writes(fields: &Fields, writing: Writing) -> String {
 /// borrows.
 pub(super) fn record_encoding(record: &Record, shape: &RecordShape) -> String {
     let wire = format!("crate::{WIRE_MODULE}");
-    let (encoding, encoded, required) = generics(record, &format!("{wire}::Encode"));
+    let (encoding, encoded, required) = generics(record, &format!("{wire}::Encode"), UNKEYED);
     format!(
-        "impl{encoding} {wire}::Encode for {encoded}{required} {{ fn encode(&self, output: &mut ::std::vec::Vec<u8>) -> ::core::result::Result<(), {wire}::TooLong> {{ {} }} }}",
+        "impl{encoding} {wire}::Encode for {encoded}{required} {{ fn encode(&self, output: &mut crate::__rydshift_extern_std::vec::Vec<u8>) -> crate::__rydshift_extern_core::result::Result<(), {wire}::TooLong> {{ {} }} }}",
         written(shape, Writing::Encode)
     )
 }
@@ -135,10 +138,41 @@ pub(super) fn record_encoding(record: &Record, shape: &RecordShape) -> String {
 /// moved runs none.
 pub(super) fn record_giving(record: &Record, shape: &RecordShape) -> String {
     let wire = format!("crate::{WIRE_MODULE}");
-    let (giving, given, required) = generics(record, &format!("{wire}::Give"));
+    let encoded = format!(" + {wire}::Encode");
+    let (giving, given, required) =
+        generics(record, &format!("{wire}::Give"), KeyBounds::alike(&encoded));
     format!(
-        "impl{giving} {wire}::Give for {given}{required} {{ fn give(self, output: &mut ::std::vec::Vec<u8>) -> ::core::result::Result<(), {wire}::TooLong> {{ {} }} }}",
+        "impl{giving} {wire}::Give for {given}{required} {{ fn give(self, output: &mut crate::__rydshift_extern_std::vec::Vec<u8>) -> crate::__rydshift_extern_core::result::Result<(), {wire}::TooLong> {{ {} }} }}",
         written(shape, Writing::Give)
+    )
+}
+
+/// The island's half of the codec of a struct or an enum that borrows and is given back: written
+/// as `record_encoding` writes one, over each of its lifetimes, and given as it is written, as
+/// what it borrows holds no value the island keeps.
+pub(super) fn borrowing_giving(record: &Record, shape: &RecordShape, lifetimes: usize) -> String {
+    let wire = format!("crate::{WIRE_MODULE}");
+    // One generic over types names its lifetimes as it declares them, beside its types.
+    let (generics, ty, required) = if record.parameters.is_empty() {
+        let declared: Vec<String> = (0..lifetimes)
+            .map(|index| format!("'__rydshiftr{index}"))
+            .collect();
+        if declared.is_empty() {
+            (String::new(), record.name.clone(), String::new())
+        } else {
+            let generics = format!("<{}>", declared.join(", "));
+            (
+                generics.clone(),
+                format!("{}{generics}", record.name),
+                String::new(),
+            )
+        }
+    } else {
+        generics(record, &format!("{wire}::Encode"), UNKEYED)
+    };
+    format!(
+        "impl{generics} {wire}::Encode for {ty}{required} {{ fn encode(&self, output: &mut crate::__rydshift_extern_std::vec::Vec<u8>) -> crate::__rydshift_extern_core::result::Result<(), {wire}::TooLong> {{ {} }} }} impl{generics} {wire}::Give for {ty}{required} {{ fn give(self, output: &mut crate::__rydshift_extern_std::vec::Vec<u8>) -> crate::__rydshift_extern_core::result::Result<(), {wire}::TooLong> {{ {wire}::Encode::encode(&self, output) }} }}",
+        written(shape, Writing::Encode)
     )
 }
 
@@ -146,10 +180,29 @@ pub(super) fn record_giving(record: &Record, shape: &RecordShape) -> String {
 /// program drops: each field let go of the same way, and no `Drop` of the record's run.
 pub(super) fn record_forgetting(record: &Record, shape: &RecordShape) -> String {
     let wire = format!("crate::{WIRE_MODULE}");
-    let (forgetting, forgotten, required) = generics(record, &format!("{wire}::Forget"));
+    let (forgetting, forgotten, required) = generics(record, &format!("{wire}::Forget"), UNKEYED);
     format!(
         "impl{forgetting} {wire}::Forget for {forgotten}{required} {{ fn forget(self) {{ {} }} }}",
         written(shape, Writing::Forget)
+    )
+}
+
+/// How an export lends a struct or an enum that owns what it holds beside a borrow, behind a
+/// shared reference: as the copy it reads, moved into what it lends. Each type it is generic over
+/// is read and let go of through the traits of `wire`, the codec its own impls require.
+pub(super) fn owned_lending(record: &Record, codec: &str) -> String {
+    let wire = format!("crate::{WIRE_MODULE}");
+    let (declared, named, required) = generics(
+        record,
+        &format!("{codec}::Decode + {codec}::Forget"),
+        READ_KEYS,
+    );
+    let declared = match declared.strip_prefix('<') {
+        Some(rest) => format!("<'held, {rest}"),
+        None => "<'held>".to_owned(),
+    };
+    format!(
+        "impl{declared} {wire}::lend::Lent<'held> for {named}{required} {{ type Held = {wire}::taken::Taken<Self>; fn lend(held: &'held Self::Held) -> crate::__rydshift_extern_core::result::Result<Self, {wire}::Malformed> {{ held.take() }} }}"
     )
 }
 
@@ -162,7 +215,7 @@ fn block(statements: &str) -> String {
 }
 
 /// The body that writes a value of `shape`, bound as `self`, as `writing` says.
-fn written(shape: &RecordShape, writing: Writing) -> String {
+pub(super) fn written(shape: &RecordShape, writing: Writing) -> String {
     let (binding, scrutinee, ending) = (writing.binding(), writing.scrutinee(), writing.ending());
     match shape {
         RecordShape::Struct(fields) => format!(
@@ -200,9 +253,10 @@ fn written(shape: &RecordShape, writing: Writing) -> String {
 /// `record_encoding` writes it.
 pub(super) fn record_decoding(record: &Record, shape: &RecordShape) -> String {
     let wire = format!("crate::{WIRE_MODULE}");
-    let ok = "::core::result::Result::Ok";
-    let refused =
-        format!("index => ::core::result::Result::Err({wire}::Malformed::Variant(index))");
+    let ok = "crate::__rydshift_extern_core::result::Result::Ok";
+    let refused = format!(
+        "index => crate::__rydshift_extern_core::result::Result::Err({wire}::Malformed::Variant(index))"
+    );
     let decode = match shape {
         RecordShape::Struct(fields) => format!("{ok}({})", construction("Self", fields)),
         RecordShape::Enum(variants) => {
@@ -219,16 +273,49 @@ pub(super) fn record_decoding(record: &Record, shape: &RecordShape) -> String {
             format!("match {wire}::decode_variant(input)? {{ {read}{refused} }}")
         }
     };
-    let (decoding, decoded, required) = generics(record, &format!("{wire}::Decode"));
+    let (decoding, decoded, required) = generics(record, &format!("{wire}::Decode"), READ_KEYS);
     format!(
-        "impl{decoding} {wire}::Decode for {decoded}{required} {{ fn decode(input: &mut {wire}::Input<'_>) -> ::core::result::Result<Self, {wire}::Malformed> {{ {decode} }} }}"
+        "impl{decoding} {wire}::Decode for {decoded}{required} {{ fn decode(input: &mut {wire}::Input<'_>) -> crate::__rydshift_extern_core::result::Result<Self, {wire}::Malformed> {{ {decode} }} }}"
     )
 }
 
-/// The parameters of an impl of `bound` for a record's type, each type bounded by it, the type
-/// at them, and what the type's declaration requires of them: nothing for a type of the crate,
-/// which is generic over nothing.
-fn generics(record: &Record, bound: &str) -> (String, String, String) {
+/// What a type parameter in the keys of a collection is bounded by beside an impl's trait, by
+/// the kind of collection, as the collection's own impl requires.
+#[derive(Clone, Copy)]
+pub(super) struct KeyBounds<'bound> {
+    ordered: &'bound str,
+    hashed: &'bound str,
+}
+
+impl<'bound> KeyBounds<'bound> {
+    /// The same bound in the keys of either kind.
+    pub(super) const fn alike(bound: &'bound str) -> Self {
+        KeyBounds {
+            ordered: bound,
+            hashed: bound,
+        }
+    }
+}
+
+/// Where an impl does not rebuild a collection, its keys need nothing more.
+pub(super) const UNKEYED: KeyBounds<'static> = KeyBounds::alike("");
+
+/// Where an impl reads one, an ordered collection is rebuilt by comparing its keys, and a
+/// hashed one by hashing them and comparing them for equality.
+pub(super) const READ_KEYS: KeyBounds<'static> = KeyBounds {
+    ordered: " + crate::__rydshift_extern_core::cmp::Ord",
+    hashed: " + crate::__rydshift_extern_core::cmp::Eq + crate::__rydshift_extern_core::hash::Hash",
+};
+
+/// The parameters of an impl of `bound` for a record's type, each type a field reads bounded by
+/// it, and by `keys` too where it is in the keys of a collection, and each lifetime as declared,
+/// the type at them, and what the type's declaration requires of them: nothing for a type generic
+/// over nothing. A type only a marker names is bounded by nothing of the codec's.
+pub(super) fn generics(
+    record: &Record,
+    bound: &str,
+    keys: KeyBounds<'_>,
+) -> (String, String, String) {
     if record.parameters.is_empty() {
         return (String::new(), record.name.clone(), String::new());
     }
@@ -236,17 +323,34 @@ fn generics(record: &Record, bound: &str) -> (String, String, String) {
     let mut named = Vec::new();
     for parameter in &record.parameters {
         match parameter {
-            RecordParameter::Type { name, sized } => {
-                let relaxed = if *sized {
-                    ""
+            RecordParameter::Type {
+                name,
+                sized,
+                keyed,
+                read,
+            } => {
+                let relaxed = relaxed(*sized);
+                let ordered = if keyed.ordered { keys.ordered } else { "" };
+                // A bound the ordered keys already state is not stated again.
+                let hashed = if keyed.hashed && !(keyed.ordered && keys.hashed == keys.ordered) {
+                    keys.hashed
                 } else {
-                    " + ?::core::marker::Sized"
+                    ""
                 };
-                declared.push(format!("{name}: {bound}{relaxed}"));
+                let keyed = format!("{ordered}{hashed}");
+                declared.push(match (*read, *sized) {
+                    (true, _) => format!("{name}: {bound}{keyed}{relaxed}"),
+                    (false, true) => name.clone(),
+                    (false, false) => format!("{name}: {}", relaxed.trim_start_matches(" + ")),
+                });
                 named.push(name.clone());
             }
             RecordParameter::Const { name, ty } => {
                 declared.push(format!("const {name}: {ty}"));
+                named.push(name.clone());
+            }
+            RecordParameter::Lifetime { name } => {
+                declared.push(name.clone());
                 named.push(name.clone());
             }
         }
@@ -263,160 +367,11 @@ fn generics(record: &Record, bound: &str) -> (String, String, String) {
     )
 }
 
-/// The pattern that binds the field numbered `index` of `fields` alone, as `field`, after
-/// `path`.
-fn one_field(path: &str, fields: &Fields, index: usize) -> String {
-    match fields {
-        Fields::Unit => path.to_owned(),
-        Fields::Tuple(_) => format!("{path}({}field, ..)", "_, ".repeat(index)),
-        Fields::Named(names) => names.get(index).map_or_else(
-            || path.to_owned(),
-            |name| format!("{path} {{ {name}: field, .. }}"),
-        ),
+/// What a type parameter declared `sized` or not adds to its bounds.
+pub(super) fn relaxed(sized: bool) -> &'static str {
+    if sized {
+        ""
+    } else {
+        " + ?crate::__rydshift_extern_core::marker::Sized"
     }
-}
-
-/// The value of `fields` after `path`, each field lent from what the export holds for it.
-fn lent_construction(path: &str, fields: &Fields) -> String {
-    let lent = |index: usize| format!("held.field({index})?");
-    match fields {
-        Fields::Unit => path.to_owned(),
-        Fields::Tuple(count) => {
-            let values: Vec<String> = (0..*count).map(lent).collect();
-            format!("{path}({})", values.join(", "))
-        }
-        Fields::Named(names) => {
-            let values: Vec<String> = names
-                .iter()
-                .enumerate()
-                .map(|(index, name)| format!("{name}: {}", lent(index)))
-                .collect();
-            format!("{path} {{ {} }}", values.join(", "))
-        }
-    }
-}
-
-/// The statements that read what each of `fields` borrows into `held`, each of the type its
-/// field's type holds, which a closure that binds the field by a pattern of `path` says and
-/// that is never called. A pattern a value of another variant may not match leaves the type
-/// to the one that does.
-fn lent_reads(path: &str, fields: &Fields, refutable: bool) -> String {
-    let lend = format!("crate::{WIRE_MODULE}::lend");
-    (0..field_count(fields))
-        .map(|index| {
-            let pattern = one_field(path, fields, index);
-            let bound = if refutable {
-                format!(
-                    "if let {pattern} = record {{ {lend}::held_of(field) }} else {{ {lend}::Held::new() }}"
-                )
-            } else {
-                format!("let {pattern} = record; {lend}::held_of(field)")
-            };
-            format!("let held = held.read(input, |record: &Self| {{ {bound} }})?; ")
-        })
-        .collect()
-}
-
-/// The island's half of the lending of a struct or an enum that borrows: what an export holds
-/// for one, the variant and what each of its fields borrows, read in the order the host writes
-/// them, and the value lent from it. The type at `'static` says how what it holds is read; no
-/// field's type is named.
-pub(super) fn lent_codec(record: &Record, shape: &RecordShape, lifetimes: usize) -> String {
-    let wire = format!("crate::{WIRE_MODULE}");
-    let lend = format!("{wire}::lend");
-    let ok = "::core::result::Result::Ok";
-    let refused =
-        format!("index => ::core::result::Result::Err({wire}::Malformed::Variant(index))");
-    let at = |lifetime: &str| {
-        if lifetimes == 0 {
-            record.name.clone()
-        } else {
-            format!("{}<{}>", record.name, vec![lifetime; lifetimes].join(", "))
-        }
-    };
-    let (lent, read) = match shape {
-        RecordShape::Struct(fields) => (
-            format!("{ok}({})", lent_construction("Self", fields)),
-            format!(
-                "let held = {lend}::LentFields::new(0); {}{ok}(held)",
-                lent_reads("Self", fields, false)
-            ),
-        ),
-        RecordShape::Enum(variants) => {
-            let refutable = variants.len() > 1;
-            let mut lent = String::new();
-            let mut read = String::new();
-            for (index, (variant, fields)) in variants.iter().enumerate() {
-                let path = format!("Self::{variant}");
-                lent.push_str(&format!(
-                    "{index} => {ok}({}), ",
-                    lent_construction(&path, fields)
-                ));
-                read.push_str(&format!(
-                    "{index} => {{ let held = {lend}::LentFields::new({index}); {}{ok}(held) }} ",
-                    lent_reads(&path, fields, refutable)
-                ));
-            }
-            (
-                format!("match held.variant() {{ {lent}{refused} }}"),
-                format!("match {wire}::decode_variant(input)? {{ {read}{refused} }}"),
-            )
-        }
-    };
-    format!(
-        "impl<'held> {lend}::Lent<'held> for {held} {{ type Held = {lend}::LentFields<{fixed}>; fn lend(held: &'held Self::Held) -> ::core::result::Result<Self, {wire}::Malformed> {{ {lent} }} }} impl {lend}::LentRecord for {fixed} {{ fn held(input: &mut {wire}::Input<'_>) -> ::core::result::Result<{lend}::LentFields<Self>, {wire}::Malformed> {{ {read} }} }}",
-        held = at("'held"),
-        fixed = at("'static"),
-    )
-}
-
-/// The path of the codec of the crate whose type `record` names from the root.
-fn host_wire(record: &Record) -> String {
-    let name = record.name.trim_start_matches("::");
-    let krate = name.split("::").next().unwrap_or(name);
-    format!("::{krate}::{WIRE_MODULE}")
-}
-
-/// The island's half of the codec of a linked type that only its crate can build, writing a
-/// value as that crate's codec does.
-pub(super) fn bridged_encoding(record: &Record) -> String {
-    let wire = format!("crate::{WIRE_MODULE}");
-    let host = host_wire(record);
-    let (encoding, encoded, required) = generics(record, &format!("{wire}::Encode"));
-    format!(
-        "impl{encoding} {wire}::Encode for {encoded}{required} {{ fn encode(&self, output: &mut ::std::vec::Vec<u8>) -> ::core::result::Result<(), {wire}::TooLong> {{ {host}::Encode::encode(self, output).map_err(|too_long| {wire}::TooLong(too_long.0)) }} }}"
-    )
-}
-
-/// The island's half of the codec of a linked type that only its crate can build, giving a
-/// value back as that crate's codec does.
-pub(super) fn bridged_giving(record: &Record) -> String {
-    let wire = format!("crate::{WIRE_MODULE}");
-    let host = host_wire(record);
-    let (giving, given, required) = generics(record, &format!("{wire}::Give"));
-    format!(
-        "impl{giving} {wire}::Give for {given}{required} {{ fn give(self, output: &mut ::std::vec::Vec<u8>) -> ::core::result::Result<(), {wire}::TooLong> {{ {host}::Give::give(self, output).map_err(|too_long| {wire}::TooLong(too_long.0)) }} }}"
-    )
-}
-
-/// How the island lets go of a copy of a linked type that only its crate can build, as that
-/// crate's codec does.
-pub(super) fn bridged_forgetting(record: &Record) -> String {
-    let wire = format!("crate::{WIRE_MODULE}");
-    let host = host_wire(record);
-    let (forgetting, forgotten, required) = generics(record, &format!("{wire}::Forget"));
-    format!(
-        "impl{forgetting} {wire}::Forget for {forgotten}{required} {{ fn forget(self) {{ {host}::Forget::forget(self) }} }}"
-    )
-}
-
-/// The island's half of the codec of a linked type that only its crate can build, reading a
-/// value as that crate's codec does from what is left of the input.
-pub(super) fn bridged_decoding(record: &Record) -> String {
-    let wire = format!("crate::{WIRE_MODULE}");
-    let host = host_wire(record);
-    let (decoding, decoded, required) = generics(record, &format!("{wire}::Decode"));
-    format!(
-        "impl{decoding} {wire}::Decode for {decoded}{required} {{ fn decode(input: &mut {wire}::Input<'_>) -> ::core::result::Result<Self, {wire}::Malformed> {{ let mut bridged = {host}::Input::new(input.rest()); let value = <Self as {host}::Decode>::decode(&mut bridged).map_err(|malformed| {{ let (kind, detail) = malformed.parts(); {wire}::Malformed::from_parts(kind, detail) }})?; *input = {wire}::Input::new(bridged.rest()); ::core::result::Result::Ok(value) }} }}"
-    )
 }

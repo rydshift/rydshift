@@ -106,7 +106,7 @@ private enum GatheredSum: SumWitness {
     typealias A = UInt8
 
     static func sum<I, Witness0: IteratorWitness>(
-        _ iterator: I, _ witness0: Witness0.Type
+        _ iterator: I, _ witness0: Witness0.Type, at location: Location
     ) -> Gathered where Witness0.Value == I, Witness0.Item == UInt8 {
         Gathered(items: [UInt8(Witness0.count(iterator))])
     }

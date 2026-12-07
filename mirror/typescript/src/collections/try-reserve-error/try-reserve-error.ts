@@ -7,6 +7,7 @@ import { pad, writeStrFormatter } from "../../fmt/fmt.ts";
 import type { Clone, Debug, Display, PartialEq } from "../../lang/traits.ts";
 import { err, ok } from "../../result/result.ts";
 import type { Result } from "../../result/result.ts";
+import { errorRecord } from "../../lang/dyn.ts";
 
 export class TryReserveError {
 	readonly kind = "CapacityOverflow";
@@ -32,4 +33,4 @@ export const DebugTryReserveError: Debug<TryReserveError> = {
 
 export const CloneTryReserveError: Clone<TryReserveError> = { clone: (value) => value };
 export const EqTryReserveError: PartialEq<TryReserveError> = { isEq: true, eq: () => true };
-export const ErrorTryReserveError = { source: (_value: TryReserveError): null => null };
+export const ErrorTryReserveError = errorRecord((_value: TryReserveError): null => null);

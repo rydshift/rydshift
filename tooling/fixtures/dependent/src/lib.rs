@@ -5,6 +5,7 @@ pub mod across_crates;
 pub mod awaited;
 pub mod deps;
 pub mod portable_layouts;
+pub mod private_glue;
 pub mod projected_across;
 pub mod published_forms;
 pub mod sorted_callbacks;

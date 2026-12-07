@@ -52,10 +52,11 @@ pub(crate) struct CrateIndex<'ir> {
     renamed: BTreeMap<SymbolId, String>,
 }
 
-/// The names of the items of `module` that take another than their own, each the first numbered
-/// form of its name no item of the module has. An impl's namespace yields to an item named as
-/// the program wrote it.
-fn renamed_items(krate: &Crate, module: &Module) -> BTreeMap<SymbolId, String> {
+/// The names of the items of `module`, one of its crate's `modules`, that take another than their
+/// own, each the first numbered form of its name no item of the module has. An impl's namespace yields to an item named as
+/// the program wrote it, and every item to a module inside this one: Rust names a function and
+/// a module apart, and Swift declares both in the one namespace.
+fn renamed_items(krate: &Crate, modules: &[Module], module: &Module) -> BTreeMap<SymbolId, String> {
     let (impls, written): (Vec<&Item>, Vec<&Item>) = module
         .items
         .iter()
@@ -68,8 +69,19 @@ fn renamed_items(krate: &Crate, module: &Module) -> BTreeMap<SymbolId, String> {
             Some((symbol, krate.symbols.get(symbol)?.name.as_str()))
         })
         .collect();
-    let mut taken: BTreeSet<String> = BTreeSet::new();
-    let declared: BTreeSet<&str> = named.iter().map(|(_, name)| *name).collect();
+    let inner: Vec<&str> = modules
+        .iter()
+        .filter_map(|other| match other.path.split_last() {
+            Some((last, parent)) if parent == module.path.as_slice() => Some(last.as_str()),
+            Some(_) | None => None,
+        })
+        .collect();
+    let mut taken: BTreeSet<String> = inner.iter().map(|name| (*name).to_owned()).collect();
+    let declared: BTreeSet<&str> = named
+        .iter()
+        .map(|(_, name)| *name)
+        .chain(inner.iter().copied())
+        .collect();
     let mut renamed = BTreeMap::new();
     for (symbol, name) in named {
         if taken.insert(name.to_owned()) {
@@ -239,9 +251,13 @@ impl<'ir> CrateIndex<'ir> {
                 })
                 .collect::<Result<_, String>>()?,
             named: RefCell::new(BTreeSet::new()),
-            renamed: krate
-                .all_modules()
-                .flat_map(|module| renamed_items(krate, module))
+            renamed: std::iter::once(krate.modules.as_slice())
+                .chain(krate.linked.iter().map(|linked| linked.modules.as_slice()))
+                .flat_map(|modules| {
+                    modules
+                        .iter()
+                        .flat_map(move |module| renamed_items(krate, modules, module))
+                })
                 .chain(renamed_const_specialized_members(krate))
                 .collect(),
             contents: contents::contents(krate, &traits),

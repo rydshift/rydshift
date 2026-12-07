@@ -173,6 +173,9 @@ pub enum AnyMember {
     TypeIdOf,
     Holds,
     DowncastMut,
+    /// The test of a `dyn Error`, which reads the identity its object keeps with its layout.
+    HoldsError,
+    DowncastErrorMut,
 }
 
 impl AnyMember {
@@ -182,6 +185,8 @@ impl AnyMember {
             Self::TypeIdOf => "typeIdOf",
             Self::Holds => "holds",
             Self::DowncastMut => "downcastMut",
+            Self::HoldsError => "holdsError",
+            Self::DowncastErrorMut => "downcastErrorMut",
         }
     }
 }
@@ -208,6 +213,8 @@ pub enum DynRecord {
     /// The record of a hasher, or of what makes one, of a trait object of it.
     ObjectHasher,
     ObjectBuildHasher,
+    /// What `Error::description` gives where an impl does not write its own.
+    DeprecatedDescription,
 }
 
 impl DynRecord {
@@ -217,6 +224,7 @@ impl DynRecord {
             Self::IsWrappedRc => "isWrappedRc",
             Self::DropWrappedRc => "dropWrappedRc",
             Self::UnwrapRc => "unwrapRc",
+            Self::DeprecatedDescription => "DEPRECATED_DESCRIPTION",
             Self::ObjectPartialEq => "objectPartialEq",
             Self::ObjectPartialOrd => "objectPartialOrd",
             Self::ObjectDeref => "objectDeref",

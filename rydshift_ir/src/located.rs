@@ -72,6 +72,8 @@ pub fn reached(item: &CallItem) -> Reached {
             | StdTraitMethodName::ExtendReserve
             | StdTraitMethodName::TypeId
             | StdTraitMethodName::Source
+            | StdTraitMethodName::Description
+            | StdTraitMethodName::Cause
             | StdTraitMethodName::Hasher(_)
             | StdTraitMethodName::Write(_)
             | StdTraitMethodName::IoWrite(_)
@@ -80,7 +82,8 @@ pub fn reached(item: &CallItem) -> Reached {
             | StdTraitMethodName::Seek(_)
             | StdTraitMethodName::RangeBounds(_)
             | StdTraitMethodName::Report
-            | StdTraitMethodName::BuildHasher => Reached::Unlocated,
+            | StdTraitMethodName::BuildHasher
+            | StdTraitMethodName::HashOne => Reached::Unlocated,
         },
         CallItem::Std(
             StdItem::Any(_)
@@ -100,6 +103,7 @@ pub fn reached(item: &CallItem) -> Reached {
             | StdItem::CStr(_)
             | StdItem::Env(_)
             | StdItem::Fs(_)
+            | StdItem::Process(_)
             | StdItem::ProcMacro(_)
             | StdItem::Num(_)
             | StdItem::OptionResult(_)
@@ -185,6 +189,7 @@ fn cmp_reached(function: CmpFunction) -> Reached {
         CmpFunction::MinMethod
         | CmpFunction::MaxMethod
         | CmpFunction::PartialNe
+        | CmpFunction::AssertReceiverIsTotalEq
         | CmpFunction::OrdCmp => Reached::Unlocated,
         CmpFunction::Max
         | CmpFunction::Min

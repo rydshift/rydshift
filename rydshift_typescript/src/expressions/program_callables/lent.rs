@@ -126,7 +126,8 @@ impl<'a> TsCodegen<'_, 'a> {
         let lent = self.spill("lent", value, borrow);
         let current = self.temp("current");
         let making = self.collect(|| {
-            let function = self.program_callable(js.ident(&current), made, call, span);
+            let function =
+                self.program_callable(js.ident(&current), made, call.callable_proofs(), span);
             self.push(js.ret(Some(function)));
         });
         let make = js.arrow(

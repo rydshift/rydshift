@@ -13,10 +13,11 @@ use rydshift_ir::types::{AssociatedTypeId, StdAssociatedType, Type};
 
 use super::Resolver;
 use super::body::BodyResolver;
+use super::calls::proxied::proxied;
 use super::host::{AppleItem, HostItem, WebItem};
 use super::thread_local::ThreadLocalPart;
 use adts::resolve_adt;
-use declarations::{declare_impl_symbol, declare_symbol};
+use declarations::{declare_impl_symbol, declare_opaque_return_symbol, declare_symbol};
 pub(in crate::resolve) use traits::generic_over_values;
 use traits::{resolve_impl, resolve_trait};
 
@@ -60,11 +61,12 @@ pub fn declare_items(resolver: &Resolver<'_>, module: LocalDefId) {
                 declare_symbol(resolver, module_id, def_id);
                 if tcx.def_kind(def_id) == DefKind::Trait {
                     for associated in tcx.associated_item_def_ids(def_id) {
-                        // What a method gives as `impl Trait` is named by the method alone.
-                        if tcx.associated_item(*associated).is_impl_trait_in_trait() {
+                        let Some(local) = associated.as_local() else {
                             continue;
-                        }
-                        if let Some(local) = associated.as_local() {
+                        };
+                        if tcx.associated_item(*associated).is_impl_trait_in_trait() {
+                            declare_opaque_return_symbol(resolver, module_id, local);
+                        } else {
                             declare_symbol(resolver, module_id, local);
                         }
                     }
@@ -74,12 +76,15 @@ pub fn declare_items(resolver: &Resolver<'_>, module: LocalDefId) {
                 declare_impl_symbol(resolver, module_id, def_id, impls);
                 impls = impls.saturating_add(1);
                 for associated in tcx.associated_item_def_ids(def_id) {
-                    if matches!(
+                    let Some(local) = associated.as_local() else {
+                        continue;
+                    };
+                    if tcx.associated_item(*associated).is_impl_trait_in_trait() {
+                        declare_opaque_return_symbol(resolver, module_id, local);
+                    } else if matches!(
                         tcx.def_kind(*associated),
                         DefKind::AssocFn | DefKind::AssocConst | DefKind::AssocTy
-                    ) && !tcx.associated_item(*associated).is_impl_trait_in_trait()
-                        && let Some(local) = associated.as_local()
-                    {
+                    ) {
                         declare_symbol(resolver, module_id, local);
                     }
                 }
@@ -145,8 +150,13 @@ pub fn resolve_items(resolver: &Resolver<'_>, module: LocalDefId) -> Vec<Item> {
     items
 }
 
+/// The alias `def_id`, unless it is set aside: rustc expands an alias wherever it is named, so
+/// nothing translated names one, and one of a type only the island has is no item of the IR.
 fn resolve_type_alias(resolver: &Resolver<'_>, def_id: LocalDefId) -> Option<TypeAlias> {
     let tcx = resolver.tcx;
+    if resolver.is_set_aside(def_id.to_def_id()) {
+        return None;
+    }
     Some(TypeAlias {
         symbol: resolver.symbol_of(def_id.to_def_id())?,
         generics: resolver.generics(def_id.to_def_id()),
@@ -319,6 +329,7 @@ fn resolve_function(resolver: &Resolver<'_>, def_id: LocalDefId) -> Option<Funct
                 export: export.name.clone(),
                 convention: export.convention,
                 params,
+                proxied: proxied(resolver, def_id, &export.forwarded),
             }),
             reachable: tcx.effective_visibilities(()).is_reachable(def_id),
             declared: resolver.declared_by_trait(def_id.to_def_id()),

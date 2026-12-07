@@ -56,6 +56,9 @@ impl<'a> TsCodegen<'_, 'a> {
                 self.partial_eq(function, call, arguments, values, span)
             }
             CmpFunction::PartialCmp => self.partial_cmp(call, arguments, values, span),
+            CmpFunction::AssertReceiverIsTotalEq => {
+                self.assert_receiver_is_total_eq(impls, values, span)
+            }
             CmpFunction::OrdCmp => self.ord_cmp(impls, arguments, values, span),
         }
     }

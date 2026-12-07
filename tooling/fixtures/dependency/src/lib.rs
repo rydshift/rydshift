@@ -117,3 +117,33 @@ pub fn process_ids_agree() -> bool {
 pub fn indirect_process_ids_agree() -> bool {
     process_ids_agree()
 }
+
+/// Holds a type private to this crate, as serde_json's `Error` holds its `ErrorImpl`, which the
+/// glue of a dependent's type holding a `Report` names.
+pub struct Report {
+    inner: Box<ReportInner>,
+}
+
+struct ReportInner {
+    message: String,
+}
+
+impl Drop for ReportInner {
+    fn drop(&mut self) {
+        println!("drop report {}", self.message);
+    }
+}
+
+impl Report {
+    pub fn new(message: &str) -> Report {
+        Report {
+            inner: Box::new(ReportInner {
+                message: message.to_owned(),
+            }),
+        }
+    }
+
+    pub fn message(&self) -> &str {
+        &self.inner.message
+    }
+}

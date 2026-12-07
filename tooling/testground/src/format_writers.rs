@@ -1,7 +1,8 @@
 //! Covers: fixtures::fmt_write, fixtures::formatter_debug_builders, fixtures::pointer_format,
 //! fixtures::radix_formatting.
 //! Writing formatted text: a crate's own `fmt::Write` handed the pieces Rust splits a format
-//! into, an error of its stopping the write, through generic code by value and through `&mut`;
+//! into, an error of its stopping the write, through generic code by value and through `&mut`, and
+//! a formatter handed as a writer to generic code that takes unsized ones too;
 //! `Debug` written with the formatter's builders, compact and pretty, options passed to each
 //! field; a crate's `fmt::Pointer`; and integers in another radix, negative ones as their two's
 //! complement, and in exponent form with rounding half to even.
@@ -71,6 +72,26 @@ fn through_reference<Writer: Write>(mut sink: &mut Writer) -> fmt::Result {
     Write::write_char(&mut sink, 'R')
 }
 
+/// Two digits of a number below a hundred, to any writer, unsized ones too.
+fn write_hundreds(sink: &mut (impl Write + ?Sized), number: u8) -> fmt::Result {
+    if number >= 100 {
+        return Err(fmt::Error);
+    }
+    sink.write_char(char::from(b'0' + number / 10))?;
+    sink.write_char(char::from(b'0' + number % 10))
+}
+
+struct Clock(u8, u8);
+
+impl fmt::Display for Clock {
+    fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
+        write_hundreds(formatter, self.0)?;
+        formatter.write_char(':')?;
+        emit(formatter)?;
+        write_hundreds(formatter, self.1)
+    }
+}
+
 fn writers() {
     let mut sink = Pieces::default();
     println!(
@@ -117,6 +138,13 @@ fn writers() {
     println!(
         "owned entries {OwnedEntries:?} {}",
         ENTRY_DROPS.load(Ordering::Relaxed)
+    );
+    let mut unsized_sink: Box<dyn Write> = Box::new(String::new());
+    println!(
+        "clock [{}] {:?} {:?}",
+        Clock(7, 5),
+        write!(String::new(), "{}", Clock(7, 105)),
+        write_hundreds(&mut *unsized_sink, 42)
     );
 }
 

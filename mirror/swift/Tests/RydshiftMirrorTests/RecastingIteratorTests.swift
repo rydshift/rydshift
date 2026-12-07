@@ -64,7 +64,7 @@ private enum BeadTotal: SumWitness {
     typealias Value = Int32
     typealias A = Vec<Int32>
 
-    static func sum<I, Witness0: IteratorWitness>(_ iterator: I, _ witness0: Witness0.Type)
+    static func sum<I, Witness0: IteratorWitness>(_ iterator: I, _ witness0: Witness0.Type, at location: Location)
         throws(Panic) -> Int32 where Witness0.Value == I, Witness0.Item == Vec<Int32>
     {
         var held = iterator
@@ -81,6 +81,6 @@ private enum BeadTotal: SumWitness {
     typealias ErasedTotal = RecastingSum<BeadTotal, SameRecaster<Int32>, ErasedStrand>
     let total = try ErasedTotal.sum(
         Strands(strands: [Vec(elements: [1, 2]), Vec(elements: [3])]),
-        RecastingIterator<StrandsIterator, SameRecaster<Strands>, ErasedStrand>.self)
+        RecastingIterator<StrandsIterator, SameRecaster<Strands>, ErasedStrand>.self, at: gatheringCall)
     #expect(total == 6)
 }

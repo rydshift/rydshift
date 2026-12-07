@@ -202,6 +202,13 @@ fn read_as_text() {
                 error.utf8_error(),
                 error.source().map(|source| source.to_string())
             );
+            if let Some(source) = error.source() {
+                println!(
+                    "{} {:?}",
+                    std::mem::size_of_val(source),
+                    source.downcast_ref::<std::str::Utf8Error>()
+                );
+            }
             println!("{:?}", error.into_cstring());
         }
     }

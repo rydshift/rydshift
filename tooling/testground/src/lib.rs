@@ -10,6 +10,7 @@
     binary_heap_peek_mut_refresh,
     btree_set_entry,
     closure_track_caller,
+    command_resolved_envs,
     deref_patterns,
     deref_pure_trait,
     file_buffered,
@@ -70,6 +71,7 @@ pub mod basics;
 pub mod bound_impls;
 pub mod bound_overrides;
 pub mod bound_witnesses;
+pub mod bounded_records;
 pub mod bounded_std_impls;
 pub mod bounded_std_values;
 pub mod buffered;
@@ -80,6 +82,7 @@ pub mod callables;
 pub mod caller_sites;
 pub mod captures;
 pub mod cells;
+pub mod children;
 pub mod cloned_iterators;
 pub mod clones;
 pub mod closure_ownership;
@@ -98,6 +101,7 @@ pub mod crossed_objects;
 pub mod crossed_views;
 pub mod default_consumers;
 pub mod defaulted_iterators;
+pub mod deprecated_methods;
 pub mod discards;
 pub mod drop_bounds;
 pub mod drop_glue;
@@ -108,6 +112,7 @@ pub mod environment;
 pub mod exchanges;
 pub mod exit_reports;
 pub mod extended_ones;
+pub mod family_projections;
 pub mod fields_and_names;
 pub mod files;
 pub mod floats;
@@ -117,6 +122,7 @@ pub mod format_writers;
 pub mod formatter_output;
 pub mod forwarded;
 pub mod futures;
+pub mod gathered_callers;
 pub mod generic_ops;
 pub mod generic_values;
 pub mod hash_tables;
@@ -127,6 +133,7 @@ pub mod held_crossings;
 pub mod held_objects;
 pub mod held_standards;
 pub mod holding_objects;
+pub mod homed_items;
 pub mod impl_choice;
 pub mod index_bounds;
 pub mod index_objects;
@@ -158,6 +165,7 @@ pub mod number_methods;
 pub mod object_layouts;
 pub mod object_steps;
 pub mod objects;
+pub mod opaque_returns;
 pub mod operand_places;
 pub mod operator_objects;
 pub mod options;
@@ -169,6 +177,7 @@ pub mod panic_sites;
 pub mod paths_text;
 pub mod pattern_places;
 pub mod patterns_owned;
+pub mod payload_narrowing;
 pub mod payload_panics;
 pub mod peeked_mut;
 pub mod places;
@@ -196,6 +205,8 @@ pub mod read_buffers;
 pub mod reservations;
 pub mod runs;
 pub mod self_boxed;
+pub mod shunted_collects;
+pub mod sliced_shapes;
 pub mod slices;
 pub mod sorting;
 pub mod standard_object_reaches;

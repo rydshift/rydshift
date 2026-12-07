@@ -2,11 +2,12 @@
 //! `TrustedRandomAccessNoCoerce` holds so generic code makes the same choice as concrete code.
 
 use rustc_middle::ty::{TraitRef as RustTraitRef, TypeVisitableExt};
-use rydshift_ir::call::{EqCapability, TraitId, TrustedCapability};
+use rustc_span::{Span, sym};
+use rydshift_ir::call::{EqCapability, Proof, TraitId, TrustedCapability};
 use rydshift_ir::std_item::StdTrait;
 use rydshift_ir::std_item::fmt::FmtTrait;
 
-use super::super::super::selection::{core_trait_at, select_impl, std_trait_def};
+use super::super::super::selection::{SelectedImpl, core_trait_at, select_impl, std_trait_def};
 use super::ProofCx;
 
 impl<'tcx> ProofCx<'_, 'tcx> {
@@ -32,6 +33,41 @@ impl<'tcx> ProofCx<'_, 'tcx> {
             return EqCapability::Handed;
         }
         EqCapability::No
+    }
+
+    /// Of a `PartialEq` impl that is also `Eq`, the proof of the program's impl of `Eq` where it
+    /// writes its own `assert_receiver_is_total_eq`, which the standard library's never do.
+    pub(super) fn asserted_eq(
+        &self,
+        selected: RustTraitRef<'tcx>,
+        eq: EqCapability,
+        span: Span,
+    ) -> Option<Box<Proof>> {
+        let tcx = self.resolver.tcx;
+        if eq != EqCapability::Yes || self.asserting.get() {
+            return None;
+        }
+        let eq_trait = std_trait_def(tcx, StdTrait::Eq)?;
+        let bound = RustTraitRef::new(tcx, eq_trait, [selected.self_ty()]);
+        let Some(SelectedImpl::Impl { impl_id, .. }) = select_impl(tcx, self.typing_env, bound)
+        else {
+            return None;
+        };
+        let writes_own = self.resolver.is_user(impl_id)
+            && tcx.associated_item_def_ids(impl_id).iter().any(|item| {
+                tcx.associated_item(*item)
+                    .trait_item_def_id()
+                    .is_some_and(|declared| {
+                        tcx.is_diagnostic_item(sym::assert_receiver_is_total_eq, declared)
+                    })
+            });
+        if !writes_own {
+            return None;
+        }
+        self.asserting.set(true);
+        let proof = self.selected_proof(bound, span);
+        self.asserting.set(false);
+        Some(Box::new(proof))
     }
 
     /// Whether a debugged iterator is `TrustedRandomAccessNoCoerce`. A `Zip` specializes its

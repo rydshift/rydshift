@@ -2,10 +2,12 @@
 
 use std::cell::Cell;
 use std::rc::Rc;
+use std::{boxed::Box, vec, vec::Vec};
 
 use crate::wire::handle::{
-    Address, Elements, borrow, borrow_elements, borrow_elements_mut, borrow_mut, give, release,
-    show, show_elements, take,
+    Address, Elements, Placed, borrow, borrow_elements, borrow_elements_mut, borrow_mut,
+    borrow_placed, borrow_placed_mut, give, give_boxed, release, release_placed, show,
+    show_elements, take,
 };
 use crate::wire::{Decode, Encode, Input};
 
@@ -54,9 +56,9 @@ fn a_value_held_is_lent_and_changed_where_it_is() {
     assert_eq!(unsafe { borrow::<Counted>(address) }.value, 42);
     // SAFETY: as above.
     let shown = show(unsafe { borrow::<Counted>(address) });
-    assert_eq!(shown, address);
+    assert_eq!(shown.address, address);
     // SAFETY: `address` was given for a `Counted`, and is released once.
-    unsafe { release::<Counted>(shown) };
+    unsafe { release::<Counted>(shown.address) };
     assert_eq!(drops.get(), 1);
 }
 
@@ -118,4 +120,88 @@ fn elements_are_where_they_start_and_how_many_in_the_island_s_width() {
     let mut input = Input::new(&written);
     assert_eq!(Elements::decode(&mut input), Ok(elements));
     assert_eq!(input.finish(), Ok(()));
+}
+
+/// A value whose size only a pointer to it knows: its bytes end it.
+#[repr(transparent)]
+struct Spelled([u8]);
+
+impl Spelled {
+    fn new(bytes: &[u8]) -> &Spelled {
+        // SAFETY: `Spelled` is `repr(transparent)` over the slice, so a pointer to one is a
+        // pointer to the other with the same length.
+        unsafe { &*(core::ptr::from_ref(bytes) as *const Spelled) }
+    }
+}
+
+/// What a value ends in, whose size only a pointer to it knows.
+trait Named {
+    fn name(&self) -> &'static str;
+}
+
+impl Named for u8 {
+    fn name(&self) -> &'static str {
+        "byte"
+    }
+}
+
+#[test]
+fn a_value_ending_in_a_slice_is_shown_with_its_length_and_lent_back_whole() {
+    let bytes = [3_u8, 1, 4, 1, 5];
+    let shown = show(Spelled::new(&bytes[1..4]));
+    assert_eq!(shown.extent, 3);
+    let mut written = Vec::new();
+    shown.encode(&mut written).unwrap();
+    assert_eq!(written.len(), 2 * size_of::<usize>());
+    let read = Placed::<Spelled>::decode(&mut Input::new(&written)).unwrap();
+    // SAFETY: `read` is where `bytes` is lent, which nothing changes while it is.
+    assert_eq!(&unsafe { borrow_placed(read) }.0, &[1, 4, 1]);
+}
+
+#[test]
+fn a_sized_value_is_placed_by_its_address_alone() {
+    let value = 9_u32;
+    let shown = show(&value);
+    let mut written = Vec::new();
+    shown.encode(&mut written).unwrap();
+    assert_eq!(written.len(), size_of::<usize>());
+    let read = Placed::<u32>::decode(&mut Input::new(&written)).unwrap();
+    // SAFETY: `read` is where `value` is lent, which nothing changes while it is.
+    assert_eq!(*unsafe { borrow_placed(read) }, 9);
+}
+
+#[test]
+fn a_boxed_value_ending_in_a_slice_is_given_changed_and_released() {
+    let boxed: Box<[Counted]> = vec![counted(1).0, counted(2).0].into_boxed_slice();
+    let drops: Vec<Rc<Cell<u32>>> = boxed.iter().map(|held| Rc::clone(&held.drops)).collect();
+    let placed = give_boxed(boxed);
+    assert_eq!(placed.extent, 2);
+    // SAFETY: `placed` was given for the slice, which nothing else reaches while it is lent.
+    let changed = unsafe { borrow_placed_mut(placed) };
+    if let Some(second) = changed.get_mut(1) {
+        second.value = 20;
+    }
+    // SAFETY: as above, and nothing changes it while it is lent.
+    let values: Vec<u32> = unsafe { borrow_placed(placed) }
+        .iter()
+        .map(|held| held.value)
+        .collect();
+    assert_eq!(values, vec![1, 20]);
+    // SAFETY: `placed` was given for the slice, and is released once.
+    unsafe { release_placed(placed) };
+    assert!(drops.iter().all(|count| count.get() == 1));
+}
+
+#[test]
+fn a_value_ending_in_a_trait_object_is_placed_with_its_vtable() {
+    let boxed: Box<dyn Named> = Box::new(7_u8);
+    let placed = give_boxed(boxed);
+    let mut written = Vec::new();
+    placed.encode(&mut written).unwrap();
+    assert_eq!(written.len(), 2 * size_of::<usize>());
+    let read = Placed::<dyn Named>::decode(&mut Input::new(&written)).unwrap();
+    // SAFETY: `read` is where the box is, which nothing changes while it is lent.
+    assert_eq!(unsafe { borrow_placed(read) }.name(), "byte");
+    // SAFETY: `read` was given for the box, and is released once.
+    unsafe { release_placed(read) };
 }

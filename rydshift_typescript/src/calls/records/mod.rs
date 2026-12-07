@@ -5,12 +5,14 @@ mod clones;
 pub(crate) mod conversions;
 mod defaults;
 pub(crate) mod env;
+mod factories;
 pub(crate) mod fixed;
 pub(crate) mod held;
 mod implied;
 mod io_reads;
 mod io_writes;
 mod iterator_defaults;
+mod knots;
 pub(crate) mod members;
 mod net;
 pub(crate) mod operators;
@@ -26,7 +28,6 @@ mod tries;
 mod vtables;
 
 use oxc_ast::ast::Expression as JsExpression;
-use rydshift_ir::call::supertraits::SupertraitStep;
 use rydshift_ir::call::{EqCapability, Proof, ProofSource, TraitId};
 use rydshift_ir::generics::TraitRef;
 use rydshift_ir::std_item::c_str::CStrType;
@@ -40,13 +41,12 @@ use super::super::runtime::iterator::{IterMethod, IteratorRecordMethod};
 use super::super::runtime::records::{HasherForwarding, RefRecordMethod};
 use super::super::runtime::trait_records::{TraitMethod, TraitRecordMember};
 use members::runtime_bound;
-use supertraits::is_own_record;
 
 impl<'a> TsCodegen<'_, 'a> {
     /// The record `bound` proves. It is the program's own wherever it is handed, so its members
     /// hold their integers as the program does.
     pub(crate) fn trait_record(&self, bound: &Proof, span: SpanId) -> Option<JsExpression<'a>> {
-        self.as_program(|| self.handed_record(bound, span))
+        self.as_program(|| self.knotted_record(bound, span))
     }
 
     fn handed_record(&self, bound: &Proof, span: SpanId) -> Option<JsExpression<'a>> {
@@ -62,9 +62,23 @@ impl<'a> TsCodegen<'_, 'a> {
         }
         if bound.trait_ref.trait_id == TraitId::Std(StdTrait::PartialEq) {
             record = match bound.eq {
-                EqCapability::Yes => self
-                    .js
-                    .object_with_spread(record, [("isEq".to_string(), self.js.bool(true))]),
+                EqCapability::Yes => {
+                    // The program's `Eq` that writes its own method hands it beside.
+                    let asserted = match &bound.asserted {
+                        Some(asserted) => Some((
+                            TraitMethod::AssertReceiverIsTotalEq.as_str().to_string(),
+                            self.js.member(
+                                self.handed_record(asserted, span)?,
+                                TraitMethod::AssertReceiverIsTotalEq.as_str(),
+                            ),
+                        )),
+                        None => None,
+                    };
+                    self.js.object_with_spread(
+                        record,
+                        std::iter::once(("isEq".to_string(), self.js.bool(true))).chain(asserted),
+                    )
+                }
                 EqCapability::No => self
                     .js
                     .object_with_spread(record, [("isEq".to_string(), self.js.bool(false))]),
@@ -219,7 +233,10 @@ impl<'a> TsCodegen<'_, 'a> {
                 return Some(if !factory {
                     record
                 } else if inferred {
-                    self.js.call(record, arguments)
+                    match self.factory_type_arguments(symbol, bound) {
+                        Some(types) => self.js.call_typed(record, types, arguments),
+                        None => self.js.call(record, arguments),
+                    }
                 } else {
                     // After its own type arguments, the types of the associated types the type it
                     // is for names, which its factory declares.
@@ -285,12 +302,17 @@ impl<'a> TsCodegen<'_, 'a> {
                         .map(|declared| &declared.self_ty),
                     Some(Type::Reference { .. })
                 );
-        // A reference's record is its referent's, but an iterator's, whose `&mut I` forwards less.
+        // A reference's record is its referent's, but an iterator's, whose `&mut I` forwards less,
+        // and an error's, whose `description` is the trait's default (`error_record`).
         if !declared_reference_view
-            && bound.trait_ref.trait_id != TraitId::Std(StdTrait::Iterator)
+            && !matches!(
+                bound.trait_ref.trait_id,
+                TraitId::Std(StdTrait::Iterator | StdTrait::Error)
+            )
             && let Type::Reference { mutable, pointee } = &bound.trait_ref.self_ty
             && let [nested] = bound.nested.as_ref()
             && nested.trait_ref.trait_id == bound.trait_ref.trait_id
+            && nested.trait_ref.self_ty == **pointee
         {
             let record = self.trait_record(nested, span)?;
             let record = self.record_of_reference(*mutable, pointee, bound, record);
@@ -447,25 +469,6 @@ impl<'a> TsCodegen<'_, 'a> {
             }
         };
         self.standard_type_record(bound, member, span)
-    }
-
-    /// The record `steps` reach from `record`, one of the trait `from`.
-    pub(crate) fn supertrait_record(
-        &self,
-        mut record: JsExpression<'a>,
-        mut from: TraitId,
-        steps: &[SupertraitStep],
-        span: SpanId,
-    ) -> Option<JsExpression<'a>> {
-        for step in steps {
-            if !is_own_record(from, step.trait_id) {
-                record = self
-                    .js
-                    .member(record, &self.supertrait_member(from, *step, span)?);
-            }
-            from = step.trait_id;
-        }
-        Some(record)
     }
 }
 

@@ -108,6 +108,9 @@ pub const fn std_field_member(field: StdField) -> Option<&'static str> {
             Some("0")
         }
         StdField::WrappingValue | StdField::SaturatingValue => None,
+        StdField::OutputStatus => Some("status"),
+        StdField::OutputStdout => Some("stdout"),
+        StdField::OutputStderr => Some("stderr"),
     }
 }
 

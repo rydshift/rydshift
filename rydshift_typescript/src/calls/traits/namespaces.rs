@@ -182,6 +182,7 @@ pub(super) fn nested_std_namespace(std_type: StdType) -> Option<RuntimeValue> {
         | StdType::CStr(_)
         | StdType::Env(_)
         | StdType::Fs(_)
+        | StdType::Process(_)
         | StdType::ProcMacro(_)
         | StdType::IoError
         | StdType::IoErrorKind

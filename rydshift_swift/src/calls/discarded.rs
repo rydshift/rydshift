@@ -80,6 +80,7 @@ impl Discarding {
             | StdItem::CStr(_)
             | StdItem::Env(_)
             | StdItem::Fs(_)
+            | StdItem::Process(_)
             | StdItem::ProcMacro(_)
             | StdItem::SyncOnce(_)
             | StdItem::Num(_)
@@ -112,6 +113,7 @@ fn choice_of(function: CmpFunction) -> Option<Choice> {
         | CmpFunction::PartialCmp
         | CmpFunction::PartialEq
         | CmpFunction::PartialNe
+        | CmpFunction::AssertReceiverIsTotalEq
         | CmpFunction::OrdCmp
         | CmpFunction::OrderingThen
         | CmpFunction::OrderingThenWith

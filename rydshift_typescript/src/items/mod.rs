@@ -10,10 +10,14 @@ mod copies;
 mod defaults;
 pub(crate) mod dictionaries;
 mod families;
+mod generic_scope;
 mod impl_records;
 mod method_generics;
+mod overloads;
+mod projected_bounds;
 pub(crate) mod projections;
 mod promised;
+mod proved_families;
 pub(super) mod substitutions;
 mod try_fold;
 
@@ -32,7 +36,7 @@ use super::TsCodegen;
 use super::body::Dest;
 use super::body::diverges;
 use super::js::{Function as JsFunction, Param as JsParam, TypeParam, Visibility};
-use super::names::{Positional, value_case};
+use super::names::value_case;
 use super::runtime::RuntimeValue;
 use super::runtime::types::RuntimeType;
 use super::types::held_as_runtime_hasher;
@@ -250,7 +254,17 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
         self.located_callable_parameters.set(located_callables);
         let (parameters, function_body) = match &function.code {
             Code::Body { params, body } => (params, body),
-            Code::Island(island) => return self.island_binding(function, island),
+            Code::Island(island) => {
+                // A slice of values the island keeps crosses as where they are, which the
+                // binding names; translated code holds a slice of handles.
+                let outer = self.island_signature.replace(true);
+                let binding = match &island.proxied {
+                    Some(proxied) => self.proxied_binding(function, parent, island, proxied),
+                    None => self.island_binding(function, island),
+                };
+                self.island_signature.set(outer);
+                return binding;
+            }
         };
         let try_fold = self.try_fold_override(function);
         self.try_fold.replace(try_fold);
@@ -267,59 +281,14 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
             }
         }
         self.start_body(function_body);
-        *self.bounds.borrow_mut() = parent
-            .into_iter()
-            .flat_map(|generics| &generics.bounds)
-            .chain(&function.generics.bounds)
-            .cloned()
-            .collect();
-        self.projections.borrow_mut().clear();
-        self.projections.borrow_mut().extend(
-            parent
-                .into_iter()
-                .flat_map(|generics| &generics.projections)
-                .chain(&function.generics.projections)
-                .map(|equality| (equality.projection.clone(), equality.value.clone())),
-        );
-        let fixed = self.fixed_by_traits(
-            parent
-                .into_iter()
-                .flat_map(|generics| &generics.bounds)
-                .chain(&function.generics.bounds),
-        );
-        self.projections.borrow_mut().extend(fixed);
-        self.projection_names.borrow_mut().clear();
-        let unresolved = self.unresolved_projections(
+        let unresolved = self.enter_generics(
+            function,
             parent,
-            &function.generics,
             parameters
                 .iter()
                 .map(|param| &param.ty)
                 .chain(std::iter::once(&function.output)),
         );
-        self.projection_names.borrow_mut().extend(
-            unresolved.iter().enumerate().map(|(index, projection)| {
-                (projection.clone(), Positional::Associated.name(index))
-            }),
-        );
-        self.callable_parameters.borrow_mut().clear();
-        for param in parent
-            .into_iter()
-            .flat_map(|generics| &generics.params)
-            .chain(&function.generics.params)
-        {
-            if let GenericParamKind::Type = param.kind
-                && let Some(callable) = self.callable_parameter_type(
-                    &Type::Parameter(param.id.clone()),
-                    parent,
-                    &function.generics,
-                )
-            {
-                self.callable_parameters
-                    .borrow_mut()
-                    .insert(param.id.clone(), callable);
-            }
-        }
         let mut params: Vec<JsParam<'a>> = parameters
             .iter()
             .map(|param| {
@@ -339,37 +308,7 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
                 }
             })
             .collect();
-        params.extend(
-            parent
-                .into_iter()
-                .flat_map(|generics| &generics.params)
-                .chain(&function.generics.params)
-                .filter_map(|param| {
-                    let GenericParamKind::Const(ty) = &param.kind else {
-                        return None;
-                    };
-                    Some(JsParam {
-                        name: self.const_parameter(&param.id),
-                        ty: Some(self.compile_type(ty)),
-                        optional: false,
-                    })
-                }),
-        );
-        self.append_bound_parameters(
-            parent
-                .into_iter()
-                .flat_map(|generics| generics.bounds.iter())
-                .chain(function.generics.bounds.iter()),
-            &mut params,
-        );
-        params.extend(self.bind_layouts(function.symbol));
-        // A `#[track_caller]` function is handed its caller's location, before the glue a caller
-        // may leave out.
-        if function.caller.tracks() {
-            params.push(self.caller_param());
-        }
-        params.extend(self.bind_codecs(function.symbol));
-        params.extend(self.bind_parameter_glue(parent, &function.generics));
+        self.generic_params(function, parent, &mut params);
         // What a callback writes is no value of the function's output.
         let made = matches!(returned, FunctionBody::Made(_));
         let returned_value = match &returned {
@@ -411,29 +350,7 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
             );
         }
         JsFunction {
-            type_params: parent
-                .into_iter()
-                .flat_map(|generics| &generics.params)
-                .chain(&function.generics.params)
-                .filter_map(|param| match param.kind {
-                    // A parameter that stands for a callable is one of its signature.
-                    GenericParamKind::Type => Some(TypeParam {
-                        default: None,
-                        name: self.generic_parameter(&param.id),
-                        constraint: self
-                            .callable_parameters
-                            .borrow()
-                            .get(&param.id)
-                            .map(|callable| self.compile_type(callable)),
-                    }),
-                    GenericParamKind::Const(_) => None,
-                })
-                .chain(
-                    (0..unresolved.len()).map(|index| {
-                        self.associated_type_param(&Positional::Associated.name(index))
-                    }),
-                )
-                .collect(),
+            type_params: self.generic_type_params(function, parent, unresolved.len()),
             params,
             return_type: if made {
                 self.js.ty_unknown()
@@ -458,6 +375,7 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
         } else {
             Visibility::Local
         };
+        let overload = self.fixed_overload(function, None);
         let generated = self.function(function, None, true);
         let promised = self
             .naming
@@ -468,7 +386,14 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
                     self.promised_function(function, &generated, self.js.ident(&name.binding))?;
                 Some(self.js.function_decl(public, Visibility::Exported, wrapper))
             });
-        let mut statements = vec![self.js.function_decl(&name.binding, visibility, generated)];
+        let mut statements: Vec<Statement<'a>> = overload
+            .map(|overload| {
+                self.js
+                    .function_overload(&name.binding, visibility, overload)
+            })
+            .into_iter()
+            .collect();
+        statements.push(self.js.function_decl(&name.binding, visibility, generated));
         statements.extend(promised);
         statements
     }
@@ -478,16 +403,28 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
         function: &'ir Function,
         generics: &Generics,
         located_callables: bool,
-    ) -> Option<Statement<'a>> {
-        let name = self.naming.symbols.get(&function.symbol)?;
-        Some(self.js.function_decl(
-            &name.binding,
-            if self.naming.exports.contains(&function.symbol) {
-                Visibility::Exported
-            } else {
-                Visibility::Local
-            },
-            self.function(function, Some(generics), located_callables),
-        ))
+    ) -> Vec<Statement<'a>> {
+        let Some(name) = self.naming.symbols.get(&function.symbol) else {
+            return Vec::new();
+        };
+        let visibility = if self.naming.exports.contains(&function.symbol) {
+            Visibility::Exported
+        } else {
+            Visibility::Local
+        };
+        let overload = self.fixed_overload(function, Some(generics));
+        let generated = self.function(function, Some(generics), located_callables);
+        overload
+            .map(|overload| {
+                self.js
+                    .function_overload(&name.binding, visibility, overload)
+            })
+            .into_iter()
+            .chain(std::iter::once(self.js.function_decl(
+                &name.binding,
+                visibility,
+                generated,
+            )))
+            .collect()
     }
 }

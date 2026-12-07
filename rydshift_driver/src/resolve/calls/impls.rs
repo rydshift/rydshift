@@ -39,13 +39,18 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             // what a `Once` calls.
             StdItem::Once(_) | StdItem::SyncOnce(_) => Vec::new(),
             // What a type's identity is read of: `TypeId::of`'s and a downcast's type argument,
-            // the last of `Box::downcast`'s, after its allocator.
+            // the last of `Box::downcast`'s, after its allocator. A `dyn Error`'s methods, of an
+            // impl of no parameters, take only the type.
             StdItem::Any(function) => match function {
                 AnyFunction::BoxDowncast => generic_args.types().last(),
                 AnyFunction::TypeOf
                 | AnyFunction::Is
                 | AnyFunction::DowncastRef
-                | AnyFunction::DowncastMut => generic_args.types().next(),
+                | AnyFunction::DowncastMut
+                | AnyFunction::ErrorIs
+                | AnyFunction::ErrorDowncastRef
+                | AnyFunction::ErrorDowncastMut
+                | AnyFunction::ErrorBoxDowncast => generic_args.types().next(),
             }
             .map(|named| self.prove(StdTrait::Any, named, &[], span))
             .into_iter()
@@ -80,13 +85,14 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                 self.collection_method_impls(call, generic_args, site, span)
             }
             StdItem::Duration(_) | StdItem::Net(_) => Vec::new(),
-            // A path, environment or file system function's bound views what it is handed, and
-            // `CString::new`'s makes a vector of it.
+            // A path, environment, file system or process function's bound views what it is
+            // handed, or converts it, and `CString::new`'s makes a vector of it.
             StdItem::Io(_)
             | StdItem::Path(_)
             | StdItem::CStr(_)
             | StdItem::Env(_)
             | StdItem::Fs(_)
+            | StdItem::Process(_)
             | StdItem::ProcMacro(_) => self.call_proofs(def_id, generic_args, span),
             StdItem::Cell(function) => self.cell_impls(function, generic_args, span),
             StdItem::Char(
@@ -156,6 +162,13 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                 | CmpFunction::OrderingIsNe
                 | CmpFunction::DiscriminantValue,
             ) => self.call_proofs(def_id, generic_args, span),
+            // The record of `PartialEq` carries what an impl of `Eq` writes of its own.
+            StdItem::Cmp(CmpFunction::AssertReceiverIsTotalEq) => generic_args
+                .types()
+                .next()
+                .map(|value| self.prove(StdTrait::PartialEq, value, &[], span))
+                .into_iter()
+                .collect(),
             StdItem::Hint(HintFunction::BlackBox | HintFunction::SpinLoop) => Vec::new(),
             StdItem::Library(function) => self.library_impls(function, generic_args, span),
             // `Argument::new_debug<T: Debug>(&T)`: the bound is on `T`, which a

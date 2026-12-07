@@ -3,6 +3,10 @@
 
 use std::collections::BTreeSet;
 
+use super::classification::proxies::{Answered, Handed, Receiver};
+use crate::body::Body;
+use crate::expression::Expression;
+use crate::generics::GenericParamId;
 use crate::item::{Code, Function, Item};
 use crate::symbol::SymbolId;
 use crate::types::{FloatType, IntType, Type};
@@ -165,9 +169,50 @@ pub struct IslandParam {
 
 /// A function set aside for an island, the export it is reached through, and how its values
 /// cross to it.
-#[derive(serde::Serialize, serde::Deserialize, Clone, PartialEq, Eq, Debug)]
+#[derive(serde::Serialize, serde::Deserialize, Debug)]
 pub struct Island {
     pub export: String,
     pub convention: Convention,
     pub params: Vec<IslandParam>,
+    /// Of a generic function, what the island's proxy of each of its type parameters calls.
+    pub proxied: Option<Box<Proxied>>,
+}
+
+/// The program's implementations a generic island function reaches through the proxies of its
+/// slots: its type parameters, and the associated types their bounds leave to the program's impls
+/// (`docs/whitepaper/generic-islands.md`).
+#[derive(serde::Serialize, serde::Deserialize, Debug)]
+pub struct Proxied {
+    /// The type of each slot, a parameter or a projection, in the order the export reads the
+    /// entries of their implementations.
+    pub slots: Vec<Type>,
+    /// Where the locals of the methods' calls are declared.
+    pub body: Body,
+    /// Each method a proxy forwards, at the number the island calls it by.
+    pub methods: Vec<ProxiedMethod>,
+    /// Each type parameter a bound of a type naming none of them fixes, which the island writes
+    /// as that type: the records the methods' calls are handed are that type's.
+    pub fixed: Vec<FixedParameter>,
+}
+
+/// A type parameter of a generic island function a bound fixes, and the type it fixes it to.
+#[derive(serde::Serialize, serde::Deserialize, Clone, Debug)]
+pub struct FixedParameter {
+    pub parameter: GenericParamId,
+    pub ty: Type,
+}
+
+/// A method a proxy forwards to the program's implementation.
+#[derive(serde::Serialize, serde::Deserialize, Clone, Debug)]
+pub struct ProxiedMethod {
+    /// The place of the slot whose proxy forwards it: a method with no receiver is called for
+    /// the slot's implementations.
+    pub slot: usize,
+    pub receiver: Receiver,
+    /// A closure that calls the program's implementation with the method's arguments.
+    pub call: Expression,
+    /// The type of each argument, the receiver first, and how the island hands it.
+    pub inputs: Vec<(Type, Handed)>,
+    pub output: Type,
+    pub answered: Answered,
 }

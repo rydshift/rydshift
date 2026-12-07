@@ -6,7 +6,7 @@
 
 use oxc_ast::ast::Expression as JsExpression;
 use oxc_span::SPAN;
-use rydshift_ir::call::{Call, ProofSource, TraitId};
+use rydshift_ir::call::{Call, Proof, ProofSource, TraitId};
 use rydshift_ir::generics::Generics;
 use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
@@ -38,20 +38,17 @@ pub(crate) struct Called<'c> {
 }
 
 impl<'a> TsCodegen<'_, 'a> {
-    /// `value`, of `ty`, as the function generic code takes where `ty` is a type of the program's
-    /// that implements a function trait the call's proofs select; `value` itself otherwise.
-    pub(super) fn program_callable(
-        &self,
-        value: JsExpression<'a>,
+    /// The proof among `proofs` that `ty`, a type of the program's, implements a function trait,
+    /// and the method of the trait a call of the value is.
+    pub(super) fn function_proof<'p>(
         ty: &Type,
-        call: &Call,
-        span: SpanId,
-    ) -> JsExpression<'a> {
+        proofs: impl IntoIterator<Item = &'p Proof>,
+    ) -> Option<(&'p Proof, &'static str)> {
         let held = ty.peel_references();
         if !matches!(held, Type::Adt(..)) {
-            return value;
+            return None;
         }
-        let Some((proof, method)) = call.proofs.iter().find_map(|proof| {
+        proofs.into_iter().find_map(|proof| {
             let method = match proof.trait_ref.trait_id {
                 TraitId::Std(StdTrait::Fn) => "call",
                 TraitId::Std(StdTrait::FnMut) => "call_mut",
@@ -59,7 +56,20 @@ impl<'a> TsCodegen<'_, 'a> {
                 TraitId::Std(_) | TraitId::User(_) => return None,
             };
             (proof.trait_ref.self_ty.peel_references() == held).then_some((proof, method))
-        }) else {
+        })
+    }
+
+    /// `value`, of `ty`, as the function generic code takes where `ty` is a type of the program's
+    /// that implements a function trait `proofs` select; `value` itself otherwise.
+    pub(crate) fn program_callable<'p>(
+        &self,
+        value: JsExpression<'a>,
+        ty: &Type,
+        proofs: impl IntoIterator<Item = &'p Proof>,
+        span: SpanId,
+    ) -> JsExpression<'a> {
+        let held = ty.peel_references();
+        let Some((proof, method)) = Self::function_proof(ty, proofs) else {
             return value;
         };
         // The impl's method, which a call of the value is.
@@ -144,7 +154,7 @@ impl<'a> TsCodegen<'_, 'a> {
     /// Whether `call` hands generic code a value of the program's that implements a function
     /// trait, which it is handed as the function made of it.
     pub(crate) fn converts_program_callables(call: &Call) -> bool {
-        call.proofs.iter().any(|proof| {
+        call.callable_proofs().any(|proof| {
             matches!(
                 proof.trait_ref.trait_id,
                 TraitId::Std(StdTrait::Fn | StdTrait::FnMut | StdTrait::FnOnce)
@@ -223,7 +233,7 @@ impl<'a> TsCodegen<'_, 'a> {
             .callable_parameter_type(declared, parent, own)
             .is_some()
         {
-            return self.program_callable(value, actual, call, span);
+            return self.program_callable(value, actual, call.callable_proofs(), span);
         }
         // A borrow of one is the function that calls it through the borrow, and a borrow of what
         // holds one lends it turned in place for the call.
@@ -239,7 +249,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 if *mutable {
                     return self.lent_program_callable(value, actual, made, call, span);
                 }
-                return self.program_callable(value, actual, call, span);
+                return self.program_callable(value, actual, call.callable_proofs(), span);
             }
             return self.lent_callables(
                 value,
@@ -403,7 +413,7 @@ impl<'a> TsCodegen<'_, 'a> {
         {
             let held = actual.peel_references();
             return matches!(held, Type::Adt(..))
-                && call.proofs.iter().any(|proof| {
+                && call.callable_proofs().any(|proof| {
                     matches!(
                         proof.trait_ref.trait_id,
                         TraitId::Std(StdTrait::Fn | StdTrait::FnMut | StdTrait::FnOnce)

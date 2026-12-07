@@ -7,6 +7,7 @@
     closure_track_caller,
     core_io_borrowed_buf,
     exact_size_is_empty,
+    extend_one,
     fmt_helpers_for_derive,
     fn_traits,
     iter_advance_by,

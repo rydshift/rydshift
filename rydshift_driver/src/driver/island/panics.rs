@@ -23,14 +23,15 @@ pub(super) fn flags(panics: Panics) -> &'static [&'static str] {
     }
 }
 
-/// What of the standard library the island's build compiles, with the strategy's panic runtime:
-/// what `target` asks for, and always under an immediate abort, which every crate it links must
-/// be compiled for. A target's own standard library links either other runtime.
+/// What of the standard library the island's build compiles, `proc_macro` with it as a sysroot
+/// holds it, with the strategy's panic runtime: what `target` asks for, and always under an
+/// immediate abort, which every crate it links must be compiled for. A target's own standard
+/// library links either other runtime.
 pub(super) fn build_std(panics: Panics, target: &IslandTarget) -> Option<&'static str> {
     match (panics, target.build_std) {
-        (Panics::Throw, true) => Some("-Zbuild-std=std,panic_unwind"),
+        (Panics::Throw, true) => Some("-Zbuild-std=std,proc_macro,panic_unwind"),
         (Panics::Abort, true) | (Panics::ImmediateAbort, true | false) => {
-            Some("-Zbuild-std=std,panic_abort")
+            Some("-Zbuild-std=std,proc_macro,panic_abort")
         }
         (Panics::Throw | Panics::Abort, false) => None,
     }
@@ -190,15 +191,15 @@ mod tests {
         };
         assert_eq!(
             build_std(Panics::Throw, &compiled),
-            Some("-Zbuild-std=std,panic_unwind")
+            Some("-Zbuild-std=std,proc_macro,panic_unwind")
         );
         assert_eq!(
             build_std(Panics::Abort, &compiled),
-            Some("-Zbuild-std=std,panic_abort")
+            Some("-Zbuild-std=std,proc_macro,panic_abort")
         );
         assert_eq!(
             build_std(Panics::ImmediateAbort, &compiled),
-            Some("-Zbuild-std=std,panic_abort")
+            Some("-Zbuild-std=std,proc_macro,panic_abort")
         );
         Ok(())
     }
@@ -209,7 +210,7 @@ mod tests {
         assert_eq!(build_std(Panics::Abort, &native()), None);
         assert_eq!(
             build_std(Panics::ImmediateAbort, &native()),
-            Some("-Zbuild-std=std,panic_abort")
+            Some("-Zbuild-std=std,proc_macro,panic_abort")
         );
     }
 }

@@ -122,8 +122,9 @@ impl<'a> TsCodegen<'_, 'a> {
                 ty: Some(self.iterable_dictionary(element)),
                 optional: false,
             },
-            self.taken_glue(),
         ]);
+        params.push(self.location_param());
+        params.push(self.taken_glue());
         let (method, output) = if extends {
             (TraitMethod::Extend, Type::Unit)
         } else {

@@ -18,13 +18,16 @@ mod option_deref;
 mod pointers;
 mod proofs;
 mod provided;
+pub(in crate::resolve) mod proxied;
 mod resolved;
 mod site;
 mod slices;
 mod std_methods;
 mod std_traits;
 mod string_impls;
+mod struct_callables;
 mod templates;
+mod thir_parts;
 mod threads;
 mod tried;
 mod unchecked_casts;
@@ -34,12 +37,12 @@ mod values;
 mod wrapped;
 
 use rustc_hir::def_id::DefId;
-use rustc_middle::thir::{ExprId, ExprKind};
+use rustc_middle::thir::ExprId;
 use rustc_middle::ty::{GenericArgsRef, TraitRef as RustTraitRef, Ty, TyKind};
 use rustc_span::{Span, sym};
 use rydshift_ir::call::std_methods::StdTraitMethod;
 use rydshift_ir::call::{Call, CallItem, TraitId, TraitMethodId};
-use rydshift_ir::expression::{CallReceiver, Expression, ExpressionKind, Literal};
+use rydshift_ir::expression::{CallReceiver, Expression, ExpressionKind};
 use rydshift_ir::need::Need;
 use rydshift_ir::std_item::StdType;
 use rydshift_ir::std_item::item::StdItem;
@@ -132,8 +135,8 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             self.collected_by_try_collect(site, def_id, generic_args)
         {
             let mut made = self.call_item(site, collect, collected, operands);
-            if let ExpressionKind::Call { call, .. } = &mut made.kind {
-                call.provided = self.provided_call(def_id, generic_args, site.span);
+            if let ExpressionKind::Call { call, arguments } = &mut made.kind {
+                call.provided = self.provided_call(def_id, generic_args, arguments, site.span);
             }
             return made;
         }
@@ -440,9 +443,11 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             }
         };
         let mut kind = kind;
-        if let ExpressionKind::Call { call, .. } = &mut kind {
+        if let ExpressionKind::Call { call, arguments } = &mut kind {
             call.caller = caller;
-            call.site = Some(self.caller(site.fn_span));
+            // A site the call was made with is where the library calls the impl from, as
+            // `collect` calls `from_iter`; any other call is handed its own.
+            call.site = call.site.or(Some(self.caller(site.fn_span)));
             // A standard call through a bound reaches an impl's own of the method where the
             // bound's impl writes one.
             if matches!(
@@ -453,7 +458,10 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                         ..
                     }
             ) {
-                call.provided = self.provided_call(def_id, generic_args, span);
+                call.provided = self.provided_call(def_id, generic_args, arguments, span);
+            }
+            if matches!(call.item, CallItem::Std(_)) {
+                self.struct_callables(def_id, generic_args, site, arguments);
             }
         }
         let expression = Expression {
@@ -462,33 +470,5 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             span: self.resolver.span(span),
         };
         self.resolver.crossing_integers(expression, def_id)
-    }
-
-    pub(in crate::resolve) fn unresolved_expression(&self, id: ExprId) -> Expression {
-        let expression = &self.thir[id];
-        Expression {
-            kind: ExpressionKind::Literal(Literal::Unit),
-            ty: self.ty(expression.ty, expression.span),
-            span: self.resolver.span(expression.span),
-        }
-    }
-
-    pub(in crate::resolve) fn strip_scopes(&self, mut id: ExprId) -> ExprId {
-        while let ExprKind::Scope { value, .. } = &self.thir[id].kind {
-            id = *value;
-        }
-        id
-    }
-
-    /// The type of the call's receiver, under the borrows and coercions around it.
-    fn call_argument_source_type(&self, site: &CallSite<'tcx>) -> Option<Ty<'tcx>> {
-        site.underlying.first().copied()
-    }
-
-    fn container_element(&self, ty: Ty<'tcx>) -> Option<Ty<'tcx>> {
-        match ty.peel_refs().kind() {
-            TyKind::Adt(_, arguments) => arguments.types().next(),
-            _ => None,
-        }
     }
 }

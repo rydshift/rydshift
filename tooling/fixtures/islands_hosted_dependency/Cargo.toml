@@ -1,0 +1,15 @@
+[package]
+name = "fixtures_islands_hosted_dependency"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[lib]
+
+[dependencies]
+fixtures_islands_hosted_base = { path = "../islands_hosted_base" }
+
+# A fixture is a program whose panics, indexing, unwrapping and `dbg!` are what it tests.
+[lints.clippy]
+allow_attributes = "deny"
+allow_attributes_without_reason = "deny"

@@ -9,6 +9,7 @@ use rydshift_ir::call::TypeIdentity;
 use rydshift_ir::island::classification::records::{Ways, Writer};
 use rydshift_ir::std_item::StdTrait;
 
+use super::proxies::values::is_values_module;
 use super::{Crosser, Walked};
 use crate::resolve::selection::{holds, std_trait_def};
 
@@ -67,9 +68,14 @@ impl<'tcx> Crosser<'_, 'tcx> {
                         .instantiate_identity()
                         .skip_normalization()
                 })
+                // An island value's type stands for a value of the island's, which an error the
+                // island makes holds as that value's own type.
                 .filter(|ty| {
                     matches!(ty.kind(), TyKind::Adt(adt, arguments)
-                        if adt.did().is_local() && arguments.is_empty())
+                    if arguments.is_empty()
+                        && adt.did().as_local().is_some_and(|local| {
+                            !is_values_module(tcx, tcx.local_parent(local))
+                        }))
                 })
                 .filter(|ty| {
                     [send, sync].into_iter().all(|bound| {

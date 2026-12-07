@@ -1,6 +1,20 @@
 // The `Island` namespace: exactly the functions generated code reaches through it.
 export { begin, call, claim, load, send, sendChanging } from "../island.ts";
-export { copiedHandle, copyHandle, handle, handleElements, release } from "../handle.ts";
+export { copiedHandle, copyHandle, handle, handleElements, release, wideHandle } from "../handle.ts";
+export {
+  proxies,
+  proxiesEnd,
+  proxyChanged,
+  proxyMoved,
+  proxyMutable,
+  proxyOwned,
+  proxySlot,
+  proxyRead,
+  proxyReferenced,
+  proxyReferencedMutable,
+  proxyShared,
+  proxyTypes,
+} from "../proxies.ts";
 export {
   closureMade,
   dynObject,
@@ -12,9 +26,11 @@ export {
   registerMadeValues,
   registerMaker,
   registerObject,
+  registerPayload,
   registerValue,
 } from "../registered.ts";
-export { fmtError, formatted, formatter } from "../format.ts";
+export { fmtError, formatted, formatter, lentFormatter } from "../format.ts";
+export { lending, shared } from "../shared.ts";
 export {
   binaryHeap,
   bound,
@@ -108,7 +124,6 @@ export {
 export {
   array,
   finish,
-  hashMap,
   names,
   of,
   option,
@@ -123,6 +138,7 @@ export {
   vec,
   writeVariant,
 } from "../wire.ts";
+export { hashMap, hashSet } from "../hashed.ts";
 export { lazy, recursive } from "../makers.ts";
 export { cursor, fsTryLockError, ioChain, ioEmpty, ioError, ioRepeat, ioSink, ioTake, seekFrom } from "../io-messages.ts";
 export { bufReader, bufWriter, intoInnerError, lineWriter, writerPanicked } from "../buffered-messages.ts";

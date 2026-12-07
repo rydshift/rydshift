@@ -8,14 +8,16 @@ use rydshift_ir::call::{Proof, TraitId};
 use rydshift_ir::operator::Overflow;
 use rydshift_ir::std_item::iter::IterFunction;
 use rydshift_ir::std_item::{StdTrait, StdType};
-use rydshift_ir::symbol::SpanId;
+use rydshift_ir::std_sites::IteratorsSite;
+use rydshift_ir::symbol::{SpanId, StdPanicSite};
 use rydshift_ir::types::{IntType, Type};
 
 use super::collect::Stops;
 use crate::body::Lowering;
+use crate::body::locations::std_location;
 use crate::runtime::Runtime;
 use crate::runtime::thrown::panics;
-use crate::swift::{Expression as SwiftExpression, Literal, Statement};
+use crate::swift::{Argument, Expression as SwiftExpression, Literal, Statement};
 use crate::types::{float, integer};
 use crate::witnesses::calls::handed;
 
@@ -52,10 +54,29 @@ impl<'ir> Lowering<'ir, '_> {
             let item = self.ty(item, span)?;
             let stepping =
                 Runtime::IteratingAs.ty(vec![item.clone(), Runtime::Iter.ty(vec![item])]);
+            // `sum` and `product` call the impl's where one that tracks reports.
+            let (member, site) = if sum {
+                ("sum", IteratorsSite::SumSum)
+            } else {
+                ("product", IteratorsSite::ProductProduct)
+            };
             return Some(
                 self.witness(proof, span)?
-                    .member(if sum { "sum" } else { "product" })
-                    .call(vec![iterator, SwiftExpression::Metatype(stepping)])
+                    .member(member)
+                    .call_with(vec![
+                        Argument {
+                            label: None,
+                            value: iterator,
+                        },
+                        Argument {
+                            label: None,
+                            value: SwiftExpression::Metatype(stepping),
+                        },
+                        Argument {
+                            label: Some("at".to_owned()),
+                            value: std_location(StdPanicSite::Iterators(site)),
+                        },
+                    ])
                     .tried(),
             );
         }

@@ -17,4 +17,5 @@ export {
 	writeStr,
 	finish,
 } from "../hash.ts";
+export { hashOne } from "../build.ts";
 export { dynamic, dynamicHybrid, dynamicWide, of, ofHybrid, ofWide, original, record } from "../forwarding.ts";

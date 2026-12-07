@@ -7,7 +7,7 @@ use rydshift_ir::TableGroup;
 /// The group hashbrown's tables read on the target, chosen by the configuration its `cfg_if!`
 /// reads: SSE2 on x86, NEON on little-endian AArch64, LSX on LoongArch, the generic one
 /// otherwise, over a 64-bit word where the target has one.
-pub(super) fn table_group(tcx: TyCtxt<'_>) -> TableGroup {
+pub(in crate::resolve) fn table_group(tcx: TyCtxt<'_>) -> TableGroup {
     let configured = |name: &str, value: &str| {
         tcx.sess
             .config

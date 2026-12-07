@@ -3,7 +3,8 @@
 //! number, a string, vectors, slices and parts of them, a struct, its field and an element, an
 //! enum, an option, a result, an array, a tuple and a method's receiver, is changed for whoever
 //! lent it, whether the call returns or panics; and island exports written beside constants,
-//! macro-written modules, crowded modules and tracked functions, where none may move a line.
+//! macro-written modules, crowded modules and tracked functions, where none may move a line, and
+//! named for a method of an impl inside a constant, as a derive writes one.
 
 use crate::aside::set_aside;
 
@@ -184,6 +185,31 @@ pub fn asks_for_its_caller() -> u32 {
     std::panic::Location::caller().line() + std::mem::size_of::<u32>() as u32
 }
 
+/// A trait an impl inside a constant meets.
+pub trait Measured {
+    fn measured(&self) -> u32;
+}
+
+/// A length its impl of `Measured` and its own impl, declared inside a constant, read in the
+/// island.
+pub struct Ruler(u32);
+
+const _: () = {
+    impl Measured for Ruler {
+        fn measured(&self) -> u32 {
+            set_aside!();
+            self.0.wrapping_mul(3)
+        }
+    }
+
+    impl Ruler {
+        pub fn halved(&self) -> u32 {
+            set_aside!();
+            self.0 / 2
+        }
+    }
+};
+
 pub fn main() {
     let mut count = 41;
     bump(&mut count);
@@ -249,6 +275,7 @@ pub fn main() {
         crowded::before_more_code(),
         asks_for_its_caller()
     );
+    println!("measured {} {}", Ruler(14).measured(), Ruler(14).halved());
     after();
 }
 

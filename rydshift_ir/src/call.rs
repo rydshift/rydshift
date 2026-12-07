@@ -52,6 +52,16 @@ impl Call {
             provided: None,
         }
     }
+
+    /// The proofs a value the call hands may be called through: the call's own, then those of
+    /// the provided method it stands for, which an impl's own of the method is handed.
+    pub fn callable_proofs(&self) -> impl Iterator<Item = &Proof> + Clone {
+        self.proofs.iter().chain(
+            self.provided
+                .iter()
+                .flat_map(|provided| &provided.arguments.proofs),
+        )
+    }
 }
 
 /// What a call through a bound of a provided method of an iterator trait hands an impl's own of
@@ -74,6 +84,10 @@ pub struct ProvidedCall {
     /// The generics each provided method the method's default reaches is declared with, in
     /// whatever order: an impl's own of one is called where it writes none of this one.
     pub links: Vec<ProvidedLink>,
+    /// What the call hands the method, as the method takes it, which an impl's own of it or of a
+    /// method its default reaches is handed: the call's own arguments are what the standard
+    /// library's function takes, an iterator made of what it iterates.
+    pub operands: Vec<crate::expression::Expression>,
 }
 
 /// A provided method a default reaches, as its trait declares it.
@@ -144,11 +158,27 @@ pub struct Proof {
     /// Whether this `PartialEq` implementation also satisfies `Eq`. Generic evidence carries the
     /// decision from its caller because standard implementations can specialize on it.
     pub eq: EqCapability,
+    /// Of a `PartialEq` impl that is also `Eq`, the proof of the program's impl of `Eq` where it
+    /// writes its own `assert_receiver_is_total_eq`, which a call through a bound reaches.
+    pub asserted: Option<Box<Proof>>,
     /// Whether this `Debug` type is an iterator Rust may read by position without changing it.
     pub trusted: TrustedCapability,
     /// Where the impl is the standard library's `From` of a value for a box of an object that may
     /// be sent to another thread: what a worker's message copies the object it makes by.
     pub object_copy: Option<Box<super::coercion::ObjectCopy>>,
+    /// Whether the record is the proof's own or that of the proof it is made inside of.
+    pub recurrence: Recurrence,
+}
+
+/// Whose record a proof is.
+#[derive(serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, Debug)]
+pub enum Recurrence {
+    /// Its own, made of what it carries.
+    Own,
+    /// That of the nearest proof it is made inside of at the same trait and types, which a
+    /// supertrait's record reaches again: `impl<T: Sub> Super for T` where `trait Sub: Super` is
+    /// one. It carries what that proof's impl is chosen by, but no supertraits, which are its own.
+    Enclosing,
 }
 
 #[derive(serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, Debug)]
@@ -217,6 +247,10 @@ impl Proof {
                 .iter()
                 .map(|proof| proof.map_types(replace))
                 .collect(),
+            asserted: self
+                .asserted
+                .as_ref()
+                .map(|asserted| Box::new(asserted.map_types(replace))),
             ..self.clone()
         }
     }
@@ -236,8 +270,10 @@ impl Proof {
             overflow: None,
             layouts: None,
             eq: EqCapability::No,
+            asserted: None,
             trusted: TrustedCapability::No,
             object_copy: None,
+            recurrence: Recurrence::Own,
         }
     }
 

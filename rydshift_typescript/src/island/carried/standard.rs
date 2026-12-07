@@ -30,7 +30,7 @@ pub(in super::super) fn carried(standard: StdType) -> Carried {
         StdType::VecDeque => Carried::Message(Message::VecDeque),
         StdType::LinkedList => Carried::Message(Message::LinkedList),
         StdType::BinaryHeap => Carried::Message(Message::BinaryHeap),
-        StdType::HashSet => Carried::Message(Message::HashSet),
+        StdType::HashSet => Carried::Shared(Shared::HashSet),
         StdType::BTreeMap => Carried::Shared(Shared::BTreeMap),
         StdType::BTreeSet => Carried::Shared(Shared::BTreeSet),
         StdType::Cell => Carried::Message(Message::Cell),
@@ -51,7 +51,7 @@ pub(in super::super) fn carried(standard: StdType) -> Carried {
         StdType::Bound => Carried::Message(Message::Bound),
         StdType::Cow => Carried::Shared(Shared::Cow),
         StdType::Duration => Carried::Message(Message::Duration),
-        StdType::RandomState => Carried::Message(Message::RandomState),
+        StdType::RandomState => Carried::Shared(Shared::RandomState),
         StdType::BuildHasherDefault => Carried::Message(Message::BuildHasherDefault),
         StdType::RangeFull => Carried::Message(Message::RangeFull),
         StdType::Range => Carried::Shared(Shared::Range),
@@ -59,7 +59,7 @@ pub(in super::super) fn carried(standard: StdType) -> Carried {
         StdType::RangeFrom => Carried::Message(Message::RangeFrom),
         StdType::RangeTo => Carried::Message(Message::RangeTo),
         StdType::RangeToInclusive => Carried::Message(Message::RangeToInclusive),
-        StdType::Ordering => Carried::Message(Message::Ordering),
+        StdType::Ordering => Carried::Shared(Shared::Ordering),
         StdType::LocalKey => Carried::Message(Message::LocalKey),
         StdType::BufReader => Carried::Message(Message::BufReader),
         StdType::BufWriter => Carried::Message(Message::BufWriter),
@@ -271,8 +271,8 @@ pub(in super::super) fn carried(standard: StdType) -> Carried {
         StdType::Chars => Carried::Message(Message::LentIter(Lent::Chars)),
         StdType::CharIndices => Carried::Message(Message::LentIter(Lent::CharIndices)),
         StdType::Bytes => Carried::Message(Message::LentIter(Lent::Bytes)),
+        StdType::Rc => Carried::Linked,
         StdType::SliceIterMut
-        | StdType::Rc
         | StdType::Weak
         | StdType::MutexGuard
         | StdType::RwLockReadGuard
@@ -315,6 +315,8 @@ pub(in super::super) fn carried(standard: StdType) -> Carried {
         | StdType::RecvTimeoutError
         // A file is a descriptor in this side's own table of them.
         | StdType::Fs(FsType::File)
+        // A child process is run by the side that builds its command.
+        | StdType::Process(_)
         | StdType::IoSliceMut
         | StdType::BorrowedBuf
         | StdType::BorrowedCursor

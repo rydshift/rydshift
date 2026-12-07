@@ -37,12 +37,13 @@ environment: rydshift: the standard library declares a parameter of the WASI imp
 environment: rydshift: the standard library declares the WASI import `{name}` with {} parameters, and wasi-libc with {}
 environment: rydshift: the standard library of {triple} could not be built to panic as `{}`
 environment: rydshift: the standard library passes `{part}` to the WASI import `{name}` as other than an `i32`
-environment: rydshift: the standard library vendors {} versions of the `wasip1` crate, where the island's bindings widen one
+environment: rydshift: the standard library vendors {} versions of the `{name}` crate, where the island's toolchain changes one
 environment: rydshift: the standard library's `wasip1` crate has no imports of `{MODULE}`
 environment: rydshift: the standard library's `wasip1` crate narrows a pointer the island's bindings do not widen
 environment: rydshift: the island's standard library holds {count} of the text it is changed at, where it changes one: {from}
 environment: rydshift: the island's standard library has no one function that starts {start}
 environment: rydshift: the island's standard library has no end to the function that starts {start}
+environment: rydshift: the island's standard library holds `{end}` before `{start}`, where it changes what lies between
 environment: rydshift: the standard library declares no `ErrorKind`
 environment: rydshift: wasi-libc declares an argument of WASI as `{declaration}`, which the island's bindings have no width for
 environment: rydshift: wasi-libc's `__wasilibc_real.c` declares no import of `{MODULE}`
@@ -90,6 +91,8 @@ internal: rydshift: a `Zip` iterator's `Debug` without its pair of item types
 internal: rydshift: a `Zip` iterator's `Debug` without both item types
 internal: rydshift: a bound of an associated type a trait object does not name
 internal: rydshift: a call into `proc_macro` lost the operand no value of exists
+internal: rydshift: a call that gathers or extends without the location it hands
+internal: rydshift: a default of a trait that is no function
 internal: rydshift: a float's `to_int_unchecked` without the float
 internal: rydshift: a chunk of a slice without the slice
 internal: rydshift: a clone of an iterator of the environment, which has none
@@ -137,6 +140,7 @@ internal: rydshift: an index generic code is handed, of what is no slice or text
 internal: rydshift: an index generic code is handed, of what is no slice, vector or text
 internal: rydshift: an index generic code is handed, without its `SliceIndex`
 internal: rydshift: an index of a type generic code is handed, without its `SliceIndex` record
+internal: rydshift: an island function chosen for its proxies has none, as {reason}
 internal: rydshift: offset_of without a field
 internal: rydshift: offset_of without a variant
 internal: rydshift: a wrapper of an integer without the integer it holds
@@ -321,11 +325,17 @@ internal: rydshift: a deref pattern's operand is undeclared
 internal: rydshift: a displayed panic without its value
 internal: rydshift: a downcast without its trait object
 internal: rydshift: a file system function without the `AsRef` it views its operand by
+internal: rydshift: a process function without the `AsRef` it views its operand by
+internal: rydshift: a command's `args` or `envs` without its iterator or the views of its items
+internal: rydshift: an `Output` built without each of its fields
+internal: rydshift: an `Output` built of a field it does not have
+internal: rydshift: a pattern of a field `Output` does not have
 internal: rydshift: a formatted argument without its trait
 internal: rydshift: a function value that is not a function
 internal: rydshift: a layout its item is not handed
 internal: rydshift: a site demands a layout of parameters past its item's, and proves no bound of an associated type; this is a bug in rydshift
 internal: rydshift: a poll test without its value
+internal: rydshift: a proof refers back to one it is not made inside of; this is a bug in rydshift
 internal: rydshift: a range of a tree without its record
 internal: rydshift: a repeated value is missing
 internal: rydshift: a site of layouts its crate does not have
@@ -380,7 +390,7 @@ internal: rydshift: an accumulation without its proofs
 internal: rydshift: an array pattern without the length of its array
 internal: rydshift: an assignment to a value that is no place
 internal: rydshift: an entry's variant without its entry
-internal: rydshift: an identity read as a downcast
+internal: rydshift: an impl of `Error` of an `IntoStringError` without the layout of its source
 internal: rydshift: an impl of `Iterator` without its `Item`
 internal: rydshift: an impl of `Ord` of a type the crate has no `PartialOrd` of
 internal: rydshift: an impl of a generic type without its parameter's
@@ -540,6 +550,7 @@ internal: rydshift: this standard trait has no definition
 internal: rydshift: this trait is not a formatting trait
 internal: rydshift: this trait record is not generated
 internal: rydshift: `Error::source` of this type is not supported
+internal: rydshift: an impl of `Error` of a standard error without the layout of the error it holds
 internal: rydshift: a `TryFrom` proof without the type it converts
 internal: rydshift: a `TryInto` proof without the type it converts to
 internal: rydshift: what a binding throws is given only by the binding itself
@@ -550,6 +561,8 @@ internal: rydshift: a `BuildHasherDefault` without the proofs of its hasher
 internal: rydshift: a `BuildHasher` whose hasher has no proof of `Hasher`
 internal: rydshift: a method `BuildHasher` does not declare
 internal: rydshift: this method dispatches before its impl
+internal: rydshift: an `impl Trait` a method gives that is none of the method's
+internal: rydshift: a `hash_one` call without the proofs of its `BuildHasher` and its `Hash`
 internal: rydshift: `ToOwned` has no `Owned`
 internal: rydshift: `deref` without its `Cow`
 internal: rydshift: `Cow::from` without its value
@@ -766,11 +779,11 @@ internal: rydshift: a value made an iterator of other than the runtime's
 internal: rydshift: a splice without its range and replacements
 internal: rydshift: `concat` without the `Clone` it clones by
 internal: rydshift: a method of `Ord` with other than the values it takes
-internal: rydshift: a call of `Error::source` with other than its receiver
+internal: rydshift: a call of a method of `Error` with other than its receiver
 internal: rydshift: an impl of `DerefMut` or `IndexMut` without what it lends
 internal: rydshift: an impl of `Error` without the proofs of its supertraits
 internal: rydshift: a call of `ToOwned` without its impl
-internal: rydshift: a call of `Error::source` without its impl
+internal: rydshift: a call of a method of `Error` without its impl
 internal: rydshift: a block-extended temporary was lowered outside a let initializer
 internal: rydshift: a temporary's named scope was not open while it was lowered
 internal: rydshift: a temporary's scope closed while it was made
@@ -963,7 +976,6 @@ internal: rydshift: `clone_from_slice` without the `Clone` it clones by
 internal: rydshift: the static `{}` holds state, and both island code and translated code reach it: each would hold a copy of its own
 internal: rydshift: a vector's `Index` impl without its element
 internal: rydshift: a copy of a type the crate does not declare
-internal: rydshift: a copy of a type whose fields the crate does not hold
 internal: rydshift: a copy of an enum with no variant
 internal: rydshift: a standard `DerefMut` proof named a type without a represented standard impl
 internal: rydshift: a standard `Index` proof named a type without a represented standard impl
@@ -1000,7 +1012,6 @@ internal: rydshift: a standard trait-object supertrait traversal is not Error fo
 internal: rydshift: a ToOwned impl's Owned type lacks its Borrow proof
 internal: rydshift: a standard FromStr proof has a self type outside rustc's supported primitives, String, NonZero integers and addresses
 internal: rydshift: a vector's Clone proof lacks its element's
-internal: rydshift: a trait object of the crate's made without its value's layout
 internal: rydshift: a trait object's type that is no existential of its protocol
 internal: rydshift: a boxed slice's Clone proof lacks its element's
 internal: rydshift: a comparison of `contains` without the equality it extends
@@ -1149,6 +1160,7 @@ internal: rydshift: an iterator of the standard library's that is no iterator of
 internal: rydshift: an iterator gathered without the `FromIterator` it is gathered by
 internal: rydshift: the const argument `{constant}` is not a scalar, nor a struct, an enum, a tuple or an array of the crate's made of them
 internal: rydshift: `by_ref` without its receiver
+internal: rydshift: `assert_receiver_is_total_eq` without its receiver
 internal: rydshift: `io::copy` or `io::read_to_string` without its reader's or writer's impl
 internal: rydshift: `io::copy` without its reader and writer
 internal: rydshift: `io::copy` without its reader's and writer's impls
@@ -1204,7 +1216,7 @@ internal: rydshift: an iterator's `Debug` without the `Debug` its impl is bound 
 internal: rydshift: an iterator's `Debug` without the types it names
 internal: rydshift: the standard library's impl of reading of a reader the runtime has none of
 internal: rydshift: a `Termination::report` call bypassed witness dispatch
-internal: rydshift: a `BuildHasher::build_hasher` call bypassed witness dispatch
+internal: rydshift: a `BuildHasher` method call bypassed witness dispatch
 internal: rydshift: a `Result`'s `Termination` without what its impl is bound by
 internal: rydshift: a `Termination` of a type the standard library has no impl of it for
 internal: rydshift: a `dyn PartialOrd` without the impl of `PartialEq` it stands on
@@ -1276,7 +1288,6 @@ internal: rydshift: an upcast of a trait object of the standard library's to wha
 internal: rydshift: a call of a trait object whose trait has no function supertrait
 internal: rydshift: a trait object's proof without the proof of a bound of an associated type it names
 internal: rydshift: a trait object of a trait whose supertrait names `Self`, which rustc rejects
-internal: rydshift: a trait object of the standard library's made without its value's layout
 internal: rydshift: a `Box<dyn Error>` conversion without the layout of the error it boxes
 internal: rydshift: a payload boxed as `dyn Any` without its layout
 internal: rydshift: a `Box<dyn Error>` of text without the layout of what it holds
@@ -1290,3 +1301,32 @@ internal: rydshift: a step to a supertrait its trait does not have
 internal: rydshift: a supertrait a trait object's vtable does not hold
 internal: rydshift: a vtable's record of a type that is no trait object
 internal: rydshift: trait-object upcast of no trait object
+internal: rydshift: the island function of an island value's method has no proxies, as {reason}; this is a bug in rydshift
+internal: rydshift: the island function of an island value's method has no symbol; this is a bug in rydshift
+internal: rydshift: the island function `{function}` of an island value's method is not in the crate it was written into; this is a bug in rydshift
+internal: rydshift: an island value's method names a slot's type its island function has no slot of; this is a bug in rydshift
+internal: rydshift: an island value's method takes fewer arguments than its tuple holds; this is a bug in rydshift
+internal: rydshift: an island value's method takes `{}`, which holds an island value the island cannot read back; this is a bug in rydshift
+internal: rydshift: an island value's method takes or answers `{}`, which holds a type of its own its table cannot hold at the island value's slot types; this is a bug in rydshift
+internal: rydshift: an island value's method answers `{}`, which holds an island value the island cannot give; this is a bug in rydshift
+internal: rydshift: an island function's proxy forwards a function trait's method that takes no tuple of arguments; this is a bug in rydshift
+internal: rydshift: an island function's proxy forwards to what is not a closure; this is a bug in rydshift
+internal: rydshift: an island function's proxy forwards a generic method whose island values the crate was not analysed with; this is a bug in rydshift
+internal: rydshift: an island function's proxy forwards a method taking a trait object whose island value the crate was not analysed with; this is a bug in rydshift
+internal: rydshift: a call of a `Once` without its closure
+internal: rydshift: a call of a `Once` without the `Once`
+internal: rydshift: a copied value an island keeps has no copy
+internal: rydshift: a function trait without its method; this is a bug in rydshift
+internal: rydshift: a proxy gives back a value of a slot the function does not have
+internal: rydshift: a proxy hands a value of a slot the function does not have
+internal: rydshift: a stream extension without its operands
+internal: rydshift: an impl of `Error` of a `TryLockError` without the layout of its cause
+internal: rydshift: an island function's proxy forwards a method its slots do not have
+internal: rydshift: reference to the record of a trait that was not named
+internal: rydshift: the values of `{}` stay in the island of the library that declares it, and only code set aside there reads, builds or matches its fields
+internal: rydshift: two crates write the codec of `{}` differently; this is a bug in rydshift
+internal: rydshift: getrandom is compiled for an island without its root module
+internal: rydshift: the payloads of `io::Error` cross without the standard library's `From` and `Error`
+internal: rydshift: the payload of an `io::Error` is a type the crate does not name
+internal: rydshift: the payload of an `io::Error` without its `Error` proof
+internal: rydshift: the payload of an `io::Error` without the layout of the error it boxes

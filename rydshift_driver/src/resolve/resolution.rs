@@ -5,6 +5,7 @@ use std::collections::{BTreeMap, BTreeSet};
 
 use rustc_hir::def_id::{CRATE_DEF_ID, LOCAL_CRATE, LocalDefId};
 use rustc_span::ErrorGuaranteed;
+use rydshift_ir::call::TypeIdentity;
 use rydshift_ir::decisions::Decisions;
 use rydshift_ir::island::home::IslandHome;
 use rydshift_ir::layout::IdentityEntry;
@@ -13,10 +14,11 @@ use rydshift_ir::symbol::SymbolId;
 use rydshift_ir::{Crate, CrateKind, Entry, Module, Origin, TargetFamily};
 
 use super::body::proofs::bounds::termination;
+use super::declared::module_path;
 use super::deferred::Errors;
 use super::layouts::add_entry;
 use super::spans::SpanTable;
-use super::{Resolver, item_key, item_path, items, local_crate_key, module_path, target};
+use super::{Resolver, item_key, item_path, items, local_crate_key, target};
 
 /// What resolving a crate produces: the modules that resolved completely, and whether any
 /// did not.
@@ -48,6 +50,7 @@ pub fn resolve_crate<'tcx>(
     resolver: Resolver<'tcx>,
     module_defs: &[LocalDefId],
     origin: Origin,
+    payloads: &[(SymbolId, TypeIdentity)],
 ) -> Resolution {
     let tcx = resolver.tcx;
     let root = CRATE_DEF_ID;
@@ -103,6 +106,7 @@ pub fn resolve_crate<'tcx>(
     let (closure_instances, linked_closure_instances) = resolver.crossing_instances();
     let value_instances = resolver.value_instances();
     let linked_value_instances = resolver.linked_value_instances();
+    let island_payloads = resolver.island_payloads(payloads);
     let settled = resolver.settle_layouts();
     resolver.refuse_late_closures(&closure_instances, &linked_closure_instances);
     let identities = resolver.settle_identities();
@@ -170,7 +174,7 @@ pub fn resolve_crate<'tcx>(
             composed_identities: composed_identities.into_values().collect(),
             origin,
             island: IslandHome::None,
-            island_payloads: Vec::new(),
+            island_payloads,
             kind,
             decisions,
             program,

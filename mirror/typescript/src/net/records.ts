@@ -21,6 +21,7 @@ import {
 import { type SocketAddr, type SocketAddrV4, type SocketAddrV6, textSocket, textSocketV4, textSocketV6 } from "./socket.ts";
 import { type Ipv4Addr, textV4 } from "./v4.ts";
 import { type Ipv6Addr, type Ipv6MulticastScope, textV6 } from "./v6.ts";
+import { errorRecord } from "../lang/dyn.ts";
 
 function order(left: number | bigint, right: number | bigint): Ordering {
 	return left < right ? "Less" : left > right ? "Greater" : "Equal";
@@ -190,7 +191,7 @@ export const DebugAddrParseError: Debug<AddrParseError> = {
 
 export const EqAddrParseError: PartialEq<AddrParseError> = { isEq: true, eq: (left, right) => left.kind === right.kind };
 export const CloneAddrParseError: Clone<AddrParseError> = { clone: (value) => new AddrParseError(value.kind) };
-export const ErrorAddrParseError = { source: (_value: AddrParseError): null => null };
+export const ErrorAddrParseError = errorRecord((_value: AddrParseError): null => null);
 
 /** The variants of `Ipv6MulticastScope`, each at its discriminant. */
 const SCOPES = [

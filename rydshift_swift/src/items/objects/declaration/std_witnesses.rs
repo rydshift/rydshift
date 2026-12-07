@@ -1,11 +1,10 @@
 //! The witnesses of the standard library's traits an object's namespace declares: those of its
 //! formatting, `Error` and `Any`, which generic code bound by them is handed for the object.
 
-use super::support::error_source_requirement;
 use super::{format_method_name, param};
 use crate::drops::glues::VALUE;
 use crate::items::objects::shape::{Formatted, ObjectShape};
-use crate::items::objects::{ANY_WITNESS, ERROR_SOURCE, ERROR_WITNESS};
+use crate::items::objects::{ANY_WITNESS, ERROR_WITNESS, ErrorMethod};
 use crate::runtime::Runtime;
 use crate::runtime::thrown::panics;
 use crate::swift::{
@@ -59,7 +58,7 @@ pub(super) fn format_witness(
 }
 
 /// The object's impl of `Error`, which its trait has as a supertrait: it writes the object by its
-/// own `Display` and `Debug`, and gives the source the object gives.
+/// own `Display` and `Debug`, and gives the source, description and cause the object gives.
 pub(super) fn error_witness(object: &SwiftType, shape: &ObjectShape<'_>) -> Declaration {
     let arguments: Vec<SwiftType> = shape
         .associated
@@ -95,22 +94,26 @@ pub(super) fn error_witness(object: &SwiftType, shape: &ObjectShape<'_>) -> Decl
                 name: bound_member(1),
                 ty: formatting(Formatted::Display),
             },
+        ]
+        .into_iter()
+        .chain(ErrorMethod::ALL.map(|method| {
             Declaration::Function(SwiftFunction {
-                name: "source".to_owned(),
+                name: method.method().to_owned(),
                 is_static: true,
                 generics: Vec::new(),
                 params: vec![param("value", object.clone())],
                 throws: Some(panics()),
-                output: error_source_requirement().output,
+                output: method.output(),
                 requirements: Vec::new(),
                 body: Some(vec![Statement::Return(Some(
                     Expression::name("value")
-                        .member(ERROR_SOURCE)
+                        .member(method.requirement())
                         .call(Vec::new())
                         .tried(),
                 ))]),
-            }),
-        ],
+            })
+        }))
+        .collect(),
     }
 }
 

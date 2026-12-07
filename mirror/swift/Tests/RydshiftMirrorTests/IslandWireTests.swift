@@ -184,6 +184,7 @@ private func islandEqual<Value: Equatable>(_ expected: Value) -> (Value) -> Swif
         return false
     }
     try crosses("unit", "unit", IslandCodecs.unit, ()) { (read: Void) in true }
+    try crosses("marker", "phantom_data", IslandCodecs.phantomData, PhantomData()) { (read: PhantomData) in true }
     try crosses(
         "texts", "vec_text", IslandCodecs.vec(IslandCodecs.string),
         Vec(
@@ -228,6 +229,20 @@ private func islandEqual<Value: Equatable>(_ expected: Value) -> (Value) -> Swif
     try crosses("owned_cow", "cow_text", cows, .Owned(RustString(str("ab")))) { (read: Cow<Str, RustString>) in
         read.isOwned && CowText.text(read).bytes.elementsEqual("ab".utf8)
     }
+    // A box crosses as what it holds.
+    try crosses("boxed_text", "box_text", IslandCodecs.box(IslandCodecs.text), Box(str("ab"))) {
+        (read: Box<Str>) in read.value.bytes.elementsEqual("ab".utf8)
+    }
+    try crosses("boxed_slice", "box_slice_u16", IslandCodecs.box(IslandCodecs.slice(IslandCodecs.u16)), Box([1, 2][...])) {
+        (read: Box<ArraySlice<UInt16>>) in read.value == [1, 2]
+    }
+    try crosses("range", "range_u32", IslandCodecs.range(IslandCodecs.u32), RustRange<UInt32>(3, 7)) {
+        (read: RustRange<UInt32>) in read.start == 3 && read.end == 7
+    }
+    try crosses("less", "ordering", IslandCodecs.ordering, .Less) { (read: Ordering) in read == .Less }
+    try crosses("greater", "ordering", IslandCodecs.ordering, .Greater) { (read: Ordering) in read == .Greater }
+    try crosses("status", "exit_code", IslandCodecs.exitCode, ExitCode.from(42)) { (read: ExitCode) in read == ExitCode.from(42) }
+    try crosses("failure", "exit_code", IslandCodecs.exitCode, .FAILURE) { (read: ExitCode) in read == .FAILURE }
     #expect(checked == corpus.map { (line: IslandCorpusLine) in line.name }, "a line of the corpus is checked by no half")
 }
 
@@ -296,6 +311,17 @@ private func islandEqual<Value: Equatable>(_ expected: Value) -> (Value) -> Swif
         try islandDecoded(
             IslandCodecs.handleElements, [2, 1, 0, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 0, 0, 0])
             == elements)
+}
+
+@Test(.stdLocations) func islandValuesOnlyAPointerKnowsTheSizeOfCrossAsTheirAddressAndMetadata() throws {
+    let handle = IslandWideHandle(address: 0x0102, extent: 6)
+    #expect(
+        islandHexOf(try islandEncoded(IslandCodecs.wideHandle, handle))
+            == "02010000000000000600000000000000")
+    #expect(
+        try islandDecoded(
+            IslandCodecs.wideHandle, [2, 1, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0])
+            == handle)
 }
 
 /// Whether an exit test's process wrote `message` to standard error as it ended: what broke a

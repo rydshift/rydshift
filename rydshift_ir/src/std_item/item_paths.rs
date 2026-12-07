@@ -29,6 +29,7 @@ use super::option_result::OptionResultFunction;
 use super::panic::PanicFunction;
 use super::path::PathFunction;
 use super::proc_macro::ProcMacroFunction;
+use super::process::ProcessFunction;
 use super::range::RangeFunction;
 use super::slice::SliceFunction;
 use super::slice_runs::SliceRunsFunction;
@@ -70,6 +71,7 @@ impl StdItem {
                     .or_else(|| CStrFunction::parse(path).map(Self::CStr))
                     .or_else(|| EnvFunction::parse(path).map(Self::Env))
                     .or_else(|| FsFunction::parse(path).map(Self::Fs))
+                    .or_else(|| ProcessFunction::parse(path).map(Self::Process))
                     .or_else(|| ProcMacroFunction::parse(path).map(Self::ProcMacro))
                     .or_else(|| RangeFunction::parse(path).map(Self::Range))
                     .or_else(|| OnceFunction::parse(path).map(Self::Once))

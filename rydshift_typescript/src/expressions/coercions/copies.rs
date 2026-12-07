@@ -5,8 +5,11 @@
 
 use oxc_ast::ast::{BinaryOperator, Expression as JsExpression};
 use oxc_span::SPAN;
+use rydshift_ir::call::TraitId;
 use rydshift_ir::coercion::ObjectCopy;
 use rydshift_ir::host::web::workers::ValueInstances;
+use rydshift_ir::island::payloads::IslandPayload;
+use rydshift_ir::std_item::StdTrait;
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
@@ -134,6 +137,83 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
                 .call(self.js.arrow(Vec::new(), None, body), Vec::new())
         };
         self.hoisted_pointer(value, ty, span)
+    }
+
+    /// The registration of each payload of an `io::Error` the crate's island may give back as its
+    /// value whose type the module declares: the island's codec of its value, which may hold
+    /// what stays in the island, and what makes its error vtable; the island gives one as a
+    /// value only where the program has registered. A message copies one as any object, where
+    /// one can. The crate's modules that call the island import this one
+    /// (`paths::payload_modules`).
+    pub(crate) fn payload_registrations(&self) {
+        for payload in &self.krate.island_payloads {
+            let declared = self
+                .krate
+                .symbols
+                .get(payload.symbol)
+                .is_some_and(|symbol| symbol.module == self.module.id);
+            if !declared {
+                continue;
+            }
+            let source = Type::Adt(payload.symbol, Vec::new(), Box::default());
+            let Some(proof) = payload
+                .boxed
+                .nested
+                .iter()
+                .find(|proof| proof.trait_ref.trait_id == TraitId::Std(StdTrait::Error))
+            else {
+                self.error(
+                    payload.span,
+                    "rydshift: the payload of an `io::Error` without its `Error` proof",
+                );
+                continue;
+            };
+            let copy = payload.boxed.object_copy.as_deref();
+            let made = MadeObject {
+                trait_id: TraitId::Std(StdTrait::Error),
+                proof,
+                layout: payload.boxed.layouts,
+                owned: Some(&source),
+                copy,
+                lent: None,
+            };
+            let key = copy.map(|copy| self.object_copy_key(&made, copy, payload.span));
+            self.payload_registration(&made, &source, payload, key.as_deref());
+        }
+    }
+
+    /// The registration of how the island writes `payload`, of `source`, an object of which
+    /// `made` makes: its vtable carries `key` where a message copies one.
+    fn payload_registration(
+        &self,
+        made: &MadeObject<'_>,
+        source: &Type,
+        payload: &IslandPayload,
+        key: Option<&str>,
+    ) {
+        let mut vtable: Option<JsExpression<'a>> = None;
+        let mut statements = self.collect(|| {
+            vtable = self.object_vtable(made.trait_id, made.proof, made.owned, key, payload.span);
+        });
+        let Some(vtable) = vtable else {
+            return;
+        };
+        statements.push(self.js.ret(Some(vtable)));
+        let layout = self
+            .site_layouts(made.layout, payload.span)
+            .into_iter()
+            .next()
+            .unwrap_or_else(|| self.js.undefined());
+        let registration = self.js.expr_stmt(self.js.call(
+            self.island_member(IslandMember::RegisterPayload),
+            [
+                self.js.string(&payload.identity.to_string()),
+                self.wire(source, payload.span),
+                self.js.arrow(Vec::new(), None, statements),
+                layout,
+            ],
+        ));
+        self.object_registrations.borrow_mut().push(registration);
     }
 
     /// The key `made`, an object made at `span`, is copied by, registered the first time.

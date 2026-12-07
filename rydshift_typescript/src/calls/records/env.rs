@@ -1,16 +1,17 @@
-//! The namespaces of the records of `std::env`'s and `std::fs`'s types: their errors, their
-//! values and their iterators.
+//! The namespaces of the records of `std::env`'s, `std::fs`'s and `std::process`'s types: their
+//! errors, their values and their iterators.
 
 use rydshift_ir::std_item::StdType;
 use rydshift_ir::std_item::env::EnvType;
 use rydshift_ir::std_item::fs::FsType;
 use rydshift_ir::std_item::iterator_type::StdIterator;
+use rydshift_ir::std_item::process::ProcessType;
 use rydshift_ir::types::Type;
 
 use super::super::super::runtime::RuntimeValue;
 
-/// Each type of `std::env` and `std::fs` and the namespace of its records.
-const NAMESPACES: [(StdType, RuntimeValue); 17] = [
+/// Each type of `std::env`, `std::fs` and `std::process` and the namespace of its records.
+const NAMESPACES: [(StdType, RuntimeValue); 21] = [
     (StdType::Env(EnvType::VarError), RuntimeValue::VarError),
     (
         StdType::Env(EnvType::JoinPathsError),
@@ -52,9 +53,25 @@ const NAMESPACES: [(StdType, RuntimeValue); 17] = [
         StdType::Iterated(StdIterator::ReadDir),
         RuntimeValue::FsReadDir,
     ),
+    (
+        StdType::Process(ProcessType::Command),
+        RuntimeValue::ProcessCommand,
+    ),
+    (
+        StdType::Process(ProcessType::Stdio),
+        RuntimeValue::ProcessStdio,
+    ),
+    (
+        StdType::Process(ProcessType::ExitStatus),
+        RuntimeValue::ProcessExitStatus,
+    ),
+    (
+        StdType::Process(ProcessType::Output),
+        RuntimeValue::ProcessOutput,
+    ),
 ];
 
-/// The namespace of the records of a type of `std::env` or `std::fs`.
+/// The namespace of the records of a type of `std::env`, `std::fs` or `std::process`.
 pub(crate) fn env_namespace(ty: &Type) -> Option<RuntimeValue> {
     let Type::Std(standard, _) = ty.peel_references() else {
         return None;

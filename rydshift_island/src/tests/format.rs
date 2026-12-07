@@ -1,6 +1,7 @@
 //! A formatter lent to the island formats as the host's does.
 
 use std::fmt::{self, Display};
+use std::{borrow::ToOwned, format, string::String, vec::Vec};
 
 use crate::wire::format::Spec;
 use crate::wire::{Decode, Encode, Input, Malformed};

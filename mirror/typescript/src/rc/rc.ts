@@ -21,11 +21,60 @@ import { stdAt } from "../lang/std-site.ts";
 import { RC_EQ_IDENTITY_VALUE, RC_EQ_VALUE, RC_MAKE_MUT_CLONE_VALUE } from "../lang/std-locations.ts";
 import type { Dyn } from "../lang/dyn.ts";
 
-type Allocation<T> = {
+/**
+ * An allocation's value and the references the program holds of it. One shared with an island
+ * is linked to the island's copy, which holds as many for the program and counts its own.
+ */
+export type Allocation<T> = {
   value: T;
   strong: number;
   weak: number;
+  link?: Link | undefined;
 };
+
+/** A reference the program made or let go of, as the island's support numbers it. */
+export const RETAIN_STRONG = 0;
+export const RELEASE_STRONG = 1;
+export const RETAIN_WEAK = 2;
+export const RELEASE_WEAK = 3;
+export type Change = typeof RETAIN_STRONG | typeof RELEASE_STRONG | typeof RETAIN_WEAK | typeof RELEASE_WEAK;
+
+/** The other side of an allocation the program shares with an island (`island/shared.ts`). */
+export interface Link {
+  /** Tells the island of a reference made or let go of: true where no strong one is left. */
+  changed(change: Change): boolean;
+  /** The allocation's strong and weak counts on both sides. */
+  counts(): { strong: number; weak: number };
+  /**
+   * A strong reference made of one the island holds: false where none is left. The program's
+   * copy is the value as it is, as no side changes a value a weak reference is left to.
+   */
+  upgrade(): boolean;
+}
+
+/** Tells the link of `allocation`, if any, of `change`: true where no strong reference is left. */
+function told<T>(allocation: Allocation<T>, change: Change): boolean {
+  const link = allocation.link;
+  if (link === undefined) return allocation.strong === 0;
+  return link.changed(change);
+}
+
+/** The allocation's strong count, on both sides where it is shared. */
+function strongOf<T>(allocation: Allocation<T>): number {
+  return allocation.link === undefined ? allocation.strong : allocation.link.counts().strong;
+}
+
+/** The allocation's weak count, on both sides where it is shared. */
+function weakOf<T>(allocation: Allocation<T>): number {
+  return allocation.link === undefined ? allocation.weak : allocation.link.counts().weak;
+}
+
+/** Whether this is the allocation's one reference, strong or weak. */
+function unique<T>(allocation: Allocation<T>): boolean {
+  if (allocation.link === undefined) return allocation.strong === 1 && allocation.weak === 0;
+  const counts = allocation.link.counts();
+  return counts.strong === 1 && counts.weak === 0;
+}
 
 export class Rc<T> {
   active = true;
@@ -47,15 +96,16 @@ export function fromUpgraded<T>(allocation: Allocation<T>): Rc<T> {
 
 export function clone<T>(source: Rc<T>): Rc<T> {
   source.allocation.strong += 1;
+  told(source.allocation, RETAIN_STRONG);
   return new Rc(source.allocation);
 }
 
 export function strongCountRc<T>(source: Rc<T> | Dyn<unknown, Rc<unknown>>): number {
-  return (source instanceof Rc ? source : source.data).allocation.strong;
+  return strongOf((source instanceof Rc ? source : source.data).allocation);
 }
 
 export function weakCountRc<T>(source: Rc<T>): number {
-  return source.allocation.weak;
+  return weakOf(source.allocation);
 }
 
 export function ptrEq<T>(left: Rc<T>, right: Rc<T>): boolean {
@@ -64,18 +114,19 @@ export function ptrEq<T>(left: Rc<T>, right: Rc<T>): boolean {
 
 export function downgrade<T>(source: Rc<T>): Weak<T> {
   source.allocation.weak += 1;
+  told(source.allocation, RETAIN_WEAK);
   return fromAllocation(source.allocation);
 }
 
 export function tryUnwrap<T>(source: Rc<T>): Result<T, Rc<T>> {
-  if (source.allocation.strong !== 1) return err(source);
+  if (strongOf(source.allocation) !== 1) return err(source);
   const value = source.allocation.value;
   consume(source);
   return ok(value);
 }
 
 export function intoInner<T>(source: Rc<T>): Option<T> {
-  if (source.allocation.strong === 1) {
+  if (strongOf(source.allocation) === 1) {
     const value = source.allocation.value;
     consume(source);
     return some(value);
@@ -85,7 +136,7 @@ export function intoInner<T>(source: Rc<T>): Option<T> {
 }
 
 export function intoInnerBoxed<T>(source: Rc<T>): Option<T> {
-  if (source.allocation.strong === 1) {
+  if (strongOf(source.allocation) === 1) {
     const value = source.allocation.value;
     consume(source);
     return some(value);
@@ -188,31 +239,42 @@ export function DefaultRc<T>(inner: Default<T>): Default<Rc<T>> {
 
 /** Releases this strong reference; true when it was the last, so the value is dropped. */
 export function dropRc<T>(self: Rc<T>): boolean {
-  const wasActive = self.active;
-  consume(self);
-  return wasActive && self.allocation.strong === 0;
+  return consume(self);
 }
 
 export function isUnique<T>(self: Rc<T>): boolean {
-  return self.allocation.strong === 1 && self.allocation.weak === 0;
+  return unique(self.allocation);
 }
 
 export function makeUnique<T>(self: Rc<T>, inner: Clone<T>): undefined {
-  if (self.allocation.strong === 1 && self.allocation.weak === 0) return;
   const previous = self.allocation;
-  if (previous.strong === 1) {
+  if (unique(previous)) return;
+  // The value moves out of an allocation only weak references are left to.
+  if (strongOf(previous) === 1) {
     previous.strong = 0;
+    told(previous, RELEASE_STRONG);
     self.allocation = { value: previous.value, strong: 1, weak: 0 };
     return;
   }
+  const value = inner.clone(previous.value, stdAt(RC_MAKE_MUT_CLONE_VALUE));
   previous.strong -= 1;
-  self.allocation = { value: inner.clone(previous.value, stdAt(RC_MAKE_MUT_CLONE_VALUE)), strong: 1, weak: 0 };
+  told(previous, RELEASE_STRONG);
+  self.allocation = { value, strong: 1, weak: 0 };
 }
 
-export function consume<T>(self: Rc<T>): undefined {
-  if (!self.active) return;
+/** Releases this strong reference; true when it was the allocation's last. */
+export function consume<T>(self: Rc<T>): boolean {
+  if (!self.active) return false;
   self.active = false;
   if (self.allocation.strong > 0) self.allocation.strong -= 1;
+  return told(self.allocation, RELEASE_STRONG);
+}
+
+/** Gives this strong reference to an island, which takes it as one the program held. */
+export function handedOver<T>(self: Rc<T>): undefined {
+  if (!self.active) throw new Error("an Rc was handed to an island after it was dropped");
+  self.active = false;
+  self.allocation.strong -= 1;
 }
 
 export class Weak<T> {
@@ -240,17 +302,27 @@ export function fromAllocation<T>(allocation: Allocation<T>): Weak<T> {
 }
 
 export function strongCountWeak<T>(source: Weak<T>): number {
-  return source.allocation?.strong ?? 0;
+  return source.allocation === null ? 0 : strongOf(source.allocation);
 }
 
 export function weakCountWeak<T>(source: Weak<T>): number {
   const allocation = source.allocation;
-  return allocation === null || allocation.strong === 0 ? 0 : allocation.weak;
+  if (allocation === null) return 0;
+  if (allocation.link === undefined) return allocation.strong === 0 ? 0 : allocation.weak;
+  const counts = allocation.link.counts();
+  return counts.strong === 0 ? 0 : counts.weak;
 }
 
 export function upgrade<T>(self: Weak<T>): Option<Rc<T>> {
   const allocation = self.allocation;
-  if (allocation === null || allocation.strong === 0) return null;
+  if (allocation === null) return null;
+  if (allocation.strong > 0) {
+    allocation.strong += 1;
+    told(allocation, RETAIN_STRONG);
+    return some(fromUpgraded(allocation));
+  }
+  // Where the program holds no strong reference, the island may.
+  if (allocation.link?.upgrade() !== true) return null;
   allocation.strong += 1;
   return some(fromUpgraded(allocation));
 }
@@ -259,5 +331,8 @@ export function dropWeak<T>(self: Weak<T>): undefined {
   if (!self.active) return;
   self.active = false;
   const allocation = self.allocation;
-  if (allocation !== null && allocation.weak > 0) allocation.weak -= 1;
+  if (allocation !== null && allocation.weak > 0) {
+    allocation.weak -= 1;
+    told(allocation, RELEASE_WEAK);
+  }
 }

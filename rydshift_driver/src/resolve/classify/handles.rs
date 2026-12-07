@@ -6,15 +6,15 @@ use std::path::PathBuf;
 
 use rustc_hir::def::DefKind;
 use rustc_hir::def_id::LocalDefId;
-use rustc_middle::ty::{GenericParamDefKind, TyCtxt, TyKind, TypingEnv};
-use rydshift_ir::adt::Representation;
+use rustc_middle::ty::{GenericArgs, GenericParamDefKind, TyCtxt, TyKind, TypingEnv};
+use rydshift_ir::adt::{Pointer, Representation};
 use rydshift_ir::island::classification::Owner;
 use rydshift_ir::island::classification::handles::{HandleHosting, HandleType};
 use rydshift_ir::island::classification::refusals::Why;
 use rydshift_ir::item::Item;
 use rydshift_ir::symbol::SymbolId;
 
-use super::crossing::is_generic;
+use super::crossing::holds_values;
 use super::crossing::records::named::sealed;
 use super::home::place;
 use crate::resolve::Resolver;
@@ -26,16 +26,38 @@ fn handle_type(
     def: LocalDefId,
     shared: &BTreeSet<PathBuf>,
 ) -> Result<HandleType, Why> {
-    if is_generic(tcx, def) {
+    if !holds_values(tcx, def) {
         return Err(Why::Generic);
     }
     let module = tcx.local_parent(def);
     if tcx.def_kind(module) != DefKind::Mod {
         return Err(Why::Local);
     }
-    let ty = tcx.type_of(def).instantiate_identity().skip_normalization();
+    // At the defaults of what it is generic over, as each export names it.
+    let defaults = GenericArgs::for_item(tcx, def.to_def_id(), |param, earlier| match param.kind {
+        GenericParamDefKind::Type {
+            has_default: true, ..
+        } => tcx
+            .type_of(param.def_id)
+            .instantiate(tcx, earlier)
+            .skip_normalization()
+            .into(),
+        GenericParamDefKind::Lifetime
+        | GenericParamDefKind::Type { .. }
+        | GenericParamDefKind::Const { .. } => tcx.mk_param_from_def(param),
+    });
+    let ty = tcx
+        .type_of(def)
+        .instantiate(tcx, defaults)
+        .skip_normalization();
+    let typing = TypingEnv::fully_monomorphized();
     Ok(HandleType {
-        copied: tcx.type_is_copy_modulo_regions(TypingEnv::fully_monomorphized(), ty),
+        copied: tcx.type_is_copy_modulo_regions(typing, ty),
+        pointer: if ty.is_sized(tcx, typing) {
+            Pointer::Thin
+        } else {
+            Pointer::Wide
+        },
         name: tcx.item_ident(def).to_string(),
         hosting: HandleHosting::Local {
             place: place(tcx, module, shared).map_err(|reason| Why::Unplaced(Box::new(reason)))?,
@@ -76,6 +98,7 @@ fn dependency_handle_types(resolver: &Resolver<'_>) -> Vec<(SymbolId, Result<Han
                     },
                     exposed: adt.reachable,
                     copied: opaque.copy.is_some(),
+                    pointer: opaque.pointer,
                 }),
             ))
         })
@@ -184,8 +207,6 @@ pub(super) fn destructors(
         .collect()
 }
 
-/// Each struct, enum and union of the crate that something in `needy` charges a need to, and
-/// each linked type whose values already stay in its crate's island.
 /// The structs and enums of the crate that crates linking it can name, and that hold a value of
 /// a type in `kept` in their fields, through whatever their fields are made of: a crate that
 /// links this one may lend such a value to its island, which reaches the value it holds only
@@ -244,7 +265,6 @@ pub(super) fn holding_types(
     }
 }
 
-/// The linked types whose values stay in a dependency's island.
 /// The crate's structs and enums that another crate cannot build a value of (`sealed`).
 pub(super) fn sealed_types(resolver: &Resolver<'_>) -> BTreeSet<SymbolId> {
     let tcx = resolver.tcx;
@@ -261,6 +281,7 @@ pub(super) fn sealed_types(resolver: &Resolver<'_>) -> BTreeSet<SymbolId> {
         .collect()
 }
 
+/// The linked types whose values stay in a dependency's island.
 pub(super) fn dependency_kept(resolver: &Resolver<'_>) -> BTreeSet<SymbolId> {
     dependency_handle_types(resolver)
         .into_iter()
@@ -269,6 +290,8 @@ pub(super) fn dependency_kept(resolver: &Resolver<'_>) -> BTreeSet<SymbolId> {
         .collect()
 }
 
+/// Each struct, enum and union of the crate that something in `needy` charges a need to, and
+/// each linked type whose values already stay in its crate's island.
 pub(super) fn handle_types(
     resolver: &Resolver<'_>,
     needy: &BTreeSet<Owner>,

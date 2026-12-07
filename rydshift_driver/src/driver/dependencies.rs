@@ -11,7 +11,7 @@ use rydshift_ir::capacity::StringCapacity;
 use rydshift_ir::island::home::{IslandHome, reaches_island_functions};
 use rydshift_ir::island::manifest::{IslandBuild, Manifest, Unit};
 use rydshift_ir::link::{Library, read_library};
-use rydshift_ir::reach::{UnitIndex, reach_from};
+use rydshift_ir::reach::{UnitIndex, instance_uses, reach_from};
 use rydshift_ir::symbol::{CrateKey, Location, SpanId, SymbolId, SymbolTable};
 use rydshift_ir::{Crate, CrateKind, LinkedLocations, Origin};
 
@@ -188,7 +188,17 @@ impl Crates<'_> {
                     indexed.library.name
                 ));
             };
-            Ok(Some((unit.symbol, unit.uses.iter().copied().collect())))
+            // What the dependency registers of the instances it makes of the unit is reached
+            // with it.
+            let registered = instance_uses(
+                &indexed.library.closure_instances,
+                &indexed.library.value_instances,
+                &unit.declared,
+            );
+            Ok(Some((
+                unit.symbol,
+                unit.uses.iter().copied().chain(registered).collect(),
+            )))
         })?;
         let mut reached: BTreeMap<CrateKey, BTreeSet<SymbolId>> = BTreeMap::new();
         for unit in units {

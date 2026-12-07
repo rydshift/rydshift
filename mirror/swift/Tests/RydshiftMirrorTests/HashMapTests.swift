@@ -50,6 +50,9 @@ func keys<K, V, S>(_ map: HashMap<K, V, S>) throws -> [K] {
     try map.shrinkToFit()
     #expect(try keys(map) == refilled)
     #expect(map.capacity == 54)
+    // Room that cannot be counted leaves the map as it is, as `shrink_to` does.
+    try map.shrinkTo(Swift.UInt.max)
+    #expect(map.capacity == 54)
 }
 
 @Test(.stdLocations) func aTableOfSmallEntriesStartsLarger() throws {

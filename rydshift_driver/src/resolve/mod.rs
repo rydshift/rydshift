@@ -9,12 +9,14 @@ mod closures;
 pub mod constructors;
 mod crossing;
 mod crossing_closures;
+pub mod declared;
 pub mod deferred;
 mod expr;
 mod for_loops;
 pub mod format;
 mod generics;
 pub(crate) mod host;
+mod island_payloads;
 mod items;
 mod layouts;
 mod lending;
@@ -41,8 +43,7 @@ use std::rc::Rc;
 use deferred::{Deferred, Errors};
 use layouts::{LayoutDemands, LayoutNeed, Template};
 use rustc_data_structures::fx::{FxHashMap, FxHashSet};
-use rustc_hir::def::DefKind;
-use rustc_hir::def_id::{CRATE_DEF_ID, DefId, LOCAL_CRATE, LocalDefId};
+use rustc_hir::def_id::{DefId, LOCAL_CRATE, LocalDefId};
 use rustc_middle::ty::{Ty, TyCtxt};
 use rustc_span::{ErrorGuaranteed, Span};
 use rydshift_ir::adt::{Opaque, Representation};
@@ -50,11 +51,10 @@ use rydshift_ir::crossing::{IntegerSites, StdCallee};
 use rydshift_ir::island::classification::{Audience, Hosting};
 use rydshift_ir::island::home::has_island_functions;
 use rydshift_ir::island::select::Export;
+use rydshift_ir::island::shim::values::Families;
 use rydshift_ir::item::Item;
 use rydshift_ir::layout::IdentityEntry;
-use rydshift_ir::link::{
-    Failure, ItemKey, ItemPath, Library, PortableNeed, PortableTemplate, PortableType,
-};
+use rydshift_ir::link::{Failure, ItemKey, ItemPath, PortableNeed, PortableTemplate, PortableType};
 use rydshift_ir::need::Need;
 use rydshift_ir::pattern::AlternativesId;
 use rydshift_ir::symbol::{CrateKey, ModuleId, PanicLocation, SpanId, SymbolId, SymbolTable};
@@ -139,6 +139,9 @@ pub struct Resolver<'tcx> {
     host_items: RefCell<FxHashMap<DefId, Option<host::HostItem>>>,
     /// What `[translation]` decides of the crate.
     translation: Translation,
+    /// The island values the crate is analysed with and those its classification finds
+    /// (`classify/crossing/proxies/values.rs`).
+    island_values: RefCell<classify::crossing::proxies::values::IslandValues<'tcx>>,
     /// What `#[rydshift_tool::translate(..)]` sets on each item read so far.
     attribute_settings: RefCell<FxHashMap<LocalDefId, Settings>>,
     /// Where each standard function called so far has integers of its own that the program
@@ -361,136 +364,33 @@ fn item_key(tcx: TyCtxt<'_>, def_id: DefId) -> ItemKey {
     ItemKey(first.as_u64(), second.as_u64())
 }
 
-/// The path of a module from the crate root.
-fn module_path(tcx: TyCtxt<'_>, module: LocalDefId) -> Vec<String> {
-    tcx.def_path(module.to_def_id())
-        .data
-        .iter()
-        .map(|component| component.data.to_string())
-        .collect()
-}
-
 /// The key of the crate rustc is analysing.
 pub fn local_crate_key(tcx: TyCtxt<'_>) -> CrateKey {
     CrateKey(tcx.stable_crate_id(LOCAL_CRATE).as_u64())
 }
 
-/// Names the modules and items of the crate rustc has analysed, in the order the modules are
-/// resolved in. Nothing is resolved yet. The items of `linked` keep the ids they were given.
-pub fn declare_crate(
-    tcx: TyCtxt<'_>,
-    linked: Vec<Library>,
-    errors: Errors,
-    absent: BTreeSet<ItemPath>,
-    translation: Translation,
-) -> (Resolver<'_>, Vec<LocalDefId>) {
-    let root = CRATE_DEF_ID;
-    let mut module_defs: Vec<LocalDefId> = vec![root];
-    module_defs.extend(
-        tcx.hir_crate_items(())
-            .definitions()
-            .filter(|def_id| *def_id != root && tcx.def_kind(*def_id) == DefKind::Mod),
-    );
-    module_defs.sort_by_key(|module| module_path(tcx, *module));
-    let own = local_crate_key(tcx);
-    let mut symbols = SymbolTable::new(own);
-    let mut keys = FxHashMap::default();
-    let mut linked_crates = Vec::with_capacity(linked.len());
-    let mut linked_failures = BTreeMap::new();
-    let mut linked_failure_list = Vec::new();
-    let mut linked_island_only = BTreeSet::new();
-    let mut linked_needs = FxHashMap::default();
-    let mut linked_requirements = FxHashMap::default();
-    let mut linked_codec_needs = FxHashMap::default();
-    let mut linked_templates = Vec::new();
-    let mut linked_identities = Vec::new();
-    for library in linked {
-        let parts = library.into_linked();
-        symbols.link(parts.linked.key, parts.symbols);
-        keys.extend(parts.keys);
-        linked_needs.extend(parts.needs);
-        linked_requirements.extend(parts.requirements);
-        linked_codec_needs.extend(parts.codec_needs);
-        linked_templates.extend(parts.identity_templates);
-        linked_identities.extend(parts.composed_identities);
-        linked_crates.push(parts.linked);
-        linked_island_only.extend(parts.island_only);
-        for failure in parts.failures {
-            let index = linked_failure_list.len();
-            linked_failures.extend(failure.symbols.iter().map(|symbol| (*symbol, index)));
-            linked_failure_list.push(failure);
-        }
+impl Resolver<'_> {
+    /// The crate is analysed with `injected`, the code of island values.
+    pub fn analysed_with(&self, injected: Families) {
+        let mut values = self.island_values.borrow_mut();
+        values.injected = injected.code.into_keys().collect();
+        values.injected_features = injected.features;
     }
-    let module_ids = module_defs
-        .iter()
-        .enumerate()
-        .map(|(index, module)| (*module, ModuleId { krate: own, index }))
-        .collect();
-    let resolver = Resolver {
-        tcx,
-        set_aside: BTreeSet::new(),
-        reach: host::Reach {
-            backend: String::new(),
-            hosts: BTreeSet::new(),
-            expresses: BTreeSet::new(),
-            layouts: rydshift_ir::backend::LayoutHanding::Whole,
-        },
-        islands: BTreeMap::new(),
-        constructors: RefCell::default(),
-        opaque: BTreeMap::new(),
-        spans: RefCell::new(SpanTable::new(own)),
-        symbols: RefCell::new(symbols),
-        symbol_ids: RefCell::default(),
-        def_ids: RefCell::default(),
-        linked: keys,
-        linked_crates,
-        module_ids,
-        current: Cell::new(None),
-        owner: Cell::new(None),
-        charged: Cell::new(None),
-        following: Cell::new(None),
-        failed_modules: RefCell::default(),
-        failure: Cell::new(None),
-        alternatives: Cell::new(0),
-        errors,
-        deferred: RefCell::default(),
-        linked_failures,
-        linked_failure_list,
-        linked_island_only,
-        absent,
-        layout_demands: RefCell::default(),
-        linked_needs,
-        rebuilt_needs: RefCell::default(),
-        linked_requirements,
-        rebuilt_requirements: RefCell::default(),
-        linked_codec_needs,
-        identity_templates: RefCell::default(),
-        linked_templates,
-        linked_identities,
-        host_items: RefCell::default(),
-        translation,
-        attribute_settings: RefCell::default(),
-        integer_sites: RefCell::default(),
-        computed: RefCell::default(),
-        adt_projections: RefCell::default(),
-        adt_contents: RefCell::default(),
-        recorded_contents: RefCell::default(),
-        recorded_projections: RefCell::default(),
-        quiet: Cell::new(false),
-        constructing: Cell::new(false),
-        pinning: Cell::new(false),
-        crossing_closures: RefCell::default(),
-        closure_spans: RefCell::default(),
-        valued_owners: RefCell::default(),
-        plain_values: RefCell::default(),
-        messages_walked: Cell::new(false),
-        linked_crossing: RefCell::default(),
-        messages_owner: Cell::new(None),
-    };
-    for module in &module_defs {
-        resolver.current.set(resolver.module_of(*module));
-        items::declare_items(&resolver, *module);
+
+    /// Whether the crate enables the unstable feature `feature` itself, not for the code of
+    /// island values the driver writes into it.
+    pub(in crate::resolve) fn enables(&self, feature: rustc_span::Symbol) -> bool {
+        self.tcx.features().enabled(feature)
+            && !self
+                .island_values
+                .borrow()
+                .injected_features
+                .contains(feature.as_str())
     }
-    resolver.current.set(None);
-    (resolver, module_defs)
+
+    /// The program's code of every family of island values a generic function among `exported`
+    /// found, where the crate was not analysed with that of each, which it is analysed again with.
+    pub fn unsettled_island_values(&self, exported: &BTreeSet<SymbolId>) -> Option<Families> {
+        self.island_values.borrow().unsettled(exported)
+    }
 }

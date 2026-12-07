@@ -1,11 +1,11 @@
-// Standard-library items no runtime models yet: a child process, a file's owner, and an allocator.
+// Standard-library items no runtime models yet: a running child, a file's owner, and an allocator.
 
-use std::process::Command;
+use std::process::Child;
 
-fn kept(command: Command) -> Command {
-    //~^ ERROR rydshift: the type `std::process::Command` is not supported
-    command
-    //~^ ERROR rydshift: the type `std::process::Command` is not supported
+fn kept(child: Child) -> Child {
+    //~^ ERROR rydshift: the type `std::process::Child` is not supported
+    child
+    //~^ ERROR rydshift: the type `std::process::Child` is not supported
 }
 
 pub fn owned() -> bool {
@@ -13,11 +13,11 @@ pub fn owned() -> bool {
     //~^ ERROR rydshift: `std::os::unix::fs::chown` is not supported
 }
 
-pub fn held(command: Command) -> Command {
-    //~^ ERROR rydshift: the type `std::process::Command` is not supported
-    kept(command)
-    //~^ ERROR rydshift: the type `std::process::Command` is not supported
-    //~^^ ERROR rydshift: the type `std::process::Command` is not supported
+pub fn held(child: Child) -> Child {
+    //~^ ERROR rydshift: the type `std::process::Child` is not supported
+    kept(child)
+    //~^ ERROR rydshift: the type `std::process::Child` is not supported
+    //~^^ ERROR rydshift: the type `std::process::Child` is not supported
 }
 
 // An allocator hands out raw memory, which neither output language lets a program address.

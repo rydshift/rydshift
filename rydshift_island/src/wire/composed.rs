@@ -1,4 +1,8 @@
-//! Options, results, borrows, `Cow` and tuples: values made of others, written as those are.
+//! Options, results, `ControlFlow`, borrows, `Cow` and tuples: values made of others, written as
+//! those are.
+
+use crate::__rydshift_extern_std::ops::ControlFlow;
+use crate::__rydshift_extern_std::{borrow::ToOwned, vec::Vec};
 
 use super::{Decode, Encode, Input, Malformed, TooLong, encode_variant};
 
@@ -49,9 +53,36 @@ impl<Value: Decode, Failure: Decode> Decode for Result<Value, Failure> {
     }
 }
 
+/// A `ControlFlow` in the order of its variants: what continues, then what breaks.
+impl<Broken: Encode, Continued: Encode> Encode for ControlFlow<Broken, Continued> {
+    fn encode(&self, output: &mut Vec<u8>) -> Result<(), TooLong> {
+        match self {
+            ControlFlow::Continue(value) => {
+                0_u8.encode(output)?;
+                value.encode(output)
+            }
+            ControlFlow::Break(value) => {
+                1_u8.encode(output)?;
+                value.encode(output)
+            }
+        }
+    }
+}
+
+impl<Broken: Decode, Continued: Decode> Decode for ControlFlow<Broken, Continued> {
+    fn decode(input: &mut Input<'_>) -> Result<Self, Malformed> {
+        match u8::decode(input)? {
+            0 => Continued::decode(input).map(ControlFlow::Continue),
+            1 => Broken::decode(input).map(ControlFlow::Break),
+            byte => Err(Malformed::Tag(byte)),
+        }
+    }
+}
+
+/// What a shared reference refers to is shown: the island keeps holding it.
 impl<Value: Encode + ?Sized> Encode for &Value {
     fn encode(&self, output: &mut Vec<u8>) -> Result<(), TooLong> {
-        (**self).encode(output)
+        super::shared::showing(|| (**self).encode(output))
     }
 }
 

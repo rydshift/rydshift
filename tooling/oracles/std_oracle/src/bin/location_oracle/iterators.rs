@@ -6,6 +6,7 @@ use std::rc::Rc;
 use super::record_caught;
 
 mod adapters;
+mod collected;
 mod consumed;
 mod consumers;
 mod folds;
@@ -140,7 +141,10 @@ pub(super) fn field(name: &str) -> Option<&'static str> {
         "flattenCountIteratorAdd", "enumerateNextAdd", "enumerateNthPositionAdd",
         "enumerateNthCountAdd", "enumerateAdvanceByAdd", "enumerateFoldAdd",
         "enumerateTryFoldAdd", "iteratorIsSortedCompare", "zipCloneB", "scanCloneState",
-        "cycleCloneIter",
+        "cycleCloneIter", "collectFromIter", "sumSum", "productProduct",
+        "extendOneExtend", "extendOneUncheckedExtendOne", "partitionExtendOneLeft", "partitionExtendOneRight", "tupleExtendOne",
+        "tupleExtendReserve", "singleExtendExtend", "singleExtendOne", "singleExtendReserve",
+        "singleFromIterExtend",
     )
 }
 
@@ -472,6 +476,8 @@ pub(super) fn record_cases() -> io::Result<()> {
     for_eached::record_for_each_sites()?;
     adapters::record_adapter_sites()?;
     record_clone_sites()?;
+    collected::record_collected_sites()?;
+    collected::record_extension_sites()?;
     record_cycle_sites()?;
     record_cloned_sites()?;
     record_comparison_sites()?;

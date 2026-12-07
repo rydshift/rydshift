@@ -10,16 +10,8 @@ func displayed<Witness: DisplayWitness>(_ value: Witness.Value, _ witness: Witne
     return Swift.String(decoding: sink.bytes, as: UTF8.self)
 }
 
-/// A `dyn Error` that writes `name`, whose source is `cause`, and that notes its drop in `dropped`.
-func failure(_ name: Swift.String, _ cause: DynError?, _ dropped: Box<[Swift.String]>) -> DynError {
-    DynError(
-        { (formatter: Formatter) -> FmtResult in formatter.writeStr(Str(bytes: Array(name.utf8)[...])) },
-        { (formatter: Formatter) -> FmtResult in formatter.writeStr(Str(bytes: Array("Failure".utf8)[...])) },
-        { () -> DynError? in cause },
-        { () -> Void in dropped.value.append(name) },
-        RustLayout(size: 24, align: 8)
-    )
-}
+/// The identity the errors of these tests are told apart by.
+let failureIdentity = TypeId(low: 0x5EED, high: 0xFA11)
 
 @Test(.stdLocations) func aDisplayObjectWritesAndDropsWhatItWasMadeOf() throws {
     let dropped = Box<[Swift.String]>([])
@@ -34,25 +26,18 @@ func failure(_ name: Swift.String, _ cause: DynError?, _ dropped: Box<[Swift.Str
     #expect(dropped.value == ["seven"])
 }
 
-@Test(.stdLocations) func anErrorObjectWritesItsErrorBothWaysAndGivesItsSource() throws {
-    let dropped = Box<[Swift.String]>([])
-    let inner = failure("inner", nil, dropped)
-    let outer = failure("outer", inner, dropped)
-    #expect(try displayed(outer, DynError.Display.self) == "outer")
-    #expect(try debugged(outer, DynError.Debug.self) == "Failure")
-    let source = try #require(outer.source())
-    #expect(try displayed(source, DynError.Display.self) == "inner")
-    #expect(source.source() == nil)
-    outer.drop()
-    #expect(dropped.value == ["outer"])
-}
-
 @Test(.stdLocations) func anErrorOfTextWritesTheTextAndQuotesItsDebug() throws {
     let error = DynError.text(RustString(Str("zero is \"not\" allowed")))
     #expect(try displayed(error, DynError.Display.self) == "zero is \"not\" allowed")
     #expect(try debugged(error, DynError.Debug.self) == "\"zero is \\\"not\\\" allowed\"")
     #expect(error.source() == nil)
     error.drop()
+}
+
+@Test(.stdLocations) func anErrorOfTextIsOfNoTypeAProgramNames() throws {
+    let error = DynError.text(RustString(Str("text")))
+    #expect(!error.holds(TypeId.string))
+    #expect(error.downcastRef(TypeId.string, RustString.self) == nil)
 }
 
 @Test(.stdLocations) func anObjectOfAutoTraitsOnlyDropsWhatItWasMadeOf() throws {

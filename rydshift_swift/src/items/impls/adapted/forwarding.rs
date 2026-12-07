@@ -102,6 +102,14 @@ impl SwiftCodegen<'_> {
             }
             handed.push((own_name, required.to_lowercase()));
         }
+        glues.extend(
+            met.glues
+                .iter()
+                .filter(|(own, required)| {
+                    own != required && implemented.params.iter().any(|param| param.name == *own)
+                })
+                .cloned(),
+        );
         let required_witnesses: Vec<&str> = required
             .params
             .iter()
@@ -124,9 +132,19 @@ impl SwiftCodegen<'_> {
                 .any(|(required, own)| erased_form(&required.ty, &own.ty));
         // The method meets the requirement itself where it takes the same witnesses and glue in
         // the same places, whatever it names them.
+        let placed_alike = |own: &str, wanted: &str| {
+            implemented
+                .params
+                .iter()
+                .position(|param| param.name == own)
+                == required
+                    .params
+                    .iter()
+                    .position(|param| param.name == wanted)
+        };
         if !erasing
             && bridges.is_empty()
-            && (same && glues.iter().all(|(own, required)| own == required)
+            && (same && glues.iter().all(|(own, wanted)| placed_alike(own, wanted))
                 || renamed_alike(
                     required,
                     implemented,

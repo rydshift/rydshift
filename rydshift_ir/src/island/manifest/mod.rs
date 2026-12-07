@@ -1,0 +1,364 @@
+//! What the build of a crate's island is told. The session that analysed the crate writes it;
+//! the session that compiles the island and the build that checks the result read it.
+
+use std::collections::BTreeMap;
+use std::fmt;
+use std::path::PathBuf;
+
+use serde::{Deserialize, Serialize};
+
+use super::classification::records::Record;
+use crate::TableGroup;
+use crate::backend::IslandTarget;
+use crate::call::TypeIdentity;
+use crate::symbol::SymbolId;
+use crate::translation::Panics;
+
+/// Which target of a package a crate is.
+#[derive(Serialize, Deserialize, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Debug, Default)]
+pub enum Unit {
+    #[default]
+    Library,
+    Binary,
+}
+
+/// The name the island of a program knows a crate of it by. A package's library and one of
+/// its binaries may share a crate name, and are two crates of one program.
+pub fn crate_key(unit: Unit, crate_name: &str) -> String {
+    let unit = match unit {
+        Unit::Library => "lib",
+        Unit::Binary => "bin",
+    };
+    format!("{unit}:{crate_name}")
+}
+
+/// The file the manifest of a crate is kept in: a package's library and a binary of the same
+/// name are two crates.
+pub fn manifest_file_name(unit: Unit, crate_name: &str) -> String {
+    let unit = match unit {
+        Unit::Library => "lib",
+        Unit::Binary => "bin",
+    };
+    format!("{unit}-{crate_name}.json")
+}
+
+/// The name an export of a crate's island has, which no other crate of the program uses.
+pub fn export_name(key: &str, name: &str) -> String {
+    format!("rydshift:{key}:{name}")
+}
+
+/// Where in a source file something is written in.
+#[derive(Serialize, Deserialize, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Debug)]
+pub enum Position {
+    /// At this byte of the file as it is on disk: the brace that closes a module written
+    /// between braces.
+    Brace(u64),
+    /// After everything else in the file.
+    End,
+    /// The module of the crate's island values, after everything else in the crate's root
+    /// (`docs/whitepaper/generic-islands.md`).
+    IslandValuesModule,
+    /// Inside that module, before the brace that closes it.
+    IslandValues,
+}
+
+/// Source the island is compiled with that the crate does not have.
+#[derive(Serialize, Deserialize, Clone, PartialEq, Eq, Debug)]
+#[serde(deny_unknown_fields)]
+pub struct Injection {
+    pub file: PathBuf,
+    pub position: Position,
+    pub source: String,
+}
+
+/// A source file the island is compiled with that is not on disk: a module of what the
+/// exports stand on, which the session serves where the crate's module tree looks for it.
+#[derive(Serialize, Deserialize, Clone, PartialEq, Eq, Debug)]
+#[serde(deny_unknown_fields)]
+pub struct SourceFile {
+    pub path: PathBuf,
+    pub source: String,
+}
+
+/// Why source could not be written into a file.
+#[derive(PartialEq, Eq, Debug)]
+pub enum Misplaced {
+    /// The byte does not close a module: the file is not the one that was analysed.
+    Brace { offset: u64 },
+    /// Source written into the module of island values, which the file is not given.
+    IslandValues,
+}
+
+impl fmt::Display for Misplaced {
+    fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
+        match self {
+            Misplaced::Brace { offset } => write!(
+                formatter,
+                "byte {offset} does not close a module, so the file changed after it was analysed"
+            ),
+            Misplaced::IslandValues => formatter.write_str(
+                "source is written into the module of island values of a file that is not given that module; this is a bug in rydshift",
+            ),
+        }
+    }
+}
+
+/// `text`, the content of a file, with each of `injections` written in. Nothing is written
+/// across a line: what follows a module's closing brace keeps its line, and only the brace
+/// itself moves along its own.
+pub fn inject(mut text: String, injections: &[Injection]) -> Result<String, Misplaced> {
+    // What is written before one brace is written there together, in the order it is given.
+    let mut braces: BTreeMap<u64, String> = BTreeMap::new();
+    for injection in injections {
+        match injection.position {
+            Position::Brace(offset) => braces
+                .entry(offset)
+                .or_default()
+                .push_str(&injection.source),
+            Position::End | Position::IslandValuesModule | Position::IslandValues => {}
+        }
+    }
+    // From the last to the first, so that an offset is still where it was when it is used.
+    for (offset, source) in braces.into_iter().rev() {
+        let index = usize::try_from(offset).map_err(|_| Misplaced::Brace { offset })?;
+        if text.as_bytes().get(index) != Some(&b'}') {
+            return Err(Misplaced::Brace { offset });
+        }
+        text.insert_str(index, &source);
+    }
+    let inside: String = injections
+        .iter()
+        .filter(|injection| injection.position == Position::IslandValues)
+        .map(|injection| injection.source.as_str())
+        .collect();
+    let mut placed_inside = inside.is_empty();
+    for injection in injections {
+        let source = match injection.position {
+            Position::End => injection.source.clone(),
+            // What is written inside the module goes before the brace it ends with.
+            Position::IslandValuesModule => {
+                let mut module = injection.source.clone();
+                let brace = module.rfind('}').ok_or(Misplaced::IslandValues)?;
+                module.insert_str(brace, &inside);
+                placed_inside = true;
+                module
+            }
+            Position::Brace(_) | Position::IslandValues => continue,
+        };
+        // The file may end in a comment with no line break after it.
+        text.push('\n');
+        text.push_str(&source);
+        text.push('\n');
+    }
+    if !placed_inside {
+        return Err(Misplaced::IslandValues);
+    }
+    Ok(text)
+}
+
+/// What a place in the crate asks of a type's layout, and the answer where a session
+/// compiled the crate.
+#[derive(Serialize, Deserialize, Clone, PartialEq, Eq, Debug)]
+#[serde(deny_unknown_fields)]
+pub struct LayoutFact {
+    pub file: PathBuf,
+    pub line: usize,
+    pub column: usize,
+    /// The type, as Rust prints it.
+    pub ty: String,
+    /// What is asked there, answered: a phrase that finishes "the type is".
+    pub answer: String,
+}
+
+impl LayoutFact {
+    /// Whether `other` is of the same type asked at the same place.
+    pub fn is_asked_where(&self, other: &LayoutFact) -> bool {
+        self.file == other.file
+            && self.line == other.line
+            && self.column == other.column
+            && self.ty == other.ty
+    }
+
+    /// What is wrong when `analysed` is this fact as the session that analysed the crate
+    /// found it, and the two do not agree: a query of the layout has one answer in the
+    /// island and another in the program the crate was analysed as.
+    pub fn disagreement(&self, analysed: &LayoutFact) -> Option<String> {
+        (self.answer != analysed.answer).then(|| {
+            format!(
+                "rydshift: a `{}` is {} in the island and {} where the crate is analysed: what is asked of its layout here has two answers",
+                self.ty, self.answer, analysed.answer
+            )
+        })
+    }
+}
+
+/// A function or a static the crate declares in an `extern` block, which an island takes from
+/// its host: the module and name it is imported by, and where it is declared.
+#[derive(Serialize, Deserialize, Clone, PartialEq, Eq, Debug)]
+#[serde(deny_unknown_fields)]
+pub struct ForeignImport {
+    pub module: String,
+    pub name: String,
+    pub file: PathBuf,
+    pub line: usize,
+    pub column: usize,
+}
+
+/// The codecs a crate's island writes into a linked crate: the types that only that crate can
+/// build, which the crate's own codec writes and reads through that crate's.
+#[derive(Serialize, Deserialize, Clone, PartialEq, Eq, Debug)]
+#[serde(deny_unknown_fields)]
+pub struct Hosted {
+    pub crate_name: String,
+    /// The source file of the linked crate's root module.
+    pub root: PathBuf,
+    pub records: Vec<(SymbolId, Record)>,
+}
+
+/// `records` with each of `more` merged in: the codec of a type one crate writes crosses every
+/// way any crate that writes it there needs.
+pub fn merge_records(
+    records: &mut Vec<(SymbolId, Record)>,
+    more: &[(SymbolId, Record)],
+) -> Result<(), String> {
+    for (symbol, record) in more {
+        match records.iter_mut().find(|(known, _)| known == symbol) {
+            Some((_, known)) => known.merge(record)?,
+            None => records.push((*symbol, record.clone())),
+        }
+    }
+    Ok(())
+}
+
+/// What selection knows of the build of a crate's island: everything but what the crate is
+/// and where the back end wants the result.
+#[derive(Serialize, Deserialize, Clone, PartialEq, Eq, Debug)]
+#[serde(deny_unknown_fields)]
+pub struct IslandBuild {
+    /// The unstable features of the standard library the code written into the crate uses.
+    pub features: Vec<String>,
+    pub target: IslandTarget,
+    /// Whether anything set aside runs threads, which every crate the island holds then shares.
+    pub threads: bool,
+    /// The widest atomic of the target the crate was analysed for.
+    pub atomic_width: u64,
+    /// How that target's hash tables read their control bytes.
+    pub table_group: TableGroup,
+    pub overflow_checks: bool,
+    pub debug_assertions: bool,
+    pub panics: Panics,
+    pub exports: Vec<String>,
+    /// The source file of the crate's root module.
+    pub root: PathBuf,
+    pub injections: Vec<Injection>,
+    pub files: Vec<SourceFile>,
+    /// The structs and enums whose codecs are written into the crate.
+    pub records: Vec<(SymbolId, Record)>,
+    /// Those of them that cross as the payload of an `io::Error`, by rustc's identity of each.
+    pub payloads: Vec<(SymbolId, TypeIdentity)>,
+    /// What is written into linked crates.
+    pub hosted: Vec<Hosted>,
+    pub layouts: Vec<LayoutFact>,
+    pub foreign: Vec<ForeignImport>,
+}
+
+impl IslandBuild {
+    /// The manifest of the crate `crate_name`, whose island goes to `artifact` and whose
+    /// generated code is the files of `output`.
+    pub fn manifest(
+        self,
+        crate_name: String,
+        unit: Unit,
+        artifact: PathBuf,
+        output: Vec<PathBuf>,
+    ) -> Manifest {
+        Manifest {
+            features: self.features,
+            crate_name,
+            unit,
+            target: self.target,
+            threads: self.threads,
+            atomic_width: self.atomic_width,
+            table_group: self.table_group,
+            overflow_checks: self.overflow_checks,
+            debug_assertions: self.debug_assertions,
+            panics: self.panics,
+            artifact,
+            exports: self.exports,
+            root: self.root,
+            injections: self.injections,
+            files: self.files,
+            records: self.records,
+            hosted: self.hosted,
+            layouts: self.layouts,
+            foreign: self.foreign,
+            output,
+        }
+    }
+}
+
+/// The build of one crate's island.
+#[derive(Serialize, Deserialize, Clone, PartialEq, Eq, Debug)]
+#[serde(deny_unknown_fields)]
+pub struct Manifest {
+    /// The unstable features of the standard library the code written into the crate uses,
+    /// which the island compiles it with.
+    pub features: Vec<String>,
+    pub crate_name: String,
+    pub unit: Unit,
+    pub target: IslandTarget,
+    /// Whether anything set aside runs threads.
+    pub threads: bool,
+    /// The widest atomic of the target the crate was analysed for, in bits: the island answers
+    /// `target_has_atomic` as that target does, or it is another program.
+    pub atomic_width: u64,
+    /// How that target's hash tables read their control bytes: the island's read theirs so, or
+    /// a map it holds grows and iterates as no map of the program would.
+    pub table_group: TableGroup,
+    /// Whether the crate was analysed with overflow checks. The island is the same program
+    /// only when it is compiled the same way.
+    pub overflow_checks: bool,
+    pub debug_assertions: bool,
+    /// What a panic does: the island unwinds, or aborts as the rest of the program does.
+    pub panics: Panics,
+    /// Where the island goes, relative to the output directory.
+    pub artifact: PathBuf,
+    /// The export of every island function.
+    pub exports: Vec<String>,
+    /// The source file of the crate's root module.
+    pub root: PathBuf,
+    pub injections: Vec<Injection>,
+    pub files: Vec<SourceFile>,
+    /// The structs and enums whose codecs are written into the crate, its own and those of the
+    /// crates that write into it.
+    pub records: Vec<(SymbolId, Record)>,
+    /// What the crate's island writes into linked crates.
+    pub hosted: Vec<Hosted>,
+    /// The layout of every type the crate asks the layout of, as it was analysed.
+    pub layouts: Vec<LayoutFact>,
+    /// What the crate declares in `extern` blocks.
+    pub foreign: Vec<ForeignImport>,
+    /// Every file generated for the crate, relative to the output directory: none is left
+    /// when the island cannot be built, since none of the crate could run without it.
+    pub output: Vec<PathBuf>,
+}
+
+impl Manifest {
+    /// The file the manifest is kept in.
+    pub fn file_name(&self) -> String {
+        manifest_file_name(self.unit, &self.crate_name)
+    }
+}
+
+/// What the island that holds the crates of `held` is compiled for: one with threads when any
+/// of them runs threads, since they are one program in one memory, the target of the crate it
+/// is built for, the last, otherwise.
+pub fn held_target<'held>(held: &[&'held Manifest]) -> Option<&'held IslandTarget> {
+    held.iter()
+        .find(|manifest| manifest.threads)
+        .or_else(|| held.last())
+        .map(|manifest| &manifest.target)
+}
+
+#[cfg(test)]
+mod tests;

@@ -32,8 +32,8 @@ Rust's `crate::a::b` is Swift's `crate.a.b`: each module is a caseless enum its 
 parent, so nested modules' files are named by their path joined with dots, since a Swift module
 rejects two files of one name, and each module above one generated is generated, empty where nothing
 of it is reached; an item of a module whose name an earlier one of it has, as two declared in the
-bodies of different functions may, takes the first numbered form of its name none of the module's
-has (`index.rs`). Each crate is a Swift module of its own: a dependency's files are under
+bodies of different functions may, or a module inside it has, as Rust's function beside a module of
+its name, takes the first numbered form of its name none of the module's has (`index.rs`). Each crate is a Swift module of its own: a dependency's files are under
 `deps/<directory>/`, its module named for the directory (`paths.rs`), and a file imports the module
 of each crate it names (`index.rs`); the conformance check compiles each dependency before the
 library, each after those it imports (`conformance/dependencies.rs`).

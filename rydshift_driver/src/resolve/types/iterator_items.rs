@@ -49,9 +49,63 @@ impl<'tcx> Resolver<'tcx> {
             assumed
         };
         let projection = Ty::new_projection(tcx, IsRigid::No, item, [ty]);
-        tcx.try_normalize_erasing_regions(assumed, Unnormalized::new_wip(projection))
+        let normalized = tcx
+            .try_normalize_erasing_regions(assumed, Unnormalized::new_wip(projection))
+            .ok()?;
+        if !yields_itself(tcx, normalized, item, ty) {
+            return Some(normalized);
+        }
+        // A bound of the item's own on `ty`, as `Iter<T>: FusedIterator` implies `Iter<T>:
+        // Iterator`, is preferred to the impl and says nothing of what it yields, so the impl
+        // alone is asked. With no impl, as for a type parameter, the projection is the answer.
+        let unbounded = TypingEnv::new(
+            ParamEnv::new(
+                tcx,
+                assumed
+                    .param_env
+                    .caller_bounds()
+                    .filter(|clause| !bounds_type(tcx, *clause, ty)),
+            ),
+            assumed.typing_mode(),
+        );
+        tcx.try_normalize_erasing_regions(unbounded, Unnormalized::new_wip(projection))
             .ok()
+            .filter(|again| !yields_itself(tcx, *again, item, ty))
+            .or(Some(normalized))
     }
+}
+
+/// Whether `yielded` names what `ty` yields through `ty` itself, the projection `item` of it, which
+/// resolving would resolve `ty` again to name. Normalizing erases regions, so `ty` is compared
+/// with its regions erased too.
+fn yields_itself<'tcx>(tcx: TyCtxt<'tcx>, yielded: Ty<'tcx>, item: DefId, ty: Ty<'tcx>) -> bool {
+    let ty = tcx.erase_and_anonymize_regions(ty);
+    yielded
+        .walk()
+        .filter_map(|part| part.as_type())
+        .any(|part| {
+            matches!(part.kind(), TyKind::Alias(_, alias)
+            if alias.kind.try_to_projection() == Some(item)
+                && alias.args.types().next().map(|self_ty| tcx.erase_and_anonymize_regions(self_ty))
+                    == Some(ty))
+        })
+}
+
+/// Whether `clause` is a bound on `ty` itself: a trait it implements or a projection of it, whichever
+/// of the two has its regions erased.
+fn bounds_type<'tcx>(tcx: TyCtxt<'tcx>, clause: ty::Clause<'tcx>, ty: Ty<'tcx>) -> bool {
+    let bounded = match clause.kind().skip_binder() {
+        ty::ClauseKind::Trait(predicate) => predicate.self_ty(),
+        ty::ClauseKind::Projection(predicate) => predicate.self_ty(),
+        ty::ClauseKind::RegionOutlives(_)
+        | ty::ClauseKind::TypeOutlives(_)
+        | ty::ClauseKind::ConstArgHasType(..)
+        | ty::ClauseKind::WellFormed(_)
+        | ty::ClauseKind::ConstEvaluatable(_)
+        | ty::ClauseKind::HostEffect(_)
+        | ty::ClauseKind::UnstableFeature(..) => return false,
+    };
+    tcx.erase_and_anonymize_regions(bounded) == tcx.erase_and_anonymize_regions(ty)
 }
 
 /// What holds wherever a value of `ty` is an iterator: the bounds of its impl of `Iterator`, where

@@ -20,9 +20,10 @@ extension Iter {
         do {
             // Rust's `partition` folds, whatever `for_each` the impl writes.
             fold((), at: StdLocations.current.iterators.iteratorPartitionFold) { (_: Void, item: Item) in
-                let place = guarding(item, { () in predicate(item) })
-                    ? acceptedPlace : rejectedPlace
-                Extending.extendOne(place, item, dropItem)
+                let accepts = guarding(item, { () in predicate(item) })
+                Extending.extendOne(
+                    accepts ? acceptedPlace : rejectedPlace, item, dropItem,
+                    at: accepts ? StdLocations.current.iterators.partitionExtendOneLeft : StdLocations.current.iterators.partitionExtendOneRight)
             }
         }
         return (accepted, rejected)
@@ -57,16 +58,19 @@ extension Iter {
         do {
             // As Rust's `default_extend` of the pair: each reserves for the hint's lower bound,
             // then a `for_each` hands each its part of every item.
-            let lower = sizeHint(at: StdLocations.current.iterators.tupleExtendSizeHint).0
+            let (lower, upper) = sizeHint(at: StdLocations.current.iterators.tupleExtendSizeHint)
             if lower > 0 {
-                LeftExtending.extendReserve(leftPlace, lower)
-                RightExtending.extendReserve(rightPlace, lower)
+                LeftExtending.extendReserve(leftPlace, lower, at: StdLocations.current.iterators.tupleExtendReserve)
+                RightExtending.extendReserve(rightPlace, lower, at: StdLocations.current.iterators.tupleExtendReserve)
             }
+            // A `TrustedLen` iterator with an upper bound reaches each `extend_one` through
+            // `extend_one_unchecked`'s default.
+            let site = trustedLen && upper != nil ? StdLocations.current.iterators.extendOneUncheckedExtendOne : StdLocations.current.iterators.tupleExtendOne
             forEach({ (pair: (Left, Right)) in
                 do {
-                    LeftExtending.extendOne(leftPlace, pair.0, dropLeftItem)
+                    LeftExtending.extendOne(leftPlace, pair.0, dropLeftItem, at: site)
                 }
-                RightExtending.extendOne(rightPlace, pair.1, dropRightItem)
+                RightExtending.extendOne(rightPlace, pair.1, dropRightItem, at: site)
             }, at: StdLocations.current.iterators.tupleExtendForEach)
         }
         return (left, right)

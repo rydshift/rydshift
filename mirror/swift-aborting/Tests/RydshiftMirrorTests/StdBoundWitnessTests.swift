@@ -38,7 +38,7 @@ private enum IntListExtend: ExtendWitness {
     typealias A = Int32
 
     static func extend<I, Witness: IntoIteratorWitness>(
-        _ value: MutRef<[Int32]>, _ iterable: I, _ witness: Witness.Type
+        _ value: MutRef<[Int32]>, _ iterable: I, _ witness: Witness.Type, at location: Location
     ) where Witness.Value == I, Witness.Item == Int32 {
         let items = madeIterator(iterable, witness)
         while let item = items.next() { value.value.append(item) }
@@ -54,7 +54,7 @@ private enum CharListExtend: ExtendWitness {
     typealias A = Unicode.Scalar
 
     static func extend<I, Witness: IntoIteratorWitness>(
-        _ value: MutRef<[Unicode.Scalar]>, _ iterable: I, _ witness: Witness.Type
+        _ value: MutRef<[Unicode.Scalar]>, _ iterable: I, _ witness: Witness.Type, at location: Location
     ) where Witness.Value == I, Witness.Item == Unicode.Scalar {
         let items = madeIterator(iterable, witness)
         while let item = items.next() { value.value.append(item) }

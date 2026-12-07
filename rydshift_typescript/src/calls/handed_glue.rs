@@ -89,6 +89,7 @@ pub(crate) fn hands_drop_glue(item: StdItem) -> bool {
         | StdItem::CStr(_)
         | StdItem::Env(_)
         | StdItem::Fs(_)
+        | StdItem::Process(_)
         | StdItem::ProcMacro(_)
         | StdItem::SyncOnce(_)
         | StdItem::Num(_)

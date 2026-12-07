@@ -79,16 +79,21 @@ public enum Env {
     /// The environment as the system holds it, each entry split at its first `=` past its first
     /// byte, as glibc splits it; an entry without one is skipped.
     public static func varsOs() -> EnvVarsOs {
-        var entries: [(Vec<UInt8>, Vec<UInt8>)] = []
+        EnvVarsOs(pairs().map { (key: [UInt8], value: [UInt8]) in (OsStrs.made(key), OsStrs.made(value)) })
+    }
+
+    /// Each entry of the environment, as `varsOs` splits it.
+    static func pairs() -> [([UInt8], [UInt8])] {
+        var entries: [([UInt8], [UInt8])] = []
         var cursor: UnsafeMutablePointer<UnsafeMutablePointer<CChar>?> = environ
         while let entry = cursor.pointee {
             let text = bytes(entry)
             if !text.isEmpty, let split = text.dropFirst().firstIndex(of: equals) {
-                entries.append((OsStrs.made(Swift.Array(text[..<split])), OsStrs.made(Swift.Array(text[(split + 1)...]))))
+                entries.append((Swift.Array(text[..<split]), Swift.Array(text[(split + 1)...])))
             }
             cursor = cursor.advanced(by: 1)
         }
-        return EnvVarsOs(entries)
+        return entries
     }
 
     public static func vars() -> EnvVars { EnvVars(varsOs()) }

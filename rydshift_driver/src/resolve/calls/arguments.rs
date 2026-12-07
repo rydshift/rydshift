@@ -27,7 +27,8 @@ enum Taken {
 impl<'tcx> BodyResolver<'_, 'tcx> {
     /// The arguments of a call of the standard library's function `def_id` at `generic_args`.
     /// One it takes as a type parameter bound by `IntoIterator` that is the program's or generic
-    /// code's is made an iterator by its own `into_iter`, which the coercion's proof says. One it
+    /// code's, or that `from_iter` is handed and is no iterator, is made an iterator by its own
+    /// `into_iter`, which the coercion's proof says. One it
     /// takes as a type parameter bound by `RangeBounds` that is no range of the runtime's, such as
     /// a pair of bounds, is made one by its own ends.
     pub(super) fn std_arguments(
@@ -46,6 +47,9 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
         if into_iterator.is_some() && tcx.trait_of_assoc(def_id) == into_iterator {
             return values;
         }
+        // `from_iter` steps what it is handed through that one's `into_iter`, as Rust's does.
+        let gathers = tcx.trait_of_assoc(def_id).is_some()
+            && tcx.trait_of_assoc(def_id) == tcx.get_diagnostic_item(sym::FromIterator);
         let indexes = matches!(
             tcx.trait_of_assoc(def_id)
                 .and_then(|trait_id| StdTrait::parse(&std_path(tcx, trait_id))),
@@ -95,7 +99,10 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             .enumerate()
             .map(
                 |(index, (value, ty))| match taken.get(index).copied().flatten() {
-                    Some(Taken::Iterable) if self.program_iterable(ty.peel_refs()) => {
+                    Some(Taken::Iterable)
+                        if self.program_iterable(ty.peel_refs())
+                            || gathers && !self.implements(StdTrait::Iterator, ty) =>
+                    {
                         let proof = self.prove(StdTrait::IntoIterator, ty, &[], span);
                         let extensions = self
                             .iterator_made_by(ty)

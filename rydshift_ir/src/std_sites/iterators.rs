@@ -43,6 +43,29 @@ sites! {
         MapClone,
         /// `Map::next`'s call of its mapping closure.
         MapClosureCall,
+        /// `Iterator::collect`'s call of `FromIterator::from_iter`, which a `try_process` of an
+        /// option or a result makes of the shunt it gathers too.
+        CollectFromIter,
+        /// `Iterator::sum`'s call of `Sum::sum`.
+        SumSum,
+        /// `Iterator::product`'s call of `Product::product`.
+        ProductProduct,
+        /// `Extend::extend_one`'s default's call of `extend`.
+        ExtendOneExtend,
+        /// `Extend::extend_one_unchecked`'s default's call of `extend_one`, which a tuple's
+        /// `extend` of a `TrustedLen` iterator with an upper bound makes of each field.
+        ExtendOneUncheckedExtendOne,
+        /// `Iterator::partition`'s call of the `extend_one` of the collection an item goes to.
+        PartitionExtendOneLeft,
+        PartitionExtendOneRight,
+        /// A tuple's `extend_one`'s call of each field's, and its `extend_reserve`'s.
+        TupleExtendOne,
+        TupleExtendReserve,
+        /// A 1-tuple's `Extend` methods' calls of its field's, and its `from_iter`'s of `extend`.
+        SingleExtendExtend,
+        SingleExtendOne,
+        SingleExtendReserve,
+        SingleFromIterExtend,
         FilterClone,
         FilterMapClone,
         MapWhileClone,

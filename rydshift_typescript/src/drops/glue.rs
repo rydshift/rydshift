@@ -60,7 +60,7 @@ fn release_namespace(std_type: StdType) -> RuntimeValue {
 impl<'a> TsCodegen<'_, 'a> {
     pub(crate) fn drop_call(&self, ty: &Type, value: JsExpression<'a>) -> Option<Statement<'a>> {
         if matches!(ty, Type::Parameter(_) | Type::Projection { .. }) {
-            let known = self.projections.borrow().get(ty).cloned();
+            let known = self.fixed_projection(ty);
             return match known {
                 Some(known) => self.drop_call(&known, value),
                 None => self.held_drop(ty, value),
@@ -183,7 +183,7 @@ impl<'a> TsCodegen<'_, 'a> {
     /// The function that drops a value of `ty`, whose glue is generated.
     fn glue_function(&self, ty: &Type) -> Option<JsExpression<'a>> {
         if matches!(ty, Type::Parameter(_) | Type::Projection { .. }) {
-            let known = self.projections.borrow().get(ty).cloned();
+            let known = self.fixed_projection(ty);
             return match known {
                 Some(known) => self.glue_function(&known),
                 None => self.held_glue(ty),
@@ -200,7 +200,7 @@ impl<'a> TsCodegen<'_, 'a> {
         Some(self.js.arrow(
             vec![JsParam {
                 name: value.to_string(),
-                ty: Some(self.compile_type(ty)),
+                ty: Some(self.generic_argument_type(ty)),
                 optional: false,
             }],
             Some(self.js.ty_void()),

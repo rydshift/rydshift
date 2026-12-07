@@ -38,7 +38,14 @@ impl<'a> TsCodegen<'_, 'a> {
             );
         };
         let binding = &name.binding;
-        if symbol.module == self.module.id && !self.beside.get() {
+        // An inherent method is a member of its type's namespace, which is the type's module's
+        // wherever the impl is written.
+        let home = self
+            .krate
+            .symbols
+            .get(name.host)
+            .map_or(symbol.module, |host| host.module);
+        if home == self.module.id && !self.beside.get() {
             let base = self.js.ident(binding);
             return match name.member.as_deref() {
                 Some(member) => self.js.member(base, member),
@@ -96,6 +103,22 @@ impl<'a> TsCodegen<'_, 'a> {
             .borrow_mut()
             .entry((id, form))
             .or_insert_with(|| self.names.borrow_mut().fresh(binding))
+            .clone()
+    }
+
+    /// The name this module refers to `name` by, an interface of a type the impl `implementation`
+    /// gives: every module exports its interfaces, which another names in proofs of the impl.
+    pub(super) fn lambda_reference(&self, implementation: SymbolId, name: String) -> String {
+        let Some(symbol) = self.krate.symbols.get(implementation) else {
+            return name;
+        };
+        if symbol.module == self.module.id && !self.beside.get() {
+            return name;
+        }
+        self.lambda_imports
+            .borrow_mut()
+            .entry((implementation, name))
+            .or_insert_with_key(|(_, name)| self.names.borrow_mut().fresh(name))
             .clone()
     }
 }

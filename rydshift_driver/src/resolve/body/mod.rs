@@ -119,8 +119,24 @@ impl<'r, 'tcx> BodyResolver<'r, 'tcx> {
         }
     }
 
-    pub fn finish(mut self, params: &[Param], value: Expression) -> Body {
-        let moves = moves::record_local_usage(params, &value, &mut self.locals);
+    pub fn finish(self, params: &[Param], value: Expression) -> Body {
+        self.finish_reaching(params, value, &[])
+    }
+
+    /// The body, whose locals `reached`, expressions the translation writes beside its value,
+    /// read and move as well.
+    pub fn finish_reaching(
+        mut self,
+        params: &[Param],
+        value: Expression,
+        reached: &[&Expression],
+    ) -> Body {
+        let mut moves = moves::record_local_usage(params, &value, &mut self.locals);
+        for expression in reached {
+            let more = moves::record_local_usage(&[], expression, &mut self.locals);
+            moves.unsupported.extend(more.unsupported);
+            moves.partial.extend(more.partial);
+        }
         let objects = self.object_proofs();
         let erased = self.erased_proofs();
         Body {

@@ -1,5 +1,6 @@
 //! A dependency with no island functions of its own, whose types no other crate can build: a
-//! field only it can name, variants that may grow, and a type private to it inside a public one.
+//! field only it can name, variants that may grow, a type private to it inside a public one, one
+//! generic over what it holds, and one that borrows.
 //! A crate that hands one to its island writes its codec into this crate, which alone can name
 //! its fields.
 
@@ -72,6 +73,40 @@ impl Unsupported {
             Cause::Type(name) => name,
             Cause::Message(_) => None,
         }
+    }
+}
+
+/// A value wrapped with a mark only this crate can name, generic over what it wraps.
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub struct Wrapped<T> {
+    pub value: T,
+    mark: u8,
+}
+
+impl<T> Wrapped<T> {
+    pub fn new(value: T) -> Wrapped<T> {
+        Wrapped { value, mark: 1 }
+    }
+
+    pub fn mark(&self) -> u8 {
+        self.mark
+    }
+}
+
+/// A view of text, with a start only this crate can name, which borrows the text.
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub struct Window<'text> {
+    pub text: &'text str,
+    start: usize,
+}
+
+impl<'text> Window<'text> {
+    pub fn new(text: &'text str) -> Window<'text> {
+        Window { text, start: 1 }
+    }
+
+    pub fn start(&self) -> usize {
+        self.start
     }
 }
 

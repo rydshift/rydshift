@@ -7,7 +7,7 @@
 use std::collections::HashMap;
 
 use oxc_ast::ast::{Statement, TSType};
-use rydshift_ir::call::{Proof, ProofSource};
+use rydshift_ir::call::ProofSource;
 use rydshift_ir::generics::{GenericArgument, GenericParamKind, TraitRef};
 use rydshift_ir::item::{AssociatedTypeValue, Impl};
 use rydshift_ir::types::{AssociatedTypeId, StdAssociatedType, Type};
@@ -27,7 +27,10 @@ impl<'a> TsCodegen<'_, 'a> {
     /// How many arguments of `projection` are its trait's, and the kind of each parameter of the
     /// associated type's own, where it is a type of a trait of the crate's generic over types of
     /// its own.
-    fn family_parameters(&self, projection: &Type) -> Option<(usize, Vec<GenericParamKind>)> {
+    pub(crate) fn family_parameters(
+        &self,
+        projection: &Type,
+    ) -> Option<(usize, Vec<GenericParamKind>)> {
         let Type::Projection {
             trait_ref,
             associated,
@@ -66,19 +69,23 @@ impl<'a> TsCodegen<'_, 'a> {
     }
 
     /// The projection of a type generic over types of its own that `projection` projects a type
-    /// of, the self type or an argument of its bound.
+    /// of, the self type or an argument of its bound, or that one projects a type of in turn. A
+    /// type that only holds one, as `Vec<P::Held<V>>`, is no such type: its item is the type held,
+    /// as a record that names it by a parameter of its own writes it.
     pub(crate) fn nested_family(&self, projection: &Type) -> Option<Type> {
         let Type::Projection { trait_ref, .. } = projection else {
             return None;
         };
-        let mut named = Vec::new();
-        collect_projections(&trait_ref.self_ty, &mut named);
-        for argument in trait_ref.types() {
-            collect_projections(argument, &mut named);
-        }
-        named
-            .into_iter()
-            .find(|held| self.family_parameters(held).is_some())
+        std::iter::once(&trait_ref.self_ty)
+            .chain(trait_ref.types())
+            .filter(|projected| matches!(projected, Type::Projection { .. }))
+            .find_map(|projected| {
+                if self.family_parameters(projected).is_some() {
+                    Some(projected.clone())
+                } else {
+                    self.nested_family(projected)
+                }
+            })
     }
 
     /// The types `projection` gives the type parameters its type is generic over: its own, or
@@ -93,7 +100,7 @@ impl<'a> TsCodegen<'_, 'a> {
     }
 
     /// The types `projection` gives the type parameters of the associated type's own.
-    fn own_arguments(&self, projection: &Type) -> Vec<Type> {
+    pub(crate) fn own_arguments(&self, projection: &Type) -> Vec<Type> {
         let (Some((trait_arguments, kinds)), Type::Projection { trait_ref, .. }) =
             (self.family_parameters(projection), projection)
         else {
@@ -266,7 +273,11 @@ impl<'a> TsCodegen<'_, 'a> {
     }
 
     /// The name of the interface of the value `implementation` gives `associated`.
-    fn lambda_name(&self, implementation: &Impl, associated: &AssociatedTypeId) -> Option<String> {
+    pub(crate) fn lambda_name(
+        &self,
+        implementation: &Impl,
+        associated: &AssociatedTypeId,
+    ) -> Option<String> {
         let binding = &self.naming.symbols.get(&implementation.symbol)?.binding;
         let AssociatedTypeId::User(symbol) = associated else {
             return None;
@@ -277,7 +288,7 @@ impl<'a> TsCodegen<'_, 'a> {
 
     /// The projections of the impl's parameters `value` names, each a parameter of its interface
     /// after the impl's own, as TypeScript tells them apart.
-    fn lambda_projections(&self, value: &AssociatedTypeValue) -> Vec<Type> {
+    pub(crate) fn lambda_projections(&self, value: &AssociatedTypeValue) -> Vec<Type> {
         let mut projections = Vec::new();
         collect_projections(&value.ty, &mut projections);
         let mut keys: Vec<Type> = projections
@@ -410,7 +421,7 @@ impl<'a> TsCodegen<'_, 'a> {
             .map(|(named, target)| {
                 self.js.interface_decl(
                     &named,
-                    self.naming.exports.contains(&implementation.symbol),
+                    true,
                     type_params(),
                     &self.runtime_type_name(RuntimeType::TypeLambda),
                     vec![self.js.property_signature(TARGET, target, true)],
@@ -420,76 +431,5 @@ impl<'a> TsCodegen<'_, 'a> {
         self.projection_names.replace(outer_names);
         self.lambda_arguments.replace(outer_arguments);
         statements
-    }
-
-    /// What `projection` is where `proof`, of its bound, is of an impl of the crate's: the value the
-    /// impl gives its type, at the proof's types and the arguments `projection` gives the type's
-    /// own parameters.
-    pub(crate) fn proved_value(&self, proof: &Proof, projection: &Type) -> Option<Type> {
-        let ProofSource::Local(symbol) = proof.source else {
-            return None;
-        };
-        let Type::Projection { associated, .. } = projection else {
-            return None;
-        };
-        let implementation = self.index.implementation_of(symbol)?;
-        let value = implementation
-            .associated_types
-            .iter()
-            .find(|value| value.id == *associated)?;
-        let own: Vec<_> = value
-            .own_params
-            .iter()
-            .filter(|param| matches!(param.kind, GenericParamKind::Type))
-            .map(|param| param.id.clone())
-            .collect();
-        let arguments = self.own_arguments(projection);
-        // A type generic over types of its own named with no arguments stands for itself.
-        if !own.is_empty() && arguments.is_empty() {
-            return None;
-        }
-        let instantiated =
-            instantiate_type(&value.ty, &implementation.generics, &proof.type_arguments);
-        Some(instantiated.with_parameters(&|parameter| {
-            own.iter()
-                .position(|candidate| candidate == parameter)
-                .and_then(|position| arguments.get(position))
-                .cloned()
-        }))
-    }
-
-    /// The interface of the value the impl `proof` proves gives `associated`, at the proof's
-    /// types, where the proof is of an impl of the crate's.
-    pub(crate) fn proved_lambda(
-        &self,
-        proof: &Proof,
-        associated: &AssociatedTypeId,
-        path: &[String],
-    ) -> Option<TSType<'a>> {
-        let ProofSource::Local(symbol) = proof.source else {
-            return None;
-        };
-        let implementation = self.index.implementation_of(symbol)?;
-        let value = implementation
-            .associated_types
-            .iter()
-            .find(|value| value.id == *associated)?;
-        let name = self.lambda_name(implementation, associated)?;
-        // A type of the value, which an impl of a bound of the type gives, or of that in turn,
-        // after its name and the name of each type on the way.
-        let name = std::iter::once(name)
-            .chain(path.iter().cloned())
-            .collect::<Vec<_>>()
-            .join("_");
-        let arguments = proof
-            .type_arguments
-            .iter()
-            .cloned()
-            .chain(self.lambda_projections(value).iter().map(|projection| {
-                instantiate_type(projection, &implementation.generics, &proof.type_arguments)
-            }))
-            .map(|ty| self.compile_type(&ty))
-            .collect();
-        Some(self.js.ty_ref(&name, arguments))
     }
 }

@@ -3,6 +3,7 @@
 mod accumulation;
 mod any;
 mod atomics;
+mod bound_members;
 mod cells;
 pub(super) mod collection_methods;
 pub(crate) mod collections;

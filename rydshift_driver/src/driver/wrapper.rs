@@ -10,6 +10,7 @@ use rydshift_ir::backend::Capabilities;
 use rydshift_ir::capacity::StringCapacity;
 use rydshift_ir::decisions::Chosen;
 use rydshift_ir::island::path::Forced;
+use rydshift_ir::island::shim::values::Families;
 use rydshift_ir::link::ItemPath;
 use rydshift_ir::plugin::{Islands, Options};
 use rydshift_ir::translation::{Declared, Translation};
@@ -119,6 +120,8 @@ pub fn run_as_wrapper(args: &[String]) -> ExitCode {
                 links,
                 after: Compilation::Continue,
                 failed: false,
+                island_values: Families::default(),
+                rerun: false,
             },
         ),
         (None, _) | (_, None) => match Process::new(rustc).args(rustc_args).status() {
@@ -338,6 +341,8 @@ pub(super) fn compile_file(
         translation: Translation::of_back_end(capabilities.decisions),
         links: None,
         after: Compilation::Stop,
+        island_values: Families::default(),
+        rerun: false,
         failed: false,
     };
     let analysed = run_rustc(args, callbacks);

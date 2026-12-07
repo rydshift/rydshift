@@ -121,9 +121,28 @@ export const DROP_GLUE: unique symbol = Symbol("rydshift.dropGlue");
  */
 export const COPY_KEY: unique symbol = Symbol("rydshift.copyKey");
 
-/** The record of `Error`: the error that caused a value's, where there is one. */
+/**
+ * The record of `Error`: the error that caused a value's, where there is one, and the deprecated
+ * `description` and `cause`.
+ */
 interface ErrorRecord {
   source(value: unknown): Option<Dyn<ErrorVtable>>;
+  description(value: unknown): string;
+  cause(value: unknown): Option<Dyn<ErrorVtable>>;
+}
+
+/** What `Error::description` gives where an impl does not write its own, as no error of the standard library's does. */
+export const DEPRECATED_DESCRIPTION = "description() is deprecated; use Display";
+
+/**
+ * The record of `Error` of a type whose `source` is `source`: its `description` the trait's
+ * default, and its `cause` its source where `cause` does not say otherwise, as the trait's is.
+ */
+export function errorRecord<T>(
+  source: (value: T) => Option<Dyn<ErrorVtable>>,
+  cause: (value: T) => Option<Dyn<ErrorVtable>> = source,
+): { source(value: T): Option<Dyn<ErrorVtable>>; description(value: T): string; cause(value: T): Option<Dyn<ErrorVtable>> } {
+  return { source, description: (_value: T): string => DEPRECATED_DESCRIPTION, cause };
 }
 
 /**
@@ -133,7 +152,7 @@ interface ErrorRecord {
 export interface ErrorVtable
   extends ErrorRecord, DynVtable<"Debug" | "Display"> {
   readonly Error: ErrorRecord;
-  readonly [DROP_GLUE]?: (data: never) => unknown;
+  readonly [DROP_GLUE]?: ((data: never) => unknown) | undefined;
   readonly [COPY_KEY]?: string;
   readonly [PLACED]?: boolean;
 }
@@ -200,6 +219,23 @@ export function holds<T>(
 }
 
 /**
+ * Whether the value of a `dyn Error`, laid out as `layout`, is of the type `identity` names: the
+ * object keeps the identity of its value with its layout, as the error's vtable keeps its hidden
+ * `type_id`. The identity of an error an island keeps is the island's alone.
+ */
+export function holdsError<T>(
+  data: unknown,
+  layout: SortLayout | undefined,
+  identity: string,
+): data is T {
+  if (layout === undefined) throw new Error("rydshift: a `dyn Error` made without the layout of its value");
+  if (layout.identity === null) {
+    throw new Error("rydshift: a downcast of an error an island keeps, whose type only the island knows");
+  }
+  return layout.identity === identity;
+}
+
+/**
  * `downcast_mut` of a `dyn Any` whose value is of a value-like type, which `identity` names: a
  * reference object onto that value, which writes into the trait object.
  */
@@ -207,8 +243,21 @@ export function downcastMut<T>(
   object: { data: unknown; readonly vtable: AnyVtable },
   identity: string,
 ): Option<Ref<T>> {
+  return lentWhere(object, (data): data is T => holds<T>(data, object.vtable, identity));
+}
+
+/** `downcast_mut` of a `dyn Error` whose value is of a value-like type, as of a `dyn Any`. */
+export function downcastErrorMut<T>(
+  object: { data: unknown; readonly layout?: SortLayout | undefined },
+  identity: string,
+): Option<Ref<T>> {
+  return lentWhere(object, (data): data is T => holdsError<T>(data, object.layout, identity));
+}
+
+/** A reference object onto the value of `object`, where `held` says it is a `T`. */
+function lentWhere<T>(object: { data: unknown }, held: (data: unknown) => data is T): Option<Ref<T>> {
   const data = object.data;
-  if (!holds<T>(data, object.vtable, identity)) return null;
+  if (!held(data)) return null;
   let current: T = data;
   return some(ref(() => current, (value: T) => {
     current = value;

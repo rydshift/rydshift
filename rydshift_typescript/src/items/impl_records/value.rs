@@ -5,7 +5,7 @@ use oxc_span::SPAN;
 use rydshift_ir::call::TraitId;
 
 use rydshift_ir::generics::{GenericParam, GenericParamKind, TraitRef};
-use rydshift_ir::item::{Impl, RequirementCaller, Trait};
+use rydshift_ir::item::{Impl, Trait};
 use rydshift_ir::std_item::hasher::BuildHasherMethod;
 use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
@@ -62,10 +62,12 @@ fn held_object(concrete: &Type, index: &CrateIndex<'_>) -> bool {
     )
 }
 
+mod caller;
 mod copied;
 mod extras;
 mod named;
 
+use caller::member_caller;
 use named::own_named;
 
 impl<'a> TsCodegen<'_, 'a> {
@@ -139,9 +141,8 @@ impl<'a> TsCodegen<'_, 'a> {
                 .map(|declaration| own_named(declaration, &function.generics));
             let member_generics = renamed.as_ref().unwrap_or(&function.generics);
             // What the declaration's bounds name of the trait's `Self` and parameters is the
-            // impl's.
-            // `Self`'s associated types are what the impl gives them, and what the standard
-            // library's impls of `Try` give is written as its type.
+            // impl's; `Self`'s associated types are what the impl gives them, and what the
+            // standard library's impls of `Try` give is written as its type.
             let at_impl = |bound: &TraitRef| {
                 let substituted = match trait_item {
                     Some(declaration) => substitute_trait_ref(bound, declaration, trait_ref),
@@ -174,20 +175,7 @@ impl<'a> TsCodegen<'_, 'a> {
                     implementation.generics.bounds.len(),
                     impl_glue,
                     &self.met_required(function.symbol),
-                    // A method of a standard trait's impl that tracks its caller takes the location
-                    // a call through a bound hands; a call through a known impl may hand none.
-                    // An impl's own of a provided iterator method is called through a bound with
-                    // the location, whether or not the impl tracks.
-                    declared.map_or_else(
-                        || {
-                            if function.caller.tracks() || function.declared.is_some() {
-                                RequirementCaller::ImplTracked
-                            } else {
-                                RequirementCaller::Own
-                            }
-                        },
-                        |method| method.caller,
-                    ),
+                    member_caller(declared, function, trait_ref.trait_id),
                 )
                 .forwarding()
                 .with_codecs(
@@ -488,7 +476,7 @@ impl<'a> TsCodegen<'_, 'a> {
         let mut getters = Vec::new();
         self.record_extras(
             implementation,
-            trait_ref,
+            (trait_ref, record_name),
             span,
             &mut properties,
             &mut getters,

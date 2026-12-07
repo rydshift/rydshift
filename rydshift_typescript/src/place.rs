@@ -271,6 +271,14 @@ impl PatternPlace {
             {
                 base.read(codegen)
             }
+            // Inferred, a payload keeps the narrowing TypeScript gives the option it is read
+            // from, which a closure keeps of a local assigned once.
+            Self::SomePayload(base, payload) if payload.holding == Holding::Unnarrowed => {
+                codegen.js.call(
+                    codegen.runtime(RuntimeValue::UnwrapSome),
+                    [base.read(codegen)],
+                )
+            }
             Self::SomePayload(base, payload) => codegen.js.call_typed(
                 codegen.runtime(RuntimeValue::UnwrapSome),
                 vec![codegen.compile_type(&payload.ty)],

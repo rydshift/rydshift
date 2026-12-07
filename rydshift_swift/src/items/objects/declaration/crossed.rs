@@ -23,12 +23,9 @@ use rydshift_ir::types::{TraitObject, Type};
 
 use self::forwarded::forwarded;
 use self::method::Met;
-use super::support::{
-    any_requirement, drop_requirement, error_source_requirement, format_requirement,
-};
+use super::support::{any_requirement, drop_requirement, error_requirements, format_requirement};
 use super::{format_method_name, object_method_name};
 use crate::SwiftCodegen;
-use crate::items::objects::ERROR_SOURCE;
 use crate::items::objects::callables::callable_requirement;
 use crate::items::objects::layout::layout_requirement;
 use crate::items::objects::shape::{Inherited, ObjectShape, inherited_object, opened_object};
@@ -379,10 +376,12 @@ impl<'ir> SwiftCodegen<'ir> {
                 }
                 Inherited::Iterator => self.crossed_iterator_members(shape, opened, declared)?,
                 Inherited::Error => {
-                    if declared.seen.insert(ERROR_SOURCE.to_owned()) {
-                        declared
-                            .functions
-                            .push(Declaration::Function(forwarded(error_source_requirement())));
+                    for requirement in error_requirements() {
+                        if declared.seen.insert(requirement.name.clone()) {
+                            declared
+                                .functions
+                                .push(Declaration::Function(forwarded(requirement)));
+                        }
                     }
                 }
                 // The view at the types the object fixes crosses the original's, and the one the

@@ -122,11 +122,11 @@ func iteratedItems<Witness: IntoIteratorWitness>(_ iterable: Witness.Value, _ wi
 
 @Test(.stdLocations) func aCollectionIsMadeOfWhatAnIterableGives() throws {
     let made = try Vec<Int32>.FromIterator<TableItems.Missing>.fromIter(
-        RustRange<Int32>(1, 4), Iterable<IteratingAs<Int32, RustRange<Int32>>>.self)
+        RustRange<Int32>(1, 4), Iterable<IteratingAs<Int32, RustRange<Int32>>>.self, at: gatheringCall)
     #expect(made.elements == [1, 2, 3])
-    let broken = try Vec<UInt8>.FromOptions<TableItems.Missing>.fromIter([1, nil, 2], Arrays<UInt8?>.IntoIterator.self)
+    let broken = try Vec<UInt8>.FromOptions<TableItems.Missing>.fromIter([1, nil, 2], Arrays<UInt8?>.IntoIterator.self, at: gatheringCall)
     #expect(broken == nil)
-    let text = try RustString.FromChars.fromIter(["a", "b"], Arrays<Unicode.Scalar>.IntoIterator.self)
+    let text = try RustString.FromChars.fromIter(["a", "b"], Arrays<Unicode.Scalar>.IntoIterator.self, at: gatheringCall)
     #expect(text.str == Str("ab"))
 }
 
@@ -137,24 +137,24 @@ func iteratedItems<Witness: IntoIteratorWitness>(_ iterable: Witness.Value, _ wi
         TableItems.Missing>
     gatheredStateDrops = 0
     #expect(panicMessage { () throws(Panic) in
-        _ = try Gathering.fromIter([1], PanickingIntoIterator.self)
+        _ = try Gathering.fromIter([1], PanickingIntoIterator.self, at: gatheringCall)
     } == "iterator failed")
     #expect(gatheredStateDrops == 1)
 }
 
 @Test(.stdLocations) func aSumOrAProductChecksForOverflowAsItsOperatorDoes() throws {
     let numbers: Iter<Int32> = Elements<Int32>([1, 2, 3], .sequential)
-    #expect(try IntegerSum<Integer<Int32>.Add>.sum(numbers, Iterating<Int32>.self) == 6)
+    #expect(try IntegerSum<Integer<Int32>.Add>.sum(numbers, Iterating<Int32>.self, at: gatheringCall) == 6)
     #expect(panicMessage { () throws(Panic) in
         let wide: Iter<Int8> = Elements<Int8>([100, 100], .sequential)
-        _ = try IntegerSum<Integer<Int8>.Add>.sum(wide, Iterating<Int8>.self)
+        _ = try IntegerSum<Integer<Int8>.Add>.sum(wide, Iterating<Int8>.self, at: gatheringCall)
     } == "attempt to add with overflow")
     let wrapped: Iter<Int8> = Elements<Int8>([100, 100], .sequential)
-    #expect(try IntegerSum<Integer<Int8>.WrappingAdd>.sum(wrapped, Iterating<Int8>.self) == -56)
+    #expect(try IntegerSum<Integer<Int8>.WrappingAdd>.sum(wrapped, Iterating<Int8>.self, at: gatheringCall) == -56)
     let factors: Iter<Int32> = Elements<Int32>([2, 3, 4], .sequential)
-    #expect(try NumberProduct<Integer<Int32>.Mul>.product(factors, Iterating<Int32>.self) == 24)
+    #expect(try NumberProduct<Integer<Int32>.Mul>.product(factors, Iterating<Int32>.self, at: gatheringCall) == 24)
     let none: Iter<Double> = Elements<Double>([], .sequential)
-    let sum = try FloatSum<Floating<Double>.Add>.sum(none, Iterating<Double>.self)
+    let sum = try FloatSum<Floating<Double>.Add>.sum(none, Iterating<Double>.self, at: gatheringCall)
     #expect(sum == 0 && sum.sign == .minus)
 }
 
@@ -183,4 +183,35 @@ func iteratedItems<Witness: IntoIteratorWitness>(_ iterable: Witness.Value, _ wi
     #expect(try debugged(owned.value, DynError.Debug.self) == "\"kept\"")
     try borrowed.value.drop()
     try owned.value.drop()
+}
+
+nonisolated(unsafe) private var abandonedGatherings: [[Int32]] = []
+
+/// Records each vector it drops.
+private enum AbandonedGlue: DropGlue {
+    typealias Value = Vec<Int32>
+
+    static func drop(_ value: Vec<Int32>) throws(Panic) { abandonedGatherings.append(value.elements) }
+}
+
+@Test(.stdLocations) func aResultGatheredByItsHeldImplDropsWhatThatBuiltAtAnErr() throws {
+    typealias Gathering = RustResult<Vec<Int32>, UInt8>.FromIterator<
+        Vec<Int32>.FromIterator<TableItems.Missing>, AbandonedGlue
+    >
+    abandonedGatherings = []
+    let stopped = try Gathering.fromIter(
+        [.ok(1), .err(7), .ok(3)], Arrays<RustResult<Int32, UInt8>>.IntoIterator.self, at: gatheringCall)
+    guard case .err(let failure) = stopped else {
+        Issue.record("a gathering past an `Err` gave its collection")
+        return
+    }
+    #expect(failure == 7)
+    #expect(abandonedGatherings == [[1]])
+    let whole = try Gathering.fromIter([.ok(1), .ok(2)], Arrays<RustResult<Int32, UInt8>>.IntoIterator.self, at: gatheringCall)
+    guard case .ok(let made) = whole else {
+        Issue.record("a gathering of every `Ok` gave an `Err`")
+        return
+    }
+    #expect(made.elements == [1, 2])
+    #expect(abandonedGatherings == [[1]])
 }

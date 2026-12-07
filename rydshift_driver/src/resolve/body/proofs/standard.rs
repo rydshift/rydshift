@@ -1,12 +1,13 @@
 //! Proofs of standard traits whose records carry what the trait itself does not ask for: the
 //! name `PhantomData`'s `Debug` writes, the proofs and layout an empty collection is built with,
-//! and how what `into_iter` makes is stepped.
+//! how what `into_iter` makes is stepped, and the layout of the cause a `TryLockError` gives.
 
 use rustc_attr_ir::LangItem;
 use rustc_middle::ty::{IsRigid, TraitRef as RustTraitRef, Ty, TyKind, TypeVisitableExt};
 use rustc_span::{Span, sym};
 use rydshift_ir::call::{Proof, ProofSource};
 use rydshift_ir::layout::LayoutSite;
+use rydshift_ir::std_item::c_str::CStrType;
 use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::types::StdAssociatedType;
 
@@ -239,16 +240,46 @@ impl<'tcx> ProofCx<'_, 'tcx> {
             }
             _ => text(source),
         };
-        let boxed = if textual {
-            tcx.type_of(string?)
+        // The error of text is a type no program names, whose identity the runtime keeps none
+        // of; any other keeps its identity, which a downcast reads.
+        Some(if textual {
+            let string = tcx
+                .type_of(string?)
                 .instantiate_identity()
-                .skip_normalization()
-        } else {
-            source
-        };
-        Some(
+                .skip_normalization();
             self.resolver
-                .layout_site(self.owner, span, DemandKind::Standard(vec![boxed])),
-        )
+                .layout_site(self.owner, span, DemandKind::Standard(vec![string]))
+        } else {
+            self.resolver.identity_site(self.owner, span, source)
+        })
+    }
+
+    /// The layout of the error a standard error holds and gives as a trait object: the
+    /// `PoisonError` a `TryLockError`'s deprecated `cause` gives, and the `Utf8Error` an
+    /// `IntoStringError`'s `source` gives.
+    pub(super) fn held_error_layout(
+        &self,
+        selected: RustTraitRef<'tcx>,
+        span: Span,
+    ) -> Option<LayoutSite> {
+        let tcx = self.resolver.tcx;
+        if std_trait_def(tcx, StdTrait::Error) != Some(selected.def_id) {
+            return None;
+        }
+        let TyKind::Adt(adt, arguments) = selected.self_ty().kind() else {
+            return None;
+        };
+        let parsed = StdType::parse(&std_path(tcx, adt.did()));
+        let held = if parsed == Some(StdType::TryLockError) {
+            // `Poisoned` is the variant that holds one.
+            adt.all_fields().next()?
+        } else if parsed == Some(StdType::CStr(CStrType::IntoStringError)) {
+            adt.all_fields()
+                .find(|field| field.name.as_str() == "error")?
+        } else {
+            return None;
+        };
+        let held = held.ty(tcx, arguments).skip_normalization();
+        Some(self.resolver.identity_site(self.owner, span, held))
     }
 }

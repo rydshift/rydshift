@@ -207,6 +207,8 @@ pub struct Trait {
     pub associated_types: Vec<AssociatedTypeDeclaration>,
     pub associated_constants: Vec<AssociatedConstantDeclaration>,
     pub reachable: bool,
+    /// Whether a trait object of it can be made, as rustc decides.
+    pub dyn_compatible: bool,
     /// The platform's protocol the trait stands for, where it is one: its methods are the
     /// protocol's requirements. An omitted adapter method leaves its platform default in place.
     pub host: Option<HostProtocol>,
@@ -271,8 +273,8 @@ pub struct Impl {
     /// A default method is called with them. The bound of `Self` by the trait itself has none:
     /// the impl is that proof.
     pub trait_bounds: Vec<Option<Proof>>,
-    /// What the standard library's impls of those bounds, and of the bounds of the trait's
-    /// associated types, fix their associated types at.
+    /// What the impls of those bounds, and of the bounds of the trait's associated types, fix
+    /// their associated types at for the impl's type.
     pub fixed: Vec<ProjectionEquality>,
 }
 

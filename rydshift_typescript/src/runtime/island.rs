@@ -1,10 +1,5 @@
 //! The members of the runtime's `Island` namespace, and what the runtime gives an island.
 
-use rydshift_ir::island::home::Scalar;
-use rydshift_ir::types::{FloatType, IntType};
-
-use crate::decisions::IntegerHolding;
-
 /// The name the module that loads a crate's island exports it under.
 pub const ISLAND_BINDING: &str = "island";
 
@@ -22,6 +17,30 @@ pub enum IslandMember {
     SendChanging,
     /// The check that an answer was read to its end.
     Finish,
+    /// What a call of a generic export hands its proxies (`island/proxies.ts`).
+    Proxies,
+    /// The holder of the values of one slot of a generic export.
+    ProxySlot,
+    /// The entries of the implementations of a generic export's slots.
+    ProxyTypes,
+    /// A value of the program's handed to a proxy, which the island then owns.
+    ProxyOwned,
+    /// A value of the program's lent to a proxy.
+    ProxyShared,
+    /// A mutable reference to a value of the program's lent to a proxy.
+    ProxyMutable,
+    /// A reference a proxied method gives back: the receiver, or a value lent to a proxy.
+    ProxyReferenced,
+    /// A mutable reference a proxied method gives back, as `ProxyReferenced` is.
+    ProxyReferencedMutable,
+    /// A value of the program's a proxy gives back, by its entry or the one the island writes.
+    ProxyMoved,
+    /// A shared reference to a value a proxy holds.
+    ProxyRead,
+    /// A mutable reference to a value a proxy holds.
+    ProxyChanged,
+    /// The end of the call a generic export's proxies were made for.
+    ProxiesEnd,
     /// Names the type of a codec written out in place.
     Of,
     /// The codec of a type that holds itself, handed the codec it makes.
@@ -35,6 +54,7 @@ pub enum IslandMember {
     Vec,
     OwnedVec,
     HashMap,
+    HashSet,
     Array,
     Option,
     Result,
@@ -52,10 +72,14 @@ pub enum IslandMember {
     CopyHandle,
     /// A slice of values that stay in the island, as where its elements are and how many.
     HandleElements,
+    /// A value that stays in the island and whose size only a pointer to it knows, as the
+    /// address and the metadata it is held by.
+    WideHandle,
     /// The drop of a value that stays in the island.
     Release,
     /// A formatter lent to the island, as how it formats.
     Formatter,
+    LentFormatter,
     /// What the island wrote to a formatter it was lent, written where that formatter writes.
     Formatted,
     /// `core::fmt::Error`.
@@ -111,6 +135,9 @@ pub enum IslandMember {
     LocalKey,
     /// What registers how a trait object made at one place crosses a message.
     RegisterObject,
+    /// What registers how the crate's island writes a payload of an `io::Error` it gives as its
+    /// value.
+    RegisterPayload,
     /// The codec of a trait object in a message: its place's key, then its value.
     DynObject,
     /// The codec of an `io::Error` in a message.
@@ -120,6 +147,10 @@ pub enum IslandMember {
     IslandIoError,
     IslandErrorObject,
     IslandFromUtf8Error,
+    /// The codec of an `Rc` or an `Arc` the program shares with an island, and the codec of
+    /// what a shared reference lends one for a call, which may hold one.
+    Shared,
+    Lending,
     /// The codecs of the buffered readers and writers in a message.
     BufReader,
     BufWriter,
@@ -228,6 +259,18 @@ impl IslandMember {
             Self::Send => "send",
             Self::SendChanging => "sendChanging",
             Self::Finish => "finish",
+            Self::Proxies => "proxies",
+            Self::ProxySlot => "proxySlot",
+            Self::ProxyTypes => "proxyTypes",
+            Self::ProxyOwned => "proxyOwned",
+            Self::ProxyShared => "proxyShared",
+            Self::ProxyMutable => "proxyMutable",
+            Self::ProxyReferenced => "proxyReferenced",
+            Self::ProxyReferencedMutable => "proxyReferencedMutable",
+            Self::ProxyMoved => "proxyMoved",
+            Self::ProxyRead => "proxyRead",
+            Self::ProxyChanged => "proxyChanged",
+            Self::ProxiesEnd => "proxiesEnd",
             Self::Of => "of",
             Self::Recursive => "recursive",
             Self::Lazy => "lazy",
@@ -238,6 +281,7 @@ impl IslandMember {
             Self::Vec => "vec",
             Self::OwnedVec => "ownedVec",
             Self::HashMap => "hashMap",
+            Self::HashSet => "hashSet",
             Self::Array => "array",
             Self::Option => "option",
             Self::Result => "result",
@@ -248,8 +292,10 @@ impl IslandMember {
             Self::CopiedHandle => "copiedHandle",
             Self::CopyHandle => "copyHandle",
             Self::HandleElements => "handleElements",
+            Self::WideHandle => "wideHandle",
             Self::Release => "release",
             Self::Formatter => "formatter",
+            Self::LentFormatter => "lentFormatter",
             Self::Formatted => "formatted",
             Self::FmtError => "fmtError",
             Self::VecDeque => "vecDeque",
@@ -296,11 +342,14 @@ impl IslandMember {
             Self::SetTabledCodecs => "setTabledCodecs",
             Self::LocalKey => "localKey",
             Self::RegisterObject => "registerObject",
+            Self::RegisterPayload => "registerPayload",
             Self::DynObject => "dynObject",
             Self::IoError => "ioError",
             Self::IslandIoError => "islandIoError",
             Self::IslandErrorObject => "islandErrorObject",
             Self::IslandFromUtf8Error => "islandFromUtf8Error",
+            Self::Shared => "shared",
+            Self::Lending => "lending",
             Self::BufReader => "bufReader",
             Self::BufWriter => "bufWriter",
             Self::LineWriter => "lineWriter",
@@ -387,64 +436,5 @@ impl IslandMember {
             Self::Layout => "layout",
             Self::CodecOf => "codecOf",
         }
-    }
-}
-
-/// What a codec does: hand a value to an island as itself and read its answer, or write a
-/// value as bytes and read one from them.
-#[derive(Clone, Copy, PartialEq, Eq, Debug)]
-pub enum CodecMethod {
-    Lower,
-    Lift,
-    Encode,
-    Decode,
-}
-
-impl CodecMethod {
-    pub const fn as_str(self) -> &'static str {
-        match self {
-            Self::Lower => "lower",
-            Self::Lift => "lift",
-            Self::Encode => "encode",
-            Self::Decode => "decode",
-        }
-    }
-}
-
-/// The codec of a scalar in the namespace, for a program holding its integers as `holding`. A
-/// value as wide as a pointer is 64 bits in an island, as where its crate was analysed, and
-/// crosses as one held the program's way. One of 128 bits has a codec that writes and reads it
-/// as bytes only.
-pub const fn codec(scalar: Scalar, holding: IntegerHolding) -> &'static str {
-    let number = matches!(holding, IntegerHolding::Number);
-    match scalar {
-        Scalar::Bool => "bool",
-        Scalar::Char => "char",
-        Scalar::Int(IntType::I8) => "i8",
-        Scalar::Int(IntType::I16) => "i16",
-        Scalar::Int(IntType::I32) => "i32",
-        Scalar::Int(IntType::I64) if number => "i64Number",
-        Scalar::Int(IntType::I64) => "i64",
-        Scalar::Int(IntType::U8) => "u8",
-        Scalar::Int(IntType::U16) => "u16",
-        Scalar::Int(IntType::U32) => "u32",
-        Scalar::Int(IntType::U64) if number => "u64Number",
-        Scalar::Int(IntType::U64) => "u64",
-        Scalar::Float(FloatType::F32) => "f32",
-        Scalar::Float(FloatType::F64) => "f64",
-        Scalar::Int(IntType::I128) if number => "i128Number",
-        Scalar::Int(IntType::I128) => "i128",
-        Scalar::Int(IntType::U128) if number => "u128Number",
-        Scalar::Int(IntType::U128) => "u128",
-        Scalar::Int(IntType::Usize) => match holding {
-            IntegerHolding::Exact => "usize",
-            IntegerHolding::Bigint => "u64",
-            IntegerHolding::Number => "u64Number",
-        },
-        Scalar::Int(IntType::Isize) => match holding {
-            IntegerHolding::Exact => "isize",
-            IntegerHolding::Bigint => "i64",
-            IntegerHolding::Number => "i64Number",
-        },
     }
 }

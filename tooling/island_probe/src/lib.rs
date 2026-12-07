@@ -4,6 +4,7 @@
 
 #![feature(
     formatting_options,
+    ptr_metadata,
     io_const_error,
     io_error_more,
     io_error_inprogress,
@@ -11,6 +12,14 @@
     io_error_input_output_error,
     io_error_uncategorized
 )]
+#![cfg_attr(rydshift_tables, feature(rydshift_tables))]
+
+// The names at the root the injected source reaches the standard library by, as the compiler
+// declares them in each crate it writes into.
+#[doc(hidden)]
+extern crate core as __rydshift_extern_core;
+#[doc(hidden)]
+extern crate std as __rydshift_extern_std;
 
 /// The support source as a module of this crate, which is how a crate with islands has it.
 #[path = "../../../rydshift_island/src/support.rs"]
@@ -29,7 +38,9 @@ pub mod __rydshift_payloads {
 mod copied;
 mod entries;
 mod lent_records;
+mod proxied;
 mod rows;
+mod spelled;
 
 use std::cell::Cell;
 use std::hint::black_box;

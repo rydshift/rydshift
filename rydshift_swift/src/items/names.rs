@@ -44,6 +44,12 @@ fn camel_case(name: &str) -> String {
 pub(crate) fn tracked_requirement(trait_id: TraitId, method: &str) -> bool {
     match trait_id {
         TraitId::Std(StdTrait::Clone) => matches!(method, "clone" | "clone_from"),
+        TraitId::Std(StdTrait::FromIterator) => method == "from_iter",
+        TraitId::Std(StdTrait::Sum) => method == "sum",
+        TraitId::Std(StdTrait::Product) => method == "product",
+        TraitId::Std(StdTrait::Extend) => {
+            matches!(method, "extend" | "extend_one" | "extend_reserve")
+        }
         TraitId::Std(StdTrait::PartialEq) => method == "eq",
         TraitId::Std(StdTrait::PartialOrd) => {
             matches!(method, "partial_cmp" | "lt" | "le" | "gt" | "ge")
@@ -103,7 +109,6 @@ pub(crate) fn tracked_requirement(trait_id: TraitId, method: &str) -> bool {
             | StdTrait::Into
             | StdTrait::TryInto
             | StdTrait::IntoIterator
-            | StdTrait::FromIterator
             | StdTrait::Drop
             | StdTrait::Try
             | StdTrait::FromResidual
@@ -127,9 +132,6 @@ pub(crate) fn tracked_requirement(trait_id: TraitId, method: &str) -> bool {
             | StdTrait::ToOwned
             | StdTrait::DoubleEndedIterator
             | StdTrait::ExactSizeIterator
-            | StdTrait::Sum
-            | StdTrait::Product
-            | StdTrait::Extend
             | StdTrait::RangeBounds
             | StdTrait::AtomicPrimitive
             | StdTrait::Termination,

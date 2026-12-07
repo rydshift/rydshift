@@ -3,7 +3,7 @@
 //! indivisible as Rust says an atomic operation is, and as strongly ordered as any ordering it
 //! is handed asks. Every crate of an island writes them, weakly, and the island links one.
 
-use std::sync::atomic::{AtomicBool, Ordering};
+use crate::__rydshift_extern_std::sync::atomic::{AtomicBool, Ordering};
 
 /// Whether a thread is in an operation.
 static HELD: AtomicBool = AtomicBool::new(false);

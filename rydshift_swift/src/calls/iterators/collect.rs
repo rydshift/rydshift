@@ -5,14 +5,16 @@ use rydshift_ir::layout::LayoutSite;
 use rydshift_ir::std_item::StdType;
 use rydshift_ir::std_item::collection::CollectionKind;
 use rydshift_ir::std_item::proc_macro::StreamCollection;
-use rydshift_ir::symbol::SpanId;
+use rydshift_ir::std_sites::IteratorsSite;
+use rydshift_ir::symbol::{SpanId, StdPanicSite};
 use rydshift_ir::types::Type;
 
 use super::receivers::iterable_item;
 use crate::body::Lowering;
+use crate::body::locations::std_location;
 use crate::runtime::Runtime;
 use crate::runtime::thrown::panics;
-use crate::swift::{Expression as SwiftExpression, Literal, Statement};
+use crate::swift::{Argument, Expression as SwiftExpression, Literal, Statement};
 
 /// What a gathering stops at: nothing, a `None`, or an `Err`.
 #[derive(Clone, Copy)]
@@ -207,12 +209,24 @@ impl Lowering<'_, '_> {
         let witness = self.module.witness_type(proof, span)?;
         let item = self.ty(item, span)?;
         let stepping = Runtime::IteratingAs.ty(vec![item.clone(), Runtime::Iter.ty(vec![item])]);
+        // `collect` calls `from_iter` where an impl that tracks reports.
+        let at = std_location(StdPanicSite::Iterators(IteratorsSite::CollectFromIter));
         Some(
             SwiftExpression::TypeName(witness)
                 .member("fromIter")
-                .call(vec![
-                    iterator,
-                    SwiftExpression::Metatype(Runtime::Iterable.ty(vec![stepping])),
+                .call_with(vec![
+                    Argument {
+                        label: None,
+                        value: iterator,
+                    },
+                    Argument {
+                        label: None,
+                        value: SwiftExpression::Metatype(Runtime::Iterable.ty(vec![stepping])),
+                    },
+                    Argument {
+                        label: Some("at".to_owned()),
+                        value: at,
+                    },
                 ])
                 .tried(),
         )

@@ -2,6 +2,7 @@
 //! building them, reading their fields, and the patterns that take them apart.
 
 mod path_patterns;
+pub(super) mod process_output;
 pub(super) mod standard;
 mod standard_names;
 
@@ -144,6 +145,7 @@ impl<'ir> Lowering<'ir, '_> {
                 proofs,
                 named_at: None,
                 selected: None,
+                self_ty: None,
             };
             self.handed_callables(
                 &mut values,
@@ -267,6 +269,7 @@ impl<'ir> Lowering<'ir, '_> {
             proofs: &[],
             named_at: None,
             selected: None,
+            self_ty: None,
         };
         let handed = self.handed_callables(&mut [], &[], &callee, type_arguments, span, out)?;
         self.given_back(read, handed.given, span, out)
@@ -316,9 +319,13 @@ impl<'ir> Lowering<'ir, '_> {
         else {
             return Some(place);
         };
-        let programs =
-            self.module
-                .program_callables(None, &adt.generics, type_arguments, &[], span)?;
+        let programs = self.module.program_callables(
+            None,
+            &adt.generics,
+            (type_arguments, None),
+            &[],
+            span,
+        )?;
         let Some(program) = programs.iter().find(|program| program.param == *param) else {
             return Some(place);
         };

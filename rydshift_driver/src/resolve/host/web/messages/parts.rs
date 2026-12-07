@@ -129,6 +129,9 @@ pub(super) fn parts(standard: StdType) -> Parts {
         | StdType::IoError
         | StdType::WriterPanicked
         | StdType::Fs(FsType::TryLockError)
+        // A command holds text and what each stream is, a status its number, and an output
+        // those and the bytes the child wrote.
+        | StdType::Process(_)
         // What of `proc_macro` holds a variant, or is the empty stream, or of which no value
         // exists.
         | StdType::ProcMacro(_)

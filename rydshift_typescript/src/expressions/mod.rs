@@ -467,9 +467,11 @@ impl<'a> TsCodegen<'_, 'a> {
                 crossing,
                 callee,
             } => {
+                // What crosses out of the runtime is the runtime's; what crosses into it is the
+                // program's, wherever the crossing is.
                 let outer = self
                     .runtime_held
-                    .replace(*crossing == Crossing::OutOfRuntime || self.runtime_held.get());
+                    .replace(*crossing == Crossing::OutOfRuntime);
                 let compiled = self.compile_expr(value);
                 self.runtime_held.set(outer);
                 if *crossing == Crossing::OutOfRuntime && crossings::gives_held(*callee) {

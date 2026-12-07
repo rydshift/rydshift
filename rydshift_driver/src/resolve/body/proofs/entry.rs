@@ -8,7 +8,7 @@ use crate::resolve::selection::{obligation_arguments, select_impl, std_trait_def
 use rustc_hir::def_id::DefId;
 use rustc_middle::ty::{GenericArgs, GenericArgsRef, TraitRef as RustTraitRef, Ty, TypingEnv};
 use rustc_span::Span;
-use rydshift_ir::call::{EqCapability, Proof, ProofSource, TraitId, TrustedCapability};
+use rydshift_ir::call::{EqCapability, Proof, ProofSource, Recurrence, TraitId, TrustedCapability};
 use rydshift_ir::generics::TraitRef;
 use rydshift_ir::std_item::StdTrait;
 
@@ -19,6 +19,15 @@ impl<'r, 'tcx> BodyResolver<'r, 'tcx> {
         span: Span,
     ) -> Proof {
         ProofCx::of(self.resolver, self.typing_env, self.owner).selected_proof(selected, span)
+    }
+
+    /// The proof of `selected` an object is made of, which carries those of its supertraits.
+    pub(in crate::resolve) fn object_proof(
+        &self,
+        selected: RustTraitRef<'tcx>,
+        span: Span,
+    ) -> Proof {
+        ProofCx::of(self.resolver, self.typing_env, self.owner).object_proof(selected, span)
     }
 
     /// The proof of each bound with a runtime witness the associated type `associated` declares,
@@ -191,8 +200,10 @@ impl<'tcx> ProofCx<'_, 'tcx> {
                     .map(|owner| self.resolver.decided_for(owner).overflow),
                 layouts: None,
                 eq: EqCapability::No,
+                asserted: None,
                 trusted: TrustedCapability::No,
                 object_copy: None,
+                recurrence: Recurrence::Own,
             };
         };
         self.selected_proof(

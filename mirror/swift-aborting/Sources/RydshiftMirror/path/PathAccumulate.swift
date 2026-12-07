@@ -58,7 +58,7 @@ extension OsStrs {
         public typealias A = Item
 
         public static func extend<I, Witness0: IntoIteratorWitness>(
-            _ value: MutRef<Vec<UInt8>>, _ iterable: I, _ witness0: Witness0.Type
+            _ value: MutRef<Vec<UInt8>>, _ iterable: I, _ witness0: Witness0.Type, at location: Location
         ) where Witness0.Value == I, Witness0.Item == Item {
             let target = value.value
             pushedEach(
@@ -75,7 +75,7 @@ extension OsStrs {
         public typealias Value = Vec<UInt8>
         public typealias A = Item
 
-        public static func fromIter<I, Witness0: IntoIteratorWitness>(_ iterable: I, _ witness0: Witness0.Type)-> Vec<UInt8> where Witness0.Value == I, Witness0.Item == Item
+        public static func fromIter<I, Witness0: IntoIteratorWitness>(_ iterable: I, _ witness0: Witness0.Type, at location: Location)-> Vec<UInt8> where Witness0.Value == I, Witness0.Item == Item
         {
             let target = OsStrs.new()
             pushedEach(
@@ -93,7 +93,7 @@ extension OsStrs {
         public typealias Value = Vec<UInt8>
         public typealias A = Vec<UInt8>
 
-        public static func fromIter<I, Witness0: IntoIteratorWitness>(_ iterable: I, _ witness0: Witness0.Type)-> Vec<UInt8> where Witness0.Value == I, Witness0.Item == Vec<UInt8>
+        public static func fromIter<I, Witness0: IntoIteratorWitness>(_ iterable: I, _ witness0: Witness0.Type, at location: Location)-> Vec<UInt8> where Witness0.Value == I, Witness0.Item == Vec<UInt8>
         {
             let items = madeIterator(iterable, witness0)
             let first = items.owning { () -> Vec<UInt8>? in
@@ -111,7 +111,7 @@ extension OsStrs {
         public typealias Value = Vec<UInt8>
         public typealias A = Cow<Vec<UInt8>, Vec<UInt8>>
 
-        public static func fromIter<I, Witness0: IntoIteratorWitness>(_ iterable: I, _ witness0: Witness0.Type)-> Vec<UInt8> where Witness0.Value == I, Witness0.Item == Cow<Vec<UInt8>, Vec<UInt8>>
+        public static func fromIter<I, Witness0: IntoIteratorWitness>(_ iterable: I, _ witness0: Witness0.Type, at location: Location)-> Vec<UInt8> where Witness0.Value == I, Witness0.Item == Cow<Vec<UInt8>, Vec<UInt8>>
         {
             let items = madeIterator(iterable, witness0)
             let first = items.owning { () -> Vec<UInt8>? in
@@ -137,7 +137,7 @@ extension Paths {
         public typealias A = Item
 
         public static func extend<I, Witness0: IntoIteratorWitness>(
-            _ value: MutRef<Vec<UInt8>>, _ iterable: I, _ witness0: Witness0.Type
+            _ value: MutRef<Vec<UInt8>>, _ iterable: I, _ witness0: Witness0.Type, at location: Location
         ) where Witness0.Value == I, Witness0.Item == Item {
             let target = value.value
             pushedEach(
@@ -154,7 +154,7 @@ extension Paths {
         public typealias Value = Vec<UInt8>
         public typealias A = Item
 
-        public static func fromIter<I, Witness0: IntoIteratorWitness>(_ iterable: I, _ witness0: Witness0.Type)-> Vec<UInt8> where Witness0.Value == I, Witness0.Item == Item
+        public static func fromIter<I, Witness0: IntoIteratorWitness>(_ iterable: I, _ witness0: Witness0.Type, at location: Location)-> Vec<UInt8> where Witness0.Value == I, Witness0.Item == Item
         {
             let target = OsStrs.new()
             pushedEach(

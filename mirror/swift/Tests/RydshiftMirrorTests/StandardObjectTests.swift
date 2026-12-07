@@ -9,14 +9,24 @@ func displayed<Witness: DisplayWitness>(_ value: Witness.Value, _ witness: Witne
     return Swift.String(decoding: sink.bytes, as: UTF8.self)
 }
 
-/// A `dyn Error` that writes `name`, whose source is `cause`, and that notes its drop in `dropped`.
+/// The identity the errors of these tests are told apart by.
+let failureIdentity = TypeId(low: 0x5EED, high: 0xFA11)
+
+/// A `dyn Error` that writes `name`, whose source is `cause`, that notes its drop in `dropped`,
+/// and that was made of a place holding `name`, of the identity `failureIdentity`.
 func failure(_ name: Swift.String, _ cause: DynError?, _ dropped: Box<[Swift.String]>) -> DynError {
-    DynError(
+    let place = Box(name)
+    return DynError(
         { (formatter: Formatter) throws(Panic) -> FmtResult in try formatter.writeStr(Str(bytes: Array(name.utf8)[...])) },
         { (formatter: Formatter) throws(Panic) -> FmtResult in try formatter.writeStr(Str(bytes: Array("Failure".utf8)[...])) },
         { () throws(Panic) -> DynError? in cause },
+        { () throws(Panic) -> Str in DynError.deprecatedDescription },
+        { () throws(Panic) -> DynError? in cause },
         { () throws(Panic) -> Void in dropped.value.append(name) },
-        RustLayout(size: 24, align: 8)
+        RustLayout(size: 24, align: 8),
+        DynError.Held(
+            failureIdentity,
+            place: MutRef(get: { place.value }, set: { (written: Swift.String) in place.value = written }))
     )
 }
 
@@ -52,6 +62,49 @@ func failure(_ name: Swift.String, _ cause: DynError?, _ dropped: Box<[Swift.Str
     #expect(try debugged(error, DynError.Debug.self) == "\"zero is \\\"not\\\" allowed\"")
     #expect(try error.source() == nil)
     try error.drop()
+}
+
+@Test(.stdLocations) func anErrorIsDowncastByTheIdentityOfWhatItWasMadeOf() throws {
+    let error = failure("held", nil, Box<[Swift.String]>([]))
+    let other = TypeId(low: 1, high: 2)
+    #expect(error.holds(failureIdentity))
+    #expect(!error.holds(other))
+    #expect(error.downcastRef(failureIdentity, Swift.String.self) == "held")
+    #expect(error.downcastRef(other, Swift.String.self) == nil)
+    let lent = try #require(error.downcastMut(failureIdentity, Swift.String.self))
+    lent.value = "changed"
+    #expect(error.downcastRef(failureIdentity, Swift.String.self) == "changed")
+    #expect(error.downcastMut(other, Swift.String.self) == nil)
+}
+
+@Test(.stdLocations) func anIoErrorLendsItsCustomErrorToBeChangedInPlace() throws {
+    var io = IoError.other(Box(failure("held", nil, Box<[Swift.String]>([]))))
+    let inner = try #require(IoError.getMut(MutRef(get: { io }, set: { io = $0 })))
+    let lent = try #require(inner.value.downcastMut(failureIdentity, Swift.String.self))
+    lent.value = "changed"
+    #expect(IoError.getRef(io)?.downcastRef(failureIdentity, Swift.String.self) == "changed")
+    var plain = IoError.unknownThreadCount
+    #expect(IoError.getMut(MutRef(get: { plain }, set: { plain = $0 })) == nil)
+}
+
+@Test(.stdLocations) func aBoxedErrorIsDowncastIntoABoxOfItsValueOrGivenBack() throws {
+    let boxed = Box(failure("boxed", nil, Box<[Swift.String]>([])))
+    guard case .err(let back) = boxed.downcast(TypeId(low: 1, high: 2), Swift.String.self) else {
+        Issue.record("a box of another type was downcast")
+        return
+    }
+    #expect(back === boxed)
+    guard case .ok(let moved) = boxed.downcast(failureIdentity, Swift.String.self) else {
+        Issue.record("a box of the type was not downcast")
+        return
+    }
+    #expect(moved.value == "boxed")
+}
+
+@Test(.stdLocations) func anErrorOfTextIsOfNoTypeAProgramNames() throws {
+    let error = DynError.text(RustString(Str("text")))
+    #expect(!error.holds(TypeId.string))
+    #expect(error.downcastRef(TypeId.string, RustString.self) == nil)
 }
 
 @Test(.stdLocations) func anObjectOfAutoTraitsOnlyDropsWhatItWasMadeOf() throws {

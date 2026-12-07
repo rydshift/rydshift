@@ -17,6 +17,7 @@ export {
   fieldRef,
   indexRef,
   isRef,
+  knot,
   LITERAL,
   Location,
   Never,
@@ -307,7 +308,8 @@ export {
 } from "./time/index.ts";
 export type { DurationType, InstantType, SystemTimeType, SystemTimeErrorType, TryFromFloatSecsErrorType } from "./time/index.ts";
 export { eprint, Io, print, ProcessExit } from "./io/index.ts";
-export { ExitCode, Process } from "./process/index.ts";
+export { ExitCode, Process, ProcessCommand, ProcessExitStatus, ProcessOutput, ProcessStdio } from "./process/index.ts";
+export type { ProcessCommandType, ProcessExitStatusType, ProcessOutputType, ProcessStdioType } from "./process/index.ts";
 export {
 	AddrParseError, IpAddr, Ipv4Addr, Ipv6Addr, Ipv6MulticastScope, SocketAddr, SocketAddrV4, SocketAddrV6,
 } from "./net/index.ts";
@@ -335,7 +337,7 @@ export {
 export type { FsDirBuilderType, FsDirEntryType, FsFileObject, FsFileTimesType, FsFileTypeType, FsMetadataType, FsOpenOptionsType, FsPermissionsType, FsReadDirType, FsTryLockErrorType } from "./fs/index.ts";
 export { Island } from "./island/index.ts";
 export type { IslandType } from "./island/index.ts";
-export type { Handle, HandleElements } from "./island/index.ts";
+export type { Handle, HandleElements, WideHandle } from "./island/index.ts";
 export { Layouts, TryFromSliceError } from "./slice/index.ts";
 export type { TryFromSliceErrorType } from "./slice/index.ts";
 export type { RustLayout, SliceIndexRecord, SortLayout } from "./slice/index.ts";

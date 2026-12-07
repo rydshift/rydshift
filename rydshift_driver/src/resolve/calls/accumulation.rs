@@ -11,6 +11,8 @@ use rydshift_ir::std_item::item::StdItem;
 use rydshift_ir::std_item::iter::IterFunction;
 use rydshift_ir::std_item::path::PathType;
 use rydshift_ir::std_item::vec::VecFunction;
+use rydshift_ir::std_sites::IteratorsSite;
+use rydshift_ir::symbol::{CallerLocation, StdPanicSite};
 
 use rydshift_ir::expression::ExpressionKind;
 use rydshift_ir::provided::ProvidedMethod;
@@ -91,11 +93,23 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             return Some(self.extension_method_call(
                 accumulation.method(),
                 [extended, element],
-                site.span,
+                site.fn_span,
             ));
         }
         // `sum` and `product` are `Iterator`'s, generic over what they make, which takes the
-        // iterator's items; `extend` is the trait's own, generic over what it takes in.
+        // iterator's items, and hand the impl where they call it; `extend` is the trait's own,
+        // generic over what it takes in, handed where it is called.
+        let handed = match accumulation {
+            Accumulation::Sum => {
+                CallerLocation::Std(StdPanicSite::Iterators(IteratorsSite::SumSum))
+            }
+            Accumulation::Product => {
+                CallerLocation::Std(StdPanicSite::Iterators(IteratorsSite::ProductProduct))
+            }
+            Accumulation::Extend | Accumulation::ExtendOne | Accumulation::ExtendReserve => {
+                self.caller(site.fn_span)
+            }
+        };
         let (self_ty, argument, taken, taken_trait) = match accumulation {
             Accumulation::Sum | Accumulation::Product => {
                 let iterator = types.next()?;
@@ -116,6 +130,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             [self_ty, argument, taken],
             taken_trait,
             site.span,
+            Some(handed),
         )
     }
 
@@ -132,20 +147,27 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
         let mut types = generic_args.types();
         // `collect` is `Iterator`'s, generic over what it makes of the iterator; `from_iter` is
         // the trait's own, generic over the iterable it takes.
-        let (collected, item, taken) =
-            if tcx.trait_of_assoc(def_id) == tcx.get_diagnostic_item(sym::Iterator) {
-                let iterator = types.next()?;
-                let collected = types.next()?;
-                (
-                    collected,
-                    self.iterator_item(iterator, self.typing_env)?,
-                    iterator,
-                )
-            } else {
-                let collected = types.next()?;
-                let item = types.next()?;
-                (collected, item, types.next()?)
-            };
+        let collecting = tcx.trait_of_assoc(def_id) == tcx.get_diagnostic_item(sym::Iterator);
+        // `from_iter` is handed where it is called, which an impl that tracks its caller
+        // reports: `collect`'s call of it, or the call's own.
+        let handed = if collecting {
+            CallerLocation::Std(StdPanicSite::Iterators(IteratorsSite::CollectFromIter))
+        } else {
+            self.caller(site.fn_span)
+        };
+        let (collected, item, taken) = if collecting {
+            let iterator = types.next()?;
+            let collected = types.next()?;
+            (
+                collected,
+                self.iterator_item(iterator, self.typing_env)?,
+                iterator,
+            )
+        } else {
+            let collected = types.next()?;
+            let item = types.next()?;
+            (collected, item, types.next()?)
+        };
         let method = StdTraitMethod {
             trait_id: StdTrait::FromIterator,
             method: StdTraitMethodName::FromIterator,
@@ -155,6 +177,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             [collected, item, taken],
             StdTrait::IntoIterator,
             site.span,
+            Some(handed),
         )
     }
 
@@ -176,6 +199,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             [made, item, iterator],
             StdTrait::Iterator,
             site.span,
+            Some(self.caller(site.fn_span)),
         ) {
             return Some(ExpressionKind::Call {
                 call,
@@ -237,7 +261,8 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             proofs: vec![proof],
             layouts: None,
             caller: None,
-            site: None,
+            // An impl's own that tracks its caller reports the call.
+            site: Some(self.caller(span)),
             provided: None,
         }
     }
@@ -248,6 +273,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
         [self_ty, argument, taken]: [Ty<'tcx>; 3],
         taken_trait: StdTrait,
         span: Span,
+        handed: Option<CallerLocation>,
     ) -> Option<Call> {
         let tcx = self.resolver.tcx;
         let definition = std_trait_def(tcx, method.trait_id)?;
@@ -281,7 +307,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             proofs: vec![proof, taken_proof],
             layouts: None,
             caller: None,
-            site: None,
+            site: handed,
             provided: None,
         })
     }

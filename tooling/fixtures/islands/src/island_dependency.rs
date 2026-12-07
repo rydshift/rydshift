@@ -1,9 +1,12 @@
 //! Island functions of a dependency, reached from this crate's translated code and from one of
 //! its own island functions: they run in this crate's island, with one copy of the dependency's
 //! statics. Its generic ones are instantiated here, by the functions that name them, which are
-//! this crate's exports.
+//! this crate's exports. A function of it that cannot be translated sets what calls it aside, to
+//! run in the island, where the dependency is compiled as it is.
 
-use fixtures_islands_dependency::{Parcel, checksum, label, stamped, summed, tally, update};
+use fixtures_islands_dependency::{
+    Parcel, allocator, checksum, label, stamped, summed, tally, update,
+};
 
 /// Reads through a raw pointer, which sets the function around it aside.
 macro_rules! set_aside {
@@ -35,6 +38,11 @@ fn stamp() -> usize {
     stamped("stamp")
 }
 
+/// Calls what the dependency could not translate, which this crate's island calls as it is.
+fn allocated_by(word: &str) -> String {
+    allocator(word)
+}
+
 /// Instantiates the dependency's generic method of its own type, in this crate's island.
 fn weighed_in(parcel: &Parcel) -> String {
     parcel.weighed("kg")
@@ -52,4 +60,5 @@ pub fn main() {
     println!("{} {}", parcel.count, parcel.label);
     println!("{} {}", summed_bytes(b"sum"), summed_words(&[u32::MAX, 1]));
     println!("{} {}", weighed_in(&parcel), stamp());
+    println!("{}", allocated_by("named"));
 }

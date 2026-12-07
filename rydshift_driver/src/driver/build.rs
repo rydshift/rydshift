@@ -424,7 +424,7 @@ pub(super) fn build(
         binaries: &binaries,
     };
     island::program::build_islands(&cargo, &manifests, &out, &dependency_islands)?;
-    eprintln!("rydshift: wrote {}", out.display());
+    eprintln!("note: wrote {}", out.display());
     Ok(ExitCode::SUCCESS)
 }
 

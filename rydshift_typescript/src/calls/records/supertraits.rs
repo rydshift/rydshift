@@ -367,6 +367,25 @@ impl<'a> TsCodegen<'_, 'a> {
             None => self.trait_record_member(trait_id, span),
         }
     }
+
+    /// The record `steps` reach from `record`, one of the trait `from`.
+    pub(crate) fn supertrait_record(
+        &self,
+        mut record: JsExpression<'a>,
+        mut from: TraitId,
+        steps: &[SupertraitStep],
+        span: SpanId,
+    ) -> Option<JsExpression<'a>> {
+        for step in steps {
+            if !is_own_record(from, step.trait_id) {
+                record = self
+                    .js
+                    .member(record, &self.supertrait_member(from, *step, span)?);
+            }
+            from = step.trait_id;
+        }
+        Some(record)
+    }
 }
 
 /// Whether a step from `from` is to the record that record is itself: a record of `Try` makes its

@@ -31,7 +31,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                 | ExprKind::Index { .. }
                 | ExprKind::Deref { .. }
                 | ExprKind::StaticRef { .. }
-        ) || !expr.ty.needs_drop(self.resolver.tcx, self.typing_env)
+        ) || !self.dropped(expr.ty)
         {
             return value;
         }
@@ -51,9 +51,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
     ) -> Expression {
         if value.place_step().is_some()
             || scoped_temporary(&value)
-            || !self.thir[id]
-                .ty
-                .needs_drop(self.resolver.tcx, self.typing_env)
+            || !self.dropped(self.thir[id].ty)
         {
             return value;
         }
@@ -67,6 +65,34 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                 scope,
                 local,
             },
+        }
+    }
+
+    /// Whether letting go of a value of `ty` does anything: rustc's drop glue, or a value the
+    /// island keeps that it holds by value, whose box the island frees though its type has no
+    /// destructor.
+    fn dropped(&self, ty: Ty<'tcx>) -> bool {
+        ty.needs_drop(self.resolver.tcx, self.typing_env) || self.holds_kept(ty, &mut Vec::new())
+    }
+
+    /// Whether `ty` holds, by value, a value of a type the island keeps that is not `Copy`, whose
+    /// handle is let go of as the value is. `seen` is what is looked into.
+    fn holds_kept(&self, ty: Ty<'tcx>, seen: &mut Vec<Ty<'tcx>>) -> bool {
+        if seen.contains(&ty) {
+            return false;
+        }
+        seen.push(ty);
+        let tcx = self.resolver.tcx;
+        match ty.kind() {
+            TyKind::Adt(adt, _) if self.resolver.stays_in_island(adt.did()) => {
+                !tcx.type_is_copy_modulo_regions(self.typing_env, ty)
+            }
+            TyKind::Adt(adt, arguments) => adt
+                .all_fields()
+                .any(|field| self.holds_kept(field.ty(tcx, arguments).skip_normalization(), seen)),
+            TyKind::Tuple(parts) => parts.iter().any(|part| self.holds_kept(part, seen)),
+            TyKind::Array(element, _) => self.holds_kept(*element, seen),
+            _ => false,
         }
     }
 
@@ -158,7 +184,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
     }
 
     /// The expression behind the wrappers that say where a value is used.
-    fn unwrapped(&self, mut id: ExprId) -> ExprId {
+    pub(in crate::resolve) fn unwrapped(&self, mut id: ExprId) -> ExprId {
         loop {
             match &self.thir[id].kind {
                 ExprKind::Scope { value, .. }

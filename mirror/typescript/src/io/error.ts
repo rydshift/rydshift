@@ -1,6 +1,6 @@
 import { debugStruct, debugTuple, fieldDebugStruct, fieldDebugTuple, finishDebugStruct, finishDebugTuple } from "../fmt/builders.ts";
 import { writeStrFormatter } from "../fmt/fmt.ts";
-import { type Dyn, drop, type ErrorVtable } from "../lang/dyn.ts";
+import { type Dyn, drop, type ErrorVtable, errorRecord } from "../lang/dyn.ts";
 import type { Ordering } from "../cmp/cmp.ts";
 import { type Hasher, writeIsize } from "../hash/hash.ts";
 import type {
@@ -10,6 +10,7 @@ import type {
 import { some } from "../option/option.ts";
 import { DebugStr, DisplayStr } from "../str/records.ts";
 import type { Option } from "../option/option.ts";
+import type { Ref } from "../lang/ref.ts";
 import { Debug as DebugI32 } from "../num/integer/namespaces/i32.ts";
 import { OS_ERRORS, type OsErrorTable } from "./os-errors.ts";
 
@@ -126,8 +127,8 @@ export function dropError(error: IoError): undefined {
 /** The vtable of the `StringError` that `From<&str> for Box<dyn Error>` makes: the text written
  * by its own `Debug` and `Display`, and no source. */
 export const STRING_ERROR: ErrorVtable = {
-	source: () => null,
-	Error: { source: () => null },
+	...errorRecord(() => null),
+	Error: errorRecord(() => null),
 	Debug: { fmt: (value, formatter) => (typeof value === "string" ? DebugStr.fmt(value, formatter) : undefined) },
 	Display: { fmt: (value, formatter) => (typeof value === "string" ? DisplayStr.fmt(value, formatter) : undefined) },
 };
@@ -142,10 +143,17 @@ export function kind(error: IoError): ErrorKind {
 export function getRef(error: IoError): Option<Dyn<ErrorVtable>> {
 	return error.repr.tag === "Custom" ? some(error.repr.error) : null;
 }
+/** `get_mut`: the custom error, an object a downcast changes in place. */
+export function getMut(error: Ref<IoError>): Option<Dyn<ErrorVtable>> { return getRef(error.v); }
 export function intoInner(error: IoError): Option<Dyn<ErrorVtable>> { return getRef(error); }
 export function source(error: IoError): Option<Dyn<ErrorVtable>> {
 	const repr = error.repr;
 	return repr.tag === "Custom" ? repr.error.vtable.Error.source(repr.error.data) : null;
+}
+/** The deprecated `cause`: the custom error's own, which it may write apart from its source. */
+export function cause(error: IoError): Option<Dyn<ErrorVtable>> {
+	const repr = error.repr;
+	return repr.tag === "Custom" ? repr.error.vtable.Error.cause(repr.error.data) : null;
 }
 
 /** Each kind's discriminant: where `ErrorKind` declares it, which its derived comparisons and hash read. */
@@ -228,4 +236,4 @@ export const Display: DisplayRecord<IoError> = {
 		return ErrorKindDisplay.fmt(repr.kind, formatter);
 	},
 };
-export const Error = { source };
+export const Error = errorRecord(source, cause);

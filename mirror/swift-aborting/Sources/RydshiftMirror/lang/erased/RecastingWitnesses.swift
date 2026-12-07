@@ -187,6 +187,10 @@ where ValueRecaster.Held == Handed.Value, OtherRecaster.Held == Handed.Other {
     public static func ne(_ value: Value, _ other: Other) -> Swift.Bool {
         return Handed.ne(ValueRecaster.back(value), OtherRecaster.back(other))
     }
+
+    public static func assertReceiverIsTotalEq(_ value: Value) {
+        Handed.assertReceiverIsTotalEq(ValueRecaster.back(value))
+    }
 }
 
 /// `Handed`'s `PartialOrd`, of values it holds as other types, each made by its recaster.
@@ -783,6 +787,14 @@ where ValueRecaster.Held == Handed.Value {
     public static func source(_ value: Value) -> DynError? {
         return Handed.source(ValueRecaster.back(value))
     }
+
+    public static func description(_ value: Value) -> Str {
+        return Handed.description(ValueRecaster.back(value))
+    }
+
+    public static func cause(_ value: Value) -> DynError? {
+        return Handed.cause(ValueRecaster.back(value))
+    }
 }
 
 /// `Handed`'s `Try`, of values it holds as other types, each made by its recaster.
@@ -841,8 +853,8 @@ where ValueRecaster.Held == Handed.Value, ARecaster.Held == Handed.A {
     public typealias Value = ValueRecaster.Target
     public typealias A = ARecaster.Target
 
-    public static func fromIter<I, Witness0: IntoIteratorWitness>(_ iterable: I, _ witness0: Witness0.Type) -> Value where Witness0.Value == I, Witness0.Item == A {
-        let given: Handed.Value = Handed.fromIter(iterable, RecastingIntoIterator<Witness0, SameRecaster<Witness0.Value>, InverseRecaster<ARecaster>, SameRecaster<Witness0.IntoIter>>.self)
+    public static func fromIter<I, Witness0: IntoIteratorWitness>(_ iterable: I, _ witness0: Witness0.Type, at location: Location) -> Value where Witness0.Value == I, Witness0.Item == A {
+        let given: Handed.Value = Handed.fromIter(iterable, RecastingIntoIterator<Witness0, SameRecaster<Witness0.Value>, InverseRecaster<ARecaster>, SameRecaster<Witness0.IntoIter>>.self, at: location)
         return ValueRecaster.made(given)
     }
 }
@@ -853,17 +865,17 @@ where ValueRecaster.Held == Handed.Value, ARecaster.Held == Handed.A {
     public typealias Value = ValueRecaster.Target
     public typealias A = ARecaster.Target
 
-    public static func extend<I, Witness0: IntoIteratorWitness>( _ value: MutRef<Value>, _ iterable: I, _ witness0: Witness0.Type ) where Witness0.Value == I, Witness0.Item == A {
-        value.lent({ (part1: Value) in ValueRecaster.back(part1) }, { (part2: Handed.Value) in ValueRecaster.made(part2) }) { (lent0: MutRef<Handed.Value>) in Handed.extend(lent0, iterable, RecastingIntoIterator<Witness0, SameRecaster<Witness0.Value>, InverseRecaster<ARecaster>, SameRecaster<Witness0.IntoIter>>.self) }
+    public static func extend<I, Witness0: IntoIteratorWitness>( _ value: MutRef<Value>, _ iterable: I, _ witness0: Witness0.Type, at location: Location ) where Witness0.Value == I, Witness0.Item == A {
+        value.lent({ (part1: Value) in ValueRecaster.back(part1) }, { (part2: Handed.Value) in ValueRecaster.made(part2) }) { (lent0: MutRef<Handed.Value>) in Handed.extend(lent0, iterable, RecastingIntoIterator<Witness0, SameRecaster<Witness0.Value>, InverseRecaster<ARecaster>, SameRecaster<Witness0.IntoIter>>.self, at: location) }
     }
 
-    public static func extendOne( _ value: MutRef<Value>, _ item: A, _ dropItem: ((A) -> Void)? ) {
+    public static func extendOne( _ value: MutRef<Value>, _ item: A, _ dropItem: ((A) -> Void)?, at location: Location ) {
         let handed5: Swift.Optional<(Handed.A) -> Void> = { () -> Swift.Optional<(Handed.A) -> Void> in guard let held3 = dropItem else { return nil }; return { (handed4: Handed.A) -> Void in (held3(ARecaster.made(handed4))) } }()
-        value.lent({ (part1: Value) in ValueRecaster.back(part1) }, { (part2: Handed.Value) in ValueRecaster.made(part2) }) { (lent0: MutRef<Handed.Value>) in Handed.extendOne(lent0, ARecaster.back(item), handed5) }
+        value.lent({ (part1: Value) in ValueRecaster.back(part1) }, { (part2: Handed.Value) in ValueRecaster.made(part2) }) { (lent0: MutRef<Handed.Value>) in Handed.extendOne(lent0, ARecaster.back(item), handed5, at: location) }
     }
 
-    public static func extendReserve(_ value: MutRef<Value>, _ additional: Swift.UInt) {
-        value.lent({ (part1: Value) in ValueRecaster.back(part1) }, { (part2: Handed.Value) in ValueRecaster.made(part2) }) { (lent0: MutRef<Handed.Value>) in Handed.extendReserve(lent0, additional) }
+    public static func extendReserve(_ value: MutRef<Value>, _ additional: Swift.UInt, at location: Location) {
+        value.lent({ (part1: Value) in ValueRecaster.back(part1) }, { (part2: Handed.Value) in ValueRecaster.made(part2) }) { (lent0: MutRef<Handed.Value>) in Handed.extendReserve(lent0, additional, at: location) }
     }
 }
 
@@ -873,8 +885,8 @@ where ValueRecaster.Held == Handed.Value, ARecaster.Held == Handed.A {
     public typealias Value = ValueRecaster.Target
     public typealias A = ARecaster.Target
 
-    public static func sum<I, Witness0: IteratorWitness>(_ iterator: I, _ witness0: Witness0.Type) -> Value where Witness0.Value == I, Witness0.Item == A {
-        let given: Handed.Value = Handed.sum(iterator, RecastingIterator<Witness0, SameRecaster<Witness0.Value>, InverseRecaster<ARecaster>>.self)
+    public static func sum<I, Witness0: IteratorWitness>(_ iterator: I, _ witness0: Witness0.Type, at location: Location) -> Value where Witness0.Value == I, Witness0.Item == A {
+        let given: Handed.Value = Handed.sum(iterator, RecastingIterator<Witness0, SameRecaster<Witness0.Value>, InverseRecaster<ARecaster>>.self, at: location)
         return ValueRecaster.made(given)
     }
 }
@@ -885,8 +897,8 @@ where ValueRecaster.Held == Handed.Value, ARecaster.Held == Handed.A {
     public typealias Value = ValueRecaster.Target
     public typealias A = ARecaster.Target
 
-    public static func product<I, Witness0: IteratorWitness>(_ iterator: I, _ witness0: Witness0.Type) -> Value where Witness0.Value == I, Witness0.Item == A {
-        let given: Handed.Value = Handed.product(iterator, RecastingIterator<Witness0, SameRecaster<Witness0.Value>, InverseRecaster<ARecaster>>.self)
+    public static func product<I, Witness0: IteratorWitness>(_ iterator: I, _ witness0: Witness0.Type, at location: Location) -> Value where Witness0.Value == I, Witness0.Item == A {
+        let given: Handed.Value = Handed.product(iterator, RecastingIterator<Witness0, SameRecaster<Witness0.Value>, InverseRecaster<ARecaster>>.self, at: location)
         return ValueRecaster.made(given)
     }
 }

@@ -68,6 +68,30 @@ final class IslandErrorKept {
         return source
     }
 
+    /// The error's deprecated description, as the island gives it.
+    func description() throws(Panic) -> Str {
+        var writer = Island.begin()
+        writer.number(address)
+        var reader = try Island.send(entries, writer) { entries.errorDescription() }
+        let description = try IslandCodecs.text.decode(&reader)
+        try reader.finish()
+        return description
+    }
+
+    /// The error's deprecated cause, which the island keeps for as long as the program holds it.
+    func cause() throws(Panic) -> DynError? {
+        var writer = Island.begin()
+        writer.number(address)
+        var reader = try Island.send(entries, writer) { entries.errorCause() }
+        guard try reader.tag(of: "an error's cause") else {
+            try reader.finish()
+            return nil
+        }
+        let cause = try IslandCodecs.kept(entries, &reader, owned: false)
+        try reader.finish()
+        return cause
+    }
+
     /// Lets go of the error the island keeps.
     func release() throws(Panic) {
         try Island.call(entries) { entries.errorRelease(address) }
@@ -182,7 +206,15 @@ extension IslandCodecs {
     public static func errorObject(_ entries: IslandEntries) -> IslandCodec<DynError> {
         IslandCodec(
             encode: { (value: DynError, writer: inout IslandWriter) throws(Panic) in
-                fatalError("rydshift: an error trait object crosses to an island only as what it gives back")
+                // An error this crate's support keeps goes back to it where it is. The
+                // program's is lent by a handle.
+                if let kept = value.kept, kept.entries.key.description == entries.key.description {
+                    writer.number(UInt8(0))
+                    writer.number(kept.address)
+                    return
+                }
+                writer.number(UInt8(1))
+                writer.number(IslandHostErrors.shared.lend(value))
             },
             decode: { (reader: inout IslandReader) throws(Panic) -> DynError in
                 try IslandCodecs.kept(entries, &reader, owned: false)

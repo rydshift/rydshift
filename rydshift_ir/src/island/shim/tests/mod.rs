@@ -4,17 +4,25 @@ use std::collections::BTreeSet;
 use std::path::{Path, PathBuf};
 
 use super::{
-    Copied, Exported, Released, codecs_module, entries_module, entry_exports, exports_module,
-    support_module, wire_files, wire_module,
+    Exported, codecs_module, entries_module, entry_exports, exports_module, support_module,
+    wire_files, wire_module,
 };
-use crate::island::classification::crossing::{Access, Borrowed, Crossing, Given, Lend};
+use crate::island::classification::crossing::{Access, Crossing, Given, Lend};
 use crate::island::classification::homes::{Home, Place, Safety};
+use crate::island::classification::proxies::Proxies;
 use crate::island::classification::records::{
     Fields, Record, RecordCodec, RecordCrossing, RecordShape, Ways,
 };
 use crate::island::home::{DirectParam, Scalar};
 use crate::island::manifest::Position;
 use crate::types::{FloatType, IntType};
+
+/// The proxies of a function that is not generic.
+static NO_PROXIES: Proxies = Proxies {
+    lifetimes: Vec::new(),
+    slots: Vec::new(),
+    mentions: Vec::new(),
+};
 
 fn place() -> Place {
     Place {
@@ -31,8 +39,12 @@ fn home(function: &str, safety: Safety) -> Home {
     }
 }
 
+mod kept;
+mod lent;
 mod payloads;
+mod proxies;
 mod records;
+mod rooted;
 
 fn record(name: &str, shape: RecordShape) -> Record {
     Record {
@@ -61,6 +73,7 @@ fn export(name: &str, crossing: &Crossing, home: &Home) -> String {
             function: island_function(name),
             crossing,
             home,
+            proxies: &NO_PROXIES,
         }],
         &[],
     )
@@ -81,7 +94,7 @@ fn an_export_runs_its_function_guarded_and_names_it_through_the_module_above() {
             &crossing,
             &home("super::mix", Safety::Safe)
         ),
-        "mod __rydshift_exports { use super::*; #[unsafe(export_name = \"__rydshift_island_7\")] pub extern \"C\" fn island_7(argument0: u8, argument1: f64) -> bool { crate::__rydshift_support::guarded(|| super::mix(argument0, argument1)) } }"
+        "mod __rydshift_exports { use super::*; #[unsafe(export_name = \"__rydshift_island_7\")] pub extern \"C\" fn island_7(argument0: u8, argument1: f64) -> bool { crate::__rydshift_support::guarded(|| { let _kept = crate::__rydshift_wire::kept::Frame::enter(); super::mix(argument0, argument1) }) } }"
     );
 }
 
@@ -103,17 +116,19 @@ fn a_function_that_returns_nothing_and_an_unsafe_one() {
             function: island_function("__rydshift_island_1"),
             crossing: &nothing,
             home: &pulse,
+            proxies: &NO_PROXIES,
         },
         Exported {
             export: "__rydshift_island_2",
             function: island_function("__rydshift_island_2"),
             crossing: &letter,
             home: &poke,
+            proxies: &NO_PROXIES,
         },
     ];
     assert_eq!(
         exports_module(&functions, &[]),
-        "mod __rydshift_exports { use super::*; #[unsafe(export_name = \"__rydshift_island_1\")] pub extern \"C\" fn island_1() { crate::__rydshift_support::guarded(|| super::pulse()) } #[unsafe(export_name = \"__rydshift_island_2\")] pub extern \"C\" fn island_2(argument0: char) { crate::__rydshift_support::guarded(|| unsafe { super::r#match(argument0) }) } }"
+        "mod __rydshift_exports { use super::*; #[unsafe(export_name = \"__rydshift_island_1\")] pub extern \"C\" fn island_1() { crate::__rydshift_support::guarded(|| { let _kept = crate::__rydshift_wire::kept::Frame::enter(); super::pulse() }) } #[unsafe(export_name = \"__rydshift_island_2\")] pub extern \"C\" fn island_2(argument0: char) { crate::__rydshift_support::guarded(|| { let _kept = crate::__rydshift_wire::kept::Frame::enter(); unsafe { super::r#match(argument0) } }) } }"
     );
 }
 
@@ -136,10 +151,10 @@ fn a_slice_is_taken_as_where_its_elements_start_and_how_many_there_are() {
             &home("super::measure", Safety::Unsafe)
         ),
         format!(
-            "mod __rydshift_exports {{ use super::*; #[unsafe(export_name = \"__rydshift_island_5\")] pub extern \"C\" fn island_5(argument0_start: *const u8, argument0_length: usize, argument1: char, argument2_start: *mut char, argument2_length: usize, argument3_start: *const u8, argument3_length: usize) -> usize {{ crate::__rydshift_support::guarded(|| {{ \
-             let argument0: &[u8] = if argument0_length == 0 {{ ::core::default::Default::default() }} else {{ /* SAFETY: the host hands where argument0_length elements it holds start, {held}, and changes none of them until the call returns. */ unsafe {{ ::core::slice::from_raw_parts(argument0_start, argument0_length) }} }}; \
-             let argument2: &mut [char] = if argument2_length == 0 {{ ::core::default::Default::default() }} else {{ /* SAFETY: the host hands where argument2_length elements it holds start, {held}, and reaches none of them otherwise until the call returns. */ unsafe {{ ::core::slice::from_raw_parts_mut(argument2_start, argument2_length) }} }}; \
-             let argument3: &str = if argument3_length == 0 {{ ::core::default::Default::default() }} else {{ /* SAFETY: the host hands where the argument3_length bytes of its text start, which are UTF-8 as its text is by construction, and changes none of them until the call returns. */ unsafe {{ ::core::str::from_utf8_unchecked(::core::slice::from_raw_parts(argument3_start, argument3_length)) }} }}; \
+            "mod __rydshift_exports {{ use super::*; #[unsafe(export_name = \"__rydshift_island_5\")] pub extern \"C\" fn island_5(argument0_start: *const u8, argument0_length: usize, argument1: char, argument2_start: *mut char, argument2_length: usize, argument3_start: *const u8, argument3_length: usize) -> usize {{ crate::__rydshift_support::guarded(|| {{ let _kept = crate::__rydshift_wire::kept::Frame::enter(); \
+             let argument0: &[u8] = if argument0_length == 0 {{ crate::__rydshift_extern_core::default::Default::default() }} else {{ /* SAFETY: the host hands where argument0_length elements it holds start, {held}, and changes none of them until the call returns. */ unsafe {{ crate::__rydshift_extern_core::slice::from_raw_parts(argument0_start, argument0_length) }} }}; \
+             let argument2: &mut [char] = if argument2_length == 0 {{ crate::__rydshift_extern_core::default::Default::default() }} else {{ /* SAFETY: the host hands where argument2_length elements it holds start, {held}, and reaches none of them otherwise until the call returns. */ unsafe {{ crate::__rydshift_extern_core::slice::from_raw_parts_mut(argument2_start, argument2_length) }} }}; \
+             let argument3: &str = if argument3_length == 0 {{ crate::__rydshift_extern_core::default::Default::default() }} else {{ /* SAFETY: the host hands where the argument3_length bytes of its text start, which are UTF-8 as its text is by construction, and changes none of them until the call returns. */ unsafe {{ crate::__rydshift_extern_core::str::from_utf8_unchecked(crate::__rydshift_extern_core::slice::from_raw_parts(argument3_start, argument3_length)) }} }}; \
              unsafe {{ super::measure(argument0, argument1, argument2, argument3) }} }}) }} }}"
         )
     );
@@ -157,7 +172,51 @@ fn an_export_in_bytes_holds_what_it_reads_and_hands_it_on_or_lends_it() {
             &crossing,
             &home("<Counter as shapes::Shape>::label", Safety::Safe)
         ),
-        "mod __rydshift_exports { use super::*; #[unsafe(export_name = \"__rydshift_island_4\")] pub extern \"C\" fn island_4() { crate::__rydshift_support::answered(|input, output| { let mut input = crate::__rydshift_wire::Input::new(input); let held0 = crate::__rydshift_wire::Decode::decode(&mut input)?; let held1 = crate::__rydshift_wire::io::lending(|| crate::__rydshift_wire::Decode::decode(&mut input))?; let lent1 = crate::__rydshift_wire::lend::Lent::lend(&held1)?; input.finish()?; let answer = <Counter as shapes::Shape>::label(held0, lent1); crate::__rydshift_wire::Give::give(answer, output)?; ::core::result::Result::<(), crate::__rydshift_wire::Fault>::Ok(()) }) } }"
+        "mod __rydshift_exports { use super::*; #[unsafe(export_name = \"__rydshift_island_4\")] pub extern \"C\" fn island_4() { crate::__rydshift_support::answered(|input, output| { let _kept = crate::__rydshift_wire::kept::Frame::enter(); let mut input = crate::__rydshift_wire::Input::new(input); let held0 = crate::__rydshift_wire::Decode::decode(&mut input)?; let held1 = crate::__rydshift_wire::io::lending(|| crate::__rydshift_wire::Decode::decode(&mut input))?; let lent1 = crate::__rydshift_wire::lend::Lent::lend(&held1)?; input.finish()?; let answer = <Counter as shapes::Shape>::label(held0, lent1); crate::__rydshift_wire::Give::give(answer, output)?; crate::__rydshift_extern_core::result::Result::<(), crate::__rydshift_wire::Fault>::Ok(()) }) } }"
+    );
+}
+
+#[test]
+fn a_reference_to_what_borrows_is_handed_to_what_the_export_lends_of_it() {
+    let crossing = Crossing::Bytes {
+        params: vec![Lend::Referenced],
+        output: Given::Encoded,
+    };
+    let written = export(
+        "__rydshift_island_5",
+        &crossing,
+        &home("super::read", Safety::Safe),
+    );
+    assert!(
+        written.contains("let held0 = crate::__rydshift_wire::io::lending(|| crate::__rydshift_wire::Decode::decode(&mut input))?; let lent0 = crate::__rydshift_extern_core::mem::ManuallyDrop::new(crate::__rydshift_wire::lend::Lent::lend(&held0)?); ")
+            && written.contains("let answer = super::read(&*lent0); "),
+        "{written}"
+    );
+    // What it may own beside what it borrows is let go of once the answer is written.
+    assert!(
+        written.contains(
+            "crate::__rydshift_wire::Forget::forget(crate::__rydshift_extern_core::mem::ManuallyDrop::into_inner(lent0)); crate::__rydshift_extern_core::result::Result::<(), crate::__rydshift_wire::Fault>::Ok(())"
+        ),
+        "{written}"
+    );
+}
+
+#[test]
+fn a_slice_whose_elements_borrow_is_handed_the_elements_the_export_lends() {
+    let crossing = Crossing::Bytes {
+        params: vec![Lend::LentElements],
+        output: Given::Encoded,
+    };
+    let written = export(
+        "__rydshift_island_5",
+        &crossing,
+        &home("super::read", Safety::Safe),
+    );
+    assert!(
+        written.contains("let held0 = crate::__rydshift_wire::io::lending(|| crate::__rydshift_wire::Decode::decode(&mut input))?; let lent0 = crate::__rydshift_extern_core::mem::ManuallyDrop::new(crate::__rydshift_wire::elements::LentElements::lend(&held0)?); ")
+            && written.contains("let answer = super::read(&**lent0); ")
+            && written.contains("crate::__rydshift_wire::Forget::forget(crate::__rydshift_extern_core::mem::ManuallyDrop::into_inner(lent0)); "),
+        "{written}"
     );
 }
 
@@ -173,7 +232,7 @@ fn what_a_function_is_lent_to_change_is_written_back_however_the_call_ends() {
             &crossing,
             &home("super::push", Safety::Safe)
         ),
-        "mod __rydshift_exports { use super::*; #[unsafe(export_name = \"__rydshift_island_6\")] pub extern \"C\" fn island_6() { crate::__rydshift_support::answered(|input, output| { let mut input = crate::__rydshift_wire::Input::new(input); let mut held0 = crate::__rydshift_wire::Decode::decode(&mut input)?; let held1 = crate::__rydshift_wire::io::lending(|| crate::__rydshift_wire::Decode::decode(&mut input))?; let lent1 = crate::__rydshift_wire::lend::Lent::lend(&held1)?; input.finish()?; let outcome = ::std::panic::catch_unwind(::std::panic::AssertUnwindSafe(|| -> ::core::result::Result<::std::vec::Vec<u8>, crate::__rydshift_wire::TooLong> { let answer = super::push(crate::__rydshift_wire::lend::LentMut::lend(&mut held0), lent1); let mut written = ::std::vec::Vec::new(); crate::__rydshift_wire::Give::give(answer, &mut written)?; ::core::result::Result::Ok(written) })); crate::__rydshift_wire::Give::give(held0, output)?; match outcome { ::core::result::Result::Ok(written) => output.extend(written?), ::core::result::Result::Err(panic) => ::std::panic::resume_unwind(panic) } ::core::result::Result::<(), crate::__rydshift_wire::Fault>::Ok(()) }) } }"
+        "mod __rydshift_exports { use super::*; #[unsafe(export_name = \"__rydshift_island_6\")] pub extern \"C\" fn island_6() { crate::__rydshift_support::answered(|input, output| { let _kept = crate::__rydshift_wire::kept::Frame::enter(); let mut input = crate::__rydshift_wire::Input::new(input); let mut held0 = crate::__rydshift_wire::Decode::decode(&mut input)?; let held1 = crate::__rydshift_wire::io::lending(|| crate::__rydshift_wire::Decode::decode(&mut input))?; let lent1 = crate::__rydshift_wire::lend::Lent::lend(&held1)?; input.finish()?; let outcome = crate::__rydshift_extern_std::panic::catch_unwind(crate::__rydshift_extern_std::panic::AssertUnwindSafe(|| -> crate::__rydshift_extern_core::result::Result<crate::__rydshift_extern_std::vec::Vec<u8>, crate::__rydshift_wire::TooLong> { let answer = super::push(crate::__rydshift_wire::lend::LentMut::lend(&mut held0), lent1); let mut written = crate::__rydshift_extern_std::vec::Vec::new(); crate::__rydshift_wire::Give::give(answer, &mut written)?; crate::__rydshift_extern_core::result::Result::Ok(written) })); crate::__rydshift_wire::Give::give(held0, output)?; match outcome { crate::__rydshift_extern_core::result::Result::Ok(written) => output.extend(written?), crate::__rydshift_extern_core::result::Result::Err(panic) => crate::__rydshift_extern_std::panic::resume_unwind(panic) } crate::__rydshift_extern_core::result::Result::<(), crate::__rydshift_wire::Fault>::Ok(()) }) } }"
     );
 }
 
@@ -207,6 +266,7 @@ fn what_is_written_into_a_module_is_one_line() {
         function: island_function("__rydshift_island_1"),
         crossing: &crossing,
         home: &pulse,
+        proxies: &NO_PROXIES,
     }];
     assert!(!exports_module(&functions, &[]).contains('\n'));
     assert!(!codecs_module(&[&row]).contains('\n'));
@@ -227,7 +287,7 @@ fn the_support_and_the_codec_are_the_sources_the_exports_name() {
             .map(|file| file.source.as_str())
             .unwrap_or_default()
     };
-    assert_eq!(files.len(), 15);
+    assert_eq!(files.len(), 27);
     for (name, named) in [
         ("mod.rs", "pub trait Encode"),
         ("mod.rs", "pub mod give;"),
@@ -238,6 +298,16 @@ fn the_support_and_the_codec_are_the_sources_the_exports_name() {
         ("payload.rs", "pub struct Payload"),
         ("mod.rs", "pub mod interned;"),
         ("interned.rs", "impl Decode for &'static str"),
+        ("mod.rs", "pub mod proxy;"),
+        ("proxy.rs", "pub struct Held"),
+        ("mod.rs", "pub mod taken;"),
+        ("taken.rs", "pub struct Taken<"),
+        ("mod.rs", "pub mod elements;"),
+        ("elements.rs", "pub struct LentElements<"),
+        ("mod.rs", "pub mod kept;"),
+        ("kept.rs", "pub unsafe fn keep<"),
+        ("mod.rs", "pub mod island_values;"),
+        ("island_values.rs", "pub fn type_entry<"),
         ("mod.rs", "pub trait Decode"),
         ("mod.rs", "pub struct Input<"),
         ("mod.rs", "pub fn finish("),
@@ -260,6 +330,10 @@ fn the_support_and_the_codec_are_the_sources_the_exports_name() {
         ("lend.rs", "pub trait LentMut<"),
         ("mod.rs", "pub mod ordered;"),
         ("mod.rs", "pub mod paths;"),
+        ("mod.rs", "pub mod exit_code;"),
+        ("exit_code.rs", "impl Decode for ExitCode {"),
+        ("mod.rs", "#[cfg(rydshift_tables)]\npub mod hashed;"),
+        ("hashed.rs", "impl Decode for RandomState {"),
         ("paths.rs", "impl<'held> Lent<'held> for &'held Path {"),
         (
             "ordered.rs",
@@ -278,166 +352,10 @@ fn the_support_and_the_codec_are_the_sources_the_exports_name() {
 }
 
 #[test]
-fn a_value_the_island_keeps_is_handed_on_by_its_handle_and_given_back_as_one() {
-    let crossing = Crossing::Bytes {
-        params: vec![
-            Lend::Handle(Access::Moved),
-            Lend::Handle(Access::Shared),
-            Lend::Handle(Access::Mutable),
-        ],
-        output: Given::Option(Box::new(Given::Handle)),
-    };
-    assert_eq!(
-        export(
-            "__rydshift_island_3",
-            &crossing,
-            &home("super::merge", Safety::Safe)
-        ),
-        "mod __rydshift_exports { use super::*; #[unsafe(export_name = \"__rydshift_island_3\")] pub extern \"C\" fn island_3() { crate::__rydshift_support::answered(|input, output| { let mut input = crate::__rydshift_wire::Input::new(input); let held0: crate::__rydshift_wire::handle::Address = crate::__rydshift_wire::Decode::decode(&mut input)?; let held1: crate::__rydshift_wire::handle::Address = crate::__rydshift_wire::Decode::decode(&mut input)?; let held2: crate::__rydshift_wire::handle::Address = crate::__rydshift_wire::Decode::decode(&mut input)?; input.finish()?; let answer = super::merge(unsafe { crate::__rydshift_wire::handle::take(held0) }, unsafe { crate::__rydshift_wire::handle::borrow(held1) }, unsafe { crate::__rydshift_wire::handle::borrow_mut(held2) }); match answer { ::core::option::Option::None => { crate::__rydshift_wire::Encode::encode(&0_u8, output)?; } ::core::option::Option::Some(given0) => { crate::__rydshift_wire::Encode::encode(&1_u8, output)?; crate::__rydshift_wire::Encode::encode(&crate::__rydshift_wire::handle::give(given0), output)?; } } ::core::result::Result::<(), crate::__rydshift_wire::Fault>::Ok(()) }) } }"
-    );
-}
-
-#[test]
-fn a_slice_of_kept_values_is_lent_and_given_where_its_elements_are() {
-    let crossing = Crossing::Bytes {
-        params: vec![
-            Lend::Elements(Borrowed::Shared),
-            Lend::Elements(Borrowed::Mutable),
-        ],
-        output: Given::ShownElements,
-    };
-    let written = export(
-        "__rydshift_island_4",
-        &crossing,
-        &home("super::pick", Safety::Safe),
-    );
-    assert!(
-        written.contains("let held0: crate::__rydshift_wire::handle::Elements = ")
-            && written.contains("super::pick(unsafe { crate::__rydshift_wire::handle::borrow_elements(held0) }, unsafe { crate::__rydshift_wire::handle::borrow_elements_mut(held1) })")
-            && written.contains("crate::__rydshift_wire::Encode::encode(&crate::__rydshift_wire::handle::show_elements(answer), output)?;"),
-        "{written}"
-    );
-}
-
-#[test]
-fn a_copy_of_a_kept_value_is_read_where_the_host_keeps_holding_it() {
-    let crossing = Crossing::Bytes {
-        params: vec![Lend::Handle(Access::Copied)],
-        output: Given::Encoded,
-    };
-    let written = export(
-        "__rydshift_island_5",
-        &crossing,
-        &home("super::is", Safety::Safe),
-    );
-    assert!(
-        written.contains("super::is(*unsafe { crate::__rydshift_wire::handle::borrow(held0) })"),
-        "{written}"
-    );
-}
-
-#[test]
-fn either_side_of_a_result_is_given_as_it_crosses() {
-    let crossing = Crossing::Bytes {
-        params: vec![Lend::Handle(Access::Shared)],
-        output: Given::Result(
-            Box::new(Given::Shown),
-            Box::new(Given::Option(Box::new(Given::Encoded))),
-        ),
-    };
-    let written = export(
-        "__rydshift_island_8",
-        &crossing,
-        &home("super::find", Safety::Safe),
-    );
-    assert!(
-        written.contains("match answer { ::core::result::Result::Ok(given0) => { crate::__rydshift_wire::Encode::encode(&0_u8, output)?; crate::__rydshift_wire::Encode::encode(&crate::__rydshift_wire::handle::show(given0), output)?; } ::core::result::Result::Err(given0) => { crate::__rydshift_wire::Encode::encode(&1_u8, output)?; match given0 { ::core::option::Option::None => { crate::__rydshift_wire::Encode::encode(&0_u8, output)?; } ::core::option::Option::Some(given1) => { crate::__rydshift_wire::Encode::encode(&1_u8, output)?; crate::__rydshift_wire::Give::give(given1, output)?; } } } } "),
-        "{written}"
-    );
-}
-
-#[test]
-fn kept_values_inside_tuples_vectors_boxes_and_arrays_are_each_given() {
-    let crossing = Crossing::Bytes {
-        params: Vec::new(),
-        output: Given::Tuple(vec![
-            Given::Vec(Box::new(Given::Tuple(vec![Given::Encoded, Given::Handle]))),
-            Given::Box(Box::new(Given::Handle)),
-            Given::Array(Box::new(Given::Handle)),
-        ]),
-    };
-    let written = export(
-        "__rydshift_island_9",
-        &crossing,
-        &home("super::made", Safety::Safe),
-    );
-    assert!(
-        written.contains("{ let (given0_0, given0_1, given0_2,) = answer; crate::__rydshift_wire::give_vec(given0_0, output, |given1, written1| { { let (given2_0, given2_1,) = given1; crate::__rydshift_wire::Give::give(given2_0, written1)?; crate::__rydshift_wire::Encode::encode(&crate::__rydshift_wire::handle::give(given2_1), written1)?; } ::core::result::Result::Ok(()) })?; { let given1 = *given0_1; crate::__rydshift_wire::Encode::encode(&crate::__rydshift_wire::handle::give(given1), output)?; } for given1 in given0_2 { crate::__rydshift_wire::Encode::encode(&crate::__rydshift_wire::handle::give(given1), output)?; } } "),
-        "{written}"
-    );
-}
-
-#[test]
-fn a_value_the_host_lets_go_of_is_dropped_in_the_island() {
-    assert_eq!(
-        exports_module(
-            &[],
-            &[Released {
-                export: "rydshift:lib:buffers:drop:2",
-                function: "drop_2".to_owned(),
-                name: "Buffer",
-                lifetimes: 0,
-                copied: None,
-            }]
-        ),
-        "mod __rydshift_exports { use super::*; #[unsafe(export_name = \"rydshift:lib:buffers:drop:2\")] pub extern \"C\" fn drop_2(address: usize) { crate::__rydshift_support::guarded(|| unsafe { crate::__rydshift_wire::handle::release::<super::Buffer>(crate::__rydshift_wire::handle::Address(address)) }) } }"
-    );
-}
-
-#[test]
-fn a_value_that_borrows_is_dropped_with_its_lifetimes_elided() {
-    let written = exports_module(
-        &[],
-        &[Released {
-            export: "rydshift:lib:readers:drop:3",
-            function: "drop_3".to_owned(),
-            name: "Reader",
-            lifetimes: 2,
-            copied: None,
-        }],
-    );
-    assert!(
-        written.contains("release::<super::Reader<'_, '_>>("),
-        "{written}"
-    );
-}
-
-#[test]
-fn a_value_of_a_copy_type_is_copied_into_a_box_of_its_own() {
-    let written = exports_module(
-        &[],
-        &[Released {
-            export: "rydshift:lib:starts:drop:4",
-            function: "drop_4".to_owned(),
-            name: "Start",
-            lifetimes: 0,
-            copied: Some(Copied {
-                export: "rydshift:lib:starts:copy:4",
-                function: "copy_4".to_owned(),
-            }),
-        }],
-    );
-    assert!(
-        written.contains("#[unsafe(export_name = \"rydshift:lib:starts:copy:4\")] pub extern \"C\" fn copy_4(address: usize) -> usize { crate::__rydshift_support::guarded(|| unsafe { crate::__rydshift_wire::handle::give(*crate::__rydshift_wire::handle::borrow::<super::Start>(crate::__rydshift_wire::handle::Address(address))) }.0) }"),
-        "{written}"
-    );
-}
-
-#[test]
 fn what_the_host_reaches_of_the_support_is_exported_under_the_crate_s_key() {
     assert_eq!(
         entries_module("bin:tool"),
-        "mod __rydshift_entries { #[unsafe(export_name = \"rydshift:bin:tool:outcome\")] pub extern \"C\" fn outcome() -> u32 { crate::__rydshift_support::outcome() } #[unsafe(export_name = \"rydshift:bin:tool:message\")] pub extern \"C\" fn message() -> *const u8 { crate::__rydshift_support::message() } #[unsafe(export_name = \"rydshift:bin:tool:message_length\")] pub extern \"C\" fn message_length() -> usize { crate::__rydshift_support::message_length() } #[unsafe(export_name = \"rydshift:bin:tool:location_file\")] pub extern \"C\" fn location_file() -> *const u8 { crate::__rydshift_support::location_file() } #[unsafe(export_name = \"rydshift:bin:tool:location_file_length\")] pub extern \"C\" fn location_file_length() -> usize { crate::__rydshift_support::location_file_length() } #[unsafe(export_name = \"rydshift:bin:tool:location_line\")] pub extern \"C\" fn location_line() -> u32 { crate::__rydshift_support::location_line() } #[unsafe(export_name = \"rydshift:bin:tool:location_column\")] pub extern \"C\" fn location_column() -> u32 { crate::__rydshift_support::location_column() } #[unsafe(export_name = \"rydshift:bin:tool:input\")] pub extern \"C\" fn input(length: usize) -> *mut u8 { crate::__rydshift_support::input(length) } #[unsafe(export_name = \"rydshift:bin:tool:output\")] pub extern \"C\" fn output() -> *const u8 { crate::__rydshift_support::output() } #[unsafe(export_name = \"rydshift:bin:tool:output_length\")] pub extern \"C\" fn output_length() -> usize { crate::__rydshift_support::output_length() } #[unsafe(export_name = \"rydshift:bin:tool:write_out\")] pub extern \"C\" fn write_out() -> () { crate::__rydshift_support::write_out() } #[unsafe(export_name = \"rydshift:bin:tool:flush_out\")] pub extern \"C\" fn flush_out() -> () { crate::__rydshift_support::flush_out() } #[unsafe(export_name = \"rydshift:bin:tool:name_thread\")] pub extern \"C\" fn name_thread() -> () { crate::__rydshift_support::name_thread() } #[unsafe(export_name = \"rydshift:bin:tool:end_main_thread\")] pub extern \"C\" fn end_main_thread() -> () { crate::__rydshift_support::end_main_thread() } #[unsafe(export_name = \"rydshift:bin:tool:error_format\")] pub extern \"C\" fn error_format() { crate::__rydshift_support::answered(|input, output| crate::__rydshift_wire::error::answer_format(input, output)) } #[unsafe(export_name = \"rydshift:bin:tool:error_source\")] pub extern \"C\" fn error_source() { crate::__rydshift_support::answered(|input, output| crate::__rydshift_wire::error::answer_source(input, output)) } #[unsafe(export_name = \"rydshift:bin:tool:error_release\")] pub extern \"C\" fn error_release(address: usize) { crate::__rydshift_support::guarded(|| unsafe { crate::__rydshift_wire::error::release(crate::__rydshift_wire::handle::Address(address)) }) } }"
+        "mod __rydshift_entries { #[unsafe(export_name = \"rydshift:bin:tool:outcome\")] pub extern \"C\" fn outcome() -> u32 { crate::__rydshift_support::outcome() } #[unsafe(export_name = \"rydshift:bin:tool:message\")] pub extern \"C\" fn message() -> *const u8 { crate::__rydshift_support::message() } #[unsafe(export_name = \"rydshift:bin:tool:message_length\")] pub extern \"C\" fn message_length() -> usize { crate::__rydshift_support::message_length() } #[unsafe(export_name = \"rydshift:bin:tool:location_file\")] pub extern \"C\" fn location_file() -> *const u8 { crate::__rydshift_support::location_file() } #[unsafe(export_name = \"rydshift:bin:tool:location_file_length\")] pub extern \"C\" fn location_file_length() -> usize { crate::__rydshift_support::location_file_length() } #[unsafe(export_name = \"rydshift:bin:tool:location_line\")] pub extern \"C\" fn location_line() -> u32 { crate::__rydshift_support::location_line() } #[unsafe(export_name = \"rydshift:bin:tool:location_column\")] pub extern \"C\" fn location_column() -> u32 { crate::__rydshift_support::location_column() } #[unsafe(export_name = \"rydshift:bin:tool:program_panic\")] pub extern \"C\" fn program_panic() -> u64 { crate::__rydshift_support::program_panic() } #[unsafe(export_name = \"rydshift:bin:tool:input\")] pub extern \"C\" fn input(length: usize) -> *mut u8 { crate::__rydshift_support::input(length) } #[unsafe(export_name = \"rydshift:bin:tool:output\")] pub extern \"C\" fn output() -> *const u8 { crate::__rydshift_support::output() } #[unsafe(export_name = \"rydshift:bin:tool:output_length\")] pub extern \"C\" fn output_length() -> usize { crate::__rydshift_support::output_length() } #[unsafe(export_name = \"rydshift:bin:tool:write_out\")] pub extern \"C\" fn write_out() -> () { crate::__rydshift_support::write_out() } #[unsafe(export_name = \"rydshift:bin:tool:flush_out\")] pub extern \"C\" fn flush_out() -> () { crate::__rydshift_support::flush_out() } #[unsafe(export_name = \"rydshift:bin:tool:name_thread\")] pub extern \"C\" fn name_thread() -> () { crate::__rydshift_support::name_thread() } #[unsafe(export_name = \"rydshift:bin:tool:end_main_thread\")] pub extern \"C\" fn end_main_thread() -> () { crate::__rydshift_support::end_main_thread() } #[unsafe(export_name = \"rydshift:bin:tool:error_format\")] pub extern \"C\" fn error_format() { crate::__rydshift_support::answered(|input, output| crate::__rydshift_wire::error::answer_format(input, output)) } #[unsafe(export_name = \"rydshift:bin:tool:error_source\")] pub extern \"C\" fn error_source() { crate::__rydshift_support::answered(|input, output| crate::__rydshift_wire::error::answer_source(input, output)) } #[unsafe(export_name = \"rydshift:bin:tool:error_description\")] pub extern \"C\" fn error_description() { crate::__rydshift_support::answered(|input, output| crate::__rydshift_wire::error::answer_description(input, output)) } #[unsafe(export_name = \"rydshift:bin:tool:error_cause\")] pub extern \"C\" fn error_cause() { crate::__rydshift_support::answered(|input, output| crate::__rydshift_wire::error::answer_cause(input, output)) } #[unsafe(export_name = \"rydshift:bin:tool:error_release\")] pub extern \"C\" fn error_release(address: usize) { crate::__rydshift_support::guarded(|| unsafe { crate::__rydshift_wire::error::release(crate::__rydshift_wire::handle::Address(address)) }) } #[unsafe(export_name = \"rydshift:bin:tool:shared_hold\")] pub extern \"C\" fn shared_hold() { crate::__rydshift_support::answered(|input, output| crate::__rydshift_wire::shared::answer_hold(input, output)) } #[unsafe(export_name = \"rydshift:bin:tool:shared_counts\")] pub extern \"C\" fn shared_counts() { crate::__rydshift_support::answered(|input, output| crate::__rydshift_wire::shared::answer_counts(input, output)) } #[unsafe(export_name = \"rydshift:bin:tool:shared_upgrade\")] pub extern \"C\" fn shared_upgrade() { crate::__rydshift_support::answered(|input, output| crate::__rydshift_wire::shared::answer_upgrade(input, output)) } }"
     );
     assert_eq!(
         entry_exports("lib:tool"),
@@ -449,6 +367,7 @@ fn what_the_host_reaches_of_the_support_is_exported_under_the_crate_s_key() {
             "rydshift:lib:tool:location_file_length",
             "rydshift:lib:tool:location_line",
             "rydshift:lib:tool:location_column",
+            "rydshift:lib:tool:program_panic",
             "rydshift:lib:tool:input",
             "rydshift:lib:tool:output",
             "rydshift:lib:tool:output_length",
@@ -458,7 +377,12 @@ fn what_the_host_reaches_of_the_support_is_exported_under_the_crate_s_key() {
             "rydshift:lib:tool:end_main_thread",
             "rydshift:lib:tool:error_format",
             "rydshift:lib:tool:error_source",
+            "rydshift:lib:tool:error_description",
+            "rydshift:lib:tool:error_cause",
             "rydshift:lib:tool:error_release",
+            "rydshift:lib:tool:shared_hold",
+            "rydshift:lib:tool:shared_counts",
+            "rydshift:lib:tool:shared_upgrade",
         ]
     );
 }
@@ -472,11 +396,14 @@ fn a_lent_formatter_writes_into_text_the_export_gives_back_however_the_call_ends
     let written = export(
         "__rydshift_island_7",
         &crossing,
-        &home("<super::Cell as ::core::fmt::Debug>::fmt", Safety::Safe),
+        &home(
+            "<super::Cell as crate::__rydshift_extern_core::fmt::Debug>::fmt",
+            Safety::Safe,
+        ),
     );
     assert!(
-        written.contains("let held1: crate::__rydshift_wire::format::Spec = crate::__rydshift_wire::Decode::decode(&mut input)?; let mut written1 = ::std::string::String::new(); let mut formatter1 = held1.formatter(&mut written1); ")
-            && written.contains("let answer = <super::Cell as ::core::fmt::Debug>::fmt(unsafe { crate::__rydshift_wire::handle::borrow(held0) }, &mut formatter1); ")
+        written.contains("let held1: crate::__rydshift_wire::format::Spec = crate::__rydshift_wire::Decode::decode(&mut input)?; let mut written1 = crate::__rydshift_extern_std::string::String::new(); let mut formatter1 = held1.formatter(&mut written1); ")
+            && written.contains("let answer = <super::Cell as crate::__rydshift_extern_core::fmt::Debug>::fmt(unsafe { crate::__rydshift_wire::handle::borrow_placed(held0) }, &mut formatter1); ")
             && written.contains("})); crate::__rydshift_wire::Encode::encode(written1.as_str(), output)?; match outcome {"),
         "{written}"
     );

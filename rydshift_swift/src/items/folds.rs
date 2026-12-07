@@ -12,6 +12,8 @@ use rydshift_ir::types::folded::{Folded, folded};
 
 use super::Member;
 use crate::generics::callables::{Erased, ErasedAs};
+use crate::runtime::thrown::panics;
+use crate::swift::{Argument, Expression, Param, Statement, Type as SwiftType};
 
 /// Which fold of the iterator traits a function overrides.
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
@@ -127,4 +129,32 @@ pub(super) fn fitted_fold(
             | (_, Code::Island(_)) => None,
         },
     }
+}
+
+/// `body`, of a function that overrides a fold, run where each function it takes, which the
+/// runtime's requirement takes for the call alone, may be held as an `Owning` the body hands on:
+/// what the fold is handed it never keeps past the call.
+pub(crate) fn unescaped(
+    params: &[Param],
+    body: Vec<Statement>,
+    output: &SwiftType,
+) -> Vec<Statement> {
+    params
+        .iter()
+        .filter(|param| !param.escaping && matches!(param.ty, SwiftType::Function { .. }))
+        .fold(body, |body, param| {
+            let held = Expression::name("withoutActuallyEscaping").call_with(vec![
+                Argument::unlabelled(Expression::name(&param.name)),
+                Argument {
+                    label: Some("do".to_owned()),
+                    value: Expression::Closure {
+                        params: vec![(param.name.clone(), param.ty.clone())],
+                        throws: Some(panics()),
+                        output: output.clone(),
+                        body,
+                    },
+                },
+            ]);
+            vec![Statement::Return(Some(held.tried()))]
+        })
 }

@@ -2,9 +2,11 @@
 //! fixtures_islands::island_capacities.
 //! State an island holds: a static named by island code and translated code alike, which the
 //! island holds once, so whatever names it runs there, a destructor naming it included, and a
-//! trait impl's method, whose type's values cross;
-//! `thread_local!` values with destructors made by island code and translated code in turn,
-//! which the thread drops in one list, the last made first; and the capacities of vectors and
+//! trait impl's method, whose type's values cross, and a generic function, its type parameter
+//! standing for the program's type by a proxy;
+//! `thread_local!` values with destructors made by island code and by code that is translated
+//! otherwise, in turn, which the thread drops in one list, the last made first, so the island
+//! holds every key and runs what names them; and the capacities of vectors and
 //! strings given, returned and lent mutably across the boundary.
 
 use crate::aside::set_aside;
@@ -26,6 +28,24 @@ fn logged() -> (u32, String) {
             log.last().cloned().unwrap_or_default(),
         )
     })
+}
+
+/// A count the program builds from a number, by its own impl.
+struct Tally(u32);
+
+impl From<u32> for Tally {
+    fn from(count: u32) -> Self {
+        Tally(count * 10)
+    }
+}
+
+/// Generic, and naming the static: an island function, its type parameter standing for the
+/// program's type by a proxy, which builds the count the program is given.
+fn counted<Count: From<u32>>() -> Count {
+    Count::from(
+        LOG.lock()
+            .map_or(0, |log| u32::try_from(log.len()).unwrap_or(u32::MAX)),
+    )
 }
 
 /// Logs that it is dropped: only island code makes one.
@@ -119,6 +139,9 @@ impl std::str::FromStr for Level {
 
 pub fn main() {
     println!("{:?}", logged());
+    let tally: Tally = counted();
+    let wide: u64 = counted();
+    println!("counted: {} {wide}", tally.0);
     log_in_the_island("first");
     log_in_the_island("second");
     println!("{:?}", logged());

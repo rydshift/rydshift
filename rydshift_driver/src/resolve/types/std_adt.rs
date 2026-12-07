@@ -240,6 +240,7 @@ impl<'tcx> Resolver<'tcx> {
                     | StdType::CStr(_)
                     | StdType::Env(_)
                     | StdType::Fs(_)
+                    | StdType::Process(_)
                     | StdType::ProcMacro(_)
                     | StdType::Once
                     | StdType::OnceState => 0,

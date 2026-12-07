@@ -15,13 +15,16 @@ use rydshift_ir::host::HostPlatform;
 use rydshift_ir::island::manifest::{
     Hosted, Injection, Manifest, Position, SourceFile, Unit, inject, manifest_file_name,
 };
+use rydshift_ir::island::shim::rooted::standard_names;
 use rydshift_ir::island::shim::{
-    ISLAND_FEATURES, payloads_module, record_injections, wire_files, wire_module,
+    ISLAND_FEATURES, PROXY_FEATURES, payloads_module, record_injections, wire_files, wire_module,
 };
 
-use super::super::BINARY_ENV;
 use super::super::tool::{PLATFORMS_ENV, declare_tool, for_target, platforms_of};
+use super::super::{BINARY_ENV, TABLES_ENV};
 use super::binary::BinaryArtifact;
+use super::random;
+use super::toolchain::TABLES;
 use super::{DEPENDENCIES, HOSTED, read_json};
 use crate::resolve::classify::layout::layout_facts;
 
@@ -190,7 +193,7 @@ impl rustc_driver::Callbacks for Callbacks {
 }
 
 /// The value rustc is given for `flag`.
-fn value_of<'args>(args: &'args [String], flag: &str) -> Option<&'args str> {
+pub(super) fn value_of<'args>(args: &'args [String], flag: &str) -> Option<&'args str> {
     args.iter()
         .skip_while(|argument| *argument != flag)
         .nth(1)
@@ -215,16 +218,32 @@ pub(in crate::driver) fn run(mut args: Vec<String>, manifests: &Path) -> ExitCod
         eprintln!("error: {message}");
         return ExitCode::FAILURE;
     }
-    // A crate of the package's manifest, or else a dependency's, or else one that has only
-    // codecs written into it.
-    let (manifest, root, injections, files) = match find_written(manifests, &name, &args) {
-        Ok(Some(found)) => found,
-        Ok(None) => return compiled_as_it_is(args),
+    // getrandom has no backend for the island's target unless one is written into it.
+    let backend = match random::backend(&args) {
+        Ok(backend) => backend,
         Err(message) => {
             eprintln!("error: {message}");
             return ExitCode::FAILURE;
         }
     };
+    // A crate of the package's manifest, or else a dependency's, or else one that has only
+    // codecs written into it, or only a backend.
+    let (manifest, root, mut injections, files) =
+        match (find_written(manifests, &name, &args), &backend) {
+            (Ok(Some(found)), _) => found,
+            (Ok(None), Some(backend)) => {
+                (None, backend.injection.file.clone(), Vec::new(), Vec::new())
+            }
+            (Ok(None), None) => return compiled_as_it_is(args),
+            (Err(message), _) => {
+                eprintln!("error: {message}");
+                return ExitCode::FAILURE;
+            }
+        };
+    if let Some(backend) = backend {
+        args.extend(backend.flags);
+        injections.push(backend.injection);
+    }
     // The crate's lints ran when it was analysed, and what is written into it is not the
     // crate's to answer for.
     if !args.iter().any(|argument| argument == "--cap-lints") {
@@ -237,10 +256,30 @@ pub(in crate::driver) fn run(mut args: Vec<String>, manifests: &Path) -> ExitCod
     args.extend(
         ISLAND_FEATURES
             .iter()
+            .chain(&PROXY_FEATURES)
             .map(|feature| format!("-Zcrate-attr=feature({feature})")),
     );
+    // What is written into the crate calls the methods of the standard library it implements.
+    args.extend(
+        manifest
+            .iter()
+            .flat_map(|manifest| manifest.features.iter())
+            .map(|feature| format!("-Zcrate-attr=feature({feature})")),
+    );
+    // The codec of a map of `RandomState` reads its hasher's keys, which only the island
+    // toolchain's standard library hands over.
+    if std::env::var_os(TABLES_ENV).is_some() {
+        args.extend([
+            "--cfg".to_owned(),
+            TABLES.to_owned(),
+            format!("-Zcrate-attr=feature({TABLES})"),
+        ]);
+    }
     // The support's atomics of 128 bits are written by every crate of the island, weakly.
     args.push("-Zcrate-attr=feature(linkage)".to_string());
+    // What is written into the crate names the standard library, which a crate without it does
+    // not declare.
+    args.extend(["--extern".to_string(), "std".to_string()]);
     // The island compiles the code the analysis read.
     let platforms = match island_platforms() {
         Ok(platforms) => platforms,
@@ -288,6 +327,7 @@ fn find_written(manifests: &Path, name: &str, args: &[String]) -> Result<Option<
         injections.extend(record_injections(
             manifest.records.iter().map(|(_, record)| record),
         ));
+        rooted_names(&mut injections, &manifest.root);
         return Ok(Some((
             Some(manifest.clone()),
             manifest.root,
@@ -308,8 +348,20 @@ fn find_written(manifests: &Path, name: &str, args: &[String]) -> Result<Option<
             source,
         });
     }
+    rooted_names(&mut injections, &written.root);
     let files = wire_files(&written.root);
     Ok(Some((None, written.root, injections, files)))
+}
+
+/// Declares at `root` a name for each crate what is written into the crate reaches, once every
+/// injection is known: the island's own, and the codecs other crates write into it.
+fn rooted_names(injections: &mut Vec<Injection>, root: &Path) {
+    let source = standard_names(injections.iter().map(|injection| injection.source.as_str()));
+    injections.push(Injection {
+        file: root.to_path_buf(),
+        position: Position::End,
+        source,
+    });
 }
 
 /// The crate's root as rustc is given it among `args`: the file that resolves to `root`.

@@ -9,7 +9,7 @@ use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::{TraitObject, Type};
 
 use super::levels::{Holder, Level, holder_of, level_reads};
-use super::made::{Made, ObjectImpl, Pointer};
+use super::made::{HeldLayout, Made, ObjectImpl, Pointer};
 use super::standard::Principal;
 use crate::body::Lowering;
 use crate::body::references::mut_ref;
@@ -25,7 +25,7 @@ struct Fielded<'ir> {
     object: TraitObject,
     principal: Principal,
     /// The layout of the value the object is made of.
-    layout: SwiftExpression,
+    layout: HeldLayout,
 }
 
 impl<'ir> Lowering<'ir, '_> {
@@ -131,7 +131,7 @@ impl<'ir> Lowering<'ir, '_> {
             concrete,
             pointer,
             held,
-            layout: Some(fielded.layout.clone()),
+            layout: fielded.layout.clone(),
             glue,
         };
         let value =

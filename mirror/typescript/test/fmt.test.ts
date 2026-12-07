@@ -29,6 +29,8 @@ import {
 import { assertFailed, format } from "../src/fmt/text.ts";
 import { Dyn, Str, I32 } from "../src/index.ts";
 import { newRc } from "../src/rc/rc.ts";
+import { fromKind, getMut, getRef, type IoError, textError } from "../src/io/error.ts";
+import { ref } from "../src/lang/ref.ts";
 
 const baseSpec: FormatSpec = {
 	fill: " ", align: null, sign: null, alternate: false, zeroPad: false,
@@ -56,6 +58,36 @@ describe("trait objects", () => {
 		if (borrowed !== null) borrowed.v += 1;
 		expect(object.data).toBe(42);
 		expect(Dyn.downcastMut<string>(object, "String")).toBeNull();
+	});
+
+	it("tells a dyn Error's value apart by the identity it keeps with its layout", () => {
+		const object = { data: 41, layout: { size: 4, align: 4, copy: true, freeze: true, dropFree: true, name: "u32", identity: "u32" }, vtable: {} };
+		expect(Dyn.holdsError<number>(object.data, object.layout, "u32")).toBe(true);
+		expect(Dyn.holdsError<string>(object.data, object.layout, "String")).toBe(false);
+	});
+
+	it("borrows a dyn Error's value-like value mutably, writing into the object", () => {
+		const object = { data: 41, layout: { size: 4, align: 4, copy: true, freeze: true, dropFree: true, name: "u32", identity: "u32" }, vtable: {} };
+		const borrowed = Dyn.downcastErrorMut<number>(object, "u32");
+		expect(borrowed).not.toBeNull();
+		if (borrowed !== null) borrowed.v += 1;
+		expect(object.data).toBe(42);
+		expect(Dyn.downcastErrorMut<string>(object, "String")).toBeNull();
+	});
+
+	it("lends the custom error of an io::Error as the object it holds, which a downcast changes in place", () => {
+		let error: IoError = textError("InvalidData", "bad");
+		const place = ref(() => error, (value: IoError) => { error = value; });
+		expect(getMut(place)).not.toBeNull();
+		expect(getMut(place)).toBe(getRef(error));
+		let plain: IoError = fromKind("NotFound");
+		expect(getMut(ref(() => plain, (value: IoError) => { plain = value; }))).toBeNull();
+	});
+
+	it("refuses to downcast an error whose type only an island knows", () => {
+		const kept = { size: 4, align: 4, copy: true, freeze: true, dropFree: true, name: "u32", identity: null };
+		expect(() => Dyn.holdsError(1, kept, "u32")).toThrow("whose type only the island knows");
+		expect(() => Dyn.holdsError(1, undefined, "u32")).toThrow("without the layout of its value");
 	});
 
 	it("drops the value a trait object owns through its vtable, once per call", () => {

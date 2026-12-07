@@ -143,9 +143,12 @@ hint says is left as `move_tail` reserves it, then gathering the rest (`vec/Spli
 `impl Iterator for &mut I` does, and `ObjectSafe` a trait object's vtable, the methods that do not
 need `Self: Sized`; an iterator of the program's is a `Stepped` subclass over its witness, whose
 located hooks (`nextImpl(at:)`, `forEachImpl(_:at:)` and their kin) hand an own method that tracks
-its caller where the library calls it; `ExtendWitness` requires `extendOne` and `extendReserve`,
-Rust's defaults where an impl writes neither, a tuple's `TupleExtend` is `default_extend` over
-`ExtendedField`s that each drop their part after a field before them panics, and `ExtendCloned`,
+its caller where the library calls it; each requirement of `FromIteratorWitness`, `SumWitness`,
+`ProductWitness` and `ExtendWitness` takes where it is called, `at:`, the library's line where the
+library calls it (`docs/panic-locations.md`); `ExtendWitness` requires `extendOne` and
+`extendReserve`, Rust's defaults where an impl writes neither, a tuple's `TupleExtend` is
+`default_extend` over `ExtendedField`s that each drop their part after a field before them
+panics, a `Tuple1`'s `SingleExtend` and `SingleFromIterator` forward to its field's, and `ExtendCloned`,
 `ExtendCopied` and `ExtendMapped` step references through Rust's adapters; mutable chunks are views that write through their source, with `chunks_exact_mut`
 omitting its trailing short window; its iterators (`iter/`) are subclasses of `Iter`, each adapter
 and source ported from the standard library of the pinned toolchain, which is what they are
@@ -262,11 +265,21 @@ says: the island reaches a payload of the program's through the C functions
 `IslandHostErrors.swift` exports, `rydshift_error_*`, and the program one the island keeps through
 `IslandErrorKept` (`IslandErrors.swift`), a `DynError` whose glue drops it there. A payload of a
 type of the island's crate crosses as its value: generated code makes its `DynError` through
-`IslandPayloads.made`, which keeps on the object how the type's island codec writes the value and
-registers, by rustc's identity of the type, how to make the object of one read back, which
-`rydshift_payload_known` answers the island by (`IslandPayloads.swift`). A panic the
+`IslandPayloads.made`, which keeps on the object how the type's island codec writes the value, and
+the crate registers, by rustc's identity of the type, how to make the object of one read back
+(`IslandPayloads.registered`) as its root namespace makes `_islandEntries`, the island's entries
+every island call reads, which `rydshift_payload_known` answers the island by
+(`IslandPayloads.swift`). A panic the
 program raises while formatting for the island waits in `ThreadState.hostPanic` until the island
 has returned (`Island.calling`, `Island.outcome`), and one on a thread the island spawned aborts.
+A generic island function holds the program's values through `IslandProxies.swift`: generated
+code makes the call's `Proxies`, a `ProxySlot` of each slot (a type parameter, or an associated type its bounds leave free) with the glue it drops
+one by, and the program's implementation of each method they forward (`Island.proxyMethods`),
+then hands each value by its entry (`Island.proxyOwned`, `proxyShared`, `proxyMutable`); the
+island calls a method and lets go of a value through the C functions `rydshift_proxy_*`. A panic
+of the program's there is kept by a number the island unwinds with, its outcome is `.program`,
+and `Island.outcome` throws the kept panic once the island has returned; on a thread the island
+spawned the island unwinds that thread alone, as Rust's does.
 `panic/AssertUnwindSafe.swift` holds the marked value and supplies the witnesses for its
 formatting, default, dereference and future impls; its mutable projection writes the field back
 through the wrapper's place. Its asserted-callable witnesses use `Owning`, generic at the
@@ -300,6 +313,21 @@ its name; `remove_dir_all` walks a tree by descriptor (`openat`, `unlinkat`), fo
 name, ordered and hashed by the discriminant its place in Rust's declaration gives it
 (`io/ErrorKinds.swift`); an `FpCategory`, a `Delimiter` and a `Spacing` are their variants' names,
 written by `NamedVariant.Debug`.
+
+`std::process` runs a child as Rust's Unix library does (`process/`). A `Command` is the final
+class `ProcessCommand`, a `&mut` of one a `MutRef` of it, holding its arguments as C strings (one
+holding a NUL replaced by `<string-with-nul>` and noted, so the spawn fails with `InvalidInput`)
+and its environment changes sorted by their bytes, as `CommandEnv` keeps them, with whether it set
+or removed `PATH`. A child is started by `posix_spawn`, its streams duplicated onto its own, its
+signal mask emptied and `SIGPIPE` set back to its default; a bare program is found by
+`posix_spawnp` on the parent's `PATH`, and once the command set or removed `PATH`, where Rust forks
+to run `execvp`, on the child's, each entry tried in turn as `execvp` tries it. On Darwin a relative
+program with a directory to change to is started from there, as Rust's `execvp` starts it. `status`
+inherits each stream it was not told of; `output` gives standard input `/dev/null`, polls both
+pipes to their end and then waits, its vectors grown as `read_to_end` grows one reading all of a
+pipe at once. `ExitStatus` is `ProcessExitStatus`, the raw wait status read by each system's
+macros and shown with the target's table of signal names, `Stdio` the enum `ProcessStdio` and
+`Output` the struct `ProcessOutput`.
 
 `proc_macro` is reached without its bridge, as a translated program is never a procedural macro
 (`proc_macro/`): a `TokenStream` is the empty struct, written as `TokenStream []` and as nothing,

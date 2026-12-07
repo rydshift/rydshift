@@ -14,7 +14,7 @@ use rydshift_ir::types::{AssociatedTypeId, StdAssociatedType, Type};
 
 use super::super::shims::requirement_shim;
 use crate::SwiftCodegen;
-use crate::generics::own_bound;
+use crate::generics::{drop_glue_value_name, own_bound};
 use crate::runtime::{Runtime, Tries};
 use crate::swift::apart::apart_from;
 use crate::swift::{Declaration, Generic, Type as SwiftType};
@@ -38,6 +38,9 @@ pub(super) struct Met {
     /// Whether the requirement names the types the impl's concrete item gives as projections
     /// Swift cannot relate to them (`try_collect`'s), which the member bridges.
     pub(super) bridged: bool,
+    /// The glue each type parameter of the method's own takes, beside the requirement's of the
+    /// parameter in its place, which Swift may name otherwise.
+    pub(super) glues: Vec<(String, String)>,
 }
 
 /// Where a trait's own generic parameters are at an impl: its `Self` the impl's type, each of
@@ -202,6 +205,16 @@ impl<'ir> SwiftCodegen<'ir> {
             offset: trait_item.generics.bounds.len(),
             located: function.requirement.is_some_and(RequirementCaller::handed),
             bridged: false,
+            glues: own_params(&function.generics.params)
+                .iter()
+                .zip(param_ids(&method.generics.params))
+                .map(|(own, required)| {
+                    (
+                        drop_glue_value_name(&own.id),
+                        drop_glue_value_name(required),
+                    )
+                })
+                .collect(),
         };
         self.met_members(implementation, function, declared, met)
     }
@@ -316,6 +329,8 @@ impl<'ir> SwiftCodegen<'ir> {
             associated_types: Vec::new(),
             associated_constants: Vec::new(),
             reachable: true,
+            // The stand-in is only the method's requirement: no object of it is made.
+            dyn_compatible: false,
             host: None,
         };
         // Each bound the trait declares is of its `Self` or of the method's parameters, which
@@ -357,6 +372,7 @@ impl<'ir> SwiftCodegen<'ir> {
             offset: 0,
             located: false,
             bridged,
+            glues: Vec::new(),
         };
         self.met_members(implementation, function, declared, met)
     }

@@ -154,7 +154,8 @@ pub(super) fn owner(out: &Path, path: &Path) -> Owner {
         (Some(file), None) => {
             let stem = file.trim_end_matches(&format!(".{EXTENSION}"));
             let top = stem.split('.').next().unwrap_or(stem);
-            if top == "lib" {
+            // The island values every module may hand the program are the crate's, as its root is.
+            if top == "lib" || top == rydshift_ir::island::shim::values::MODULE {
                 return Owner::Global;
             }
             let reserved = description()

@@ -65,7 +65,9 @@ object from the vtable's formatting entry and retains the owned object's drop en
 An `Error` supertrait makes `Display` and `Debug` the object's own formatting, reached through the
 impl's `Error` witness, and adds `Error_source` to the object protocol; the object's namespace
 declares its `Error` witness, which generic code bound by `Error` and the object's own witness are
-handed, and an upcast to `dyn Error` makes the runtime's `DynError` of the object. Upcasting a `dyn
+handed, and an upcast to `dyn Error` makes the runtime's `DynError` of the object, which downcasts
+by the identity of the value's type that only such an object keeps, as only its making site is
+handed it. Upcasting a `dyn
 Error` to either formatting supertrait does the same from the runtime error object's `Debug` or
 `Display` witness. An upcast held by an `Rc` makes the supertrait object through the same allocation
 and counts, retaining the source object's drop entry where the supertrait is a formatting object.

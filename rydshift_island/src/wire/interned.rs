@@ -1,14 +1,18 @@
 //! Text that lives for the rest of the run: a `&'static str` read from the program is kept once
-//! for each text it holds, and every later read of the same text borrows the one kept.
+//! for each text it holds, and every later read of the same text borrows the one kept. So is a
+//! `&'static [&'static str]`, once for each list of texts.
 
-use std::collections::BTreeSet;
-use std::sync::{Mutex, PoisonError};
+use crate::__rydshift_extern_std::boxed::Box;
+use crate::__rydshift_extern_std::collections::BTreeSet;
+use crate::__rydshift_extern_std::sync::{Mutex, PoisonError};
 
-use super::forget::Forget;
 use super::{Decode, Input, Malformed};
 
 /// Each text read as a `&'static str`, kept for the rest of the run.
 static INTERNED: Mutex<BTreeSet<&'static str>> = Mutex::new(BTreeSet::new());
+
+/// Each list of texts read as a `&'static [&'static str]`, kept for the rest of the run.
+static LISTS: Mutex<BTreeSet<&'static [&'static str]>> = Mutex::new(BTreeSet::new());
 
 /// The text, kept for the rest of the run, which `'static` promises. A text read again borrows
 /// what was kept the first time, so what is kept grows with the texts read, not the reads.
@@ -27,7 +31,17 @@ impl Decode for &'static str {
     }
 }
 
-/// What was kept stays kept: it is borrowed for the rest of the run.
-impl Forget for &'static str {
-    fn forget(self) {}
+/// The texts, each kept as a `&'static str` is, in a list kept for the rest of the run.
+impl Decode for &'static [&'static str] {
+    fn decode(input: &mut Input<'_>) -> Result<Self, Malformed> {
+        let read: Box<[&'static str]> = Decode::decode(input)?;
+        // A set changed only by whole insertions is whole even where a holder panicked.
+        let mut lists = LISTS.lock().unwrap_or_else(PoisonError::into_inner);
+        if let Some(kept) = lists.get(&*read) {
+            return Ok(kept);
+        }
+        let kept: &'static [&'static str] = Box::leak(read);
+        lists.insert(kept);
+        Ok(kept)
+    }
 }

@@ -154,20 +154,18 @@ public struct IntoStringError {
         }
     }
 
-    /// Its source is the `Utf8Error` it holds.
-    public enum Error: ErrorWitness {
+    /// Its source is the `Utf8Error` it holds, laid out as `Laid` says.
+    public enum Error<Laid: TypeLayoutKind>: ErrorWitness {
         public typealias Value = IntoStringError
         public typealias Bound0 = Debug
         public typealias Bound1 = Display
 
         public static func source(_ value: IntoStringError) -> DynError? {
             let error = value.error
-            return DynError(
+            return DynError.sourceless(
                 { (formatter: Formatter) -> FmtResult in Utf8Error.Display.fmt(error, formatter) },
                 { (formatter: Formatter) -> FmtResult in Utf8Error.Debug.fmt(error, formatter) },
-                { () -> DynError? in nil },
-                { () -> Void in },
-                RustLayout.utf8Error
+                Laid.rust, .held(DynError.Held(Laid.id(), shared: error))
             )
         }
     }

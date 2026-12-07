@@ -92,7 +92,11 @@ keeps (`format/iterator_debug.rs`).
 A function that consumes an `impl IntoIterator` (an `extend`, a formatter's `entries`) takes it
 through `consume` (`iter/consume.ts`), which drops an iterator once it ends. `FromIterator` reuses
 the vector and string collectors for boxed slices, boxed text and cows of slices; tuple collection
-defaults each field and extends it through its own record (`iter/consumers.ts`). Collection
+defaults each field and extends it through its own record (`iter/consumers.ts`). An option or a
+result of what no standard collector makes, the crate's own collection, another option or result
+or a tuple, is Rust's `try_process`: `shuntedSome` or `shuntedOk` (`iter/shunt.ts`) hands a shunt
+of the payloads to the impl of what it holds, which drops what it made where an item stopped it
+(`calls/shunted.rs`). Collection
 `IntoIterator` calls distinguish ownership from shared and mutable borrows, so a mutable map uses
 `iterMut` and an owned map still gives up its entries. A synthesized record carries item drop glue
 both on its nested iterator witness and on its outer associated `Item`, so generic consumers drop

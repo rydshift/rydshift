@@ -1,7 +1,15 @@
 //! A dependency that owns a type whose raw pointer makes every value stay in an island. A
 //! generic method of a trait's impl for such a type, which no export can take, and what holds
 //! such a value in a public field, and an impl of a trait for text that gives such a value
-//! borrowing the text, are reached from the island of the crate that names them.
+//! borrowing the text, are reached from the island of the crate that names them. So is a list
+//! only this crate can build, generic over what it holds, as syn's `Punctuated` is, lent with
+//! such values in it. Types whose size only a pointer to them knows, ending in bytes as winnow's
+//! `BStr` does or in a trait object, are shown, lent, changed through a trait's impl for a
+//! reference to them, and given and dropped in their boxes. A failure that boxes what stays in
+//! the island, generic over how it is shown by a marker alone, as clap's `Error` is, is shown
+//! through generic code that calls the style's own function with a reference to it.
+
+use std::marker::PhantomData;
 
 pub struct IslandValue {
     pointer: *const u8,
@@ -131,4 +139,162 @@ impl Lettered for str {
 /// Generic code that reaches the impl for text through the trait.
 pub fn first_letter<Text: Lettered + ?Sized>(text: &Text) -> Option<char> {
     text.letters().next()
+}
+
+/// Values and what follows each, the last perhaps followed by nothing, as syn's `Punctuated`
+/// holds them: only this crate can build one, and it is generic over both.
+pub struct Listed<Value, Separator> {
+    inner: Vec<(Value, Separator)>,
+    last: Option<Box<Value>>,
+}
+
+impl<Value, Separator> Listed<Value, Separator> {
+    pub fn new() -> Self {
+        Listed {
+            inner: Vec::new(),
+            last: None,
+        }
+    }
+
+    /// Ends the list with `value`, after what ended it before and `separator`.
+    pub fn push(&mut self, value: Value, separator: Separator) {
+        if let Some(last) = self.last.take() {
+            self.inner.push((*last, separator));
+        }
+        self.last = Some(Box::new(value));
+    }
+
+    /// Each value, in order.
+    pub fn values(&self) -> impl Iterator<Item = &Value> {
+        self.inner
+            .iter()
+            .map(|(value, _)| value)
+            .chain(self.last.as_deref())
+    }
+
+    /// Each separator, in order.
+    pub fn separators(&self) -> impl Iterator<Item = &Separator> {
+        self.inner.iter().map(|(_, separator)| separator)
+    }
+}
+
+impl<Value, Separator> Default for Listed<Value, Separator> {
+    fn default() -> Self {
+        Self::new()
+    }
+}
+
+/// Bytes that end the value, as winnow's `BStr` is: only a pointer to one knows its length.
+#[repr(transparent)]
+pub struct Spelled([u8]);
+
+impl Spelled {
+    pub fn new(bytes: &[u8]) -> &Spelled {
+        // SAFETY: `Spelled` is `repr(transparent)` over the slice, so a pointer to one is a
+        // pointer to the other with the same length.
+        unsafe { &*(std::ptr::from_ref(bytes) as *const Spelled) }
+    }
+
+    pub fn boxed(text: &str) -> Box<Spelled> {
+        let bytes: Box<[u8]> = text.as_bytes().into();
+        // SAFETY: as in `new`, for the box of the slice.
+        unsafe { Box::from_raw(Box::into_raw(bytes) as *mut Spelled) }
+    }
+
+    pub fn text(&self) -> String {
+        String::from_utf8_lossy(&self.0).into_owned()
+    }
+
+    pub fn shout(&mut self) {
+        self.0.make_ascii_uppercase();
+    }
+
+    /// The bytes from `from` on, a value of its own at the same address.
+    pub fn tail(&self, from: usize) -> &Spelled {
+        Spelled::new(self.0.get(from..).unwrap_or_default())
+    }
+}
+
+impl Drop for Spelled {
+    fn drop(&mut self) {
+        println!("dropping {} spelled bytes", self.0.len());
+    }
+}
+
+/// What is measured through a reference to it, as winnow's `Stream` is for `&BStr`.
+pub trait Measured {
+    fn measure(&self) -> usize;
+}
+
+impl Measured for &Spelled {
+    fn measure(&self) -> usize {
+        self.0.len()
+    }
+}
+
+/// A trait object that ends the value: only a pointer to one knows its vtable.
+pub struct Described(dyn std::fmt::Display);
+
+impl Described {
+    pub fn boxed(number: u32) -> Box<Described> {
+        let shown: Box<dyn std::fmt::Display> = Box::new(number);
+        // SAFETY: a `Described` is its trait object, so a pointer to one is a pointer to the
+        // other with the same vtable.
+        unsafe { Box::from_raw(Box::into_raw(shown) as *mut Described) }
+    }
+
+    pub fn text(&self) -> String {
+        format!("described {}", &self.0)
+    }
+}
+
+/// What a failure holds, kept in the island by its raw pointer, with the error that caused it as
+/// a trait object, which may borrow.
+struct FailureInner {
+    pointer: *const u8,
+    message: String,
+    source: Option<Box<dyn std::error::Error + Send + Sync>>,
+}
+
+/// A failure, the program holding what stays in the island in a box, and generic over how it is
+/// shown by a marker alone.
+pub struct Failure<S: Style = Plain> {
+    inner: Box<FailureInner>,
+    style: PhantomData<S>,
+}
+
+/// How a failure is shown, by a function lent a reference to one of its own style.
+pub trait Style: Sized {
+    fn show(failure: &Failure<Self>) -> String;
+}
+
+/// Shows a failure's message as it is.
+pub struct Plain;
+
+impl Style for Plain {
+    fn show(failure: &Failure<Self>) -> String {
+        debug_assert!(failure.inner.pointer.is_null());
+        match &failure.inner.source {
+            Some(source) => format!("failed: {}: {source}", failure.inner.message),
+            None => format!("failed: {}", failure.inner.message),
+        }
+    }
+}
+
+impl<S: Style> Failure<S> {
+    pub fn new(message: &str) -> Self {
+        Failure {
+            inner: Box::new(FailureInner {
+                pointer: std::ptr::null(),
+                message: message.to_owned(),
+                source: message.parse::<u8>().err().map(|error| error.into()),
+            }),
+            style: PhantomData,
+        }
+    }
+
+    /// The failure shown in its style.
+    pub fn shown(&self) -> String {
+        S::show(self)
+    }
 }

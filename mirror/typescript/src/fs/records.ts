@@ -11,6 +11,7 @@ import { DebugStr, DisplayStr } from "../str/records.ts";
 import { OpenOptions, type TryLockError } from "./file.ts";
 import type { DirBuilder } from "./functions.ts";
 import { writeMode } from "./metadata.ts";
+import { errorRecord } from "../lang/dyn.ts";
 
 const DebugMode: Debug<number> = { fmt: writeMode };
 
@@ -65,4 +66,4 @@ export const DisplayTryLockError: Display<TryLockError> = {
 		),
 };
 
-export const ErrorTryLockError = { source: (_error: TryLockError): null => null };
+export const ErrorTryLockError = errorRecord((_error: TryLockError): null => null);

@@ -131,13 +131,15 @@ pub enum TargetFamily {
 
 /// How hashbrown reads a group of a hash table's control bytes on the target the crate is
 /// compiled for. A map whose hasher a program sees iterates in an order that follows it.
-#[derive(serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, Debug)]
+#[derive(serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, Debug, Default)]
 pub enum TableGroup {
     /// SSE2 on x86, and LSX on LoongArch: sixteen bytes, matched exactly.
     Wide,
     /// NEON on little-endian AArch64: eight bytes, matched exactly.
     Neon,
-    /// The generic implementation over a 64-bit word, which matches a tag by word arithmetic.
+    /// The generic implementation over a 64-bit word, which matches a tag by word arithmetic:
+    /// hashbrown's own where nothing else is chosen.
+    #[default]
     Generic,
     /// The generic implementation over a 32-bit word.
     GenericNarrow,
@@ -165,8 +167,8 @@ pub struct Crate {
     /// Where the island its generated code calls into is.
     pub island: island::home::IslandHome,
     /// The structs and enums of the crate an `io::Error` that crosses to its own island holds as
-    /// its payload that cross as their values, by rustc's identity of each type.
-    pub island_payloads: Vec<(symbol::SymbolId, call::TypeIdentity)>,
+    /// its payload that cross as their values.
+    pub island_payloads: Vec<island::payloads::IslandPayload>,
     pub kind: CrateKind,
     /// What its items are translated with, of what a scope narrower than the build decides.
     pub decisions: Decisions,

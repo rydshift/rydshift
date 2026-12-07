@@ -1,17 +1,17 @@
 //! The Rust an island is compiled with that the crate does not have: an export for each
 //! island function, the codec of each struct and enum that crosses, and what those stand on.
 
-use std::collections::BTreeMap;
 use std::path::Path;
 
 use rydshift_island::source;
 
 use super::classification::crossing::{Access, Borrowed, Crossing, Given, Lend};
-use super::classification::homes::Place;
 use super::classification::homes::{Home, Safety};
-use super::classification::records::{Record, RecordCodec, RecordCrossing};
-use super::manifest::{Injection, SourceFile};
+use super::classification::proxies::Proxies;
+use super::manifest::SourceFile;
+use crate::adt::Pointer;
 use crate::island::home::{DirectParam, Scalar};
+use giving::give;
 
 /// The module the support source is written into, at the root of the crate.
 const SUPPORT_MODULE: &str = "__rydshift_support";
@@ -29,7 +29,11 @@ const CODECS_MODULE: &str = "__rydshift_codecs";
 /// What the exports stand on, as a module of the crate.
 /// The features of the standard library every crate an island is compiled from turns on, for
 /// what is written into it.
-pub const ISLAND_FEATURES: [&str; 7] = source::FEATURES;
+pub const ISLAND_FEATURES: [&str; 8] = source::FEATURES;
+
+/// The features the proxies of a generic export take: a proxy of a function trait implements it
+/// as any trait is implemented.
+pub const PROXY_FEATURES: [&str; 2] = ["fn_traits", "unboxed_closures"];
 
 pub fn support_module() -> String {
     format!(
@@ -66,6 +70,8 @@ pub struct Exported<'island> {
     pub function: String,
     pub crossing: &'island Crossing,
     pub home: &'island Home,
+    /// The host proxy of each of the function's slots, where it is generic.
+    pub proxies: &'island Proxies,
 }
 
 /// A type whose values stay in the island, and the export that drops one the host lets go.
@@ -79,6 +85,9 @@ pub struct Released<'island> {
     pub lifetimes: usize,
     /// The export that copies a value of the type, which is `Copy`.
     pub copied: Option<Copied<'island>>,
+    /// How a pointer reaches a value of the type: the host hands back the metadata of a wide
+    /// one beside the address.
+    pub pointer: Pointer,
 }
 
 /// The export that copies a value of a type that is `Copy` into a box of its own.
@@ -107,13 +116,13 @@ fn direct_param(index: usize, param: DirectParam) -> (String, Option<String>) {
         (
             format!("{start}: {pointer}, {length}: usize"),
             Some(format!(
-                "let {argument}: {borrow} = if {length} == 0 {{ ::core::default::Default::default() }} else {{ {made} }}; "
+                "let {argument}: {borrow} = if {length} == 0 {{ crate::__rydshift_extern_core::default::Default::default() }} else {{ {made} }}; "
             )),
         )
     };
     let elements = |function: &str, kept: &str| {
         format!(
-            "/* SAFETY: the host hands where {length} elements it holds start, each a value of its type laid out as Rust lays it out, and {kept} until the call returns. */ unsafe {{ ::core::slice::{function}({start}, {length}) }}"
+            "/* SAFETY: the host hands where {length} elements it holds start, each a value of its type laid out as Rust lays it out, and {kept} until the call returns. */ unsafe {{ crate::__rydshift_extern_core::slice::{function}({start}, {length}) }}"
         )
     };
     match param {
@@ -138,7 +147,7 @@ fn direct_param(index: usize, param: DirectParam) -> (String, Option<String>) {
             "*const u8",
             "&str",
             format!(
-                "/* SAFETY: the host hands where the {length} bytes of its text start, which are UTF-8 as its text is by construction, and changes none of them until the call returns. */ unsafe {{ ::core::str::from_utf8_unchecked(::core::slice::from_raw_parts({start}, {length})) }}"
+                "/* SAFETY: the host hands where the {length} bytes of its text start, which are UTF-8 as its text is by construction, and changes none of them until the call returns. */ unsafe {{ crate::__rydshift_extern_core::str::from_utf8_unchecked(crate::__rydshift_extern_core::slice::from_raw_parts({start}, {length})) }}"
             ),
         ),
     }
@@ -163,95 +172,15 @@ fn direct_export(
         .collect();
     let output = output.map_or_else(String::new, |scalar| format!(" -> {}", scalar.rust_name()));
     let call = call(exported.home, &arguments);
-    let body = if made.is_empty() {
-        call
-    } else {
-        format!("{{ {made}{call} }}")
-    };
+    // A value the function takes back may borrow what its call keeps, as long as it lives.
+    let body =
+        format!("{{ let _kept = crate::{WIRE_MODULE}::kept::Frame::enter(); {made}{call} }}");
     format!(
         "#[unsafe(export_name = \"{export}\")] pub extern \"C\" fn {function}({declared}){output} {{ crate::{SUPPORT_MODULE}::guarded(|| {body}) }}",
         export = exported.export,
         function = exported.function,
         declared = declared.join(", "),
     )
-}
-
-/// The statements that write `value`, which is what a function gave back or a part of it,
-/// to `output` as `given` says. `depth` keeps the names of the parts of one apart.
-fn give(given: &Given, value: &str, output: &str, depth: usize) -> String {
-    let wire = format!("crate::{WIRE_MODULE}");
-    let encode = |what: &str| format!("{wire}::Encode::encode(&{what}, {output})?; ");
-    // What the function gave back is moved into what is written: an error's payload stays in
-    // the island.
-    let given_value = |what: &str| format!("{wire}::Give::give({what}, {output})?; ");
-    // A value of either side of an option or a result, after the byte that says which.
-    let side = |path: &str, tag: u8, inner: Option<&Given>| {
-        let part = format!("given{depth}");
-        match inner {
-            Some(inner) => format!(
-                "{path}({part}) => {{ {}{}}} ",
-                encode(&format!("{tag}_u8")),
-                // As deep as the type nests, far short of the most a `usize` counts.
-                give(inner, &part, output, depth.saturating_add(1))
-            ),
-            None => format!("{path} => {{ {}}} ", encode(&format!("{tag}_u8"))),
-        }
-    };
-    match given {
-        Given::Encoded => given_value(value),
-        Given::ShownError => encode(&format!("{wire}::error::show({value})")),
-        Given::Handle => encode(&format!("{wire}::handle::give({value})")),
-        Given::Shown => encode(&format!("{wire}::handle::show({value})")),
-        Given::ShownElements => encode(&format!("{wire}::handle::show_elements({value})")),
-        Given::Option(inner) => format!(
-            "match {value} {{ {}{}}} ",
-            side("::core::option::Option::None", 0, None),
-            side("::core::option::Option::Some", 1, Some(inner))
-        ),
-        Given::Result(success, failure) => format!(
-            "match {value} {{ {}{}}} ",
-            side("::core::result::Result::Ok", 0, Some(success)),
-            side("::core::result::Result::Err", 1, Some(failure))
-        ),
-        Given::Tuple(fields) => {
-            let names = (0..fields.len())
-                .map(|index| format!("given{depth}_{index}"))
-                .collect::<Vec<_>>();
-            let written = fields
-                .iter()
-                .zip(&names)
-                .map(|(field, name)| give(field, name, output, depth.saturating_add(1)))
-                .collect::<String>();
-            format!("{{ let ({},) = {value}; {written}}} ", names.join(", "))
-        }
-        Given::Vec(inner) => format!(
-            "{wire}::give_vec({value}, {output}, |given{depth}, written{depth}| {{ {}::core::result::Result::Ok(()) }})?; ",
-            give(
-                inner,
-                &format!("given{depth}"),
-                &format!("written{depth}"),
-                depth.saturating_add(1)
-            )
-        ),
-        Given::Box(inner) => format!(
-            "{{ let given{depth} = *{value}; {}}} ",
-            give(
-                inner,
-                &format!("given{depth}"),
-                output,
-                depth.saturating_add(1)
-            )
-        ),
-        Given::Array(inner) => format!(
-            "for given{depth} in {value} {{ {}}} ",
-            give(
-                inner,
-                &format!("given{depth}"),
-                output,
-                depth.saturating_add(1)
-            )
-        ),
-    }
 }
 
 /// The export of a function whose values cross as bytes: it reads each argument into a
@@ -262,25 +191,37 @@ fn bytes_export(exported: &Exported<'_>, params: &[Lend], output: &Given) -> Str
     let mut held = String::new();
     let mut arguments = Vec::new();
     let mut changed = String::new();
+    let mut forgotten = String::new();
     for (index, lend) in params.iter().enumerate() {
         // The type of what is read is the function's to say: the export names none, but
         // that of a handle, which is an address whatever the value is.
         let (mutable, ty) = match lend {
             Lend::Changed => ("mut ", String::new()),
-            Lend::Handle(_) => ("", format!(": {wire}::handle::Address")),
+            Lend::Handle(Access::Moved) => ("", format!(": {wire}::handle::Address")),
+            Lend::Handle(Access::Copied | Access::Shared | Access::Mutable)
+            | Lend::HandleReferenced(_) => ("", format!(": {wire}::handle::Placed<_>")),
             Lend::Elements(_) => ("", format!(": {wire}::handle::Elements")),
             Lend::Formatter => ("", format!(": {wire}::format::Spec")),
-            Lend::Owned | Lend::Lent => ("", String::new()),
+            Lend::Proxy { .. } => ("", ": u64".to_owned()),
+            Lend::Owned | Lend::Lent | Lend::Referenced | Lend::LentElements | Lend::Kept => {
+                ("", String::new())
+            }
         };
         // What is lent for the call alone is read as such: an error the island keeps stays
         // where the host holds it.
         let read = format!("{wire}::Decode::decode(&mut input)");
-        let read = if *lend == Lend::Lent {
+        let read = if matches!(lend, Lend::Lent | Lend::Referenced | Lend::LentElements) {
             format!("{wire}::io::lending(|| {read})")
         } else {
             read
         };
         held.push_str(&format!("let {mutable}held{index}{ty} = {read}?; "));
+        // What a value the island keeps may borrow is kept by each value the call gives.
+        if *lend == Lend::Kept {
+            held.push_str(&format!(
+                "let lent{index} = {wire}::lend::Lent::lend(unsafe {{ {wire}::kept::keep_shared(held{index}) }})?; "
+            ));
+        }
         // What is lent is lent before the call, which it may not be: a field held as another
         // type than its own is a fault of the codec.
         if *lend == Lend::Lent {
@@ -288,26 +229,60 @@ fn bytes_export(exported: &Exported<'_>, params: &[Lend], output: &Given) -> Str
                 "let lent{index} = {wire}::lend::Lent::lend(&held{index})?; "
             ));
         }
+        // What a reference refers to, or each element of a slice that borrows, may hold what is
+        // owned, moved out of what was read: it is let go of after the call without the
+        // program's destructors, as what was read is.
+        let lending = match lend {
+            Lend::Referenced => Some(format!("{wire}::lend::Lent::lend")),
+            Lend::LentElements => Some(format!("{wire}::elements::LentElements::lend")),
+            Lend::Owned
+            | Lend::Lent
+            | Lend::Kept
+            | Lend::Changed
+            | Lend::Handle(_)
+            | Lend::HandleReferenced(_)
+            | Lend::Elements(_)
+            | Lend::Formatter
+            | Lend::Proxy { .. } => None,
+        };
+        if let Some(lending) = lending {
+            held.push_str(&format!(
+                "let lent{index} = crate::__rydshift_extern_core::mem::ManuallyDrop::new({lending}(&held{index})?); "
+            ));
+            forgotten.push_str(&format!(
+                "{wire}::Forget::forget(crate::__rydshift_extern_core::mem::ManuallyDrop::into_inner(lent{index})); "
+            ));
+        }
         // What a formatter is lent writes into text the export holds, and gives back.
         if *lend == Lend::Formatter {
             held.push_str(&format!(
-                "let mut written{index} = ::std::string::String::new(); let mut formatter{index} = held{index}.formatter(&mut written{index}); "
+                "let mut written{index} = crate::__rydshift_extern_std::string::String::new(); let mut formatter{index} = held{index}.formatter(&mut written{index}); "
             ));
         }
         let handed =
             |function: &str| format!("unsafe {{ {wire}::handle::{function}(held{index}) }}");
         arguments.push(match lend {
             Lend::Owned => format!("held{index}"),
-            Lend::Lent => format!("lent{index}"),
+            Lend::Lent | Lend::Kept => format!("lent{index}"),
+            Lend::Referenced => format!("&*lent{index}"),
+            Lend::LentElements => format!("&**lent{index}"),
             Lend::Changed => format!("{wire}::lend::LentMut::lend(&mut held{index})"),
             Lend::Handle(Access::Moved) => handed("take"),
             // A copy is read out of the box, which the host keeps.
-            Lend::Handle(Access::Copied) => format!("*{}", handed("borrow")),
-            Lend::Handle(Access::Shared) => handed("borrow"),
-            Lend::Handle(Access::Mutable) => handed("borrow_mut"),
+            Lend::Handle(Access::Copied) => format!("*{}", handed("borrow_placed")),
+            Lend::Handle(Access::Shared) => handed("borrow_placed"),
+            Lend::Handle(Access::Mutable) => handed("borrow_placed_mut"),
+            Lend::HandleReferenced(through) => format!(
+                "{}{}",
+                (0..*through).map(|_| '&').collect::<String>(),
+                handed("borrow_placed")
+            ),
             Lend::Elements(Borrowed::Shared) => handed("borrow_elements"),
             Lend::Elements(Borrowed::Mutable) => handed("borrow_elements_mut"),
             Lend::Formatter => format!("&mut formatter{index}"),
+            Lend::Proxy { slot, access } => {
+                proxies::proxy_argument(exported.proxies, *slot, *access, &format!("held{index}"))
+            }
         });
         match lend {
             Lend::Changed => {
@@ -319,7 +294,15 @@ fn bytes_export(exported: &Exported<'_>, params: &[Lend], output: &Given) -> Str
                     "{wire}::Encode::encode(written{index}.as_str(), output)?; "
                 ));
             }
-            Lend::Owned | Lend::Lent | Lend::Handle(_) | Lend::Elements(_) => {}
+            Lend::Owned
+            | Lend::Lent
+            | Lend::Referenced
+            | Lend::LentElements
+            | Lend::Kept
+            | Lend::Handle(_)
+            | Lend::HandleReferenced(_)
+            | Lend::Elements(_)
+            | Lend::Proxy { .. } => {}
         }
     }
     let call = call(exported.home, &arguments);
@@ -333,14 +316,29 @@ fn bytes_export(exported: &Exported<'_>, params: &[Lend], output: &Given) -> Str
         // returned: a panic leaves it changed too. The answer may borrow from what was
         // lent, so it is written out inside the call, before that is read again.
         format!(
-            "let outcome = ::std::panic::catch_unwind(::std::panic::AssertUnwindSafe(|| -> ::core::result::Result<::std::vec::Vec<u8>, {wire}::TooLong> {{ let answer = {call}; let mut written = ::std::vec::Vec::new(); {}::core::result::Result::Ok(written) }})); {changed}match outcome {{ ::core::result::Result::Ok(written) => output.extend(written?), ::core::result::Result::Err(panic) => ::std::panic::resume_unwind(panic) }} ",
+            "let outcome = crate::__rydshift_extern_std::panic::catch_unwind(crate::__rydshift_extern_std::panic::AssertUnwindSafe(|| -> crate::__rydshift_extern_core::result::Result<crate::__rydshift_extern_std::vec::Vec<u8>, {wire}::TooLong> {{ let answer = {call}; let mut written = crate::__rydshift_extern_std::vec::Vec::new(); {}crate::__rydshift_extern_core::result::Result::Ok(written) }})); {changed}match outcome {{ crate::__rydshift_extern_core::result::Result::Ok(written) => output.extend(written?), crate::__rydshift_extern_core::result::Result::Err(panic) => crate::__rydshift_extern_std::panic::resume_unwind(panic) }} ",
             give(output, "answer", "&mut written", 0)
         )
     };
+    // The proxies are a module of their own, which the code of another export names, and so
+    // does the module of island values the exports may be written in.
+    let (items, used) = if exported.proxies.is_empty() {
+        (String::new(), String::new())
+    } else {
+        let module = proxies::proxies_module(&exported.function);
+        (
+            format!(
+                "pub(crate) mod {module} {{ use super::*; {} }} ",
+                proxies::proxy_items(exported.proxies)
+            ),
+            format!("use self::{module}::*; "),
+        )
+    };
     format!(
-        "#[unsafe(export_name = \"{export}\")] pub extern \"C\" fn {function}() {{ crate::{SUPPORT_MODULE}::answered(|input, output| {{ let mut input = {wire}::Input::new(input); {held}input.finish()?; {run}::core::result::Result::<(), {wire}::Fault>::Ok(()) }}) }}",
+        "{items}#[unsafe(export_name = \"{export}\")] pub extern \"C\" fn {function}() {{ {used}crate::{SUPPORT_MODULE}::answered(|input, output| {{ let _kept = {wire}::kept::Frame::enter(); let mut input = {wire}::Input::new(input); {types}{held}input.finish()?; {run}{forgotten}crate::__rydshift_extern_core::result::Result::<(), {wire}::Fault>::Ok(()) }}) }}",
         export = exported.export,
         function = exported.function,
+        types = proxies::types_read(exported.proxies),
     )
 }
 
@@ -354,8 +352,18 @@ fn release_export(released: &Released<'_>) -> String {
     } else {
         format!("<{}>", vec!["'_"; released.lifetimes].join(", "))
     };
+    let (params, placed) = match released.pointer {
+        Pointer::Thin => (
+            "address: usize",
+            format!("{wire}::handle::Placed::at({wire}::handle::Address(address))"),
+        ),
+        Pointer::Wide => (
+            "address: usize, extent: usize",
+            format!("{wire}::handle::Placed::of_words(address, extent)"),
+        ),
+    };
     let release = format!(
-        "#[unsafe(export_name = \"{export}\")] pub extern \"C\" fn {function}(address: usize) {{ crate::{SUPPORT_MODULE}::guarded(|| unsafe {{ {wire}::handle::release::<super::{name}{lifetimes}>({wire}::handle::Address(address)) }}) }}",
+        "#[unsafe(export_name = \"{export}\")] pub extern \"C\" fn {function}({params}) {{ crate::{SUPPORT_MODULE}::guarded(|| unsafe {{ {wire}::handle::release_placed::<super::{name}{lifetimes}>({placed}) }}) }}",
         export = released.export,
         function = released.function,
         name = released.name,
@@ -364,8 +372,9 @@ fn release_export(released: &Released<'_>) -> String {
         return release;
     };
     // A copy is the value's bytes in a box of their own; making one runs nothing that panics.
+    // It keeps what the value it copies keeps.
     format!(
-        "{release} #[unsafe(export_name = \"{export}\")] pub extern \"C\" fn {function}(address: usize) -> usize {{ crate::{SUPPORT_MODULE}::guarded(|| unsafe {{ {wire}::handle::give(*{wire}::handle::borrow::<super::{name}{lifetimes}>({wire}::handle::Address(address))) }}.0) }}",
+        "{release} #[unsafe(export_name = \"{export}\")] pub extern \"C\" fn {function}(address: usize) -> usize {{ crate::{SUPPORT_MODULE}::guarded(|| {{ let _kept = {wire}::kept::Frame::enter(); unsafe {{ {wire}::handle::give(*{wire}::handle::borrow::<super::{name}{lifetimes}>({wire}::handle::Address(address))) }}.0 }}) }}",
         export = copied.export,
         function = copied.function,
         name = released.name,
@@ -395,91 +404,21 @@ pub fn exports_module(functions: &[Exported<'_>], released: &[Released<'_>]) -> 
     source
 }
 
-/// The codecs of the structs and enums written into one module, in one line as the exports
-/// are: each half its type crosses by.
-pub fn codecs_module(records: &[&Record]) -> String {
-    let mut source = format!("mod {CODECS_MODULE} {{ ");
-    for record in records {
-        let gives = record.crossing().ways().gives();
-        let lends = record.crossing().ways().lends();
-        match &record.codec {
-            RecordCodec::Fields {
-                shape,
-                crossing: RecordCrossing::Bytes { .. },
-            } => {
-                if gives {
-                    source.push_str(&record_encoding(record, shape));
-                    source.push(' ');
-                    source.push_str(&record_giving(record, shape));
-                    source.push(' ');
-                }
-                if lends {
-                    source.push_str(&record_decoding(record, shape));
-                    source.push(' ');
-                    source.push_str(&record_forgetting(record, shape));
-                }
-            }
-            RecordCodec::Fields {
-                shape,
-                crossing: RecordCrossing::Borrowing { lifetimes, .. },
-            } => {
-                if gives {
-                    source.push_str(&record_encoding(record, shape));
-                    source.push(' ');
-                    source.push_str(&record_giving(record, shape));
-                    source.push(' ');
-                }
-                if lends {
-                    source.push_str(&lent_codec(record, shape, *lifetimes));
-                }
-            }
-            RecordCodec::Bridged { .. } => {
-                if gives {
-                    source.push_str(&bridged_encoding(record));
-                    source.push(' ');
-                    source.push_str(&bridged_giving(record));
-                    source.push(' ');
-                }
-                if lends {
-                    source.push_str(&bridged_decoding(record));
-                    source.push(' ');
-                    source.push_str(&bridged_forgetting(record));
-                }
-            }
-        }
-        source.push(' ');
-    }
-    source.push('}');
-    source
-}
-
-/// What `records` write into the crate they are written into: the codecs of each module's.
-pub fn record_injections<'record>(
-    records: impl IntoIterator<Item = &'record Record>,
-) -> Vec<Injection> {
-    let mut modules: BTreeMap<&Place, Vec<&Record>> = BTreeMap::new();
-    for record in records {
-        modules.entry(&record.place).or_default().push(record);
-    }
-    modules
-        .into_iter()
-        .map(|(place, records)| Injection {
-            file: place.file.clone(),
-            position: place.position,
-            source: codecs_module(&records),
-        })
-        .collect()
-}
-
+mod bridged;
+mod codecs;
 mod entries;
+mod giving;
+mod lent;
 mod payloads;
+mod proxies;
 mod records;
+pub mod rooted;
+pub mod values;
+
+pub use proxies::{proxies_path, slot_types};
 #[cfg(test)]
 mod tests;
 
+pub use codecs::{codecs_module, record_injections};
 pub use entries::{entries_module, entry_exports};
 pub use payloads::{payload_module, payloads_module};
-use records::{
-    bridged_decoding, bridged_encoding, bridged_forgetting, bridged_giving, lent_codec,
-    record_decoding, record_encoding, record_forgetting, record_giving,
-};

@@ -6,7 +6,9 @@
 //! type (`wire.rs`). What crosses into the island is the island's: the binding drops none of its
 //! parameters.
 
+mod bytes;
 mod lent;
+mod proxied;
 mod slices;
 
 use std::collections::BTreeSet;
@@ -18,15 +20,15 @@ use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::{IntType, Type};
 
 use super::header::{c_function, island_key};
-use super::wire::{decoded, encoded};
 use crate::SwiftCodegen;
+use crate::body::Lowering;
 use crate::items::Member;
 use crate::items::inout::member_place;
 use crate::items::names::method_name;
 use crate::paths::island_module;
-use crate::runtime::Runtime;
 use crate::runtime::island::{ENTRY_LABELS, IslandMember};
 use crate::runtime::thrown::panics;
+use crate::runtime::{IslandType, Runtime};
 use crate::swift::{
     Argument, Declaration, Expression, Function as SwiftFunction, Literal, Param, Statement,
     Type as SwiftType,
@@ -34,12 +36,24 @@ use crate::swift::{
 use crate::types::{float, integer};
 use slices::{MUTABLE_POINTER, SHARED_POINTER};
 
+/// What gives a binding the names it declares, each declared once: its own, or the lowering of
+/// the body it shares a scope with.
+pub(super) trait FreshNames {
+    /// A name for `wanted` the binding does not declare yet.
+    fn fresh(&mut self, wanted: &str) -> String;
+}
+
+impl FreshNames for Lowering<'_, '_> {
+    fn fresh(&mut self, wanted: &str) -> String {
+        Lowering::fresh(self, wanted)
+    }
+}
+
 /// The names a binding declares, each declared once.
 #[derive(Default)]
 struct Names(BTreeSet<String>);
 
-impl Names {
-    /// A name for `wanted` the binding does not declare yet.
+impl FreshNames for Names {
     fn fresh(&mut self, wanted: &str) -> String {
         let mut name = wanted.to_owned();
         let mut suffix = 0_u32;
@@ -91,12 +105,17 @@ fn export_call(export: &str) -> Expression {
     )
 }
 
+/// The static of the crate's root namespace that holds the support entries of its island.
+pub(super) const ISLAND_ENTRIES: &str = "_islandEntries";
+
 /// The error of a value selected to cross as itself that cannot.
 const NOT_DIRECT: &str = "rydshift: a value that is not one value of the machine was selected to cross to an island as one";
 
 /// `Island.<member>`.
 fn island_member(member: IslandMember) -> Expression {
-    Runtime::Island.value().member(member.as_str())
+    Runtime::Island(IslandType::Island)
+        .value()
+        .member(member.as_str())
 }
 
 impl SwiftCodegen<'_> {
@@ -114,9 +133,14 @@ impl SwiftCodegen<'_> {
         }
     }
 
+    /// The support entries of the island the crate calls into, which its root namespace holds.
+    pub(crate) fn island_entries(&self) -> Expression {
+        Expression::path(crate::paths::ROOT, &[ISLAND_ENTRIES])
+    }
+
     /// The support entries of the island the crate calls into, under the crate's key:
     /// `IslandEntries(key: .., outcome: .., ..)` of the C functions its header declares.
-    pub(crate) fn island_entries(&self) -> Expression {
+    pub(super) fn island_entries_made(&self) -> Expression {
         let key = island_key(self.context.krate);
         let mut arguments = vec![Argument {
             label: Some("key".to_owned()),
@@ -126,7 +150,9 @@ impl SwiftCodegen<'_> {
             label: Some((*label).to_owned()),
             value: Expression::Name(c_function(&export_name(&key, name))),
         }));
-        Runtime::IslandEntries.value().call_with(arguments)
+        Runtime::Island(IslandType::Entries)
+            .value()
+            .call_with(arguments)
     }
 
     /// The release of the value of a type that stays in the island whose handle is `handle`:
@@ -145,18 +171,14 @@ impl SwiftCodegen<'_> {
     }
 
     /// A copy of the value of a `Copy` type that stays in the island whose handle is `handle`:
-    /// the island's export `export` copies it into a place of its own.
+    /// the island's export `export` copies it into a place of its own, which cannot panic.
     pub(crate) fn island_copy(&self, export: &str, handle: Expression) -> Option<Expression> {
         self.import_island()?;
-        Some(
-            island_member(IslandMember::Copy)
-                .call(vec![
-                    self.island_entries(),
-                    handle,
-                    Expression::Name(c_function(export)),
-                ])
-                .tried(),
-        )
+        Some(island_member(IslandMember::Copy).call(vec![
+            self.island_entries(),
+            handle,
+            Expression::Name(c_function(export)),
+        ]))
     }
 
     /// The function generated for `function`, a member of `member`, which `island` reaches.
@@ -191,7 +213,10 @@ impl SwiftCodegen<'_> {
         let mut arguments = Vec::new();
         for (index, param) in island.params.iter().enumerate() {
             let bound = names.fresh(&param_name(&param.name, index));
-            let passed = member_place(self.context, function, index);
+            // A row of values the island keeps crosses as where its elements are, which no
+            // place of translated code holds.
+            let passed = member_place(self.context, function, index)
+                .filter(|pointee| !self.kept_elements(pointee));
             params.push(Param {
                 escaping: true,
                 label: None,
@@ -214,7 +239,7 @@ impl SwiftCodegen<'_> {
                 self.direct_call(function, island, &arguments, &mut names, place)?
             }
             Convention::Bytes => {
-                self.bytes_call(function, island, &arguments, &mut names, place)?
+                self.bytes_call(function, island, &arguments, &mut names, place, None)?
             }
         };
         Some(Declaration::Function(SwiftFunction {
@@ -351,111 +376,16 @@ impl SwiftCodegen<'_> {
                     then: vec![Statement::Return(Some(Expression::Name(scalar)))],
                 },
                 // A value no `char` is breaks what the island promises: the process ends.
-                Statement::Expression(Runtime::Island.value().member("broken").call(vec![
-                    Expression::Literal(Literal::String(
-                        "the island's answer is a char that is no scalar value".to_owned(),
-                    )),
-                ])),
+                Statement::Expression(
+                    Runtime::Island(IslandType::Island)
+                        .value()
+                        .member("broken")
+                        .call(vec![Expression::Literal(Literal::String(
+                            "the island's answer is a char that is no scalar value".to_owned(),
+                        ))]),
+                ),
             ]);
         }
         Some(vec![Statement::Return(Some(called))])
-    }
-
-    /// A call whose values cross as bytes: each argument is written with the codec of its type,
-    /// and the answer read with the codec of the function's. What a parameter that is a mutable
-    /// reference borrows is written like any other value, and read back into the place it was
-    /// borrowed from however the call ends, before the answer is read.
-    fn bytes_call(
-        &self,
-        function: &Function,
-        island: &Island,
-        arguments: &[(&Type, String, Lending)],
-        names: &mut Names,
-        place: SpanId,
-    ) -> Option<Vec<Statement>> {
-        let writer = names.fresh("writer");
-        let changed = names.fresh("changed");
-        let mut written = Vec::new();
-        let mut written_back = Vec::new();
-        for (ty, name, lending) in arguments {
-            let lent = self.lent(ty, name, *lending, &changed, names, place)?;
-            written.push(encoded(lent.codec, lent.value, &writer));
-            written_back.extend(lent.back);
-        }
-        let begun = Some(island_member(IslandMember::Begin).call(Vec::new()));
-        let mut body = vec![if written.is_empty() {
-            Statement::Let {
-                name: writer.clone(),
-                ty: None,
-                value: begun,
-            }
-        } else {
-            Statement::Var {
-                name: writer.clone(),
-                ty: None,
-                value: begun,
-            }
-        }];
-        body.extend(written);
-        let export = export_call(&island.export);
-        let mut sent = vec![self.island_entries(), Expression::name(&writer), export];
-        let send = if written_back.is_empty() {
-            IslandMember::Send
-        } else {
-            let receive = names.fresh("receive");
-            body.push(Statement::Local(SwiftFunction {
-                name: receive.clone(),
-                is_static: false,
-                generics: Vec::new(),
-                params: vec![Param {
-                    escaping: true,
-                    label: None,
-                    name: changed,
-                    ty: Runtime::IslandReader.ty(Vec::new()),
-                    inout: true,
-                }],
-                throws: Some(panics()),
-                output: SwiftType::unit(),
-                requirements: Vec::new(),
-                body: Some(written_back),
-            }));
-            sent.push(Expression::Name(receive));
-            IslandMember::SendChanging
-        };
-        let answered = island_member(send).call(sent).tried();
-        let reader = names.fresh("reader");
-        let finished = Statement::Expression(
-            Expression::name(&reader)
-                .member(IslandMember::Finish.as_str())
-                .call(Vec::new())
-                .tried(),
-        );
-        if function.output == Type::Unit {
-            body.push(Statement::Let {
-                name: reader,
-                ty: None,
-                value: Some(answered),
-            });
-            body.push(finished);
-            return Some(body);
-        }
-        let value = names.fresh("value");
-        body.push(Statement::Var {
-            name: reader.clone(),
-            ty: None,
-            value: Some(answered),
-        });
-        // Typed, so an answer of `()` inside an optional is not inferred as one Swift warns of.
-        body.push(Statement::Let {
-            name: value.clone(),
-            ty: Some(self.swift_type(&function.output, Some(place))?),
-            value: Some(decoded(
-                self.island_codec(&function.output, place)?,
-                &reader,
-            )),
-        });
-        body.push(finished);
-        body.push(Statement::Return(Some(Expression::Name(value))));
-        Some(body)
     }
 }

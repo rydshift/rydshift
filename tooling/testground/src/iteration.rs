@@ -1,15 +1,18 @@
 //! Covers: fixtures::iterator_opaque_adapter, fixtures::default_iterators,
-//! fixtures::fused_iterator_bound, fixtures::trusted_len_bound, fixtures::loop_option_result,
-//! fixtures::from_iterator_kinds, fixtures::iterator_protocol, fixtures::iterator_try_fold,
-//! fixtures::counted_iterator_objects, fixtures::zip_debug, fixtures::into_iter_refs.
+//! fixtures::fused_iterator_bound, fixtures::fused_iterator_impl_bound,
+//! fixtures::trusted_len_bound, fixtures::loop_option_result, fixtures::from_iterator_kinds,
+//! fixtures::iterator_protocol, fixtures::iterator_try_fold, fixtures::counted_iterator_objects,
+//! fixtures::zip_debug, fixtures::into_iter_refs.
 //! The iterator protocol: an iterator of the crate's looped over, borrowed, adapted and consumed
 //! through its own `next` and its own `try_fold`; one hidden by `impl Iterator`; marker bounds
-//! that carry no record; `Result` and `&mut Option` iterated; standard `FromIterator`s chosen
-//! through a bound; iterator trait objects shared in an `Rc` or a cell; `Zip`'s `Debug`.
+//! that carry no record, a `where` clause that bounds a standard iterator by one, and iterators
+//! whose items only a parameter's bound says; `Result` and `&mut Option` iterated; standard
+//! `FromIterator`s chosen through a bound; iterator trait objects shared in an `Rc` or a cell;
+//! `Zip`'s `Debug`.
 
 use std::borrow::Cow;
 use std::cell::RefCell;
-use std::collections::BinaryHeap;
+use std::collections::{BTreeSet, BinaryHeap, btree_set};
 use std::fmt::Debug;
 use std::iter::{FusedIterator, TrustedLen, Zip};
 use std::marker::{Freeze, Tuple};
@@ -60,6 +63,59 @@ fn hidden() -> impl Iterator<Item = i32> {
 
 fn fused_total<I: Iterator<Item = u8> + FusedIterator>(iterator: I) -> u32 {
     iterator.map(u32::from).sum()
+}
+
+/// A set's iterator, fused where the standard library's is, a bound that also makes that iterator
+/// an `Iterator` by itself.
+struct Members<'a, T> {
+    inner: btree_set::Iter<'a, T>,
+}
+
+impl<'a, T> Iterator for Members<'a, T> {
+    type Item = &'a T;
+
+    fn next(&mut self) -> Option<&'a T> {
+        self.inner.next()
+    }
+}
+
+impl<'a, T: 'a> FusedIterator for Members<'a, T> where btree_set::Iter<'a, T>: FusedIterator {}
+
+/// A standard adapter whose impl of `Iterator` has bounds of its own, as `btree_set::Difference`'s
+/// `T: Ord`, bounded the same way: what it yields is still the impl's.
+struct Missing<'a, T: 'a> {
+    inner: btree_set::Difference<'a, T>,
+}
+
+impl<'a, T: Ord> Iterator for Missing<'a, T> {
+    type Item = &'a T;
+
+    fn next(&mut self) -> Option<&'a T> {
+        self.inner.next()
+    }
+}
+
+impl<'a, T> FusedIterator for Missing<'a, T>
+where
+    T: Ord,
+    btree_set::Difference<'a, T>: FusedIterator,
+{
+}
+
+/// Adapts the iterator an `impl IntoIterator` gives, which only its bound says yields `S`.
+fn names<S: Into<String>>(names: impl IntoIterator<Item = S>) -> Vec<String> {
+    names.into_iter().map(Into::into).collect()
+}
+
+/// Adapts an iterator over elements of a parameter's type.
+fn firsts<T: Ord>(items: &[T]) -> Vec<bool> {
+    let mut seen = BTreeSet::new();
+    items.iter().map(|item| seen.insert(item)).collect()
+}
+
+fn drained<I: FusedIterator<Item = u32>>(mut iterator: I) -> (Vec<u32>, Option<u32>) {
+    let seen: Vec<u32> = iterator.by_ref().collect();
+    (seen, iterator.next())
 }
 
 fn trusted_count<Items: Iterator + TrustedLen>(items: Items) -> usize {
@@ -143,6 +199,26 @@ fn defaults_and_bounds() {
         "fused {} {}",
         fused_total([1_u8, 2, 3].into_iter()),
         fused_total([].into_iter())
+    );
+    let set = BTreeSet::from([3_u32, 1, 2]);
+    println!(
+        "fused members {:?}",
+        drained(Members { inner: set.iter() }.copied())
+    );
+    let others = BTreeSet::from([2_u32]);
+    println!(
+        "fused missing {:?}",
+        drained(
+            Missing {
+                inner: set.difference(&others)
+            }
+            .copied()
+        )
+    );
+    println!(
+        "bound items {:?} {:?}",
+        names(["a", "b"]),
+        firsts(&[2, 1, 2])
     );
     println!(
         "markers {} {} {:?} {} {}",

@@ -37,6 +37,12 @@ impl<'a> TsCodegen<'_, 'a> {
         ty: &Type,
         span: SpanId,
     ) -> JsExpression<'a> {
+        // It is the program's code wherever the runtime is handed it: what crosses into it from
+        // the runtime is converted by a crossing of its own.
+        self.as_program(|| self.closure_made(closure, ty, span))
+    }
+
+    fn closure_made(&self, closure: Closure<'_>, ty: &Type, span: SpanId) -> JsExpression<'a> {
         if let Some(crossing) = self.crossing(&closure, span) {
             return self.crossing_closure(closure, ty, span, crossing);
         }

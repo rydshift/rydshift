@@ -3,16 +3,21 @@ public protocol BuildHasherWitness {
     associatedtype Value
     associatedtype Hashing: HasherWitness
     static func buildHasher(_ state: Value) throws(Panic) -> Hashing.Value
+    /// `BuildHasher::hash_one`, which an impl may write itself and a map then hashes with: in
+    /// the shape the witness of an impl's own takes, generic over the value and its `Hash`.
+    static func hashOne<Hashed, HashedBy: HashWitness>(
+        _ state: Value, _ value: Hashed, _ hashed: HashedBy.Type
+    ) throws(Panic) -> UInt64 where HashedBy.Value == Hashed
 }
 
 extension BuildHasherWitness {
-    /// `BuildHasher::hash_one`: `value` hashed by a hasher `state` makes.
-    public static func hashOne<Hashed: HashWitness>(
-        _ state: Value, _ value: Hashed.Value, _ hashed: Hashed.Type
-    ) throws(Panic) -> UInt64 {
+    /// Rust's `BuildHasher::hash_one`: `value` hashed by a hasher `state` makes.
+    public static func hashOne<Hashed, HashedBy: HashWitness>(
+        _ state: Value, _ value: Hashed, _ hashed: HashedBy.Type
+    ) throws(Panic) -> UInt64 where HashedBy.Value == Hashed {
         var hasher = try buildHasher(state)
         let place = MutRef<Hashing.Value>(get: { hasher }, set: { (written: Hashing.Value) in hasher = written })
-        try Hashed.hash(value, place, Hashing.self)
+        try HashedBy.hash(value, place, Hashing.self)
         return try Hashing.finish(hasher)
     }
 }

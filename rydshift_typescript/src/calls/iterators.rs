@@ -434,11 +434,19 @@ impl<'a> TsCodegen<'_, 'a> {
     }
 
     /// The type arguments of an adapter whose types its arguments do not say: what `flatten`
-    /// and `flat_map` flatten into, and the state of a `scan`, whose initial value may be a
-    /// literal. They are the class's own, from the type of what it makes.
+    /// and `flat_map` flatten into, the state of a `scan`, whose initial value may be a literal,
+    /// and the items a `map` takes where they are generic borrows, which generic code holds as
+    /// either form while a slice's `iter_mut` yields references. They are the class's own, from
+    /// the type of what it makes.
     fn adapter_type_arguments(&self, function: IterFunction, output: &Type) -> Vec<TSType<'a>> {
-        if (function.flattens() || function == IterFunction::Scan)
-            && let Type::Std(StdType::Iterated(kind), arguments) = output
+        let generic_items = |arguments: &[Type]| {
+            function == IterFunction::Map
+                && arguments
+                    .get(1)
+                    .is_some_and(|taken| self.generic_reference(taken))
+        };
+        if let Type::Std(StdType::Iterated(kind), arguments) = output
+            && (function.flattens() || function == IterFunction::Scan || generic_items(arguments))
         {
             let mut types = self.iterated_class(*kind, arguments).1;
             if function == IterFunction::Scan {

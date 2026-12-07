@@ -1279,6 +1279,11 @@ export class RecordIter<I, T> extends Iter<T> {
   override get programIterator(): unknown {
     return this.iterator;
   }
+  /** A standard iterator reached through its record is `TrustedLen` where it is; a program's is
+   * not. */
+  override get trustedLen(): boolean {
+    return this.iterator instanceof Iter && this.iterator.trustedLen;
+  }
   /** What the iterator's own `size_hint` says, or Rust's default. */
   override sizeHint(at?: Location): [number, Option<number>] {
     return this.record.sizeHint?.(this.iterator, at) ?? [0, null];
@@ -1633,6 +1638,12 @@ const MAP_CALLS: Readonly<Record<MapCall, StdSite>> = {
   tryRfold: MAP_TRY_RFOLD_TRY_RFOLD,
 };
 
+/**
+ * A function a map calls, which is only ever handed what its own source yields: a method's
+ * parameters are bivariant, so a map over a narrower source is one over a wider.
+ */
+type Mapping<Args extends unknown[], U> = { call(...args: Args): U }["call"];
+
 export class MapIter<T, U> extends Iter<U> {
   /** `InPlaceIterable`: a `collect` of it may reuse the buffer of the vector it adapts. */
   override get inPlace(): Buffer | undefined {
@@ -1640,10 +1651,10 @@ export class MapIter<T, U> extends Iter<U> {
   }
   constructor(
     readonly source: Iter<T>,
-    readonly mapper: (value: T) => U,
-    readonly trackedMapper?: (value: T, at: Location) => U,
+    readonly mapper: Mapping<[value: T], U>,
+    readonly trackedMapper?: Mapping<[value: T, at: Location], U>,
     /** The program's function a tracked map calls, which a worker's message crosses as itself. */
-    readonly called?: (value: T, caller: Location, traitCaller: Location) => U,
+    readonly called?: Mapping<[value: T, caller: Location, traitCaller: Location], U>,
   ) {
     super();
   }

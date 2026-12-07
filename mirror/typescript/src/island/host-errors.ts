@@ -1,7 +1,7 @@
 // The errors of the program that an island holds: the payload of an `io::Error` it was handed or
-// lent, and the source of one, each by a handle into a table of its instance. The island formats
-// one, asks for its source and lets go of it through the functions of the module `rydshift` it
-// imports, saying as it lets go whether it owned it. Its standard library reads an error of the
+// lent, and the source or cause of one, each by a handle into a table of its instance. The island
+// formats one, asks for its source, its description and its cause, and lets go of it through the
+// functions of the module `rydshift` it imports, saying as it lets go whether it owned it. Its standard library reads an error of the
 // operating system as the host's through three more: the host's number for WASI's, and the kind
 // and text of the host's, as the program reads them. It asks through one more whether the program
 // holds a payload of a type of its crate as its value, which it then gives it as one. Those never
@@ -148,7 +148,13 @@ export function errorImports(
 			errors.text = encoder.encode(sink.text);
 			return BigInt(errors.text.length);
 		}),
-		/** Writes the text of the last error formatted at `into`, where the island made room for it. */
+		/** The deprecated description of the error at `handle`, as `error_format` gives its text. */
+		error_description: (handle: bigint): bigint => answering(FORMAT_FAILED, () => {
+			const error = held(errors, handle);
+			errors.text = encoder.encode(error.vtable.Error.description(error.data));
+			return BigInt(errors.text.length);
+		}),
+		/** Writes the text of the last error formatted or described at `into`, where the island made room for it. */
 		error_text: (into: bigint): undefined => answering(undefined, () => {
 			const at = place(into);
 			new Uint8Array(buffer(memory(), at + errors.text.length), at, errors.text.length).set(errors.text);
@@ -160,6 +166,12 @@ export function errorImports(
 			const error = held(errors, handle);
 			const source = error.vtable.Error.source(error.data);
 			return source === null ? 0n : lend(errors, source);
+		}),
+		/** The handle of the deprecated cause of the error at `handle`, which it lends, or 0 for none. */
+		error_cause: (handle: bigint): bigint => answering(0n, () => {
+			const error = held(errors, handle);
+			const cause = error.vtable.Error.cause(error.data);
+			return cause === null ? 0n : lend(errors, cause);
 		}),
 		/** Whether the program holds a payload of the type `identity` names as its value, which the island then gives it as one. */
 		payload_known: (identity: bigint, length: bigint): number => answering(0, () => {

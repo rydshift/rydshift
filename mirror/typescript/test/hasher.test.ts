@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
+import { type BuildHasher, hashOne } from "../src/hash/build.ts";
 import { dynamic, of, record } from "../src/hash/forwarding.ts";
 import type { Hasher } from "../src/hash/hash.ts";
+import type { Hash } from "../src/lang/traits.ts";
 import { CloneRandomState, newRandomState } from "../src/hash/random.ts";
 import { cloneDefaultHasher, DebugDefaultHasher, DefaultHasher, keyedDefaultHasher } from "../src/hash/sip.ts";
 import { shown } from "../src/fmt/text.ts";
@@ -127,5 +129,24 @@ describe("a runtime hasher's record", () => {
 		const object = dynamic({ data: held, vtable: { Mixer: {}, Hasher: record } });
 		object.writeU32(7);
 		expect(object.finish()).toBe(direct.finish());
+	});
+});
+
+describe("BuildHasher::hash_one", () => {
+	const hashing: Hash<number> = { hash: (value, hasher) => { hasher.writeU32(value); return undefined; } };
+	it("is the record's own where it has one", () => {
+		let ran = 0;
+		const own: BuildHasher<null> = {
+			buildHasher: () => new DefaultHasher(),
+			hashOne: () => { ran += 1; return 99n; },
+		};
+		expect(hashOne(own, null, 5, hashing)).toBe(99n);
+		expect(ran).toBe(1);
+	});
+	it("is Rust's, a hasher the state makes, where it has none", () => {
+		const rusts: BuildHasher<null> = { buildHasher: () => new DefaultHasher() };
+		const direct = new DefaultHasher();
+		direct.writeU32(5);
+		expect(hashOne(rusts, null, 5, hashing)).toBe(direct.finish());
 	});
 });

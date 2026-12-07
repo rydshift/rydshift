@@ -12,11 +12,16 @@ mod libc;
 pub(in crate::driver) mod provided;
 pub(in crate::driver) mod spec;
 mod standard;
+mod tables;
+mod unix_shared;
+
+pub(in crate::driver::island) use tables::TABLES;
 
 use std::hash::{DefaultHasher, Hash, Hasher};
 use std::path::{Path, PathBuf};
 use std::process::Command as Process;
 
+use rydshift_ir::TableGroup;
 use rydshift_ir::backend::IslandTarget;
 use rydshift_ir::plugin::home;
 use rydshift_ir::translation::{Panics, Strategy};
@@ -24,7 +29,7 @@ use rydshift_ir::translation::{Panics, Strategy};
 use super::super::toolchain::Toolchain;
 use fetch::{Pinned, fetch};
 use libc::{LIBUNWIND, NativeTools, PATCH, WASI_LIBC, build_libc, build_libunwind, patch};
-use standard::{CompiledFor, build_sysroot};
+use standard::{CompiledFor, SYSROOT_ROOT, build_sysroot};
 
 /// Names where the island toolchains are kept, in place of the launcher's home.
 const TOOLCHAIN_ENV: &str = "RYDSHIFT_ISLAND_TOOLCHAIN";
@@ -91,7 +96,10 @@ fn kept() -> Result<PathBuf, String> {
         (pinned.repository, pinned.commit, pinned.paths).hash(&mut sources);
     }
     PATCH.hash(&mut sources);
+    SYSROOT_ROOT.hash(&mut sources);
     host_errors::PATCHED.hash(&mut sources);
+    tables::patched(&mut sources);
+    unix_shared::SHARED.hash(&mut sources);
     Ok(root.join(format!("{version}-{:016x}", sources.finish())))
 }
 
@@ -175,31 +183,17 @@ fn sources(toolchain: &Toolchain, kept: &Path) -> Result<PathBuf, String> {
         let library = partial.join("library");
         copied(&toolchain.library(), &library)?;
         widen_bindings(&library, &libc)?;
-        host_errors::hosted(&library)
+        tables::tabled(&library)?;
+        host_errors::hosted(&library)?;
+        unix_shared::shared(&library)
     })?;
     Ok(sources)
 }
 
 /// Makes the bindings of WASI in `library`, the standard library's source, as wide as the
-/// target's pointers, by what the C library of `libc` declares, and stops cargo holding the
-/// vendored crate to the checksums of its files as they were.
+/// target's pointers, by what the C library of `libc` declares.
 fn widen_bindings(library: &Path, libc: &Path) -> Result<(), String> {
-    let vendor = library.join("vendor");
-    let entries = std::fs::read_dir(&vendor)
-        .map_err(|error| format!("cannot read {}: {error}", vendor.display()))?;
-    let mut crates = Vec::new();
-    for entry in entries {
-        let entry = entry.map_err(|error| format!("cannot read {}: {error}", vendor.display()))?;
-        if entry.file_name().to_string_lossy().starts_with("wasip1-") {
-            crates.push(entry.path());
-        }
-    }
-    let [bindings] = crates.as_slice() else {
-        return Err(format!(
-            "rydshift: the standard library vendors {} versions of the `wasip1` crate, where the island's bindings widen one",
-            crates.len()
-        ));
-    };
+    let bindings = vendored(library, "wasip1")?;
     let read = |path: &Path| {
         std::fs::read_to_string(path)
             .map_err(|error| format!("cannot read {}: {error}", path.display()))
@@ -212,8 +206,44 @@ fn widen_bindings(library: &Path, libc: &Path) -> Result<(), String> {
     let widened = bindings::widened(&read(&generated)?, &read(&declared)?)?;
     std::fs::write(&generated, widened)
         .map_err(|error| format!("cannot write {}: {error}", generated.display()))?;
-    let checksums = bindings.join(".cargo-checksum.json");
-    let mut listed: serde_json::Value = serde_json::from_str(&read(&checksums)?)
+    unchecked(&bindings)
+}
+
+/// The one version of the crate `name` that `library`, the standard library's source, vendors.
+fn vendored(library: &Path, name: &str) -> Result<PathBuf, String> {
+    let vendor = library.join("vendor");
+    let entries = std::fs::read_dir(&vendor)
+        .map_err(|error| format!("cannot read {}: {error}", vendor.display()))?;
+    let prefix = format!("{name}-");
+    let mut crates = Vec::new();
+    for entry in entries {
+        let entry = entry.map_err(|error| format!("cannot read {}: {error}", vendor.display()))?;
+        let file_name = entry.file_name();
+        // A version starts with a digit, which tells `wasip1-` from a crate named `wasip1-x`.
+        if file_name
+            .to_string_lossy()
+            .strip_prefix(&prefix)
+            .is_some_and(|version| version.starts_with(|first: char| first.is_ascii_digit()))
+        {
+            crates.push(entry.path());
+        }
+    }
+    match <[PathBuf; 1]>::try_from(crates) {
+        Ok([found]) => Ok(found),
+        Err(crates) => Err(format!(
+            "rydshift: the standard library vendors {} versions of the `{name}` crate, where the island's toolchain changes one",
+            crates.len()
+        )),
+    }
+}
+
+/// Stops cargo holding the vendored crate at `vendored` to the checksums of its files as they
+/// were, as the island's toolchain changes them.
+fn unchecked(vendored: &Path) -> Result<(), String> {
+    let checksums = vendored.join(".cargo-checksum.json");
+    let text = std::fs::read_to_string(&checksums)
+        .map_err(|error| format!("cannot read {}: {error}", checksums.display()))?;
+    let mut listed: serde_json::Value = serde_json::from_str(&text)
         .map_err(|error| format!("cannot read {}: {error}", checksums.display()))?;
     let Some(files) = listed.get_mut("files") else {
         return Err(format!("{} lists no files", checksums.display()));
@@ -224,16 +254,18 @@ fn widen_bindings(library: &Path, libc: &Path) -> Result<(), String> {
 }
 
 /// What an island for `target`, which widens `base`, with atomics of `atomic_width` bits at the
-/// widest, is compiled with: made the first time it is asked for.
+/// widest and hash tables that read groups of `table_group`, is compiled with: made the first
+/// time it is asked for.
 pub(super) fn island_toolchain(
     toolchain: &Toolchain,
     target: &IslandTarget,
     base: &str,
-    atomic_width: u64,
+    (atomic_width, table_group): (u64, TableGroup),
 ) -> Result<IslandToolchain, String> {
     let kept = kept()?;
+    let group = tables::group_cfg(table_group);
     let island = IslandToolchain {
-        root: kept.join(format!("{}-atomics-{atomic_width}", target.triple)),
+        root: kept.join(format!("{}-atomics-{atomic_width}-{group}", target.triple)),
         triple: target.triple.clone(),
     };
     if island.root.is_dir() {
@@ -280,7 +312,7 @@ pub(super) fn island_toolchain(
             build_sysroot(
                 toolchain,
                 &sources.join("library"),
-                &compiled,
+                (&compiled, group),
                 *panics,
                 &build.join(format!("std-{}", panics.as_text())),
                 &made.sysroot(*panics),

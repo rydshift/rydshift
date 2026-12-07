@@ -8,6 +8,7 @@ pub(in crate::resolve) mod copy_parts;
 mod defaults;
 pub(in crate::resolve) mod entry;
 pub(in crate::resolve) mod fixed;
+mod impl_bounds;
 mod members;
 mod objects;
 mod proved;
@@ -19,11 +20,9 @@ use std::cell::{Cell, RefCell};
 
 use rustc_data_structures::fx::FxHashMap;
 use rustc_hir::def_id::DefId;
-use rustc_middle::ty::{
-    GenericArgsRef, TraitRef as RustTraitRef, Ty, TyKind, TypeVisitableExt, TypingEnv,
-};
+use rustc_middle::ty::{TraitRef as RustTraitRef, Ty, TyKind, TypeVisitableExt, TypingEnv};
 use rustc_span::Span;
-use rydshift_ir::call::{Proof, ProofSource, TraitId, TrustedCapability, TypeIdentity};
+use rydshift_ir::call::{Proof, ProofSource, Recurrence, TraitId, TrustedCapability, TypeIdentity};
 use rydshift_ir::generics::TraitRef;
 use rydshift_ir::std_item::fmt::FmtTrait;
 use rydshift_ir::std_item::iterator_type::{Lender, StdIterator};
@@ -31,7 +30,7 @@ use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::types::Type;
 
 use super::super::Resolver;
-use super::super::paths::{is_erased_runtime_type, std_path};
+use super::super::paths::std_path;
 use super::super::selection::{
     SelectedImpl, obligation_arguments, revealed_obligation, select_impl,
 };
@@ -56,6 +55,14 @@ struct ProofCx<'r, 'tcx> {
     /// objects prove bounds again a level deeper, and each of those its own, so a bound met again
     /// at the same depth is the proof already made, or the levels multiply the work.
     proved: RefCell<FxHashMap<ProvedKey<'tcx>, Proof>>,
+    /// Whether the proof of a program's `Eq` that writes `assert_receiver_is_total_eq` is being
+    /// made: the proof of its supertrait `PartialEq` does not carry it again.
+    asserting: Cell<bool>,
+    /// The bounds whose proofs are being made, outermost first. A supertrait's record can reach
+    /// one again, whose record is that proof's (`Recurrence::Enclosing`).
+    making: RefCell<Vec<RustTraitRef<'tcx>>>,
+    /// The outermost of `making` a proof made since it was reset refers back to.
+    recurred: Cell<usize>,
 }
 
 impl<'r, 'tcx> ProofCx<'r, 'tcx> {
@@ -68,6 +75,9 @@ impl<'r, 'tcx> ProofCx<'r, 'tcx> {
             members: Cell::new(0),
             inside: Cell::new(false),
             proved: RefCell::default(),
+            asserting: Cell::new(false),
+            making: RefCell::default(),
+            recurred: Cell::new(usize::MAX),
         }
     }
 
@@ -80,6 +90,9 @@ impl<'r, 'tcx> ProofCx<'r, 'tcx> {
             members: Cell::new(0),
             inside: Cell::new(false),
             proved: RefCell::default(),
+            asserting: Cell::new(false),
+            making: RefCell::default(),
+            recurred: Cell::new(usize::MAX),
         }
     }
 
@@ -87,10 +100,11 @@ impl<'r, 'tcx> ProofCx<'r, 'tcx> {
         self.resolver.resolve_type(ty, span)
     }
 
-    fn made_proof(&self, selected: RustTraitRef<'tcx>, span: Span, expanding: bool) -> Proof {
+    /// `selected` written as the body sees it, and as the IR names it: a callee's bound at what
+    /// the call instantiates it at may name a projection rustc normalizes there, as
+    /// `<Enumerate<I> as Iterator>::Item`.
+    fn written(&self, selected: RustTraitRef<'tcx>, span: Span) -> (RustTraitRef<'tcx>, TraitRef) {
         let tcx = self.resolver.tcx;
-        // Written as the body sees it: a callee's bound at what the call instantiates it at may
-        // name a projection rustc normalizes there, as `<Enumerate<I> as Iterator>::Item`.
         let selected = self.normalized(tcx.erase_and_anonymize_regions(revealed_obligation(
             tcx,
             tcx.erase_and_anonymize_regions(selected),
@@ -103,6 +117,18 @@ impl<'r, 'tcx> ProofCx<'r, 'tcx> {
                 self_ty: Type::Never,
                 arguments: Vec::new(),
             });
+        (selected, trait_ref)
+    }
+
+    fn made_proof(
+        &self,
+        selected: RustTraitRef<'tcx>,
+        span: Span,
+        expanding: bool,
+        recurrence: Recurrence,
+    ) -> Proof {
+        let tcx = self.resolver.tcx;
+        let (selected, trait_ref) = self.written(selected, span);
         let mut type_arguments = Vec::new();
         let mut const_arguments = Vec::new();
         let mut nested = Vec::new();
@@ -135,7 +161,7 @@ impl<'r, 'tcx> ProofCx<'r, 'tcx> {
                 ));
                 const_arguments = self.resolver.const_arguments(arguments, span);
                 nested = self.impl_bound_proofs(impl_id, arguments, span);
-                supertraits = self.supertrait_proofs(selected, span, expanding);
+                supertraits = self.supertrait_proofs(selected, span, expanding, recurrence);
                 match self.resolver.symbol_of(impl_id) {
                     Some(symbol) => ProofSource::Local(symbol),
                     None => {
@@ -172,11 +198,14 @@ impl<'r, 'tcx> ProofCx<'r, 'tcx> {
                 if let Some(boxed) = self.boxed_error_layout(selected, span) {
                     layouts = Some(boxed);
                 }
+                if let Some(held) = self.held_error_layout(selected, span) {
+                    layouts = Some(held);
+                }
                 let made = self.made_iterator_proof(selected, &nested, span);
                 nested.extend(made);
                 let cloned = self.cloned_item_proof(selected, &nested, span);
                 nested.extend(cloned);
-                supertraits = self.supertrait_proofs(selected, span, expanding);
+                supertraits = self.supertrait_proofs(selected, span, expanding, recurrence);
                 ProofSource::Standard
             }
             Some(SelectedImpl::Builtin {
@@ -193,7 +222,7 @@ impl<'r, 'tcx> ProofCx<'r, 'tcx> {
                         .map(|trait_ref| self.selected_proof(trait_ref, span))
                         .collect()
                 };
-                supertraits = self.supertrait_proofs(selected, span, expanding);
+                supertraits = self.supertrait_proofs(selected, span, expanding, recurrence);
                 ProofSource::Builtin
             }
             Some(SelectedImpl::Vtable) => {
@@ -295,6 +324,7 @@ impl<'r, 'tcx> ProofCx<'r, 'tcx> {
             );
         }
         let eq = self.eq_capability(selected, trait_ref.trait_id);
+        let asserted = self.asserted_eq(selected, eq, span);
         let object_copy = self.object_copy(selected, span);
         // A proof carries the proofs of its members' bounds and of the methods of the objects its
         // trait's methods reach where it is asked for, and the latter too where its type holds a
@@ -328,36 +358,11 @@ impl<'r, 'tcx> ProofCx<'r, 'tcx> {
             overflow,
             layouts,
             eq,
+            asserted,
             trusted,
             object_copy,
+            recurrence,
         }
-    }
-
-    fn impl_bound_proofs(
-        &self,
-        impl_id: DefId,
-        arguments: GenericArgsRef<'tcx>,
-        span: Span,
-    ) -> Vec<Proof> {
-        let tcx = self.resolver.tcx;
-        self.resolver
-            .elaborated_trait_refs(impl_id, arguments, span)
-            .into_iter()
-            .filter(|trait_ref| !is_erased_runtime_type(tcx, self.normalize(trait_ref.self_ty())))
-            .filter(|trait_ref| {
-                self.resolver.is_user(trait_ref.def_id)
-                    || self.runtime_trait(trait_ref.def_id)
-                    || StdTrait::parse(&std_path(tcx, trait_ref.def_id)) == Some(StdTrait::Eq)
-            })
-            .map(|trait_ref| self.selected_proof(trait_ref, span))
-            .flat_map(|proof| {
-                if self.runtime_trait_id(proof.trait_ref.trait_id) {
-                    vec![proof]
-                } else {
-                    proof.supertraits
-                }
-            })
-            .collect()
     }
 
     fn builtin_product(&self, selected: RustTraitRef<'tcx>) -> bool {
@@ -399,17 +404,23 @@ impl<'r, 'tcx> ProofCx<'r, 'tcx> {
         trait_ref: RustTraitRef<'tcx>,
         span: Span,
         expanding: bool,
+        recurrence: Recurrence,
     ) -> Vec<Proof> {
-        self.record_supertraits(trait_ref)
-            .into_iter()
-            .map(|supertrait| {
-                if expanding {
-                    self.asked_proof(supertrait, span)
-                } else {
-                    self.selected_proof(supertrait, span)
-                }
-            })
-            .collect()
+        match recurrence {
+            Recurrence::Own => self
+                .record_supertraits(trait_ref)
+                .into_iter()
+                .map(|supertrait| {
+                    if expanding {
+                        self.asked_proof(supertrait, span)
+                    } else {
+                        self.selected_proof(supertrait, span)
+                    }
+                })
+                .collect(),
+            // The record is the enclosing proof's, which holds them.
+            Recurrence::Enclosing => Vec::new(),
+        }
     }
 
     fn runtime_trait(&self, trait_id: DefId) -> bool {

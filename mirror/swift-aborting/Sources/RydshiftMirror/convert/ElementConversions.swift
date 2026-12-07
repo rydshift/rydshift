@@ -159,6 +159,8 @@ where Gathering.A == Given.Item {
     public typealias Source = Given.Value
 
     public static func from(_ value: Given.Value) -> Gathering.Value {
-        Gathering.fromIter(value, Given.self)
+        // Only the standard library's collections are gathered here, whose `from_iter` reads no
+        // caller.
+        Gathering.fromIter(value, Given.self, at: .libraryCall)
     }
 }

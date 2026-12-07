@@ -1,5 +1,39 @@
 //! Island exports can be injected beside constants, macro-written modules, crowded modules and
-//! tracked functions.
+//! tracked functions, and named for a method of an impl inside a constant, as a derive writes one.
+
+/// Reads through a raw pointer, which sets the function around it aside.
+macro_rules! set_aside {
+    () => {
+        let value = 0_u8;
+        let pointer = &value as *const u8;
+        let _ = unsafe { pointer.read() };
+    };
+}
+
+/// A trait an impl inside a constant meets.
+pub trait Measured {
+    fn measured(&self) -> u32;
+}
+
+/// A length its impl of `Measured` and its own impl, declared inside a constant, read in the
+/// island.
+pub struct Ruler(u32);
+
+const _: () = {
+    impl Measured for Ruler {
+        fn measured(&self) -> u32 {
+            set_aside!();
+            self.0.wrapping_mul(3)
+        }
+    }
+
+    impl Ruler {
+        pub fn halved(&self) -> u32 {
+            set_aside!();
+            self.0 / 2
+        }
+    }
+};
 
 pub const WIDTH: u32 = {
     const fn in_a_constant() -> u32 {
@@ -37,5 +71,6 @@ pub fn main() {
         crowded::before_more_code()
     );
     println!("{}", asks_for_its_caller());
+    println!("measured {} {}", Ruler(14).measured(), Ruler(14).halved());
     after();
 }

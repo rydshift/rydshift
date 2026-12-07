@@ -59,9 +59,22 @@ impl<'a> TsCodegen<'_, 'a> {
             TraitId::Std(StdTrait::Clone | StdTrait::Copy) => self.clone_record_type(self_ty),
             TraitId::Std(StdTrait::PartialEq) => {
                 let compared = binary(TraitMethod::Eq, Type::Bool, true);
+                // A method, which checks its value bivariantly as `eq` does: a tuple's record
+                // takes those of its fields at `unknown`.
+                let asserted = self.js.optional_method_signature(
+                    TraitMethod::AssertReceiverIsTotalEq.as_str(),
+                    Vec::new(),
+                    vec![JsParam {
+                        name: RecordParameter::Value.as_str().to_string(),
+                        ty: Some(self.compile_type(self_ty)),
+                        optional: false,
+                    }],
+                    self.js.ty_undefined(),
+                );
                 let capability = self.js.ty_literal(vec![
                     self.js
                         .optional_property_signature("isEq", self.js.ty_boolean()),
+                    asserted,
                 ]);
                 self.js.ty_intersection(vec![compared, capability])
             }
@@ -80,8 +93,6 @@ impl<'a> TsCodegen<'_, 'a> {
                 self.js.ty_function(Vec::new(), self.compile_type(self_ty)),
                 true,
             )]),
-            // A conversion through a bound hands its location to an impl that tracks its caller
-            // (`rydshift_ir::located::bound_hands_location`).
             // The status the value ends the process with.
             TraitId::Std(StdTrait::Termination) => self.unary_record(
                 TraitMethod::Report,
@@ -89,6 +100,8 @@ impl<'a> TsCodegen<'_, 'a> {
                 &Type::Std(StdType::ExitCode, Vec::new()),
                 false,
             ),
+            // A conversion through a bound hands its location to an impl that tracks its caller
+            // (`rydshift_ir::located::bound_hands_location`).
             TraitId::Std(StdTrait::From) => self.unary_record(
                 TraitMethod::From,
                 bound.types().next().unwrap_or(self_ty),
@@ -358,14 +371,14 @@ impl<'a> TsCodegen<'_, 'a> {
                 self_ty,
                 &Type::Int(IntType::Usize),
             ),
-            // The error that caused the value's, as a trait object.
-            TraitId::Std(StdTrait::Error) => self.unary_record(
-                TraitMethod::Source,
-                &Type::Reference {
+            // The error that caused the value's, as a trait object, and the deprecated
+            // description and cause.
+            TraitId::Std(StdTrait::Error) => {
+                let value = Type::Reference {
                     mutable: false,
                     pointee: Box::new(self_ty.clone()),
-                },
-                &Type::Std(
+                };
+                let caused = Type::Std(
                     StdType::Option,
                     vec![Type::Reference {
                         mutable: false,
@@ -375,9 +388,17 @@ impl<'a> TsCodegen<'_, 'a> {
                             associated: Vec::new(),
                         }))),
                     }],
-                ),
-                false,
-            ),
+                );
+                let text = Type::Reference {
+                    mutable: false,
+                    pointee: Box::new(Type::Str),
+                };
+                self.js.ty_intersection(vec![
+                    self.unary_record(TraitMethod::Source, &value, &caused, false),
+                    self.unary_record(TraitMethod::Description, &value, &text, false),
+                    self.unary_record(TraitMethod::Cause, &value, &caused, false),
+                ])
+            }
             TraitId::Std(StdTrait::ToString) => self.unary_record(
                 TraitMethod::ToString,
                 self_ty,

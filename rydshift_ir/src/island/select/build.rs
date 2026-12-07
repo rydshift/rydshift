@@ -89,6 +89,7 @@ pub(super) fn build<'selection>(
                 function: format!("island_{}", export.symbol.index),
                 crossing: &candidate.crossing,
                 home: &candidate.home,
+                proxies: &candidate.proxies,
             });
         crossing.extend(&candidate.records);
     }
@@ -110,6 +111,7 @@ pub(super) fn build<'selection>(
                     export,
                     function: format!("copy_{}", symbol.index),
                 }),
+                pointer: handle.pointer,
             });
         }
     }
@@ -118,7 +120,9 @@ pub(super) fn build<'selection>(
         .map(|(place, written)| Injection {
             file: place.file.clone(),
             position: place.position,
-            source: exports_module(&written.functions, &written.released),
+            source: classification
+                .renamed
+                .applied(&exports_module(&written.functions, &written.released)),
         })
         .collect();
     // Each payload of an `io::Error` that crosses as its value is read, given back and let go of
@@ -130,7 +134,9 @@ pub(super) fn build<'selection>(
             injections.push(Injection {
                 file: record.place.file.clone(),
                 position: record.place.position,
-                source: payload_module(record, *identity),
+                source: classification
+                    .renamed
+                    .applied(&payload_module(record, *identity)),
             });
         }
     }
@@ -152,6 +158,13 @@ pub(super) fn build<'selection>(
             source,
         });
     }
+    if let Some(module) = &classification.island_values {
+        injections.push(Injection {
+            file: root.to_path_buf(),
+            position: Position::IslandValuesModule,
+            source: module.source.clone(),
+        });
+    }
     // Whatever is set aside is compiled into the island, so one item with threads is enough
     // for every thread of it to share its memory.
     let threads = classification
@@ -160,6 +173,11 @@ pub(super) fn build<'selection>(
         .flat_map(|item| &item.sites)
         .any(|site| site.need == Need::Threads);
     IslandBuild {
+        features: classification
+            .island_values
+            .iter()
+            .flat_map(|module| module.features.iter().cloned())
+            .collect(),
         target: if threads {
             host.threaded.clone()
         } else {
@@ -167,6 +185,7 @@ pub(super) fn build<'selection>(
         },
         threads,
         atomic_width: session.atomic_width,
+        table_group: session.table_group,
         overflow_checks: session.overflow_checks,
         debug_assertions: session.debug_assertions,
         panics: session.panics,

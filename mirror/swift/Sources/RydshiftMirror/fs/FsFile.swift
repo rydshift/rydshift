@@ -40,12 +40,10 @@ extension TryFromIntError {
     /// The error boxed as a `dyn Error`, as `io::Error::new` boxes it.
     var dynError: DynError {
         let held = self
-        return DynError(
+        return DynError.sourceless(
             { (formatter: Formatter) throws(Panic) -> FmtResult in try TryFromIntError.Display.fmt(held, formatter) },
             { (formatter: Formatter) throws(Panic) -> FmtResult in try TryFromIntError.Debug.fmt(held, formatter) },
-            { () throws(Panic) -> DynError? in nil },
-            { () throws(Panic) -> Void in },
-            RustLayout(size: 0, align: 1))
+            RustLayout(size: 0, align: 1), .unknown("the `TryFromIntError` the file system boxes"))
     }
 }
 

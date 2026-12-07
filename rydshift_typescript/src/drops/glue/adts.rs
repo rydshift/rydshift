@@ -42,7 +42,7 @@ impl<'a> TsCodegen<'_, 'a> {
                         self.js.expr_stmt(self.js.call(
                             release,
                             [
-                                self.island_instance(),
+                                self.island_of(symbol),
                                 self.js.string(export),
                                 self.js.ident(value),
                             ],

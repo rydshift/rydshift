@@ -2,6 +2,7 @@
 
 use oxc_ast::ast::{BinaryOperator, Expression as JsExpression};
 use rydshift_ir::constructor::StdConstructor;
+use rydshift_ir::expression::StdField;
 use rydshift_ir::pattern::Pattern;
 use rydshift_ir::std_item::collection::CollectionKind;
 use rydshift_ir::types::Type;
@@ -13,7 +14,7 @@ use super::super::runtime::RuntimeValue;
 use super::super::runtime::atomic::AtomicOrderingMember;
 use super::super::runtime::collection::CollectionMethod;
 use super::super::runtime::format_spec::AlignmentName;
-use super::super::runtime::javascript::{AdtField, ResultField};
+use super::super::runtime::javascript::{AdtField, ResultField, std_field_member};
 use super::super::runtime::ordering::OrderingMember;
 use super::super::runtime::records::AssertKind;
 
@@ -55,6 +56,13 @@ impl<'a> TsCodegen<'_, 'a> {
                 StdConstructor::Tagged(_) => place.clone().index(PatternIndex::Number(*index)),
                 // The entry a variant holds is the entry itself.
                 StdConstructor::EntryOccupied(_) | StdConstructor::EntryVacant(_) => place.clone(),
+                // An output holds each field by its name.
+                StdConstructor::ProcessOutput => {
+                    match StdField::of_output(*index).and_then(std_field_member) {
+                        Some(member) => place.clone().field(member),
+                        None => continue,
+                    }
+                }
                 StdConstructor::OptionNone
                 | StdConstructor::OrderingLess
                 | StdConstructor::OrderingEqual
@@ -113,6 +121,7 @@ impl<'a> TsCodegen<'_, 'a> {
                     | StdConstructor::AssertMatch
                     | StdConstructor::Reverse
                     | StdConstructor::SendError
+                    | StdConstructor::ProcessOutput
                     | StdConstructor::AssertUnwindSafe
                     | StdConstructor::Wrapping
                     | StdConstructor::Saturating
@@ -158,6 +167,7 @@ impl<'a> TsCodegen<'_, 'a> {
             ),
             StdConstructor::Reverse
             | StdConstructor::SendError
+            | StdConstructor::ProcessOutput
             | StdConstructor::AssertUnwindSafe
             | StdConstructor::Wrapping
             | StdConstructor::Saturating => js.bool(true),

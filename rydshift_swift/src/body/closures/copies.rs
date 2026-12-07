@@ -13,6 +13,7 @@ use crate::body::Lowering;
 use crate::body::adts::built;
 use crate::body::expressions::tuple_field;
 use crate::island::wire::HANDLE;
+use crate::items::adts::held_for_call;
 use crate::items::{VARIANT, accessor, field_name};
 use crate::runtime::Runtime;
 use crate::runtime::thrown::panics;
@@ -233,10 +234,14 @@ impl<'ir> Lowering<'ir, '_> {
         let fields = match &adt.representation {
             Representation::Fields(fields) => fields,
             // A value that stays in the island is copied there, into a place of its own.
-            Representation::Opaque(Opaque {
-                copy: Some(copy), ..
-            }) => {
-                let handle = self.module.island_copy(copy, value.member(HANDLE))?;
+            Representation::Opaque(
+                opaque @ Opaque {
+                    copy: Some(copy), ..
+                },
+            ) => {
+                let handle = self
+                    .module
+                    .island_copy(copy, held_for_call(opaque, value))?;
                 return Some(
                     SwiftExpression::TypeName(self.ty(ty, span)?).call_with(vec![Argument {
                         label: Some(HANDLE.to_owned()),

@@ -1,8 +1,9 @@
 //! What the island gives back that holds an error: a reference to one, which keeps its payload
 //! where it is, and a container of them, which gives each as an error given back is.
 
-use std::collections::BTreeMap;
 use std::io::{self, ErrorKind};
+use std::{borrow::ToOwned, collections::BTreeMap, string::ToString};
+use std::{format, string::String, vec, vec::Vec};
 
 use super::io::{Payload, given, host, kept_at, released, tagged, text};
 use super::wire::{decoded, encoded};
@@ -24,8 +25,8 @@ fn a_reference_to_an_error_keeps_its_payload_where_it_is() -> Result<(), Malform
     assert_eq!(bytes.get(..1), Some(&[6_u8][..]));
     let (address, size, align) = kept_at(&bytes);
     assert_eq!((size, align), (size_of::<Payload>(), align_of::<Payload>()));
-    // SAFETY: `error` outlives the reference the host holds.
     assert_eq!(
+        // SAFETY: `error` outlives the reference the host holds.
         unsafe { error::with(address, |payload| payload.to_string()) },
         Ok("here".to_owned())
     );
@@ -57,8 +58,8 @@ fn a_reference_to_an_error_lent_for_the_call_is_to_what_the_host_keeps() -> Resu
     assert_eq!(size, size_of::<Payload>());
     // What was lent for the call is gone; what the reference is to is not.
     drop(lent);
-    // SAFETY: the host still keeps the payload the reference is to.
     assert_eq!(
+        // SAFETY: the host still keeps the payload the reference is to.
         unsafe { error::with(shown, |payload| format!("{payload:?}")) },
         Ok("Payload(\"kept\")".to_owned())
     );
@@ -76,12 +77,12 @@ fn what_holds_errors_gives_each_as_an_error_is_given() {
     assert_eq!(some, [vec![1], tagged(0, &[&2_i32.to_le_bytes()])].concat());
 
     let mut map = BTreeMap::new();
-    map.insert(3_u8, io::Error::new(ErrorKind::Other, Payload("mapped")));
+    map.insert(3_u8, io::Error::other(Payload("mapped")));
     let bytes = give(map);
     assert_eq!(bytes.get(..6), Some(&[1, 0, 0, 0, 3, 5][..]));
     let (address, _, _) = kept_at(&bytes);
-    // SAFETY: the island keeps the payload of the error it gave back.
     assert_eq!(
+        // SAFETY: the island keeps the payload of the error it gave back.
         unsafe { error::with(address, |payload| payload.to_string()) },
         Ok("mapped".to_owned())
     );

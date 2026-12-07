@@ -13,12 +13,13 @@
 //! that has island functions, so each crate exports what the host reaches of its own under
 //! names of its own.
 
-use std::any::Any;
-use std::cell::{Cell, RefCell};
-use std::fmt::Display;
-use std::io::Write;
-use std::panic::{self, AssertUnwindSafe, PanicHookInfo};
-use std::sync::Once;
+use crate::__rydshift_extern_std::cell::{Cell, RefCell};
+use crate::__rydshift_extern_std::fmt::Display;
+use crate::__rydshift_extern_std::io::Write;
+use crate::__rydshift_extern_std::panic::{self, AssertUnwindSafe, PanicHookInfo};
+use crate::__rydshift_extern_std::sync::Once;
+use crate::__rydshift_extern_std::{any::Any, borrow::ToOwned, string::ToString};
+use crate::__rydshift_extern_std::{boxed::Box, format, string::String, thread_local, vec::Vec};
 
 /// What a panic is reported as when its payload is not a string, as Rust's own hook does.
 const OPAQUE_PAYLOAD: &str = "Box<dyn Any>";
@@ -30,12 +31,17 @@ pub const PANICKED: u32 = 1;
 /// `outcome`: the island could not do what a call needs of it. The message says
 /// what; this is never a panic of the program.
 pub const FAILED: u32 = 2;
+/// `outcome`: a panic of the program's own code, which the island reached through a value of
+/// the program's, unwound through the island to here. The host throws the panic it keeps by
+/// `program_panic`, which the program reported where it began.
+pub const PROGRAM: u32 = 3;
 
 /// How the last call into the island ended.
 enum Outcome {
     Returned,
     Panicked(PanicReport),
     Failed(String),
+    Program(u64),
 }
 
 /// What the host needs to raise a panic where Rust says it began.
@@ -70,6 +76,9 @@ thread_local! {
     static PANIC_LOCATION: RefCell<Option<PanicLocation>> = const { RefCell::new(None) };
     /// What the host calls the thread, which std, never having started it, does not know.
     static CALLER_THREAD: RefCell<Option<CallerThread>> = const { RefCell::new(None) };
+    /// The program's panic unwinding through the island, by the host's number for it, and
+    /// where its payload is: one the island catches and unwinds again is the same payload.
+    static PROGRAM_PANIC: Cell<Option<(u64, usize)>> = const { Cell::new(None) };
 }
 
 static HOOK: Once = Once::new();
@@ -85,6 +94,8 @@ fn hook(
     report: Box<dyn Fn(&PanicHookInfo<'_>) + Sync + Send>,
 ) -> impl Fn(&PanicHookInfo<'_>) + Sync + Send + 'static {
     move |info| {
+        // A panic of the island's own begins: one of the program's unwinding is no longer it.
+        PROGRAM_PANIC.set(None);
         if CALLED.get() && cfg!(panic = "abort") && !cfg!(target_family = "wasm") {
             let named = CALLER_THREAD.with(|slot| {
                 slot.borrow()
@@ -172,6 +183,15 @@ pub fn guarded<T: Default>(body: impl FnOnce() -> T) -> T {
     CALLED.set(called);
     let (value, ended) = match result {
         Ok(value) => (value, Outcome::Returned),
+        Err(payload)
+            if PROGRAM_PANIC.get().map(|(_, at)| at) == Some(address_of(payload.as_ref())) =>
+        {
+            let panic = PROGRAM_PANIC
+                .take()
+                .map(|(panic, _)| panic)
+                .unwrap_or_default();
+            (T::default(), Outcome::Program(panic))
+        }
         Err(payload) => {
             // The location is taken before the message is written, which may format an error
             // of the host's that calls into the island again, and that call keeps its own.
@@ -197,10 +217,46 @@ pub fn guarded<T: Default>(body: impl FnOnce() -> T) -> T {
         (Err(failure), Outcome::Panicked(panic)) => {
             Outcome::Failed(format!("{failure}, after it panicked: {}", panic.message))
         }
+        (Err(failure), Outcome::Program(_)) => {
+            Outcome::Failed(format!("{failure}, after the program panicked"))
+        }
         (Err(failure), Outcome::Returned | Outcome::Failed(_)) => Outcome::Failed(failure),
     };
     OUTCOME.with(|slot| slot.replace(outcome));
     value
+}
+
+/// Where a panic's payload is, which tells one apart from another.
+fn address_of(payload: &(dyn Any + Send)) -> usize {
+    std::ptr::from_ref(payload).cast::<()>().addr()
+}
+
+/// Unwinds through the island the panic the program's code began, which the host keeps by
+/// `panic`, with its message as the payload: island code that catches it reads it as Rust's
+/// does, and one that reaches the export is thrown again as the program's own.
+pub fn program_panicked(panic: u64, message: String) -> ! {
+    let payload: Box<dyn Any + Send> = Box::new(message);
+    PROGRAM_PANIC.set(Some((panic, address_of(payload.as_ref()))));
+    panic::resume_unwind(payload)
+}
+
+/// Ends the program where the host broke what a call of the program's implementation answers,
+/// which no Rust program meets and none could go on from, saying why.
+pub fn host_broke(failure: &dyn Display) -> ! {
+    // A report standard error refuses has nowhere else to go.
+    let _ = writeln!(
+        std::io::stderr().lock(),
+        "rydshift: {failure}, so the island aborts"
+    );
+    std::process::abort()
+}
+
+/// The host's number for the program's panic that reached the export, which it keeps.
+pub fn program_panic() -> u64 {
+    OUTCOME.with(|slot| match &*slot.borrow() {
+        Outcome::Program(panic) => *panic,
+        Outcome::Returned | Outcome::Panicked(_) | Outcome::Failed(_) => 0,
+    })
 }
 
 /// Runs an island function whose arguments or answer cross as bytes. `body` reads the
@@ -323,6 +379,7 @@ pub fn outcome() -> u32 {
         Outcome::Returned => RETURNED,
         Outcome::Panicked(_) => PANICKED,
         Outcome::Failed(_) => FAILED,
+        Outcome::Program(_) => PROGRAM,
     })
 }
 
@@ -330,7 +387,7 @@ pub fn outcome() -> u32 {
 /// the next call into the island.
 pub fn message() -> *const u8 {
     OUTCOME.with(|slot| match &*slot.borrow() {
-        Outcome::Returned => std::ptr::null(),
+        Outcome::Returned | Outcome::Program(_) => std::ptr::null(),
         Outcome::Panicked(panic) => panic.message.as_ptr(),
         Outcome::Failed(message) => message.as_ptr(),
     })
@@ -339,7 +396,7 @@ pub fn message() -> *const u8 {
 /// How many bytes of UTF-8 the message of the last call's panic or failure is.
 pub fn message_length() -> usize {
     OUTCOME.with(|slot| match &*slot.borrow() {
-        Outcome::Returned => 0,
+        Outcome::Returned | Outcome::Program(_) => 0,
         Outcome::Panicked(panic) => panic.message.len(),
         Outcome::Failed(message) => message.len(),
     })
@@ -352,7 +409,9 @@ pub fn location_file() -> *const u8 {
             location: Some(location),
             ..
         }) => location.file.as_ptr(),
-        Outcome::Returned | Outcome::Panicked(_) | Outcome::Failed(_) => std::ptr::null(),
+        Outcome::Returned | Outcome::Panicked(_) | Outcome::Failed(_) | Outcome::Program(_) => {
+            std::ptr::null()
+        }
     })
 }
 
@@ -363,7 +422,7 @@ pub fn location_file_length() -> usize {
             location: Some(location),
             ..
         }) => location.file.len(),
-        Outcome::Returned | Outcome::Panicked(_) | Outcome::Failed(_) => 0,
+        Outcome::Returned | Outcome::Panicked(_) | Outcome::Failed(_) | Outcome::Program(_) => 0,
     })
 }
 
@@ -374,7 +433,7 @@ pub fn location_line() -> u32 {
             location: Some(location),
             ..
         }) => location.line,
-        Outcome::Returned | Outcome::Panicked(_) | Outcome::Failed(_) => 0,
+        Outcome::Returned | Outcome::Panicked(_) | Outcome::Failed(_) | Outcome::Program(_) => 0,
     })
 }
 
@@ -385,6 +444,6 @@ pub fn location_column() -> u32 {
             location: Some(location),
             ..
         }) => location.column,
-        Outcome::Returned | Outcome::Panicked(_) | Outcome::Failed(_) => 0,
+        Outcome::Returned | Outcome::Panicked(_) | Outcome::Failed(_) | Outcome::Program(_) => 0,
     })
 }

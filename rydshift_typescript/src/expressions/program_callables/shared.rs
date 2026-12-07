@@ -402,7 +402,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 self.compile_type(made),
                 js,
             );
-            remade = Some(self.program_callable(value, made, call, span));
+            remade = Some(self.program_callable(value, made, call.callable_proofs(), span));
         });
         body.push(js.ret(remade));
         js.arrow(

@@ -55,11 +55,11 @@ func parsedBy<Witness: FromStrWitness>(_ text: Str, _ witness: Witness.Type)-> R
 
 @Test(.stdLocations) func aCollectionIsMadeOfWhatAnIterableGives() throws {
     let made = Vec<Int32>.FromIterator<TableItems.Missing>.fromIter(
-        RustRange<Int32>(1, 4), Iterable<IteratingAs<Int32, RustRange<Int32>>>.self)
+        RustRange<Int32>(1, 4), Iterable<IteratingAs<Int32, RustRange<Int32>>>.self, at: gatheringCall)
     #expect(made.elements == [1, 2, 3])
-    let broken = Vec<UInt8>.FromOptions<TableItems.Missing>.fromIter([1, nil, 2], Arrays<UInt8?>.IntoIterator.self)
+    let broken = Vec<UInt8>.FromOptions<TableItems.Missing>.fromIter([1, nil, 2], Arrays<UInt8?>.IntoIterator.self, at: gatheringCall)
     #expect(broken == nil)
-    let text = RustString.FromChars.fromIter(["a", "b"], Arrays<Unicode.Scalar>.IntoIterator.self)
+    let text = RustString.FromChars.fromIter(["a", "b"], Arrays<Unicode.Scalar>.IntoIterator.self, at: gatheringCall)
     #expect(text.str == Str("ab"))
 }
 
@@ -88,4 +88,13 @@ func parsedBy<Witness: FromStrWitness>(_ text: Str, _ witness: Witness.Type)-> R
     #expect(try debugged(owned.value, DynError.Debug.self) == "\"kept\"")
     borrowed.value.drop()
     owned.value.drop()
+}
+
+nonisolated(unsafe) private var abandonedGatherings: [[Int32]] = []
+
+/// Records each vector it drops.
+private enum AbandonedGlue: DropGlue {
+    typealias Value = Vec<Int32>
+
+    static func drop(_ value: Vec<Int32>) { abandonedGatherings.append(value.elements) }
 }

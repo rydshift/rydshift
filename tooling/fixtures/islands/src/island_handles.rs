@@ -4,7 +4,9 @@
 //! copies the value, lends it or keeps it in a collection is translated, and the island drops the
 //! value when translated code lets go of it. A formatter is lent to the island for what formats such
 //! a value, with its options, and what the island writes is written where it writes. Such a value
-//! may borrow another the island keeps, and the program may lend one for the rest of its run.
+//! may borrow another the island keeps, and the program may lend one for the rest of its run. One
+//! may borrow text the program lends the island function that makes it, which the island keeps
+//! for as long as the value, given back to the island or not, lives.
 
 use std::fmt;
 
@@ -44,6 +46,19 @@ impl Cell {
 
     pub fn label(&self) -> String {
         self.label.clone()
+    }
+
+    /// The label of the cell there is, which reads its field in the island, lent a copy of the
+    /// cell inside the option the program lends.
+    pub fn label_of(cell: Option<&Cell>) -> String {
+        cell.map_or_else(String::new, |cell| cell.label.clone())
+    }
+
+    /// What `cell` holds, read through a reference to a borrow of it, as a closure over an
+    /// iterator of borrowed cells is handed one.
+    pub fn read_through(cell: &&Cell) -> i64 {
+        // SAFETY: as in `get`.
+        unsafe { *cell.value }
     }
 
     /// The number, the cell given up for it.
@@ -165,6 +180,44 @@ impl Reader<'_> {
     }
 }
 
+/// The words of a text the program lent, from where the next one starts.
+pub struct Words<'text> {
+    next: *const u8,
+    text: &'text str,
+}
+
+pub fn words(text: &str) -> Words<'_> {
+    Words {
+        next: text.as_ptr(),
+        text,
+    }
+}
+
+/// The words of a text with none that is empty, or why not.
+pub fn checked_words(text: &str) -> Result<Words<'_>, String> {
+    if text.split(' ').any(str::is_empty) {
+        return Err(format!("{text:?} has an empty word"));
+    }
+    Ok(words(text))
+}
+
+/// The words, past the first.
+pub fn skipped(mut words: Words<'_>) -> Words<'_> {
+    words.next_word();
+    words
+}
+
+impl<'text> Words<'text> {
+    pub fn next_word(&mut self) -> Option<&'text str> {
+        let offset = self.next.addr().wrapping_sub(self.text.as_ptr().addr());
+        let rest = self.text.get(offset..).filter(|rest| !rest.is_empty())?;
+        let word = rest.split(' ').next().unwrap_or(rest);
+        let skipped = word.len().saturating_add(1).min(rest.len());
+        self.next = self.next.wrapping_add(skipped);
+        Some(word)
+    }
+}
+
 /// The length of a text the program holds for the rest of its run.
 pub fn kept_length(text: &'static Text) -> usize {
     text.text.len()
@@ -241,6 +294,17 @@ pub fn main() {
     if let Some(most) = largest(&cells) {
         println!("largest is {}", most.label());
     }
+    let over_twenty: Vec<String> = cells
+        .iter()
+        .filter(|cell| Cell::read_through(cell) > 20)
+        .map(Cell::label)
+        .collect();
+    println!("over twenty {over_twenty:?}");
+    println!(
+        "{:?} {:?}",
+        Cell::label_of(cells.first()),
+        Cell::label_of(None)
+    );
     cells.sort_by_key(|cell| cell.get());
     let order: Vec<String> = cells.iter().map(|cell| cell.label()).collect();
     println!("sorted {order:?}");
@@ -302,6 +366,31 @@ pub fn main() {
         "reading {} at its start {}",
         reader.text(),
         reader.at_start()
+    );
+    let lent = String::from("lent to the island");
+    let mut read = words(&lent);
+    println!("the first word {:?}", read.next_word());
+    let mut rest = skipped(read);
+    while let Some(word) = rest.next_word() {
+        println!("then {word:?}");
+    }
+    #[expect(
+        clippy::drop_non_drop,
+        reason = "the fixture lets go of the island's handle here, before what follows"
+    )]
+    drop(rest);
+    for text in ["two words", "an  empty"] {
+        match checked_words(text) {
+            Ok(mut checked) => println!("checked, first {:?}", checked.next_word()),
+            Err(error) => println!("refused: {error}"),
+        }
+    }
+    let many: Vec<Words<'_>> = ["a b", "c"].into_iter().map(words).collect();
+    println!(
+        "{:?}",
+        many.into_iter()
+            .map(|mut each| each.next_word())
+            .collect::<Vec<_>>()
     );
     let kept: &'static Text = Box::leak(Box::new(Text::of("kept")));
     println!("{} bytes kept for the run", kept_length(kept));

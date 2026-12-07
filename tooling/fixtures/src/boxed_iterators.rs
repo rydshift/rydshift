@@ -1,7 +1,7 @@
 //! A box of an iterator of the crate's is an iterator, as Rust's `impl Iterator for Box<I>`
 //! makes it: it forwards `next`, `size_hint`, `nth`, `next_back` and `len` to what it holds, and
 //! takes Rust's defaults over its own `next` for the rest, so an override of `fold` that it holds
-//! is not called.
+//! is not called. Generic code that folds the iterator itself through a bound calls its own.
 
 struct Countdown(u32);
 
@@ -47,6 +47,14 @@ impl DoubleEndedIterator for Countdown {
     }
 }
 
+/// Folds through a bound, which reaches an iterator's own `fold` with the closure as the standard
+/// library's default would take it.
+fn saturated<I: Iterator<Item = u32>>(items: I) -> u32 {
+    items.fold(0, |sum, value| {
+        sum.saturating_mul(1000).saturating_add(value)
+    })
+}
+
 #[expect(
     clippy::while_let_on_iterator,
     reason = "the fixture holds `next` of a box of an iterator"
@@ -77,4 +85,5 @@ pub fn main() {
     for value in Box::new(Countdown(2)) {
         println!("loop {value}");
     }
+    println!("{}", saturated(Countdown(5)));
 }

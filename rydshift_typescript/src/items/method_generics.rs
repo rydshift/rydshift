@@ -116,6 +116,24 @@ impl<'a> TsCodegen<'_, 'a> {
                 .iter()
                 .filter(|param| matches!(param.kind, GenericParamKind::Type))
         };
+        // The method's own bounds say which of its parameters are sized, whose records are no
+        // object's.
+        let outer = self.bounds.borrow().clone();
+        self.bounds
+            .borrow_mut()
+            .extend(own.bounds.iter().map(selected));
+        let dictionaries = own
+            .bounds
+            .iter()
+            .enumerate()
+            // Whether a bound takes a dictionary is the declaration's, the same at every
+            // instance, which the dictionary's type is written at.
+            .filter(|(_, bound)| bound.mentions_parameters())
+            .filter_map(|(index, bound)| {
+                self.dictionary_parameter(first_dictionary.saturating_add(index), &selected(bound))
+            })
+            .collect();
+        self.bounds.replace(outer);
         MemberGenerics {
             type_params: type_parameters()
                 .map(|param| self.generic_parameter(&param.id))
@@ -134,20 +152,7 @@ impl<'a> TsCodegen<'_, 'a> {
                     })
                 })
                 .collect(),
-            dictionaries: own
-                .bounds
-                .iter()
-                .enumerate()
-                // Whether a bound takes a dictionary is the declaration's, the same at every
-                // instance, which the dictionary's type is written at.
-                .filter(|(_, bound)| bound.mentions_parameters())
-                .filter_map(|(index, bound)| {
-                    self.dictionary_parameter(
-                        first_dictionary.saturating_add(index),
-                        &selected(bound),
-                    )
-                })
-                .collect(),
+            dictionaries,
             required: self.bind_required(required),
             codecs: Vec::new(),
             caller: match caller {

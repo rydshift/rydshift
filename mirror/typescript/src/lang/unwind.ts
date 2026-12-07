@@ -28,7 +28,7 @@ export interface PayloadIdentities {
 export interface PayloadObject {
 	readonly layout?: SortLayout | undefined;
 	readonly data: unknown;
-	readonly vtable: { readonly typeId: string; readonly Any: { readonly typeId: string }; readonly [DROP_GLUE]?: (data: never) => unknown; readonly [COPY_KEY]?: string; readonly [PLACED]?: boolean };
+	readonly vtable: { readonly typeId: string; readonly Any: { readonly typeId: string }; readonly [DROP_GLUE]?: ((data: never) => unknown) | undefined; readonly [COPY_KEY]?: string; readonly [PLACED]?: boolean };
 }
 
 function object(data: unknown, typeId: string, layout?: SortLayout, drop?: (data: never) => unknown): PayloadObject {

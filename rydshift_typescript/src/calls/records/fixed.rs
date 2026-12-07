@@ -26,6 +26,12 @@ impl<'a> TsCodegen<'_, 'a> {
         if matches!(ty.peel_references(), Type::Std(StdType::PhantomData, _)) {
             return self.phantom_record(member);
         }
+        // Boxed text is the text, a string no change is made in, so its clone is the string.
+        if member == TraitRecordMember::Clone
+            && matches!(ty.peel_references(), Type::Std(StdType::Box, held) if held.first() == Some(&Type::Str))
+        {
+            return Some(self.runtime_member(RuntimeValue::Str, member.as_str()));
+        }
         // A `NonZero` has the records of the integer it holds but for its parse, which refuses
         // a zero.
         if member == TraitRecordMember::FromStr
@@ -83,6 +89,58 @@ impl<'a> TsCodegen<'_, 'a> {
             });
         }
         Some(self.runtime_member(fixed_namespace(ty, self.program)?, member.as_str()))
+    }
+
+    /// The record of `member` for `ty` where each part of it has a fixed one: a tuple's and an
+    /// option's built of their parts', as the standard library's impls are.
+    pub(crate) fn composed_trait_record(
+        &self,
+        member: TraitRecordMember,
+        ty: &Type,
+    ) -> Option<JsExpression<'a>> {
+        if let Some(fixed) = self.fixed_trait_record(member, ty) {
+            return Some(fixed);
+        }
+        match ty {
+            Type::Tuple(parts) => {
+                let records = parts
+                    .iter()
+                    .map(|part| self.composed_trait_record(member, part))
+                    .collect::<Option<Vec<_>>>()?;
+                // The record is of the tuple it is given, which its parts' cannot name.
+                Some(self.js.call_typed(
+                    self.runtime_member(RuntimeValue::Tuple, member.as_str()),
+                    vec![self.compile_type(ty)],
+                    [self.js.array(records)],
+                ))
+            }
+            Type::Std(StdType::Option, arguments) => {
+                let [held] = arguments.as_slice() else {
+                    return None;
+                };
+                Some(self.js.call(
+                    self.runtime_member(RuntimeValue::Option, member.as_str()),
+                    [self.composed_trait_record(member, held)?],
+                ))
+            }
+            Type::Unit
+            | Type::Never
+            | Type::Bool
+            | Type::Char
+            | Type::Str
+            | Type::Int(_)
+            | Type::Float(_)
+            | Type::Parameter(_)
+            | Type::Projection { .. }
+            | Type::Reference { .. }
+            | Type::Array { .. }
+            | Type::Slice(_)
+            | Type::Function { .. }
+            | Type::TraitObject(_)
+            | Type::Adt(..)
+            | Type::Std(..)
+            | Type::Host(_) => None,
+        }
     }
 
     fn future_record(&self, arguments: &[Type]) -> Option<JsExpression<'a>> {
@@ -373,6 +431,8 @@ pub(crate) fn fixed_namespace(ty: &Type, program: &TsProgram) -> Option<RuntimeV
         Type::Std(StdType::CharToUppercase, _) => RuntimeValue::ToUppercase,
         Type::Std(StdType::ExitCode, _) => RuntimeValue::ExitCode,
         Type::Std(StdType::FmtArguments, _) => RuntimeValue::Fmt,
+        // A formatter's one impl is `fmt::Write`, which writes what it formats.
+        Type::Std(StdType::Formatter, _) => RuntimeValue::Formatter,
         Type::Std(StdType::PanicLocation, _) => RuntimeValue::Location,
         Type::Std(StdType::Waker, _) => RuntimeValue::Waker,
         Type::Std(StdType::Context, _) => RuntimeValue::Context,

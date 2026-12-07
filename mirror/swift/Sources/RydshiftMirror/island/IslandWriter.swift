@@ -3,12 +3,22 @@
 /// significant first; a length is a `u32` before what it counts.
 public struct IslandWriter {
     private(set) var bytes: [UInt8] = []
+    /// How deep the values being written are lent for the call by shared references.
+    var lending = 0
+    /// What holds each value of a `Copy` type the bytes hand the island by its address, held as
+    /// long as the bytes are, so the island reads the value before it is let go of.
+    private(set) var kept: [IslandKept] = []
 
     public init() {}
 
     /// A writer that holds `bytes` already.
     init(bytes: [UInt8]) {
         self.bytes = bytes
+    }
+
+    /// Holds `value` as long as the bytes are.
+    mutating func keep(_ value: IslandKept) {
+        kept.append(value)
     }
 
     /// The bytes of an integer, least significant first.

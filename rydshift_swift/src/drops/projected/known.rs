@@ -29,6 +29,23 @@ impl SwiftCodegen<'_> {
         {
             return Some(equality.value.clone());
         }
+        // An iterable's iterator yields its items, as `IntoIterator` declares of it.
+        if let Type::Projection {
+            trait_ref,
+            associated: AssociatedTypeId::Std(StdAssociatedType::Item),
+        } = projected
+            && trait_ref.trait_id == TraitId::Std(StdTrait::Iterator)
+            && let Type::Projection {
+                trait_ref: iterable,
+                associated: AssociatedTypeId::Std(StdAssociatedType::IntoIter),
+            } = &trait_ref.self_ty
+            && iterable.trait_id == TraitId::Std(StdTrait::IntoIterator)
+        {
+            return Some(Type::Projection {
+                trait_ref: iterable.clone(),
+                associated: AssociatedTypeId::Std(StdAssociatedType::Item),
+            });
+        }
         let Type::Projection {
             trait_ref,
             associated: AssociatedTypeId::Std(associated),

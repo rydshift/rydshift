@@ -334,6 +334,10 @@ impl Comparison {
         match function {
             CmpFunction::PartialEq => Comparison::Operator(BinaryOp::Eq),
             CmpFunction::PartialNe => Comparison::Operator(BinaryOp::Ne),
+            // The witness of `PartialEq` carries what the program's impl of `Eq` writes.
+            CmpFunction::AssertReceiverIsTotalEq => {
+                Comparison::Witness("assertReceiverIsTotalEq", StdTrait::PartialEq)
+            }
             CmpFunction::PartialLt => Comparison::Operator(BinaryOp::Lt),
             CmpFunction::PartialLe => Comparison::Operator(BinaryOp::Le),
             CmpFunction::PartialGt => Comparison::Operator(BinaryOp::Gt),

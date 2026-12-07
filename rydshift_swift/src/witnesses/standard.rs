@@ -203,18 +203,6 @@ impl SwiftCodegen<'_> {
             Type::Std(mapping @ (StdType::CharToLowercase | StdType::CharToUppercase), _) => {
                 return self.case_mapping_witness(*mapping, witnessed, ty, proof, span);
             }
-            // A box's impls are its value's, by the impl its value's proof selects.
-            Type::Std(StdType::Box, _) => match witnessed {
-                Witnessed::Format(FmtTrait::Debug | FmtTrait::Display)
-                | Witnessed::Clone
-                | Witnessed::PartialEq
-                | Witnessed::PartialOrd
-                | Witnessed::Ord
-                | Witnessed::Hash => self
-                    .swift_type(ty, Some(span))?
-                    .member(name, vec![nested(0)?]),
-                Witnessed::Format(_) | Witnessed::Copy | Witnessed::Hasher => return absent(),
-            },
             Type::Float(float) => match witnessed {
                 Witnessed::Format(
                     FmtTrait::Display | FmtTrait::Debug | FmtTrait::LowerExp | FmtTrait::UpperExp,
@@ -463,7 +451,8 @@ impl SwiftCodegen<'_> {
             }
             // What wraps one value: its witnesses are what it holds, or the runtime's of it.
             Type::Std(
-                StdType::ManuallyDrop
+                StdType::Box
+                | StdType::ManuallyDrop
                 | StdType::UnsafeCell
                 | StdType::OnceCell
                 | StdType::OnceLock

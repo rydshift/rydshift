@@ -1,13 +1,40 @@
 //! A dependency's types whose values stay in the program's island, and one whose public fields
-//! this crate reads, builds and matches in its own code, which is set aside for the island. A
+//! this crate reads, builds and matches in its own code, which is set aside for the island, or
+//! which is an island function, as a generic one taken as a value is, its type parameter standing
+//! for the program's value by a proxy. A
 //! generic method of the dependency's impl for one, called here or reached through generic code
 //! that requires its trait, and a type of the dependency that holds one, are reached from this
 //! crate's island; so is the dependency's impl of its trait for text, which gives a value the
-//! island keeps that borrows the text, called here or through generic code.
+//! island keeps that borrows the text, called here or through generic code. A list only the
+//! dependency can build, generic over what it holds, is lent to this crate's island with such
+//! values in it. A failure that boxes such a value, generic over its style by a marker alone, is
+//! shown by the style's island function, lent the failure, directly and through the generic
+//! method that calls it.
+
+use std::fmt::Display;
 
 use fixtures_islands_handle_dependency::{
-    Bag, IslandValue, Lettered, Marked, Sack, fill, first_letter,
+    Bag, Failure, IslandValue, Lettered, Listed, Marked, Plain, Sack, Style, fill, first_letter,
 };
+
+/// Reads through a raw pointer, which sets the function around it aside.
+macro_rules! set_aside {
+    () => {
+        let value = 0_u8;
+        let pointer = &value as *const u8;
+        let _ = unsafe { pointer.read() };
+    };
+}
+
+/// The labels and totals of a list only the dependency can build, generic over what it lists,
+/// lent to this crate's island: a copy of each value the list holds, read where the island keeps
+/// it, and let go of without a destructor once the call is over.
+fn listing(listed: &Listed<IslandValue, Bag>) -> String {
+    set_aside!();
+    let labels: Vec<&str> = listed.values().map(IslandValue::label).collect();
+    let totals: Vec<u32> = listed.separators().map(Bag::total).collect();
+    format!("{labels:?} {totals:?}")
+}
 
 /// Builds a value the dependency's island keeps, from this crate's own island code.
 fn marked(label: &str, count: u32) -> Marked {
@@ -28,6 +55,12 @@ fn marked_label(marked: &mut Marked) -> String {
 fn counted(marked: &Marked) -> bool {
     let Marked { pointer, count, .. } = marked;
     pointer.is_null() && *count > 2
+}
+
+/// Generic, and taken as a value: an island function, its type parameter standing for the
+/// program's value by a proxy, reading the fields in this crate's island.
+fn suffixed<T: Display>(marked: &Marked, suffix: T) -> String {
+    format!("{}{suffix}", marked.label)
 }
 
 /// Extends a bag through the dependency's generic method, in this crate's island.
@@ -85,6 +118,8 @@ pub fn main() {
     println!("leaving {}", last.label());
     let mut mark = marked("mark", 2);
     println!("{} {}", marked_label(&mut mark), counted(&mark));
+    let suffix: fn(&Marked, u8) -> String = suffixed;
+    println!("{} {}", suffix(&mark, 1), suffixed(&mark, "!"));
     println!("{} {}", extended(), filled());
     let held = sack("sack");
     println!("{}", sacked(&held));
@@ -94,4 +129,15 @@ pub fn main() {
         initial("ünder"),
         initial("")
     );
+    let mut listed = Listed::new();
+    listed.push(IslandValue::new("one"), Bag::new());
+    let mut filled_bag = Bag::new();
+    fill(&mut filled_bag, 4);
+    listed.push(IslandValue::new("two"), filled_bag);
+    listed.push(IslandValue::new("three"), Bag::new());
+    println!("{}", listing(&listed));
+    println!("{}", listing(&Listed::new()));
+    let failure: Failure = Failure::new("no input");
+    println!("{} / {}", Plain::show(&failure), failure.shown());
+    println!("{}", Failure::<Plain>::new("7").shown());
 }

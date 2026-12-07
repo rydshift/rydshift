@@ -2,8 +2,9 @@
 //! fixtures::boxed_iterators, fixtures::loop_sources.
 //! An iterator reached through what holds it: a box forwards `next`, `size_hint`, `nth`,
 //! `next_back` and `len` and takes Rust's defaults for the rest (an override of `fold` it holds
-//! is not called); a `&mut`, a `Box<dyn Iterator>` and a box of a box handed to generic code; the
-//! standard iterable traits through bounds; `for` loops over lent, boxed and borrowed sources.
+//! is not called, and generic code folding the iterator itself calls it); a `&mut`, a
+//! `Box<dyn Iterator>` and a box of a box handed to generic code; the standard iterable traits
+//! through bounds; `for` loops over lent, boxed and borrowed sources.
 
 use std::collections::{BTreeMap, BTreeSet, BinaryHeap, HashMap, HashSet, VecDeque};
 use std::iter::{Product, Sum};
@@ -66,6 +67,12 @@ fn total<I: Iterator<Item = u32>>(iterator: I) -> u32 {
 
 fn folded<I: Iterator<Item = u32>>(iterator: I) -> u32 {
     iterator.fold(0, |sum, item| sum * 10 + item)
+}
+
+fn saturated<I: Iterator<Item = u32>>(items: I) -> u32 {
+    items.fold(0, |sum, value| {
+        sum.saturating_mul(1000).saturating_add(value)
+    })
 }
 
 fn back<I: DoubleEndedIterator<Item = u32> + ?Sized>(iterator: &mut I) -> Option<u32> {
@@ -141,6 +148,7 @@ fn boxes() {
     let mut borrowed = &mut source;
     println!("{:?} {}", borrowed.next(), folded(&mut borrowed));
     println!("{:?} {}", source.next(), Box::new(Countdown(6)).count());
+    println!("{}", saturated(Countdown(5)));
     let mut concrete = vec![1_u32, 2, 3].into_iter();
     let ends: &mut dyn DoubleEndedIterator<Item = u32> = &mut concrete;
     println!("{:?} {:?}", back(ends), ends.next());

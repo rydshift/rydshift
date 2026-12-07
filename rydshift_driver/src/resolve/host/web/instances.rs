@@ -26,6 +26,9 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
     /// function it monomorphizes that is written in it, closures among them.
     pub(in crate::resolve) fn owner_instances(&self, owner: DefId) -> Vec<GenericArgsRef<'tcx>> {
         crate::resolve::mono::root_instances(self.resolver.tcx, owner)
+            .into_iter()
+            .filter(|arguments| !self.resolver.made_by_island_only(owner, arguments))
+            .collect()
     }
 
     /// `ty`, written in `owner`, at the instance of it `arguments` make.

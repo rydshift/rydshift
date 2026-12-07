@@ -23,6 +23,8 @@ take, and what each costs in parity. Sections 1 to 3 and 6 are here; the rest ar
   language.
 - [`catalog-library.md`](catalog-library.md): §5.10 to §5.18, the decisions about the
   library, the output and the platform.
+- [`generic-islands.md`](generic-islands.md): how a generic function that needs an island is
+  called by the program, at proxies that reach the program's own implementations.
 
 ## 1. Motivation
 

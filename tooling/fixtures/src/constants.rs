@@ -1,7 +1,7 @@
 //! Constants and statics: a constant whose value is a block with locals of its own, one that is
 //! a new value at each use, one repeated into an array, statics read where they are, and the
 //! elements of a local array written in place, nested, through a reference and checked against
-//! its bounds.
+//! its bounds; and a standard constant that is a tuple, read as the value it evaluates to.
 
 const LIMIT: u32 = 10;
 const SQUARE: i32 = {
@@ -25,6 +25,7 @@ static TABLE: [u8; 4] = [1, 2, 4, 8];
 
 pub fn main() {
     println!("{} {}", LIMIT, SQUARE);
+    println!("{:?}", char::UNICODE_VERSION);
     for name in NAMES {
         println!("{name}");
     }

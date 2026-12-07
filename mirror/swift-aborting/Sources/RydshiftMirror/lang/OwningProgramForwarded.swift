@@ -82,6 +82,14 @@ public struct ProgramError<Own: ErrorWitness, Held: ProgramHolder>: ErrorWitness
     public static func source(_ value: Held) -> DynError? {
         Own.source(value.programValue(Own.Value.self))
     }
+
+    public static func description(_ value: Held) -> Str {
+        Own.description(value.programValue(Own.Value.self))
+    }
+
+    public static func cause(_ value: Held) -> DynError? {
+        Own.cause(value.programValue(Own.Value.self))
+    }
 }
 
 /// The `ToString` of the program's value a function generic code holds was made of.
@@ -330,6 +338,12 @@ public struct ProgramBuildHasher<Own: BuildHasherWitness, Held: ProgramHolder>: 
 
     public static func buildHasher(_ state: Held) -> Hashing.Value {
         Own.buildHasher(state.programValue(Own.Value.self))
+    }
+
+    public static func hashOne<Hashed, HashedBy: HashWitness>(
+        _ state: Held, _ value: Hashed, _ hashed: HashedBy.Type
+    ) -> UInt64 where HashedBy.Value == Hashed {
+        Own.hashOne(state.programValue(Own.Value.self), value, hashed)
     }
 }
 

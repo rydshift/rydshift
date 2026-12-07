@@ -149,10 +149,13 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             | StdTraitMethodName::ExtendReserve
             | StdTraitMethodName::TypeId
             | StdTraitMethodName::Source
+            | StdTraitMethodName::Description
+            | StdTraitMethodName::Cause
             | StdTraitMethodName::Hasher(_)
             | StdTraitMethodName::RangeBounds(_)
             | StdTraitMethodName::Report
-            | StdTraitMethodName::BuildHasher => return None,
+            | StdTraitMethodName::BuildHasher
+            | StdTraitMethodName::HashOne => return None,
             StdTraitMethodName::Write(_)
             | StdTraitMethodName::IoWrite(_)
             | StdTraitMethodName::IoRead(_)

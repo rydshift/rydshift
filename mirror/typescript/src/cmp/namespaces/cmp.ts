@@ -13,4 +13,5 @@ export {
 	greaterThan as gt,
 	greaterOrEqual as ge,
 	notEqual as ne,
+	assertReceiverIsTotalEq,
 } from "../cmp.ts";

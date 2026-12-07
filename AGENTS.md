@@ -22,7 +22,7 @@ runtime is a SwiftPM package tested with Swift Testing, on the Swift `.swift-ver
 
 - `cargo_rydshift/`: `cargo rydshift`, the launcher, on a stable toolchain: installs the pinned
   nightly and the driver, runs the driver, and installs plugins (`docs/driver.md`).
-- `rydshift_driver/`: the compiler. `src/pipeline.rs` is its stages as types (`Analyzed` →
+- `rydshift_driver/`: the compiler. `src/pipeline/` is its stages as types (`Analyzed` →
   `Classified` → `Selected` → `Resolved` → `Generated`); `src/resolve/` is the only code that
   touches rustc and makes every decision about what the Rust means (`docs/driver.md`).
 - `rydshift_ir/`: the IR, the `Codegen` contract a back end implements, the plugin protocol,

@@ -161,6 +161,8 @@ final class ThreadState: @unchecked Sendable {
     var hostPanic: Panic? = nil
     /// The text of the last error of the program's the island had formatted on this thread.
     var errorText: [UInt8] = []
+    /// What the program answered the island's last call of one of its methods on this thread.
+    var proxyAnswer: [UInt8] = []
 
     init(_ thread: RustThread) {
         self.thread = thread

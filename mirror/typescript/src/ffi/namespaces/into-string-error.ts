@@ -4,5 +4,5 @@ export {
 	DebugIntoStringError as Debug,
 	DisplayIntoStringError as Display,
 	EqIntoStringError as PartialEq,
-	ErrorIntoStringError as Error,
+	sourceIntoStringError as source,
 } from "../records.ts";

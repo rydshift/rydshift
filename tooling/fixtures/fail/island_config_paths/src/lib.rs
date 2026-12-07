@@ -9,7 +9,7 @@
 //~? ERROR rydshift: `[island]` sets `island_config_paths::Shape::area` aside, and it cannot be set aside by name: it is a method its trait provides
 //~? ERROR rydshift: `[island]` sets `island_config_paths::Point::fmt` aside, and 2 items have that path
 
-use std::collections::HashMap;
+use std::cell::Cell;
 use std::fmt;
 
 pub const LIMIT: u32 = 10;
@@ -49,9 +49,9 @@ impl fmt::Debug for Point {
     }
 }
 
-pub fn total(counts: &HashMap<String, u32>) -> u32 {
-    //~^ ERROR rydshift: `[island]` sets `total` aside, and it cannot be an island function: its parameter `counts` is a `&std::collections::HashMap<std::string::String, u32>`, and a `std::collections::HashMap<std::string::String, u32>` does not cross
-    counts.values().sum()
+pub fn total(counts: &Cell<u32>) -> u32 {
+    //~^ ERROR rydshift: `[island]` sets `total` aside, and it cannot be an island function: its parameter `counts` is a `&std::cell::Cell<u32>`, and a `std::cell::Cell<u32>` does not cross
+    counts.get()
 }
 
 pub fn checksum(bytes: &[u8]) -> u32 {

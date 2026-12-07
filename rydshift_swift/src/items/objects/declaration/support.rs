@@ -3,8 +3,8 @@
 use super::super::layout::LAYOUT_FIELD;
 use super::{COUNTED, GLUE, Holder, VALUE_FIELD, format_method_name, param, witness_value};
 use crate::drops::glues::VALUE;
-use crate::items::objects::ERROR_SOURCE;
 use crate::items::objects::shape::{Formatted, Receiver};
+use crate::items::objects::{ERROR_HELD, ErrorMethod, IDENTITY_FIELD};
 use crate::runtime::Runtime;
 use crate::runtime::thrown::{panic_type, panics};
 use crate::swift::{
@@ -200,30 +200,70 @@ pub(super) fn any_implementation(holder: Holder, witness: SwiftType) -> SwiftFun
     function
 }
 
-pub(super) fn error_source_requirement() -> SwiftFunction {
+pub(super) fn error_requirement(method: ErrorMethod) -> SwiftFunction {
     SwiftFunction {
-        name: ERROR_SOURCE.to_owned(),
+        name: method.requirement().to_owned(),
         is_static: false,
         generics: Vec::new(),
         params: Vec::new(),
         throws: Some(panics()),
-        output: SwiftType::Named {
-            path: vec!["Swift".to_owned(), "Optional".to_owned()],
-            arguments: vec![Runtime::DynError.ty(Vec::new())],
-        },
+        output: method.output(),
         requirements: Vec::new(),
         body: None,
     }
 }
 
-/// The source of the value `holder` holds, by `witness`, the impl of `Error` its impl stands on.
-pub(super) fn error_source_implementation(holder: Holder, witness: SwiftType) -> SwiftFunction {
+/// The requirements of an object of a trait that stands on `Error`: each of its methods, and what
+/// a `dyn Error` made of the object downcasts by.
+pub(super) fn error_requirements() -> [SwiftFunction; 4] {
+    let [source, description, cause] = ErrorMethod::ALL.map(error_requirement);
+    let held = SwiftFunction {
+        name: ERROR_HELD.to_owned(),
+        is_static: false,
+        generics: Vec::new(),
+        params: Vec::new(),
+        throws: None,
+        output: Runtime::DynError.ty(Vec::new()).member("Held", Vec::new()),
+        requirements: Vec::new(),
+        body: None,
+    };
+    [source, description, cause, held]
+}
+
+/// `errorHeld` of an object that holds its value as `holder` says, by `witness`: the identity it
+/// keeps, and a shared borrow of the value or the place it lends.
+pub(super) fn error_held_implementation(holder: Holder, witness: SwiftType) -> SwiftFunction {
+    let value = Expression::SelfValue.member(VALUE_FIELD);
+    let (label, held) = match holder {
+        Holder::Boxed => ("place", mutable_box_reference(witness_value(&witness))),
+        Holder::Placed => ("place", value),
+        Holder::Lent => ("shared", value),
+    };
+    let made = Runtime::DynError.value().member("Held").call_with(vec![
+        Argument::unlabelled(Expression::SelfValue.member(IDENTITY_FIELD)),
+        Argument {
+            label: Some(label.to_owned()),
+            value: held,
+        },
+    ]);
+    let [.., mut function] = error_requirements();
+    function.body = Some(vec![Statement::Return(Some(made))]);
+    function
+}
+
+/// What `method` gives of the value `holder` holds, by `witness`, the impl of `Error` its impl
+/// stands on.
+pub(super) fn error_implementation(
+    method: ErrorMethod,
+    holder: Holder,
+    witness: SwiftType,
+) -> SwiftFunction {
     let called_on = receiver(holder, Receiver::Shared, witness_value(&witness))
         .unwrap_or(Expression::SelfValue.member(VALUE_FIELD));
-    let mut function = error_source_requirement();
+    let mut function = error_requirement(method);
     function.body = Some(vec![Statement::Return(Some(
         Expression::TypeName(witness)
-            .member("source")
+            .member(method.method())
             .call(vec![called_on])
             .tried(),
     ))]);

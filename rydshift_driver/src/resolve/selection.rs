@@ -37,6 +37,12 @@ pub(super) fn select_impl<'tcx>(
 ) -> Option<SelectedImpl<'tcx>> {
     let (infcx, param_env) = tcx.infer_ctxt().build_with_typing_env(typing_env);
     let trait_ref = revealed_obligation(tcx, trait_ref);
+    // A bound that names no parameter but a lifetime, as `&'a str: Ord`, is a where clause
+    // rustc prefers, but holds by an impl wherever it holds, as codegen proves it.
+    let erased = tcx.erase_and_anonymize_regions(trait_ref);
+    if !param_env.is_empty() && !erased.has_non_region_param() {
+        return select_impl(tcx, TypingEnv::fully_monomorphized(), erased);
+    }
     let obligation = Obligation::new(tcx, ObligationCause::dummy(), param_env, trait_ref);
     let mut selection = SelectionContext::new(&infcx);
     let source = match selection.select(&obligation) {

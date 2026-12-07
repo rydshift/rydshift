@@ -1,9 +1,11 @@
 //! Covers: fixtures_islands::island_tuples_arrays, fixtures_islands::island_options.
 //! Composite values across an island's boundary: tuples to eight fields, nested and with unit
-//! fields, arrays of values, of arrays and of strings, empty ones, 128-bit integers; and options
-//! and results of whatever they hold and however deep, passed on by `?` in translated code.
+//! fields, arrays of values, of arrays and of strings, empty ones, 128-bit integers; options and
+//! results of whatever they hold and however deep, passed on by `?` in translated code; and a
+//! `ControlFlow` each way.
 
 use crate::aside::set_aside;
+use std::ops::ControlFlow;
 
 fn swapped(pair: (u8, String)) -> (String, u8) {
     set_aside!();
@@ -288,7 +290,22 @@ fn options() {
     }
 }
 
+/// A `ControlFlow` each way, of different types when it breaks and when it continues.
+fn flowed(flow: ControlFlow<u8, String>) -> ControlFlow<String, u32> {
+    set_aside!();
+    match flow {
+        ControlFlow::Continue(text) => match text.parse::<u32>() {
+            Ok(number) => ControlFlow::Continue(number + 1),
+            Err(_) => ControlFlow::Break(format!("not a number: {text}")),
+        },
+        ControlFlow::Break(code) => ControlFlow::Break(format!("broke with {code}")),
+    }
+}
+
 pub fn main() {
+    println!("{:?}", flowed(ControlFlow::Continue(String::from("41"))));
+    println!("{:?}", flowed(ControlFlow::Continue(String::from("forty"))));
+    println!("{:?}", flowed(ControlFlow::Break(7)));
     tuples();
     options();
 }

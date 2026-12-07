@@ -61,7 +61,7 @@ impl<'ir> Lowering<'ir, '_> {
         let programs = self.module.program_callables(
             parent,
             &function.generics,
-            &call.type_arguments,
+            (&call.type_arguments, None),
             &call.proofs,
             span,
         )?;
@@ -240,6 +240,7 @@ impl<'ir> Lowering<'ir, '_> {
                 Owner::Module | Owner::Inherent(_) | Owner::TraitImpl(_) | Owner::Trait(_) => None,
             },
             selected: None,
+            self_ty: None,
         };
         let argument_types: Vec<&Type> = arguments.iter().map(|argument| &argument.ty).collect();
         let handed = self.handed_callables(

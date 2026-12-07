@@ -37,7 +37,7 @@ mod types;
 mod untranslated;
 
 use std::cell::{Cell, RefCell};
-use std::collections::{BTreeMap, BTreeSet, HashMap};
+use std::collections::{BTreeMap, BTreeSet, HashMap, HashSet};
 
 use decisions::{ItemDecisions, TsProgram};
 use drops::temporaries::{Holder, TemporaryFrame};
@@ -49,7 +49,7 @@ use kernels::KernelUse;
 use names::NameScope;
 use naming::{Naming, RecordForm};
 use oxc_allocator::Allocator;
-use oxc_ast::ast::{Expression as JsExpression, Statement, TSType};
+use oxc_ast::ast::{Expression as JsExpression, Statement};
 use paths::module_file;
 use runtime::RuntimeValue;
 use runtime::types::RuntimeType;
@@ -63,7 +63,7 @@ use rydshift_ir::expression::Expression;
 use rydshift_ir::generics::{GenericParamId, TraitRef};
 use rydshift_ir::pattern::AlternativesId;
 use rydshift_ir::plugin::Islands;
-use rydshift_ir::symbol::{LocalId, SpanId, SymbolId, TargetId};
+use rydshift_ir::symbol::{CrateKey, LocalId, SpanId, SymbolId, TargetId};
 use rydshift_ir::types::Type;
 use rydshift_ir::{Crate, Module};
 
@@ -211,10 +211,19 @@ pub struct TsCodegen<'ir, 'a> {
     /// Record types of traits of other modules this one refers to, with the name each is
     /// imported under.
     record_imports: RefCell<BTreeMap<(SymbolId, RecordForm), String>>,
+    /// Interfaces of the types impls of other modules give, by impl and exported name, with the
+    /// name each is imported under.
+    lambda_imports: RefCell<BTreeMap<(SymbolId, String), String>>,
     /// The projections each trait's record types are generic over, after its parameters.
     record_parameters: RefCell<HashMap<SymbolId, std::rc::Rc<Vec<Type>>>>,
+    /// The traits whose record types are being written out at a bound, outermost first, inside
+    /// which a record of one of them again is named.
+    written_out_records: RefCell<Vec<SymbolId>>,
     /// The name the crate's island is imported under, once a function of the module reaches it.
     island_local: RefCell<Option<String>>,
+    /// The name the island of each crate it links is imported under, once a value the module
+    /// drops or copies is one that crate's island keeps.
+    linked_islands: RefCell<BTreeMap<CrateKey, String>>,
     /// The body of the function being generated.
     body: Cell<Option<&'ir Body>>,
     /// The item being generated, whose translation decides what its code does.
@@ -238,6 +247,9 @@ pub struct TsCodegen<'ir, 'a> {
     proof_dictionaries: RefCell<HashMap<usize, BoundDictionary>>,
     projections: RefCell<HashMap<Type, Type>>,
     projection_names: RefCell<HashMap<Type, String>>,
+    /// The keys of the projections named that a method's own bound introduces, which the records
+    /// of the method's trait are generic over whatever the type it is written at gives them.
+    bound_names: RefCell<HashSet<Type>>,
     /// While the interface of an impl's value of a generic associated type is written, the
     /// position of each type parameter of the value's own among the arguments it reads.
     lambda_arguments: RefCell<HashMap<GenericParamId, usize>>,
@@ -248,7 +260,15 @@ pub struct TsCodegen<'ir, 'a> {
     /// by the projection as it is: a type generic over types of its own is applied to its
     /// arguments there, as what a use hands is too.
     applied_names: RefCell<HashMap<Type, String>>,
+    /// Type parameters written under another name than their own where they are in scope:
+    /// a provided method's, in a member of an impl's record whose parameters have the name.
+    renamed_parameters: RefCell<HashMap<GenericParamId, String>>,
+    /// Whether an island function's binding is written, whose slice of values the island keeps
+    /// is where they are rather than a slice of handles.
+    island_signature: Cell<bool>,
     callable_parameters: RefCell<HashMap<GenericParamId, Type>>,
+    /// While a proxy's method is forwarded, each slot's type and its holder's codec, by member.
+    slot_codecs: RefCell<Vec<(Type, String, &'static str)>>,
     /// Whether calls through callable type parameters take Rust's caller locations.
     located_callable_parameters: Cell<bool>,
     /// The result parameter and accumulated type of an `Iterator::try_fold` override.
@@ -328,6 +348,9 @@ pub struct TsCodegen<'ir, 'a> {
     /// The binding that formats the trait object inside the wrappers of a fat pointer, while
     /// the record of those wrappers is being built.
     dyn_record: RefCell<Option<String>>,
+    /// The records being built that a record they hold refers back to (`Recurrence::Enclosing`),
+    /// innermost last, each by the trait and types it proves and the binding it is made as.
+    knots: RefCell<Vec<(rydshift_ir::generics::TraitRef, String)>>,
     /// The code is written into a file beside the module's own, a worker's module, which
     /// imports what the module declares as any other module does.
     beside: Cell<bool>,
@@ -353,8 +376,11 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
             imports: RefCell::default(),
             type_imports: RefCell::default(),
             record_imports: RefCell::default(),
+            lambda_imports: RefCell::default(),
             record_parameters: RefCell::default(),
+            written_out_records: RefCell::default(),
             island_local: RefCell::default(),
+            linked_islands: RefCell::default(),
             body: Cell::new(None),
             item: Cell::new(None),
             runtime_held: Cell::new(false),
@@ -374,10 +400,14 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
             proof_dictionaries: RefCell::default(),
             projections: RefCell::default(),
             projection_names: RefCell::default(),
+            bound_names: RefCell::default(),
             lambda_arguments: RefCell::default(),
             family_values: RefCell::default(),
             applied_names: RefCell::default(),
+            renamed_parameters: RefCell::default(),
+            island_signature: Cell::new(false),
             callable_parameters: RefCell::default(),
+            slot_codecs: RefCell::default(),
             located_callable_parameters: Cell::new(true),
             try_fold: RefCell::new(None),
             parameter_glue: RefCell::default(),
@@ -416,6 +446,7 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
             guarded_bindings: Cell::new(false),
             beside: Cell::new(false),
             dyn_record: RefCell::default(),
+            knots: RefCell::default(),
         }
     }
 
@@ -445,51 +476,13 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
     }
 
     fn generic_parameter(&self, id: &GenericParamId) -> String {
+        if let Some(name) = self.renamed_parameters.borrow().get(id) {
+            return name.clone();
+        }
         naming::generic_parameter(id, self.naming.scopes.get(&self.module.id))
     }
 
     fn const_parameter(&self, id: &GenericParamId) -> String {
         naming::const_parameter(id, self.naming.scopes.get(&self.module.id))
-    }
-
-    /// The name this module binds a runtime export under: its own, unless an item of the module
-    /// has it.
-    fn runtime_local(&self, name: &'static str) -> &str {
-        self.naming
-            .runtime_aliases
-            .get(&(self.module.id, name))
-            .map_or(name, String::as_str)
-    }
-
-    /// A runtime value, imported under its name.
-    fn runtime(&self, value: RuntimeValue) -> JsExpression<'a> {
-        self.runtime_values.borrow_mut().insert(value);
-        self.js.ident(self.runtime_local(value.as_str()))
-    }
-
-    /// `Namespace.member`.
-    fn runtime_member(&self, namespace: RuntimeValue, member: &str) -> JsExpression<'a> {
-        self.js.member(self.runtime(namespace), member)
-    }
-
-    /// A runtime type, imported under its name.
-    fn runtime_type(&self, ty: RuntimeType) -> TSType<'a> {
-        self.runtime_types.borrow_mut().insert(ty);
-        self.js.ty_ref(self.runtime_local(ty.as_str()), Vec::new())
-    }
-
-    /// The name a runtime type is imported under, as a declaration that names it is written.
-    fn runtime_type_name(&self, ty: RuntimeType) -> String {
-        self.runtime_types.borrow_mut().insert(ty);
-        self.runtime_local(ty.as_str()).to_owned()
-    }
-
-    fn runtime_type_with_arguments(
-        &self,
-        ty: RuntimeType,
-        arguments: Vec<TSType<'a>>,
-    ) -> TSType<'a> {
-        self.runtime_types.borrow_mut().insert(ty);
-        self.js.ty_ref(self.runtime_local(ty.as_str()), arguments)
     }
 }

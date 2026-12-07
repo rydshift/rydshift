@@ -7,9 +7,11 @@ mod value;
 mod writes;
 
 use oxc_ast::ast::Statement;
-use rydshift_ir::call::ProofSource;
+use rydshift_ir::call::{ProofSource, TraitId};
 use rydshift_ir::generics::{GenericParamKind, TraitRef};
 use rydshift_ir::item::Impl;
+use rydshift_ir::std_item::StdTrait;
+use rydshift_ir::std_item::cmp::EqMethod;
 use rydshift_ir::types::Type;
 
 use super::super::calls::instantiate::instantiate_type;
@@ -26,7 +28,7 @@ impl<'a> TsCodegen<'_, 'a> {
         let Some(trait_ref) = implementation.trait_ref.as_ref() else {
             return Vec::new();
         };
-        if !runtime_bound(trait_ref.trait_id) {
+        if !runtime_bound(trait_ref.trait_id) && !self.asserts_total_eq(implementation) {
             return Vec::new();
         }
         self.proof_dictionaries.borrow_mut().clear();
@@ -34,6 +36,27 @@ impl<'a> TsCodegen<'_, 'a> {
         self.bounds
             .borrow_mut()
             .clone_from(&implementation.generics.bounds);
+        self.bind_impl_projections(implementation, trait_ref);
+        let mut statements = self.family_lambdas(implementation);
+        // Each associated type of its own parameters that the records of its bounds or the type
+        // it is for name is a type parameter of the record's factory, as of a generic function.
+        let (before, associated) = self.bind_own_projections(
+            &implementation.generics,
+            std::iter::once(&implementation.self_ty).chain(trait_ref.types()),
+        );
+        statements.extend(self.within_item(implementation.symbol, || {
+            self.impl_record_statement(implementation, trait_ref, glue_params, &associated)
+        }));
+        self.restore_projections(before);
+        self.family_values.borrow_mut().clear();
+        statements
+    }
+
+    /// Binds what is known of the associated types where the record of `implementation`, an
+    /// impl of `trait_ref`, is written: what the impl, its trait and the impls of its bounds fix
+    /// them at, and no name a scope before it bound.
+    fn bind_impl_projections(&self, implementation: &Impl, trait_ref: &TraitRef) {
+        self.projection_names.borrow_mut().clear();
         self.projections.borrow_mut().clear();
         self.projections.borrow_mut().extend(
             implementation
@@ -126,19 +149,58 @@ impl<'a> TsCodegen<'_, 'a> {
                     })
                 }),
         );
-        let mut statements = self.family_lambdas(implementation);
-        // Each associated type of its own parameters that the records of its bounds or the type
-        // it is for name is a type parameter of the record's factory, as of a generic function.
+    }
+
+    /// The associated types the record factory of `implementation` declares a type parameter
+    /// for after the impl's own, in the order it declares them, as the impl alone decides them.
+    pub(crate) fn factory_projection_keys(&self, implementation: &Impl) -> Vec<Type> {
+        let Some(trait_ref) = implementation.trait_ref.as_ref() else {
+            return Vec::new();
+        };
+        let projections = self.projections.take();
+        let names = self.projection_names.take();
+        let bound_names = self.bound_names.take();
+        let family_values = self.family_values.take();
+        self.bind_impl_projections(implementation, trait_ref);
         let (before, associated) = self.bind_own_projections(
             &implementation.generics,
             std::iter::once(&implementation.self_ty).chain(trait_ref.types()),
         );
-        statements.extend(self.within_item(implementation.symbol, || {
-            self.impl_record_statement(implementation, trait_ref, glue_params, &associated)
-        }));
+        let keys = {
+            let named = self.projection_names.borrow();
+            associated
+                .iter()
+                .filter_map(|name| {
+                    named
+                        .iter()
+                        .find(|(_, candidate)| *candidate == name)
+                        .map(|(key, _)| key.clone())
+                })
+                .collect()
+        };
         self.restore_projections(before);
-        self.family_values.borrow_mut().clear();
-        statements
+        self.projections.replace(projections);
+        self.projection_names.replace(names);
+        self.bound_names.replace(bound_names);
+        self.family_values.replace(family_values);
+        keys
+    }
+
+    /// Whether `implementation` is an impl of `Eq` that writes its own
+    /// `assert_receiver_is_total_eq`, whose record a record of `PartialEq` hands it by.
+    fn asserts_total_eq(&self, implementation: &Impl) -> bool {
+        implementation
+            .trait_ref
+            .as_ref()
+            .is_some_and(|trait_ref| trait_ref.trait_id == TraitId::Std(StdTrait::Eq))
+            && implementation.functions.iter().any(|function| {
+                self.krate
+                    .symbols
+                    .get(function.symbol)
+                    .is_some_and(|symbol| {
+                        EqMethod::parse(&symbol.name) == Some(EqMethod::AssertReceiverIsTotalEq)
+                    })
+            })
     }
 
     /// The declaration of the record of `implementation`, an impl of `trait_ref`: the record, or
@@ -159,7 +221,9 @@ impl<'a> TsCodegen<'_, 'a> {
             .bounds
             .iter()
             .enumerate()
-            .filter(|(_, bound)| runtime_bound(bound.trait_id))
+            // A bound naming no parameter is proved where it is written, as its callers hand
+            // nothing for it.
+            .filter(|(_, bound)| runtime_bound(bound.trait_id) && bound.mentions_parameters())
             .collect();
         let runtime_supertraits: Vec<_> = trait_item
             .into_iter()

@@ -1,6 +1,7 @@
 //! The types whose values stay in an island, held by handles.
 
 use super::homes::Place;
+use crate::adt::Pointer;
 
 /// A struct, an enum or a union whose values stay in an island: the host holds each by a
 /// handle, and the island drops it when the host lets go.
@@ -15,6 +16,8 @@ pub struct HandleType {
     /// Whether the type is `Copy`: each copy the host makes is a value of its own, copied in the
     /// island.
     pub copied: bool,
+    /// How a pointer reaches a value of the type, and so what its handle holds.
+    pub pointer: Pointer,
 }
 
 /// Where the release export for a type whose values stay in an island lives.

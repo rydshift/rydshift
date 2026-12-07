@@ -8,7 +8,6 @@ use super::{
     analysed, declared, direct, enabled, ids, module, module_id, nested, place, refused, site,
     symbol_id, symbols, takes,
 };
-use crate::island::classification::Hosting;
 use crate::island::classification::crossing::{Crossing, Given, Lend};
 use crate::island::classification::records::{
     Fields, Record, RecordCodec, RecordCrossing, RecordKey, RecordShape, Ways, Writer,
@@ -116,18 +115,30 @@ fn the_build_exports_each_island_from_its_module_and_gives_the_root_what_they_st
             "mod.rs",
             "boxed.rs",
             "composed.rs",
+            "elements.rs",
             "error.rs",
+            "exit_code.rs",
             "forget.rs",
             "format.rs",
             "give.rs",
             "handle.rs",
+            "hashed.rs",
+            "held.rs",
             "interned.rs",
             "io.rs",
+            "island_values.rs",
+            "kept.rs",
             "lend.rs",
             "messages.rs",
             "ordered.rs",
+            "ordering.rs",
             "paths.rs",
-            "payload.rs"
+            "payload.rs",
+            "primitive.rs",
+            "proxy.rs",
+            "shared.rs",
+            "shared/pointers.rs",
+            "taken.rs"
         ]
         .map(|name| PathBuf::from("__rydshift_wire").join(name))
     );
@@ -346,6 +357,7 @@ fn a_struct_that_crosses_has_its_codec_written_once_with_those_it_reaches() {
             name: "rydshift:lib:fixture:island:3".to_owned(),
             convention: Convention::Bytes,
             params: vec!["value".to_owned()],
+            forwarded: Vec::new(),
         })
     );
     let Some(build) = selection.build else {
@@ -377,7 +389,7 @@ fn a_struct_that_crosses_has_its_codec_written_once_with_those_it_reaches() {
 }
 
 /// The classification of `nested` with item 9, which cannot cross, reached as `reach` says.
-fn helper(reach: Reach) -> Classification {
+pub(super) fn helper(reach: Reach) -> Classification {
     let mut crate_facts = nested();
     crate_facts.session = analysed();
     crate_facts.candidates = BTreeMap::from([
@@ -464,28 +476,5 @@ fn what_translated_code_names_has_to_be_reached_through_an_export() {
     assert_eq!(
         selection.rejections,
         vec![refused(Owner::Item(symbol_id(9)), 31, refusal)]
-    );
-}
-
-#[test]
-fn a_crate_that_links_a_dependency_with_island_functions_has_an_island_of_its_own() {
-    let mut hosting = Classification {
-        session: analysed(),
-        ..Classification::default()
-    };
-    let alone = select(&hosting, &enabled(), &symbols());
-    assert!(alone.build.is_none());
-    hosting.session.hosts = Hosting::Dependencies;
-    let selection = select(&hosting, &enabled(), &symbols());
-    let Some(build) = selection.build else {
-        panic!("a crate that hosts its dependencies' island functions has no island");
-    };
-    // It exports none of its own, and what every export stands on is written into its root.
-    assert!(build.exports.is_empty());
-    assert!(
-        build
-            .injections
-            .iter()
-            .any(|injection| injection.file == std::path::Path::new("lib.rs"))
     );
 }

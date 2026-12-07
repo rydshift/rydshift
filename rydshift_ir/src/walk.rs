@@ -53,7 +53,14 @@ pub fn function_expressions(function: &mut Function, visit: &mut dyn FnMut(&mut 
             }
             expression(&mut body.value, visit);
         }
-        Code::Island(_) => {}
+        Code::Island(island) => {
+            if let Some(proxied) = &mut island.proxied {
+                expression(&mut proxied.body.value, visit);
+                for method in &mut proxied.methods {
+                    expression(&mut method.call, visit);
+                }
+            }
+        }
     }
 }
 
@@ -181,6 +188,10 @@ fn expression(value: &mut Expression, visit: &mut dyn FnMut(&mut Expression)) {
                 {
                     expression(built, visit);
                 }
+            }
+            // What a provided method's call hands an impl's own of it is code of the call too.
+            if let Some(provided) = &mut call.provided {
+                expressions(&mut provided.operands, visit);
             }
             expressions(arguments, visit);
         }

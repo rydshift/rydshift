@@ -33,12 +33,25 @@ pub enum Lend {
     /// What the parameter borrows is held by the export and lent for the call: the
     /// parameter is a shared reference, or is made of them.
     Lent,
+    /// The parameter is a shared reference to a value that borrows: the export lends that value
+    /// as it lends `Lent`'s, holds it for the call, and hands the function a reference to it.
+    Referenced,
+    /// The parameter is a shared slice whose elements borrow: the export lends each element as
+    /// it lends `Lent`'s, holds them for the call, and hands the function the slice of them.
+    LentElements,
+    /// As `Lent`, but what the export holds is kept for the rest of the run: a value the island
+    /// keeps that the function gives back may borrow it, for as long as the program holds it.
+    Kept,
     /// The parameter is a mutable reference: what it borrows is held by the export, lent to
     /// be changed, and written back when the call ends, however it ends.
     Changed,
     /// The parameter is a value the island keeps, or a reference to one: the export reads
     /// the handle the host holds it by.
     Handle(Access),
+    /// The parameter is a shared reference, through this many more shared references, to a
+    /// value the island keeps: the export borrows it where it is kept and lends a reference to
+    /// that borrow through as many.
+    HandleReferenced(u32),
     /// The parameter borrows a slice of values the island keeps: the export reads where the
     /// elements are and how many, and lends the slice there.
     Elements(Borrowed),
@@ -46,10 +59,14 @@ pub enum Lend {
     /// the same options, and writes back what was written to it when the call ends, however
     /// it ends.
     Formatter,
+    /// The parameter is a value of the program's, of the function's slot at this place, or a
+    /// reference to one: the export reads the entry the program holds it by in the call, and
+    /// hands the function a proxy of it.
+    Proxy { slot: usize, access: Access },
 }
 
 /// How a function is handed a value the island keeps.
-#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+#[derive(serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, Debug)]
 pub enum Access {
     /// The value itself, which the host gives back.
     Moved,
@@ -59,8 +76,8 @@ pub enum Access {
     Mutable,
 }
 
-/// How a slice of values the island keeps is lent.
-#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+/// How a borrow is made: to read, or to change, as a slice of values the island keeps is lent.
+#[derive(serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, Debug)]
 pub enum Borrowed {
     Shared,
     Mutable,
@@ -85,6 +102,8 @@ pub enum Given {
     Option(Box<Given>),
     /// A result of what is given on each side.
     Result(Box<Given>, Box<Given>),
+    /// A `ControlFlow` of what is given when it breaks and when it continues.
+    ControlFlow(Box<Given>, Box<Given>),
     /// A tuple of what is given in each field, one of them at least no bytes alone.
     Tuple(Vec<Given>),
     /// A vector, each element given as this, then its capacity as its codec writes it.
@@ -93,6 +112,9 @@ pub enum Given {
     Box(Box<Given>),
     /// An array, each element given as this.
     Array(Box<Given>),
+    /// A value of the program's, of the function's slot at this place, held by a proxy: the
+    /// program takes back the value its entry holds.
+    Proxy { slot: usize },
 }
 
 impl Given {

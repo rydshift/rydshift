@@ -70,3 +70,8 @@ pub extern "C" fn name_thread() {
 pub extern "C" fn end_main_thread() {
     super::support::end_main_thread();
 }
+
+#[unsafe(export_name = "rydshift:probe:program_panic")]
+pub extern "C" fn program_panic() -> u64 {
+    super::support::program_panic()
+}

@@ -4,6 +4,7 @@ pub(in crate::resolve) mod aggregate;
 mod coercions;
 mod control;
 pub(in crate::resolve) mod helpers;
+mod std_aggregate;
 mod tries;
 
 use rustc_hir::def::DefKind;
@@ -152,10 +153,13 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                     .or_else(|| self.evaluated_text(*def_id, args, expr.ty, span))
                 {
                     Some(literal) => ExpressionKind::Literal(literal),
-                    None => {
-                        let named = self.resolver.tcx.def_path_str(*def_id);
-                        return self.unresolved(id, &format!("the constant `{named}`"));
-                    }
+                    None => match self.evaluated_value(*def_id, args, expr.ty, span) {
+                        Some(value) => return value,
+                        None => {
+                            let named = self.resolver.tcx.def_path_str(*def_id);
+                            return self.unresolved(id, &format!("the constant `{named}`"));
+                        }
+                    },
                 }
             }
             ExprKind::ZstLiteral { .. } => self.function_item(id, expr.ty, span),

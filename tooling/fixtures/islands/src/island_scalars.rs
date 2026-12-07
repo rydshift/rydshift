@@ -1,4 +1,5 @@
-//! Island functions that take and give one value of each kind that crosses as itself.
+//! Island functions that take and give one value of each kind that crosses as itself, a number
+//! that is never zero and an exit code among them.
 
 /// A value read back through a raw pointer, which is what sets a function aside.
 macro_rules! through_memory {
@@ -125,6 +126,21 @@ fn rebound(mut value: u32) -> u32 {
     value
 }
 
+/// A number that is never zero, halved in the island and given back where the half is not
+/// zero: it crosses as its integer both ways, and as one in an option.
+/// An exit code the island makes of a status, crossed back as the status it holds.
+fn exit_of(status: u8) -> std::process::ExitCode {
+    std::process::ExitCode::from(through_memory!(status))
+}
+
+fn same_exit(code: std::process::ExitCode) -> std::process::ExitCode {
+    through_memory!(code)
+}
+
+fn halved(value: std::num::NonZero<i32>) -> Option<std::num::NonZero<i32>> {
+    std::num::NonZero::new(through_memory!(value).get() / 2)
+}
+
 pub fn main() {
     println!("flip: {} {}", flip(true), flip(false));
     for letter in [
@@ -225,4 +241,17 @@ pub fn main() {
     );
     println!("second of two: {}", second_of_two(1, 2));
     println!("rebound: {}", rebound(41));
+    for value in [i32::MIN, -3, 1, 9] {
+        println!(
+            "halved {value}: {:?}",
+            std::num::NonZero::new(value).map(halved)
+        );
+    }
+    println!(
+        "exit codes: {:?} {:?} {} {}",
+        exit_of(3),
+        same_exit(std::process::ExitCode::FAILURE),
+        same_exit(exit_of(255)) == std::process::ExitCode::from(255),
+        same_exit(std::process::ExitCode::SUCCESS) == exit_of(1)
+    );
 }

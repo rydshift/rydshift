@@ -1,7 +1,11 @@
 //! How an export lends a function what it read for a parameter that borrows, and lends it to
 //! change.
 
-use crate::wire::forget::Copied;
+use std::{borrow::ToOwned, mem::ManuallyDrop};
+use std::{format, string::String, vec, vec::Vec};
+
+use crate::wire::elements::{HeldElements, LentElements};
+use crate::wire::forget::{Copied, Forget};
 use crate::wire::lend::{
     Held, Lent, LentFields, LentMut, LentRecord, LentString, LentVec, held_of,
 };
@@ -46,6 +50,26 @@ fn what_an_export_holds_is_lent_as_the_parameter_the_function_declares() {
         ))
     })();
     assert_eq!(lent, Ok("Some(\"a\") (\"b\", 7) (9, \"c\")".to_owned()));
+}
+
+fn joined(names: &[(&str, u8)]) -> String {
+    names
+        .iter()
+        .map(|(name, count)| format!("{name}{count}"))
+        .collect()
+}
+
+#[test]
+fn a_slice_whose_elements_borrow_is_lent_as_the_elements_lent_one_by_one() {
+    let held: Result<HeldElements<(LentString, u8)>, Malformed> =
+        decoded(&[2, 0, 0, 0, 1, 0, 0, 0, b'a', 3, 2, 0, 0, 0, 0xC3, 0xA9, 4]);
+    let written = held.and_then(|held| {
+        let lent = ManuallyDrop::new(LentElements::lend(&held)?);
+        let answer = joined(&lent);
+        ManuallyDrop::into_inner(lent).forget();
+        Ok(answer)
+    });
+    assert_eq!(written, Ok("a3\u{e9}4".to_owned()));
 }
 
 /// A struct that borrows, as a function of the crate takes one.

@@ -1,12 +1,20 @@
 //! The standard library's `From` that clones what it borrows, each element by its own `Clone` in
 //! order: a vector, a boxed slice and a shared slice of a slice or an array, and of a `Cow` of
 //! one. And the conversions that move what owns text or elements into a shared pointer, an array
-//! into a tuple and back, and a borrow of an option into one of what it holds.
+//! into a tuple and back, and a borrow of an option into one of what it holds. Boxed text
+//! cloned, alone and as a field a derived `Clone` clones.
 
 use std::borrow::Cow;
 use std::cell::RefCell;
 use std::rc::Rc;
 use std::sync::Arc;
+
+/// Text borrowed or boxed, cloned field by field.
+#[derive(Clone, PartialEq, Debug)]
+enum Held<'a> {
+    Borrowed(&'a str),
+    Owned(Box<str>),
+}
 
 #[derive(Debug)]
 struct Noisy(i32);
@@ -64,6 +72,15 @@ fn strings() {
     let boxed: Box<str> = Box::from(owned.as_mut_str());
     let from_string: Box<str> = Box::from(String::from("boxed"));
     println!("{from_mut} {boxed} {from_string}");
+    let mut cloned_box = from_string.clone();
+    cloned_box.make_ascii_uppercase();
+    let held = Held::Owned(from_string);
+    let copied = held.clone();
+    println!(
+        "{cloned_box} {copied:?} {} {:?}",
+        copied == held,
+        Held::Borrowed("lent").clone()
+    );
 }
 
 fn shared_text() {

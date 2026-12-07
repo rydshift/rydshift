@@ -43,9 +43,12 @@ The compiler, a rustc driver and a pipeline of stages. Its binary is
     `rydshift_ir` and to rustc's targets, or to a target the driver makes of one of rustc's, and hands every session the plugin and what it can
     do (`RYDSHIFT_CAPABILITIES`); a session asks it to generate. The driver is built of no back
     end, which `tooling/cli/tests/back_ends.rs` holds it to.
-  - `src/pipeline.rs`: the stages as types, each consumed to make the next:
+  - `src/pipeline/`: the stages as types, each consumed to make the next:
     `Analyzed` (rustc's analysis) → `Classified` (what each item needs) → `Selected`
     (what is translated) → `Resolved` (the IR) → `Generated` (files).
+    A module is named by the modules it is in and its own name; one declared inside an item, as
+    a method, which no path names, is one segment of the module the item is in, `__rydshift_`
+    and then each item between and the module itself (`resolve/declared.rs`).
   - `src/resolve/`: rustc's THIR to the IR. The only code that touches rustc. Every
     decision about what the Rust means is made here: which impl a call selects, what
     a pattern moves, what a closure or a future owns. Each type is resolved in the item whose
@@ -58,7 +61,10 @@ The compiler, a rustc driver and a pipeline of stages. Its binary is
     the hidden local that owns a temporary like an ordinary local, so a pattern's partial moves
     identify exactly which parts its scope still drops. A never pattern remains an explicit
     pattern that cannot match. Standard constructors resolve to the same IR constructors used
-    to build their values; the one-value `RangeFull` therefore matches unconditionally. The pinned
+    to build their values; the one-value `RangeFull` therefore matches unconditionally. A
+    standard struct literal, such as a `Range` or an `Output`, evaluates its fields in the order
+    they are written, as rustc does, and binds each to its place in the declared order the
+    constructor takes, its base of a struct update read after them (`std_aggregate.rs`). The pinned
     compiler lowers an experimental guard-pattern node as
     irrefutable without evaluating its subpattern or condition, which resolution preserves.
     A standard `?`, including `ControlFlow`, becomes the compact try expression; a user-defined
@@ -114,7 +120,9 @@ The compiler, a rustc driver and a pipeline of stages. Its binary is
     own proofs, those of its trait's function-trait bounds (`calls/proofs.rs`). A standard
     `FromIterator` proof keeps
     the bounds of non-collection outputs and records the element-growth layout for vectors,
-    boxed slices and cows of slices. A borrowed set operator likewise records the construction
+    boxed slices and cows of slices. A call into an option or a result of what the standard
+    library builds no collection of keeps the impl of what it holds, selected for the item
+    gathered, as `collect` is proved for its iterator (`calls/std_methods.rs`). A borrowed set operator likewise records the construction
     proofs and layout of the owned set it returns (`body/proofs/collections.rs`). Each proof
     records the selecting item's overflow decision, so a standard operator record does not
     infer one decision for a whole module. Library calls include the checked and

@@ -304,6 +304,7 @@ impl Type {
             | StdType::CStr(_)
             | StdType::Env(_)
             | StdType::Fs(_)
+            | StdType::Process(_)
             | StdType::ProcMacro(_) => 0,
         };
         arguments.get(named.saturating_add(1)..).unwrap_or_default()

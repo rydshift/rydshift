@@ -14,13 +14,17 @@ use crate::swift::Type as SwiftType;
 
 impl SwiftCodegen<'_> {
     /// The witness of a tuple's `Extend`: each field's `witnesses`, beside the glue of its part of
-    /// an item, of the types `parts`.
+    /// an item, of the types `parts`. A tuple of one field, which Swift holds as a `Tuple1`,
+    /// forwards to its field's, as Rust's impl does.
     pub(crate) fn tuple_extend_type(
         &self,
         witnesses: Vec<SwiftType>,
         parts: &[Type],
         span: SpanId,
     ) -> Option<SwiftType> {
+        if let [witness] = witnesses.as_slice() {
+            return Some(runtime_type(Runtime::SingleExtend, vec![witness.clone()]));
+        }
         let fields = witnesses
             .into_iter()
             .zip(parts)
@@ -32,6 +36,39 @@ impl SwiftCodegen<'_> {
             })
             .collect::<Option<Vec<_>>>()?;
         Some(runtime_type(Runtime::TupleExtend, fields))
+    }
+
+    /// The witness of a tuple's `FromIterator`, of the types `fields`, of items of the types
+    /// `parts`: the tuple each field's `defaults` makes, extended by its `extensions`, or, for a
+    /// tuple of one field, that field, as Rust's impl makes it.
+    pub(crate) fn tuple_from_iterator_type(
+        &self,
+        defaults: Vec<SwiftType>,
+        extensions: Vec<SwiftType>,
+        fields: &[Type],
+        parts: &[Type],
+        span: SpanId,
+    ) -> Option<SwiftType> {
+        if let ([default], [extension], [field]) =
+            (defaults.as_slice(), extensions.as_slice(), fields)
+        {
+            return Some(runtime_type(
+                Runtime::SingleFromIterator,
+                vec![
+                    default.clone(),
+                    extension.clone(),
+                    self.drop_glue_type(field, span)?,
+                ],
+            ));
+        }
+        Some(runtime_type(
+            Runtime::FromDefaultExtend,
+            vec![
+                runtime_type(Runtime::TupleDefault, defaults),
+                self.tuple_extend_type(extensions, parts, span)?,
+                self.drop_glue_type(&Type::Tuple(fields.to_vec()), span)?,
+            ],
+        ))
     }
 
     /// The witness of the standard library's `Extend` that `proof` selects. One of borrows of

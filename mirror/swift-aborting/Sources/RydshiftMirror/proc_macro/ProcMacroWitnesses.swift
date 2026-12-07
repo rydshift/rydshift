@@ -64,7 +64,7 @@ extension TokenStream {
         public typealias A = Never
 
         public static func fromIter<I, Witness0: IntoIteratorWitness>(
-            _ iterable: I, _ witness0: Witness0.Type
+            _ iterable: I, _ witness0: Witness0.Type, at location: Location
         ) -> TokenStream where Witness0.Value == I, Witness0.Item == Never {
             madeIterator(iterable, witness0).collectTokenTrees()
         }
@@ -76,7 +76,7 @@ extension TokenStream {
         public typealias A = TokenStream
 
         public static func fromIter<I, Witness0: IntoIteratorWitness>(
-            _ iterable: I, _ witness0: Witness0.Type
+            _ iterable: I, _ witness0: Witness0.Type, at location: Location
         ) -> TokenStream where Witness0.Value == I, Witness0.Item == TokenStream {
             madeIterator(iterable, witness0).collectTokenStreams()
         }
@@ -88,7 +88,7 @@ extension TokenStream {
         public typealias A = Never
 
         public static func extend<I, Witness0: IntoIteratorWitness>(
-            _ value: MutRef<TokenStream>, _ iterable: I, _ witness0: Witness0.Type
+            _ value: MutRef<TokenStream>, _ iterable: I, _ witness0: Witness0.Type, at location: Location
         ) where Witness0.Value == I, Witness0.Item == Never {
             madeIterator(iterable, witness0).extendTrees(into: value)
         }
@@ -100,7 +100,7 @@ extension TokenStream {
         public typealias A = Never
 
         public static func extend<I, Witness0: IntoIteratorWitness>(
-            _ value: MutRef<TokenStream>, _ iterable: I, _ witness0: Witness0.Type
+            _ value: MutRef<TokenStream>, _ iterable: I, _ witness0: Witness0.Type, at location: Location
         ) where Witness0.Value == I, Witness0.Item == Never {
             madeIterator(iterable, witness0).extendItems(into: value)
         }
@@ -112,7 +112,7 @@ extension TokenStream {
         public typealias A = TokenStream
 
         public static func extend<I, Witness0: IntoIteratorWitness>(
-            _ value: MutRef<TokenStream>, _ iterable: I, _ witness0: Witness0.Type
+            _ value: MutRef<TokenStream>, _ iterable: I, _ witness0: Witness0.Type, at location: Location
         ) where Witness0.Value == I, Witness0.Item == TokenStream {
             madeIterator(iterable, witness0).extendStreams(into: value)
         }

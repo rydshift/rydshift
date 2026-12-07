@@ -4,7 +4,7 @@
 use std::collections::{BTreeMap, BTreeSet};
 
 use super::super::classification::refusals::CannotCross;
-use super::super::classification::{Candidate, Classification};
+use super::super::classification::{Audience, Candidate, Classification, Owner, Reach};
 use super::{Export, follow, is_reached, island_export};
 use crate::backend::IslandHost;
 use crate::symbol::SymbolId;
@@ -83,13 +83,55 @@ impl Chosen<'_> {
     }
 }
 
+/// What `root` is as an island, or why it cannot be one. A generic function is one at host
+/// proxies where the program calls it (`Classification::proxied`), but where the crates that
+/// link it reach it as a dependency's public function, each from its own island, which
+/// instantiates it at the types it names (`instantiated`).
+pub(super) fn crossed<'classification>(
+    classification: &'classification Classification,
+    root: SymbolId,
+    set_aside: &BTreeSet<SymbolId>,
+) -> Result<&'classification Candidate, CannotCross> {
+    match classification.candidates.get(&root) {
+        Some(Ok(candidate)) => Ok(candidate),
+        Some(Err(CannotCross::Generic))
+            if !instantiated_by_crates(classification, root, set_aside) =>
+        {
+            match classification.proxied.get(&root) {
+                Some(Ok(candidate)) => Ok(candidate),
+                Some(Err(reason)) => Err(reason.clone()),
+                None => Err(CannotCross::Generic),
+            }
+        }
+        Some(Err(reason)) => Err(reason.clone()),
+        None => Err(CannotCross::NotAFunction),
+    }
+}
+
+/// Whether the crates that link this one reach `root`, a dependency's public function, each
+/// from its own island: every local caller of it is set aside.
+pub(super) fn instantiated_by_crates(
+    classification: &Classification,
+    root: SymbolId,
+    set_aside: &BTreeSet<SymbolId>,
+) -> bool {
+    classification.session.audience == Audience::Crates
+        && matches!(
+            classification.reach.get(&root),
+            Some(Reach::Public(owners)) if owners
+                .iter()
+                .all(|owner| matches!(owner, Owner::Item(item) if set_aside.contains(item)))
+        )
+}
+
 /// Which of `roots` are island functions, given that the values of `opaque` stay in the
-/// island.
+/// island and `set_aside` is set aside.
 pub(super) fn choose<'classification>(
     classification: &'classification Classification,
     host: &IslandHost,
     roots: &BTreeSet<SymbolId>,
     opaque: &BTreeSet<SymbolId>,
+    set_aside: &BTreeSet<SymbolId>,
 ) -> Chosen<'classification> {
     let mut chosen = Chosen {
         islands: BTreeMap::new(),
@@ -97,14 +139,13 @@ pub(super) fn choose<'classification>(
         refused: BTreeMap::new(),
     };
     for root in roots {
-        let crossed = match classification.candidates.get(root) {
-            Some(Ok(candidate)) => match refusal(candidate, host, classification, opaque) {
-                Some(reason) => Err(reason),
-                None => Ok(candidate),
-            },
-            Some(Err(reason)) => Err(reason.clone()),
-            None => Err(CannotCross::NotAFunction),
-        };
+        let crossed =
+            crossed(classification, *root, set_aside).and_then(|candidate| {
+                match refusal(candidate, host, classification, opaque) {
+                    Some(reason) => Err(reason),
+                    None => Ok(candidate),
+                }
+            });
         match crossed {
             Ok(candidate) => {
                 chosen.candidates.insert(*root, candidate);
@@ -115,6 +156,14 @@ pub(super) fn choose<'classification>(
                         name: island_export(&classification.session, *root),
                         convention: candidate.crossing.convention(),
                         params: candidate.names.clone(),
+                        forwarded: candidate
+                            .proxies
+                            .slots
+                            .iter()
+                            .flat_map(|slot| &slot.implementations)
+                            .flat_map(|implementation| &implementation.methods)
+                            .map(|method| method.ordinal)
+                            .collect(),
                     },
                 );
             }

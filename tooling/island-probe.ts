@@ -48,6 +48,8 @@ ran(`${debug}/cargo-rydshift`, ["island-toolchain", "--backend", "typescript", "
 });
 const target = provided(JSON.parse(Deno.readTextFileSync(listing)), TRIPLE);
 ran("cargo", ["build", "-p", "island_probe", "-Zjson-target-spec", "--target", target.specification], {
-	CARGO_ENCODED_RUSTFLAGS: ["--sysroot", target.sysroot, "-Cpanic=unwind", `-Lnative=${target.native}`].join("\u001f"),
+	// The driver's standard library keeps maps of `RandomState` in insertion order, whose codec the
+	// island's crates are compiled with, as the island's session compiles them.
+	CARGO_ENCODED_RUSTFLAGS: ["--sysroot", target.sysroot, "-Cpanic=unwind", `-Lnative=${target.native}`, "--cfg", "rydshift_tables"].join("\u001f"),
 	CARGO_PROFILE_DEV_CODEGEN_BACKEND: "llvm",
 });

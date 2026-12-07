@@ -1,0 +1,113 @@
+//! A group of control bytes read one byte at a time and matched exactly, giving the bitmask that
+//! the SIMD group of the target the program was compiled for gives: sixteen bytes as SSE2 and
+//! LSX read them, or eight as NEON does.
+
+use super::super::{BitMask, Tag};
+use core::ptr;
+
+#[cfg(rydshift_table_group = "wide")]
+mod shape {
+    pub(crate) const WIDTH: usize = 16;
+    pub(crate) type BitMaskWord = u16;
+    pub(crate) type NonZeroBitMaskWord = core::num::NonZeroU16;
+    pub(crate) const BITMASK_STRIDE: usize = 1;
+    pub(crate) const BITMASK_ITER_MASK: BitMaskWord = !0;
+    /// What a byte that matches sets in the mask, at its place.
+    pub(crate) const SET: BitMaskWord = 1;
+}
+
+#[cfg(not(rydshift_table_group = "wide"))]
+mod shape {
+    pub(crate) const WIDTH: usize = 8;
+    pub(crate) type BitMaskWord = u64;
+    pub(crate) type NonZeroBitMaskWord = core::num::NonZeroU64;
+    pub(crate) const BITMASK_STRIDE: usize = 8;
+    pub(crate) const BITMASK_ITER_MASK: BitMaskWord = 0x8080_8080_8080_8080;
+    /// What a byte that matches sets in the mask, at its place.
+    pub(crate) const SET: BitMaskWord = 0xff;
+}
+
+pub(crate) use shape::{BITMASK_ITER_MASK, BITMASK_STRIDE, BitMaskWord, NonZeroBitMaskWord};
+
+#[derive(Copy, Clone)]
+pub(crate) struct Group([u8; shape::WIDTH]);
+
+impl Group {
+    pub(crate) const WIDTH: usize = shape::WIDTH;
+
+    /// A full group of empty tags, aligned to the widest group.
+    #[inline]
+    pub(crate) const fn static_empty() -> &'static [Tag; Group::WIDTH] {
+        #[repr(C, align(16))]
+        struct AlignedTags {
+            tags: [Tag; Group::WIDTH],
+        }
+        const ALIGNED_TAGS: AlignedTags = AlignedTags {
+            tags: [Tag::EMPTY; Group::WIDTH],
+        };
+        &ALIGNED_TAGS.tags
+    }
+
+    #[inline]
+    pub(crate) unsafe fn load(ptr: *const Tag) -> Self {
+        unsafe { Group(ptr::read_unaligned(ptr.cast())) }
+    }
+
+    #[inline]
+    pub(crate) unsafe fn load_aligned(ptr: *const Tag) -> Self {
+        unsafe { Group(ptr::read_unaligned(ptr.cast())) }
+    }
+
+    #[inline]
+    pub(crate) unsafe fn store_aligned(self, ptr: *mut Tag) {
+        unsafe { ptr::write_unaligned(ptr.cast(), self.0) }
+    }
+
+    /// The mask of the bytes `matches` holds of, the first byte lowest.
+    #[inline]
+    fn matching(self, matches: impl Fn(u8) -> bool) -> BitMask {
+        let mut mask: BitMaskWord = 0;
+        let mut index = 0;
+        while index < Group::WIDTH {
+            if matches(self.0[index]) {
+                mask |= shape::SET << (index * BITMASK_STRIDE);
+            }
+            index += 1;
+        }
+        BitMask(mask)
+    }
+
+    #[inline]
+    pub(crate) fn match_tag(self, tag: Tag) -> BitMask {
+        self.matching(|byte| byte == tag.0)
+    }
+
+    #[inline]
+    pub(crate) fn match_empty(self) -> BitMask {
+        self.matching(|byte| byte == Tag::EMPTY.0)
+    }
+
+    #[inline]
+    pub(crate) fn match_empty_or_deleted(self) -> BitMask {
+        self.matching(|byte| byte & 0x80 != 0)
+    }
+
+    #[inline]
+    pub(crate) fn match_full(self) -> BitMask {
+        self.matching(|byte| byte & 0x80 == 0)
+    }
+
+    /// `EMPTY` and `DELETED` become `EMPTY`, and a full tag `DELETED`.
+    #[inline]
+    pub(crate) fn convert_special_to_empty_and_full_to_deleted(self) -> Self {
+        let mut tags = self.0;
+        for tag in &mut tags {
+            *tag = if *tag & 0x80 != 0 {
+                Tag::EMPTY.0
+            } else {
+                Tag::DELETED.0
+            };
+        }
+        Group(tags)
+    }
+}

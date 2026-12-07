@@ -141,10 +141,15 @@ public protocol PartialEqWitness {
     static var isEq: Swift.Bool { get }
     static func eq(_ value: Value, _ other: Other, at location: Location) throws(Panic) -> Swift.Bool
     static func ne(_ value: Value, _ other: Other) throws(Panic) -> Swift.Bool
+    /// `Eq::assert_receiver_is_total_eq` of a type that is `Eq`, which a `PartialEq` witness
+    /// carries: Rust's does nothing, but where the type's impl of `Eq` writes its own.
+    static func assertReceiverIsTotalEq(_ value: Value) throws(Panic)
 }
 
 extension PartialEqWitness {
     public static var isEq: Swift.Bool { false }
+
+    public static func assertReceiverIsTotalEq(_ value: Value) throws(Panic) {}
 
     /// `PartialEq::ne`, which is `!eq` unless an impl writes its own.
     public static func ne(_ value: Value, _ other: Other) throws(Panic) -> Swift.Bool {
@@ -175,6 +180,37 @@ public enum EqPartialEq<Held: PartialEqWitness>: PartialEqWitness {
 
     public static func ne(_ value: Value, _ other: Other) throws(Panic) -> Swift.Bool {
         try Held.ne(value, other)
+    }
+
+    public static func assertReceiverIsTotalEq(_ value: Value) throws(Panic) {
+        try Held.assertReceiverIsTotalEq(value)
+    }
+}
+
+/// An impl of `Eq` of the program's that writes its own `assert_receiver_is_total_eq`.
+public protocol EqWitness {
+    associatedtype Value
+    static func assertReceiverIsTotalEq(_ value: Value) throws(Panic)
+}
+
+/// A `PartialEq` witness of a type whose impl of `Eq`, `Asserting`, writes its own
+/// `assert_receiver_is_total_eq`.
+public enum AssertedPartialEq<Held: PartialEqWitness, Asserting: EqWitness>: PartialEqWitness
+where Asserting.Value == Held.Value {
+    public typealias Value = Held.Value
+    public typealias Other = Held.Other
+    public static var isEq: Swift.Bool { true }
+
+    public static func eq(_ value: Value, _ other: Other, at location: Location) throws(Panic) -> Swift.Bool {
+        try Held.eq(value, other, at: location)
+    }
+
+    public static func ne(_ value: Value, _ other: Other) throws(Panic) -> Swift.Bool {
+        try Held.ne(value, other)
+    }
+
+    public static func assertReceiverIsTotalEq(_ value: Value) throws(Panic) {
+        try Asserting.assertReceiverIsTotalEq(value)
     }
 }
 

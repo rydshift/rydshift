@@ -2,7 +2,8 @@
 //! in order. Its keys are compared by the standard library alone, so building it again compares
 //! them where the program cannot see.
 
-use std::collections::{BTreeMap, BTreeSet};
+use crate::__rydshift_extern_std::collections::{BTreeMap, BTreeSet};
+use crate::__rydshift_extern_std::vec::Vec;
 
 use super::{Decode, Encode, Input, Malformed, TooLong, encode_length};
 

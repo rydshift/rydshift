@@ -16,6 +16,7 @@ mod parsed;
 use super::indexing::{Access, IndexSite};
 use crate::body::Lowering;
 use crate::items::names::method_name;
+use crate::items::objects::ErrorMethod;
 use crate::items::objects::made::unwritten;
 use crate::runtime::Runtime;
 use crate::swift::{Expression as SwiftExpression, Statement};
@@ -394,12 +395,13 @@ impl<'ir> Lowering<'ir, '_> {
                 Some(witness.member(&name).call(values).tried())
             }
             StdTraitMethodName::Source => {
-                let Some(proof) = call.proofs.first() else {
-                    self.module
-                        .error(span, "rydshift: a call of `Error::source` without its impl");
-                    return None;
-                };
-                self.error_source(proof, arguments, span, out)
+                self.error_call(ErrorMethod::Source, call, arguments, span, out)
+            }
+            StdTraitMethodName::Description => {
+                self.error_call(ErrorMethod::Description, call, arguments, span, out)
+            }
+            StdTraitMethodName::Cause => {
+                self.error_call(ErrorMethod::Cause, call, arguments, span, out)
             }
             StdTraitMethodName::Deref
             | StdTraitMethodName::DerefMut
@@ -443,10 +445,10 @@ impl<'ir> Lowering<'ir, '_> {
                 );
                 None
             }
-            StdTraitMethodName::BuildHasher => {
+            StdTraitMethodName::BuildHasher | StdTraitMethodName::HashOne => {
                 self.module.error(
                     span,
-                    "rydshift: a `BuildHasher::build_hasher` call bypassed witness dispatch",
+                    "rydshift: a `BuildHasher` method call bypassed witness dispatch",
                 );
                 None
             }

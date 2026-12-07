@@ -195,8 +195,24 @@ impl<'a> TsCodegen<'_, 'a> {
                     },
                     span,
                 ));
-                self.js
-                    .call(self.js.member(record, &value_case(&symbol.name)), values)
+                let types =
+                    self.record_method_type_arguments(*trait_id, *method, &proof.trait_ref, call);
+                let made = self.js.call_typed(
+                    self.js.member(record, &value_case(&symbol.name)),
+                    types,
+                    values,
+                );
+                // What the record gives of a callable's signature holds the callable the call
+                // handed, which the program's type names.
+                if self.record_output_widened(*trait_id, *method) {
+                    return JsExpression::new_ts_as_expression(
+                        SPAN,
+                        made,
+                        self.compile_type(output),
+                        &self.js,
+                    );
+                }
+                made
             }
             CallItem::TraitMethod {
                 method: TraitMethodId::Std(method),
@@ -279,6 +295,8 @@ impl<'a> TsCodegen<'_, 'a> {
                 | StdTraitMethodName::ExtendReserve
                 | StdTraitMethodName::TypeId
                 | StdTraitMethodName::Source
+                | StdTraitMethodName::Description
+                | StdTraitMethodName::Cause
                 | StdTraitMethodName::Hasher(_)
                 | StdTraitMethodName::Write(_)
                 | StdTraitMethodName::IoWrite(_)
@@ -287,7 +305,8 @@ impl<'a> TsCodegen<'_, 'a> {
  | StdTraitMethodName::Seek(_)
                 | StdTraitMethodName::RangeBounds(_)
                 | StdTraitMethodName::Report
-                | StdTraitMethodName::BuildHasher => self.standard_trait_call(
+                | StdTraitMethodName::BuildHasher
+                | StdTraitMethodName::HashOne => self.standard_trait_call(
                     StdTraitCall {
                         method: method.method,
                         proofs: &call.proofs,

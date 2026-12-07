@@ -179,6 +179,7 @@ impl<'a> TsCodegen<'_, 'a> {
             IoFunction::FromRawOsError => "fromRawOsError",
             IoFunction::LastOsError => "lastOsError",
             IoFunction::GetRef => "getRef",
+            IoFunction::GetMut => "getMut",
             IoFunction::IntoInner => "intoInner",
             // A handle of a stream, and its lock, are nothing of their own: what makes one is
             // still evaluated.

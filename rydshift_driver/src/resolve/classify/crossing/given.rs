@@ -8,26 +8,25 @@ use rydshift_ir::island::classification::refusals::Why;
 use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::types::StdAssociatedType;
 
-use super::records::holds_borrow;
 use super::{Crosser, LONGEST_TUPLE, Refused, Walked, is_global_allocator, os_text};
 use crate::resolve::paths::std_path;
 use crate::resolve::selection::std_trait_def;
 
 impl<'tcx> Crosser<'_, 'tcx> {
-    /// Whether `ty` is a type whose values stay in an island: the type, when one can be held
-    /// by a handle, and why not when it cannot.
-    pub(super) fn handle(&self, ty: Ty<'tcx>, walked: &mut Walked) -> Option<Result<(), Refused>> {
+    /// Whether `ty` is a type whose values stay in an island, held by handles. One a handle
+    /// cannot hold keeps its values translated, as selection leaves it, and crosses as they do.
+    pub(super) fn handle(&self, ty: Ty<'tcx>, walked: &mut Walked) -> bool {
         let TyKind::Adt(adt, _) = ty.kind() else {
-            return None;
+            return false;
         };
-        let symbol = self.resolver.symbol_of(adt.did())?;
-        Some(match self.handles.get(&symbol)? {
-            Ok(_) => {
-                walked.handles.insert(symbol);
-                Ok(())
-            }
-            Err(why) => Err(Refused::of(ty, Some(why.clone()))),
-        })
+        let Some(symbol) = self.resolver.symbol_of(adt.did()) else {
+            return false;
+        };
+        let kept = matches!(self.handles.get(&symbol), Some(Ok(_)));
+        if kept {
+            walked.handles.insert(symbol);
+        }
+        kept
     }
 
     /// Whether `ty` is a type whose values stay in an island and that is `Copy`.
@@ -47,14 +46,14 @@ impl<'tcx> Crosser<'_, 'tcx> {
     /// result, a tuple, a vector, a box or an array, each moved into a box of its own.
     pub(super) fn given(&mut self, ty: Ty<'tcx>, walked: &mut Walked) -> Result<Given, Refused> {
         let tcx = self.tcx();
-        if let Some(handle) = self.handle(ty, walked) {
-            return handle.map(|()| Given::Handle);
+        if self.handle(ty, walked) {
+            return Ok(Given::Handle);
         }
         match ty.kind() {
             TyKind::Ref(_, _, mutability) if mutability.is_mut() => Err(Refused::of(ty, None)),
             TyKind::Ref(_, borrowed, _) => {
-                if let Some(handle) = self.handle(*borrowed, walked) {
-                    return handle.map(|()| Given::Shown);
+                if self.handle(*borrowed, walked) {
+                    return Ok(Given::Shown);
                 }
                 // An error trait object stays where it is, for the host to format.
                 if self.error_object(*borrowed) {
@@ -62,10 +61,12 @@ impl<'tcx> Crosser<'_, 'tcx> {
                 }
                 // A slice of values the island keeps stays where it is.
                 if let TyKind::Slice(element) = borrowed.kind()
-                    && let Some(handle) = self.handle(*element, walked)
+                    && self.handle(*element, walked)
                 {
-                    return handle.map(|()| Given::ShownElements);
+                    return Ok(Given::ShownElements);
                 }
+                // The program reads what the reference refers to and holds none of it: a shared
+                // allocation in it is shown, which the island holds still.
                 match borrowed.kind() {
                     TyKind::Str => Ok(()),
                     TyKind::Slice(element) => self.encoded(*element, walked),
@@ -123,6 +124,14 @@ impl<'tcx> Crosser<'_, 'tcx> {
                             Given::Result(Box::new(value), Box::new(failure))
                         })
                     }
+                    Some(StdType::ControlFlow) => {
+                        let (broken, continued) = (next(self)?, next(self)?);
+                        Ok(if broken.is_encoded() && continued.is_encoded() {
+                            Given::Encoded
+                        } else {
+                            Given::ControlFlow(Box::new(broken), Box::new(continued))
+                        })
+                    }
                     // What makes room for the elements must be the codec's own.
                     Some(standard @ (StdType::Vec | StdType::Box)) => {
                         // A box holds text or a slice as their bytes.
@@ -149,7 +158,7 @@ impl<'tcx> Crosser<'_, 'tcx> {
                     }
                     // A struct or an enum that borrows, at any depth, is written field by field,
                     // each as what it borrows. One that cannot be could be kept in the island.
-                    _ if holds_borrow(tcx, ty, &mut Vec::new()) => {
+                    _ if self.holds_borrow(ty) => {
                         let TyKind::Adt(_, all) = ty.kind() else {
                             return Err(Refused::of(ty, None));
                         };
@@ -164,80 +173,142 @@ impl<'tcx> Crosser<'_, 'tcx> {
         }
     }
 
-    /// Checks that no value the island keeps, among what `def` gives back, is generic over a
-    /// lifetime of a parameter lent as bytes, as `lends` lends them: such a value may borrow
-    /// what the export holds, which is gone once the call returns. So may a reference to an
-    /// error trait object, which stays in the island, and one to what holds an `io::Error`,
-    /// given back as a reference to the error's payload. A reference to a value the island keeps,
-    /// or to a slice of them, borrows nothing lent as bytes, which never holds one.
-    pub(super) fn borrows_lent(&self, def: LocalDefId, lends: &[Lend]) -> Result<(), Refused> {
+    /// Keeps what each value the island keeps, among what `def` gives back, may borrow of the
+    /// parameters lent as bytes, as `lends` lends them, for as long as the value lives: what the
+    /// export holds is otherwise gone once the call returns. What is lent shared is kept by the
+    /// values the call gives (`Lend::Kept`); what is changed and written back, and what holds an
+    /// `io::Error`, whose payload is the host's for the call alone, cannot be. A reference to an
+    /// error trait object, which stays in the island, or to what holds an `io::Error`, may borrow
+    /// nothing lent as bytes. A reference to a value the island keeps, or to a slice of them,
+    /// borrows through the reference, which may point into bytes it was lent, as a value made of
+    /// them by a cast of its pointer does; one to a borrow of such a value borrows the export's
+    /// borrow through its outer references. Nor is what holds a value the island keeps kept so:
+    /// it is lent as a copy, which no handle may stand for.
+    pub(super) fn keep_lent(&self, def: LocalDefId, lends: &mut [Lend]) -> Result<(), Refused> {
         let tcx = self.tcx();
         let declared = tcx
             .fn_sig(def)
             .instantiate_identity()
             .skip_normalization()
             .skip_binder();
-        let lent: Vec<Region<'tcx>> = declared
-            .inputs()
-            .iter()
-            .zip(lends)
-            .filter(|(_, lend)| !matches!(lend, Lend::Handle(_) | Lend::Elements(_)))
-            .flat_map(|(input, _)| input.walk().filter_map(|part| part.as_region()))
-            .filter(|region| !region.is_static())
-            .collect();
-        let output = declared.output();
-        output
-            .walk()
-            .filter_map(|part| part.as_type())
-            .filter_map(|part| {
-                let why = match part.kind() {
-                    TyKind::Ref(_, borrowed, _) if self.error_object(*borrowed) => Why::BorrowsLent,
-                    TyKind::Ref(_, borrowed, _) if self.holds_io_error(*borrowed) => Why::ShowsLent,
-                    _ if self
-                        .handle(part, &mut Walked::default())
-                        .is_some_and(|handle| handle.is_ok()) =>
-                    {
-                        Why::BorrowsLent
-                    }
-                    _ => return None,
+        let regions = |ty: Ty<'tcx>| -> Vec<Region<'tcx>> {
+            ty.walk()
+                .filter_map(|part| part.as_region())
+                .filter(|region| !region.is_static())
+                .collect()
+        };
+        for part in declared.output().walk().filter_map(|part| part.as_type()) {
+            let borrowing = match part.kind() {
+                TyKind::Ref(_, borrowed, _) if self.error_object(*borrowed) => {
+                    Borrowing::Never(Why::BorrowsLent)
+                }
+                TyKind::Ref(_, borrowed, _) if self.holds_io_error(*borrowed) => {
+                    Borrowing::Never(Why::ShowsLent)
+                }
+                TyKind::Ref(_, borrowed, _) if self.kept_behind(*borrowed) => Borrowing::Kept,
+                _ if self.handle(part, &mut Walked::default()) => Borrowing::Kept,
+                _ => continue,
+            };
+            let borrowed = regions(part);
+            for (input, lend) in declared.inputs().iter().zip(lends.iter_mut()) {
+                // A reference to a borrow of a value the island keeps borrows the export's
+                // borrow through its outer references alone.
+                let lent = match lend {
+                    Lend::Handle(_) | Lend::Elements(_) => Vec::new(),
+                    Lend::HandleReferenced(through) => outer_regions(*input, *through),
+                    Lend::Owned
+                    | Lend::Lent
+                    | Lend::Referenced
+                    | Lend::LentElements
+                    | Lend::Kept
+                    | Lend::Changed
+                    | Lend::Formatter
+                    | Lend::Proxy { .. } => regions(*input),
                 };
-                Some((part, why))
-            })
-            .find(|(kept, _)| {
-                kept.walk()
-                    .filter_map(|part| part.as_region())
-                    .any(|region| lent.contains(&region))
-            })
-            .map_or(Ok(()), |(kept, why)| {
-                Err(Refused::of(
-                    tcx.erase_and_anonymize_regions(kept),
+                if !lent.iter().any(|region| borrowed.contains(region)) {
+                    continue;
+                }
+                let why = match &borrowing {
+                    Borrowing::Kept => match lend {
+                        Lend::Lent | Lend::Kept
+                            if !self.holds_io_error(*input) && !self.holds_kept(*input) =>
+                        {
+                            *lend = Lend::Kept;
+                            continue;
+                        }
+                        Lend::Owned
+                        | Lend::Lent
+                        | Lend::Referenced
+                        | Lend::LentElements
+                        | Lend::Kept
+                        | Lend::Changed
+                        | Lend::Handle(_)
+                        | Lend::HandleReferenced(_)
+                        | Lend::Elements(_)
+                        | Lend::Formatter
+                        | Lend::Proxy { .. } => Why::BorrowsLent,
+                    },
+                    Borrowing::Never(why) => why.clone(),
+                };
+                return Err(Refused::of(
+                    tcx.erase_and_anonymize_regions(part),
                     Some(why),
-                ))
-            })
+                ));
+            }
+        }
+        Ok(())
+    }
+
+    /// Whether `ty` is a value the island keeps, or a slice of them, which a reference reaches
+    /// where they are.
+    fn kept_behind(&self, ty: Ty<'tcx>) -> bool {
+        let held = match ty.kind() {
+            TyKind::Slice(element) => *element,
+            _ => ty,
+        };
+        self.handle(held, &mut Walked::default())
     }
 
     /// Whether `ty` holds an `io::Error` at any depth, in what it is generic over or in the
     /// fields of a struct or an enum.
-    fn holds_io_error(&self, ty: Ty<'tcx>) -> bool {
-        self.holds_io_error_within(ty, &mut Vec::new())
+    pub(super) fn holds_io_error(&self, ty: Ty<'tcx>) -> bool {
+        self.holds_within(ty, &mut Vec::new(), &|part| {
+            self.std_type(part) == Some(StdType::IoError)
+        })
     }
 
-    fn holds_io_error_within(&self, ty: Ty<'tcx>, seen: &mut Vec<Ty<'tcx>>) -> bool {
+    /// Whether `ty` holds a value the island keeps at any depth, which an export lends as a copy
+    /// of it, whatever holds it.
+    pub(super) fn holds_kept(&self, ty: Ty<'tcx>) -> bool {
+        self.holds_within(ty, &mut Vec::new(), &|part| {
+            self.handle(part, &mut Walked::default())
+        })
+    }
+
+    /// Whether `ty`, or a type it is generic over or that a field of a struct or an enum in it
+    /// holds, at any depth, is one `found` says.
+    pub(super) fn holds_within(
+        &self,
+        ty: Ty<'tcx>,
+        seen: &mut Vec<Ty<'tcx>>,
+        found: &dyn Fn(Ty<'tcx>) -> bool,
+    ) -> bool {
         if seen.contains(&ty) {
             return false;
         }
         seen.push(ty);
         let tcx = self.tcx();
         ty.walk().filter_map(|part| part.as_type()).any(|part| {
-            if self.std_type(part) == Some(StdType::IoError) {
+            if found(part) {
                 return true;
             }
             match part.kind() {
                 TyKind::Adt(adt, arguments) if self.std_type(part).is_none() => {
                     adt.all_fields().any(|field| {
-                        self.holds_io_error_within(
+                        self.holds_within(
                             field.ty(tcx, arguments).skip_normalization(),
                             seen,
+                            found,
                         )
                     })
                 }
@@ -247,7 +318,7 @@ impl<'tcx> Crosser<'_, 'tcx> {
     }
 
     /// Whether `ty` is `dyn Error`, with no trait but auto traits beside it.
-    fn error_object(&self, ty: Ty<'tcx>) -> bool {
+    pub(super) fn error_object(&self, ty: Ty<'tcx>) -> bool {
         let tcx = self.tcx();
         let TyKind::Dynamic(predicates, _) = ty.kind() else {
             return false;
@@ -305,4 +376,28 @@ impl<'tcx> Crosser<'_, 'tcx> {
             Err(Refused::of(ty, Some(Why::Held)))
         }
     }
+}
+
+/// What a part of what an island function gives back may borrow of what it was lent as bytes.
+enum Borrowing {
+    /// What it borrows is kept for as long as it lives.
+    Kept,
+    /// It may borrow none of it, for the reason given.
+    Never(Why),
+}
+
+/// The regions of the outermost `through` shared references of `ty`, in order.
+fn outer_regions(ty: Ty<'_>, through: u32) -> Vec<Region<'_>> {
+    let mut regions = Vec::new();
+    let mut current = ty;
+    for _ in 0..through {
+        let TyKind::Ref(region, inner, _) = current.kind() else {
+            break;
+        };
+        if !region.is_static() {
+            regions.push(*region);
+        }
+        current = *inner;
+    }
+    regions
 }

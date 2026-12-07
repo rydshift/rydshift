@@ -2,7 +2,8 @@
 
 use oxc_ast::ast::{Expression as JsExpression, Statement};
 use rydshift_ir::expression::{Expression, ExpressionKind};
-use rydshift_ir::types::Type;
+use rydshift_ir::std_item::StdType;
+use rydshift_ir::types::{IntType, Type};
 
 use super::super::TsCodegen;
 use super::super::runtime::RuntimeValue;
@@ -15,7 +16,13 @@ impl<'a> TsCodegen<'_, 'a> {
         let mut values: Vec<JsExpression<'a>> = Vec::new();
         for (position, expression) in expressions.iter().enumerate() {
             let mut value = None;
-            let statements = self.collect(|| value = Some(self.compile_expr(expression)));
+            // A range of `usize` is the program's wherever it is written, as the runtime reads one
+            // only through the narrowing of the program's (`runtime_index`).
+            let statements = if usize_range(&expression.ty) {
+                self.as_program(|| self.collect(|| value = Some(self.compile_expr(expression))))
+            } else {
+                self.collect(|| value = Some(self.compile_expr(expression)))
+            };
             self.emit_between(expressions, &mut values, statements);
             let value = match value {
                 Some(value) => value,
@@ -134,4 +141,19 @@ impl<'a> TsCodegen<'_, 'a> {
         }
         results
     }
+}
+
+/// Whether `ty` is a range of `usize`, of any of the range types an index takes.
+fn usize_range(ty: &Type) -> bool {
+    matches!(
+        ty.peel_references(),
+        Type::Std(
+            StdType::Range
+                | StdType::RangeInclusive
+                | StdType::RangeFrom
+                | StdType::RangeTo
+                | StdType::RangeToInclusive,
+            parts,
+        ) if parts.first() == Some(&Type::Int(IntType::Usize))
+    )
 }

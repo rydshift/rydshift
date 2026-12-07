@@ -40,7 +40,7 @@ impl<'a> TsCodegen<'_, 'a> {
         let held = proof.trait_ref.self_ty.peel_references();
         let converted = !function_trait(proof.trait_ref.trait_id)
             && matches!(held, Type::Adt(..))
-            && call.proofs.iter().any(|other| {
+            && call.callable_proofs().any(|other| {
                 function_trait(other.trait_ref.trait_id)
                     && matches!(other.source, ProofSource::Local(_))
                     && other.trait_ref.self_ty.peel_references() == held

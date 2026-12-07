@@ -4,9 +4,10 @@
 //! and one that holds a `FromUtf8Error` gives up its bytes. A container gives what it holds the
 //! same way, so what holds such a value at any depth is given as the value is.
 
-use std::borrow::Cow;
-use std::collections::{BTreeMap, BTreeSet};
-use std::ops::Range;
+use crate::__rydshift_extern_std::borrow::Cow;
+use crate::__rydshift_extern_std::collections::{BTreeMap, BTreeSet};
+use crate::__rydshift_extern_std::ops::Range;
+use crate::__rydshift_extern_std::{borrow::ToOwned, boxed::Box, string::String, vec::Vec};
 
 use super::{Encode, TooLong, encode_length, encode_vector_layout};
 
@@ -47,16 +48,26 @@ given_as_encoded!(
     String,
     Box<str>,
     std::io::ErrorKind,
-    std::fmt::Error
+    std::fmt::Error,
+    std::cmp::Ordering,
+    std::process::ExitCode
 );
 
 #[cfg(any(unix, target_os = "wasi"))]
 given_as_encoded!(std::ffi::OsString, std::path::PathBuf);
 
-/// A borrow is written as what it borrows, which stays where it is.
-impl<Value: Encode + ?Sized> Give for &Value {
+/// A marker holds no value of the type it names: no bytes.
+impl<Marked: ?Sized> Give for std::marker::PhantomData<Marked> {
     fn give(self, output: &mut Vec<u8>) -> Result<(), TooLong> {
         self.encode(output)
+    }
+}
+
+/// A borrow is written as what it borrows, which stays where it is.
+impl<Value: Encode + ?Sized> Give for &Value {
+    // The reference's own encode, which shows what it refers to: `self.encode` is the value's.
+    fn give(self, output: &mut Vec<u8>) -> Result<(), TooLong> {
+        <&Value as Encode>::encode(&self, output)
     }
 }
 
@@ -110,8 +121,8 @@ impl<Element: Give> Give for Vec<Element> {
 
 impl<Element: Give, const LENGTH: usize> Give for [Element; LENGTH] {
     fn give(self, output: &mut Vec<u8>) -> Result<(), TooLong> {
-        self.into_iter()
-            .try_for_each(|element| element.give(output))
+        // By value in every edition, as the method is from 2021's on alone.
+        IntoIterator::into_iter(self).try_for_each(|element| element.give(output))
     }
 }
 
@@ -137,6 +148,21 @@ impl<Value: Give, Failure: Give> Give for Result<Value, Failure> {
             Err(failure) => {
                 1_u8.encode(output)?;
                 failure.give(output)
+            }
+        }
+    }
+}
+
+impl<Broken: Give, Continued: Give> Give for std::ops::ControlFlow<Broken, Continued> {
+    fn give(self, output: &mut Vec<u8>) -> Result<(), TooLong> {
+        match self {
+            std::ops::ControlFlow::Continue(value) => {
+                0_u8.encode(output)?;
+                value.give(output)
+            }
+            std::ops::ControlFlow::Break(value) => {
+                1_u8.encode(output)?;
+                value.give(output)
             }
         }
     }

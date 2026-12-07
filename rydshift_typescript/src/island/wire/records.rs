@@ -3,7 +3,7 @@
 //! codec it makes for the values of its own type inside it.
 
 use oxc_ast::ast::{BinaryOperator, Expression as JsExpression, Statement};
-use rydshift_ir::adt::{Adt, AdtKind, Fields, Opaque, Representation, Variant};
+use rydshift_ir::adt::{Adt, AdtKind, Fields, Opaque, Pointer, Representation, Variant};
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
@@ -139,6 +139,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 Representation::Opaque(Opaque {
                     drop: Some(release),
                     copy: Some(_),
+                    ..
                 }),
                 Crossing::Island,
             ) => {
@@ -147,8 +148,11 @@ impl<'a> TsCodegen<'_, 'a> {
                     [self.island_instance(), self.js.string(release)],
                 );
             }
-            (Representation::Opaque(_), Crossing::Island) => {
-                return self.island_member(IslandMember::Handle);
+            (Representation::Opaque(opaque), Crossing::Island) => {
+                return self.island_member(match opaque.pointer {
+                    Pointer::Thin => IslandMember::Handle,
+                    Pointer::Wide => IslandMember::WideHandle,
+                });
             }
             // A worker has an island of its own, where no handle of this one holds anything.
             (Representation::Opaque(_), Crossing::Message(_)) => {
@@ -205,7 +209,11 @@ impl<'a> TsCodegen<'_, 'a> {
             fields_codec
         };
         let open = written.is_none_or(|writing| writing.open);
-        if !matches!(crossing, Crossing::Island) || open || scoped {
+        // A type that names a parameter, even one no field holds, is named only where the
+        // parameter is in scope.
+        let mut parameters = Vec::new();
+        ty.collect_parameters(&mut parameters);
+        if !matches!(crossing, Crossing::Island) || open || scoped || !parameters.is_empty() {
             return codec;
         }
         self.island_codec(ty, codec)

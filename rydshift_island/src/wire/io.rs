@@ -14,9 +14,10 @@
 //! kind, then from the host the handle it holds the payload by, the identity of its type and its
 //! value as bytes, and from the island the identity and the value.
 
-use std::cell::Cell;
-use std::io::{self, ErrorKind};
-use std::string::FromUtf8Error;
+use crate::__rydshift_extern_std::io::{self, ErrorKind};
+use crate::__rydshift_extern_std::string::FromUtf8Error;
+use crate::__rydshift_extern_std::{borrow::ToOwned, cell::Cell, string::ToString};
+use crate::__rydshift_extern_std::{format, string::String, thread_local, vec::Vec};
 
 use super::error::{self, HostError};
 use super::forget::Forget;

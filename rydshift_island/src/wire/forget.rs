@@ -3,8 +3,9 @@
 //! is freed, and what each of its parts holds is let go of the same way, so a struct or an enum
 //! of the program's at any depth never runs its `Drop`.
 
-use std::collections::{BTreeMap, BTreeSet};
-use std::ops::Range;
+use crate::__rydshift_extern_std::collections::{BTreeMap, BTreeSet};
+use crate::__rydshift_extern_std::ops::Range;
+use crate::__rydshift_extern_std::{boxed::Box, string::String, vec::Vec};
 
 /// A copy of a value the program lent, let go of without the program's destructors.
 pub trait Forget {
@@ -24,6 +25,8 @@ forgotten_as_dropped!(
     bool,
     char,
     (),
+    std::cmp::Ordering,
+    std::process::ExitCode,
     i8,
     i16,
     i32,
@@ -48,6 +51,17 @@ forgotten_as_dropped!(
     super::handle::Elements,
     super::lend::LentString
 );
+
+/// A reference owns nothing, so nothing of the program's drops with it: text kept for the run
+/// stays kept, and what a lent value borrows is let go of by what holds it.
+impl<Referred: ?Sized> Forget for &Referred {
+    fn forget(self) {}
+}
+
+/// A marker holds no value of the type it names, so nothing of the program's drops with it.
+impl<Marked: ?Sized> Forget for std::marker::PhantomData<Marked> {
+    fn forget(self) {}
+}
 
 #[cfg(any(unix, target_os = "wasi"))]
 forgotten_as_dropped!(
@@ -76,7 +90,8 @@ impl<Element: Forget> Forget for Vec<Element> {
 
 impl<Element: Forget, const LENGTH: usize> Forget for [Element; LENGTH] {
     fn forget(self) {
-        self.into_iter().for_each(Forget::forget);
+        // By value in every edition, as the method is from 2021's on alone.
+        IntoIterator::into_iter(self).for_each(Forget::forget);
     }
 }
 
@@ -93,6 +108,15 @@ impl<Value: Forget, Failure: Forget> Forget for Result<Value, Failure> {
         match self {
             Ok(value) => value.forget(),
             Err(failure) => failure.forget(),
+        }
+    }
+}
+
+impl<Broken: Forget, Continued: Forget> Forget for std::ops::ControlFlow<Broken, Continued> {
+    fn forget(self) {
+        match self {
+            std::ops::ControlFlow::Continue(value) => value.forget(),
+            std::ops::ControlFlow::Break(value) => value.forget(),
         }
     }
 }

@@ -168,6 +168,7 @@ impl<'ir> Lowering<'ir, '_> {
             | StdConstructor::RangeFull => {
                 Some(SwiftExpression::TypeName(self.ty(ty, span)?).call(values))
             }
+            StdConstructor::ProcessOutput => self.made_output(fields, values, ty, span),
             // An entry's variant holds the entry itself, which the runtime's entry is.
             StdConstructor::EntryOccupied(_) | StdConstructor::EntryVacant(_) => {
                 values.into_iter().next()
@@ -207,6 +208,9 @@ impl<'ir> Lowering<'ir, '_> {
             && let Some(index) = path_variant(*variant)
         {
             return self.path_pattern(*variant, index, fields, place, span, matched);
+        }
+        if *constructor == StdConstructor::ProcessOutput {
+            return self.output_pattern(fields, place, span, matched);
         }
         let nil = || SwiftExpression::Literal(crate::swift::Literal::Nil);
         let (condition, payload, payload_type) = match constructor {
@@ -405,6 +409,8 @@ impl<'ir> Lowering<'ir, '_> {
             StdConstructor::AssertMatch => {
                 (Some(assert_kind_condition(place, "matches")), None, None)
             }
+            // Taken apart field by field, before.
+            StdConstructor::ProcessOutput => (None, None, None),
         };
         if let Some(condition) = condition {
             matched.condition(condition);
@@ -457,7 +463,10 @@ fn field_of(
         | StdField::ReverseValue
         | StdField::WrappingValue
         | StdField::SaturatingValue
-        | StdField::SendErrorValue => match std_field_member(field) {
+        | StdField::SendErrorValue
+        | StdField::OutputStatus
+        | StdField::OutputStdout
+        | StdField::OutputStderr => match std_field_member(field) {
             Some(member) => value.member(member),
             None => value,
         },
@@ -474,5 +483,8 @@ pub(in crate::body) fn std_field_member(field: StdField) -> Option<&'static str>
             Some("_0")
         }
         StdField::WrappingValue | StdField::SaturatingValue => None,
+        StdField::OutputStatus => Some("status"),
+        StdField::OutputStdout => Some("stdout"),
+        StdField::OutputStderr => Some("stderr"),
     }
 }

@@ -18,7 +18,7 @@ impl<'a> TsCodegen<'_, 'a> {
     /// here: those of its type parameters, then those of the associated types it declares a
     /// type parameter for, each what the call's own types, which rustc normalizes, show it is.
     /// A call that cannot show one leaves them all to inference.
-    pub(super) fn explicit_type_arguments<'t>(
+    pub(crate) fn explicit_type_arguments<'t>(
         &self,
         call: &Call,
         symbol: SymbolId,
@@ -123,7 +123,7 @@ impl<'a> TsCodegen<'_, 'a> {
     /// What a call hands the parameter that stands for `key`, an associated type generic over
     /// types of its own: the caller's own parameter for it, or the interface of the value the impl
     /// one of `proofs` proves gives it.
-    fn family_argument(&self, key: &Type, proofs: &[Proof]) -> Option<TSType<'a>> {
+    pub(crate) fn family_argument(&self, key: &Type, proofs: &[Proof]) -> Option<TSType<'a>> {
         if let Some(name) = self.projection_names.borrow().get(key) {
             return Some(self.js.ty_ref(name, Vec::new()));
         }
@@ -145,7 +145,7 @@ impl<'a> TsCodegen<'_, 'a> {
 
     /// What a call hands the parameter that stands for `key`, which the types it is handed do not
     /// show: what the impls `proofs` prove give it, where that names no projection left.
-    fn proved_argument(&self, key: &Type, proofs: &[Proof]) -> Option<Type> {
+    pub(crate) fn proved_argument(&self, key: &Type, proofs: &[Proof]) -> Option<Type> {
         let proved = self.proved(key, proofs);
         let mut left = Vec::new();
         collect_projections(&proved, &mut left);

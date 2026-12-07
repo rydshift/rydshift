@@ -109,12 +109,22 @@ impl SwiftCodegen<'_> {
             }
             // Any other option or result is gathered by the impl of what it holds.
             Type::Std(StdType::Option, parts) if let Some(held) = parts.first() => {
-                runtime_type(Runtime::Option, vec![swift(held)?])
-                    .member("FromIterator", vec![self.held_from_iterator(proof, span)?])
+                runtime_type(Runtime::Option, vec![swift(held)?]).member(
+                    "FromIterator",
+                    vec![
+                        self.held_from_iterator(proof, span)?,
+                        self.drop_glue_type(held, span)?,
+                    ],
+                )
             }
             Type::Std(StdType::Result, parts) if let [held, error] = parts.as_slice() => {
-                runtime_type(Runtime::RustResult, vec![swift(held)?, swift(error)?])
-                    .member("FromIterator", vec![self.held_from_iterator(proof, span)?])
+                runtime_type(Runtime::RustResult, vec![swift(held)?, swift(error)?]).member(
+                    "FromIterator",
+                    vec![
+                        self.held_from_iterator(proof, span)?,
+                        self.drop_glue_type(held, span)?,
+                    ],
+                )
             }
             Type::Std(StdType::String, _) => {
                 let name = match item.peel_references() {
@@ -184,14 +194,7 @@ impl SwiftCodegen<'_> {
                 let Type::Tuple(items) = &item else {
                     return unsupported();
                 };
-                runtime_type(
-                    Runtime::FromDefaultExtend,
-                    vec![
-                        runtime_type(Runtime::TupleDefault, defaults),
-                        self.tuple_extend_type(extensions, items, span)?,
-                        self.drop_glue_type(&proof.trait_ref.self_ty, span)?,
-                    ],
-                )
+                self.tuple_from_iterator_type(defaults, extensions, fields, items, span)?
             }
             Type::Std(StdType::Cow, parts)
                 if let [Type::Slice(element), Type::Std(StdType::Vec, owned)] =
@@ -294,7 +297,9 @@ impl SwiftCodegen<'_> {
             layouts: proof.layouts,
             eq: proof.eq,
             trusted: proof.trusted,
+            asserted: None,
             object_copy: None,
+            recurrence: proof.recurrence,
         };
         self.witness_type(&gathered, span)
     }

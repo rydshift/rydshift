@@ -1,0 +1,164 @@
+//! A hash map or set of the standard library's `RandomState`, and the state itself: the state's
+//! keys, the room the collection has, its length as a `u32`, then each key and its value, or
+//! each element, in the order it iterates. An island's tables keep such a collection's entries
+//! in the order they were inserted, as a translated one keeps them, so its entries inserted
+//! again in that order, with the same keys and room, are the same collection. Its keys are
+//! hashed and compared by the standard library alone.
+
+use crate::__rydshift_extern_std::collections::hash_map::Entry;
+use crate::__rydshift_extern_std::collections::{HashMap, HashSet, TryReserveError};
+use crate::__rydshift_extern_std::convert::TryFrom;
+use crate::__rydshift_extern_std::hash::{Hash, RandomState};
+use crate::__rydshift_extern_std::vec::Vec;
+
+use super::forget::Forget;
+use super::{Decode, Encode, Give, Input, Malformed, TooLong, encode_length};
+
+impl Encode for RandomState {
+    fn encode(&self, output: &mut Vec<u8>) -> Result<(), TooLong> {
+        let (k0, k1) = self.rydshift_keys();
+        k0.encode(output)?;
+        k1.encode(output)
+    }
+}
+
+impl Decode for RandomState {
+    fn decode(input: &mut Input<'_>) -> Result<Self, Malformed> {
+        let k0 = u64::decode(input)?;
+        let k1 = u64::decode(input)?;
+        Ok(RandomState::rydshift_from_keys(k0, k1))
+    }
+}
+
+/// What comes before a collection's entries: its state, its room and its length.
+fn encode_room(
+    state: &RandomState,
+    capacity: usize,
+    length: usize,
+    output: &mut Vec<u8>,
+) -> Result<(), TooLong> {
+    state.encode(output)?;
+    u64::try_from(capacity)
+        .map_err(|_| TooLong(capacity))?
+        .encode(output)?;
+    encode_length(length, output)
+}
+
+/// The state, the room and the length that come before a collection's entries: a room that does
+/// not hold them is malformed.
+fn decode_room(input: &mut Input<'_>) -> Result<(RandomState, usize, usize), Malformed> {
+    let state = RandomState::decode(input)?;
+    let capacity = usize::try_from(u64::decode(input)?).map_err(|_| Malformed::Capacity)?;
+    let length = input.length()?;
+    if length > capacity {
+        return Err(Malformed::Capacity);
+    }
+    Ok((state, capacity, length))
+}
+
+/// Whether a collection made room for `capacity` and has exactly that: room there is no memory
+/// for is malformed, not a reason to abort, and so is a room no table has.
+fn made_room(
+    reserved: Result<(), TryReserveError>,
+    made: impl FnOnce() -> usize,
+    capacity: usize,
+) -> Result<(), Malformed> {
+    reserved.map_err(|_| Malformed::Capacity)?;
+    if made() == capacity {
+        Ok(())
+    } else {
+        Err(Malformed::Capacity)
+    }
+}
+
+impl<Key: Encode, Value: Encode> Encode for HashMap<Key, Value, RandomState> {
+    fn encode(&self, output: &mut Vec<u8>) -> Result<(), TooLong> {
+        encode_room(self.hasher(), self.capacity(), self.len(), output)?;
+        self.iter().try_for_each(|(key, value)| {
+            key.encode(output)?;
+            value.encode(output)
+        })
+    }
+}
+
+impl<Key: Decode + Eq + Hash, Value: Decode> Decode for HashMap<Key, Value, RandomState> {
+    fn decode(input: &mut Input<'_>) -> Result<Self, Malformed> {
+        let (state, capacity, length) = decode_room(input)?;
+        let mut map = HashMap::with_hasher(state);
+        made_room(map.try_reserve(capacity), || map.capacity(), capacity)?;
+        for _ in 0..length {
+            let key = Key::decode(input)?;
+            let value = Value::decode(input)?;
+            match map.entry(key) {
+                Entry::Occupied(_) => return Err(Malformed::Repeated),
+                Entry::Vacant(vacant) => {
+                    vacant.insert(value);
+                }
+            }
+        }
+        Ok(map)
+    }
+}
+
+/// A map's keys are hashed by the standard library alone, so only its values move.
+impl<Key: Encode, Value: Give> Give for HashMap<Key, Value, RandomState> {
+    fn give(self, output: &mut Vec<u8>) -> Result<(), TooLong> {
+        encode_room(self.hasher(), self.capacity(), self.len(), output)?;
+        self.into_iter().try_for_each(|(key, value)| {
+            key.encode(output)?;
+            value.give(output)
+        })
+    }
+}
+
+impl<Key: Forget, Value: Forget> Forget for HashMap<Key, Value, RandomState> {
+    fn forget(self) {
+        self.into_iter().for_each(|(key, value)| {
+            key.forget();
+            value.forget();
+        });
+    }
+}
+
+impl<Element: Encode> Encode for HashSet<Element, RandomState> {
+    fn encode(&self, output: &mut Vec<u8>) -> Result<(), TooLong> {
+        encode_room(self.hasher(), self.capacity(), self.len(), output)?;
+        self.iter().try_for_each(|element| element.encode(output))
+    }
+}
+
+impl<Element: Decode + Eq + Hash> Decode for HashSet<Element, RandomState> {
+    fn decode(input: &mut Input<'_>) -> Result<Self, Malformed> {
+        let (state, capacity, length) = decode_room(input)?;
+        let mut set = HashSet::with_hasher(state);
+        made_room(set.try_reserve(capacity), || set.capacity(), capacity)?;
+        for _ in 0..length {
+            if !set.insert(Element::decode(input)?) {
+                return Err(Malformed::Repeated);
+            }
+        }
+        Ok(set)
+    }
+}
+
+impl<Element: Encode> Give for HashSet<Element, RandomState> {
+    fn give(self, output: &mut Vec<u8>) -> Result<(), TooLong> {
+        self.encode(output)
+    }
+}
+
+impl<Element: Forget> Forget for HashSet<Element, RandomState> {
+    fn forget(self) {
+        self.into_iter().for_each(Forget::forget);
+    }
+}
+
+impl Give for RandomState {
+    fn give(self, output: &mut Vec<u8>) -> Result<(), TooLong> {
+        self.encode(output)
+    }
+}
+
+impl Forget for RandomState {
+    fn forget(self) {}
+}

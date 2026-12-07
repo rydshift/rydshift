@@ -61,9 +61,53 @@ const ANY_WITNESS: &str = "AnyVtable";
 /// trait has `Iterator` as a supertrait: the runtime's `IteratingObject` of it is its `Iterator`.
 const ITERATOR_VIEW: &str = "IteratorView";
 
-/// The requirement of an object protocol that gives the source of the error the object was made
-/// of, where `Error` is a supertrait of its trait.
-const ERROR_SOURCE: &str = "Error_source";
+/// What an object of a trait that stands on `Error` gives a `dyn Error` made of it to downcast
+/// by: the identity of its value's type, and how it holds the value.
+const ERROR_HELD: &str = "errorHeld";
+/// The identity of the type of the value a trait object of the crate's was made of.
+const IDENTITY_FIELD: &str = "identity";
+
+/// A method of `Error` that an object protocol requires where `Error` is a supertrait of its
+/// trait, which gives it of the error the object was made of.
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub(crate) enum ErrorMethod {
+    Source,
+    Description,
+    Cause,
+}
+
+impl ErrorMethod {
+    pub(crate) const ALL: [Self; 3] = [Self::Source, Self::Description, Self::Cause];
+
+    /// The name of the requirement.
+    pub(crate) const fn requirement(self) -> &'static str {
+        match self {
+            Self::Source => "Error_source",
+            Self::Description => "Error_description",
+            Self::Cause => "Error_cause",
+        }
+    }
+
+    /// The name of the method, of `DynError` and of a witness of `Error`.
+    pub(crate) const fn method(self) -> &'static str {
+        match self {
+            Self::Source => "source",
+            Self::Description => "description",
+            Self::Cause => "cause",
+        }
+    }
+
+    /// What it gives: an `Option<&dyn Error>`, or the `&str` of a description.
+    pub(crate) fn output(self) -> SwiftType {
+        match self {
+            Self::Source | Self::Cause => SwiftType::Named {
+                path: vec!["Swift".to_owned(), "Optional".to_owned()],
+                arguments: vec![Runtime::DynError.ty(Vec::new())],
+            },
+            Self::Description => Runtime::Str.ty(Vec::new()),
+        }
+    }
+}
 
 /// The name of the witness of the supertrait whose path is `path`, for the object of a trait it
 /// is a supertrait of, in that object's namespace.

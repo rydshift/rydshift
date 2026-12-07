@@ -26,9 +26,24 @@ A trait of the crate's declares its record types once, beside it: `TraitRecord`,
 and where its objects can be made `TraitObjectRecord`, what an object calls through. Each is generic
 over `Self`, the trait's type parameters, and a parameter for each associated type of those the
 record is written with that the trait does not fix itself, in an order every crate that names it
-agrees on (`items/dictionaries/records.rs`). A record handed anywhere names the alias at its bound,
-so a record whose generic methods are bounded by other traits of a family, as serde's are, names
-each of theirs rather than repeating it, which would multiply with every trait the family holds.
+agrees on (`items/dictionaries/records.rs`). A record handed at a bound over parameters names the
+alias there, so a record whose generic methods are bounded by other traits of a family, as serde's
+are, names each of theirs rather than repeating it, which would multiply with every trait the
+family holds. An alias over a parameter cannot show a type it stands for in that type's own form,
+as a reference to a slice or an iterator's item, so a record at a bound that names a type, or an
+associated type the scope does not name, is written out there, naming the records of the traits
+already being written out inside it. An associated type of a standard trait that a method's own
+bound introduces is a type parameter of the method in every record and object of its trait, unless
+an equality of the method's fixes it, even where the scope or the standard library knows it at the
+type the record is written at, as an iterator's item: the alias a generic caller instantiates
+there names it so (`items/projections.rs`). A method's own parameter that stands for a callable is
+written as its signature in the record, as TypeScript relates no two generic signatures one of
+whose constraints names another of their parameters; where the method gives a type that names it,
+as nom's `map_res` gives `MapRes<Self, G>`, a call through the record states its result as the
+program's type, which holds the callable the call handed (`record_output_widened`). A projection
+of a type the scope knows, or by a trait argument it knows, is told apart as a projection of that
+type: an impl's record of `Self::Output: Mode` projects what the impl fixes `Output` at, and so
+does `G: Parser<Self::Output>`.
 
 Trait-object vtables carry the records of every runtime supertrait transitively, so a standard trait
 such as `Debug` remains directly reachable through multiple user-trait steps, and an `Iterator`
@@ -67,7 +82,41 @@ calls, an upcast to the function's object is, and generic code that takes a func
 (`expressions/callable_objects.rs`).
 
 Local impl records are declared after item bodies, in dependency order, so an associated-type bound
-record is initialized before a record that embeds it.
+record is initialized before a record that embeds it. A bound of an impl that names none of its
+parameters, as serde's derive writes `Config: Default` for a container with `#[serde(default)]`,
+is proved where the impl is written, and its record's factory takes no record for it
+(`items/impl_records.rs`). A record that a record it holds refers back to
+(`Recurrence::Enclosing`) is made by the runtime's `knot`, which hands the factory the record
+before filling it, so the two hold each other (`calls/records/knots.rs`). An impl of `Eq` that writes its own `assert_receiver_is_total_eq` has a
+record, which a record of `PartialEq` holds; one that leaves it to Rust's default has none. The
+record of `Error` carries `description` and `cause`, deprecated, whose defaults are a text that
+says so and `source` (`items/dictionaries/std_records.rs`). A record's factory declares a type
+parameter for each associated type of the impl's parameters that its bounds' records or its type
+name, in the order the impl alone decides (`factory_projection_keys`). A member that calls a
+default method of the trait the impl does not write hands each associated type the method names
+as a type argument, at the type the impl gives it (`items/impl_records/defaults.rs`). A trait
+impl's constants are reached whole, as its record names every member; a generic impl's are
+computed where its record is made, from the impl's parameters and its bounds' records
+(`items/constants.rs`).
+
+A call through a record of a method that declares a type parameter for an associated type generic
+over types of its own, as nom's `Mode::Output<T>`, writes the method's type arguments out, its own
+and then those of the associated types, since TypeScript cannot infer them from what the call
+hands; the method's own parameters are renamed apart from those its bound names, as a provided
+method of a trait generic over `I` may declare `G` where the impl that inherits it is generic over
+a `G` of its own (`record_method_type_arguments`, `items/dictionaries/methods.rs`). A provided
+method of the standard library's that takes a function, as `Iterator::for_each`, and is handed a
+value of the program's that implements the function trait, calls it as the function made of it
+(`expressions/provided/`).
+
+A type is exported from its module whatever Rust's visibility, and a library's private items are
+exported from the crate too, as the glue that drops a public type, in the crate or in one that
+links it, names the private types it holds, as serde_json's `Error` holds its `ErrorImpl`
+(`items/adts.rs`, `naming.rs`). An inherent method is a member of its type's namespace, in the
+type's module wherever the impl is written, and a function an impl gives a type, which a proof of
+the impl names, is imported by the module that names it from the impl's (`references.rs`). The
+registrations module of a crate loads only those of the dependencies the build generates something
+of: one reached only for a constant, written where it is read, has none (`host/functions.rs`).
 
 A local `Clone`, `PartialEq` or `PartialOrd` record accepts the optional standard-library call site
 even when its implementation does not track the caller; a tracking implementation forwards that site

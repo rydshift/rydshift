@@ -86,6 +86,13 @@ public enum IslandCodecs {
             decode: { (reader: inout IslandReader) -> Void in })
     }
 
+    /// A `PhantomData`, which holds no value of the type it marks: no bytes.
+    public static var phantomData: IslandCodec<PhantomData> {
+        IslandCodec(
+            encode: { (value: PhantomData, writer: inout IslandWriter) in },
+            decode: { (reader: inout IslandReader) -> PhantomData in PhantomData() })
+    }
+
     /// A value that stays in the island, as the bytes of its address, the island's `usize`.
     public static var handle: IslandCodec<IslandHandle> {
         IslandCodec(
@@ -94,6 +101,20 @@ public enum IslandCodecs {
             },
             decode: { (reader: inout IslandReader) -> IslandHandle in
                 IslandHandle(address: reader.number(Swift.UInt.self))
+            })
+    }
+
+    /// A value that stays in the island whose size only a pointer knows, as its address and that
+    /// pointer's metadata, each the island's `usize`.
+    public static var wideHandle: IslandCodec<IslandWideHandle> {
+        IslandCodec(
+            encode: { (value: IslandWideHandle, writer: inout IslandWriter) in
+                writer.number(value.address)
+                writer.number(value.extent)
+            },
+            decode: { (reader: inout IslandReader) -> IslandWideHandle in
+                let address = reader.number(Swift.UInt.self)
+                return IslandWideHandle(address: address, extent: reader.number(Swift.UInt.self))
             })
     }
 

@@ -4,5 +4,4 @@ export {
 	DebugFromVecWithNulError as Debug,
 	DisplayFromVecWithNulError as Display,
 	EqFromVecWithNulError as PartialEq,
-	ErrorFromVecWithNulError as Error,
 } from "../records.ts";

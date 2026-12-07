@@ -1,4 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
+import { argsOs, environmentPairs } from "../src/env/env.ts";
 import { wideSharedMemory } from "../src/island/memory.ts";
 import { type Host, wasiHost } from "../src/island/wasi.ts";
 import { decoded } from "./island-probe.ts";
@@ -158,14 +159,42 @@ describe("what an island is given in place of an operating system", () => {
 		expect(seek(1, 0n, 0, 0n)).toBe(BAD_DESCRIPTOR);
 	});
 
-	it("has no environment", () => {
+	it("says what each standard stream may do, and that none is a terminal", () => {
 		const target = hosted();
 		const view = new DataView(target.memory.buffer);
-		view.setBigUint64(64, 7n, true);
-		view.setBigUint64(72, 7n, true);
-		expect(imported(target.host, "environ_sizes_get")(64n, 72n)).toBe(SUCCESS);
-		expect([view.getBigUint64(64, true), view.getBigUint64(72, true)]).toStrictEqual([0n, 0n]);
-		expect(imported(target.host, "environ_get")(64n, 72n)).toBe(SUCCESS);
+		const stat = imported(target.host, "fd_fdstat_get");
+		const read = (descriptor: number): [unknown, number, number, bigint, bigint] => {
+			new Uint8Array(target.memory.buffer, 96, 24).fill(0xAB);
+			const errno: unknown = stat(descriptor, 96n);
+			return [errno, view.getUint8(96), view.getUint16(98, true), view.getBigUint64(104, true), view.getBigUint64(112, true)];
+		};
+		expect(read(0)).toStrictEqual([SUCCESS, 0, 0, 2n, 0n]);
+		expect(read(1)).toStrictEqual([SUCCESS, 0, 0, 64n, 0n]);
+		expect(read(2)).toStrictEqual([SUCCESS, 0, 0, 64n, 0n]);
+		expect(stat(7, 96n)).toBe(BAD_DESCRIPTOR);
+		imported(target.host, "fd_close")(2);
+		expect(stat(2, 96n)).toBe(BAD_DESCRIPTOR);
+	});
+
+	it.each([
+		["args", argsOs().remaining],
+		["environ", environmentPairs().map(([name, value]) => [...name, 0x3d, ...value])],
+	])("hands the program's %s, each string after a NUL-ended one", (list, strings) => {
+		const target = hosted();
+		const view = new DataView(target.memory.buffer);
+		expect(imported(target.host, `${list}_sizes_get`)(64n, 72n)).toBe(SUCCESS);
+		const size = strings.reduce((total, string) => total + string.length + 1, 0);
+		expect([view.getBigUint64(64, true), view.getBigUint64(72, true)]).toStrictEqual([BigInt(strings.length), BigInt(size)]);
+		const vector = 128;
+		const start = vector + strings.length * 8;
+		expect(imported(target.host, `${list}_get`)(BigInt(vector), BigInt(start))).toBe(SUCCESS);
+		const memory = new Uint8Array(target.memory.buffer);
+		const read = strings.map((_, index) => {
+			const at = Number(view.getBigUint64(vector + index * 8, true));
+			return Array.from(memory.subarray(at, memory.indexOf(0, at)));
+		});
+		expect(read).toStrictEqual(strings.map((string) => [...string]));
+		expect(memory[start + size - 1]).toBe(0);
 	});
 
 	it("tells the time of the two clocks it has, in nanoseconds", () => {
@@ -233,6 +262,22 @@ describe("what an island is given in place of an operating system", () => {
 		expect(imported(target.host, "poll_oneoff")(256n, 512n, 3n, 640n)).toBe(SUCCESS);
 		expect(events(view, 512, Number(view.getBigUint64(640, true)))).toStrictEqual([[2n, NOT_SUPPORTED, 1], [4n, INVALID, 0]]);
 		expect(imported(target.host, "poll_oneoff")(256n, 512n, 0n, 640n)).toBe(INVALID);
+	});
+
+	it("fills the bytes asked for with random ones, past what the platform makes at a time, and no others", () => {
+		const memory = wideSharedMemory(3, 3);
+		const host = wasiHost(() => memory);
+		const bytes = new Uint8Array(memory.buffer);
+		bytes.fill(7);
+		const start = 100;
+		const length = 70_000;
+		expect(imported(host, "random_get")(BigInt(start), BigInt(length))).toBe(SUCCESS);
+		expect([bytes[start - 1], bytes[start + length]]).toStrictEqual([7, 7]);
+		// A thousand bytes that are all still what they were is a chance of one in 256 to the thousandth.
+		const unchanged = (from: number) => bytes.subarray(from, from + 1000).every((byte) => byte === 7);
+		expect([unchanged(start), unchanged(start + length - 1000)]).toStrictEqual([false, false]);
+		expect(imported(host, "random_get")(BigInt(start), 0n)).toBe(SUCCESS);
+		expect(host.failure).toBeUndefined();
 	});
 
 	it("has nothing to give way to when a thread yields", () => {

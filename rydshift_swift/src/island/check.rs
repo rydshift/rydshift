@@ -55,6 +55,7 @@ mod tests {
     use std::collections::BTreeSet;
     use std::path::PathBuf;
 
+    use rydshift_ir::TableGroup;
     use rydshift_ir::island::manifest::{Manifest, Unit};
     use rydshift_ir::island::shim::entry_exports;
     use rydshift_ir::translation::Panics;
@@ -66,11 +67,13 @@ mod tests {
 
     fn manifest() -> Manifest {
         Manifest {
+            features: Vec::new(),
             crate_name: "codec".to_owned(),
             unit: Unit::Library,
             target: Native::MacArm.target(),
             threads: false,
             atomic_width: 64,
+            table_group: TableGroup::Wide,
             overflow_checks: true,
             debug_assertions: true,
             panics: Panics::Throw,

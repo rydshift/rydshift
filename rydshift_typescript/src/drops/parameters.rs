@@ -16,6 +16,7 @@ use crate::runtime::RuntimeValue;
 use crate::runtime::records::HasherForwarding;
 use crate::runtime::records::RecordParameter;
 use crate::runtime::types::RuntimeType;
+use crate::types::held_as_runtime_hasher;
 
 /// The type parameters of an item, its parent's first, and whether each is handed glue: one
 /// that may have some is.
@@ -166,9 +167,33 @@ impl<'a> TsCodegen<'_, 'a> {
         if !carries_associated_glue(trait_ref.trait_id) {
             return None;
         }
-        let record = self.bound_record(trait_ref)?;
+        let record = self.bound_record(&self.projected_bound(ty)?)?;
         let member = self.associated_drop_member_name(associated)?;
-        Some(self.js.member(record, &member))
+        let glue = self.js.member(record, &member);
+        // The record makes the glue of a type generic over parameters of its own of the glue
+        // of the types the projection gives them.
+        let family = self
+            .index
+            .user_trait(trait_ref.trait_id)
+            .and_then(|trait_item| {
+                trait_item
+                    .associated_types
+                    .iter()
+                    .find(|declared| declared.id == *associated)
+            })
+            .is_some_and(|declared| declared.has_own_generics);
+        if family {
+            let arguments: Vec<_> = self
+                .own_arguments(ty)
+                .iter()
+                .map(|argument| {
+                    self.drop_function(argument)
+                        .unwrap_or_else(|| self.js.undefined())
+                })
+                .collect();
+            return Some(self.js.optional_call(glue, arguments));
+        }
+        Some(glue)
     }
 
     /// The record this code holds for `bound`: the dictionary it was handed for a bound of
@@ -258,6 +283,10 @@ impl<'a> TsCodegen<'_, 'a> {
     /// `glue`, of the hasher `ty`, as glue of the runtime's hasher generic code holds it as: of
     /// the hasher the runtime's wraps.
     pub(crate) fn hasher_glue(&self, glue: JsExpression<'a>, ty: &Type) -> JsExpression<'a> {
+        // Glue of a type this code holds as the runtime's hasher already takes one.
+        if self.held_hasher(ty) {
+            return glue;
+        }
         let value = RecordParameter::Value.as_str();
         let original = self.js.call_typed(
             self.runtime_member(RuntimeValue::Hasher, HasherForwarding::Original.as_str()),
@@ -272,8 +301,21 @@ impl<'a> TsCodegen<'_, 'a> {
                 optional: false,
             }],
             Some(self.js.ty_void()),
-            self.js.call(glue, [original]),
+            // Glue handed for a parameter may be absent, where the type has none.
+            self.js.optional_call(glue, [original]),
         )
+    }
+
+    /// Whether the code being written holds `ty` as the runtime's hasher: a parameter its bounds
+    /// bound by `Hasher`, or the hasher a `BuildHasher` makes where no equality fixes it.
+    fn held_hasher(&self, ty: &Type) -> bool {
+        if held_as_runtime_hasher(ty) {
+            return !self.projections.borrow().contains_key(ty);
+        }
+        matches!(ty, Type::Parameter(_))
+            && self.bounds.borrow().iter().any(|bound| {
+                bound.self_ty == *ty && bound.trait_id == TraitId::Std(StdTrait::Hasher)
+            })
     }
 
     /// A glue parameter for a type parameter represented by the runtime's hasher.
@@ -393,21 +435,37 @@ impl<'a> TsCodegen<'_, 'a> {
     /// holds for it, when there is some. None where it holds none.
     pub(crate) fn held_drop(&self, ty: &Type, value: JsExpression<'a>) -> Option<Statement<'a>> {
         let js = &self.js;
-        let handed = js.binary(
-            self.held_glue(ty)?,
-            BinaryOperator::StrictInequality,
-            js.undefined(),
-        );
+        let mut statements = Vec::new();
+        // Glue a record makes, of a type generic over parameters of its own, is made once, and
+        // TypeScript narrows only a name it is held by.
+        let glue = self.held_glue(ty)?;
+        let made = matches!(
+            glue,
+            JsExpression::CallExpression(_) | JsExpression::ChainExpression(_)
+        )
+        .then(|| {
+            let made = self.temp("glue");
+            statements.push(js.let_decl(&made, None, Some(glue), true));
+            made
+        });
+        let read = || match &made {
+            Some(made) => Some(js.ident(made)),
+            None => self.held_glue(ty),
+        };
+        let handed = js.binary(read()?, BinaryOperator::StrictInequality, js.undefined());
         // What makes the value runs whether or not the type has glue to drop it.
-        if !is_inert(&value) {
+        let dropped = if is_inert(&value) {
+            value
+        } else {
             let held = self.temp("dropped");
-            let drop = js.call(self.held_glue(ty)?, [js.ident(&held)]);
-            return Some(js.block(vec![
-                js.let_decl(&held, None, Some(value), true),
-                js.if_stmt(handed, vec![js.expr_stmt(drop)], None),
-            ]));
+            statements.push(js.let_decl(&held, None, Some(value), true));
+            js.ident(&held)
+        };
+        let drop = js.call(read()?, [dropped]);
+        statements.push(js.if_stmt(handed, vec![js.expr_stmt(drop)], None));
+        if statements.len() == 1 {
+            return statements.pop();
         }
-        let drop = js.call(self.held_glue(ty)?, [value]);
-        Some(js.if_stmt(handed, vec![js.expr_stmt(drop)], None))
+        Some(js.block(statements))
     }
 }

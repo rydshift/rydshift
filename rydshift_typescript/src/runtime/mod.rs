@@ -9,6 +9,7 @@ mod values;
 pub mod cells;
 pub mod clones;
 pub mod dynamic;
+mod imported;
 
 /// The module specifier generated code imports the runtime from.
 pub const RUNTIME_MODULE: &str = "@rydshift/mirror";
@@ -56,6 +57,7 @@ runtime_names! {
         Destructor => "Destructor",
         Closure => "Closure",
         Format => "format",
+        Knot => "knot",
         Print => "print",
         Eprint => "eprint",
         Io => "Io",
@@ -248,6 +250,10 @@ runtime_names! {
         FsDirBuilder => "FsDirBuilder",
         FsFileTimes => "FsFileTimes",
         FsTryLockError => "FsTryLockError",
+        ProcessCommand => "ProcessCommand",
+        ProcessStdio => "ProcessStdio",
+        ProcessExitStatus => "ProcessExitStatus",
+        ProcessOutput => "ProcessOutput",
     }
 }
 
@@ -258,6 +264,7 @@ pub mod fmt;
 pub mod format_spec;
 pub mod integer;
 pub mod island;
+pub mod island_codecs;
 pub mod island_imports;
 pub mod island_iterators;
 pub mod iterator;

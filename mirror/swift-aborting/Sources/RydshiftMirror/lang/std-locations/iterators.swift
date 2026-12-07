@@ -44,6 +44,19 @@ public struct IteratorsLocations: Sendable {
     public let peekableClone: Location
     public let mapClone: Location
     public let mapClosureCall: Location
+    public let collectFromIter: Location
+    public let sumSum: Location
+    public let productProduct: Location
+    public let extendOneExtend: Location
+    public let extendOneUncheckedExtendOne: Location
+    public let partitionExtendOneLeft: Location
+    public let partitionExtendOneRight: Location
+    public let tupleExtendOne: Location
+    public let tupleExtendReserve: Location
+    public let singleExtendExtend: Location
+    public let singleExtendOne: Location
+    public let singleExtendReserve: Location
+    public let singleFromIterExtend: Location
     public let filterClone: Location
     public let filterMapClone: Location
     public let mapWhileClone: Location
@@ -497,6 +510,19 @@ public struct IteratorsLocations: Sendable {
         peekableClone: Location,
         mapClone: Location,
         mapClosureCall: Location,
+        collectFromIter: Location,
+        sumSum: Location,
+        productProduct: Location,
+        extendOneExtend: Location,
+        extendOneUncheckedExtendOne: Location,
+        partitionExtendOneLeft: Location,
+        partitionExtendOneRight: Location,
+        tupleExtendOne: Location,
+        tupleExtendReserve: Location,
+        singleExtendExtend: Location,
+        singleExtendOne: Location,
+        singleExtendReserve: Location,
+        singleFromIterExtend: Location,
         filterClone: Location,
         filterMapClone: Location,
         mapWhileClone: Location,
@@ -949,6 +975,19 @@ public struct IteratorsLocations: Sendable {
         self.peekableClone = peekableClone
         self.mapClone = mapClone
         self.mapClosureCall = mapClosureCall
+        self.collectFromIter = collectFromIter
+        self.sumSum = sumSum
+        self.productProduct = productProduct
+        self.extendOneExtend = extendOneExtend
+        self.extendOneUncheckedExtendOne = extendOneUncheckedExtendOne
+        self.partitionExtendOneLeft = partitionExtendOneLeft
+        self.partitionExtendOneRight = partitionExtendOneRight
+        self.tupleExtendOne = tupleExtendOne
+        self.tupleExtendReserve = tupleExtendReserve
+        self.singleExtendExtend = singleExtendExtend
+        self.singleExtendOne = singleExtendOne
+        self.singleExtendReserve = singleExtendReserve
+        self.singleFromIterExtend = singleFromIterExtend
         self.filterClone = filterClone
         self.filterMapClone = filterMapClone
         self.mapWhileClone = mapWhileClone

@@ -3,7 +3,7 @@
 //! that has one never has to be resolved to find it.
 
 mod built;
-mod crossing;
+pub(in crate::resolve) mod crossing;
 mod forced;
 mod foreign;
 mod found;
@@ -21,9 +21,10 @@ use std::collections::{BTreeMap, BTreeSet};
 
 use rustc_data_structures::fx::FxHashMap;
 use rustc_hir::def_id::{LOCAL_CRATE, LocalDefId};
-use rydshift_ir::backend::IslandMemory;
+use rydshift_ir::backend::IslandCrossing;
+use rydshift_ir::island::classification::refusals::CannotCross;
 use rydshift_ir::island::classification::{
-    Audience, Classification, ItemNeeds, Owner, PlatformCall, Reach, Session,
+    Audience, Candidate, Classification, ItemNeeds, Owner, PlatformCall, Reach, Session,
 };
 use rydshift_ir::island::manifest::Unit;
 use rydshift_ir::island::path::Forced;
@@ -48,14 +49,14 @@ use scan::scan_body;
 use through::Through;
 
 /// Finds the needs of every item of the crate, and what `forced` sets aside by name. Symbols
-/// must already be declared. `memory` is whether the build's islands share the program's
-/// memory, where it has them. The values of each type of `seeded` stay in the island, as an
+/// must already be declared. `crossing` is what of the build's islands decides what crosses to
+/// them, where it has them. The values of each type of `seeded` stay in the island, as an
 /// earlier selection found (`Selection::seeds`).
 pub fn classify(
     resolver: &Resolver<'_>,
     modules: &[LocalDefId],
     forced: &Forced,
-    memory: Option<IslandMemory>,
+    crossing: Option<IslandCrossing>,
     seeded: &BTreeSet<SymbolId>,
 ) -> Classification {
     let tcx = resolver.tcx;
@@ -109,11 +110,16 @@ pub fn classify(
                 span: resolver.span(*span),
             });
         }
+        // What a linked crate could not translate runs in the island, which compiles that crate
+        // as it is, where the build has one: what calls it is set aside with it.
         let island_only = scanned
             .linked
             .iter()
             .filter_map(|item| resolver.symbol_of(*item))
-            .find(|symbol| resolver.is_linked_island_only(*symbol))
+            .find(|symbol| {
+                resolver.is_linked_island_only(*symbol)
+                    || (crossing.is_some() && resolver.is_linked_failure(*symbol))
+            })
             .or_else(|| {
                 scanned
                     .bounds
@@ -226,7 +232,7 @@ pub fn classify(
         seeded.extend(holding);
     }
     let handles = handle_types(resolver, &needy, &shared);
-    let mut crosser = Crosser::new(resolver, &shared, &handles, memory);
+    let mut crosser = Crosser::new(resolver, &shared, &handles, crossing);
     let constructors = constructors(resolver, &mut crosser, &mut found);
     // What reaches the representation of a type whose values may stay in an island, and what
     // has a value of one.
@@ -305,12 +311,25 @@ pub fn classify(
             }
         }
     }
-    let mut candidates = resolver
+    let mut candidates: BTreeMap<SymbolId, Result<Candidate, CannotCross>> = resolver
         .symbol_ids
         .borrow()
         .iter()
         .filter(|(_, symbol)| concerned.contains(symbol))
         .filter_map(|(def, symbol)| Some((*symbol, crosser.candidate(def.as_local()?))))
+        .collect();
+    // A generic function the program calls is an export at host proxies where nothing in the
+    // island stands in its place, which selection decides.
+    let generic: Vec<(SymbolId, LocalDefId)> = resolver
+        .symbol_ids
+        .borrow()
+        .iter()
+        .filter(|(_, symbol)| matches!(candidates.get(*symbol), Some(Err(CannotCross::Generic))))
+        .filter_map(|(def, symbol)| Some((*symbol, def.as_local()?)))
+        .collect();
+    let proxied = generic
+        .into_iter()
+        .map(|(symbol, def)| (symbol, crosser.proxied(symbol, def)))
         .collect();
     let constructors = add_constructors(constructors, &mut candidates, &mut reach);
     let needs = found
@@ -338,6 +357,7 @@ pub fn classify(
         needs,
         enclosing,
         candidates,
+        proxied,
         reach,
         stateful,
         thread_local_drops,
@@ -351,10 +371,13 @@ pub fn classify(
         representations,
         mentions,
         forced: forced.symbols,
+        anchored: crossing::proxies::values::anchored(resolver),
         island_callers,
         constructors,
         foreign: foreign_imports(tcx),
         platform,
+        island_values: crossing::proxies::values::island::island_module(resolver),
+        renamed: crossing::proxies::values::visible::Visible::of(tcx).renaming(),
         layouts: layout_facts(tcx)
             .into_iter()
             .map(|(fact, _)| fact)
@@ -369,6 +392,7 @@ pub fn classify(
             root: root_file(tcx),
             pointer_width: u32::try_from(tcx.data_layout.pointer_size().bits()).unwrap_or(u32::MAX),
             atomic_width: tcx.sess.target.max_atomic_width(),
+            table_group: crate::resolve::target::table_group(tcx),
             overflow_checks: tcx.sess.overflow_checks(),
             debug_assertions: tcx.sess.opts.debug_assertions,
             panics: resolver.program().panics,

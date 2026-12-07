@@ -2,11 +2,15 @@
 
 use std::collections::{BTreeMap, BTreeSet};
 
-use crate::Module;
+use crate::backend::Items;
+use crate::call::CallItem;
+use crate::host::web::workers::{ClosureInstances, ValueInstances};
 use crate::item::{Item, Trait};
+use crate::references::calls::call_symbols;
 use crate::references::shapes::type_symbols;
 use crate::references::{References, expression_symbols, function_symbols, item_symbols};
 use crate::symbol::SymbolId;
+use crate::{Crate, CrateKey, Module, Origin};
 
 /// A part of an item that is reached, generated and failed on its own: a free item, a function or
 /// an associated constant of an inherent impl, which the impl's other members do not need, or a
@@ -184,4 +188,93 @@ pub fn reach_from<Error>(
         }
     }
     Ok(reached)
+}
+
+/// The units of the dependencies generated in the build that `roots`, what `krate` uses of
+/// them, reach through one another.
+pub fn reached_dependency_units(
+    krate: &Crate,
+    roots: impl IntoIterator<Item = SymbolId>,
+) -> BTreeSet<SymbolId> {
+    let generated: BTreeMap<CrateKey, UnitIndex> = krate
+        .linked
+        .iter()
+        .filter(|linked| matches!(linked.origin, Origin::Dependency { .. }))
+        .map(|linked| (linked.key, UnitIndex::new(&linked.modules)))
+        .collect();
+    let Ok(reached) = reach_from::<std::convert::Infallible>(roots, |symbol| {
+        Ok(generated
+            .get(&symbol.krate)
+            .and_then(|units| units.unit(symbol))
+            .map(|unit| (unit.symbol, unit.uses.iter().copied().collect())))
+    });
+    reached
+}
+
+/// What the registrations of `krate` name of the crates it links: each generic function of theirs
+/// it registers instances of a closure or a value of, and what each instance's call is at.
+pub fn registration_uses(krate: &Crate) -> BTreeSet<SymbolId> {
+    let mut uses = Uses::default();
+    for instances in &krate.linked_closure_instances {
+        for instance in &instances.instances {
+            call_symbols(&instance.enclosing, &mut uses);
+        }
+    }
+    for instances in &krate.linked_value_instances {
+        uses.symbol(instances.function);
+        for instance in &instances.instances {
+            call_symbols(&instance.enclosing, &mut uses);
+        }
+    }
+    uses.0
+}
+
+/// What a crate's registrations of the instances of the functions `declared`, a unit's own, name:
+/// what each instance's call is at, of the closures written in them and of the values they make,
+/// which may be of the linked crates' types and impls.
+pub fn instance_uses(
+    closures: &[ClosureInstances],
+    values: &[ValueInstances],
+    declared: &[SymbolId],
+) -> BTreeSet<SymbolId> {
+    let mut uses = Uses::default();
+    let of_closures = closures
+        .iter()
+        .flat_map(|instances| &instances.instances)
+        .filter(|instance| {
+            matches!(instance.enclosing.item, CallItem::Function(called) if declared.contains(&called))
+        });
+    let of_values = values
+        .iter()
+        .filter(|instances| declared.contains(&instances.function))
+        .flat_map(|instances| &instances.instances);
+    for instance in of_closures.chain(of_values) {
+        call_symbols(&instance.enclosing, &mut uses);
+    }
+    uses.0
+}
+
+/// The dependencies generated in the build that `items`, what `krate` generates of itself, and
+/// its registrations reach through one another: the only ones the build generates code of that it
+/// can name.
+pub fn reached_dependencies(krate: &Crate, items: &Items) -> BTreeSet<CrateKey> {
+    let roots = krate
+        .modules
+        .iter()
+        .flat_map(|module| &module.items)
+        .flat_map(reach_units)
+        .filter(|unit| items.includes(unit.symbol))
+        .flat_map(|unit| {
+            let registered = instance_uses(
+                &krate.closure_instances,
+                &krate.value_instances,
+                &unit.declared,
+            );
+            unit.uses.into_iter().chain(registered)
+        })
+        .chain(registration_uses(krate));
+    reached_dependency_units(krate, roots)
+        .into_iter()
+        .map(|unit| unit.krate)
+        .collect()
 }

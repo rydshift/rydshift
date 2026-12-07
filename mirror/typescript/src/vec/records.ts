@@ -12,7 +12,7 @@ import type {
 import type { Formatter } from "../fmt/fmt.ts";
 import type { Hasher } from "../hash/hash.ts";
 import type { Ordering } from "../cmp/cmp.ts";
-import { checked } from "./indexing.ts";
+import { checked, type Slice } from "./indexing.ts";
 import { debugList as debugListFormatter, entriesDebugList, finishDebugList } from "../fmt/builders.ts";
 import { writeLengthPrefix as writeLengthPrefixHasher } from "../hash/hash.ts";
 import { stdAt } from "../lang/std-site.ts";
@@ -28,15 +28,13 @@ import type { Location } from "../lang/location.ts";
 import type { SliceMut } from "./slice-mut.ts";
 
 function lexCmp<T>(
-  left: readonly T[],
-  right: readonly T[],
+  left: Slice<T>,
+  right: Slice<T>,
   compare: (left: T, right: T) => Ordering,
 ): Ordering {
   const common = Math.min(left.length, right.length);
   for (let index = 0; index < common; index += 1) {
-    const leftValue = checked(Array.from(left), index);
-    const rightValue = checked(Array.from(right), index);
-    const ordering = compare(leftValue, rightValue);
+    const ordering = compare(checked(left, index), checked(right, index));
     if (ordering !== "Equal") return ordering;
   }
   return left.length < right.length
@@ -70,20 +68,28 @@ export function map<T, U>(
   return made;
 }
 
-export function PartialEq<T, U = T>(element: PartialEq<T, U>, site: Location = stdAt(SLICE_NE_ELEMENT)): PartialEq<T[], U[]> {
+/** A slice's, an array's or a vector's `==`, of either form a slice is held in. */
+export function PartialEq<T, U = T>(
+  element: PartialEq<T, U>,
+  site: Location = stdAt(SLICE_NE_ELEMENT),
+): PartialEq<Slice<T>, Slice<U>> {
   return {
-    eq: (left, right) =>
-      left.length === right.length &&
-      !left.some((value, index) => {
+    eq: (left, right) => {
+      if (left.length !== right.length) return false;
+      for (let index = 0; index < left.length; index += 1) {
+        const value = checked(left, index);
         const other = checked(right, index);
-        return element.ne === undefined
+        const differs = element.ne === undefined
           ? !element.eq(value, other, stdAt(PARTIAL_EQ_NE_EQ))
           : element.ne(value, other, site);
-      }),
+        if (differs) return false;
+      }
+      return true;
+    },
   };
 }
 
-export function PartialOrd<T>(element: PartialOrd<T>): PartialOrd<T[]> {
+export function PartialOrd<T>(element: PartialOrd<T>): PartialOrd<Slice<T>> {
   return {
     partialCmp: (left, right) => {
       const common = Math.min(left.length, right.length);
@@ -104,7 +110,7 @@ export function PartialOrd<T>(element: PartialOrd<T>): PartialOrd<T[]> {
   };
 }
 
-export function Ord<T>(element: Ord<T>): Ord<T[]> {
+export function Ord<T>(element: Ord<T>): Ord<Slice<T>> {
   return { cmp: (left, right) => lexCmp(left, right, element.cmp) };
 }
 

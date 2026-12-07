@@ -3,10 +3,11 @@
 //! as it drops, and a host that holds that type where the tests say it does.
 
 use std::cell::{Cell, RefCell};
-use std::error::Error;
 use std::fmt;
-use std::io::{self, ErrorKind};
+use std::io;
 use std::mem::ManuallyDrop;
+use std::{borrow::ToOwned, error::Error, string::ToString};
+use std::{boxed::Box, string::String, thread_local, vec, vec::Vec};
 
 use super::io::{given, kept_at, released, tagged, text};
 use super::wire::decoded;
@@ -163,7 +164,7 @@ fn a_payload_of_a_type_the_island_does_not_hold_stays_the_hosts() -> Result<(), 
 #[test]
 fn a_payload_given_back_moves_to_a_program_that_holds_its_type() {
     KNOWN.set(true);
-    let written = given(io::Error::new(ErrorKind::Other, Tracked("back".to_owned())));
+    let written = given(io::Error::other(Tracked("back".to_owned())));
     KNOWN.set(false);
     assert_eq!(
         written,
@@ -175,7 +176,7 @@ fn a_payload_given_back_moves_to_a_program_that_holds_its_type() {
 
 #[test]
 fn a_payload_given_back_to_a_program_without_its_type_stays_in_the_island() {
-    let written = given(io::Error::new(ErrorKind::Other, Tracked("kept".to_owned())));
+    let written = given(io::Error::other(Tracked("kept".to_owned())));
     assert_eq!(written.first(), Some(&5));
     let (kept, _, _) = kept_at(&written);
     assert_eq!(dropped(), Vec::<String>::new());

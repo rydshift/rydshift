@@ -5,7 +5,7 @@
 use rydshift_ir::call::{Call, Proof, ProofSource, TraitId};
 use rydshift_ir::expression::Expression;
 use rydshift_ir::std_item::StdTrait;
-use rydshift_ir::std_item::any::AnyFunction;
+use rydshift_ir::std_item::any::{AnyFunction, Downcast};
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
@@ -26,6 +26,18 @@ impl<'ir> Lowering<'ir, '_> {
         made: &Made<'_>,
         span: SpanId,
     ) -> Option<SwiftExpression> {
+        Some(Runtime::DynAny.value().call_with(vec![
+            Argument::unlabelled(self.any_identity(proof, span)?),
+            self.held_access(made, span)?,
+            Argument::unlabelled(made.glue.clone()),
+            Argument::unlabelled(made.layout.rust()),
+        ]))
+    }
+
+    /// How an object that a downcast reads holds the value of `made`: a shared borrow of it, or
+    /// of a value that changes in place, which is its own borrow, or the place a box or a `&mut`
+    /// lends, which `downcast_mut` lends.
+    pub(super) fn held_access(&mut self, made: &Made<'_>, span: SpanId) -> Option<Argument> {
         let held = made.held.clone();
         let in_place = mutable_reference_is_object(made.concrete);
         let (label, value) = match made.pointer {
@@ -38,15 +50,22 @@ impl<'ir> Lowering<'ir, '_> {
             }
             Pointer::Mutable => (if in_place { "shared" } else { "place" }, held),
         };
-        Some(Runtime::DynAny.value().call_with(vec![
-            Argument::unlabelled(self.any_identity(proof, span)?),
-            Argument {
-                label: Some(label.to_owned()),
-                value,
-            },
-            Argument::unlabelled(made.glue.clone()),
-            Argument::unlabelled(self.made_layout(made, span)?),
-        ]))
+        Some(Argument {
+            label: Some(label.to_owned()),
+            value,
+        })
+    }
+
+    /// What a `dyn Error` made over `made` keeps for a downcast: the identity of the value's
+    /// type, which its layout's kind gives, and how it holds the value.
+    pub(super) fn error_held(&mut self, made: &Made<'_>, span: SpanId) -> Option<SwiftExpression> {
+        let access = self.held_access(made, span)?;
+        Some(
+            Runtime::DynError
+                .value()
+                .member("Held")
+                .call_with(vec![Argument::unlabelled(made.layout.identity()), access]),
+        )
     }
 
     /// The `DynAny` of a `Box<dyn Any>` made of a box of `value`, whose `Any` `proof` proves: it
@@ -64,8 +83,7 @@ impl<'ir> Lowering<'ir, '_> {
         let glue = self.object_glue(Some(owned), held.clone().member("value"), span)?;
         // The layout of the payload, which the proof carries and the object keeps.
         let layout = match proof.layouts {
-            Some(site) => SwiftExpression::TypeName(self.module.handed_layout_kind(site, span)?)
-                .member("rust"),
+            Some(site) => self.module.held_layout(site, span)?,
             None => {
                 self.module.error(
                     span,
@@ -78,7 +96,7 @@ impl<'ir> Lowering<'ir, '_> {
             concrete: owned,
             pointer: Pointer::Boxed,
             held,
-            layout: Some(layout),
+            layout,
             glue,
         };
         self.any_value(proof, &made, span)
@@ -108,9 +126,10 @@ impl<'ir> Lowering<'ir, '_> {
             return None;
         };
         let identity = self.any_identity(proof, span)?;
-        if function == AnyFunction::TypeOf {
+        // A `dyn Error`'s downcasts are the runtime's error object's, named as a `dyn Any`'s.
+        let Some((downcast, _)) = function.downcast() else {
             return Some(identity);
-        }
+        };
         let named = &proof.trait_ref.self_ty;
         let held = SwiftExpression::Metatype(self.ty(named, span)?);
         let receiver = arguments.first().map(|first| &first.ty);
@@ -120,19 +139,18 @@ impl<'ir> Lowering<'ir, '_> {
                 .error(span, "rydshift: a downcast without its trait object");
             return None;
         };
-        let (method, object) = match function {
-            AnyFunction::TypeOf => return Some(identity),
-            AnyFunction::Is => ("holds", self.object_base(receiver, value, span)?),
-            AnyFunction::DowncastRef => ("downcastRef", self.object_base(receiver, value, span)?),
-            AnyFunction::DowncastMut if mutable_reference_is_object(named) => {
+        let (method, object) = match downcast {
+            Downcast::Is => ("holds", self.object_base(receiver, value, span)?),
+            Downcast::Ref => ("downcastRef", self.object_base(receiver, value, span)?),
+            Downcast::Mut if mutable_reference_is_object(named) => {
                 ("downcastRef", self.object_base(receiver, value, span)?)
             }
-            AnyFunction::DowncastMut => ("downcastMut", self.object_base(receiver, value, span)?),
+            Downcast::Mut => ("downcastMut", self.object_base(receiver, value, span)?),
             // The box itself, which the runtime gives back where the value is of another type.
-            AnyFunction::BoxDowncast => ("downcast", value),
+            Downcast::Boxed => ("downcast", value),
         };
         let mut handed = vec![identity];
-        if function != AnyFunction::Is {
+        if downcast != Downcast::Is {
             handed.push(held);
         }
         Some(object.member(method).call(handed))

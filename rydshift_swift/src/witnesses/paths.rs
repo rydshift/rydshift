@@ -112,6 +112,15 @@ fn named(trait_id: StdTrait) -> Option<&'static str> {
     .find_map(|(named, name)| (named == trait_id).then_some(name))
 }
 
+/// The runtime's `Clone` of the operating-system text or path `ty`, unsized ones included, which
+/// a box of one clones what it holds by.
+pub(super) fn text_clone_witness(ty: &Type) -> Option<SwiftType> {
+    if !text(ty) {
+        return None;
+    }
+    Some(runtime_type(namespace(ty)?, Vec::new()).member("Clone", Vec::new()))
+}
+
 impl SwiftCodegen<'_> {
     /// The witness of `proof`, a standard impl, where it is one of text's or a path's; `None`
     /// for any other.

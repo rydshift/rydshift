@@ -1,18 +1,20 @@
 //! Errors as trait objects across the boundary. An error the island keeps, an `io::Error` given
 //! back with a payload or what a function gives back a reference to, is held by the host by
-//! the address of its slot, and the host formats it, asks for its source and lets go of it
-//! through the support's exports. An error of the host's that the island is handed is a
-//! `HostError`, which formats itself, finds its source and lets go of it through functions the
-//! host gives the island: imported from the module `rydshift` in WebAssembly, and linked by
-//! their `rydshift_` names natively.
+//! the address of its slot, and the host formats it, asks for its source, its description and
+//! its cause, and lets go of it through the support's exports. An error of the host's that the
+//! island is handed is a `HostError`, which does the same through functions the host gives the
+//! island: imported from the module `rydshift` in WebAssembly, and linked by their `rydshift_`
+//! names natively.
 
-use std::error::Error;
-use std::fmt::{self, Debug, Display, Formatter};
-use std::io;
-use std::sync::OnceLock;
+use crate::__rydshift_extern_std::fmt::{self, Debug, Display, Formatter};
+use crate::__rydshift_extern_std::io;
+use crate::__rydshift_extern_std::sync::OnceLock;
+use crate::__rydshift_extern_std::{borrow::ToOwned, error::Error};
+use crate::__rydshift_extern_std::{boxed::Box, convert::TryFrom, string::String, vec, vec::Vec};
 
 use super::format::Spec;
 use super::handle::{self, Address};
+use super::kept;
 use super::{Decode, Encode, Fault, Input, Malformed, TooLong};
 
 /// An error trait object the island keeps for the host.
@@ -35,7 +37,7 @@ pub struct KeptAt {
 }
 
 impl KeptAt {
-    fn of(address: Address, error: &(dyn Error + 'static)) -> KeptAt {
+    fn of(address: Address, error: &dyn Error) -> KeptAt {
         KeptAt {
             address,
             size: std::mem::size_of_val(error),
@@ -65,6 +67,17 @@ pub fn keep(error: io::Error, (size, align): (usize, usize)) -> KeptAt {
 /// Keeps a reference to `error` for the host.
 pub fn show(error: &(dyn Error + 'static)) -> KeptAt {
     KeptAt::of(handle::give(Kept::Shown(error)), error)
+}
+
+/// Keeps a reference to `error`, which borrows from an error the host holds, for the host, which
+/// lets go of it before it lets go of what it borrows from.
+fn show_borrowed(error: &dyn Error) -> KeptAt {
+    let borrowed: *const dyn Error = error;
+    // SAFETY: only the lifetime of the object changes, and the host reads the error through the
+    // pointer only while it holds the error it borrows from.
+    let kept =
+        unsafe { std::mem::transmute::<*const dyn Error, *const (dyn Error + 'static)>(borrowed) };
+    KeptAt::of(handle::give(Kept::Shown(kept)), error)
 }
 
 /// The `io::Error` kept at `address`, moved out: the host gave it back to a function by value,
@@ -103,6 +116,45 @@ pub unsafe fn with<Answer>(
         // SAFETY: the host holds the reference no longer than the program would, while what
         // it borrows from is alive.
         Kept::Shown(error) => Ok(body(unsafe { &**error })),
+    }
+}
+
+/// An error the program refers to in what it answers: one the island keeps, by the address it
+/// gave the host, or the program's, by the handle the host lends it by.
+pub enum Shown {
+    Kept(Address),
+    Host(u64),
+}
+
+impl Decode for Shown {
+    fn decode(input: &mut Input<'_>) -> Result<Self, Malformed> {
+        match u8::decode(input)? {
+            0 => Ok(Shown::Kept(Address::decode(input)?)),
+            1 => Ok(Shown::Host(u64::decode(input)?)),
+            tag => Err(Malformed::Tag(tag)),
+        }
+    }
+}
+
+/// The error `shown` refers to: the island's own where it keeps it, and the program's kept for
+/// the export's call, which lends it for that long.
+///
+/// # Safety
+///
+/// As for [`with`], within an export's call.
+pub unsafe fn shown<'shown>(shown: Shown) -> Result<&'shown (dyn Error + 'static), Malformed> {
+    match shown {
+        // SAFETY: the caller's promise.
+        Shown::Kept(address) => match unsafe { handle::borrow::<Kept>(address) } {
+            Kept::Io(error) => error
+                .get_ref()
+                .map(|payload| -> &(dyn Error + 'static) { payload })
+                .ok_or(Malformed::Moved),
+            // SAFETY: the host holds the reference no longer than the program would.
+            Kept::Shown(error) => Ok(unsafe { &**error }),
+        },
+        // SAFETY: the export's call keeps what is kept until it returns.
+        Shown::Host(handle) => Ok(unsafe { kept::keep(HostError::lent(handle)) }),
     }
 }
 
@@ -166,6 +218,47 @@ pub unsafe fn source(address: Address) -> Result<Option<KeptAt>, Malformed> {
     unsafe { with(address, |error| error.source().map(show)) }
 }
 
+/// What the support's export `error_description` answers: the host wrote the address of an error
+/// the island keeps, and is given the text of its deprecated `description`.
+pub fn answer_description(input: &[u8], output: &mut Vec<u8>) -> Result<(), Fault> {
+    let mut input = Input::new(input);
+    let address = Address::decode(&mut input)?;
+    input.finish()?;
+    // SAFETY: as for `answer_format`.
+    let text = unsafe { with(address, |error| description_of(error).to_owned()) }?;
+    Ok(text.as_str().encode(output)?)
+}
+
+/// What the support's export `error_cause` answers: the host wrote the address of an error the
+/// island keeps, and is given that of its deprecated `cause`, kept for it, or none.
+pub fn answer_cause(input: &[u8], output: &mut Vec<u8>) -> Result<(), Fault> {
+    let mut input = Input::new(input);
+    let address = Address::decode(&mut input)?;
+    input.finish()?;
+    // SAFETY: as for `answer_format`; the cause borrows from the error, which the host holds for
+    // as long as it holds the cause.
+    let cause = unsafe { with(address, |error| cause_of(error).map(show_borrowed)) }?;
+    Ok(cause.encode(output)?)
+}
+
+/// `error`'s `description`, which the host asks for as the program's code does.
+#[expect(
+    deprecated,
+    reason = "the program's code may call `description`, which crosses as it is"
+)]
+fn description_of(error: &dyn Error) -> &str {
+    error.description()
+}
+
+/// `error`'s `cause`, which the host asks for as the program's code does.
+#[expect(
+    deprecated,
+    reason = "the program's code may call `cause`, which crosses as it is"
+)]
+fn cause_of(error: &dyn Error) -> Option<&dyn Error> {
+    error.cause()
+}
+
 /// Lets go of the error kept at `address`, dropping a payload still there.
 ///
 /// # Safety
@@ -179,6 +272,10 @@ pub unsafe fn release(address: Address) {
 #[cfg(target_family = "wasm")]
 #[link(wasm_import_module = "rydshift")]
 unsafe extern "C" {
+    #[link_name = "error_description"]
+    fn host_description(handle: u64) -> i64;
+    #[link_name = "error_cause"]
+    fn host_cause(handle: u64) -> u64;
     #[link_name = "error_format"]
     fn host_format(handle: u64, debug: u32, spec: *const u8, length: usize) -> i64;
     #[link_name = "error_text"]
@@ -191,6 +288,10 @@ unsafe extern "C" {
 
 #[cfg(not(target_family = "wasm"))]
 unsafe extern "C" {
+    #[link_name = "rydshift_error_description"]
+    fn host_description(handle: u64) -> i64;
+    #[link_name = "rydshift_error_cause"]
+    fn host_cause(handle: u64) -> u64;
     #[link_name = "rydshift_error_format"]
     fn host_format(handle: u64, debug: u32, spec: *const u8, length: usize) -> i64;
     #[link_name = "rydshift_error_text"]
@@ -208,6 +309,8 @@ pub struct HostError {
     handle: u64,
     owned: bool,
     source: OnceLock<Option<Box<HostError>>>,
+    description: OnceLock<String>,
+    cause: OnceLock<Option<Box<HostError>>>,
 }
 
 impl HostError {
@@ -217,6 +320,8 @@ impl HostError {
             handle,
             owned: true,
             source: OnceLock::new(),
+            description: OnceLock::new(),
+            cause: OnceLock::new(),
         }
     }
 
@@ -227,6 +332,8 @@ impl HostError {
             handle,
             owned: false,
             source: OnceLock::new(),
+            description: OnceLock::new(),
+            cause: OnceLock::new(),
         }
     }
 
@@ -238,6 +345,8 @@ impl HostError {
         }
         let mut held = std::mem::ManuallyDrop::new(self);
         drop(held.source.take());
+        drop(held.cause.take());
+        drop(held.description.take());
         Ok(held.handle)
     }
 
@@ -266,6 +375,23 @@ impl HostError {
         // The host's text is its own `String`, which is UTF-8.
         let text = String::from_utf8(text).map_err(|_| fmt::Error)?;
         formatter.write_str(&text)
+    }
+
+    /// The text of the error's `description` as the host gives it. A host that failed to give
+    /// one has a panic of the program's to raise as the island's call returns, and the text it
+    /// left meanwhile is empty.
+    fn described(&self) -> String {
+        // SAFETY: the host keeps the text of the description of the error it gave this handle
+        // for until it is asked for it, which follows at once into room for as many bytes.
+        let length = unsafe { host_description(self.handle) };
+        let Ok(length) = usize::try_from(length) else {
+            return String::new();
+        };
+        let mut text = vec![0_u8; length];
+        // SAFETY: `text` has room for the `length` bytes the host writes.
+        unsafe { host_text(text.as_mut_ptr()) };
+        // The host's text is its own `String`, which is UTF-8, and so is read whole.
+        String::from_utf8_lossy(&text).into_owned()
     }
 }
 
@@ -299,5 +425,21 @@ impl Error for HostError {
             })
             .as_deref()
             .map(|source| source as &(dyn Error + 'static))
+    }
+
+    fn description(&self) -> &str {
+        self.description.get_or_init(|| self.described())
+    }
+
+    fn cause(&self) -> Option<&dyn Error> {
+        self.cause
+            .get_or_init(|| {
+                // SAFETY: the host answers the handle of the cause of the error it gave this
+                // handle for, which it lends, or 0 where it has none.
+                let cause = unsafe { host_cause(self.handle) };
+                (cause != 0).then(|| Box::new(HostError::lent(cause)))
+            })
+            .as_deref()
+            .map(|cause| cause as &dyn Error)
     }
 }

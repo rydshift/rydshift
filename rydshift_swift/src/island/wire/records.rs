@@ -3,19 +3,20 @@
 //! its local `decode` reads them back. A linked crate's type, or one generic over types, has its
 //! codec written out where it crosses, at its arguments.
 
-use rydshift_ir::adt::{Adt, AdtKind, Fields, Representation, Variant};
+use rydshift_ir::adt::{Adt, AdtKind, Fields, Opaque, Pointer, Representation, Variant};
 use rydshift_ir::call::ConstArgument;
 use rydshift_ir::island::home::IslandHome;
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
-use super::{CODEC, HANDLE, codecs, decoded, encoded};
+use super::{CODEC, HANDLE, codecs, decoded, encoded, inout};
 use crate::SwiftCodegen;
 use crate::generics::type_params;
+use crate::items::adts::held_for_call;
 use crate::items::field_name;
-use crate::runtime::Runtime;
 use crate::runtime::island::{Codec, IslandMember};
 use crate::runtime::thrown::panics;
+use crate::runtime::{IslandType, Runtime};
 use crate::swift::{
     Argument, Declaration, Expression, Function as SwiftFunction, Literal, Param, Statement,
     Type as SwiftType,
@@ -43,7 +44,7 @@ fn numbered(depth: usize) -> (String, String) {
 
 /// The codec the local `encode` and `decode` make.
 fn codec_value(encode: &str, decode: &str) -> Expression {
-    Runtime::IslandCodec.value().call_with(vec![
+    Runtime::Island(IslandType::Codec).value().call_with(vec![
         Argument {
             label: Some(ENCODE.to_owned()),
             value: Expression::name(encode),
@@ -88,7 +89,7 @@ fn codec_functions(
                     escaping: true,
                     label: None,
                     name: WRITER.to_owned(),
-                    ty: Runtime::IslandWriter.ty(Vec::new()),
+                    ty: Runtime::Island(IslandType::Writer).ty(Vec::new()),
                     inout: true,
                 },
             ],
@@ -101,7 +102,7 @@ fn codec_functions(
                 escaping: true,
                 label: None,
                 name: READER.to_owned(),
-                ty: Runtime::IslandReader.ty(Vec::new()),
+                ty: Runtime::Island(IslandType::Reader).ty(Vec::new()),
                 inout: true,
             }],
             ty.clone(),
@@ -155,7 +156,7 @@ impl SwiftCodegen<'_> {
             constants: &[],
         };
         let (encode, decode) = self.record_parts(adt, own, &ty, span)?;
-        let codec_type = Runtime::IslandCodec.ty(vec![ty.clone()]);
+        let codec_type = Runtime::Island(IslandType::Codec).ty(vec![ty.clone()]);
         let mut body = codec_functions(&ty, (ENCODE, encode), (DECODE, decode));
         body.push(Statement::Return(Some(codec_value(ENCODE, DECODE))));
         Some(Some(Declaration::Function(SwiftFunction {
@@ -212,7 +213,7 @@ impl SwiftCodegen<'_> {
             Expression::Closure {
                 params: Vec::new(),
                 throws: None,
-                output: Runtime::IslandCodec.ty(vec![swift]),
+                output: Runtime::Island(IslandType::Codec).ty(vec![swift]),
                 body,
             }
             .call(Vec::new()),
@@ -229,14 +230,27 @@ impl SwiftCodegen<'_> {
         span: SpanId,
     ) -> Option<(Vec<Statement>, Vec<Statement>)> {
         match &adt.representation {
-            Representation::Opaque(_) => {
-                let handle = codecs(Codec::Handle);
+            Representation::Opaque(opaque) => {
+                let handle = codecs(match opaque.pointer {
+                    Pointer::Thin => Codec::Handle,
+                    Pointer::Wide => Codec::WideHandle,
+                });
+                let value = held_for_call(opaque, Expression::name(VALUE));
+                let written = match opaque {
+                    Opaque {
+                        drop: Some(_),
+                        copy: Some(_),
+                        ..
+                    } => Statement::Expression(
+                        Runtime::Island(IslandType::Island)
+                            .value()
+                            .member(IslandMember::Kept.as_str())
+                            .call(vec![value, inout(WRITER)]),
+                    ),
+                    Opaque { .. } => encoded(handle.clone(), value, WRITER),
+                };
                 Some((
-                    vec![encoded(
-                        handle.clone(),
-                        Expression::name(VALUE).member(HANDLE),
-                        WRITER,
-                    )],
+                    vec![written],
                     vec![Statement::Return(Some(
                         Expression::TypeName(ty.clone()).call_with(vec![Argument {
                             label: Some(HANDLE.to_owned()),
@@ -358,7 +372,7 @@ impl SwiftCodegen<'_> {
         ));
         // An answer of no variant breaks what the island promises: the process ends.
         decode.push(Statement::Expression(
-            Runtime::Island
+            Runtime::Island(IslandType::Island)
                 .value()
                 .member("broken")
                 .call(vec![Expression::Literal(Literal::String(

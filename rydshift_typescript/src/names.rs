@@ -4,13 +4,15 @@
 //! compiler makes up by position (`dictionary0`, `argument1`) needs no scope: a scope hands
 //! that shape to nothing else.
 
-use std::collections::HashSet;
+use std::collections::{HashMap, HashSet};
 
 use convert_case::{Case, Casing};
 
-/// Words that cannot be bound as identifiers in a TS module, plus the globals generated code
-/// relies on, which a binding must not shadow.
+/// Words that cannot be bound as identifiers in a TS module, the globals generated code relies
+/// on, which a binding must not shadow, and `then`, which a module must not export: a namespace
+/// that has it is a thenable, which `await import(..)` calls and never sees settle.
 const RESERVED: &[&str] = &[
+    "then",
     "arguments",
     "await",
     "break",
@@ -205,6 +207,9 @@ pub fn value_case(rust_name: &str) -> String {
 #[derive(Default, Clone)]
 pub struct NameScope {
     used: HashSet<String>,
+    /// For each name numbered, the number its next holder tries first: every number below it is
+    /// taken, as no name is ever freed, so a run of temporaries does not search from two again.
+    next: HashMap<String, usize>,
 }
 
 impl NameScope {
@@ -228,14 +233,16 @@ impl NameScope {
         } else {
             ""
         };
-        let mut counter = 2usize;
+        let mut counter = self.next.get(&base).copied().unwrap_or(2);
         loop {
             let candidate = format!("{base}{separator}{counter}");
+            // The names taken are finitely many, so going round finds a free one.
+            let following = counter.wrapping_add(1);
             if self.used.insert(candidate.clone()) {
+                self.next.insert(base, following);
                 return candidate;
             }
-            // The names taken are finitely many, so going round finds a free one.
-            counter = counter.wrapping_add(1);
+            counter = following;
         }
     }
 
@@ -288,6 +295,20 @@ mod tests {
         assert!(!is_positional("argument"));
         assert!(!is_positional("argument_2"));
         assert!(!is_positional("arguments12"));
+    }
+
+    #[test]
+    fn a_numbered_name_taken_meanwhile_is_passed_over() {
+        let mut scope = NameScope::default();
+        assert_eq!(scope.fresh("value"), "value");
+        assert_eq!(scope.fresh("value"), "value2");
+        assert!(scope.reserve("value3"));
+        assert!(scope.reserve("value5"));
+        assert_eq!(scope.fresh("value"), "value4");
+        assert_eq!(scope.fresh("value"), "value6");
+        let copied = scope.clone();
+        assert_eq!(scope.fresh("value"), "value7");
+        assert!(!copied.contains("value7"));
     }
 
     #[test]

@@ -24,15 +24,20 @@ fn only_for_the_build(written: &str) -> String {
     )
 }
 
-/// The path a module is named by after its crate's name, as `[translation.modules]` names it.
-fn module_path(tcx: TyCtxt<'_>, module: LocalDefId) -> Vec<String> {
-    let mut names: Vec<String> =
-        std::iter::successors(Some(module), |current| tcx.opt_local_parent(*current))
-            .take_while(|current| *current != CRATE_DEF_ID)
-            .map(|current| tcx.item_name(current.to_def_id()).to_string())
-            .collect();
+/// The path a module is named by after its crate's name, as `[translation.modules]` names it:
+/// none for one declared inside an item, as a function or an impl, which no path names.
+fn module_path(tcx: TyCtxt<'_>, module: LocalDefId) -> Option<Vec<String>> {
+    let mut names = std::iter::successors(Some(module), |current| tcx.opt_local_parent(*current))
+        .take_while(|current| *current != CRATE_DEF_ID)
+        .map(|current| {
+            (tcx.def_kind(current) == DefKind::Mod)
+                .then(|| tcx.opt_item_name(current.to_def_id()))
+                .flatten()
+                .map(|name| name.to_string())
+        })
+        .collect::<Option<Vec<String>>>()?;
     names.reverse();
-    names
+    Some(names)
 }
 
 impl<'tcx> Resolver<'tcx> {
@@ -79,7 +84,9 @@ impl<'tcx> Resolver<'tcx> {
                     scoped.module
                 ));
             }
-            let names = |module: &LocalDefId| module_path(tcx, *module) == scoped.module.segments;
+            let names = |module: &LocalDefId| {
+                module_path(tcx, *module).as_ref() == Some(&scoped.module.segments)
+            };
             let is_module = self.module_ids.keys().any(names);
             if !is_module {
                 self.error_unplaced(format!(
@@ -135,7 +142,7 @@ impl<'tcx> Resolver<'tcx> {
         self.translation
             .modules
             .iter()
-            .filter(|scoped| scoped.module.segments == path)
+            .filter(|scoped| path.as_ref() == Some(&scoped.module.segments))
             .fold(Settings::default(), |settings, scoped| {
                 settings.within(&scoped.settings)
             })

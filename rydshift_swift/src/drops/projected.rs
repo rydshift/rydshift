@@ -437,6 +437,11 @@ impl SwiftCodegen<'_> {
         if let Some(known) = self.known_projection(&projected) {
             return self.drop_glue_type(&known, span);
         }
+        // A bound of the standard library's no glue was handed for, as a protocol's requirement
+        // of the standard library's hands none, by the glue its witness drops it by.
+        if self.witness_drops(bound, associated) {
+            return self.witness_glue_type(bound, associated, span);
+        }
         self.error(
             span,
             "rydshift: an enclosing bound's projection has neither declared nor known drop glue",

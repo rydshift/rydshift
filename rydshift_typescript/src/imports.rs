@@ -9,8 +9,8 @@ use rydshift_ir::{CrateKind, Entry, Termination};
 use super::TsCodegen;
 use super::island::has_island;
 use super::paths::{
-    import_specifier, island_loader_file, module_file, relative_specifier, std_locations_file,
-    styled,
+    import_specifier, island_loader_file, linked_crate_specifier, module_file, payload_modules,
+    relative_specifier, std_locations_file, styled,
 };
 use super::runtime::island::ISLAND_BINDING;
 use super::runtime::kernels::KERNELS_ENTRY;
@@ -153,6 +153,14 @@ impl<'a> TsCodegen<'_, 'a> {
                     .push((names.get(*form).to_owned(), local.clone()));
             }
         }
+        for ((implementation, name), local) in self.lambda_imports.borrow().iter() {
+            if let Some(symbol) = self.krate.symbols.get(*implementation) {
+                type_by_module
+                    .entry(symbol.module)
+                    .or_default()
+                    .push((name.clone(), local.clone()));
+            }
+        }
         for (module, names) in by_module {
             if let Some(source) = self.index.module(module) {
                 let specifier =
@@ -165,6 +173,30 @@ impl<'a> TsCodegen<'_, 'a> {
                 let specifier =
                     import_specifier(&own_file, self.krate, source, self.program.imports);
                 statements.push(js.import(&names, &specifier, true));
+            }
+        }
+        // What registers the payloads the island may give back runs before the module calls it.
+        if self.island_local.borrow().is_some() {
+            for module in payload_modules(self.krate) {
+                if module.id != self.module.id {
+                    let specifier =
+                        import_specifier(&own_file, self.krate, module, self.program.imports);
+                    statements.push(js.import_for_effect(&specifier));
+                }
+            }
+        }
+        for (key, local) in self.linked_islands.borrow().iter() {
+            if let Some(linked) = self.krate.linked_crate(*key) {
+                statements.push(js.import(
+                    &[(ISLAND_BINDING.to_string(), local.clone())],
+                    &linked_crate_specifier(
+                        &own_file,
+                        linked,
+                        &format!("{}.island", linked.name),
+                        self.program.imports,
+                    ),
+                    false,
+                ));
             }
         }
         if let (false, Some(local)) = (is_binary_root, self.island_local.borrow().as_ref()) {

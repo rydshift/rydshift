@@ -64,6 +64,7 @@ impl StdItem {
             // `CString::new` makes a vector of what it takes, which it gives back in its error.
             Self::CStr(function) => Drops::unless(function != CStrFunction::CStringNew),
             Self::Fs(function) => Drops::unless(function.viewed().is_empty() && !function.views_after_receiver()),
+            Self::Process(function) => Drops::unless(!function.takes_values()),
             // The target drops what it held.
             Self::Clone(CloneFunction::CloneFrom) => Drops::Anything,
             // These work on references, on values without drop glue, or move what they take.
@@ -163,6 +164,7 @@ impl CmpFunction {
             | Self::PartialCmp
             | Self::PartialEq
             | Self::PartialNe
+            | Self::AssertReceiverIsTotalEq
             | Self::OrdCmp
             | Self::OrderingThen
             | Self::OrderingThenWith

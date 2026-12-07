@@ -4,6 +4,7 @@
 use rydshift_ir::adt::Adt;
 use rydshift_ir::std_item::StdType;
 use rydshift_ir::std_item::fs::FsType;
+use rydshift_ir::std_item::process::ProcessType;
 use rydshift_ir::types::Type;
 
 use super::super::index::CrateIndex;
@@ -134,6 +135,7 @@ pub fn boxed_mutable_reference(pointee: &Type, index: &CrateIndex<'_>) -> bool {
                             | FsType::DirBuilder
                             | FsType::Permissions
                     )
+                    | StdType::Process(ProcessType::Command)
                     | StdType::IoTake
                     | StdType::BufReader
                     | StdType::BufWriter

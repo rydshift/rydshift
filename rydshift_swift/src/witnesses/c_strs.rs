@@ -6,6 +6,7 @@ use rydshift_ir::std_item::c_str::{CStrType, c_str_type};
 use rydshift_ir::std_item::fmt::FmtTrait;
 use rydshift_ir::std_item::traits::ViewTrait;
 use rydshift_ir::std_item::{StdTrait, StdType};
+use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::{IntType, Type};
 
 use super::runtime_type;
@@ -60,7 +61,7 @@ fn side(ty: &Type) -> Option<Runtime> {
 impl SwiftCodegen<'_> {
     /// The witness of `proof`, a standard impl, where it is one of a C string's or of an error of
     /// making one; `None` for any other.
-    pub(super) fn c_str_witness(&self, proof: &Proof) -> Option<Option<SwiftType>> {
+    pub(super) fn c_str_witness(&self, proof: &Proof, span: SpanId) -> Option<Option<SwiftType>> {
         let TraitId::Std(trait_id) = proof.trait_ref.trait_id else {
             return None;
         };
@@ -142,7 +143,24 @@ impl SwiftCodegen<'_> {
                 | StdTrait::Termination
                 | StdTrait::SliceIndex => return None,
             };
-            return Some(Some(error.ty(Vec::new()).member(name, Vec::new())));
+            // `IntoStringError`'s source keeps the layout of the `Utf8Error` it is, which the proof
+            // carries.
+            let arguments = if trait_id == StdTrait::Error && is(own, CStrType::IntoStringError) {
+                let Some(kind) = proof
+                    .layouts
+                    .and_then(|site| self.handed_layout_kind(site, span))
+                else {
+                    self.error(
+                        span,
+                        "rydshift: an impl of `Error` of an `IntoStringError` without the layout of its source",
+                    );
+                    return Some(None);
+                };
+                vec![kind]
+            } else {
+                Vec::new()
+            };
+            return Some(Some(error.ty(Vec::new()).member(name, arguments)));
         }
         let peeled = own.peel_references();
         match trait_id {

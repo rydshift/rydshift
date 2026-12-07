@@ -3,6 +3,8 @@
 public struct IslandReader {
     let bytes: [UInt8]
     var at = 0
+    /// How deep the values being read are shown by shared references, held by the other side.
+    var showing = 0
 
     init(bytes: [UInt8]) {
         self.bytes = bytes

@@ -1,10 +1,11 @@
 /// What the support of one crate key exports beside the crate's own functions
 /// (`rydshift_island/src/support.rs`): how the last call on this thread ended, its message and the
-/// location of its panic, and
+/// location of its panic, the number of the program's panic it unwound through, and
 /// the bytes of a call's arguments and of its answer, and the island's standard output, which
 /// the program writes through once it calls into the island (`Io.route`), what the program
-/// calls the thread that calls, which an island that aborts reports a panic on, and the
-/// formatting, the source and the release of an error trait object it keeps.
+/// calls the thread that calls, which an island that aborts reports a panic on, the formatting,
+/// the source, the description, the cause and the release of an error trait object it keeps, and
+/// the counts of an allocation it shares with the program (`IslandShared.swift`).
 public struct IslandEntries {
     /// The crate's key, which the support's exports are named under.
     public let key: StaticString
@@ -15,6 +16,7 @@ public struct IslandEntries {
     public let locationFileLength: @convention(c) () -> Swift.UInt
     public let locationLine: @convention(c) () -> UInt32
     public let locationColumn: @convention(c) () -> UInt32
+    public let programPanic: @convention(c) () -> UInt64
     public let input: @convention(c) (Swift.UInt) -> UnsafeMutablePointer<UInt8>?
     public let output: @convention(c) () -> UnsafePointer<UInt8>?
     public let outputLength: @convention(c) () -> Swift.UInt
@@ -23,7 +25,12 @@ public struct IslandEntries {
     public let nameThread: @convention(c) () -> Void
     public let errorFormat: @convention(c) () -> Void
     public let errorSource: @convention(c) () -> Void
+    public let errorDescription: @convention(c) () -> Void
+    public let errorCause: @convention(c) () -> Void
     public let errorRelease: @convention(c) (Swift.UInt) -> Void
+    public let sharedHold: @convention(c) () -> Void
+    public let sharedCounts: @convention(c) () -> Void
+    public let sharedUpgrade: @convention(c) () -> Void
 
     public init(
         key: StaticString,
@@ -34,6 +41,7 @@ public struct IslandEntries {
         locationFileLength: @escaping @convention(c) () -> Swift.UInt,
         locationLine: @escaping @convention(c) () -> UInt32,
         locationColumn: @escaping @convention(c) () -> UInt32,
+        programPanic: @escaping @convention(c) () -> UInt64,
         input: @escaping @convention(c) (Swift.UInt) -> UnsafeMutablePointer<UInt8>?,
         output: @escaping @convention(c) () -> UnsafePointer<UInt8>?,
         outputLength: @escaping @convention(c) () -> Swift.UInt,
@@ -42,7 +50,12 @@ public struct IslandEntries {
         nameThread: @escaping @convention(c) () -> Void,
         errorFormat: @escaping @convention(c) () -> Void,
         errorSource: @escaping @convention(c) () -> Void,
-        errorRelease: @escaping @convention(c) (Swift.UInt) -> Void
+        errorDescription: @escaping @convention(c) () -> Void,
+        errorCause: @escaping @convention(c) () -> Void,
+        errorRelease: @escaping @convention(c) (Swift.UInt) -> Void,
+        sharedHold: @escaping @convention(c) () -> Void,
+        sharedCounts: @escaping @convention(c) () -> Void,
+        sharedUpgrade: @escaping @convention(c) () -> Void
     ) {
         self.key = key
         self.outcome = outcome
@@ -52,6 +65,7 @@ public struct IslandEntries {
         self.locationFileLength = locationFileLength
         self.locationLine = locationLine
         self.locationColumn = locationColumn
+        self.programPanic = programPanic
         self.input = input
         self.output = output
         self.outputLength = outputLength
@@ -60,7 +74,12 @@ public struct IslandEntries {
         self.nameThread = nameThread
         self.errorFormat = errorFormat
         self.errorSource = errorSource
+        self.errorDescription = errorDescription
+        self.errorCause = errorCause
         self.errorRelease = errorRelease
+        self.sharedHold = sharedHold
+        self.sharedCounts = sharedCounts
+        self.sharedUpgrade = sharedUpgrade
     }
 }
 
@@ -72,12 +91,16 @@ enum IslandOutcome {
     case panicked
     /// The island could not do what the call needs of it; the message says what.
     case failed
+    /// The program's code panicked in a method of a proxy, and the island unwound as it would:
+    /// the program keeps the panic by the number `programPanic` gives.
+    case program
 
     init?(_ number: UInt32) {
         switch number {
         case 0: self = .returned
         case 1: self = .panicked
         case 2: self = .failed
+        case 3: self = .program
         default: return nil
         }
     }

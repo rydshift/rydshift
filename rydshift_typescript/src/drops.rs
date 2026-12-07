@@ -128,7 +128,7 @@ impl<'a> TsCodegen<'_, 'a> {
             // Its glue is whatever this item was handed for it: as a parameter, or in the
             // record of the bound that defines an associated type.
             Type::Parameter(_) | Type::Projection { .. } => {
-                let known = self.projections.borrow().get(ty).cloned();
+                let known = self.fixed_projection(ty);
                 match known {
                     Some(known) => self.drop_support(&known, visiting),
                     None if self.held_glue(ty).is_some() => DropSupport::Plain,

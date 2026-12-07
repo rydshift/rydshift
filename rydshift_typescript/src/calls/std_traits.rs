@@ -22,6 +22,7 @@ use super::super::runtime::dynamic::AnyMember;
 use super::super::runtime::fmt::FmtMethod;
 use super::super::runtime::trait_records::TraitMethod;
 use super::accumulation::records::gathering_type;
+use super::bound_members::bound_member;
 use super::std_trait_items::{
     deref_item, from_item, from_iterator_item, index_item, into_iterator_item,
 };
@@ -67,6 +68,7 @@ impl<'a> TsCodegen<'_, 'a> {
             return self.rejected(span, "rydshift: standard trait method without its proof");
         };
         match method {
+            StdTraitMethodName::HashOne => return self.hash_one_call(proofs, arguments, span),
             // `report` and `build_hasher` are the record's, which the impl of the value's type
             // makes, an object's among them.
             StdTraitMethodName::Report | StdTraitMethodName::BuildHasher => {
@@ -129,19 +131,19 @@ impl<'a> TsCodegen<'_, 'a> {
             }
             // Every proof of `Error` hands its record, a trait object's through its vtable.
             StdTraitMethodName::Source => {
-                let Some(record) = self.trait_record(proof, span) else {
-                    return self.js.undefined();
-                };
-                return self.js.call(
-                    self.js.member(record, TraitMethod::Source.as_str()),
-                    self.operands(arguments),
-                );
+                return self.error_method_call(TraitMethod::Source, proof, arguments, span);
+            }
+            StdTraitMethodName::Description => {
+                return self.error_method_call(TraitMethod::Description, proof, arguments, span);
+            }
+            StdTraitMethodName::Cause => {
+                return self.error_method_call(TraitMethod::Cause, proof, arguments, span);
             }
             StdTraitMethodName::Sum | StdTraitMethodName::Product | StdTraitMethodName::Extend => {
-                return self.accumulation_call(method, proofs, arguments, span);
+                return self.accumulation_call(method, proofs, arguments, caller.or(site), span);
             }
             StdTraitMethodName::ExtendOne | StdTraitMethodName::ExtendReserve => {
-                return self.extension_method_call(method, proof, arguments, span);
+                return self.extension_method_call(method, proof, arguments, caller.or(site), span);
             }
             // A collection whose impl a bound hands in or the crate writes is made by that impl,
             // handed the iterable's record.
@@ -155,7 +157,7 @@ impl<'a> TsCodegen<'_, 'a> {
                         Type::Std(StdType::Path(PathType::OsString | PathType::PathBuf), _)
                     ) =>
             {
-                return self.accumulation_call(method, proofs, arguments, span);
+                return self.accumulation_call(method, proofs, arguments, caller.or(site), span);
             }
             // The library's `try_from` of what is `Into` the type is its record, which calls that
             // `into` and hands it the library's line.
@@ -211,6 +213,8 @@ impl<'a> TsCodegen<'_, 'a> {
                 StdTraitMethodName::Extend => TraitMethod::Extend.as_str(),
                 StdTraitMethodName::TypeId => AnyMember::TypeId.as_str(),
                 StdTraitMethodName::Source => TraitMethod::Source.as_str(),
+                StdTraitMethodName::Description => TraitMethod::Description.as_str(),
+                StdTraitMethodName::Cause => TraitMethod::Cause.as_str(),
                 StdTraitMethodName::Report => TraitMethod::Report.as_str(),
                 StdTraitMethodName::BuildHasher => TraitMethod::BuildHasher.as_str(),
                 StdTraitMethodName::Into => {
@@ -222,7 +226,8 @@ impl<'a> TsCodegen<'_, 'a> {
                 | StdTraitMethodName::BufRead(_)
                 | StdTraitMethodName::Seek(_)
                 | StdTraitMethodName::ExtendOne
-                | StdTraitMethodName::ExtendReserve => {
+                | StdTraitMethodName::ExtendReserve
+                | StdTraitMethodName::HashOne => {
                     return self.rejected(span, "rydshift: this method dispatches before its impl");
                 }
                 StdTraitMethodName::Write(written) => TraitMethod::of_written(written).as_str(),
@@ -379,10 +384,13 @@ impl<'a> TsCodegen<'_, 'a> {
             | StdTraitMethodName::ExtendReserve
             | StdTraitMethodName::TypeId
             | StdTraitMethodName::Source
+            | StdTraitMethodName::Description
+            | StdTraitMethodName::Cause
             | StdTraitMethodName::Hasher(_)
             | StdTraitMethodName::RangeBounds(_)
             | StdTraitMethodName::Report
-            | StdTraitMethodName::BuildHasher => None,
+            | StdTraitMethodName::BuildHasher
+            | StdTraitMethodName::HashOne => None,
             StdTraitMethodName::Write(_)
             | StdTraitMethodName::IoWrite(_)
             | StdTraitMethodName::IoRead(_)
@@ -390,10 +398,7 @@ impl<'a> TsCodegen<'_, 'a> {
             | StdTraitMethodName::Seek(_) => None,
         };
         let Some(item) = item else {
-            return self.rejected(
-                span,
-                "rydshift: this impl of a standard trait is not generated",
-            );
+            return self.shunted_from_iter(method, proofs, arguments, span);
         };
         // `from_str` parses by the proof of `FromStr` itself, as `str::parse` does.
         if method == StdTraitMethodName::FromStr
@@ -423,13 +428,18 @@ impl<'a> TsCodegen<'_, 'a> {
                     | IterFunction::CollectResultString
             )
         );
-        let implementations: Vec<Proof> = collects_text
-            .then_some(proof)
-            .into_iter()
-            .chain(proof.nested.iter())
-            .chain(proofs.get(1..).unwrap_or_default())
-            .cloned()
-            .collect();
+        // The impl of what an option or a result holds is a shunt's: a standard collection
+        // gathers by itself.
+        let implementations: Vec<Proof> =
+            collects_text
+                .then_some(proof)
+                .into_iter()
+                .chain(proof.nested.iter().filter(|nested| {
+                    nested.trait_ref.trait_id != TraitId::Std(StdTrait::FromIterator)
+                }))
+                .chain(proofs.get(1..).unwrap_or_default())
+                .cloned()
+                .collect();
         let gathering = (method == StdTraitMethodName::FromIterator)
             .then(|| gathering_type(&proof.trait_ref.self_ty))
             .flatten();
@@ -449,44 +459,5 @@ impl<'a> TsCodegen<'_, 'a> {
             return self.gathered_as(&proof.trait_ref.self_ty, made);
         }
         made
-    }
-}
-
-/// The member of a record a call of `method` through a bound calls, for the methods whose bounds
-/// hand a record of the trait's own.
-fn bound_member(method: StdTraitMethodName) -> Option<TraitMethod> {
-    match method {
-        StdTraitMethodName::Deref => Some(TraitMethod::Deref),
-        StdTraitMethodName::DerefMut => Some(TraitMethod::DerefMut),
-        StdTraitMethodName::Index => Some(TraitMethod::Index),
-        StdTraitMethodName::IndexMut => Some(TraitMethod::IndexMut),
-        StdTraitMethodName::TryFrom => Some(TraitMethod::TryFrom),
-        StdTraitMethodName::TryInto => Some(TraitMethod::TryInto),
-        StdTraitMethodName::From
-        | StdTraitMethodName::Into
-        | StdTraitMethodName::IntoIterator
-        | StdTraitMethodName::FromIterator
-        | StdTraitMethodName::Hash
-        | StdTraitMethodName::FromStr
-        | StdTraitMethodName::Format(_)
-        | StdTraitMethodName::View(_)
-        | StdTraitMethodName::ToString
-        | StdTraitMethodName::ToOwned
-        | StdTraitMethodName::Sum
-        | StdTraitMethodName::Product
-        | StdTraitMethodName::Extend
-        | StdTraitMethodName::ExtendOne
-        | StdTraitMethodName::ExtendReserve
-        | StdTraitMethodName::TypeId
-        | StdTraitMethodName::Source
-        | StdTraitMethodName::Hasher(_)
-        | StdTraitMethodName::RangeBounds(_) => None,
-        StdTraitMethodName::Report => Some(TraitMethod::Report),
-        StdTraitMethodName::BuildHasher => Some(TraitMethod::BuildHasher),
-        StdTraitMethodName::Write(written) => Some(TraitMethod::of_written(written)),
-        StdTraitMethodName::IoWrite(written) => Some(TraitMethod::of_io_written(written)),
-        StdTraitMethodName::IoRead(read) => TraitMethod::of_io_read(read),
-        StdTraitMethodName::BufRead(read) => TraitMethod::of_buf_read(read),
-        StdTraitMethodName::Seek(seek) => Some(TraitMethod::of_seek(seek)),
     }
 }

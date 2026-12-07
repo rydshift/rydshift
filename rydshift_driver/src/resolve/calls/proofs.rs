@@ -114,7 +114,6 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
         )
     }
 
-    /// The proof of each bound that `def_id` declares itself.
     /// Of a call of a method of the trait `trait_def` of the crate's on a trait object, at
     /// `generic_args`, the proof at the call's types of each function-trait bound the trait
     /// declares on one of its parameters: what a back end that holds a value of the program's
@@ -150,6 +149,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             .collect()
     }
 
+    /// The proof of each bound that `def_id` declares itself.
     pub(in crate::resolve) fn own_proofs(
         &self,
         def_id: DefId,

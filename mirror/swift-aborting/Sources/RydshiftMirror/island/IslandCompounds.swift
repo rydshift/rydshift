@@ -227,4 +227,66 @@ extension IslandCodecs {
                 (repeat (each parts).decode(&reader))
             })
     }
+
+    /// `start..end` of what the runtime steps: its start, then its end.
+    public static func range<Bound: RustStep>(_ bound: IslandCodec<Bound>) -> IslandCodec<RustRange<Bound>> {
+        IslandCodec(
+            encode: { (value: RustRange<Bound>, writer: inout IslandWriter) in
+                bound.encode(value.start, &writer)
+                bound.encode(value.end, &writer)
+            },
+            decode: { (reader: inout IslandReader) -> RustRange<Bound> in
+                let start = bound.decode(&reader)
+                return RustRange(start, bound.decode(&reader))
+            })
+    }
+
+    /// `start..end` of what the runtime does not step, as a range it steps crosses.
+    public static func valueRange<Bound>(_ bound: IslandCodec<Bound>) -> IslandCodec<ValueRange<Bound>> {
+        IslandCodec(
+            encode: { (value: ValueRange<Bound>, writer: inout IslandWriter) in
+                bound.encode(value.start, &writer)
+                bound.encode(value.end, &writer)
+            },
+            decode: { (reader: inout IslandReader) -> ValueRange<Bound> in
+                let start = bound.decode(&reader)
+                return ValueRange(start, bound.decode(&reader))
+            })
+    }
+
+    /// `process::ExitCode`: the status `to_i32` reads, which an island's target holds as a byte.
+    public static var exitCode: IslandCodec<ExitCode> {
+        IslandCodec(
+            encode: { (value: ExitCode, writer: inout IslandWriter) in
+                IslandCodecs.i32.encode(Int32(value.code), &writer)
+            },
+            decode: { (reader: inout IslandReader) -> ExitCode in
+                let status = IslandCodecs.i32.decode(&reader)
+                guard let code = UInt8(exactly: status) else {
+                    fatalError("rydshift: the island's answer has the status \(status), which no exit code has")
+                }
+                return ExitCode(code: code)
+            })
+    }
+
+    /// `cmp::Ordering`: the number of its variant, in the order Rust declares them.
+    public static var ordering: IslandCodec<Ordering> {
+        IslandCodec(
+            encode: { (value: Ordering, writer: inout IslandWriter) in
+                switch value {
+                case .Less: writer.variant(0)
+                case .Equal: writer.variant(1)
+                case .Greater: writer.variant(2)
+                }
+            },
+            decode: { (reader: inout IslandReader) -> Ordering in
+                switch reader.variant() {
+                case 0: return .Less
+                case 1: return .Equal
+                case 2: return .Greater
+                case let variant:
+                    fatalError("rydshift: the variant \(variant) of the island's answer names no case of an Ordering")
+                }
+            })
+    }
 }

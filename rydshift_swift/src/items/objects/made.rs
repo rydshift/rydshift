@@ -13,11 +13,37 @@ use super::counted::{counted_of, undropped};
 use super::object_behind;
 use super::shape::Formatted;
 use super::standard::Principal;
+use crate::SwiftCodegen;
 use crate::body::Lowering;
 use crate::runtime::Runtime;
 use crate::runtime::thrown::panics;
 use crate::swift::{Argument, Expression as SwiftExpression, Statement, Type as SwiftType};
 use crate::types::mutable_reference_is_object;
+
+/// The layout of the value a trait object is made of: the kind the program declares of it, whose
+/// `rust` is the layout and whose `id()` the identity of the value's type, which an error object
+/// keeps for a downcast.
+#[derive(Clone)]
+pub(super) struct HeldLayout(SwiftType);
+
+impl HeldLayout {
+    pub(super) fn rust(&self) -> SwiftExpression {
+        SwiftExpression::TypeName(self.0.clone()).member("rust")
+    }
+
+    pub(super) fn identity(&self) -> SwiftExpression {
+        SwiftExpression::TypeName(self.0.clone())
+            .member("id")
+            .call(Vec::new())
+    }
+}
+
+impl SwiftCodegen<'_> {
+    /// The layout `site` hands of the value a trait object is made of.
+    pub(super) fn held_layout(&self, site: LayoutSite, span: SpanId) -> Option<HeldLayout> {
+        self.handed_layout_kind(site, span).map(HeldLayout)
+    }
+}
 
 /// The pointer a trait object is made behind.
 #[derive(Clone, Copy)]
@@ -46,7 +72,7 @@ pub(super) struct Made<'made> {
     pub(super) concrete: &'made Type,
     pub(super) pointer: Pointer,
     pub(super) held: SwiftExpression,
-    pub(super) layout: Option<SwiftExpression>,
+    pub(super) layout: HeldLayout,
     pub(super) glue: SwiftExpression,
 }
 
@@ -57,7 +83,7 @@ pub(super) struct Making<'ty> {
     pub(super) pointer_type: &'ty Type,
     pub(super) concrete: &'ty Type,
     pub(super) owned: Option<&'ty Type>,
-    pub(super) layout: Option<SwiftExpression>,
+    pub(super) layout: HeldLayout,
     pub(super) value: SwiftExpression,
 }
 
@@ -66,7 +92,7 @@ pub(super) struct Making<'ty> {
 pub(super) struct ObjectImpl<'proof> {
     pub(super) principal: Principal,
     pub(super) proof: &'proof Proof,
-    pub(super) layout: SwiftExpression,
+    pub(super) layout: HeldLayout,
 }
 
 pub(crate) struct ObjectMetadata<'ty> {
@@ -156,8 +182,7 @@ impl<'ir> Lowering<'ir, '_> {
             );
             return None;
         };
-        let layout =
-            SwiftExpression::TypeName(self.module.handed_layout_kind(layout, span)?).member("rust");
+        let layout = self.module.held_layout(layout, span)?;
         if let Some(counted) = counted_of(&operand.ty, ty) {
             let source = self.value(operand, out)?;
             let implementation = ObjectImpl {
@@ -181,7 +206,7 @@ impl<'ir> Lowering<'ir, '_> {
             pointer_type: &operand.ty,
             concrete,
             owned,
-            layout: Some(layout),
+            layout,
             value,
         };
         self.made_trait_object(principal, proof, making, ty, span, out)

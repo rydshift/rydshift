@@ -2,17 +2,22 @@
 // `Error` as a witness, and the standard library's impls of it: a `dyn Error`'s, and an error's
 // of the standard library's whose `source` is none.
 
-/// `Error` of `Value`, beside `Bound0` and `Bound1`, its impls of `Debug` and `Display`. `source`
-/// is the impl's where it writes one, and Rust's default, none, otherwise.
+/// `Error` of `Value`, beside `Bound0` and `Bound1`, its impls of `Debug` and `Display`. Each
+/// method is the impl's where it writes one, and Rust's default otherwise: no source, a
+/// description that says it is deprecated, and the source as the cause.
 public protocol ErrorWitness {
     associatedtype Value
     associatedtype Bound0: DebugWitness where Bound0.Value == Value
     associatedtype Bound1: DisplayWitness where Bound1.Value == Value
     static func source(_ value: Value) -> DynError?
+    static func description(_ value: Value) -> Str
+    static func cause(_ value: Value) -> DynError?
 }
 
 extension ErrorWitness {
     public static func source(_ value: Value) -> DynError? { nil }
+    public static func description(_ value: Value) -> Str { DynError.deprecatedDescription }
+    public static func cause(_ value: Value) -> DynError? { source(value) }
 }
 
 extension DynError {
@@ -23,6 +28,8 @@ extension DynError {
         public typealias Bound1 = DynError.Display
 
         public static func source(_ value: DynError) -> DynError? { value.source() }
+        public static func description(_ value: DynError) -> Str { value.description() }
+        public static func cause(_ value: DynError) -> DynError? { value.cause() }
     }
 }
 

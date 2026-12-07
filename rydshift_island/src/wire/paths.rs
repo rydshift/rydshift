@@ -3,13 +3,14 @@
 //! slice is; an owned one, `OsString` or `PathBuf`, is them as a `Vec<u8>` is, with its capacity
 //! and the layout of a byte.
 
-use std::ffi::{OsStr, OsString};
-use std::path::{Path, PathBuf};
+use crate::__rydshift_extern_std::ffi::{OsStr, OsString};
+use crate::__rydshift_extern_std::path::{Path, PathBuf};
+use crate::__rydshift_extern_std::{convert::TryFrom, vec::Vec};
 
 #[cfg(unix)]
-use std::os::unix::ffi::OsStringExt;
+use crate::__rydshift_extern_std::os::unix::ffi::OsStringExt;
 #[cfg(target_os = "wasi")]
-use std::os::wasi::ffi::OsStringExt;
+use crate::__rydshift_extern_std::os::wasi::ffi::OsStringExt;
 
 use super::lend::Lent;
 use super::{Decode, Encode, Input, Malformed, TooLong, encode_length};

@@ -51,7 +51,10 @@ conformance runner holds each panic's header to Rust's.
   selects the former and a tracked function item selects the latter. Handed to generic code, Rust hands it the location of
   that code's own call; made a trait object, its shim hands the function trait method's line.
   Iterator `map` hands the closure the core source line recorded as `mapClosureCall` by the
-  location oracle, matching the call Rust performs inside the adapter.
+  location oracle, matching the call Rust performs inside the adapter. A proxy of an island
+  function that calls the program's callable makes that call from the island's code, which the
+  program does not see, so the program hands it the site of the island function instead of the
+  line inside the island Rust would report.
   The driver gives a call of what may be tracked, a type parameter or a `dyn`, its locations
   whatever it holds. TypeScript hands them to anything it calls through generic code or a `dyn`,
   whose types take them as optional trailing parameters (a method signature, so a tracked
@@ -87,6 +90,16 @@ conformance runner holds each panic's header to Rust's.
   (`std_item::extension::ReferencedItems`); a formatter's `entries` and `OsString`'s impls step
   their `for` loops by `next`. An iterator that writes none of these is reached by Rust's
   defaults at the same sites.
+- **A gathering impl the standard library calls.** `collect`'s call of `from_iter`, `sum`'s of
+  `Sum::sum` and `product`'s of `Product::product` are sites of the iterators family, which a
+  shunt's gathering into an option or a result hands too; so are the calls of `Extend` methods
+  that `partition`, a tuple's impls (a 1-tuple's forward to its field's own) and the defaults of
+  `extend_one` and `extend_one_unchecked` make (`location_oracle/iterators/collected.rs`). A call
+  the program makes of one of these methods through a bound hands its own location. Every
+  method of their records and witnesses, the standard library's included, takes the location
+  whether or not its impl tracks: in TypeScript before the glue of what it takes (after the item
+  of `extendOne` and the count of `extendReserve`), in Swift last, as `at:`, which an impl that
+  tracks none meets with an overload that drops it.
 - **A site inside the standard library.** Some panics are raised in std code that is not
   `#[track_caller]`: overflow in `Sum` and `pow`, capacity overflow, a sort's order violation, a
   derived `clone` an adapter calls. Each is a `StdPanicSite` (`rydshift_ir/src/std_sites/`, one

@@ -3,7 +3,7 @@
 //! of its hasher's `Hasher`, an `IntoIterator`'s the drop of what it makes, and an `Ord`'s the
 //! forms of its own `max`, `min` and `clamp` that generic code of values with glue asks.
 
-use rydshift_ir::adt::AdtKind;
+use rydshift_ir::adt::{AdtKind, Representation};
 use rydshift_ir::call::{Proof, TraitId};
 use rydshift_ir::item::{AssociatedTypeValue, CallerKind, Function, Impl};
 use rydshift_ir::std_item::StdTrait;
@@ -13,6 +13,8 @@ use rydshift_ir::types::{AssociatedTypeId, StdAssociatedType, Type as RustType};
 use crate::SwiftCodegen;
 use crate::body::adts::built;
 use crate::drops::glues::VALUE;
+use crate::island::wire::HANDLE;
+use crate::items::adts::held_for_call;
 use crate::items::inout::{passed_directly, passed_place};
 use crate::items::{VARIANT, accessor, field_name};
 use crate::runtime::Runtime;
@@ -236,6 +238,23 @@ impl SwiftCodegen<'_> {
             self.error(place, "rydshift: a copied type the crate does not declare");
             return None;
         };
+        // A value that stays in the island is copied there, into a place of its own.
+        if let Representation::Opaque(opaque) = &adt.representation {
+            let Some(copy) = &opaque.copy else {
+                self.error(
+                    place,
+                    "rydshift: a copied value an island keeps has no copy",
+                );
+                return None;
+            };
+            let handle = self.island_copy(copy, held_for_call(opaque, value))?;
+            return Some(
+                Expression::TypeName(self.swift_type(ty, Some(place))?).call_with(vec![Argument {
+                    label: Some(HANDLE.to_owned()),
+                    value: handle,
+                }]),
+            );
+        }
         let Some(fields) = adt.fields() else {
             self.error(
                 place,

@@ -1,0 +1,233 @@
+//! What an export keeps for its call or for the values it gives. What a generic export's proxies'
+//! answers borrow is kept for the call: the program's answer lives in the program, so a reference
+//! in it is read into a value the island keeps, and lent from there for as long as the reference
+//! may live, which is within the export's call. What a value the island keeps borrows of the
+//! export's arguments is kept by every value the call gives, until the last of them is dropped.
+
+use crate::__rydshift_extern_std::any::Any;
+use crate::__rydshift_extern_std::cell::RefCell;
+use crate::__rydshift_extern_std::collections::BTreeMap;
+use crate::__rydshift_extern_std::rc::Rc;
+use crate::__rydshift_extern_std::{boxed::Box, vec::Vec};
+
+/// What one export's call keeps.
+#[derive(Default)]
+struct Kept {
+    /// Freed as the call ends.
+    call: Vec<*mut dyn Any>,
+    /// Kept by each value the call gives, and by the call itself until it ends.
+    shared: Vec<Rc<Shared>>,
+    /// The frame, further out, that keeps what this call keeps, where one does.
+    into: Option<usize>,
+}
+
+/// The frame that keeps what the innermost call keeps.
+fn keeping(frames: &mut [Kept]) -> Option<&mut Kept> {
+    match frames.last()?.into {
+        Some(depth) => frames.get_mut(depth),
+        None => frames.last_mut(),
+    }
+}
+
+/// The frame that keeps what the innermost call keeps, to read.
+fn keeping_ref(frames: &[Kept]) -> Option<&Kept> {
+    match frames.last()?.into {
+        Some(depth) => frames.get(depth),
+        None => frames.last(),
+    }
+}
+
+/// Where what the innermost call keeps is kept: the depth of its frame among the thread's, or
+/// none where no call entered one.
+pub fn depth() -> Option<usize> {
+    FRAMES.with_borrow(|frames| {
+        let last = frames.len().checked_sub(1)?;
+        Some(frames.get(last)?.into.unwrap_or(last))
+    })
+}
+
+/// A value kept by the values that may borrow it, of a type the keeper does not name.
+struct Shared {
+    at: *mut (),
+    /// Drops the box at `at`, which holds a value of the type it was made for.
+    free: unsafe fn(*mut ()),
+}
+
+impl Drop for Shared {
+    fn drop(&mut self) {
+        // SAFETY: `free` is the one `keep_shared` paired with the box, which drops once here.
+        unsafe { (self.free)(self.at) };
+    }
+}
+
+unsafe fn free_shared<Value>(at: *mut ()) {
+    // SAFETY: `at` is a box of a `Value` that `keep_shared` let go of.
+    drop(unsafe { Box::from_raw(at.cast::<Value>()) });
+}
+
+std::thread_local! {
+    /// What each export on the thread that entered a frame keeps, innermost last.
+    static FRAMES: RefCell<Vec<Kept>> = const { RefCell::new(Vec::new()) };
+    /// What each value the host holds by its address keeps, where it keeps anything.
+    static HANDLED: RefCell<BTreeMap<usize, Keeps>> = const { RefCell::new(BTreeMap::new()) };
+    /// What each value or slice of them the host was shown keeps, where it keeps anything, as
+    /// last shown: kept, at most, until another is shown at the same address.
+    static SHOWN: RefCell<BTreeMap<usize, Keeps>> = const { RefCell::new(BTreeMap::new()) };
+}
+
+/// The frame of an export's call, which drops what it kept as the call ends.
+pub struct Frame(());
+
+impl Frame {
+    /// Enters a frame for the export's call.
+    pub fn enter() -> Frame {
+        FRAMES.with_borrow_mut(|frames| frames.push(Kept::default()));
+        Frame(())
+    }
+
+    /// Enters a frame for the export's call that keeps what it keeps in the frame at `depth`, a
+    /// call further out whose values what this call keeps may live as long as.
+    pub fn kept_in(depth: usize) -> Frame {
+        FRAMES.with_borrow_mut(|frames| {
+            let into = (depth < frames.len()).then_some(depth);
+            frames.push(Kept {
+                into,
+                ..Kept::default()
+            });
+        });
+        Frame(())
+    }
+}
+
+impl Drop for Frame {
+    fn drop(&mut self) {
+        // Taken out first, so a destructor that keeps something finds the frames free.
+        let kept = FRAMES.with_borrow_mut(Vec::pop).unwrap_or_default();
+        for value in kept.call {
+            // SAFETY: each pointer is a box `keep` let go of into this frame, freed once here.
+            drop(unsafe { Box::from_raw(value) });
+        }
+    }
+}
+
+/// Keeps `value` until the call of the innermost export that entered a frame ends, or that of
+/// the call further out it keeps what it keeps in, or for the rest of the run where none did.
+///
+/// # Safety
+///
+/// The reference given is used only while that call runs.
+pub unsafe fn keep<'kept, Value: Any>(value: Value) -> &'kept Value {
+    let kept = Box::into_raw(Box::new(value));
+    let erased: *mut dyn Any = kept;
+    FRAMES.with_borrow_mut(|frames| {
+        if let Some(frame) = keeping(frames) {
+            frame.call.push(erased);
+        }
+    });
+    // SAFETY: the box is freed only as the frame it went into is dropped, at the end of the
+    // call the caller uses the reference within, or never where no frame was entered.
+    unsafe { &*kept }
+}
+
+/// Keeps `value` until the call of the innermost export that entered a frame ends and every
+/// value it gave is dropped, or for the rest of the run where none entered one.
+///
+/// # Safety
+///
+/// The reference given is used only within that call, or by a value the call gives.
+pub unsafe fn keep_shared<'kept, Value>(value: Value) -> &'kept Value {
+    // SAFETY: the value lives while the frame or a value given in it holds it, as the caller
+    // uses the reference.
+    unsafe { &*kept_at(value) }
+}
+
+/// Keeps `value` as `keep_shared` does, lent to change.
+///
+/// # Safety
+///
+/// As for `keep_shared`, and the reference given is the only one to the value.
+pub unsafe fn keep_mut<'kept, Value>(value: Value) -> &'kept mut Value {
+    // SAFETY: as in `keep_shared`, and nothing else refers to the box.
+    unsafe { &mut *kept_at(value) }
+}
+
+/// Where `value` is kept, as `keep_shared` keeps it.
+fn kept_at<Value>(value: Value) -> *mut Value {
+    let at = Box::into_raw(Box::new(value));
+    let kept = Rc::new(Shared {
+        at: at.cast::<()>(),
+        free: free_shared::<Value>,
+    });
+    FRAMES.with_borrow_mut(|frames| match keeping(frames) {
+        Some(frame) => frame.shared.push(kept),
+        // Nothing would free it before every borrow of it ends.
+        None => std::mem::forget(kept),
+    });
+    at
+}
+
+/// What a value the island gives keeps of what its call's arguments were read into.
+#[derive(Clone, Default)]
+pub struct Keeps(Vec<Rc<Shared>>);
+
+impl Keeps {
+    /// What a value given now keeps: what the innermost call shares, which the value may
+    /// borrow.
+    pub fn now() -> Keeps {
+        FRAMES.with_borrow(|frames| {
+            Keeps(
+                keeping_ref(frames)
+                    .map(|frame| frame.shared.clone())
+                    .unwrap_or_default(),
+            )
+        })
+    }
+
+    /// Hands what a value given back or lent keeps to the innermost call, which goes on using
+    /// the value and may give it, or what borrows the same, again; where no call entered a
+    /// frame, nothing frees it.
+    pub fn adopt(self) {
+        if self.0.is_empty() {
+            return;
+        }
+        FRAMES.with_borrow_mut(|frames| match keeping(frames) {
+            Some(frame) => frame.shared.extend(self.0),
+            None => std::mem::forget(self.0),
+        });
+    }
+}
+
+/// Records what the value the host holds at `address` keeps.
+pub fn handed(address: usize) {
+    let keeps = Keeps::now();
+    if !keeps.0.is_empty() {
+        HANDLED.with_borrow_mut(|handled| handled.insert(address, keeps));
+    }
+}
+
+/// What the value at `address`, which the host gave back or let go of, kept.
+pub fn handed_back(address: usize) -> Keeps {
+    HANDLED
+        .with_borrow_mut(|handled| handled.remove(&address))
+        .unwrap_or_default()
+}
+
+/// Records what a value or the elements at `address`, which the host is shown, keep: what the
+/// call that shows them borrowed of what keeps anything.
+pub fn shown(address: usize) {
+    let keeps = Keeps::now();
+    if !keeps.0.is_empty() {
+        SHOWN.with_borrow_mut(|shown| shown.insert(address, keeps));
+    }
+}
+
+/// Hands what the value or the elements at `address`, which the host lends, keep to the
+/// innermost call too, for what the call gives that borrows the same.
+pub fn lent(address: usize) {
+    let keeps = HANDLED
+        .with_borrow(|handled| handled.get(&address).cloned())
+        .or_else(|| SHOWN.with_borrow(|shown| shown.get(&address).cloned()));
+    if let Some(keeps) = keeps {
+        keeps.adopt();
+    }
+}

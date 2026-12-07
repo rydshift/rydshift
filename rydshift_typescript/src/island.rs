@@ -5,6 +5,7 @@
 mod carried;
 pub(crate) mod check;
 mod codec_parameters;
+mod proxied;
 mod standard_wire;
 mod stepped_items;
 mod stepped_parts;
@@ -20,7 +21,7 @@ use rydshift_ir::island::manifest::{Unit, crate_key};
 use rydshift_ir::item::Function;
 use rydshift_ir::std_item::StdType;
 use rydshift_ir::std_item::library::LibraryFunction;
-use rydshift_ir::symbol::SpanId;
+use rydshift_ir::symbol::{SpanId, SymbolId};
 use rydshift_ir::types::Type;
 use rydshift_ir::{Crate, CrateKind};
 
@@ -29,11 +30,13 @@ use super::decisions::TsProgram;
 use super::js::{Function as JsFunction, Param as JsParam};
 use super::names::value_case;
 use super::paths::{island_file_name, island_loader_file, relative_specifier};
-use super::runtime::island::{CodecMethod, ISLAND_BINDING, IslandMember};
+use super::runtime::island::{ISLAND_BINDING, IslandMember};
+use super::runtime::island_codecs::CodecMethod;
 use super::runtime::javascript::ReferenceField;
 use super::runtime::library::library_member;
 use super::runtime::vec::VecMethod;
 use super::runtime::{RUNTIME_MODULE, RuntimeValue};
+use proxied::{CallProxies, SLOT_MOVING, SLOT_READING};
 use wire::untyped;
 
 /// Whether the crate's generated code has an island to load.
@@ -77,6 +80,19 @@ impl<'a> TsCodegen<'_, 'a> {
         self.js.ident(name)
     }
 
+    /// The island that keeps the values of `adt`, a type an island keeps: its crate's, under the
+    /// name this module imports it by.
+    pub(super) fn island_of(&self, adt: SymbolId) -> JsExpression<'a> {
+        if adt.krate == self.krate.key {
+            return self.island_instance();
+        }
+        let mut linked = self.linked_islands.borrow_mut();
+        let name = linked
+            .entry(adt.krate)
+            .or_insert_with(|| self.names.borrow_mut().fresh(ISLAND_BINDING));
+        self.js.ident(name)
+    }
+
     /// The function generated for one that is reached through an export of the island.
     pub(super) fn island_binding(&self, function: &Function, island: &Island) -> JsFunction<'a> {
         // A function with no symbol is reported, and the build that generated it fails.
@@ -105,7 +121,9 @@ impl<'a> TsCodegen<'_, 'a> {
             .map(|(param, bound)| (&param.ty, bound.name.as_str()));
         match island.convention {
             Convention::Direct => self.direct_call(function, island, arguments, span, &mut body),
-            Convention::Bytes => self.bytes_call(function, island, arguments, span, &mut body),
+            Convention::Bytes => {
+                self.bytes_call(function, island, arguments, span, &mut body, None);
+            }
         }
         JsFunction {
             type_params: Vec::new(),
@@ -163,6 +181,7 @@ impl<'a> TsCodegen<'_, 'a> {
         arguments: impl Iterator<Item = (&'call Type, &'call str)>,
         span: SpanId,
         body: &mut Vec<Statement<'a>>,
+        proxies: Option<&CallProxies<'_>>,
     ) {
         let member =
             |member: IslandMember| self.runtime_member(RuntimeValue::Island, member.as_str());
@@ -175,8 +194,26 @@ impl<'a> TsCodegen<'_, 'a> {
             Some(self.js.call(member(IslandMember::Begin), [])),
             true,
         ));
+        // The entries of the parameters' implementations come first.
+        if let Some(proxies) = proxies {
+            body.push(self.js.expr_stmt(self.js.call(
+                member(IslandMember::ProxyTypes),
+                [self.js.ident(&proxies.proxies), self.js.ident(&call)],
+            )));
+        }
         let mut written_back = Vec::new();
         for (ty, name) in arguments {
+            if let Some((handed, holder)) = proxies.and_then(|proxies| proxies.argument(ty)) {
+                body.push(self.js.expr_stmt(self.js.call(
+                    member(handed),
+                    [
+                        self.js.ident(holder),
+                        self.js.ident(&call),
+                        self.js.ident(name),
+                    ],
+                )));
+                continue;
+            }
             let lent = match ty {
                 // A formatter crosses as how it formats, and what the island wrote to the one
                 // it lent is written to it after the call, however the call ends.
@@ -215,9 +252,16 @@ impl<'a> TsCodegen<'_, 'a> {
                 Type::Reference {
                     mutable: true,
                     pointee,
-                } => self.lent_to_change(pointee, name, &changed, span),
+                } => self.lent_to_change(pointee, name, &changed, span, proxies),
+                // A value of a slot inside what is lent is lent with it; inside what is moved,
+                // it is the island's.
+                Type::Reference { mutable: false, .. } => Lent {
+                    codec: self.call_wire(proxies, SLOT_READING, ty, span),
+                    value: self.js.ident(name),
+                    back: None,
+                },
                 _ => Lent {
-                    codec: self.wire(ty, span),
+                    codec: self.call_wire(proxies, SLOT_MOVING, ty, span),
                     value: self.js.ident(name),
                     back: None,
                 },
@@ -255,14 +299,28 @@ impl<'a> TsCodegen<'_, 'a> {
             return;
         }
         let value = self.names.borrow_mut().fresh("value");
-        let read = self.codec_call(
-            self.wire(&function.output, span),
-            CodecMethod::Decode,
-            [self.js.ident(&answer)],
-        );
+        let read = match proxies.and_then(|proxies| proxies.holder(&function.output)) {
+            // A value of the program's the function gives back is the one it holds by the entry.
+            Some(holder) => self.js.call(
+                member(IslandMember::ProxyMoved),
+                [self.js.ident(holder), self.js.ident(&answer)],
+            ),
+            None => self.codec_call(
+                self.call_wire(proxies, SLOT_MOVING, &function.output, span),
+                CodecMethod::Decode,
+                [self.js.ident(&answer)],
+            ),
+        };
         body.push(self.js.let_decl(&value, None, Some(read), true));
         body.push(finished(&answer));
         body.push(self.js.ret(Some(self.js.ident(&value))));
+    }
+
+    /// Whether a value of `ty` may hold an allocation shared with an island.
+    pub(super) fn holds_shared(&self, ty: &Type) -> bool {
+        rydshift_ir::island::shared::holds_shared(ty, &|symbol| {
+            self.index.adt(symbol).and_then(|adt| adt.fields())
+        })
     }
 
     /// Whether a value of type `ty` stays in the island, generated code holding a handle.
@@ -282,8 +340,16 @@ impl<'a> TsCodegen<'_, 'a> {
     /// island and read back from `changed`. A reference to a value is a reference object,
     /// whose value is read and set; one to an object is the object, which is given the
     /// fields of what comes back; one to a slice is the slice, whose elements are.
-    fn lent_to_change(&self, pointee: &Type, name: &str, changed: &str, span: SpanId) -> Lent<'a> {
-        let codec = || self.wire(pointee, span);
+    fn lent_to_change(
+        &self,
+        pointee: &Type,
+        name: &str,
+        changed: &str,
+        span: SpanId,
+        proxies: Option<&CallProxies<'_>>,
+    ) -> Lent<'a> {
+        // A value of a slot it holds is the island's for the call, and comes back with it.
+        let codec = || self.call_wire(proxies, SLOT_MOVING, pointee, span);
         let back = self.codec_call(codec(), CodecMethod::Decode, [self.js.ident(changed)]);
         if let Type::Slice(_) = pointee {
             let (namespace, copy) = library_member(LibraryFunction::SliceCopyFromSlice);

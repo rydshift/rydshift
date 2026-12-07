@@ -10,7 +10,7 @@ extension VecDeque {
         public typealias Value = VecDeque<T>
         public typealias A = T
 
-        public static func fromIter<I, Witness0: IntoIteratorWitness>(_ iterable: I, _ witness0: Witness0.Type)
+        public static func fromIter<I, Witness0: IntoIteratorWitness>(_ iterable: I, _ witness0: Witness0.Type, at location: Location)
             throws(Panic) -> VecDeque<T> where Witness0.Value == I, Witness0.Item == T
         {
             try VecDeque<T>.gathered(try madeIterator(iterable, witness0), VecGrowth(Items.self))
@@ -28,7 +28,7 @@ extension BinaryHeap {
         public typealias A = T
 
         public static func fromIter<I, Witness0: IntoIteratorWitness>(
-            _ iterable: I, _ witness0: Witness0.Type
+            _ iterable: I, _ witness0: Witness0.Type, at location: Location
         ) throws(Panic) -> BinaryHeap<T> where Witness0.Value == I, Witness0.Item == T {
             try BinaryHeap.from(
                 try madeIterator(iterable, witness0), Ordered.self, VecGrowth(Items.self), Glue.drop)
@@ -44,7 +44,7 @@ extension BTreeSet {
         public typealias Value = BTreeSet<T>
         public typealias A = T
 
-        public static func fromIter<I, Witness0: IntoIteratorWitness>(_ iterable: I, _ witness0: Witness0.Type)
+        public static func fromIter<I, Witness0: IntoIteratorWitness>(_ iterable: I, _ witness0: Witness0.Type, at location: Location)
             throws(Panic) -> BTreeSet<T> where Witness0.Value == I, Witness0.Item == T
         {
             try BTreeSet<T>.gathered(try madeIterator(iterable, witness0), Ordered.self, Comparing.self, Layout.layout)
@@ -60,7 +60,7 @@ extension BTreeMap {
         public typealias Value = BTreeMap<K, V>
         public typealias A = (K, V)
 
-        public static func fromIter<I, Witness0: IntoIteratorWitness>(_ iterable: I, _ witness0: Witness0.Type)
+        public static func fromIter<I, Witness0: IntoIteratorWitness>(_ iterable: I, _ witness0: Witness0.Type, at location: Location)
             throws(Panic) -> BTreeMap<K, V> where Witness0.Value == I, Witness0.Item == (K, V)
         {
             try BTreeMap<K, V>.gathered(
@@ -84,7 +84,7 @@ extension HashSet {
         public typealias Value = HashSet<T, S>
         public typealias A = T
 
-        public static func fromIter<I, Witness0: IntoIteratorWitness>(_ iterable: I, _ witness0: Witness0.Type)
+        public static func fromIter<I, Witness0: IntoIteratorWitness>(_ iterable: I, _ witness0: Witness0.Type, at location: Location)
             throws(Panic) -> HashSet<T, S> where Witness0.Value == I, Witness0.Item == T
         {
             let state = try Making.default()
@@ -116,7 +116,7 @@ extension HashMap {
         public typealias Value = HashMap<K, V, S>
         public typealias A = (K, V)
 
-        public static func fromIter<I, Witness0: IntoIteratorWitness>(_ iterable: I, _ witness0: Witness0.Type)
+        public static func fromIter<I, Witness0: IntoIteratorWitness>(_ iterable: I, _ witness0: Witness0.Type, at location: Location)
             throws(Panic) -> HashMap<K, V, S> where Witness0.Value == I, Witness0.Item == (K, V)
         {
             let state = try Making.default()
@@ -136,35 +136,36 @@ extension HashMap {
 
 extension Option {
     /// `FromIterator<Option<A>>` of `Option<V>`, where `Inner` is `V`'s `FromIterator<A>`: what
-    /// `Inner` builds of the payloads, until one is a `None`. Generic code is handed it only for
-    /// items without a destructor, so what it built drops nothing.
-    public enum FromIterator<Inner: FromIteratorWitness>: FromIteratorWitness where Inner.Value == T {
+    /// `Inner` builds of the payloads, until one is a `None`, when `Glue` drops what it built.
+    public enum FromIterator<Inner: FromIteratorWitness, Glue: DropGlue>: FromIteratorWitness
+    where Inner.Value == T, Glue.Value == T {
         public typealias Value = T?
         public typealias A = Inner.A?
 
-        public static func fromIter<Given, Witness0: IntoIteratorWitness>(_ iterable: Given, _ witness0: Witness0.Type)
+        public static func fromIter<Given, Witness0: IntoIteratorWitness>(_ iterable: Given, _ witness0: Witness0.Type, at location: Location)
             throws(Panic) -> T? where Witness0.Value == Given, Witness0.Item == Inner.A?
         {
             try madeIterator(iterable, witness0).collectOption({ (payloads: Iter<Inner.A>) throws(Panic) -> T in
-                try Inner.fromIter(payloads, Iterable<Iterating<Inner.A>>.self)
-            }, nil)
+                try Inner.fromIter(payloads, Iterable<Iterating<Inner.A>>.self, at: StdLocations.current.iterators.collectFromIter)
+            }, { (made: T) throws(Panic) in try Glue.drop(made) })
         }
     }
 }
 
 extension RustResult {
     /// `FromIterator<Result<A, E>>` of `Result<V, E>`: what `Inner` builds of what is `Ok`, until
-    /// one is an `Err`.
-    public enum FromIterator<Inner: FromIteratorWitness>: FromIteratorWitness where Inner.Value == T {
+    /// one is an `Err`, when `Glue` drops what it built.
+    public enum FromIterator<Inner: FromIteratorWitness, Glue: DropGlue>: FromIteratorWitness
+    where Inner.Value == T, Glue.Value == T {
         public typealias Value = RustResult<T, E>
         public typealias A = RustResult<Inner.A, E>
 
-        public static func fromIter<Given, Witness0: IntoIteratorWitness>(_ iterable: Given, _ witness0: Witness0.Type)
+        public static func fromIter<Given, Witness0: IntoIteratorWitness>(_ iterable: Given, _ witness0: Witness0.Type, at location: Location)
             throws(Panic) -> RustResult<T, E> where Witness0.Value == Given, Witness0.Item == RustResult<Inner.A, E>
         {
             try madeIterator(iterable, witness0).collectResult({ (payloads: Iter<Inner.A>) throws(Panic) -> T in
-                try Inner.fromIter(payloads, Iterable<Iterating<Inner.A>>.self)
-            }, nil)
+                try Inner.fromIter(payloads, Iterable<Iterating<Inner.A>>.self, at: StdLocations.current.iterators.collectFromIter)
+            }, { (made: T) throws(Panic) in try Glue.drop(made) })
         }
     }
 }

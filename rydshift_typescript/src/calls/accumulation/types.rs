@@ -71,8 +71,10 @@ impl<'a> TsCodegen<'_, 'a> {
                 optional: false,
             },
             taken_record,
-            self.taken_glue(),
         ]);
+        // Each method takes where it is called, which an impl that tracks its caller reports.
+        params.push(self.location_param());
+        params.push(self.taken_glue());
         let mut members = vec![self.js.method_signature(
             method.as_str(),
             type_params,
@@ -97,13 +99,17 @@ impl<'a> TsCodegen<'_, 'a> {
             members.push(self.js.optional_method_signature(
                 "extendOne",
                 Vec::new(),
-                vec![target(), taken("item", argument)],
+                vec![target(), taken("item", argument), self.location_param()],
                 self.compile_type(&Type::Unit),
             ));
             members.push(self.js.optional_method_signature(
                 "extendReserve",
                 Vec::new(),
-                vec![target(), taken("additional", &Type::Int(IntType::Usize))],
+                vec![
+                    target(),
+                    taken("additional", &Type::Int(IntType::Usize)),
+                    self.location_param(),
+                ],
                 self.compile_type(&Type::Unit),
             ));
         }

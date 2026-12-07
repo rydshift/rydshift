@@ -8,6 +8,10 @@ description = "A crate with islands written by hand, for testing what hosts one"
 [lib]
 crate-type = ["cdylib"]
 
+[lints.rust]
+# Set where an island's standard library keeps maps of `RandomState` in insertion order.
+unexpected_cfgs = { level = "warn", check-cfg = ["cfg(rydshift_tables)"] }
+
 [lints.clippy]
 unwrap_used = "deny"
 expect_used = "deny"

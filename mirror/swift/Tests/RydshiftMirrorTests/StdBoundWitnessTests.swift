@@ -39,7 +39,7 @@ private enum IntListExtend: ExtendWitness {
     typealias A = Int32
 
     static func extend<I, Witness: IntoIteratorWitness>(
-        _ value: MutRef<[Int32]>, _ iterable: I, _ witness: Witness.Type
+        _ value: MutRef<[Int32]>, _ iterable: I, _ witness: Witness.Type, at location: Location
     ) throws(Panic) where Witness.Value == I, Witness.Item == Int32 {
         let items = try madeIterator(iterable, witness)
         while let item = try items.next() { value.value.append(item) }
@@ -55,7 +55,7 @@ private enum CharListExtend: ExtendWitness {
     typealias A = Unicode.Scalar
 
     static func extend<I, Witness: IntoIteratorWitness>(
-        _ value: MutRef<[Unicode.Scalar]>, _ iterable: I, _ witness: Witness.Type
+        _ value: MutRef<[Unicode.Scalar]>, _ iterable: I, _ witness: Witness.Type, at location: Location
     ) throws(Panic) where Witness.Value == I, Witness.Item == Unicode.Scalar {
         let items = try madeIterator(iterable, witness)
         while let item = try items.next() { value.value.append(item) }
@@ -190,7 +190,7 @@ private enum CharListExtend: ExtendWitness {
     let values = Vec(elements: [Int32(0)])
     var held = values
     let place = MutRef(get: { held }, set: { (written: Vec<Int32>) in held = written })
-    try Vec<Int32>.Extend.extend(place, [Int32(1), 2], Arrays<Int32>.IntoIterator.self)
+    try Vec<Int32>.Extend.extend(place, [Int32(1), 2], Arrays<Int32>.IntoIterator.self, at: gatheringCall)
     #expect(values.elements == [0, 1, 2])
 }
 

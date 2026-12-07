@@ -3,6 +3,7 @@
 import { debugStruct, debugTuple, finishNonExhaustiveDebugStruct, finishNonExhaustiveDebugTuple } from "../fmt/builders.ts";
 import { pad, writeStrFormatter } from "../fmt/fmt.ts";
 import type { Debug, Display } from "../lang/traits.ts";
+import { errorRecord } from "../lang/dyn.ts";
 
 function variant(value: unknown): string | undefined {
 	if (typeof value === "string") return value;
@@ -10,7 +11,7 @@ function variant(value: unknown): string | undefined {
 	return typeof value.tag === "string" ? value.tag : undefined;
 }
 
-export const Error = { source: (_value: unknown): null => null };
+export const Error = errorRecord((_value: unknown): null => null);
 
 export const SendErrorDebug: Debug<unknown> = {
 	fmt: (_value, formatter) => finishNonExhaustiveDebugStruct(debugStruct(formatter, "SendError")),

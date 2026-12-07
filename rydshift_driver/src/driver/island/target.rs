@@ -9,7 +9,8 @@ use std::path::{Path, PathBuf};
 
 use rustc_session::config::Sysroot;
 use rustc_target::json::ToJson;
-use rydshift_ir::backend::IslandTarget;
+use rydshift_ir::TableGroup;
+use rydshift_ir::backend::{IslandTables, IslandTarget};
 use rydshift_ir::translation::Panics;
 
 use super::super::toolchain::Toolchain;
@@ -66,6 +67,16 @@ impl CompiledTarget {
             .collect()
     }
 
+    /// How the island's maps keep their entries: the standard library of the island toolchain
+    /// keeps a map of `RandomState` in insertion order, as `IslandHost::tables` says.
+    pub const fn tables(&self) -> IslandTables {
+        if self.island.is_some() {
+            IslandTables::InsertionOrdered
+        } else {
+            IslandTables::Hashed
+        }
+    }
+
     /// Whether the standard library is the island toolchain's, compiled already, and not one the
     /// island's build compiles.
     pub const fn has_standard_library(&self) -> bool {
@@ -73,18 +84,20 @@ impl CompiledTarget {
     }
 }
 
-/// The target an island for `target` is compiled as, whose widest atomic is `atomic_width`'s, as
-/// the target the crate was analysed for has it: a specification of the driver's written in
-/// `targets` where rustc's own has another.
+/// The target an island for `target` is compiled as, whose widest atomic is `atomic_width`'s and
+/// whose hash tables read groups of `table_group`, as the target the crate was analysed for has
+/// them: a specification of the driver's written in `targets` where rustc's own has another. A
+/// target whose standard library is rustc's own reads the groups of its own architecture.
 pub(super) fn compiled_target(
     toolchain: &Toolchain,
     target: &IslandTarget,
     targets: &Path,
     atomic_width: u64,
+    table_group: TableGroup,
 ) -> Result<CompiledTarget, String> {
     let triple = &target.triple;
     if let Some(base) = &target.widens {
-        let island = island_toolchain(toolchain, target, base, atomic_width)?;
+        let island = island_toolchain(toolchain, target, base, (atomic_width, table_group))?;
         return Ok(CompiledTarget {
             argument: island.specification().display().to_string(),
             specified: true,

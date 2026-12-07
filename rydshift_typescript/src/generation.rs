@@ -67,7 +67,7 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
                     .methods
                     .iter()
                     .filter_map(|method| method.default.as_ref())
-                    .filter_map(|function| {
+                    .flat_map(|function| {
                         self.generate_impl_function(function, &trait_item.generics, true)
                     }),
             )
@@ -101,10 +101,16 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
                 ));
             }
         }
+        // A trait impl is reached whole, as its record names every member, and a generic one's
+        // record computes its constants itself; an inherent impl's are reached each on its own.
+        let generic = !implementation.generics.params.is_empty();
         for constant in implementation
             .associated_constants
             .iter()
-            .filter(|constant| self.items.includes(constant.symbol))
+            .filter(|constant| match &implementation.trait_ref {
+                Some(_) => !generic,
+                None => self.items.includes(constant.symbol),
+            })
         {
             statements.extend(self.constant_declaration(constant));
         }

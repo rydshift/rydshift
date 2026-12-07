@@ -4,16 +4,20 @@
 use std::collections::BTreeSet;
 
 use crate::body::{Block, Body, Statement};
-use crate::call::{Call, CallItem, TraitId, TraitMethodId};
+use crate::call::{Call, TraitId};
 use crate::coercion::CoercionKind;
 use crate::expression::{ClosureKind, Expression, ExpressionKind, MatchArm};
 use crate::item::{Code, Item};
 use crate::symbol::SymbolId;
 
+mod bounds;
+pub mod calls;
 pub mod coercions;
 pub mod proofs;
 pub mod shapes;
 
+use self::bounds::{bound_symbols, generics_symbols};
+use self::calls::{call_item_symbols, call_symbols};
 use self::coercions::coercion_symbols;
 use self::proofs::{proof_symbols, proofs_symbols};
 
@@ -84,12 +88,17 @@ pub fn item_symbols(item: &Item, symbols: &mut dyn References) {
             function_symbols(function, symbols);
         }
         Item::Trait(trait_item) => {
-            for supertrait in &trait_item.supertraits {
-                type_symbols(&supertrait.self_ty, symbols);
-                for argument in supertrait.types() {
-                    type_symbols(argument, symbols);
-                }
+            // A record of the trait holds those of its supertraits and of its associated types'
+            // bounds, whose record types it names.
+            for bound in trait_item.supertraits.iter().chain(
+                trait_item
+                    .associated_types
+                    .iter()
+                    .flat_map(|associated| &associated.bounds),
+            ) {
+                bound_symbols(bound, symbols);
             }
+            generics_symbols(&trait_item.generics, symbols);
             for method in &trait_item.methods {
                 if let Some(function) = &method.default {
                     function_symbols(function, symbols);
@@ -107,6 +116,7 @@ pub fn item_symbols(item: &Item, symbols: &mut dyn References) {
                     type_symbols(argument, symbols);
                 }
             }
+            generics_symbols(&implementation.generics, symbols);
             for function in &implementation.functions {
                 function_symbols(function, symbols);
             }
@@ -134,6 +144,7 @@ pub fn item_symbols(item: &Item, symbols: &mut dyn References) {
 pub fn function_symbols(function: &crate::item::Function, symbols: &mut dyn References) {
     symbols.function(function.symbol);
     type_symbols(&function.output, symbols);
+    generics_symbols(&function.generics, symbols);
     match &function.code {
         Code::Body { params, body } => {
             for param in params {
@@ -147,6 +158,16 @@ pub fn function_symbols(function: &crate::item::Function, symbols: &mut dyn Refe
         Code::Island(island) => {
             for param in &island.params {
                 type_symbols(&param.ty, symbols);
+            }
+            if let Some(proxied) = &island.proxied {
+                body_symbols(&proxied.body, symbols);
+                for method in &proxied.methods {
+                    expression_symbols(&method.call, symbols);
+                    for (ty, _) in &method.inputs {
+                        type_symbols(ty, symbols);
+                    }
+                    type_symbols(&method.output, symbols);
+                }
             }
         }
     }
@@ -293,16 +314,7 @@ pub fn expression_symbols(expression: &Expression, symbols: &mut dyn References)
             pattern_symbols(pattern, symbols);
         }
         ExpressionKind::Call { call, arguments } => {
-            symbols.call(call);
-            call_item_symbols(&call.item, symbols);
-            // What the call is instantiated at is named where code it hands values of those types
-            // spells them.
-            for ty in &call.type_arguments {
-                type_symbols(ty, symbols);
-            }
-            for proof in &call.proofs {
-                proof_symbols(proof, symbols);
-            }
+            call_symbols(call, symbols);
             expressions_symbols(arguments, symbols);
         }
         ExpressionKind::CallValue {
@@ -463,29 +475,5 @@ pub fn expression_symbols(expression: &Expression, symbols: &mut dyn References)
 fn expressions_symbols(expressions: &[Expression], symbols: &mut dyn References) {
     for expression in expressions {
         expression_symbols(expression, symbols);
-    }
-}
-
-/// What a call's item names: the function it calls. A worker it spawns runs the function value
-/// it is handed, which names its function where it became a value.
-fn call_item_symbols(item: &CallItem, symbols: &mut dyn References) {
-    match item {
-        CallItem::Function(symbol) => symbols.symbol(*symbol),
-        // A worker's messages are decoded with the records of what their collections keep.
-        CallItem::Host(host) => match host.as_ref() {
-            crate::host::HostCall::Web(call) => {
-                for operand in &call.operands {
-                    if let crate::host::web::Conversion::Entry(entry) = operand {
-                        proofs_symbols(&entry.proofs, symbols);
-                    }
-                }
-            }
-            crate::host::HostCall::Swift(_) => {}
-        },
-        CallItem::TraitMethod {
-            method: TraitMethodId::User(method),
-            ..
-        } => symbols.trait_method(*method),
-        CallItem::TraitMethod { .. } | CallItem::Std(_) => {}
     }
 }

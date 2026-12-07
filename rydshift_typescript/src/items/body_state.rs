@@ -37,7 +37,9 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
             .values()
             .chain(self.type_imports.borrow().values())
             .chain(self.record_imports.borrow().values())
+            .chain(self.lambda_imports.borrow().values())
             .chain(self.island_local.borrow().as_ref())
+            .chain(self.linked_islands.borrow().values())
         {
             self.names.borrow_mut().reserve(local);
         }

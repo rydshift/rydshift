@@ -2,5 +2,6 @@
 export {
 	DebugTryLockError as Debug,
 	DisplayTryLockError as Display,
+	causeTryLockError as cause,
 	mapTryLockError as map,
 } from "../sync.ts";

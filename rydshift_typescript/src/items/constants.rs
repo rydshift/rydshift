@@ -23,6 +23,35 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
         self.within_item(constant.symbol, || self.constant_statements(constant))
     }
 
+    /// `() => value`: `constant`, an associated constant of a generic impl, computed where the
+    /// impl's record is made, whose factory has the impl's parameters and the records of its
+    /// bounds the value reads. The code around keeps its own locals.
+    pub(crate) fn constant_thunk(&self, constant: &'ir Constant) -> Expression<'a> {
+        let locals = self.locals.take();
+        let drop_flags = self.drop_flags.take();
+        let part_flags = self.part_flags.take();
+        let matched = self.matched_alternatives.take();
+        let outer_body = self.body.replace(Some(&constant.body));
+        let mut value = None;
+        let mut body = self.within_item(constant.symbol, || {
+            self.collect(|| value = Some(self.expression(&constant.body.value)))
+        });
+        let value = value.unwrap_or_else(|| {
+            self.rejected(
+                constant.body.value.span,
+                "rydshift: constant value is missing",
+            )
+        });
+        self.body.set(outer_body);
+        self.locals.replace(locals);
+        self.drop_flags.replace(drop_flags);
+        self.part_flags.replace(part_flags);
+        self.matched_alternatives.replace(matched);
+        body.push(self.js.ret(Some(value)));
+        self.js
+            .generic_arrow(&[], Vec::new(), self.compile_type(&constant.ty), body)
+    }
+
     fn constant_statements(&self, constant: &'ir Constant) -> Vec<Statement<'a>> {
         let Some(name) = self.naming.symbols.get(&constant.symbol) else {
             return Vec::new();

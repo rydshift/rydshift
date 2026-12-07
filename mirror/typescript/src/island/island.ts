@@ -8,12 +8,15 @@ import { buffer, bytes, bytesOf, importedMemory, type MemoryLimits, place, wideS
 import { persistentSpawner, Spawner, spawnFromProgram } from "./spawning.ts";
 import { control } from "./threads.ts";
 import { type Host, refuseToWait, wasiHost } from "./wasi.ts";
+import { thrownBy } from "./proxies.ts";
 import { Reader, Writer, written } from "./wire.ts";
 
 // How a call into an island ended, as the `outcome` of the island's support says it.
 const RETURNED = 0;
 const PANICKED = 1;
 const FAILED = 2;
+/** The program's code panicked in a method of a proxy, and the island unwound as it would. */
+const PROGRAM = 3;
 
 /** What every crate with island functions exports of its support, beside its own. */
 const OUTCOME = "outcome";
@@ -23,6 +26,7 @@ const LOCATION_FILE = "location_file";
 const LOCATION_FILE_LENGTH = "location_file_length";
 const LOCATION_LINE = "location_line";
 const LOCATION_COLUMN = "location_column";
+const PROGRAM_PANIC = "program_panic";
 const INPUT = "input";
 const OUTPUT = "output";
 const OUTPUT_LENGTH = "output_length";
@@ -238,6 +242,11 @@ export function call(island: Island, name: string, ...values: Scalar[]): unknown
 	if (outcome === RETURNED) return value;
 	if (outcome === PANICKED) panic(message(island), FORMATTED, "report", panicLocation(island));
 	if (outcome === FAILED) throw new Error(message(island));
+	if (outcome === PROGRAM) {
+		const number: unknown = entry(island, PROGRAM_PANIC)();
+		if (typeof number !== "bigint") throw new Error("the island gave no number for the program's panic it unwound through");
+		throw thrownBy(island.instance.host.proxies, BigInt.asUintN(64, number));
+	}
 	throw new Error(`the island reported an outcome it has no name for: ${String(outcome)}`);
 }
 

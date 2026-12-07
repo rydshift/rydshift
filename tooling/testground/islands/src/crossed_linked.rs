@@ -1,10 +1,14 @@
-//! Covers: fixtures_islands::island_linked_records.
+//! Covers: fixtures_islands::island_linked_records, fixtures_islands::island_unsized_handles.
 //! A linked crate's structs and enums of plain data, which no island function of their own
 //! crate names, cross field by field at their arguments: given, given back, lent and changed
 //! through a mutable borrow. The crate that hands one to its island writes its codec, generic
-//! over what the type is and requiring what its declaration requires.
+//! over what the type is and requiring what its declaration requires. A linked crate's types
+//! whose size only a pointer knows stay in the island, held by their addresses and their
+//! pointers' metadata: shown, lent, measured through a reference to them, and given in their
+//! boxes, changed and dropped.
 
 use fixtures_islands_dependency::{Reading, Wrapped};
+use fixtures_islands_handle_dependency::{Described, Measured, Spelled};
 
 use crate::aside::set_aside;
 
@@ -65,4 +69,14 @@ pub fn main() {
     bumped(&mut held);
     bumped(&mut held);
     println!("{held:?}");
+    let bytes = *b"spelled";
+    let spelled = Spelled::new(&bytes);
+    let tail = spelled.tail(3);
+    println!("{} {} {}", spelled.text(), tail.text(), (&tail).measure());
+    let mut boxed = Spelled::boxed("loud");
+    boxed.shout();
+    println!("{} {}", boxed.text(), (&&*boxed).measure());
+    drop(boxed);
+    let described = Described::boxed(7);
+    println!("{}", described.text());
 }

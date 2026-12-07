@@ -8,9 +8,11 @@ import {
 	HandleElements,
 	handleElements,
 	release,
+	WideHandle,
+	wideHandle,
 } from "../src/island/handle.ts";
 import { begin, send } from "../src/island/island.ts";
-import { finish, of, ownedVec, string, vec, type Wire } from "../src/island/wire.ts";
+import { finish, of, ownedVec, string, type Wire } from "../src/island/wire.ts";
 import { RustPanic } from "../src/lang/panic.ts";
 import { probe, thrown, written } from "./island-probe.ts";
 
@@ -27,7 +29,7 @@ describe("a value that stays in an island", () => {
 	it("is given back in a vector beside what crosses as bytes, each held by its own handle", async () => {
 		const island = await probe();
 		const made = begin();
-		vec(string).encode(made, ["pears", "plums"]);
+		ownedVec(string).encode(made, ["pears", "plums"]);
 		const answer = send(island, "probe_tallies", made);
 		const tallies = ownedVec(placed).decode(answer);
 		finish(answer);
@@ -142,7 +144,7 @@ describe("a value that stays in an island", () => {
 	it("in a row is lent where the row's elements are, read there and changed in place", async () => {
 		const island = await probe();
 		const made = begin();
-		vec(string).encode(made, ["figs", "limes", "dates"]);
+		ownedVec(string).encode(made, ["figs", "limes", "dates"]);
 		const answer = send(island, "probe_counts", made);
 		const row = handle.decode(answer);
 		const elements = handleElements.decode(answer);
@@ -160,7 +162,7 @@ describe("a value that stays in an island", () => {
 			finish(counted);
 		}
 		const read = lent("probe_read_counts");
-		expect(vec(string).decode(read)).toEqual(["figs 2", "limes 2", "dates 2"]);
+		expect(ownedVec(string).decode(read)).toEqual(["figs 2", "limes 2", "dates 2"]);
 		// What the island lends of the slice is where those elements are in it.
 		const rest = handleElements.decode(read);
 		finish(read);
@@ -168,5 +170,23 @@ describe("a value that stays in an island", () => {
 		expect(rest.start > elements.start).toBe(true);
 		const { output } = written(() => release(island, "probe_release_counts", row));
 		expect(output).toBe("");
+	});
+
+	it("is held by its address and its pointer's metadata where only that knows its size", async () => {
+		const island = await probe();
+		const made = begin();
+		string.encode(made, "island");
+		const answer = send(island, "probe_spell", made);
+		const spelled = wideHandle.decode(answer);
+		finish(answer);
+		expect(spelled).toBeInstanceOf(WideHandle);
+		expect(spelled.extent).toBe(6n);
+		const asked = begin();
+		wideHandle.encode(asked, spelled);
+		const read = send(island, "probe_spelled", asked);
+		expect(string.decode(read)).toBe("island");
+		finish(read);
+		const { output } = written(() => release(island, "probe_release_spelled", spelled));
+		expect(output).toBe("spelled 6 dropped\n");
 	});
 });

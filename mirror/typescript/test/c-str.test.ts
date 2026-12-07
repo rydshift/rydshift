@@ -40,11 +40,11 @@ import {
 	DisplayIntoStringError,
 	DisplayNulError,
 	EqCStr,
-	ErrorIntoStringError,
 	FromStrCStr,
 	HashCStr,
 	IndexFromCStr,
 	OrdCStr,
+	sourceIntoStringError,
 } from "../src/ffi/records.ts";
 import { cBytes, fromBytesWithNulError, fromVecWithNulError, intoStringError, nulError } from "../src/island/c-strs.ts";
 import { finish, Reader, type Wire, Writer, written } from "../src/island/wire.ts";
@@ -53,6 +53,9 @@ import { at } from "../src/lang/location.ts";
 import { newDefaultHasher } from "../src/hash/sip.ts";
 import type { Debug, Display } from "../src/lang/traits.ts";
 import { capacity, made } from "../src/vec/capacity.ts";
+import type { SortLayout } from "../src/slice/sort/layout.ts";
+
+const UTF8_ERROR_LAYOUT: SortLayout = { size: 16, align: 8, copy: true, freeze: true, dropFree: true, name: "core::str::error::Utf8Error", identity: null };
 
 function bytes(text: string): number[] {
 	return Array.from(new TextEncoder().encode(text));
@@ -227,7 +230,9 @@ describe("The errors of making a C string", () => {
 			'IntoStringError { inner: "\\xff", error: Utf8Error { valid_up_to: 0, error_len: Some(1) } }',
 		);
 		expect(shown(error, DisplayIntoStringError, 36)).toBe("C string contained non-utf8 bytes   ");
-		expect(ErrorIntoStringError.source(error).data).toBe(error.error);
+		const source = sourceIntoStringError(error, UTF8_ERROR_LAYOUT);
+		expect(source.data).toBe(error.error);
+		expect(source.layout).toBe(UTF8_ERROR_LAYOUT);
 	});
 
 	it("clone the bytes they hold into exactly their room", () => {

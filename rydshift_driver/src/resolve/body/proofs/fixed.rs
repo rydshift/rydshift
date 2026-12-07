@@ -1,4 +1,4 @@
-//! What the standard library's impls that an impl's bounds select fix their associated types at.
+//! What the impls that an impl's bounds select fix their associated types at.
 
 use rustc_hir::def::DefKind;
 use rustc_hir::def_id::LocalDefId;
@@ -14,11 +14,12 @@ use crate::resolve::selection::type_key;
 /// the trait itself, at a larger type each time, never ends.
 const NESTED_BOUNDS: usize = 4;
 
-/// What each trait of the standard library's that the trait `impl_id` implements is bound by,
-/// through its supertraits and the bounds of its associated types, fixes its associated types at
-/// for the impl's type: `<str as ToOwned>::Owned` of an impl for `str` of a trait bound by
-/// `ToOwned`. The record of the impl holds those of its bounds, whose types name them.
-pub(in crate::resolve) fn fixed_by_standard_impls(
+/// What each trait that the trait `impl_id` implements is bound by, through its supertraits and
+/// the bounds of its associated types, fixes its associated types at for the impl's type:
+/// `<str as ToOwned>::Owned` of an impl for `str` of a trait bound by `ToOwned`, or
+/// `<f64 as Num>::FromStrRadixErr` of one for `f64` of a trait bound by `Num`. The record of the
+/// impl holds those of its bounds, whose types name them.
+pub(in crate::resolve) fn fixed_by_impls(
     resolver: &Resolver<'_>,
     impl_id: LocalDefId,
 ) -> Vec<ProjectionEquality> {
@@ -26,26 +27,24 @@ pub(in crate::resolve) fn fixed_by_standard_impls(
         return Vec::new();
     };
     ProofCx::new(resolver, impl_id.to_def_id())
-        .standard_equalities(implemented.instantiate_identity().skip_normalization())
+        .fixed_equalities(implemented.instantiate_identity().skip_normalization())
 }
 
 impl<'tcx> ProofCx<'_, 'tcx> {
-    fn standard_equalities(&self, implemented: RustTraitRef<'tcx>) -> Vec<ProjectionEquality> {
+    fn fixed_equalities(&self, implemented: RustTraitRef<'tcx>) -> Vec<ProjectionEquality> {
         let tcx = self.resolver.tcx;
         let span = tcx.def_span(self.owner);
         let mut equalities = Vec::new();
         let mut pending = vec![(implemented, NESTED_BOUNDS)];
         let mut seen = vec![type_key(tcx, implemented)];
         while let Some((current, depth)) = pending.pop() {
-            let standard = !self.resolver.is_user(current.def_id);
             let mut reached: Vec<_> = self
                 .record_supertraits(current)
                 .into_iter()
                 .map(|supertrait| (supertrait, depth))
                 .collect();
             for associated in tcx.associated_items(current.def_id).in_definition_order() {
-                if associated.is_impl_trait_in_trait()
-                    || tcx.def_kind(associated.def_id) != DefKind::AssocTy
+                if tcx.def_kind(associated.def_id) != DefKind::AssocTy
                     || !tcx.generics_of(associated.def_id).own_params.is_empty()
                 {
                     continue;
@@ -75,13 +74,19 @@ impl<'tcx> ProofCx<'_, 'tcx> {
                     );
                 }
                 // A projection nothing fixes is named as it is.
-                if !standard || type_key(tcx, value) == type_key(tcx, projection) {
+                if type_key(tcx, value) == type_key(tcx, projection) {
                     continue;
                 }
-                let Some(named) =
-                    StdAssociatedType::parse(tcx.item_name(associated.def_id).as_str())
-                else {
-                    continue;
+                let named = if self.resolver.is_user(associated.def_id) {
+                    match self.resolver.symbol_of(associated.def_id) {
+                        Some(symbol) => AssociatedTypeId::User(symbol),
+                        None => continue,
+                    }
+                } else {
+                    match StdAssociatedType::parse(tcx.item_name(associated.def_id).as_str()) {
+                        Some(named) => AssociatedTypeId::Std(named),
+                        None => continue,
+                    }
                 };
                 let value = self.resolver.resolve_type(value, span);
                 for written in [current, self.normalized(current)] {
@@ -90,7 +95,7 @@ impl<'tcx> ProofCx<'_, 'tcx> {
                     };
                     let projection = Type::Projection {
                         trait_ref: Box::new(trait_ref),
-                        associated: AssociatedTypeId::Std(named),
+                        associated: named.clone(),
                     };
                     if !equalities
                         .iter()

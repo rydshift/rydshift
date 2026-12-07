@@ -58,6 +58,11 @@ public enum Island {
             var written = try answer(entries)
             try changed(&written)
             try Panics.raise(bytes: panic, at: location)
+        case .program:
+            let panic = programPanic(entries)
+            var written = try answer(entries)
+            try changed(&written)
+            throw panic
         case .failed:
             try failed(entries)
         }
@@ -71,13 +76,43 @@ public enum Island {
         try call(entries) { drop(handle.address) }
     }
 
+    /// Drops a value the program held in the island whose size only a pointer knows, through the
+    /// drop export of its type, which takes the address and the pointer's metadata.
+    public static func release(
+        _ entries: IslandEntries, _ handle: IslandWideHandle,
+        _ drop: @convention(c) (Swift.UInt, Swift.UInt) -> Void
+    ) throws(Panic) {
+        try call(entries) { drop(handle.address, handle.extent) }
+    }
+
     /// A copy of the value of a `Copy` type `handle` holds, in a place of its own, through the
-    /// copy export of its type.
+    /// copy export of its type. Rust copies such a value bit for bit, which runs no code that
+    /// could panic.
     public static func copy(
         _ entries: IslandEntries, _ handle: IslandHandle,
         _ copy: @convention(c) (Swift.UInt) -> Swift.UInt
-    ) throws(Panic) -> IslandHandle {
-        IslandHandle(address: try call(entries) { copy(handle.address) })
+    ) -> IslandHandle {
+        do {
+            return IslandHandle(address: try call(entries) { copy(handle.address) })
+        } catch {
+            fatalError("rydshift: the island panicked copying a value of a `Copy` type, which runs no code")
+        }
+    }
+
+    /// Writes the value of a `Copy` type `kept` holds as its handle, and has `writer` hold `kept`
+    /// until the island has read it: the value that held `kept` may be gone before the call.
+    public static func kept(_ kept: IslandKept, _ writer: inout IslandWriter) {
+        writer.keep(kept)
+        writer.number(kept.handle.address)
+    }
+
+    /// A copy of the value `kept` holds, which the call holds until the island has copied it:
+    /// the value that held `kept` may be gone once its handle is read.
+    public static func copy(
+        _ entries: IslandEntries, _ kept: IslandKept,
+        _ copy: @convention(c) (Swift.UInt) -> Swift.UInt
+    ) -> IslandHandle {
+        withExtendedLifetime(kept) { () -> IslandHandle in Island.copy(entries, kept.handle, copy) }
     }
 
     /// How the last call into the island ended.
@@ -121,9 +156,16 @@ public enum Island {
             return
         case .panicked:
             try raised(entries)
+        case .program:
+            throw programPanic(entries)
         case .failed:
             try failed(entries)
         }
+    }
+
+    /// The program's panic the island unwound through in its last call, which the program kept.
+    static func programPanic(_ entries: IslandEntries) -> Panic {
+        IslandProxies.shared.taken(entries.programPanic())
     }
 
     /// Throws the panic that ended the island's last call, where the island reports it began.

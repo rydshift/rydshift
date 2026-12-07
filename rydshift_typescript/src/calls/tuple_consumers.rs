@@ -92,7 +92,10 @@ impl<'a> TsCodegen<'_, 'a> {
         if function == IterFunction::Unzip {
             return self.js.call_typed(
                 self.runtime_member(RuntimeValue::Iter, IterMethod::CollectTuple.as_str()),
-                vec![self.compile_type(output)],
+                vec![
+                    self.compile_type(output),
+                    self.compile_type(&Type::Tuple(parts.clone())),
+                ],
                 [
                     receiver,
                     target,

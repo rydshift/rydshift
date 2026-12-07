@@ -47,9 +47,7 @@ impl Lowering<'_, '_> {
         let pair = (source.peel_references(), target.peel_references());
         // Text and paths, and what holds them, convert by the runtime's witness of the impl.
         if makes_path_text(pair.1)
-            && let Some(from) = proofs
-                .iter()
-                .find(|proof| proof.trait_ref.trait_id == TraitId::Std(StdTrait::From))
+            && let Some(from) = from_proof(proofs)
         {
             return Some(
                 SwiftExpression::TypeName(self.module.witness_type(from, span)?)
@@ -60,16 +58,7 @@ impl Lowering<'_, '_> {
         }
         // A C string, and what holds one, converts by the runtime's witness of the impl.
         if (holds_c_text(source) || holds_c_text(target))
-            && let Some(from) = proofs.iter().find_map(|proof| {
-                if proof.trait_ref.trait_id == TraitId::Std(StdTrait::From) {
-                    Some(proof)
-                } else {
-                    proof
-                        .nested
-                        .iter()
-                        .find(|nested| nested.trait_ref.trait_id == TraitId::Std(StdTrait::From))
-                }
-            })
+            && let Some(from) = from_proof(proofs)
         {
             return Some(
                 SwiftExpression::TypeName(self.module.witness_type(from, span)?)
@@ -221,10 +210,7 @@ impl Lowering<'_, '_> {
         }
         // What has no conversion of its own here is made by the witness of the impl, as generic
         // code handed it makes it.
-        if let Some(proof) = proofs
-            .iter()
-            .find(|proof| proof.trait_ref.trait_id == TraitId::Std(StdTrait::From))
-        {
+        if let Some(proof) = from_proof(proofs) {
             let witness = self.module.witness_type(proof, span)?;
             return Some(
                 SwiftExpression::TypeName(witness)
@@ -297,6 +283,17 @@ fn cow_of(source: &Type, value: SwiftExpression) -> Option<(&'static str, SwiftE
 
 /// Whether `target` is operating-system text or a path, or a box, a shared pointer or a `Cow` of
 /// one, which a `From` of the runtime's makes.
+/// The `From` impl a conversion selects: among its proofs, or nested in the blanket `Into`'s
+/// that `into` is called through.
+fn from_proof(proofs: &[Proof]) -> Option<&Proof> {
+    let from = |proof: &&Proof| proof.trait_ref.trait_id == TraitId::Std(StdTrait::From);
+    proofs.iter().find(from).or_else(|| {
+        proofs
+            .iter()
+            .find_map(|proof| proof.nested.iter().find(from))
+    })
+}
+
 fn makes_path_text(target: &Type) -> bool {
     let text = |ty: &Type| matches!(ty, Type::Std(StdType::Path(path), _) if path.is_text());
     text(target)

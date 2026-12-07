@@ -62,6 +62,7 @@ fn discard(item: StdItem) -> Option<Discard> {
         | StdItem::CStr(_)
         | StdItem::Env(_)
         | StdItem::Fs(_)
+        | StdItem::Process(_)
         | StdItem::ProcMacro(_)
         | StdItem::SyncOnce(_)
         | StdItem::Num(_)

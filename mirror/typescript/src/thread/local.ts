@@ -26,6 +26,7 @@ import { REF_CELL_THREAD_LOCAL, THREAD_LOCAL_ACCESS } from "../lang/std-location
 import type { Result } from "../result/result.ts";
 import type { Debug, Default, Display } from "../lang/traits.ts";
 import { pad as padFormatter, writeStrFormatter } from "../fmt/fmt.ts";
+import { errorRecord } from "../lang/dyn.ts";
 
 /** The thread's value of a key: alive, or destroyed once its destructor has begun. */
 type Slot<T> = { readonly alive: true; value: T } | { readonly alive: false };
@@ -140,7 +141,7 @@ export const DisplayAccessError: Display<AccessError> = {
 	fmt: (_value, formatter) => padFormatter(formatter, "already destroyed"),
 };
 
-export const ErrorAccessError = { source: (_value: AccessError): null => null };
+export const ErrorAccessError = errorRecord((_value: AccessError): null => null);
 
 /** `try_with`: `Err`, with `body` never called, once the key is destroyed. */
 export function tryWith<T, R>(key: LocalKey<T>, body: (value: T) => R): Result<R, AccessError> {

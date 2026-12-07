@@ -7,6 +7,7 @@ use rydshift_ir::std_item::env::EnvType;
 use rydshift_ir::std_item::fs::FsType;
 use rydshift_ir::std_item::path::PathType;
 use rydshift_ir::std_item::proc_macro::ProcMacroType;
+use rydshift_ir::std_item::process::ProcessType;
 use rydshift_ir::types::{IntType, Type};
 
 use crate::TsCodegen;
@@ -60,6 +61,15 @@ impl<'a> TsCodegen<'_, 'a> {
             FsType::DirBuilder => RuntimeType::FsDirBuilder,
             FsType::FileTimes => RuntimeType::FsFileTimes,
             FsType::TryLockError => RuntimeType::FsTryLockError,
+        })
+    }
+
+    pub(super) fn process_type(&self, process: ProcessType) -> TSType<'a> {
+        self.runtime_type(match process {
+            ProcessType::Command => RuntimeType::ProcessCommand,
+            ProcessType::Stdio => RuntimeType::ProcessStdio,
+            ProcessType::ExitStatus => RuntimeType::ProcessExitStatus,
+            ProcessType::Output => RuntimeType::ProcessOutput,
         })
     }
 

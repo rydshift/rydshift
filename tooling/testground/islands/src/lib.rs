@@ -5,23 +5,39 @@
 
 #![feature(thread_id_value)]
 
+// The crate names itself as its dependents do, as `syn` does, which leaves `crate` the root in
+// what is written into the island.
+extern crate self as testground_islands;
+
 mod aside;
 
 pub mod crossed_borrowing_records;
 pub mod crossed_built;
+pub mod crossed_closures;
 pub mod crossed_destructors;
+pub mod crossed_editions;
+pub mod crossed_environment;
 pub mod crossed_errors;
+pub mod crossed_failures;
+pub mod crossed_generics;
 pub mod crossed_given_handles;
+pub mod crossed_hashed;
+pub mod crossed_hosted;
 pub mod crossed_linked;
 pub mod crossed_ordered;
 pub mod crossed_paths;
+pub mod crossed_random;
 pub mod crossed_rows;
 pub mod crossed_scalars;
 pub mod crossed_sealed;
 pub mod crossed_sequences;
 pub mod crossed_shapes;
+pub mod crossed_shared;
 pub mod crossed_threads;
 pub mod crossed_types;
+pub mod crossed_value_callables;
+pub mod crossed_value_generics;
+pub mod crossed_writers;
 pub mod decisions;
 pub mod forced_aside;
 pub mod generic_channels;

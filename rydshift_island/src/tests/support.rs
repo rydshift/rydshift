@@ -1,9 +1,10 @@
 //! What an export stands on, run natively.
 
-use std::cell::Cell;
 use std::hint::black_box;
 use std::panic;
 use std::str::Utf8Error;
+use std::{borrow::ToOwned, cell::Cell};
+use std::{boxed::Box, string::String, thread_local, vec::Vec};
 
 use crate::support::{
     FAILED, PANICKED, RETURNED, answered, guarded, input, location_column, location_file,

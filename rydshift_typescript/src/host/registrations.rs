@@ -75,7 +75,18 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
                     span,
                     SiteLayouts::Own,
                 ));
-                statements.push(js.expr_stmt(js.call(js.function_expr(registering), arguments)));
+                // No value is handed to show a type by, so each is what the instance proves.
+                let type_arguments = self.explicit_type_arguments(
+                    &instance.enclosing,
+                    function,
+                    std::iter::empty(),
+                    &Type::Never,
+                );
+                statements.push(js.expr_stmt(js.call_typed(
+                    js.function_expr(registering),
+                    type_arguments,
+                    arguments,
+                )));
             }
             // What evaluates them at any instance, for a crate that links this one to register
             // the instances it makes.
@@ -199,7 +210,17 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
                     closure.span,
                     SiteLayouts::Own,
                 ));
-                statements.push(js.expr_stmt(js.call(js.function_expr(registering), arguments)));
+                let type_arguments = self.explicit_type_arguments(
+                    &instance.enclosing,
+                    *within,
+                    std::iter::empty(),
+                    &Type::Never,
+                );
+                statements.push(js.expr_stmt(js.call_typed(
+                    js.function_expr(registering),
+                    type_arguments,
+                    arguments,
+                )));
             }
             // What makes it at any instance, for a crate that links this one to register the
             // instances it makes.

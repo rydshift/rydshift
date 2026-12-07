@@ -24,7 +24,7 @@ use super::super::body::proofs::bounds::{
     trait_record_supertraits,
 };
 use super::super::body::proofs::copy_parts::copy_impl_parts;
-use super::super::body::proofs::fixed::fixed_by_standard_impls;
+use super::super::body::proofs::fixed::fixed_by_impls;
 use super::associated_type_id;
 use super::resolve_constant;
 use super::resolve_function;
@@ -49,10 +49,6 @@ pub(super) fn resolve_trait(resolver: &Resolver<'_>, def_id: LocalDefId) -> Opti
         let Some(local) = associated.def_id.as_local() else {
             continue;
         };
-        // What a method gives as `impl Trait` is a type of its own the method's signature names.
-        if associated.is_impl_trait_in_trait() {
-            continue;
-        }
         // Its types name its own parameters as well as the trait's.
         let _member = resolver.enter(associated.def_id);
         match tcx.def_kind(local) {
@@ -83,6 +79,9 @@ pub(super) fn resolve_trait(resolver: &Resolver<'_>, def_id: LocalDefId) -> Opti
                         .flatten(),
                 });
             }
+            // What a requirement of a protocol gives as `impl View` is its own opaque type in
+            // the platform, which the protocol declares itself.
+            DefKind::AssocTy if host.is_some() && associated.is_impl_trait_in_trait() => {}
             DefKind::AssocTy => {
                 let own = resolver.generics(associated.def_id);
                 associated_types.push(AssociatedTypeDeclaration {
@@ -131,6 +130,7 @@ pub(super) fn resolve_trait(resolver: &Resolver<'_>, def_id: LocalDefId) -> Opti
         associated_types,
         associated_constants,
         reachable: tcx.effective_visibilities(()).is_reachable(def_id),
+        dyn_compatible: tcx.is_dyn_compatible(def_id.to_def_id()),
         host,
     })
 }
@@ -162,10 +162,6 @@ pub(super) fn resolve_impl(resolver: &Resolver<'_>, impl_id: LocalDefId) -> Opti
     let mut associated_types = Vec::new();
     let mut associated_constants = Vec::new();
     for associated_id in tcx.associated_item_def_ids(impl_id) {
-        // What a method gives as `impl Trait` is a type of its own the method's signature names.
-        if tcx.associated_item(*associated_id).is_impl_trait_in_trait() {
-            continue;
-        }
         let Some(local) = associated_id.as_local() else {
             resolver.error(
                 tcx.def_span(*associated_id),
@@ -175,15 +171,19 @@ pub(super) fn resolve_impl(resolver: &Resolver<'_>, impl_id: LocalDefId) -> Opti
         };
         match tcx.def_kind(local) {
             DefKind::AssocFn => {
-                if let Some(function) = resolve_function(resolver, local) {
-                    functions.push(function);
-                }
+                functions.extend(resolve_function(resolver, local));
             }
             DefKind::AssocTy => {
                 // Its type names its own parameters as well as the impl's.
                 let _member = resolver.enter(*associated_id);
                 let item = tcx.associated_item(*associated_id);
                 let declaration = item.trait_item_def_id().unwrap_or(*associated_id);
+                // A protocol declares the opaque type of a requirement itself.
+                if item.is_impl_trait_in_trait()
+                    && resolver.conformance_of(tcx.parent(declaration)).is_some()
+                {
+                    continue;
+                }
                 if let Some(id) = associated_type_id(resolver, declaration) {
                     associated_types.push(AssociatedTypeValue {
                         id,
@@ -213,6 +213,11 @@ pub(super) fn resolve_impl(resolver: &Resolver<'_>, impl_id: LocalDefId) -> Opti
             _ => {}
         }
     }
+    // A trait impl only the island runs every method of is one translated code reaches nothing
+    // of, as code only an island uses is never translated.
+    if resolver.only_the_island_runs(impl_id.to_def_id()) {
+        return None;
+    }
     if let Some(implemented) = tcx.impl_opt_trait_ref(impl_id) {
         let implemented = implemented.instantiate_identity().skip_normalization();
         for associated in tcx
@@ -236,7 +241,7 @@ pub(super) fn resolve_impl(resolver: &Resolver<'_>, impl_id: LocalDefId) -> Opti
                     span,
                     format!(
                         "rydshift: the parameters of `{}`'s default do not fit past the impl's; this is a bug in rydshift",
-                        tcx.item_name(associated.def_id)
+                        tcx.def_path_str(associated.def_id)
                     ),
                 );
                 continue;
@@ -253,7 +258,7 @@ pub(super) fn resolve_impl(resolver: &Resolver<'_>, impl_id: LocalDefId) -> Opti
                     span,
                     format!(
                         "rydshift: an associated type default did not normalize: `{}` taken by this impl",
-                        tcx.item_name(associated.def_id)
+                        tcx.def_path_str(associated.def_id)
                     ),
                 );
                 continue;
@@ -296,7 +301,7 @@ pub(super) fn resolve_impl(resolver: &Resolver<'_>, impl_id: LocalDefId) -> Opti
         associated_constants,
         copy_parts,
         trait_bounds: trait_bound_proofs(resolver, impl_id),
-        fixed: fixed_by_standard_impls(resolver, impl_id),
+        fixed: fixed_by_impls(resolver, impl_id),
     })
 }
 

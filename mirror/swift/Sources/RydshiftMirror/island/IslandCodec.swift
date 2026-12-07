@@ -33,6 +33,19 @@ public struct IslandHandle: Equatable, Sendable {
     }
 }
 
+/// A value that stays in an island whose size only a pointer to it knows, held by its address and
+/// that pointer's metadata (`rydshift_island/src/wire/handle.rs`), each the island's `usize`: the
+/// length of the slice or text the value ends in, or the vtable of the trait object it ends in.
+public struct IslandWideHandle: Equatable, Sendable {
+    public let address: Swift.UInt
+    public let extent: Swift.UInt
+
+    public init(address: Swift.UInt, extent: Swift.UInt) {
+        self.address = address
+        self.extent = extent
+    }
+}
+
 /// A slice of values that stay in an island, lent where its elements are and how many there are
 /// (`rydshift_island/src/wire/handle.rs`): the island's `usize`s. Nothing of it is the program's
 /// to drop.

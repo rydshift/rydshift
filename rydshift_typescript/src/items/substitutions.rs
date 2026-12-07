@@ -125,7 +125,14 @@ pub(super) fn renamed_apart(
             .iter()
             .map(|bound| bound.map_types(|ty| renamed(ty, &renaming)))
             .collect(),
-        projections: own.projections.clone(),
+        projections: own
+            .projections
+            .iter()
+            .map(|equality| ProjectionEquality {
+                projection: renamed(&equality.projection, &renaming),
+                value: renamed(&equality.value, &renaming),
+            })
+            .collect(),
     };
     (renamed, renaming)
 }

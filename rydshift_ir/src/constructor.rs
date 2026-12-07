@@ -7,6 +7,7 @@ use super::std_item::env::EnvType;
 use super::std_item::fs::FsType;
 use super::std_item::path::PathType;
 use super::std_item::proc_macro::ProcMacroType;
+use super::std_item::process::ProcessType;
 use super::std_item::{EntryVariant, StdType};
 
 pub mod kinds;
@@ -35,6 +36,8 @@ pub enum StdConstructor {
     AssertUnwindSafe,
     /// `mpsc::SendError(value)`, what a send to a closed channel gives back.
     SendError,
+    /// `process::Output { status, stdout, stderr }`, its fields in that order.
+    ProcessOutput,
     RangeFull,
     PhantomData,
     /// `fmt::Error`.
@@ -147,6 +150,9 @@ impl StdConstructor {
         }
         if ty == StdType::SendError && variant == "SendError" {
             return Some(Self::SendError);
+        }
+        if ty == StdType::Process(ProcessType::Output) && variant == "Output" {
+            return Some(Self::ProcessOutput);
         }
         if ty == StdType::RangeFull && variant == "RangeFull" {
             return Some(Self::RangeFull);

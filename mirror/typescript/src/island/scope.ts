@@ -1,4 +1,4 @@
-// The global of a worker the runtime starts for an island's threads.
+// The global of a worker the runtime starts: an island's threads, or a child it runs.
 
 /** What a worker's global has that the runtime's workers use. */
 export interface WorkerScope {
@@ -16,6 +16,6 @@ function isWorkerScope(scope: object): scope is WorkerScope {
 /** The global of the worker this module runs in. */
 export function workerScope(): WorkerScope {
 	const scope: object = globalThis;
-	if (!isWorkerScope(scope)) throw new Error("a module of an island's threads runs in a worker");
+	if (!isWorkerScope(scope)) throw new Error("a module the runtime starts as a worker runs in one");
 	return scope;
 }

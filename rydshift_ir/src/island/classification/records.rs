@@ -53,6 +53,7 @@ impl Record {
         match self.codec {
             RecordCodec::Fields { crossing, .. } => crossing,
             RecordCodec::Bridged { ways, .. } => RecordCrossing::Bytes { ways },
+            RecordCodec::Kept { .. } => RecordCrossing::Bytes { ways: Ways::Lent },
         }
     }
 
@@ -83,7 +84,12 @@ impl Record {
                     ways: others,
                 },
             ) if host == others_host => *ways = ways.and(*others),
-            (RecordCodec::Fields { .. } | RecordCodec::Bridged { .. }, _) => {
+            (RecordCodec::Kept { lifetimes }, RecordCodec::Kept { lifetimes: others })
+                if lifetimes == others => {}
+            (
+                RecordCodec::Fields { .. } | RecordCodec::Bridged { .. } | RecordCodec::Kept { .. },
+                _,
+            ) => {
                 return Err(differs());
             }
         }
@@ -103,6 +109,10 @@ pub enum RecordCodec {
     /// As plain data crossing `ways`, through the codec of the linked crate `host`, which
     /// declares the type and alone can name its fields.
     Bridged { host: String, ways: Ways },
+    /// A value the island keeps, generic over `lifetimes` lifetimes, inside a value lent behind a
+    /// shared reference: read as a copy of the value where it is kept, by its handle, and let go
+    /// of without its destructor.
+    Kept { lifetimes: usize },
 }
 
 /// How a value of a record's type crosses.
@@ -172,15 +182,33 @@ impl Ways {
     }
 }
 
+/// The collections a type parameter of a record is in the keys of, which an impl that reads the
+/// record rebuilds by comparing or hashing its keys.
+#[derive(Serialize, Deserialize, Clone, Copy, PartialEq, Eq, Debug, Default)]
+pub struct Keyed {
+    /// In the key of an ordered map or set.
+    pub ordered: bool,
+    /// In the key of a hash map or set.
+    pub hashed: bool,
+}
+
 /// A parameter of a linked type a record's codec is generic over, by the name its declaration
 /// gives it, which its bounds name it by.
 #[derive(Serialize, Deserialize, Clone, PartialEq, Eq, Debug)]
 pub enum RecordParameter {
-    /// A type, which crosses by the codec's traits; `sized` where the declaration does not
-    /// relax that.
-    Type { name: String, sized: bool },
+    /// A type, which crosses by the codec's traits where a field holds it other than through a
+    /// marker (`read`); `sized` where the declaration does not relax that, and `keyed` by the
+    /// collections whose keys it is in that a field holds, at any depth.
+    Type {
+        name: String,
+        sized: bool,
+        keyed: Keyed,
+        read: bool,
+    },
     /// A constant, of the type named.
     Const { name: String, ty: String },
+    /// A lifetime, which a type that borrows declares beside its types.
+    Lifetime { name: String },
 }
 
 #[derive(Serialize, Deserialize, Clone, PartialEq, Eq, Debug)]

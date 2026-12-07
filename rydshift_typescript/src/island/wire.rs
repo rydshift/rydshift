@@ -13,7 +13,8 @@ use rydshift_ir::types::Type;
 use super::super::TsCodegen;
 use super::super::js::Param as JsParam;
 use super::super::runtime::RuntimeValue;
-use super::super::runtime::island::{CodecMethod, IslandMember, codec};
+use super::super::runtime::island::IslandMember;
+use super::super::runtime::island_codecs::{CodecMethod, codec};
 
 pub(crate) mod records;
 
@@ -109,10 +110,31 @@ impl<'a> TsCodegen<'_, 'a> {
         if let Some(scalar) = Scalar::of(ty) {
             return self.scalar_wire(scalar);
         }
+        // A value of a slot crosses as its entry, by the holder of the slot's values.
+        let held = self
+            .slot_codecs
+            .borrow()
+            .iter()
+            .find(|(slot, _, _)| slot == ty)
+            .map(|(_, holder, member)| (holder.clone(), *member));
+        if let Some((holder, member)) = held {
+            self.codec_scoped.set(true);
+            return self.js.member(self.js.ident(&holder), member);
+        }
         match ty {
             Type::Unit => self.island_member(IslandMember::Unit),
             Type::Str => self.island_member(IslandMember::Text),
-            // What is borrowed crosses as what it borrows.
+            // What is borrowed crosses as what it borrows, and an allocation shared with an
+            // island inside it is lent for the call.
+            Type::Reference {
+                mutable: false,
+                pointee,
+            } if matches!(crossing, Crossing::Island) && self.holds_shared(pointee) => {
+                self.js.call(
+                    self.island_member(IslandMember::Lending),
+                    [self.crossing_wire(pointee, crossing, span)],
+                )
+            }
             Type::Reference {
                 mutable: false,
                 pointee,

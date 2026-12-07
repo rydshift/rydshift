@@ -232,11 +232,13 @@ impl<'ir> SwiftCodegen<'ir> {
             TraitId::Std(StdTrait::Try) => Runtime::Tries(Tries::TryWitness),
             TraitId::Std(StdTrait::FromResidual) => Runtime::Tries(Tries::FromResidualWitness),
             TraitId::Std(StdTrait::Residual) => Runtime::Tries(Tries::ResidualWitness),
+            // Only an impl that writes its own `assert_receiver_is_total_eq` has a witness: a
+            // bound by a marker occupies no slot.
+            TraitId::Std(StdTrait::Eq) => Runtime::EqWitness,
             // A marker, an operator of the language, or a trait whose impls a closure or a
             // value's own type meets, of which no witness is handed.
             TraitId::Std(
-                StdTrait::Eq
-                | StdTrait::StructuralPartialEq
+                StdTrait::StructuralPartialEq
                 | StdTrait::TrivialClone
                 | StdTrait::Freeze
                 | StdTrait::Tuple

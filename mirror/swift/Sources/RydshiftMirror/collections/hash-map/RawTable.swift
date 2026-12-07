@@ -340,7 +340,8 @@ final class RawTable<T> {
             adopt(RawTable.empty(group, itemSize))
             return
         }
-        if try capacityToBuckets(wanted, group, itemSize) >= buckets { return }
+        // A size whose buckets cannot be counted leaves the table as it is, as one it fits does.
+        guard let shrunk = checkedBuckets(Swift.UInt(wanted), group, itemSize), shrunk < buckets else { return }
         if items == 0 {
             adopt(try RawTable.withCapacity(wanted, group, itemSize))
         } else {

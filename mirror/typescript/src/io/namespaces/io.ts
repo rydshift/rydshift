@@ -4,7 +4,7 @@ export { readBuf, readBufExact } from "../borrowed-buf.ts";
 export { eprint, print, StderrWrite, StdoutWrite } from "../streams.ts";
 export {
 	Debug, Display, dropError, Error, ErrorKindClone, ErrorKindDebug, ErrorKindDisplay, ErrorKindHash, ErrorKindOrd, ErrorKindPartialEq, ErrorKindPartialOrd, fromKind,
-	fromRawOsError, getRef, intoInner, kind, lastOsError, newError, other, rawOsError, source,
+	cause, fromRawOsError, getMut, getRef, intoInner, kind, lastOsError, newError, other, rawOsError, source,
 } from "../error.ts";
 export {
 	CursorSliceWrite, CursorVecWrite, defaultWriteAll, defaultWriteFmt, SinkWrite, SliceWrite, VecDequeWrite, VecWrite,

@@ -11,7 +11,7 @@ use rydshift_ir::std_item::item::StdItem;
 use rydshift_ir::std_item::proc_macro::StreamExtension;
 use rydshift_ir::std_item::vec::VecFunction;
 use rydshift_ir::std_item::{StdTrait, StdType};
-use rydshift_ir::symbol::SpanId;
+use rydshift_ir::symbol::{CallerLocation, SpanId};
 use rydshift_ir::types::{IntType, Type};
 
 use super::super::super::TsCodegen;
@@ -126,6 +126,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 ty: Some(self.iterable_dictionary(element)),
                 optional: false,
             },
+            self.location_param(),
             self.taken_glue(),
         ];
         let mut members = vec![(
@@ -355,6 +356,7 @@ impl<'a> TsCodegen<'_, 'a> {
         method: StdTraitMethodName,
         proof: &Proof,
         arguments: &[&Expression],
+        handed: Option<CallerLocation>,
         span: SpanId,
     ) -> JsExpression<'a> {
         let Some(record) = self.trait_record(proof, span) else {
@@ -362,6 +364,8 @@ impl<'a> TsCodegen<'_, 'a> {
         };
         let mut values = vec![record];
         values.extend(self.operands(arguments));
+        // Where it is called, which an impl's own that tracks its caller reports, last.
+        let location = self.handed_caller(handed, span);
         let helper = match method {
             StdTraitMethodName::ExtendOne => {
                 // What drops the item where Rust's default hands it to an `extend` that leaves it.
@@ -370,7 +374,11 @@ impl<'a> TsCodegen<'_, 'a> {
                     .types()
                     .next()
                     .and_then(|item| self.drop_function(item));
-                values.extend(glue);
+                match glue {
+                    Some(glue) => values.push(glue),
+                    None if location.is_some() => values.push(self.js.undefined()),
+                    None => {}
+                }
                 IterMethod::ExtendOne
             }
             StdTraitMethodName::ExtendReserve => IterMethod::ExtendReserve,
@@ -395,8 +403,11 @@ impl<'a> TsCodegen<'_, 'a> {
             | StdTraitMethodName::Extend
             | StdTraitMethodName::TypeId
             | StdTraitMethodName::Source
+            | StdTraitMethodName::Description
+            | StdTraitMethodName::Cause
             | StdTraitMethodName::Report
             | StdTraitMethodName::BuildHasher
+            | StdTraitMethodName::HashOne
             | StdTraitMethodName::Hasher(_)
             | StdTraitMethodName::RangeBounds(_)
             | StdTraitMethodName::Write(_)
@@ -407,6 +418,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 return self.rejected(span, "rydshift: an extension method of another trait");
             }
         };
+        values.extend(location);
         self.js.call(
             self.runtime_member(RuntimeValue::Iter, helper.as_str()),
             values,

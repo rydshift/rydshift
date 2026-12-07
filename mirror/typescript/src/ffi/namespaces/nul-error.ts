@@ -4,5 +4,4 @@ export {
 	DebugNulError as Debug,
 	DisplayNulError as Display,
 	EqNulError as PartialEq,
-	ErrorNulError as Error,
 } from "../records.ts";

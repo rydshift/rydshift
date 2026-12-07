@@ -372,11 +372,34 @@ fn bounds() {
     println!("{:?}", map.range(UpToKey(2)).collect::<Vec<_>>());
 }
 
+/// A range's fields written out of the order its struct declares them in, each evaluated where it
+/// is written and kept in its own field; and ranges updated from another, in place and made anew.
+fn written_order() {
+    let mut order = Vec::new();
+    let mut next = |name: &'static str, value: i32| {
+        order.push(name);
+        value
+    };
+    let range = std::ops::Range {
+        end: next("end", 9),
+        start: next("start", 2),
+    };
+    println!("{range:?} {order:?}");
+    let base = 1..5;
+    let updated = std::ops::Range { end: 7, ..base };
+    let made = std::ops::Range {
+        start: 0,
+        ..base.clone()
+    };
+    println!("{updated:?} {made:?} {base:?}");
+}
+
 pub fn main() {
     values_and_fields();
     records();
     elements();
     bounds();
+    written_order();
 }
 
 pub fn panic_case_range_from_overflow() {

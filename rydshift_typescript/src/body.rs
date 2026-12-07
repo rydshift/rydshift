@@ -74,6 +74,11 @@ impl<'a> TsCodegen<'_, 'a> {
     pub(crate) fn deliver(&self, dest: &Dest, value: JsExpression<'a>, ty: &Type) {
         let js = &self.js;
         match dest {
+            // What never ends is returned: TypeScript sees no path past it, which it does not see
+            // past a call of `never` in every `try` with a `finally`.
+            Dest::Discard if matches!(ty, Type::Never) && !is_inert(&value) => {
+                self.push(js.ret(Some(value)));
+            }
             Dest::Discard => {
                 if !is_inert(&value) {
                     self.push(js.expr_stmt(value));

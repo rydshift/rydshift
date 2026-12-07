@@ -1,4 +1,4 @@
-//! What a record holds beside its methods: an error's absent source, the impl's constants, the
+//! What a record holds beside its methods: the methods of `Error` an impl leaves to the trait, the impl's constants, the
 //! glue and records of its associated types, its supertraits' records and a `Copy` impl's clone.
 
 use oxc_allocator::{CloneIn, GetAllocator};
@@ -17,7 +17,6 @@ use crate::drops::carries_associated_glue;
 use crate::items::substitutions::{substitute_trait_ref, substitute_trait_type};
 use crate::js::Param as JsParam;
 use crate::names::{Positional, value_case};
-use crate::runtime::records::RecordParameter;
 use crate::runtime::trait_records::TraitMethod;
 use crate::types::held_as_runtime_hasher;
 use crate::{BoundDictionary, TsCodegen};
@@ -27,30 +26,14 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
     pub(super) fn record_extras(
         &self,
         implementation: &Impl,
-        trait_ref: &TraitRef,
+        (trait_ref, record_name): (&TraitRef, &str),
         span: SpanId,
         properties: &mut Vec<(String, JsExpression<'a>)>,
         getters: &mut Vec<(String, TSType<'a>, JsExpression<'a>)>,
     ) -> Option<()> {
-        // An error has no source where its impl of `Error` does not give one.
-        if trait_ref.trait_id == TraitId::Std(StdTrait::Error)
-            && !properties
-                .iter()
-                .any(|(name, _)| name == TraitMethod::Source.as_str())
-        {
-            let param = JsParam {
-                name: RecordParameter::Value.as_str().to_string(),
-                ty: Some(self.compile_type(&Type::Reference {
-                    mutable: false,
-                    pointee: Box::new(implementation.self_ty.clone()),
-                })),
-                optional: false,
-            };
-            properties.push((
-                TraitMethod::Source.as_str().to_string(),
-                self.js
-                    .typed_arrow_expr(&[], vec![param], Some(self.js.ty_null()), self.js.null()),
-            ));
+        // An error's methods it leaves to the trait are the trait's defaults.
+        if trait_ref.trait_id == TraitId::Std(StdTrait::Error) {
+            self.error_defaults(&implementation.self_ty, record_name, properties);
         }
 
         // A `Try` is made of its residual by its `FromResidual` of it, which `Try` requires.
@@ -73,9 +56,17 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
                 self.js.member(record, "fromResidual"),
             ));
         }
-        for constant in &implementation.associated_constants {
+        // A generic impl's constant may read its parameters, which only its record's factory has.
+        let generic = !implementation.generics.params.is_empty();
+        let declared = self.index.implementation_of(implementation.symbol);
+        for constant in declared.map_or(&[][..], |declared| &declared.associated_constants) {
             let symbol = self.krate.symbols.get(constant.symbol)?;
-            properties.push((value_case(&symbol.name), self.symbol(constant.symbol, span)));
+            let value = if generic {
+                self.constant_thunk(constant)
+            } else {
+                self.symbol(constant.symbol, span)
+            };
+            properties.push((value_case(&symbol.name), value));
         }
         for associated in &implementation.associated_types {
             if !associated.has_own_generics
@@ -92,6 +83,12 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
                     glue
                 };
                 properties.push((self.associated_drop_member_name(&associated.id)?, glue));
+            }
+            if associated.has_own_generics && carries_associated_glue(trait_ref.trait_id) {
+                properties.push((
+                    self.associated_drop_member_name(&associated.id)?,
+                    self.family_glue_maker(associated),
+                ));
             }
             // The records of the bounds a type generic over parameters of its own declares of them
             // are handed past the impl's, to each member of a bound of the type.
@@ -366,5 +363,51 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
             .enumerate()
             .map(|(index, ty)| (written(ty), Positional::RequiredCodec.name(index)))
             .collect()
+    }
+
+    /// What makes the glue of `associated`, the type an impl gives an associated type generic
+    /// over parameters of its own, of the glue of each type it is given: undefined where the type
+    /// it is at them needs none.
+    fn family_glue_maker(&self, associated: &AssociatedTypeValue) -> JsExpression<'a> {
+        let own: Vec<&GenericParam> = associated
+            .own_params
+            .iter()
+            .filter(|param| matches!(param.kind, GenericParamKind::Type))
+            .collect();
+        let names: Vec<String> = own
+            .iter()
+            .map(|_| self.names.borrow_mut().fresh("drop"))
+            .collect();
+        let before = self.parameter_glue.borrow().clone();
+        self.parameter_glue.borrow_mut().extend(
+            own.iter()
+                .zip(&names)
+                .map(|(param, name)| (Type::Parameter(param.id.clone()), name.clone())),
+        );
+        let glue = self.drop_function(&associated.ty);
+        *self.parameter_glue.borrow_mut() = before;
+        let params = own
+            .iter()
+            .zip(names)
+            .map(|(param, name)| JsParam {
+                name,
+                ty: Some(self.value_glue_type(&Type::Parameter(param.id.clone()))),
+                optional: true,
+            })
+            .collect();
+        let type_params: Vec<String> = own
+            .iter()
+            .map(|param| self.generic_parameter(&param.id))
+            .collect();
+        let made = self.js.ty_union(vec![
+            self.value_glue_type(&associated.ty),
+            self.js.ty_undefined(),
+        ]);
+        self.js.typed_arrow_expr(
+            &type_params,
+            params,
+            Some(made),
+            glue.unwrap_or_else(|| self.js.undefined()),
+        )
     }
 }

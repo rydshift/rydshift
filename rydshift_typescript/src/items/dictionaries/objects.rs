@@ -90,7 +90,8 @@ impl<'a> TsCodegen<'_, 'a> {
         let Some(trait_item) = self.index.user_trait(TraitId::User(trait_id)) else {
             return self.js.ty_never();
         };
-        let known = |ty: &Type| {
+        // What the object fixes, each type it fixes written as `standing_in` where given.
+        let fixed = |ty: &Type, standing_in: Option<&Type>| {
             ty.replaced(&|ty| match ty {
                 Type::Projection {
                     trait_ref,
@@ -98,9 +99,10 @@ impl<'a> TsCodegen<'_, 'a> {
                 } if mentions_self(&trait_ref.self_ty) => associated
                     .iter()
                     .find(|(named, _)| named == id)
-                    .map(|(_, value)| value.clone()),
+                    .map(|(_, value)| standing_in.unwrap_or(value).clone()),
                 Type::Parameter(parameter) => trait_argument(trait_item, arguments, parameter)
-                    .and_then(|argument| argument.as_type().cloned()),
+                    .and_then(|argument| argument.as_type().cloned())
+                    .map(|argument| standing_in.cloned().unwrap_or(argument)),
                 Type::Unit
                 | Type::Never
                 | Type::Bool
@@ -120,12 +122,14 @@ impl<'a> TsCodegen<'_, 'a> {
                 | Type::Projection { .. } => None,
             })
         };
+        let known = |ty: &Type| fixed(ty, None);
+        // Whether a type names the object's own `Self` is read before the types the object fixes
+        // go in, which may name the `Self` of a trait the object is written in.
         let erased = |ty: &Type| {
-            let ty = known(ty);
-            if mentions_self(&ty) {
+            if mentions_self(&fixed(ty, Some(&Type::Unit))) {
                 self.js.ty_unknown()
             } else {
-                self.compile_type(&ty)
+                self.compile_type(&known(ty))
             }
         };
         let methods = trait_item

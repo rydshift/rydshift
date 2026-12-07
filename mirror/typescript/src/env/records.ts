@@ -6,6 +6,7 @@ import type { Clone, Debug, Display, PartialEq } from "../lang/traits.ts";
 import { DebugOsStr } from "../path/display.ts";
 import { toOsString } from "../path/os-str.ts";
 import type { JoinPathsError, VarError } from "./env.ts";
+import { errorRecord } from "../lang/dyn.ts";
 
 export const DebugVarError: Debug<VarError> = {
 	fmt: (error, formatter) =>
@@ -35,7 +36,7 @@ export const EqVarError: PartialEq<VarError> = {
 			: right.tag === "NotUnicode" && left[0].length === right[0].length && left[0].every((byte, index) => byte === right[0][index]),
 };
 
-export const ErrorVarError = { source: (_error: VarError): null => null };
+export const ErrorVarError = errorRecord((_error: VarError): null => null);
 
 export const DebugJoinPathsError: Debug<JoinPathsError> = {
 	fmt: (_error, formatter) =>
@@ -50,4 +51,4 @@ export const DisplayJoinPathsError: Display<JoinPathsError> = {
 	fmt: (_error, formatter) => writeStrFormatter(formatter, "path segment contains separator `:`"),
 };
 
-export const ErrorJoinPathsError = { source: (_error: JoinPathsError): null => null };
+export const ErrorJoinPathsError = errorRecord((_error: JoinPathsError): null => null);

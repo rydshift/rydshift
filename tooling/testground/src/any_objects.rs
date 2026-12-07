@@ -1,10 +1,14 @@
-//! Covers: fixtures::std_objects.
+//! Covers: fixtures::std_objects, fixtures::error_downcasts.
 //! Objects of the standard library's traits: `dyn Iterator` chosen at run time, stepped, summed
 //! and shared; one that owns what it gives, dropped part way; `dyn DoubleEndedIterator`
 //! reversed; objects of auto traits alone; `dyn Any` told apart by type, downcast by reference,
-//! mutably and by value, and through a trait of the crate's that hands itself as `Any`.
+//! mutably and by value, and through a trait of the crate's that hands itself as `Any`; and
+//! `dyn Error` downcast the same ways, made in generic code, of text, by an upcast and inside an
+//! `io::Error`, changed in place through it.
 
 use std::any::{Any, TypeId};
+use std::error::Error;
+use std::{fmt, io};
 
 use crate::kit::Loud;
 
@@ -189,7 +193,93 @@ fn anys() {
     );
 }
 
+#[derive(Debug)]
+struct Refused(i32);
+
+impl fmt::Display for Refused {
+    fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
+        write!(formatter, "refused {}", self.0)
+    }
+}
+
+impl Error for Refused {}
+
+#[derive(Debug)]
+struct Pair<T>(T, T);
+
+impl<T: fmt::Debug> fmt::Display for Pair<T> {
+    fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
+        write!(formatter, "pair {:?} {:?}", self.0, self.1)
+    }
+}
+
+impl<T: fmt::Debug> Error for Pair<T> {}
+
+trait Coded: Error {
+    fn code(&self) -> i32;
+}
+
+impl Coded for Refused {
+    fn code(&self) -> i32 {
+        self.0
+    }
+}
+
+fn erased<E: Error + Send + Sync + 'static>(error: E) -> Box<dyn Error + Send + Sync> {
+    Box::new(error)
+}
+
+fn tested(label: &str, error: &(dyn Error + 'static)) {
+    println!(
+        "{label}: {:?} {} {} {}",
+        error.downcast_ref::<Refused>().map(|refused| refused.0),
+        error.is::<Pair<u16>>(),
+        error.is::<Pair<u32>>(),
+        error.is::<fmt::Error>()
+    );
+}
+
+fn errors() {
+    tested("boxed", &*erased(Refused(-1)));
+    tested("generic", &*erased(Pair(1u16, 2)));
+    let text: Box<dyn Error> = String::from("text").into();
+    tested("text", &*text);
+    let coded: Box<dyn Coded> = Box::new(Refused(3));
+    println!("code {}", coded.code());
+    let upcast: &dyn Error = &*coded;
+    tested("upcast", upcast);
+    let mut changed = erased(Refused(4));
+    if let Some(refused) = changed.downcast_mut::<Refused>() {
+        refused.0 = 40;
+    }
+    println!(
+        "{changed} {}",
+        changed.downcast_mut::<Pair<u16>>().is_none()
+    );
+    match erased(Pair(5u32, 6)).downcast::<Pair<u16>>() {
+        Ok(pair) => println!("wrong {pair}"),
+        Err(back) => println!(
+            "back {:?}",
+            back.downcast::<Pair<u32>>().map(|pair| pair.1).ok()
+        ),
+    }
+    let mut io = io::Error::new(io::ErrorKind::InvalidData, Refused(7));
+    if let Some(refused) = io
+        .get_mut()
+        .and_then(|inner| inner.downcast_mut::<Refused>())
+    {
+        refused.0 = 70;
+    }
+    println!(
+        "io {:?}",
+        io.into_inner()
+            .and_then(|inner| inner.downcast::<Refused>().ok())
+            .map(|refused| refused.0)
+    );
+}
+
 pub fn main() {
     iterators();
     anys();
+    errors();
 }

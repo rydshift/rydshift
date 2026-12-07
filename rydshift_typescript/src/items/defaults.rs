@@ -9,6 +9,7 @@ use rydshift_ir::std_item::c_str::CStrType;
 use rydshift_ir::std_item::fs::FsType;
 use rydshift_ir::std_item::path::PathType;
 use rydshift_ir::std_item::proc_macro::ProcMacroType;
+use rydshift_ir::std_item::process::ProcessType;
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::{Cloning, Type};
 
@@ -63,7 +64,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 self.js.call(
                     self.runtime_member(RuntimeValue::Island, IslandMember::CopyHandle.as_str()),
                     [
-                        self.island_instance(),
+                        self.island_of(*symbol),
                         self.js.string(copy),
                         self.js.string(release),
                         value,
@@ -281,6 +282,8 @@ impl<'a> TsCodegen<'_, 'a> {
                 | StdType::FmtError
                 | StdType::IoSlice
                 | StdType::Fs(FsType::FileType | FsType::FileTimes)
+                // A wait status is its raw number.
+                | StdType::Process(ProcessType::ExitStatus)
                 | StdType::CStr(CStrType::FromBytesUntilNulError)
                 // An enum held as its variant's name is text, which nothing changes.
                 | StdType::FpCategory

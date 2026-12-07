@@ -288,6 +288,7 @@ pub(crate) fn yielded(ty: &Type) -> Option<Type> {
         | StdType::CStr(_)
         | StdType::Env(_)
         | StdType::Fs(_)
+        | StdType::Process(_)
         | StdType::IntoInnerError
         | StdType::WriterPanicked
         | StdType::IoSlice

@@ -1,6 +1,6 @@
-//! The witnesses of what wraps one value: a `ManuallyDrop` and an `UnsafeCell`, which are what
-//! they hold but for `Debug`, and the cells written once and the lazy cells, the runtime's, of
-//! what they hold.
+//! The witnesses of what wraps one value: a box, whose impls are its value's but the `Clone` of
+//! boxed text and paths, a `ManuallyDrop` and an `UnsafeCell`, which are what they hold but for
+//! `Debug`, and the cells written once and the lazy cells, the runtime's, of what they hold.
 
 use rydshift_ir::call::Proof;
 use rydshift_ir::std_item::StdType;
@@ -8,6 +8,7 @@ use rydshift_ir::std_item::fmt::FmtTrait;
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
+use super::super::paths::text_clone_witness;
 use super::super::{Witnessed, runtime_type};
 use crate::SwiftCodegen;
 use crate::runtime::Runtime;
@@ -42,6 +43,33 @@ impl SwiftCodegen<'_> {
             None
         };
         match ty {
+            // Boxed text and boxed paths have a `Clone` of their own, which copies what the box
+            // holds.
+            Type::Std(StdType::Box, held)
+                if witnessed == Witnessed::Clone && held.first() == Some(&Type::Str) =>
+            {
+                let text = self.primitive_witness(Runtime::Str, &Type::Str, witnessed, span)?;
+                Some(self.swift_type(ty, Some(span))?.member(name, vec![text]))
+            }
+            Type::Std(StdType::Box, held)
+                if witnessed == Witnessed::Clone
+                    && let Some(text) = held.first().and_then(text_clone_witness) =>
+            {
+                Some(self.swift_type(ty, Some(span))?.member(name, vec![text]))
+            }
+            // A box's impls are its value's, by the impl its value's proof selects.
+            Type::Std(StdType::Box, _) => match witnessed {
+                Witnessed::Format(FmtTrait::Debug | FmtTrait::Display)
+                | Witnessed::Clone
+                | Witnessed::PartialEq
+                | Witnessed::PartialOrd
+                | Witnessed::Ord
+                | Witnessed::Hash => Some(
+                    self.swift_type(ty, Some(span))?
+                        .member(name, vec![nested(0)?]),
+                ),
+                Witnessed::Format(_) | Witnessed::Copy | Witnessed::Hasher => absent(),
+            },
             // A `ManuallyDrop` is the value it holds. Only `Debug` writes the wrapper.
             Type::Std(StdType::ManuallyDrop, held) => Some(match witnessed {
                 Witnessed::Format(FmtTrait::Debug) if let Some(inner) = held.first() => {

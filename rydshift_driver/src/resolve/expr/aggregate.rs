@@ -3,12 +3,14 @@
 use rustc_middle::thir::{AdtExprBase, ExprId, ExprKind};
 use rustc_middle::ty::{ConstKind, Ty, TyKind};
 use rustc_span::Span;
+use rydshift_ir::body::Block;
 use rydshift_ir::call::{Call, CallItem};
 use rydshift_ir::constructor::StdConstructor;
 use rydshift_ir::expression::{Expression, ExpressionKind, Literal, RepeatedValue, StdField};
 use rydshift_ir::std_item::StdType;
 use rydshift_ir::std_item::collection::CollectionFunction;
 use rydshift_ir::std_item::item::StdItem;
+use rydshift_ir::std_item::process::ProcessType;
 use rydshift_ir::std_item::range::RangeFunction;
 use rydshift_ir::types::{ArrayLength, ComputedLength};
 
@@ -17,6 +19,7 @@ use super::super::calls::unmade::unreached;
 use super::super::constructors::Constructed;
 use super::super::paths::{is_transparent_wrapper, std_path};
 use super::helpers::{UpdateBase, adt_base};
+use super::std_aggregate::Ordered;
 
 /// The standard structs a back end holds as something else, each with the call that makes one:
 /// a range open at an end, or a wrapper held as what it wraps.
@@ -106,6 +109,8 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                 Some(StdField::AssertUnwindSafeValue)
             } else if field == 0 && std_type == Some(StdType::SendError) {
                 Some(StdField::SendErrorValue)
+            } else if std_type == Some(StdType::Process(ProcessType::Output)) {
+                StdField::of_output(field)
             } else {
                 None
             };
@@ -276,66 +281,70 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             }
             ExprKind::Adt(adt) => {
                 let std_type = StdType::parse(&std_path(self.resolver.tcx, adt.adt_def.did()));
-                if std_type == Some(StdType::Range) {
-                    let mut fields = adt.fields.iter();
-                    let (Some(start), Some(end)) = (fields.next(), fields.next()) else {
-                        return self.unresolved(id, "a malformed range");
-                    };
-                    ExpressionKind::Range {
-                        start: Box::new(self.expr(start.expr)),
-                        end: Box::new(self.expr(end.expr)),
-                    }
-                } else {
-                    if let Some(first) = adt
+                if let Some(first) = adt
+                    .fields
+                    .iter()
+                    .position(|field| self.is_unmade(thir[field.expr].ty))
+                {
+                    // A field of which no value exists: never built.
+                    let values = adt
                         .fields
                         .iter()
-                        .position(|field| self.is_unmade(thir[field.expr].ty))
+                        .map(|field| self.expr(field.expr))
+                        .collect();
+                    let ty = self.ty(expr.ty, span);
+                    if let Some(unreached) = unreached(values, first, ty, self.resolver.span(span))
                     {
-                        // A field of which no value exists: never built.
-                        let values = adt
-                            .fields
-                            .iter()
-                            .map(|field| self.expr(field.expr))
-                            .collect();
-                        let ty = self.ty(expr.ty, span);
-                        if let Some(unreached) =
-                            unreached(values, first, ty, self.resolver.span(span))
-                        {
-                            return unreached;
+                        return unreached;
+                    }
+                }
+                let variant = adt.adt_def.variant(adt.variant_index).name.as_str();
+                let made = std_type.and_then(made_by_call);
+                let constructor = std_type.and_then(|ty| StdConstructor::parse(ty, variant));
+                if std_type != Some(StdType::Range) && made.is_none() && constructor.is_none() {
+                    let named = self
+                        .resolver
+                        .tcx
+                        .def_path_str(adt.adt_def.variant(adt.variant_index).def_id);
+                    return self.unresolved(id, &format!("the constructor `{named}`"));
+                }
+                let Ordered { statements, fields } = match self.declared_order(adt, expr.ty, span) {
+                    Ok(ordered) => ordered,
+                    Err(FieldFailure::Unsupported(what)) => return self.unresolved(id, what),
+                    Err(FieldFailure::Reported) => return self.unresolved_expression(id),
+                };
+                let built = match (std_type, made, constructor) {
+                    (Some(StdType::Range), _, _) => {
+                        let mut fields = fields.into_iter();
+                        let (Some(start), Some(end)) = (fields.next(), fields.next()) else {
+                            return self.unresolved(id, "a malformed range");
+                        };
+                        ExpressionKind::Range {
+                            start: Box::new(start),
+                            end: Box::new(end),
                         }
                     }
-                    if let Some(item) = std_type.and_then(made_by_call) {
-                        return Expression {
-                            kind: ExpressionKind::Call {
-                                call: Call::std(item),
-                                arguments: adt
-                                    .fields
-                                    .iter()
-                                    .map(|field| self.expr(field.expr))
-                                    .collect(),
-                            },
+                    (_, Some(item), _) => ExpressionKind::Call {
+                        call: Call::std(item),
+                        arguments: fields,
+                    },
+                    (_, None, Some(constructor)) => ExpressionKind::StdAdt {
+                        constructor,
+                        fields,
+                    },
+                    (_, None, None) => return self.unresolved(id, "a standard struct literal"),
+                };
+                if statements.is_empty() {
+                    built
+                } else {
+                    ExpressionKind::Block(Block {
+                        statements,
+                        tail: Some(Box::new(Expression {
+                            kind: built,
                             ty: self.ty(expr.ty, span),
                             span: self.resolver.span(span),
-                        };
-                    }
-                    let variant = adt.adt_def.variant(adt.variant_index).name.as_str();
-                    let Some(constructor) =
-                        std_type.and_then(|ty| StdConstructor::parse(ty, variant))
-                    else {
-                        let named = self
-                            .resolver
-                            .tcx
-                            .def_path_str(adt.adt_def.variant(adt.variant_index).def_id);
-                        return self.unresolved(id, &format!("the constructor `{named}`"));
-                    };
-                    ExpressionKind::StdAdt {
-                        constructor,
-                        fields: adt
-                            .fields
-                            .iter()
-                            .map(|field| self.expr(field.expr))
-                            .collect(),
-                    }
+                        })),
+                    })
                 }
             }
             ExprKind::Field {

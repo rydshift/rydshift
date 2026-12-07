@@ -27,6 +27,16 @@ impl Resolver<'_> {
         }
     }
 
+    /// Reports what keeps the crate's island from being built, at once even in a dependency:
+    /// the island is built whole, whichever of its items the program reaches.
+    pub fn error_island(&self, span: Span, message: impl Into<String>) {
+        if self.quiet.get() {
+            return;
+        }
+        self.failure
+            .set(Some(self.tcx.dcx().span_err(span, message.into())));
+    }
+
     /// Reports something the IR cannot express, with what the author can do about it.
     pub fn error_with_help(&self, span: Span, message: String, help: String) {
         if self.quiet.get() {

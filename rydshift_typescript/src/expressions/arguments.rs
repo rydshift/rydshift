@@ -57,7 +57,7 @@ impl<'a> TsCodegen<'_, 'a> {
             }
             // A value of a type of the program's that implements a function trait is the
             // function generic code takes, there or inside what holds it.
-            ty if callable => self.program_callable(value, ty, call, span),
+            ty if callable => self.program_callable(value, ty, call.callable_proofs(), span),
             ty if self.holds_program_callable(
                 &declared,
                 ty,

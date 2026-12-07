@@ -1,7 +1,8 @@
 //! Covers: fixtures::builtin_copy_witnesses, fixtures::clone_drops, fixtures::clone_panics,
 //! fixtures::cloned_conversions.
 //! Clones, each element by its own `Clone` in order: of a vector, a repetition, a tuple through
-//! a generic witness, a map, a heap, a join, and what the standard `From`s clone from a borrow;
+//! a generic witness, a map, a heap, a join, what the standard `From`s clone from a borrow, and
+//! boxed text alone and as a field a derived `Clone` clones;
 //! a clone that panics part way drops the clones already made, as Rust's guards do. The
 //! compiler's own `Copy` of a closure, a function pointer and `!`.
 
@@ -12,6 +13,13 @@ use std::rc::Rc;
 use std::sync::Arc;
 
 use crate::kit::{Cloned, panic_on};
+
+/// Text borrowed or boxed, cloned field by field.
+#[derive(Clone, PartialEq, Debug)]
+enum Held<'a> {
+    Borrowed(&'a str),
+    Owned(Box<str>),
+}
 
 fn duplicate<Value: Clone>(value: &Value) -> Value {
     value.clone()
@@ -108,6 +116,15 @@ fn conversions() {
     let boxed: Box<str> = Box::from(owned.as_mut_str());
     let from_string: Box<str> = Box::from(String::from("boxed"));
     println!("{text} {cloned} {from_mut} {boxed} {from_string}");
+    let mut cloned_box = from_string.clone();
+    cloned_box.make_ascii_uppercase();
+    let held = Held::Owned(from_string);
+    let copied = held.clone();
+    println!(
+        "{cloned_box} {copied:?} {} {:?}",
+        copied == held,
+        Held::Borrowed("lent").clone()
+    );
     let shared: Rc<str> = Rc::from("shared");
     let atomic: Arc<str> = Arc::from("arc");
     let owned_shared: Rc<str> = Rc::from(String::from("owned"));

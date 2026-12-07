@@ -68,9 +68,15 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             ty: Type::Std(StdType::Option, vec![reached.clone()]),
             span,
         };
+        // `unwrap_unchecked` tracks its caller, which is the unchecked access's.
+        let caller = self.caller(site.fn_span);
         Ok(Expression {
             kind: ExpressionKind::Call {
-                call: Call::std(StdItem::Library(LibraryFunction::OptionUnwrapUnchecked)),
+                call: Call {
+                    caller: Some(caller),
+                    site: Some(caller),
+                    ..Call::std(StdItem::Library(LibraryFunction::OptionUnwrapUnchecked))
+                },
                 arguments: vec![checked],
             },
             ty: reached,

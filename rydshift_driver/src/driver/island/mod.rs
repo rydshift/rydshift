@@ -6,6 +6,7 @@ pub(in crate::driver) mod build;
 pub(in crate::driver) mod file;
 mod panics;
 pub(in crate::driver) mod program;
+mod random;
 pub(super) mod session;
 mod target;
 pub(in crate::driver) mod toolchain;

@@ -6,9 +6,8 @@ use std::path::PathBuf;
 
 use rustc_hir::def_id::{DefId, LocalDefId};
 use rustc_middle::ty::{FloatTy, GenericParamDefKind, IntTy, Ty, TyCtxt, TyKind, UintTy};
-use rydshift_ir::backend::IslandMemory;
+use rydshift_ir::backend::{IslandCrossing, IslandMemory};
 use rydshift_ir::call::TypeIdentity;
-use rydshift_ir::island::classification::crossing::{Access, Borrowed, Lend};
 use rydshift_ir::island::classification::handles::HandleType;
 use rydshift_ir::island::classification::records::{Record, RecordKey, Ways, Writer};
 use rydshift_ir::island::classification::refusals::{Uncrossed, Why};
@@ -20,14 +19,23 @@ use rydshift_ir::types::{FloatType, IntType};
 
 use crate::resolve::Resolver;
 use crate::resolve::paths::std_path;
+use lending::Behind;
+use lived::run_lived;
 use normalized::normalized;
+use shared::Sharing;
 
 mod candidate;
 mod constructor;
 mod given;
+mod hashed;
+mod lending;
+mod lived;
 mod normalized;
+mod owned;
 mod payloads;
+pub(in crate::resolve) mod proxies;
 pub(super) mod records;
+mod shared;
 
 /// How many fields the longest tuple the codec knows has.
 const LONGEST_TUPLE: usize = 8;
@@ -55,11 +63,11 @@ fn scalar(ty: Ty<'_>) -> Option<Scalar> {
 
 /// How the export takes a parameter of type `ty` as itself, when it can: a slice of values of
 /// the machine, or text, only where the island shares the program's memory.
-fn direct_param(ty: Ty<'_>, memory: Option<IslandMemory>) -> Option<DirectParam> {
+fn direct_param(ty: Ty<'_>, crossing: Option<IslandCrossing>) -> Option<DirectParam> {
     if let Some(scalar) = scalar(ty) {
         return Some(DirectParam::Scalar(scalar));
     }
-    match memory {
+    match crossing.map(|crossing| crossing.memory) {
         Some(IslandMemory::Shared) => {}
         Some(IslandMemory::Apart) | None => return None,
     }
@@ -94,6 +102,31 @@ pub(super) fn is_generic(tcx: TyCtxt<'_>, def: LocalDefId) -> bool {
         generics = current.parent.map(|parent| tcx.generics_of(parent));
     }
     false
+}
+
+/// Whether the values of `def`, a struct, enum or union, could stay in the island held by
+/// handles: one generic over no type or constant, or over types only, each with a default, of
+/// which no field holds a value and no destructor of its own reads anything, as clap's
+/// `Error<F>` names its formatter by a marker alone. Its values are laid out and dropped alike
+/// whatever those types are, so each export names it at its defaults.
+pub(super) fn holds_values(tcx: TyCtxt<'_>, def: LocalDefId) -> bool {
+    if !is_generic(tcx, def) {
+        return true;
+    }
+    let generics = tcx.generics_of(def);
+    generics.parent.is_none()
+        && generics.own_params.iter().all(|param| {
+            matches!(
+                param.kind,
+                GenericParamDefKind::Lifetime
+                    | GenericParamDefKind::Type {
+                        has_default: true,
+                        ..
+                    }
+            )
+        })
+        && records::named::read_parameters(tcx, def.to_def_id()).is_empty()
+        && tcx.adt_destructor(def).is_none()
 }
 
 /// The path of the allocator a box or a vector has when none is named.
@@ -135,14 +168,24 @@ fn os_text<'tcx>(tcx: TyCtxt<'tcx>, ty: Ty<'tcx>) -> bool {
 }
 
 /// Whether `ty` is a reference, has one in it, or is generic over a lifetime, whose fields may
-/// borrow for it.
-fn borrows(ty: Ty<'_>) -> bool {
-    ty.walk().any(|part| {
-        part.as_region().is_some()
-            || part
-                .as_type()
-                .is_some_and(|part| matches!(part.kind(), TyKind::Ref(..)))
-    })
+/// borrow for it. What a marker names, no value holds.
+pub(super) fn borrows(ty: Ty<'_>) -> bool {
+    let mut parts = ty.walk();
+    while let Some(part) = parts.next() {
+        match part.as_type() {
+            Some(part) if is_marker(part) => parts.skip_current_subtree(),
+            Some(part) if matches!(part.kind(), TyKind::Ref(..)) => return true,
+            Some(_) => {}
+            None if part.as_region().is_some() => return true,
+            None => {}
+        }
+    }
+    false
+}
+
+/// Whether `ty` is `PhantomData`, which holds no value of what it names.
+pub(super) fn is_marker(ty: Ty<'_>) -> bool {
+    matches!(ty.kind(), TyKind::Adt(adt, _) if adt.is_phantom_data())
 }
 
 /// What is learned of one signature while its types are walked.
@@ -198,11 +241,12 @@ pub(super) struct Crosser<'r, 'tcx> {
     shared: &'r BTreeSet<PathBuf>,
     /// The types whose values stay in an island, and are held by handles.
     handles: &'r BTreeMap<SymbolId, Result<HandleType, Why>>,
-    /// Whether the build's islands share the program's memory, where it has them.
-    memory: Option<IslandMemory>,
+    /// What of the build's islands decides what crosses to them, where it has them.
+    crossing: Option<IslandCrossing>,
     pub(super) records: BTreeMap<RecordKey, Record>,
-    /// The structs and enums whose fields are being walked, outermost first.
-    walking: Vec<DefId>,
+    /// The structs and enums whose fields are being walked, outermost first, each with the ways
+    /// it is walked for.
+    walking: Vec<(DefId, Ways)>,
     /// The crate whose codec writes the values being walked.
     writer: Writer,
     /// For each record whose fields are being walked, outermost first, the records its fields
@@ -214,6 +258,13 @@ pub(super) struct Crosser<'r, 'tcx> {
     /// The crate's types that may be the payload of an `io::Error`, found the first time one
     /// crosses.
     payload_types: Option<Vec<Ty<'tcx>>>,
+    /// Where the value being walked is.
+    behind: Behind,
+    /// What holds a shared allocation the value being walked holds.
+    sharing: Sharing,
+    /// The generic function whose proxies are being classified, which finds the families of
+    /// island values its proxies' methods hand the program.
+    finding: Option<SymbolId>,
 }
 
 impl<'r, 'tcx> Crosser<'r, 'tcx> {
@@ -226,19 +277,22 @@ impl<'r, 'tcx> Crosser<'r, 'tcx> {
         resolver: &'r Resolver<'tcx>,
         shared: &'r BTreeSet<PathBuf>,
         handles: &'r BTreeMap<SymbolId, Result<HandleType, Why>>,
-        memory: Option<IslandMemory>,
+        crossing: Option<IslandCrossing>,
     ) -> Self {
         Crosser {
             resolver,
             shared,
             handles,
-            memory,
+            crossing,
             records: BTreeMap::new(),
             walking: Vec::new(),
             writer: Writer::Own,
             using: Vec::new(),
             payloads: BTreeMap::new(),
             payload_types: None,
+            behind: Behind::Owned,
+            sharing: Sharing::Held,
+            finding: None,
         }
     }
 
@@ -248,21 +302,18 @@ impl<'r, 'tcx> Crosser<'r, 'tcx> {
 
     /// The type of the standard library `ty` is, when it is one.
     fn std_type(&self, ty: Ty<'tcx>) -> Option<StdType> {
-        match ty.kind() {
-            TyKind::Adt(adt, _) if !adt.did().is_local() => {
-                StdType::parse(&std_path(self.tcx(), adt.did()))
-            }
-            _ => None,
-        }
+        std_type_of(self.tcx(), ty)
     }
 
     /// Checks that a value of type `ty` crosses as bytes `ways`, by itself and not borrowed:
     /// lent to the island, given back, or both.
     fn value(&mut self, ty: Ty<'tcx>, walked: &mut Walked, ways: Ways) -> Result<(), Refused> {
         let tcx = self.tcx();
-        if let Some(handle) = self.handle(ty, &mut Walked::default()) {
-            handle?;
-            return Err(Refused::of(ty, Some(Why::Held)));
+        if self.handle(ty, &mut Walked::default()) {
+            return match (self.behind, ty.kind()) {
+                (Behind::Shared, TyKind::Adt(adt, _)) => self.kept_copy(ty, *adt, walked),
+                (Behind::Owned | Behind::Shared, _) => Err(Refused::of(ty, Some(Why::Held))),
+            };
         }
         match ty.kind() {
             TyKind::Int(IntTy::Isize) | TyKind::Uint(UintTy::Usize) => {
@@ -284,12 +335,9 @@ impl<'r, 'tcx> Crosser<'r, 'tcx> {
                 }
                 self.value(*element, walked, ways)
             }
-            // Text that lives for the rest of the run is kept once for each text read.
-            TyKind::Ref(region, borrowed, mutability)
-                if !mutability.is_mut() && region.is_static() && borrowed.is_str() =>
-            {
-                Ok(())
-            }
+            // Text that lives for the rest of the run is kept once for each text read, and so
+            // is a list of such texts.
+            TyKind::Ref(..) if run_lived(ty) => Ok(()),
             TyKind::Adt(adt, arguments) if adt.did().is_local() => {
                 self.record(ty, *adt, arguments, walked, ways)
             }
@@ -310,11 +358,20 @@ impl<'r, 'tcx> Crosser<'r, 'tcx> {
                         self.payloads_crossing(walked);
                         (0, false)
                     }
-                    Some(StdType::FromUtf8Error) => (0, false),
-                    Some(StdType::Option | StdType::Range) => (1, false),
-                    Some(StdType::Result) => (2, false),
+                    Some(StdType::FromUtf8Error | StdType::Ordering | StdType::ExitCode) => {
+                        (0, false)
+                    }
+                    // A marker holds no value of the type it names, so it crosses as nothing.
+                    Some(StdType::PhantomData) => return Ok(()),
+                    // A number that is never zero crosses as its integer, read back as one.
+                    Some(StdType::Option | StdType::Range | StdType::NonZero) => (1, false),
+                    Some(StdType::Result | StdType::ControlFlow) => (2, false),
                     Some(StdType::Vec | StdType::Box | StdType::BTreeSet) => (1, true),
                     Some(StdType::BTreeMap) => (2, true),
+                    Some(StdType::Rc) => return self.shared(ty, arguments, walked),
+                    Some(StdType::HashMap) => return self.hashed(ty, arguments, 2, walked, ways),
+                    Some(StdType::HashSet) => return self.hashed(ty, arguments, 1, walked, ways),
+                    Some(StdType::RandomState) => return self.random_state(ty),
                     // A linked crate's own type crosses field by field.
                     None => return self.record(ty, *adt, arguments, walked, ways),
                     Some(_) => return Err(Refused::of(ty, None)),
@@ -345,99 +402,25 @@ impl<'r, 'tcx> Crosser<'r, 'tcx> {
             _ => Err(Refused::of(ty, None)),
         }
     }
+}
 
-    /// Checks that a value of type `ty` is one an export can lend: a shared reference, or
-    /// references and numbers under options, tuples, structs and enums.
-    fn lent(&mut self, ty: Ty<'tcx>, walked: &mut Walked) -> Result<(), Refused> {
-        let tcx = self.tcx();
-        match ty.kind() {
-            TyKind::Ref(_, _, mutability) if mutability.is_mut() => Err(Refused::of(ty, None)),
-            TyKind::Ref(_, borrowed, _) => match borrowed.kind() {
-                TyKind::Str => Ok(()),
-                TyKind::Slice(element) => self.value(*element, walked, Ways::Lent),
-                _ if os_text(tcx, *borrowed) => Ok(()),
-                _ => self.value(*borrowed, walked, Ways::Lent),
-            },
-            TyKind::Bool | TyKind::Char | TyKind::Int(_) | TyKind::Uint(_) | TyKind::Float(_) => {
-                self.value(ty, walked, Ways::Lent)
-            }
-            TyKind::Tuple(fields) if fields.len() > LONGEST_TUPLE => {
-                Err(Refused::of(ty, Some(Why::LongTuple)))
-            }
-            TyKind::Tuple(fields) => fields.iter().try_for_each(|field| self.lent(field, walked)),
-            TyKind::Adt(adt, arguments)
-                if StdType::parse(&std_path(tcx, adt.did())) == Some(StdType::Option) =>
-            {
-                arguments
-                    .types()
-                    .try_for_each(|argument| self.lent(argument, walked))
-            }
-            // A struct or an enum that borrows is lent field by field.
-            TyKind::Adt(adt, arguments) if borrows(ty) => {
-                self.borrowing_record(ty, *adt, arguments, walked, Ways::Lent)
-            }
-            _ if borrows(ty) => Err(Refused::of(ty, None)),
-            _ => Err(Refused::of(ty, Some(Why::OwnedInBorrow))),
-        }
+/// The type of the standard library `ty` is, when it is one.
+pub(in crate::resolve) fn std_type_of(tcx: TyCtxt<'_>, ty: Ty<'_>) -> Option<StdType> {
+    match ty.kind() {
+        TyKind::Adt(adt, _) if !adt.did().is_local() => StdType::parse(&std_path(tcx, adt.did())),
+        _ => None,
     }
+}
 
-    /// How an export hands the function a parameter of type `ty`.
-    fn lend(&mut self, ty: Ty<'tcx>, walked: &mut Walked) -> Result<Lend, Refused> {
-        let (held, access) = match ty.kind() {
-            TyKind::Ref(_, borrowed, mutability) if mutability.is_mut() => {
-                (*borrowed, Access::Mutable)
-            }
-            TyKind::Ref(_, borrowed, _) => (*borrowed, Access::Shared),
-            _ => (ty, Access::Moved),
-        };
-        // A value the island keeps is lent from where it is kept, for as long as the program
-        // holds it: for the rest of its run, where it borrows for that long.
-        if let Some(handle) = self.handle(held, walked) {
-            // A value of a `Copy` type the island keeps is copied out, not given up.
-            let access = if access == Access::Moved && self.copied(held) {
-                Access::Copied
-            } else {
-                access
-            };
-            return handle.map(|()| Lend::Handle(access));
-        }
-        // A slice of values the island keeps is lent where its elements are.
-        if let TyKind::Slice(element) = held.kind()
-            && let Some(handle) = self.handle(*element, walked)
+/// Whether `ty` is `fmt::Result`, which a method that writes to a formatter answers.
+pub(in crate::resolve) fn is_fmt_result(tcx: TyCtxt<'_>, ty: Ty<'_>) -> bool {
+    match ty.kind() {
+        TyKind::Adt(adt, arguments)
+            if tcx.is_diagnostic_item(rustc_span::sym::Result, adt.did()) =>
         {
-            let borrowed = match access {
-                Access::Mutable => Borrowed::Mutable,
-                Access::Shared | Access::Moved | Access::Copied => Borrowed::Shared,
-            };
-            return handle.map(|()| Lend::Elements(borrowed));
+            arguments.type_at(0).is_unit()
+                && std_type_of(tcx, arguments.type_at(1)) == Some(StdType::FmtError)
         }
-        // The export holds anything else it lends for the call, and no longer.
-        if ty
-            .walk()
-            .filter_map(|part| part.as_region())
-            .any(|region| region.is_static())
-        {
-            return Err(Refused::of(ty, Some(Why::Static)));
-        }
-        if access == Access::Mutable && self.std_type(held) == Some(StdType::Formatter) {
-            return Ok(Lend::Formatter);
-        }
-        if let TyKind::Ref(_, borrowed, mutability) = ty.kind()
-            && mutability.is_mut()
-        {
-            return match borrowed.kind() {
-                // Text is changed in place only by what knows its bytes. What is changed is
-                // written back.
-                TyKind::Str => Err(Refused::of(ty, None)),
-                TyKind::Slice(element) => self.value(*element, walked, Ways::Both),
-                _ => self.value(*borrowed, walked, Ways::Both),
-            }
-            .map(|()| Lend::Changed);
-        }
-        if borrows(ty) {
-            self.lent(ty, walked).map(|()| Lend::Lent)
-        } else {
-            self.value(ty, walked, Ways::Lent).map(|()| Lend::Owned)
-        }
+        _ => false,
     }
 }

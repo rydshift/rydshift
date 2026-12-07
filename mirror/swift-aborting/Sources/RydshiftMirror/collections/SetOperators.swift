@@ -6,7 +6,7 @@ private func gatheredSet<Element, Set, Cloning: CloneWitness, Gathering: FromIte
 where Cloning.Value == Element, Gathering.Value == Set, Gathering.A == Element {
     let cloned = values.cloned(Cloning.self)
     return Gathering.fromIter(
-        cloned, Iterable<IteratingAs<Element, ClonedIter<Element>>>.self)
+        cloned, Iterable<IteratingAs<Element, ClonedIter<Element>>>.self, at: StdLocations.current.iterators.collectFromIter)
 }
 
 extension HashSet {

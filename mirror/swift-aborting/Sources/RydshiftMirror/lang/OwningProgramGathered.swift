@@ -63,9 +63,9 @@ public struct ProgramSumSelf<Own: SumWitness, Making: ProgramMaking, Glue: DropG
     public typealias Value = Making.Held
     public typealias A = Making.Held
 
-    public static func sum<I, Witness0: IteratorWitness>(_ iterator: I, _ witness0: Witness0.Type)-> Making.Held where Witness0.Value == I, Witness0.Item == Making.Held
+    public static func sum<I, Witness0: IteratorWitness>(_ iterator: I, _ witness0: Witness0.Type, at location: Location)-> Making.Held where Witness0.Value == I, Witness0.Item == Making.Held
     {
-        Making.made(Own.sum(iterator, ProgramValues<Witness0, Glue>.self))
+        Making.made(Own.sum(iterator, ProgramValues<Witness0, Glue>.self, at: location))
     }
 }
 
@@ -77,9 +77,9 @@ public struct ProgramProductSelf<Own: ProductWitness, Making: ProgramMaking, Glu
     public typealias Value = Making.Held
     public typealias A = Making.Held
 
-    public static func product<I, Witness0: IteratorWitness>(_ iterator: I, _ witness0: Witness0.Type)-> Making.Held where Witness0.Value == I, Witness0.Item == Making.Held
+    public static func product<I, Witness0: IteratorWitness>(_ iterator: I, _ witness0: Witness0.Type, at location: Location)-> Making.Held where Witness0.Value == I, Witness0.Item == Making.Held
     {
-        Making.made(Own.product(iterator, ProgramValues<Witness0, Glue>.self))
+        Making.made(Own.product(iterator, ProgramValues<Witness0, Glue>.self, at: location))
     }
 }
 
@@ -92,9 +92,9 @@ public struct ProgramFromIteratorSelf<Own: FromIteratorWitness, Making: ProgramM
     public typealias Value = Making.Held
     public typealias A = Making.Held
 
-    public static func fromIter<I, Witness0: IntoIteratorWitness>(_ iterable: I, _ witness0: Witness0.Type)-> Making.Held where Witness0.Value == I, Witness0.Item == Making.Held
+    public static func fromIter<I, Witness0: IntoIteratorWitness>(_ iterable: I, _ witness0: Witness0.Type, at location: Location)-> Making.Held where Witness0.Value == I, Witness0.Item == Making.Held
     {
-        Making.made(Own.fromIter(iterable, ProgramValuesInto<Witness0, Glue>.self))
+        Making.made(Own.fromIter(iterable, ProgramValuesInto<Witness0, Glue>.self, at: location))
     }
 }
 
@@ -107,21 +107,21 @@ public struct ProgramExtendSelf<Own: ExtendWitness, Held: ProgramHolder, Glue: D
     public typealias A = Held
 
     public static func extend<I, Witness0: IntoIteratorWitness>(
-        _ value: MutRef<Held>, _ iterable: I, _ witness0: Witness0.Type
+        _ value: MutRef<Held>, _ iterable: I, _ witness0: Witness0.Type, at location: Location
     ) where Witness0.Value == I, Witness0.Item == Held {
-        Own.extend(value.value.programPlace(Own.Value.self), iterable, ProgramValuesInto<Witness0, Glue>.self)
+        Own.extend(value.value.programPlace(Own.Value.self), iterable, ProgramValuesInto<Witness0, Glue>.self, at: location)
     }
 
     public static func extendOne(
-        _ value: MutRef<Held>, _ item: Held, _ dropItem: ((Held) -> Void)?
+        _ value: MutRef<Held>, _ item: Held, _ dropItem: ((Held) -> Void)?, at location: Location
     ) {
         Own.extendOne(
             value.value.programPlace(Own.Value.self), item.programValue(Own.Value.self),
-            dropItem == nil ? nil : Glue.drop)
+            dropItem == nil ? nil : Glue.drop, at: location)
     }
 
-    public static func extendReserve(_ value: MutRef<Held>, _ additional: Swift.UInt) {
-        Own.extendReserve(value.value.programPlace(Own.Value.self), additional)
+    public static func extendReserve(_ value: MutRef<Held>, _ additional: Swift.UInt, at location: Location) {
+        Own.extendReserve(value.value.programPlace(Own.Value.self), additional, at: location)
     }
 }
 

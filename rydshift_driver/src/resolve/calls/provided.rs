@@ -5,18 +5,21 @@ use rustc_hir::def_id::DefId;
 use rustc_middle::ty::{GenericArgsRef, TraitRef as RustTraitRef, TypeFlags, TypeVisitableExt};
 use rustc_span::Span;
 use rydshift_ir::call::{MethodArguments, ProvidedCall};
+use rydshift_ir::coercion::CoercionKind;
+use rydshift_ir::expression::{Expression, ExpressionKind};
 
 use crate::resolve::body::BodyResolver;
 use crate::resolve::layouts::DemandKind;
 
 impl<'tcx> BodyResolver<'_, 'tcx> {
-    /// What a call of `def_id` at `generic_args` hands an impl's own of it, where it is a provided
+    /// What a call of `def_id` at `generic_args` with `operands` hands an impl's own of it, where it is a provided
     /// method of an iterator trait whose `Self` only a bound knows: a receiver of a known type
     /// reaches the impl it has, which the call names itself.
     pub(super) fn provided_call(
         &self,
         def_id: DefId,
         generic_args: GenericArgsRef<'tcx>,
+        operands: &[Expression],
         span: Span,
     ) -> Option<Box<ProvidedCall>> {
         let method = self.resolver.provided_method(def_id)?;
@@ -70,6 +73,19 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                 .collect(),
             output: self.ty(signature.output(), span),
             links: self.resolver.provided_links(method),
+            operands: operands.iter().map(uncoerced).collect(),
         }))
+    }
+}
+
+/// `argument` as the method takes it: what the standard library's function is handed an iterator
+/// or a range view of is handed to an impl's own as it is.
+fn uncoerced(argument: &Expression) -> Expression {
+    match &argument.kind {
+        ExpressionKind::Coerce {
+            kind: CoercionKind::IntoIterator { .. } | CoercionKind::RangeBounds { .. },
+            operand,
+        } => (**operand).clone(),
+        _ => argument.clone(),
     }
 }

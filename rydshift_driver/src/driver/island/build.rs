@@ -4,7 +4,7 @@
 use std::path::Path;
 use std::process::Command as Process;
 
-use rydshift_ir::backend::{BuiltIsland, Codegen};
+use rydshift_ir::backend::{BuiltIsland, Codegen, IslandTables};
 use rydshift_ir::island::manifest::{Manifest, held_target};
 
 use super::super::toolchain::Toolchain;
@@ -12,7 +12,7 @@ use super::binary::BinaryArtifact;
 use super::panics::{PanicFlags, build_std, panic_flags};
 use super::target::compiled_target;
 use crate::driver::tool::PLATFORMS_ENV;
-use crate::driver::{BINARY_ENV, ISLAND_ENV, MANIFESTS_ENV, OUT_ENV, PACKAGE_ENV};
+use crate::driver::{BINARY_ENV, ISLAND_ENV, MANIFESTS_ENV, OUT_ENV, PACKAGE_ENV, TABLES_ENV};
 
 /// How cargo is run for the package being built.
 pub(in crate::driver) struct Cargo<'build> {
@@ -73,15 +73,17 @@ fn build_island(
         target,
         cargo.targets,
         manifest.atomic_width,
+        manifest.table_group,
     )?;
     // Cargo does not know what is written into a crate, so nothing it kept of an earlier
-    // island is the one these manifests describe.
-    let mut clean = cargo.toolchain.cargo();
-    clean
-        .arg("clean")
-        .args(cargo.common)
-        .args(compiled.arguments());
-    run(clean, "`cargo clean` for the island")?;
+    // island is the one these manifests describe. Its directory for the target goes whole:
+    // `cargo clean` leaves the libraries its build directory keeps there.
+    let kept = cargo.target_dir.join(&compiled.directory);
+    match std::fs::remove_dir_all(&kept) {
+        Ok(()) => {}
+        Err(error) if error.kind() == std::io::ErrorKind::NotFound => {}
+        Err(error) => return Err(format!("cannot remove {}: {error}", kept.display())),
+    }
     let mut build = cargo.toolchain.cargo();
     build.arg("rustc").args(cargo.common).args(cargo.features);
     let (artifact, file) = match built {
@@ -124,6 +126,10 @@ fn build_island(
         }
     }
     build.args(compiled.arguments());
+    match compiled.tables() {
+        IslandTables::InsertionOrdered => build.env(TABLES_ENV, "1"),
+        IslandTables::Hashed => build.env_remove(TABLES_ENV),
+    };
     if let Some(standard) =
         build_std(manifest.panics, target).filter(|_| !compiled.has_standard_library())
     {

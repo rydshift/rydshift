@@ -61,6 +61,7 @@ impl<'tcx> Crosser<'_, 'tcx> {
             false => format!("super::{}", tcx.item_ident(local)),
         };
         Some(Candidate {
+            proxies: Default::default(),
             home: Home {
                 place: place(tcx, module, self.shared).ok()?,
                 function: format!(

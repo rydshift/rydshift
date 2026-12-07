@@ -2,6 +2,8 @@
 //! holds the one value, and whatever else names it runs there too, as an island function where
 //! translated code calls it. A destructor that names it takes its type's values to the island;
 //! another trait impl's method that names it is an island function, and its type's values cross.
+//! A generic function that names it is an island function too, its type parameter standing for
+//! the program's type by a proxy.
 
 use std::sync::Mutex;
 
@@ -33,6 +35,24 @@ fn last_entry() -> String {
         .ok()
         .and_then(|log| log.last().cloned())
         .unwrap_or_default()
+}
+
+/// A count the program builds from a number, by its own impl.
+struct Tally(u32);
+
+impl From<u32> for Tally {
+    fn from(count: u32) -> Self {
+        Tally(count * 10)
+    }
+}
+
+/// Generic, and naming the static: an island function, its type parameter standing for the
+/// program's type by a proxy, which builds the count the program is given.
+fn counted<Count: From<u32>>() -> Count {
+    Count::from(
+        LOG.lock()
+            .map_or(0, |log| u32::try_from(log.len()).unwrap_or(u32::MAX)),
+    )
 }
 
 /// Logs that it is dropped: only island code makes one.
@@ -74,6 +94,9 @@ pub fn main() {
     log_in_the_island("first");
     log_in_the_island("second");
     println!("after: {} {:?}", read_in_the_program(), last_entry());
+    let tally: Tally = counted();
+    let wide: u64 = counted();
+    println!("counted: {} {wide}", tally.0);
     hold_in_the_island();
     println!("dropped: {} {:?}", read_in_the_program(), last_entry());
     let level: Result<Level, String> = "7".parse();

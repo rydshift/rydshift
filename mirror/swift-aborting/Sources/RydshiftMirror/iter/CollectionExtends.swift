@@ -9,12 +9,12 @@ extension VecDeque {
         public typealias A = T
 
         public static func extend<I, Witness0: IntoIteratorWitness>(
-            _ value: MutRef<VecDeque<T>>, _ iterable: I, _ witness0: Witness0.Type
+            _ value: MutRef<VecDeque<T>>, _ iterable: I, _ witness0: Witness0.Type, at location: Location
         ) where Witness0.Value == I, Witness0.Item == T {
             value.value.extend(madeIterator(iterable, witness0))
         }
 
-        public static func extendReserve(_ value: MutRef<VecDeque<T>>, _ additional: Swift.UInt) {
+        public static func extendReserve(_ value: MutRef<VecDeque<T>>, _ additional: Swift.UInt, at location: Location) {
             value.value.reserve(additional)
         }
     }
@@ -26,12 +26,12 @@ extension BinaryHeap {
         public typealias A = T
 
         public static func extend<I, Witness0: IntoIteratorWitness>(
-            _ value: MutRef<BinaryHeap<T>>, _ iterable: I, _ witness0: Witness0.Type
+            _ value: MutRef<BinaryHeap<T>>, _ iterable: I, _ witness0: Witness0.Type, at location: Location
         ) where Witness0.Value == I, Witness0.Item == T {
             value.value.extend(madeIterator(iterable, witness0))
         }
 
-        public static func extendReserve(_ value: MutRef<BinaryHeap<T>>, _ additional: Swift.UInt) {
+        public static func extendReserve(_ value: MutRef<BinaryHeap<T>>, _ additional: Swift.UInt, at location: Location) {
             value.value.reserve(additional)
         }
     }
@@ -43,7 +43,7 @@ extension BTreeSet {
         public typealias A = T
 
         public static func extend<I, Witness0: IntoIteratorWitness>(
-            _ value: MutRef<BTreeSet<T>>, _ iterable: I, _ witness0: Witness0.Type
+            _ value: MutRef<BTreeSet<T>>, _ iterable: I, _ witness0: Witness0.Type, at location: Location
         ) where Witness0.Value == I, Witness0.Item == T {
             value.value.extend(madeIterator(iterable, witness0))
         }
@@ -56,7 +56,7 @@ extension BTreeMap {
         public typealias A = (K, V)
 
         public static func extend<I, Witness0: IntoIteratorWitness>(
-            _ value: MutRef<BTreeMap<K, V>>, _ iterable: I, _ witness0: Witness0.Type
+            _ value: MutRef<BTreeMap<K, V>>, _ iterable: I, _ witness0: Witness0.Type, at location: Location
         ) where Witness0.Value == I, Witness0.Item == (K, V) {
             value.value.extend(madeIterator(iterable, witness0))
         }
@@ -70,13 +70,13 @@ extension HashSet {
         public typealias A = T
 
         public static func extend<I, Witness0: IntoIteratorWitness>(
-            _ value: MutRef<HashSet<T, S>>, _ iterable: I, _ witness0: Witness0.Type
+            _ value: MutRef<HashSet<T, S>>, _ iterable: I, _ witness0: Witness0.Type, at location: Location
         ) where Witness0.Value == I, Witness0.Item == T {
             value.value.extend(
                 madeIterator(iterable, witness0), EntryDrops(key: Glue.drop, value: nil))
         }
 
-        public static func extendReserve(_ value: MutRef<HashSet<T, S>>, _ additional: Swift.UInt) {
+        public static func extendReserve(_ value: MutRef<HashSet<T, S>>, _ additional: Swift.UInt, at location: Location) {
             value.value.extendReserve(additional, EntryDrops(key: Glue.drop, value: nil))
         }
     }
@@ -90,14 +90,14 @@ extension HashMap {
         public typealias A = (K, V)
 
         public static func extend<I, Witness0: IntoIteratorWitness>(
-            _ value: MutRef<HashMap<K, V, S>>, _ iterable: I, _ witness0: Witness0.Type
+            _ value: MutRef<HashMap<K, V, S>>, _ iterable: I, _ witness0: Witness0.Type, at location: Location
         ) where Witness0.Value == I, Witness0.Item == (K, V) {
             value.value.extend(
                 madeIterator(iterable, witness0),
                 EntryDrops(key: KeyGlue.drop, value: ValueGlue.drop))
         }
 
-        public static func extendReserve(_ value: MutRef<HashMap<K, V, S>>, _ additional: Swift.UInt) {
+        public static func extendReserve(_ value: MutRef<HashMap<K, V, S>>, _ additional: Swift.UInt, at location: Location) {
             value.value.extendReserve(additional, EntryDrops(key: KeyGlue.drop, value: ValueGlue.drop))
         }
     }
@@ -169,12 +169,12 @@ extension RustString {
         public typealias A = Unicode.Scalar
 
         public static func extend<I, Witness0: IntoIteratorWitness>(
-            _ value: MutRef<RustString>, _ iterable: I, _ witness0: Witness0.Type
+            _ value: MutRef<RustString>, _ iterable: I, _ witness0: Witness0.Type, at location: Location
         ) where Witness0.Value == I, Witness0.Item == Unicode.Scalar {
             value.value.extendChars(madeIterator(iterable, witness0))
         }
 
-        public static func extendReserve(_ value: MutRef<RustString>, _ additional: Swift.UInt) {
+        public static func extendReserve(_ value: MutRef<RustString>, _ additional: Swift.UInt, at location: Location) {
             value.value.reserve(additional)
         }
     }
@@ -185,7 +185,7 @@ extension RustString {
         public typealias A = Str
 
         public static func extend<I, Witness0: IntoIteratorWitness>(
-            _ value: MutRef<RustString>, _ iterable: I, _ witness0: Witness0.Type
+            _ value: MutRef<RustString>, _ iterable: I, _ witness0: Witness0.Type, at location: Location
         ) where Witness0.Value == I, Witness0.Item == Str {
             value.value.extendStrs(madeIterator(iterable, witness0))
         }
@@ -197,7 +197,7 @@ extension RustString {
         public typealias A = RustString
 
         public static func extend<I, Witness0: IntoIteratorWitness>(
-            _ value: MutRef<RustString>, _ iterable: I, _ witness0: Witness0.Type
+            _ value: MutRef<RustString>, _ iterable: I, _ witness0: Witness0.Type, at location: Location
         ) where Witness0.Value == I, Witness0.Item == RustString {
             value.value.extendStrings(madeIterator(iterable, witness0))
         }
@@ -209,7 +209,7 @@ extension RustString {
         public typealias A = Box<Str>
 
         public static func extend<I, Witness0: IntoIteratorWitness>(
-            _ value: MutRef<RustString>, _ iterable: I, _ witness0: Witness0.Type
+            _ value: MutRef<RustString>, _ iterable: I, _ witness0: Witness0.Type, at location: Location
         ) where Witness0.Value == I, Witness0.Item == Box<Str> {
             value.value.extendBoxes(madeIterator(iterable, witness0))
         }
@@ -221,7 +221,7 @@ extension RustString {
         public typealias A = Cow<Str, RustString>
 
         public static func extend<I, Witness0: IntoIteratorWitness>(
-            _ value: MutRef<RustString>, _ iterable: I, _ witness0: Witness0.Type
+            _ value: MutRef<RustString>, _ iterable: I, _ witness0: Witness0.Type, at location: Location
         ) where Witness0.Value == I, Witness0.Item == Cow<Str, RustString> {
             value.value.extendCows(madeIterator(iterable, witness0))
         }
@@ -235,7 +235,7 @@ extension Unit {
         public typealias A = Void
 
         public static func extend<I, Witness0: IntoIteratorWitness>(
-            _ value: MutRef<Void>, _ iterable: I, _ witness0: Witness0.Type
+            _ value: MutRef<Void>, _ iterable: I, _ witness0: Witness0.Type, at location: Location
         ) where Witness0.Value == I, Witness0.Item == Void {
             let items = madeIterator(iterable, witness0)
             items.owning { () in

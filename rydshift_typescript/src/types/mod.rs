@@ -3,8 +3,10 @@
 pub mod boxed;
 mod calls;
 pub mod dynamic;
+mod fixed;
 mod iterated;
 mod iterators;
+mod projections;
 mod standard;
 
 use oxc_allocator::{CloneIn, GetAllocator};
@@ -12,7 +14,6 @@ use oxc_ast::ast::TSType;
 use rydshift_ir::call::TraitId;
 use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::SymbolId;
-use rydshift_ir::types::operated::primitive_operator_output;
 use rydshift_ir::types::{AssociatedTypeId, Cloning, IntType, StdAssociatedType, Type};
 
 use super::TsCodegen;
@@ -62,7 +63,7 @@ impl<'a> TsCodegen<'_, 'a> {
         match ty {
             Type::Slice(element) => Some(element.as_ref().clone()),
             Type::Projection { .. } => {
-                let resolved = self.projections.borrow().get(ty).cloned();
+                let resolved = self.fixed_projection(ty);
                 resolved.and_then(|resolved| self.resolved_slice_element(&resolved))
             }
             Type::Unit
@@ -134,7 +135,7 @@ impl<'a> TsCodegen<'_, 'a> {
     /// type that stands for an iterator is an object, which a borrow reaches directly.
     pub(crate) fn reference_is_boxed(&self, pointee: &Type) -> bool {
         if matches!(pointee, Type::Projection { .. }) {
-            let resolved = self.projections.borrow().get(pointee).cloned();
+            let resolved = self.fixed_projection(pointee);
             if let Some(resolved) = resolved {
                 return self.reference_is_boxed(&resolved);
             }
@@ -298,77 +299,19 @@ impl<'a> TsCodegen<'_, 'a> {
             {
                 self.compile_type(fixed)
             }
-            Type::Projection { .. } => match self.projections.borrow().get(ty).cloned() {
-                Some(value) => self.compile_type(&value),
-                None if held_as_runtime_hasher(ty) => self.runtime_type(RuntimeType::Hasher),
-                // What the standard library's operator of a primitive gives is the primitive.
-                None if let Type::Projection {
-                    trait_ref,
-                    associated,
-                } = ty
-                    && let Some(operand) = primitive_operator_output(trait_ref, associated) =>
-                {
-                    self.compile_type(&operand)
-                }
-                // What an iterator of the standard library's gives is what its type names.
-                None if let Type::Projection {
-                    trait_ref,
-                    associated: AssociatedTypeId::Std(StdAssociatedType::Item),
-                } = ty
-                    && matches!(
-                        trait_ref.trait_id,
-                        TraitId::Std(
-                            StdTrait::Iterator
-                                | StdTrait::DoubleEndedIterator
-                                | StdTrait::ExactSizeIterator
-                        )
-                    )
-                    && let Some(item) = trait_ref.self_ty.iterator_item() =>
-                {
-                    self.compile_type(item)
-                }
-                // What `into_iter` makes of an iterable of the standard library's, whose type the
-                // projections it names that the scope knows may only show.
-                None if let Type::Projection {
-                    trait_ref,
-                    associated:
-                        AssociatedTypeId::Std(
-                            made @ (StdAssociatedType::Item | StdAssociatedType::IntoIter),
-                        ),
-                } = ty
-                    && trait_ref.trait_id == TraitId::Std(StdTrait::IntoIterator)
-                    && let Some((item, iterator)) = self
-                        .known_projections(&trait_ref.self_ty)
-                        .made_into_iterator() =>
-                {
-                    self.compile_type(if *made == StdAssociatedType::Item {
-                        &item
-                    } else {
-                        &iterator
-                    })
-                }
-                // A projection a type's declaration or glue declares a parameter for, as it is.
-                None if let Some(name) = self.applied_names.borrow().get(ty).cloned() => {
-                    js.ty_ref(&name, Vec::new())
-                }
-                // A type generic over types of its own that an impl in scope gives a value.
-                None if let Some(value) = self.family_value(ty) => self.compile_type(&value),
-                None => {
-                    let name = self
-                        .projection_names
-                        .borrow()
-                        .get(&self.projection_key(ty))
-                        .cloned();
-                    name.map_or_else(|| js.ty_never(), |name| self.named_projection(&name, ty))
-                }
-            },
-            // A slice of values that stay in an island stays there with them.
+            Type::Projection { .. } => self.projection_type(ty),
+            // A slice of values that stay in an island, as an island function lends or gives
+            // it, stays there with them.
             Type::Reference { pointee, .. }
-                if matches!(**pointee, Type::Slice(_)) && self.stays_in_island(pointee) =>
+                if self.island_signature.get()
+                    && matches!(**pointee, Type::Slice(_))
+                    && self.stays_in_island(pointee) =>
             {
                 self.runtime_type(RuntimeType::HandleElements)
             }
-            Type::Slice(element) if self.stays_in_island(element) => {
+            Type::Slice(element)
+                if self.island_signature.get() && self.stays_in_island(element) =>
+            {
                 self.runtime_type(RuntimeType::HandleElements)
             }
             Type::Reference { pointee, .. } if self.resolved_slice_element(pointee).is_some() => {
@@ -469,9 +412,9 @@ impl<'a> TsCodegen<'_, 'a> {
 
 impl TsCodegen<'_, '_> {
     /// `ty` with each projection in it the scope knows the value of written as that value.
-    fn known_projections(&self, ty: &Type) -> Type {
+    pub(crate) fn known_projections(&self, ty: &Type) -> Type {
         ty.replaced(&|part| {
-            let value = self.projections.borrow().get(part).cloned()?;
+            let value = self.fixed_projection(part)?;
             Some(self.known_projections(&value))
         })
     }

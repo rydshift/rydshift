@@ -57,6 +57,19 @@ const BUFFER: BufReader<undefined> = withCapacityBufReader(DEFAULT_BUF_SIZE, und
 const BUFFERED_READ = bufReaderRead<undefined, undefined>(RAW, heldReach);
 const BUFFERED_BUF_READ = bufReaderBufRead<undefined, undefined>(RAW, heldReach);
 
+/**
+ * Reads into `bytes` what standard input holds next, through the buffer the program reads it by,
+ * so what the program has buffered reaches an island that reads the stream too.
+ */
+export function readStdinBytes(bytes: Uint8Array): Result<number, IoError> {
+	const buf: number[] = new Array<number>(bytes.length).fill(0);
+	const read = BUFFERED_READ.read(BUFFER, buf);
+	if (!read.ok) return read;
+	const count = madeCount(read.value);
+	bytes.set(buf.slice(0, count));
+	return ok(count);
+}
+
 /** `Read` of a handle of standard input, of a shared one and of its lock: the buffer's. */
 export const StdinRead: IoReadRecord<unknown> = {
 	read: (_handle, buf) => BUFFERED_READ.read(BUFFER, buf),

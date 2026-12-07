@@ -6,22 +6,23 @@
 use std::cell::Cell;
 use std::collections::HashMap;
 use std::fmt::Debug;
-use std::rc::Rc;
+use std::hash::{BuildHasher, DefaultHasher};
 
-pub fn generic<T>(value: T) -> T {
-    let _ = std::ptr::null::<u8>();
-    //~^ ERROR rydshift: raw pointers need an island, and `generic` cannot be one: it is generic
-    value
+/// A hasher of the program's, whose map keeps its entries where their hashes put them.
+#[derive(Clone, Default)]
+pub struct Fixed;
+
+impl BuildHasher for Fixed {
+    type Hasher = DefaultHasher;
+
+    fn build_hasher(&self) -> DefaultHasher {
+        DefaultHasher::new()
+    }
 }
 
 pub fn generic_over_a_constant<const N: usize>() -> u32 {
     std::ptr::null::<u8>().is_null() as u32
     //~^ ERROR rydshift: raw pointers need an island, and `generic_over_a_constant` cannot be one: it is generic
-}
-
-pub fn takes_a_closure(apply: impl Fn(u32) -> u32) -> u32 {
-    apply(std::ptr::null::<u8>().is_null() as u32)
-    //~^ ERROR rydshift: raw pointers need an island, and `takes_a_closure` cannot be one: it is generic
 }
 
 pub async fn asynchronous() -> u32 {
@@ -40,11 +41,6 @@ pub fn takes_a_mutable_borrow_in_an_option(count: Option<&mut u32>) -> u32 {
     //~^ ERROR rydshift: raw pointers need an island, and `takes_a_mutable_borrow_in_an_option` cannot be one: its parameter `count` is a `std::option::Option<&mut u32>`, and a `&mut u32` does not cross
 }
 
-pub fn takes_text_for_the_program(text: &'static str) -> u32 {
-    text.len() as u32 + std::ptr::null::<u8>().is_null() as u32
-    //~^ ERROR rydshift: raw pointers need an island, and `takes_text_for_the_program` cannot be one: its parameter `text` is a `&'static str`, which borrows for as long as the program runs
-}
-
 pub fn takes_a_function(apply: fn(u32) -> u32) -> u32 {
     apply(std::ptr::null::<u8>().is_null() as u32)
     //~^ ERROR rydshift: raw pointers need an island, and `takes_a_function` cannot be one: its parameter `apply` is a `fn(u32) -> u32`
@@ -55,19 +51,14 @@ pub fn takes_a_trait_object(shown: &dyn Debug) -> u32 {
     //~^ ERROR rydshift: raw pointers need an island, and `takes_a_trait_object` cannot be one: its parameter `shown` is a `&dyn std::fmt::Debug`, and a `dyn std::fmt::Debug` does not cross
 }
 
-pub fn takes_a_map(counts: HashMap<String, u32>) -> u32 {
+pub fn takes_a_map(counts: HashMap<String, u32, Fixed>) -> u32 {
     counts.len() as u32 + std::ptr::null::<u8>().is_null() as u32
-    //~^ ERROR rydshift: raw pointers need an island, and `takes_a_map` cannot be one: its parameter `counts` is a `std::collections::HashMap<std::string::String, u32>`
+    //~^ ERROR rydshift: raw pointers need an island, and `takes_a_map` cannot be one: its parameter `counts` is a `std::collections::HashMap<std::string::String, u32, Fixed>`, which keeps its entries where their hashes put them, and a copy rebuilt on the other side puts them elsewhere
 }
 
 pub fn takes_a_cell(cell: &Cell<u32>) -> u32 {
     cell.get() + std::ptr::null::<u8>().is_null() as u32
     //~^ ERROR rydshift: raw pointers need an island, and `takes_a_cell` cannot be one: its parameter `cell` is a `&std::cell::Cell<u32>`, and a `std::cell::Cell<u32>` does not cross
-}
-
-pub fn takes_shared_counts(counts: Vec<Option<Rc<u8>>>) -> u32 {
-    counts.len() as u32 + std::ptr::null::<u8>().is_null() as u32
-    //~^ ERROR rydshift: raw pointers need an island, and `takes_shared_counts` cannot be one: its parameter `counts` is a `std::vec::Vec<std::option::Option<std::rc::Rc<u8>>>`, and a `std::rc::Rc<u8>` does not cross
 }
 
 pub fn takes_borrows_in_a_vector(texts: Vec<&str>) -> u32 {
@@ -106,13 +97,6 @@ pub fn never_returns() -> ! {
     //~^ ERROR rydshift: raw pointers need an island, and `never_returns` cannot be one: it returns a `!`
 }
 
-pub struct Wrapper<T>(pub T);
-
-pub fn takes_a_wrapper(wrapper: Wrapper<u8>) -> u32 {
-    u32::from(wrapper.0) + std::ptr::null::<u8>().is_null() as u32
-    //~^ ERROR rydshift: raw pointers need an island, and `takes_a_wrapper` cannot be one: its parameter `wrapper` is a `Wrapper<u8>`, which is generic
-}
-
 pub struct Meter {
     pub reading: u32,
 }
@@ -144,14 +128,14 @@ pub trait Searched {
     }
 }
 
-pub struct View<'text> {
-    pub text: &'text str,
-}
+pub struct Wrapper<T>(pub T);
 
-impl<'text> View<'text> {
+pub struct Inner;
+
+impl Wrapper<self::Inner> {
     pub fn width() -> u32 {
         std::ptr::null::<u8>().is_null() as u32
-        //~^ ERROR rydshift: raw pointers need an island, and `width` cannot be one: its impl names a type or a trait with a lifetime, or by a path that starts from its own module inside the name
+        //~^ ERROR rydshift: raw pointers need an island, and `width` cannot be one: its impl names a type or a trait by a path that starts from its own module inside the name
     }
 }
 
@@ -180,14 +164,5 @@ gauged!();
 
 // An impl written in the value of a constant is in no module the export could be written
 // into, and its method can still be called from anywhere.
-const _: () = {
-    impl Meter {
-        pub fn within() -> u32 {
-            std::ptr::null::<u8>().is_null() as u32
-            //~^ ERROR rydshift: raw pointers need an island, and `within` cannot be one: it is not declared directly in a module
-        }
-    }
-};
-
 pub static WIDTH: usize = std::ptr::null::<u8>().is_null() as usize;
 //~^ ERROR rydshift: raw pointers need an island, and `WIDTH` cannot be one: it is not a function

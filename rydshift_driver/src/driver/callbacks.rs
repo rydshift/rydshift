@@ -6,17 +6,20 @@ use std::process::ExitCode;
 
 use rustc_driver::Compilation;
 use rustc_hir::def_id::LOCAL_CRATE;
-use rustc_interface::interface::Compiler;
+use rustc_interface::interface::{Compiler, Config};
 use rustc_middle::ty::TyCtxt;
 use rydshift_ir::Origin;
 use rydshift_ir::capacity::StringCapacity;
 use rydshift_ir::island::manifest::{Manifest, Unit};
 use rydshift_ir::island::path::Forced;
+use rydshift_ir::island::shim::rooted::standard_names;
+use rydshift_ir::island::shim::values::{Families, program_module};
 use rydshift_ir::link::ItemPath;
 use rydshift_ir::symbol::CrateKey;
 use rydshift_ir::translation::Translation;
 
 use super::back_end::{self, Plugin};
+use super::injected::Appending;
 use super::island::write_manifest;
 use super::link::{Reach, linked_crates, write_library, write_reach};
 use super::packaging::Kept;
@@ -70,6 +73,12 @@ pub(super) struct Callbacks {
     pub(super) links: Option<PathBuf>,
     pub(super) after: Compilation,
     pub(super) failed: bool,
+    /// The program's code of each family of island values found so far, by its name, which the
+    /// crate is analysed with.
+    pub(super) island_values: Families,
+    /// Whether the classification found island values the crate was not analysed with, which
+    /// it is analysed again with.
+    pub(super) rerun: bool,
 }
 
 /// Runs rustc with `callbacks`, which are told what it analyses.
@@ -93,9 +102,14 @@ pub(super) fn run_rustc(mut args: Vec<String>, mut callbacks: Callbacks) -> Exit
         }
     };
     super::tool::declare_tool(&mut args, &platforms);
-    let code = rustc_driver::catch_with_exit_code(|| {
-        rustc_driver::compiler_entrypoint(&args, &mut callbacks)
-    });
+    let code = loop {
+        let code = rustc_driver::catch_with_exit_code(|| {
+            rustc_driver::compiler_entrypoint(&args, &mut callbacks)
+        });
+        if !std::mem::take(&mut callbacks.rerun) {
+            break code;
+        }
+    };
     if callbacks.failed {
         return ExitCode::FAILURE;
     }
@@ -103,11 +117,30 @@ pub(super) fn run_rustc(mut args: Vec<String>, mut callbacks: Callbacks) -> Exit
 }
 
 impl rustc_driver::Callbacks for Callbacks {
+    fn config(&mut self, config: &mut Config) {
+        if self.island_values.code.is_empty() {
+            return;
+        }
+        // The island values implement the unstable methods of the traits they implement.
+        config.opts.unstable_opts.crate_attr.extend(
+            self.island_values
+                .features
+                .iter()
+                .map(|feature| format!("feature({feature})")),
+        );
+        let values = program_module(&self.island_values);
+        let module = format!("\n{}{values}", standard_names([values.as_str()]));
+        if let Some(loader) = Appending::new(&config.input, module) {
+            config.file_loader = Some(Box::new(loader));
+        }
+    }
+
     fn after_analysis<'tcx>(&mut self, _compiler: &Compiler, tcx: TyCtxt<'tcx>) -> Compilation {
         if tcx.dcx().has_errors().is_some() {
             return Compilation::Stop;
         }
         match self.analyse(tcx) {
+            Ok(()) if self.rerun => Compilation::Stop,
             Ok(()) if !self.failed => self.after,
             Ok(()) => Compilation::Stop,
             Err(message) => {
@@ -139,17 +172,32 @@ impl Callbacks {
                 linked_crates(links, tcx).map_err(|message| format!("rydshift: {message}"))?;
             analyzed = analyzed.linking(linked);
         }
-        analyzed = analyzed.translating(self.translation.clone());
+        analyzed = analyzed
+            .translating(self.translation.clone())
+            .injecting(self.island_values.clone());
         let no_islands = Forced::default();
         let forced = match &self.role {
             Role::Package { forced, .. } => forced,
             Role::Dependency { .. } => &no_islands,
         };
         let capabilities = back_end::capabilities(&self.back_end)?;
-        let resolved = analyzed
-            .classify(forced, capabilities.islands.memory())
+        let selected = match analyzed
+            .classify(forced, capabilities.islands.crossing())
             .select(&capabilities)
-            .resolve();
+        {
+            Ok(selected) => selected,
+            // A crate that has errors already is not analysed again for the island values.
+            Err(written) if tcx.dcx().has_errors().is_none() => {
+                self.island_values = written;
+                self.rerun = true;
+                return Ok(());
+            }
+            Err(_) => {
+                self.failed = true;
+                return Ok(());
+            }
+        };
+        let resolved = selected.resolve();
         // A library is handed on to the crates that link it, which are analysed after it.
         if let Some(links) = &self.links
             && tcx.entry_fn(()).is_none()

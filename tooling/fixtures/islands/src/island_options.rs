@@ -1,4 +1,7 @@
-//! Options and results across an island's boundary, whatever they hold and however deep.
+//! Options, results and `ControlFlow`s across an island's boundary, whatever they hold and
+//! however deep.
+
+use std::ops::ControlFlow;
 
 /// Reads through a raw pointer, which sets the function around it aside.
 macro_rules! set_aside {
@@ -102,7 +105,22 @@ fn doubled(text: &str) -> Result<i32, String> {
     Ok(value * 2)
 }
 
+/// A `ControlFlow` each way, of different types when it breaks and when it continues.
+fn flowed(flow: ControlFlow<u8, String>) -> ControlFlow<String, u32> {
+    set_aside!();
+    match flow {
+        ControlFlow::Continue(text) => match text.parse::<u32>() {
+            Ok(number) => ControlFlow::Continue(number + 1),
+            Err(_) => ControlFlow::Break(format!("not a number: {text}")),
+        },
+        ControlFlow::Break(code) => ControlFlow::Break(format!("broke with {code}")),
+    }
+}
+
 pub fn main() {
+    println!("{:?}", flowed(ControlFlow::Continue(String::from("41"))));
+    println!("{:?}", flowed(ControlFlow::Continue(String::from("forty"))));
+    println!("{:?}", flowed(ControlFlow::Break(7)));
     println!("half: {:?} {:?}", half(10), half(7));
     println!("or zero: {} {}", or_zero(Some(5)), or_zero(None));
     println!("named: {} {}", named(Some("ada")), named(None));

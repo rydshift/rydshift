@@ -8,14 +8,14 @@ public enum FromIteratorAs<Bridged: FromIteratorWitness, AsA>: FromIteratorWitne
     public typealias Value = Bridged.Value
     public typealias A = AsA
 
-    public static func fromIter<I, Witness0: IntoIteratorWitness>(_ iterable: I, _ witness0: Witness0.Type)
+    public static func fromIter<I, Witness0: IntoIteratorWitness>(_ iterable: I, _ witness0: Witness0.Type, at location: Location)
         throws(Panic) -> Bridged.Value where Witness0.Value == I, Witness0.Item == AsA
     {
         let items: Iter<AsA> = SteppedOwning<Witness0.IntoIterBound0>(
             try Witness0.intoIter(iterable),
             { (dropped: Witness0.IntoIter) throws(Panic) in try Witness0._dropIntoIter(dropped) })
         let same = unsafeDowncast(items, to: Iter<Bridged.A>.self)
-        return try Bridged.fromIter(same, Iterable<IteratingAs<Bridged.A, Iter<Bridged.A>>>.self)
+        return try Bridged.fromIter(same, Iterable<IteratingAs<Bridged.A, Iter<Bridged.A>>>.self, at: location)
     }
 }
 

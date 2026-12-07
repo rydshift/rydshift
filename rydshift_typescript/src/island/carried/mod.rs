@@ -11,6 +11,9 @@ pub(super) enum Carried {
     Shared(Shared),
     Message(Message),
     Value(Value),
+    /// An `Rc` or an `Arc`, one allocation an island and the program share, which a worker's
+    /// message does not carry.
+    Linked,
     Uncrossed,
 }
 
@@ -24,6 +27,9 @@ pub(super) enum Shared {
     /// A `Result`, or a `ControlFlow`, which is held as one.
     Result,
     HashMap,
+    HashSet,
+    /// The default randomized state of a hash map: its keys.
+    RandomState,
     BTreeMap,
     BTreeSet,
     /// Text of the operating system or a path, borrowed: its bytes.
@@ -34,6 +40,8 @@ pub(super) enum Shared {
     Cow,
     /// A `Range`: its start, then its end.
     Range,
+    /// An `Ordering`: the number of its variant.
+    Ordering,
 }
 
 /// A standard type only a worker's message carries.
@@ -42,7 +50,6 @@ pub(super) enum Message {
     VecDeque,
     LinkedList,
     BinaryHeap,
-    HashSet,
     Cell,
     RefCell,
     OnceCell,
@@ -58,14 +65,12 @@ pub(super) enum Message {
     Reverse,
     Bound,
     Duration,
-    RandomState,
     BuildHasherDefault,
     RangeFull,
     RangeInclusive,
     RangeFrom,
     RangeTo,
     RangeToInclusive,
-    Ordering,
     /// A thread-local's key, which names the same static on the other side.
     LocalKey,
     /// A buffered reader or writer, as what it wraps, its buffer and where it is in it, and the

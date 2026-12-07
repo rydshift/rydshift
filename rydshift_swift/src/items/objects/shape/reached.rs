@@ -65,6 +65,23 @@ impl<'ir> SwiftCodegen<'ir> {
             })
     }
 
+    /// Whether `Error` is a supertrait of `shape`'s trait, directly or through one of the crate's:
+    /// a `dyn Error` made of its object downcasts by the identity of the value's type.
+    pub(crate) fn object_holds_error(&self, shape: &ObjectShape<'_>) -> bool {
+        shape
+            .supertraits
+            .iter()
+            .any(|supertrait| match supertrait.inherited {
+                Inherited::Error => true,
+                Inherited::User(symbol) => self
+                    .object_shape(symbol)
+                    .is_ok_and(|inherited| self.object_holds_error(&inherited)),
+                Inherited::Iterator | Inherited::Any | Inherited::Standard(_) | Inherited::Held => {
+                    false
+                }
+            })
+    }
+
     /// Whether a trait object of the trait `symbol` calls a method of the value it is made of.
     pub(crate) fn object_reads(&self, symbol: SymbolId) -> bool {
         self.object_shape(symbol).is_ok_and(|shape| {

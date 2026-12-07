@@ -20,6 +20,7 @@ mod lending;
 mod literals;
 pub(crate) mod locations;
 mod loops;
+mod names;
 mod operands;
 pub(crate) mod operators;
 pub(crate) mod owned;
@@ -101,7 +102,7 @@ pub(crate) struct Lowering<'ir, 'module> {
     /// The item the body is of, whose translation decides what its code does.
     pub(crate) item: SymbolId,
     /// Every name the function's Swift declares, so none is declared twice.
-    names: BTreeSet<String>,
+    names: names::Names,
     locals: BTreeMap<LocalId, String>,
     /// The locals the body uses only through the place they refer to, which a parameter of them
     /// may be declared as: `inout` of that place.
@@ -163,7 +164,7 @@ impl<'ir, 'module> Lowering<'ir, 'module> {
             module,
             body,
             item,
-            names: BTreeSet::new(),
+            names: names::Names::default(),
             locals: BTreeMap::new(),
             place_only: lending::clean_parameters(module, body),
             inout_places: BTreeSet::new(),
@@ -242,14 +243,7 @@ impl<'ir, 'module> Lowering<'ir, 'module> {
 
     /// A name for `wanted` that nothing in the function declares yet.
     pub(crate) fn fresh(&mut self, wanted: &str) -> String {
-        let mut name = wanted.to_owned();
-        let mut suffix = 0_u32;
-        while self.names.contains(&name) {
-            suffix = suffix.saturating_add(1);
-            name = format!("{wanted}_{suffix}");
-        }
-        self.names.insert(name.clone());
-        name
+        self.names.fresh(wanted)
     }
 
     /// Declares the Swift name of `local`, bound at `span`.

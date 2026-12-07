@@ -15,6 +15,8 @@ pub enum CmpFunction {
     PartialCmp,
     PartialEq,
     PartialNe,
+    /// `Eq::assert_receiver_is_total_eq`: nothing, but where the program's impl writes its own.
+    AssertReceiverIsTotalEq,
     OrdCmp,
     OrderingThen,
     OrderingThenWith,
@@ -43,6 +45,7 @@ impl CmpFunction {
             "core::cmp::PartialOrd::partial_cmp" => Some(Self::PartialCmp),
             "core::cmp::PartialEq::eq" => Some(Self::PartialEq),
             "core::cmp::PartialEq::ne" => Some(Self::PartialNe),
+            "core::cmp::Eq::assert_receiver_is_total_eq" => Some(Self::AssertReceiverIsTotalEq),
             "core::cmp::Ord::cmp" => Some(Self::OrdCmp),
             "core::cmp::Ordering::then" => Some(Self::OrderingThen),
             "core::cmp::Ordering::then_with" => Some(Self::OrderingThenWith),
@@ -59,13 +62,40 @@ impl CmpFunction {
     }
 }
 
+/// A method of `Eq` an impl may write: Rust's deprecated one, which a call reaches, and the
+/// derive's, which only its expansion calls.
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub enum EqMethod {
+    AssertReceiverIsTotalEq,
+    AssertFieldsAreEq,
+}
+
+impl EqMethod {
+    pub fn parse(name: &str) -> Option<Self> {
+        match name {
+            "assert_receiver_is_total_eq" => Some(Self::AssertReceiverIsTotalEq),
+            "assert_fields_are_eq" => Some(Self::AssertFieldsAreEq),
+            _ => None,
+        }
+    }
+}
+
 #[cfg(test)]
 mod tests {
-    use super::CmpFunction;
+    use super::{CmpFunction, EqMethod};
 
     #[test]
     fn parses_comparison_functions() {
         assert_eq!(CmpFunction::parse("core::cmp::max"), Some(CmpFunction::Max));
         assert_eq!(CmpFunction::parse("core::cmp::unknown"), None);
+    }
+
+    #[test]
+    fn parses_eq_methods() {
+        assert_eq!(
+            EqMethod::parse("assert_receiver_is_total_eq"),
+            Some(EqMethod::AssertReceiverIsTotalEq)
+        );
+        assert_eq!(EqMethod::parse("eq"), None);
     }
 }

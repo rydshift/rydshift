@@ -49,6 +49,9 @@ pub(crate) struct WitnessCall<'a> {
     /// The type `Self` is at the call, where the trait is the crate's: a box of it the protocol
     /// takes or gives crosses where it is a callable (`boxed_selves.rs`).
     pub(crate) self_ty: Option<&'a Type>,
+    /// The type the method is called on, which its signature names as `Self`, of the crate's
+    /// trait or the standard library's.
+    pub(crate) called_on: Option<&'a Type>,
     /// The proof of the trait, which selects the impl.
     pub(crate) receiver: Option<&'a Proof>,
 }
@@ -154,6 +157,7 @@ impl<'ir> Lowering<'ir, '_> {
             extra: Vec::new(),
             caller: call.caller,
             self_ty: Some(&proof.trait_ref.self_ty),
+            called_on: Some(&proof.trait_ref.self_ty),
             receiver: Some(proof),
         };
         self.witness_method_call(&site, arguments, output, span, out)
@@ -268,6 +272,7 @@ impl<'ir> Lowering<'ir, '_> {
             proofs: site.proofs,
             named_at: None,
             selected: site.receiver,
+            self_ty: site.called_on,
         };
         let argument_types: Vec<&Type> = arguments.iter().map(|argument| &argument.ty).collect();
         let handed = self.handed_callables(

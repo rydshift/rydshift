@@ -9,7 +9,8 @@
 //! fixtures::associated_shaped_bounds, fixtures::associated_refixed_objects,
 //! fixtures::associated_returned_places, fixtures::associated_walked_bounds,
 //! fixtures::associated_nested_places, fixtures::associated_backed_bounds,
-//! fixtures::associated_charted_places.
+//! fixtures::associated_charted_places, fixtures::associated_chained_equalities,
+//! fixtures::associated_defaulted_methods.
 //! Values of associated types generic over a parameter of their own, reached through type
 //! parameters: handed to generic code and given back, their layouts read there, and their bounds,
 //! met through the where-clauses the type declares of its parameter, used there, of an impl that
@@ -33,16 +34,21 @@
 //! impl of a bound of a parameter holds its `Self` (`held.rs`); and those whose impls' proofs of
 //! their bounds read the layouts of what the type's own parameters build, which each use of a
 //! bound hands (`laid.rs`), and of a projection of the impl's parameter at them, which the
-//! program's table holds (`mixed.rs`).
+//! program's table holds (`mixed.rs`); and one whose associated type's bound fixes another's at
+//! the first's own, as serde's serializers are, or whose supertrait is fixed so (`chained.rs`); and
+//! a provided method generic over a bound whose associated type it returns, through an impl that
+//! takes the default, as serde's `deserialize_in_place` is (`defaulted.rs`).
 
 use std::fmt::Debug;
 
 mod backed;
 mod bagged;
 mod bounded;
+mod chained;
 mod charted;
 mod contained;
 mod crated;
+mod defaulted;
 mod glued;
 mod held;
 mod iterated;
@@ -156,6 +162,8 @@ pub fn main() {
     nested::nested_places();
     charted::charted_places();
     backed::backed_bounds();
+    chained::chained_equalities();
+    defaulted::defaulted_methods();
     let tagged = Tagged(String::from("name"), 4_u8);
     let pair: <Tagged<String, u8> as Labelled<String>>::Pair<u16> = (tagged.tag(), 7);
     let listed: <Listed as Labelled<u8>>::Pair<u16> = vec![1, 2, Listed.tag().into()];

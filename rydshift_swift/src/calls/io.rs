@@ -77,6 +77,13 @@ impl<'ir> Lowering<'ir, '_> {
                 span,
                 out,
             ),
+            IoFunction::GetMut => self.runtime_call(
+                Called::Made(Runtime::IoError, "getMut"),
+                Panics::Never,
+                arguments,
+                span,
+                out,
+            ),
             IoFunction::IntoInner => self.runtime_call(
                 Called::Made(Runtime::IoError, "intoInner"),
                 Panics::Never,

@@ -1,13 +1,15 @@
 //! The members a dictionary holds of a trait's associated types, and a standard trait's dictionary.
 
 use oxc_ast::ast::{TSSignature, TSType};
-use rydshift_ir::generics::TraitRef;
+use rydshift_ir::call::ConstArgument;
+use rydshift_ir::generics::{GenericArgument, GenericParam, GenericParamKind, TraitRef};
 use rydshift_ir::item::AssociatedTypeDeclaration;
 use rydshift_ir::types::{AssociatedTypeId, Type};
 
 use super::super::super::TsCodegen;
 use super::super::super::drops::carries_associated_glue;
-use super::super::super::js::Param as JsParam;
+use super::super::super::js::{Param as JsParam, TypeParam};
+use super::super::super::names::Positional;
 use super::super::super::naming::associated_bound_member;
 use super::super::super::runtime::records::RecordParameter;
 
@@ -23,17 +25,87 @@ impl<'a> TsCodegen<'_, 'a> {
             trait_ref: Box::new(bound.clone()),
             associated: associated.clone(),
         };
-        let glue = self.js.ty_function(
+        // A slice is never held by value but borrowed, as generic code holds a borrow of the
+        // type the parameter it names it by stands for.
+        let held = match self.fixed_projection(&projection) {
+            Some(slice @ Type::Slice(_)) => Type::Reference {
+                mutable: true,
+                pointee: Box::new(slice),
+            },
+            Some(_) | None => projection,
+        };
+        Some(self.js.optional_property_signature(
+            &self.associated_drop_member_name(associated)?,
+            self.value_glue_type(&held),
+        ))
+    }
+
+    /// `Name_drop?: <U>(drop0?: (value: U) => void) => ((value: T<U>) => void) | undefined`: the
+    /// member of a record of `bound` that makes the drop glue of `declaration`, an associated
+    /// type generic over parameters of its own, of the glue of each type it is given.
+    pub(crate) fn associated_family_drop_signature(
+        &self,
+        bound: &TraitRef,
+        declaration: &AssociatedTypeDeclaration,
+    ) -> Option<TSSignature<'a>> {
+        let mut projected = bound.clone();
+        projected.arguments.extend(
+            declaration
+                .own_params
+                .iter()
+                .map(|param| match &param.kind {
+                    GenericParamKind::Type => {
+                        GenericArgument::Type(Type::Parameter(param.id.clone()))
+                    }
+                    GenericParamKind::Const(_) => {
+                        GenericArgument::Const(ConstArgument::Parameter(param.id.clone()))
+                    }
+                }),
+        );
+        let projection = Type::Projection {
+            trait_ref: Box::new(projected),
+            associated: declaration.id.clone(),
+        };
+        let own: Vec<&GenericParam> = declaration
+            .own_params
+            .iter()
+            .filter(|param| matches!(param.kind, GenericParamKind::Type))
+            .collect();
+        let params = own
+            .iter()
+            .enumerate()
+            .map(|(index, param)| JsParam {
+                name: Positional::Drop.name(index),
+                ty: Some(self.value_glue_type(&Type::Parameter(param.id.clone()))),
+                optional: true,
+            })
+            .collect();
+        let made = self.js.ty_union(vec![
+            self.value_glue_type(&projection),
+            self.js.ty_undefined(),
+        ]);
+        let type_params: Vec<String> = own
+            .iter()
+            .map(|param| self.generic_parameter(&param.id))
+            .collect();
+        Some(
+            self.js.optional_property_signature(
+                &self.associated_drop_member_name(&declaration.id)?,
+                self.js
+                    .ty_generic_function(TypeParam::unconstrained(&type_params), params, made),
+            ),
+        )
+    }
+
+    /// `(value: T) => void`: the type of the glue of a value of `ty`.
+    pub(crate) fn value_glue_type(&self, ty: &Type) -> TSType<'a> {
+        self.js.ty_function(
             vec![JsParam {
                 name: RecordParameter::Value.as_str().to_string(),
-                ty: Some(self.compile_type(&projection)),
+                ty: Some(self.compile_type(ty)),
                 optional: false,
             }],
             self.js.ty_void(),
-        );
-        Some(
-            self.js
-                .optional_property_signature(&self.associated_drop_member_name(associated)?, glue),
         )
     }
 

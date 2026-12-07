@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { bool, char, f32, f64, i128, i16, i32, i64, i8, u128, u16, u32, u64, u8 } from "../src/island/codec.ts";
-import { array, finish, of, option, ownedVec, readVariant, Reader, result, rustString, string as ownedString, text, unit, vec, type Wire, writeVariant, Writer, written } from "../src/island/wire.ts";
+import { array, finish, names, of, option, ownedVec, readVariant, Reader, result, rustString, string as ownedString, text, unit, vec, type Wire, writeVariant, Writer, written } from "../src/island/wire.ts";
 import type { OptionType } from "../src/option/index.ts";
 import { Some, some } from "../src/option/option.ts";
 import { err, ok } from "../src/result/result.ts";
@@ -14,6 +14,7 @@ import { numericRange } from "../src/ops/range.ts";
 import { lazy } from "../src/island/makers.ts";
 import { osBuffer } from "../src/island/paths.ts";
 import type { Ord } from "../src/lang/traits.ts";
+import type { Ordering } from "../src/cmp/cmp.ts";
 
 /** How integers compare, which an ordered collection of them is built with. */
 const NumberOrd: Ord<number> = {
@@ -71,9 +72,10 @@ function crosses<T>(name: string, type: string, wire: Wire<T>, value: T): undefi
 	if (line === undefined) throw new Error(`the corpus has no \`${name}\` of type \`${type}\``);
 	expect(encoded(wire, value), `\`${name}\` as bytes`).toBe(line.intoHex);
 	const read = decoded(wire, line.fromHex);
-	expect(read, `\`${name}\` from bytes`).toStrictEqual(value);
-	// The bytes of what was read say more than its equality does: a zero keeps its sign.
+	// The bytes of what was read say more than its equality does: a zero keeps its sign. They
+	// are written first, as equality steps through a value that is its own iterator, a range.
 	expect(encoded(wire, read), `\`${name}\` read and written again`).toBe(line.intoHex);
+	expect(read, `\`${name}\` from bytes`).toStrictEqual(value);
 	checked.push(name);
 }
 
@@ -111,6 +113,8 @@ describe("the program's half of the byte codec", () => {
 		crosses("ok", "result_u8_text", result(u8, ownedString), ok(9));
 		crosses("err", "result_u8_text", result(u8, ownedString), err("no"));
 		crosses("unit", "unit", unit, undefined);
+		// A `PhantomData` is `undefined` here, which the unit codec reads and writes.
+		crosses("marker", "phantom_data", unit, undefined);
 		crosses("texts", "vec_text", ownedVec(ownedString), made(["", "\u{20AC}"], vectors));
 		// An ordered collection is built from its keys in order, as its codec builds it.
 		const tree = btreeMap(u8, ownedString, NumberOrd);
@@ -124,6 +128,10 @@ describe("the program's half of the byte codec", () => {
 		crosses("boxed_text", "box_text", text, "ab");
 		crosses("boxed_slice", "box_slice_u16", vec(u16), [1, 2]);
 		crosses("range", "range_u32", range(u32, numericRange), numericRange(3, 7));
+		crosses("less", "ordering", names<Ordering>(["Less", "Equal", "Greater"]), "Less");
+		crosses("greater", "ordering", names<Ordering>(["Less", "Equal", "Greater"]), "Greater");
+		crosses("status", "exit_code", i32, 42);
+		crosses("failure", "exit_code", i32, 1);
 		expect(checked).toStrictEqual(CORPUS.map((line) => line.name));
 	});
 

@@ -82,6 +82,8 @@ pub(crate) struct Callee<'callee> {
     pub(crate) named_at: Option<&'callee Type>,
     /// The proof of the trait a method of a trait is called through, which selects the impl.
     pub(crate) selected: Option<&'callee Proof>,
+    /// The type a method of a trait is called on, which its signature names as `Self`.
+    pub(crate) self_ty: Option<&'callee Type>,
 }
 
 /// The types `callee` declares its parameters and what it gives as.
@@ -282,7 +284,7 @@ impl<'ir> Lowering<'ir, '_> {
         let programs = self.module.program_callables(
             callee.parent,
             callee.own,
-            type_arguments,
+            (type_arguments, callee.self_ty),
             callee.proofs,
             span,
         )?;

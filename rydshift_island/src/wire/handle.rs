@@ -2,11 +2,15 @@
 //! into, and hands that address back to lend the value, to give it back, or to drop it. An
 //! address is the island's own `usize`, written as its bytes. A slice of values the island
 //! keeps stays where it is, and the host is lent where its elements start and how many there
-//! are.
+//! are. A value whose size only a pointer to it knows is held by its address and that pointer's
+//! metadata.
 
-use std::{ptr, slice};
+use crate::__rydshift_extern_core::mem;
+use crate::__rydshift_extern_core::ptr::{DynMetadata, Pointee};
+use crate::__rydshift_extern_std::{boxed::Box, vec::Vec};
+use crate::__rydshift_extern_std::{ptr, slice};
 
-use super::{Decode, Encode, Input, Malformed, TooLong};
+use super::{Decode, Encode, Input, Malformed, TooLong, kept};
 
 /// Where a value the host holds is in the island's memory.
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
@@ -25,15 +29,171 @@ impl Decode for Address {
     }
 }
 
-/// Moves `value` into a box of its own, for the host to hold by the box's address.
+/// Moves `value` into a box of its own, for the host to hold by the box's address. What the
+/// value may borrow of its call's arguments is kept as long.
 pub fn give<Value>(value: Value) -> Address {
-    Address(Box::into_raw(Box::new(value)).expose_provenance())
+    let address = Box::into_raw(Box::new(value)).expose_provenance();
+    kept::handed(address);
+    Address(address)
 }
 
-/// The address of a value the island keeps, which the host is lent for as long as whatever
-/// the value is borrowed from.
-pub fn show<Value>(value: &Value) -> Address {
-    Address(ptr::from_ref(value).expose_provenance())
+/// What a pointer to a value says of it beside its address: nothing for a sized value, the
+/// length of the slice or text a value ends in, or the vtable of the trait object it ends in.
+pub trait Extent: Copy {
+    /// Whether a pointer carries it, and so whether the host holds it beside the address.
+    const CARRIED: bool;
+
+    /// The metadata as one of the island's words.
+    fn word(self) -> usize;
+
+    /// The metadata `word` is.
+    ///
+    /// # Safety
+    ///
+    /// `word` was given by [`Extent::word`] for a pointer to a value of the same type.
+    unsafe fn of_word(word: usize) -> Self;
+}
+
+impl Extent for () {
+    const CARRIED: bool = false;
+
+    fn word(self) -> usize {
+        0
+    }
+
+    unsafe fn of_word(_word: usize) -> Self {}
+}
+
+impl Extent for usize {
+    const CARRIED: bool = true;
+
+    fn word(self) -> usize {
+        self
+    }
+
+    unsafe fn of_word(word: usize) -> Self {
+        word
+    }
+}
+
+impl<Dyn: ?Sized> Extent for DynMetadata<Dyn> {
+    const CARRIED: bool = true;
+
+    fn word(self) -> usize {
+        // SAFETY: the metadata of a trait object is a pointer to its vtable, which is as wide
+        // as a thin pointer and is read as one.
+        unsafe { mem::transmute_copy::<Self, *const ()>(&self) }.expose_provenance()
+    }
+
+    unsafe fn of_word(word: usize) -> Self {
+        let vtable = ptr::with_exposed_provenance::<()>(word);
+        // SAFETY: `word` is the exposed address of the vtable `word` was given for, as the
+        // caller promises, and the metadata is that pointer.
+        unsafe { mem::transmute_copy::<*const (), Self>(&vtable) }
+    }
+}
+
+/// Where a value the host holds is: its address, and what a pointer to it says beside that.
+pub struct Placed<Value: ?Sized> {
+    pub address: Address,
+    pub extent: <Value as Pointee>::Metadata,
+}
+
+impl<Value: ?Sized> Clone for Placed<Value> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+impl<Value: ?Sized> Copy for Placed<Value> {}
+
+impl<Value> Placed<Value> {
+    /// Where the sized value at `address` is.
+    pub fn at(address: Address) -> Self {
+        Placed {
+            address,
+            extent: (),
+        }
+    }
+}
+
+impl<Value: ?Sized> Placed<Value>
+where
+    <Value as Pointee>::Metadata: Extent,
+{
+    /// Where the value at `address` is, with the metadata `extent` is the word of.
+    ///
+    /// # Safety
+    ///
+    /// `extent` was given by [`Extent::word`] for a pointer to a `Value`.
+    pub unsafe fn of_words(address: usize, extent: usize) -> Self {
+        Placed {
+            address: Address(address),
+            // SAFETY: the caller's promise is `of_word`'s.
+            extent: unsafe { Extent::of_word(extent) },
+        }
+    }
+
+    fn pointer(self) -> *mut Value {
+        ptr::from_raw_parts_mut(
+            ptr::with_exposed_provenance_mut::<()>(self.address.0),
+            self.extent,
+        )
+    }
+}
+
+impl<Value: ?Sized> Encode for Placed<Value>
+where
+    <Value as Pointee>::Metadata: Extent,
+{
+    fn encode(&self, output: &mut Vec<u8>) -> Result<(), TooLong> {
+        self.address.encode(output)?;
+        if <<Value as Pointee>::Metadata as Extent>::CARRIED {
+            output.extend_from_slice(&self.extent.word().to_le_bytes());
+        }
+        Ok(())
+    }
+}
+
+impl<Value: ?Sized> Decode for Placed<Value>
+where
+    <Value as Pointee>::Metadata: Extent,
+{
+    fn decode(input: &mut Input<'_>) -> Result<Self, Malformed> {
+        let address = Address::decode(input)?;
+        let extent = if <<Value as Pointee>::Metadata as Extent>::CARRIED {
+            input.array().map(usize::from_le_bytes)?
+        } else {
+            0
+        };
+        // SAFETY: the host hands back what the island wrote for a `Value`: an address and the
+        // word of its pointer's metadata, where it has any.
+        Ok(unsafe { Placed::of_words(address.0, extent) })
+    }
+}
+
+/// Where a value the island keeps is, which the host is lent for as long as whatever the value
+/// is borrowed from.
+pub fn show<Value: ?Sized>(value: &Value) -> Placed<Value> {
+    let pointer = ptr::from_ref(value);
+    let address = pointer.cast::<()>().expose_provenance();
+    kept::shown(address);
+    Placed {
+        address: Address(address),
+        extent: ptr::metadata(pointer),
+    }
+}
+
+/// Where the value in `value` is, a box the host holds from here on, as it holds what
+/// [`give`] boxes. What the value may borrow of its call's arguments is kept as long.
+pub fn give_boxed<Value: ?Sized>(value: Box<Value>) -> Placed<Value> {
+    let pointer = Box::into_raw(value);
+    let address = pointer.cast::<()>().expose_provenance();
+    kept::handed(address);
+    Placed {
+        address: Address(address),
+        extent: ptr::metadata(pointer),
+    }
 }
 
 /// The value at `address`, which the host gives back to the island.
@@ -42,6 +202,8 @@ pub fn show<Value>(value: &Value) -> Address {
 ///
 /// `address` was given by [`give`] for a `Value`, and is not handed back again.
 pub unsafe fn take<Value>(address: Address) -> Value {
+    // The call goes on with the value, which may still borrow what it kept.
+    kept::handed_back(address.0).adopt();
     // SAFETY: the box at `address` was made for a `Value` by `give`, and the caller hands it
     // over: nothing else holds it.
     *unsafe { Box::from_raw(ptr::with_exposed_provenance_mut::<Value>(address.0)) }
@@ -54,9 +216,36 @@ pub unsafe fn take<Value>(address: Address) -> Value {
 /// `address` is a `Value`'s, given by [`give`] or [`show`], and the value is neither dropped
 /// nor changed while the borrow lasts.
 pub unsafe fn borrow<'value, Value>(address: Address) -> &'value Value {
-    // SAFETY: `address` is a live `Value` that nothing changes while it is lent, as the caller
+    // SAFETY: the caller's promise is `borrow_placed`'s.
+    unsafe { borrow_placed(Placed::at(address)) }
+}
+
+/// The value at `placed`, lent.
+///
+/// # Safety
+///
+/// `placed` is a `Value`'s, given by [`give`], [`give_boxed`] or [`show`], and the value is
+/// neither dropped nor changed while the borrow lasts.
+pub unsafe fn borrow_placed<'value, Value: ?Sized>(placed: Placed<Value>) -> &'value Value
+where
+    <Value as Pointee>::Metadata: Extent,
+{
+    kept::lent(placed.address.0);
+    // SAFETY: `placed` is a live `Value` that nothing changes while it is lent, as the caller
     // promises.
-    unsafe { &*ptr::with_exposed_provenance::<Value>(address.0) }
+    unsafe { &*placed.pointer() }
+}
+
+/// A copy of the value at `address`, lent inside a value read for a call: it is let go of
+/// without its destructor once the call is over, as the value stays where it is kept.
+///
+/// # Safety
+///
+/// As for [`borrow`], and the copy is never dropped, nor reached through after the call.
+pub unsafe fn copied<Value>(address: Address) -> Value {
+    // SAFETY: `borrow`'s promise is the caller's, and the copy is never dropped, so the value
+    // is let go of only where it is kept.
+    unsafe { ptr::read(borrow::<Value>(address)) }
 }
 
 /// The value at `address`, lent to be changed.
@@ -66,9 +255,23 @@ pub unsafe fn borrow<'value, Value>(address: Address) -> &'value Value {
 /// `address` is a `Value`'s, given by [`give`] or [`show`], and nothing else reaches the value
 /// while the borrow lasts.
 pub unsafe fn borrow_mut<'value, Value>(address: Address) -> &'value mut Value {
-    // SAFETY: `address` is a live `Value` that only this borrow reaches, as the caller
-    // promises.
-    unsafe { &mut *ptr::with_exposed_provenance_mut::<Value>(address.0) }
+    // SAFETY: the caller's promise is `borrow_placed_mut`'s.
+    unsafe { borrow_placed_mut(Placed::at(address)) }
+}
+
+/// The value at `placed`, lent to be changed.
+///
+/// # Safety
+///
+/// `placed` is a `Value`'s, given by [`give`], [`give_boxed`] or [`show`], and nothing else
+/// reaches the value while the borrow lasts.
+pub unsafe fn borrow_placed_mut<'value, Value: ?Sized>(placed: Placed<Value>) -> &'value mut Value
+where
+    <Value as Pointee>::Metadata: Extent,
+{
+    kept::lent(placed.address.0);
+    // SAFETY: `placed` is a live `Value` that only this borrow reaches, as the caller promises.
+    unsafe { &mut *placed.pointer() }
 }
 
 /// Drops the value at `address`, which the host held and holds no more.
@@ -77,8 +280,25 @@ pub unsafe fn borrow_mut<'value, Value>(address: Address) -> &'value mut Value {
 ///
 /// As for [`take`].
 pub unsafe fn release<Value>(address: Address) {
-    // SAFETY: the caller's promise is `take`'s.
-    drop(unsafe { take::<Value>(address) });
+    // SAFETY: the caller's promise is `release_placed`'s.
+    unsafe { release_placed(Placed::<Value>::at(address)) }
+}
+
+/// Drops the value at `placed`, which the host held and holds no more.
+///
+/// # Safety
+///
+/// `placed` was given by [`give`] or [`give_boxed`] for a `Value`, and is not handed back again.
+pub unsafe fn release_placed<Value: ?Sized>(placed: Placed<Value>)
+where
+    <Value as Pointee>::Metadata: Extent,
+{
+    let keeps = kept::handed_back(placed.address.0);
+    // SAFETY: the box at `placed` was made for a `Value` by `give` or `give_boxed`, and the
+    // caller hands it over: nothing else holds it.
+    drop(unsafe { Box::from_raw(placed.pointer()) });
+    // What the value borrowed outlives it.
+    drop(keeps);
 }
 
 /// Where the elements of a slice of values the island keeps start, and how many there are: the
@@ -108,8 +328,10 @@ impl Decode for Elements {
 /// Where the elements of `values` are, which the host is lent for as long as whatever the
 /// slice is borrowed from.
 pub fn show_elements<Value>(values: &[Value]) -> Elements {
+    let start = values.as_ptr().expose_provenance();
+    kept::shown(start);
     Elements {
-        start: Address(values.as_ptr().expose_provenance()),
+        start: Address(start),
         length: values.len(),
     }
 }
@@ -121,6 +343,7 @@ pub fn show_elements<Value>(values: &[Value]) -> Elements {
 /// `elements` was given by [`show_elements`] for a slice of `Value`s that is neither dropped
 /// nor changed while the borrow lasts.
 pub unsafe fn borrow_elements<'value, Value>(elements: Elements) -> &'value [Value] {
+    kept::lent(elements.start.0);
     // SAFETY: `elements` is a live slice of `Value`s that nothing changes while it is lent, as
     // the caller promises; its start is aligned and not null even where it holds none.
     unsafe {
@@ -138,6 +361,7 @@ pub unsafe fn borrow_elements<'value, Value>(elements: Elements) -> &'value [Val
 /// `elements` was given by [`show_elements`] for a slice of `Value`s the host was lent
 /// mutably, and nothing else reaches it while the borrow lasts.
 pub unsafe fn borrow_elements_mut<'value, Value>(elements: Elements) -> &'value mut [Value] {
+    kept::lent(elements.start.0);
     // SAFETY: `elements` is a live slice of `Value`s that only this borrow reaches, as the
     // caller promises; its start is aligned and not null even where it holds none.
     unsafe {

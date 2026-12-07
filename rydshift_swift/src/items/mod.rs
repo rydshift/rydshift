@@ -17,31 +17,27 @@ pub(crate) mod recast;
 pub(crate) mod recasters;
 mod scope;
 mod shims;
+pub(crate) mod signature;
 mod standard;
 pub(crate) mod traits;
 
 pub(crate) use adts::{DISCRIMINANT, VARIANT, accessor, field_name};
 use rydshift_ir::call::TraitId;
-use rydshift_ir::generics::{GenericParamKind, Generics};
+use rydshift_ir::generics::Generics;
 use rydshift_ir::item::{Code, Function, Trait};
 use rydshift_ir::symbol::SymbolId;
 use rydshift_ir::types::Type;
 
 use self::inout::{member_place, passed_directly};
-use self::names::{laid_default, method_name};
+use self::signature::Signature;
 use crate::SwiftCodegen;
-use crate::body::locations::CALLER;
 use crate::body::owned::Layer;
 use crate::body::references::mut_ref;
-use crate::body::{Dest, Lowering, MachineScope};
-use crate::drops::glues::drop_glue_parameter;
+use crate::body::{Dest, MachineScope};
 use crate::generics::callables::{ErasedOf, erased};
-use crate::generics::type_params;
-use crate::runtime::Runtime;
 use crate::runtime::thrown::panics;
 use crate::swift::{
-    Declaration, Expression as SwiftExpression, Function as SwiftFunction, Generic, Param,
-    Relation, Requirement, Statement, Type as SwiftType,
+    Declaration, Expression as SwiftExpression, Function as SwiftFunction, Param, Statement,
 };
 
 /// Where a declaration of an item goes in its module's file.
@@ -161,7 +157,17 @@ impl<'ir> SwiftCodegen<'ir> {
         let span = self.symbol_span(function.symbol);
         let (params, body) = match &function.code {
             Code::Body { params, body } => (params, body),
-            Code::Island(island) => return self.island_binding(function, island, member),
+            Code::Island(island) => {
+                // A slice of values the island keeps crosses as where they are, which the
+                // binding names; translated code holds a slice of handles.
+                let outer = self.island_signature.replace(true);
+                let binding = match &island.proxied {
+                    Some(proxied) => self.proxied_binding(function, member, island, proxied),
+                    None => self.island_binding(function, island, member),
+                };
+                self.island_signature.set(outer);
+                return binding;
+            }
         };
         // What the signature drops of a value held as `Any` is dropped by a witness its proof
         // gives, before the body is lowered.
@@ -187,103 +193,8 @@ impl<'ir> SwiftCodegen<'ir> {
             | Member::Platform(_)
             | Member::TraitDefault(_) => false,
         };
-        let mut witnesses = self.type_parameters(&function.generics);
-        let parent = match member {
-            Member::Module => None,
-            Member::Inherent(parent) => {
-                // The impl's type parameters its type does not hold in their places, but those it
-                // takes as functions.
-                let mut declared: Vec<Generic> = {
-                    let unplaced = self.unplaced.borrow();
-                    type_params(parent)
-                        .filter(|param| unplaced.contains(&param.id) && !self.is_erased(&param.id))
-                        .map(|param| Generic {
-                            name: self.parameter_name(&param.id),
-                            conforms: None,
-                        })
-                        .collect()
-                };
-                declared.append(&mut witnesses.generics);
-                witnesses.generics = declared;
-                self.bound_witnesses(parent, 0, place, &mut witnesses)?;
-                // A projection of its type's a bound proves is the parameter the type holds it as.
-                for (projection, parameter) in self.held_projections.borrow().iter() {
-                    if let Some(proven) = self.proven_projection_type(projection) {
-                        witnesses.requirements.push(Requirement {
-                            left: proven,
-                            relation: Relation::Same,
-                            right: parameter.clone(),
-                        });
-                    }
-                }
-                Some(parent)
-            }
-            Member::Platform(parent) => {
-                let own = std::mem::take(&mut witnesses.generics);
-                witnesses.generics = self.type_parameters(parent).generics;
-                witnesses.generics.extend(own);
-                self.bound_witnesses(parent, 0, place, &mut witnesses)?;
-                Some(parent)
-            }
-            Member::TraitImpl { parent, .. } => Some(parent),
-            Member::TraitDefault(trait_item) => Some(&trait_item.generics),
-        };
-        let offset = parent.map_or(0, |parent| parent.bounds.len());
-        self.bound_witnesses(&function.generics, offset, place, &mut witnesses)?;
-        for (param, _) in self.dropping.borrow().iter() {
-            witnesses.add_drop_glue(param, self.parameter_name(param));
-        }
-        self.projected_drop_generics(&mut witnesses, place)?;
-        let mut lowering = Lowering::new(self, body, function.symbol);
-        if function.caller.tracks() {
-            lowering.reserve_caller();
-        }
-        let (layout_generics, layouts) = lowering.layout_params();
-        witnesses.generics.extend(layout_generics);
-        // A function of a module or of a type's own impl is handed the value of each const
-        // parameter, its impl's first, and a default of a trait generic over constants the
-        // trait's; a method of a trait is handed its own, which each call through the trait
-        // hands, after the trait's.
-        let trait_consts = match member {
-            Member::TraitDefault(trait_item) => trait_item
-                .generics
-                .params
-                .iter()
-                .any(|param| matches!(param.kind, GenericParamKind::Const(_))),
-            Member::Module
-            | Member::Inherent(_)
-            | Member::Platform(_)
-            | Member::TraitImpl { .. } => false,
-        };
-        let (const_generics, const_requirements, consts) = match member {
-            Member::Module | Member::TraitImpl { .. } => {
-                lowering.const_params(function.generics.params.iter(), place)?
-            }
-            Member::Inherent(parent) | Member::Platform(parent) => lowering
-                .const_params(parent.params.iter().chain(&function.generics.params), place)?,
-            Member::TraitDefault(trait_item) => lowering.const_params(
-                trait_item
-                    .generics
-                    .params
-                    .iter()
-                    .chain(&function.generics.params),
-                place,
-            )?,
-        };
-        witnesses.generics.extend(const_generics);
-        witnesses.requirements.extend(const_requirements);
-        // A default handed layouts or the trait's constants is reached through the member each
-        // impl that takes it writes.
-        let name = match member {
-            Member::TraitImpl { trait_id, .. } => method_name(&rust_name, trait_id),
-            Member::TraitDefault(_) if !layouts.is_empty() || trait_consts => {
-                laid_default(&rust_name)
-            }
-            Member::Module
-            | Member::Inherent(_)
-            | Member::Platform(_)
-            | Member::TraitDefault(_) => rust_name,
-        };
+        let (mut signature, mut lowering) =
+            self.member_signature(function, member, rust_name, place, body)?;
         let mut swift_params = Vec::new();
         let mut statements = Vec::new();
         // Each parameter, and what its pattern binds, is owned by the body.
@@ -381,47 +292,10 @@ impl<'ir> SwiftCodegen<'ir> {
                 inout,
             });
         }
-        swift_params.extend(witnesses.params);
-        // What each call of the trait's method hands the member that meets it, after the
-        // witnesses as the requirement takes it.
-        let (required_generics, required) = Self::required_params(&self.required.borrow());
-        witnesses.generics.extend(required_generics);
-        swift_params.extend(required);
-        swift_params.extend(consts);
-        swift_params.extend(layouts);
-        for (param, name) in self.dropping.borrow().iter() {
-            swift_params.push(Param {
-                escaping: true,
-                label: None,
-                name: name.clone(),
-                ty: SwiftType::Metatype(Box::new(drop_glue_parameter(param))),
-                inout: false,
-            });
-        }
-        swift_params.extend(self.projected_drop_params());
-        if function.caller.tracks() {
-            let label = match member {
-                Member::TraitImpl {
-                    trait_id: TraitId::Std(_),
-                    ..
-                } => Some("at".to_owned()),
-                Member::Module
-                | Member::Inherent(_)
-                | Member::Platform(_)
-                | Member::TraitImpl {
-                    trait_id: TraitId::User(_),
-                    ..
-                }
-                | Member::TraitDefault(_) => None,
-            };
-            swift_params.push(Param {
-                escaping: true,
-                label,
-                name: CALLER.to_owned(),
-                ty: Runtime::Location.ty(Vec::new()),
-                inout: false,
-            });
-        }
+        self.trailing_params(function, member, &mut signature, &mut swift_params);
+        let Signature {
+            name, witnesses, ..
+        } = signature;
         let output = self.swift_type(&function.output, span)?;
         lowering.set_machine_scope(MachineScope {
             generics: witnesses.generics.clone(),
@@ -432,6 +306,11 @@ impl<'ir> SwiftCodegen<'ir> {
         let _ = lowering.owning_layers(layers, place, &mut statements, |lowering, inner| {
             lowering.lower_into(&body.value, &Dest::Return, inner)
         });
+        let statements = if folding {
+            folds::unescaped(&swift_params, statements, &output)
+        } else {
+            statements
+        };
         Some(Declaration::Function(SwiftFunction {
             name,
             is_static: true,

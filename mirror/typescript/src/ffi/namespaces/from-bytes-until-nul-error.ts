@@ -4,5 +4,4 @@ export {
 	DebugFromBytesUntilNulError as Debug,
 	DisplayFromBytesUntilNulError as Display,
 	EqFromBytesUntilNulError as PartialEq,
-	ErrorFromBytesUntilNulError as Error,
 } from "../records.ts";

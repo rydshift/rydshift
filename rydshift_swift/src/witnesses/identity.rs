@@ -66,6 +66,20 @@ impl SwiftCodegen<'_> {
         if matches!(held, Type::Std(StdType::IoError, _)) {
             return Some(Runtime::IoError.ty(Vec::new()).member("Error", Vec::new()));
         }
+        // Its cause keeps the layout of the `PoisonError` it is, which the proof carries.
+        if matches!(held, Type::Std(StdType::TryLockError, _)) {
+            let Some(site) = proof.layouts else {
+                self.error(
+                    span,
+                    "rydshift: an impl of `Error` of a `TryLockError` without the layout of its cause",
+                );
+                return None;
+            };
+            return Some(
+                self.swift_type(held, Some(span))?
+                    .member("Error", vec![self.handed_layout_kind(site, span)?]),
+            );
+        }
         if !sourceless(held) {
             self.error(
                 span,

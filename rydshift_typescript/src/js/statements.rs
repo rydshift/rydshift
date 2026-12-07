@@ -91,6 +91,21 @@ impl<'a> Js<'a> {
         )
     }
 
+    /// `try { body } finally { finalizer }`.
+    pub fn try_finally(
+        &self,
+        body: Vec<Statement<'a>>,
+        finalizer: Vec<Statement<'a>>,
+    ) -> Statement<'a> {
+        Statement::new_try_statement(
+            SPAN,
+            BlockStatement::boxed(SPAN, self.vec(body), self),
+            None,
+            Some(BlockStatement::boxed(SPAN, self.vec(finalizer), self)),
+            self,
+        )
+    }
+
     /// `try { body } catch (param) { handler } finally { finalizer }`.
     pub fn try_catch_finally(
         &self,
@@ -234,6 +249,33 @@ impl<'a> Js<'a> {
             self.formal_parameters(function.params),
             Some(TSTypeAnnotation::boxed(SPAN, function.return_type, self)),
             Some(FunctionBody::boxed(SPAN, [], self.vec(function.body), self)),
+            self,
+        );
+        match visibility {
+            Visibility::Exported => Statement::new_export_declaration(SPAN, declaration, self),
+            Visibility::Local => Statement::from(declaration),
+        }
+    }
+
+    /// `function`'s signature as an overload of the declaration of `name` that follows it.
+    pub fn function_overload(
+        &self,
+        name: &str,
+        visibility: Visibility,
+        function: Function<'a>,
+    ) -> Statement<'a> {
+        let declaration = Declaration::new_function_declaration(
+            SPAN,
+            FunctionType::TSDeclareFunction,
+            Some(BindingIdentifier::new(SPAN, self.ident_str(name), self)),
+            false,
+            false,
+            false,
+            self.constrained_type_parameters(function.type_params),
+            None,
+            self.formal_parameters(function.params),
+            Some(TSTypeAnnotation::boxed(SPAN, function.return_type, self)),
+            None,
             self,
         );
         match visibility {

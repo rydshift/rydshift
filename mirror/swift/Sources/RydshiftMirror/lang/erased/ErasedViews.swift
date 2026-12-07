@@ -189,12 +189,32 @@ extension ErasedError {
     public static func source(_ value: Value) throws(Panic) -> DynError? {
         try erasedSource(erased, value)
     }
+
+    public static func description(_ value: Value) throws(Panic) -> Str {
+        try erasedDescription(erased, value)
+    }
+
+    public static func cause(_ value: Value) throws(Panic) -> DynError? {
+        try erasedCause(erased, value)
+    }
 }
 
 func erasedSource<Witness: ErrorWitness, Value>(
     _ witness: Witness.Type, _ value: Value
 ) throws(Panic) -> DynError? {
     try Witness.source(value as! Witness.Value)
+}
+
+func erasedDescription<Witness: ErrorWitness, Value>(
+    _ witness: Witness.Type, _ value: Value
+) throws(Panic) -> Str {
+    try Witness.description(value as! Witness.Value)
+}
+
+func erasedCause<Witness: ErrorWitness, Value>(
+    _ witness: Witness.Type, _ value: Value
+) throws(Panic) -> DynError? {
+    try Witness.cause(value as! Witness.Value)
 }
 
 /// The `Debug` of an erased `Error`'s impl.

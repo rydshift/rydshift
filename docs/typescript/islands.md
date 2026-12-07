@@ -20,15 +20,43 @@ it crosses names it; one inside a record that holds itself refers to that record
 (`Island.recursive`, `makers.ts`) and is written where it is. A slice codec encodes either an array or
 a mutable slice view and decodes an owned array; `Option` and `Result` preserve that distinction for
 nested slices. Only the `write*` functions of `wire.ts` touch a writer's buffer, since making room
-may replace it.
+may replace it. A `HashMap` or a `HashSet` of `RandomState` crosses as its state's keys, its room,
+its length and its entries in the order it iterates, and is read back by inserting them in that
+order into a map of the same state and room (`hashed.ts`: `Island.hashMap`, `Island.hashSet`), which
+the island's standard library keeps in insertion order as `InsertedStore` does
+(`docs/islands.md`).
 
 What the host provides is listed twice, here and in the back end's `runtime/island_imports.rs`
 (`WasiFunction`, `ErrorFunction`, `ThreadImport`), which is what a built island's imports are checked
-against (`island/check.rs`): add to both. The host writes what the island writes through the io
-module, behind whatever of a line the program has waiting, so the two keep their order. A host import
+against (`island/check.rs`): add to both. Its random bytes are the platform's
+(`crypto.getRandomValues`), made apart and copied in, as the generator fills no shared memory and a
+limited amount at a time. A standard stream is read or written and no more, and of no kind of file
+WASI names (`fd_fdstat_get`), so `IsTerminal` finds no terminal: its bytes are the program's
+streams', which no terminal of the island's own holds. Standard input is read through the program's
+buffer of it (`readStdinBytes`), a byte at a time, so the two read one stream as Rust's code does
+through one buffer: the island's own `BufReader` holds no byte its code has not read. No directory
+is open for the island, so `std::fs` finds none to resolve a path in, and a call that names a
+standard stream as a directory is told it is not one. The host writes what the island writes
+through the io module, behind whatever of a line the program has waiting, so the two keep their order. A host import
 never throws, since Rust code is on the stack: one of the system interface answers with a WASI error
 number, and one of the module `rydshift` with what says it failed, keeping what was thrown for the
 island's caller, which throws it once the island has returned (`host-errors.ts`).
+
+A generic island function holds the program's values through `proxies.ts`: generated code makes
+the call's proxies with the program's implementation of each method they forward
+(`Island.proxies`), a holder of each slot's values (a type parameter, or an associated type its bounds leave free) with how it makes and reads a
+mutable reference to one and drops one (`Island.proxySlot`), and hands each value by its
+entry (`Island.proxyOwned`, `proxyShared`, `proxyMutable`), the entry of each slot's
+implementations first (`Island.proxyTypes`). The island calls a method and lets go of a value
+through the module `rydshift`'s `proxy_call`, `proxy_answer` and `proxy_release`, and moves a
+value into another call's slot, points a slot at another call's, and keeps a slot's
+implementations past its call through `proxy_rehome`, `proxy_alias` and `proxy_retain`
+(`docs/whitepaper/generic-islands.md`); what the
+program throws there is kept by a number the island unwinds with, and `Island.call` throws it
+once the island's outcome says the program panicked. A thread the island spawned that reaches
+one of the program's values aborts, as one that reaches an error of the program's does. A
+function whose bound fixes one of its type parameters is written at the fixed type, under an
+overload of its own generics that its callers see (`items/overloads.rs`).
 
 The module `rydshift` reaches the program's errors and the host's errors of the operating system. The
 island holds an error of the program's, the payload of an `io::Error` it was handed or lent, by a
@@ -37,10 +65,13 @@ it through `error_format`, `error_text`, `error_source` and `error_release`, whi
 island owned it: a lent one stays the program's. The program holds an error the island keeps by its
 address (`errors.ts`): one it owns drops through the island's `error_release` export, and the slot of
 a reference to one the island gave back is let go of once a `FinalizationRegistry` finds nothing holds
-it. A payload of a type of the island's crate crosses as its value (`docs/islands.md`): the program
-finds the type by rustc's identity in the layout of the object copy a worker's message registers
-(`registered.ts`, `errorCopy`), answers the island's `payload_known` by it, and writes and reads the
-value by that copy's codec. A thread the island spawned has no program to reach, so one that reaches
+it. A payload of a type of the island's crate crosses as its value (`docs/islands.md`): the module
+that declares the type registers, by rustc's identity of the type, the island's codec of its value,
+which may hold what stays in the island, and what makes its error vtable (`registerPayload`), and
+each module that calls the island imports that module, so the registration runs before any call;
+the program answers the island's `payload_known` by that identity, and writes the value of an
+object whose layout names it, and reads one, by that codec (`registered.ts`, `payloadCopy`,
+`errorCopy`). A message copies such an object as any, where one can. A thread the island spawned has no program to reach, so one that reaches
 an error of the program's aborts. The island's standard library numbers an error of the operating system as the host does:
 `os_code` gives the host's number of WASI's, by the platform's table (`wasi-errnos.ts`, written by
 `pixi run generate:wasi-errnos` from the `libc` crate the toolchain vendors), and `os_kind` and

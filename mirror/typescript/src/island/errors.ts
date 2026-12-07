@@ -24,7 +24,7 @@ import { u8 } from "./codec.ts";
 import { formatted, formatter } from "./format.ts";
 import { held, lend, takeBack } from "./host-errors.ts";
 import { begin, call, collected, entryName, type Island, send } from "./island.ts";
-import { errorCopy, objectCopy } from "./registered.ts";
+import { errorCopy, payloadCopy } from "./registered.ts";
 import { finish, ownedVec, type Reader, readI32, readU64, readU8, text, type Wire, Writer, writeBytes, writeI32, writeLength, writeU64, writeU8, written } from "./wire.ts";
 
 /** A payload, or the source of one, that an island keeps and the program holds by its address. */
@@ -96,15 +96,43 @@ function sourceOfKept(kept: unknown): Option<Dyn<ErrorVtable>> {
 	return source;
 }
 
+/** The deprecated description of `kept`, as the island gives it. */
+function descriptionOfKept(kept: unknown): string {
+	if (!(kept instanceof Kept)) throw new Error("an error an island keeps was asked for its description without its address");
+	const writer = begin();
+	writeU64(writer, kept.address);
+	const reader = send(kept.island, entryName(kept.island, "error_description"), writer);
+	const description = text.decode(reader);
+	finish(reader);
+	return description;
+}
+
+/** The deprecated cause of `kept`, which the island keeps for as long as the program holds it. */
+function causeOfKept(kept: unknown): Option<Dyn<ErrorVtable>> {
+	if (!(kept instanceof Kept)) throw new Error("an error an island keeps was asked for its cause without its address");
+	const writer = begin();
+	writeU64(writer, kept.address);
+	const reader = send(kept.island, entryName(kept.island, "error_cause"), writer);
+	if (readU8(reader) === 0) {
+		finish(reader);
+		return null;
+	}
+	const cause = shown(kept.island, reader);
+	finish(reader);
+	return cause;
+}
+
 /** Lets go of the error the island keeps for `kept`. */
 function release(kept: Kept): undefined {
 	call(kept.island, entryName(kept.island, "error_release"), kept.address);
 	return undefined;
 }
 
+const KEPT_ERROR = { source: sourceOfKept, description: descriptionOfKept, cause: causeOfKept };
+
 const SHOWN: ErrorVtable = {
-	source: sourceOfKept,
-	Error: { source: sourceOfKept },
+	...KEPT_ERROR,
+	Error: KEPT_ERROR,
 	Debug: { fmt: (kept, into) => formatKept(kept, true, into) },
 	Display: { fmt: (kept, into) => formatKept(kept, false, into) },
 };
@@ -176,7 +204,7 @@ export function islandIoError(island: Island): Wire<IoError> {
 						writeU64(writer, data.address);
 						return;
 					}
-					const copied = objectCopy(repr.error);
+					const copied = payloadCopy(repr.error);
 					if (copied === undefined) {
 						writeU8(writer, 4);
 						kinds.encode(writer, repr.kind);
@@ -230,11 +258,22 @@ export function islandIoError(island: Island): Wire<IoError> {
 	};
 }
 
-/** A reference to an error trait object that `island` keeps, which it gives back. */
+/**
+ * A reference to an error trait object: one `island` keeps, which it gives back, or the
+ * program's, which the program answers and lends `island` by a handle.
+ */
 export function islandErrorObject(island: Island): Wire<Dyn<ErrorVtable>> {
 	return {
-		encode() {
-			throw new Error("an error trait object crosses to an island only as what it gives back");
+		encode(writer, value) {
+			// An error this crate's support keeps goes back to it where it is.
+			const { data } = value;
+			if (data instanceof Kept && data.island.instance === island.instance && data.island.key === island.key) {
+				writeU8(writer, 0);
+				writeU64(writer, data.address);
+				return;
+			}
+			writeU8(writer, 1);
+			writeU64(writer, lend(island.instance.host.errors, value));
 		},
 		decode: (reader) => shown(island, reader),
 	};

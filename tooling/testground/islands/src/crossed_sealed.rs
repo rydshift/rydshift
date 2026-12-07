@@ -3,13 +3,16 @@
 //! can name or variants that may grow, cross field by field through that crate's codec: the
 //! crate that hands one to its island writes the codec into that crate, and its own reaches it
 //! there. Given, given back, lent and changed through a mutable borrow; one holds a type private
-//! to its crate, one is declared in a module between braces, one is re-exported, and one is of a
-//! crate with island functions of its own. Text that lives for the run crosses in one and in a
-//! struct of the crate's: read by the island, kept once for each text, and given back.
+//! to its crate, one is declared in a module between braces, one is re-exported, one is of a
+//! crate with island functions of its own, one is generic over what it holds, which the crate
+//! instantiates that crate's generic codec at, and one borrows text. Text that lives for the run
+//! crosses in one and in a struct of the crate's: read by the island, kept once for each text,
+//! and given back. A struct holding a list of such texts is given back and then lent, as bytes
+//! both ways.
 
 use fixtures_islands_dependency::Receipt;
 use fixtures_islands_sealed_dependency::inner::Stamp;
-use fixtures_islands_sealed_dependency::{Level, Note, Sample, Unsupported};
+use fixtures_islands_sealed_dependency::{Level, Note, Sample, Unsupported, Window, Wrapped};
 
 use crate::aside::set_aside;
 
@@ -102,6 +105,48 @@ fn island_tag() -> Tagged {
     }
 }
 
+fn unwrapped(wrapped: Wrapped<u32>) -> u32 {
+    set_aside!();
+    wrapped.value * 2 + u32::from(wrapped.mark())
+}
+
+fn rewrapped(wrapped: Wrapped<String>) -> Wrapped<String> {
+    set_aside!();
+    Wrapped::new(format!("{}!", wrapped.value))
+}
+
+fn window_length(window: Window<'_>) -> usize {
+    set_aside!();
+    window.text.len() + window.start()
+}
+
+/// What a run found, with the names of what it dropped, given back and then lent.
+#[derive(Debug, Clone, PartialEq)]
+struct Finding {
+    name: String,
+    dropped: Vec<&'static str>,
+}
+
+fn findings(names: &[&str]) -> Vec<Finding> {
+    set_aside!();
+    names
+        .iter()
+        .map(|name| Finding {
+            name: (*name).to_owned(),
+            dropped: if name.len() > 3 {
+                vec!["readonly", "default"]
+            } else {
+                vec!["default"]
+            },
+        })
+        .collect()
+}
+
+fn reported(finding: &Finding) -> String {
+    set_aside!();
+    format!("{}: {}", finding.name, finding.dropped.join(", "))
+}
+
 fn receipt(total: u32) -> Receipt {
     set_aside!();
     Receipt::new(total)
@@ -133,8 +178,23 @@ pub fn main() {
     println!("{}", unsupported_named(Unsupported::of_type(Some(leaked))));
     println!("{:?} {:?}", unsupported(Some("map key")), unsupported(None));
     println!("{:?}", unsupported(Some("map key")).named());
-    let tagged = retagged(Tagged { tag: "first", count: 1 }, "second");
+    let tagged = retagged(
+        Tagged {
+            tag: "first",
+            count: 1,
+        },
+        "second",
+    );
     println!("{tagged:?} {}", tagged.tag.len());
     println!("{:?}", retagged(tagged, tagged.tag));
     println!("{:?}", island_tag());
+    for finding in findings(&["one", "three"]) {
+        println!("{} {:?}", reported(&finding), finding.dropped);
+    }
+    let wrapped = Wrapped::new(4);
+    println!("{} {}", unwrapped(wrapped), wrapped.mark());
+    println!("{:?}", rewrapped(Wrapped::new(String::from("wrapped"))));
+    let text = String::from("windowed");
+    let window = Window::new(&text);
+    println!("{} {}", window_length(window), window.start());
 }

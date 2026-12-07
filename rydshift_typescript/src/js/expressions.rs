@@ -2,9 +2,9 @@
 
 use oxc_ast::ast::{
     Argument, ArrayExpressionElement, AssignmentOperator, AssignmentTarget, BigintBase,
-    BinaryOperator, Expression, IdentifierName, LogicalOperator, NumberBase, ObjectPropertyKind,
-    PropertyKey, PropertyKind, SimpleAssignmentTarget, TSType, TSTypeParameterInstantiation,
-    UnaryOperator,
+    BinaryOperator, ChainElement, Expression, IdentifierName, LogicalOperator, NumberBase,
+    ObjectPropertyKind, PropertyKey, PropertyKind, SimpleAssignmentTarget, TSType,
+    TSTypeParameterInstantiation, UnaryOperator,
 };
 use oxc_span::SPAN;
 
@@ -156,6 +156,20 @@ impl<'a> Js<'a> {
         let types = (!types.is_empty())
             .then(|| TSTypeParameterInstantiation::boxed(SPAN, self.vec(types), self));
         Expression::new_call_expression(SPAN, callee, types, arguments, false, self)
+    }
+
+    /// `callee?.(arguments)`: the call where `callee` is a function, undefined where it is.
+    pub fn optional_call(
+        &self,
+        callee: Expression<'a>,
+        arguments: impl IntoIterator<Item = Expression<'a>>,
+    ) -> Expression<'a> {
+        let arguments = self.vec(arguments.into_iter().map(Argument::from));
+        Expression::new_chain_expression(
+            SPAN,
+            ChainElement::new_call_expression(SPAN, callee, None, arguments, true, self),
+            self,
+        )
     }
 
     /// `callee(arguments, ...spread)`: the elements of `spread` are separate arguments.

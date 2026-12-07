@@ -45,6 +45,10 @@ pub enum StdTraitMethodName {
     TypeId,
     /// `Error::source`.
     Source,
+    /// `Error::description`, deprecated, whose default is a text that says so.
+    Description,
+    /// `Error::cause`, deprecated, whose default is `source`.
+    Cause,
     /// A method of `Hasher`.
     Hasher(HasherMethod),
     /// A method of `fmt::Write`.
@@ -61,6 +65,8 @@ pub enum StdTraitMethodName {
     Report,
     /// `BuildHasher::build_hasher`: a hasher made by the impl.
     BuildHasher,
+    /// `BuildHasher::hash_one`: the impl's own, or the hash of the value by a hasher it makes.
+    HashOne,
 }
 
 /// A method of `RangeBounds`.

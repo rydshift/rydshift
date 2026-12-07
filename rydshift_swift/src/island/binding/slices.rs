@@ -5,7 +5,7 @@
 use rydshift_ir::island::home::Scalar;
 use rydshift_ir::symbol::SpanId;
 
-use super::{Names, closure_of, island_member};
+use super::{FreshNames, Names, closure_of, island_member};
 use crate::SwiftCodegen;
 use crate::runtime::island::IslandMember;
 use crate::swift::{Expression, Type as SwiftType};

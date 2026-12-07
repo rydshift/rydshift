@@ -10,20 +10,20 @@ use std::path::PathBuf;
 use oxc_allocator::Allocator;
 use oxc_ast::ast::{Expression as JsExpression, Program, SourceType, Statement};
 use oxc_span::SPAN;
-use rydshift_ir::Module;
 use rydshift_ir::backend::{Items, OutputFile};
 use rydshift_ir::call::{Call, CallItem};
 use rydshift_ir::expression::{Expression, ExpressionKind};
 use rydshift_ir::host::web::workers::{ClosureInstances, ValueInstances, WorkerFunction};
 use rydshift_ir::item::{ConstantKind, Item};
+use rydshift_ir::reach::reached_dependencies;
 use rydshift_ir::references::{References, item_symbols};
 use rydshift_ir::symbol::{CallerLocation, SpanId, SymbolId};
 use rydshift_ir::types::Type;
+use rydshift_ir::{Module, Origin};
 
 use super::super::index::CrateIndex;
 use super::super::paths::{
-    linked_registrations_specifier, module_file, registrations_file, relative_specifier,
-    styled_address,
+    linked_crate_specifier, module_file, registrations_file, relative_specifier, styled_address,
 };
 use super::super::runtime::island::IslandMember;
 use super::super::{CrateContext, TsCodegen};
@@ -294,9 +294,24 @@ pub(crate) fn registrations_module(context: &CrateContext<'_>) -> Option<OutputF
             ))
         })
         .collect();
-    statements.extend(krate.linked.iter().map(|linked| {
-        js.import_for_effect(&linked_registrations_specifier(&file, linked, imports))
-    }));
+    // A dependency the build generates nothing of has no registrations to load.
+    let reached = reached_dependencies(krate, context.items);
+    statements.extend(
+        krate
+            .linked
+            .iter()
+            .filter(|linked| {
+                !matches!(linked.origin, Origin::Dependency { .. }) || reached.contains(&linked.key)
+            })
+            .map(|linked| {
+                js.import_for_effect(&linked_crate_specifier(
+                    &file,
+                    linked,
+                    &format!("{}.registrations", linked.name),
+                    imports,
+                ))
+            }),
+    );
     let program = Program::new(
         SPAN,
         SourceType::ts(),

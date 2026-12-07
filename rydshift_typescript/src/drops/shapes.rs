@@ -207,6 +207,8 @@ pub(super) fn std_drop(std_type: StdType) -> StdDrop {
             | FsType::FileTimes
             | FsType::TryLockError,
         )
+        // A command holds text and what each stream is, and an output a status and bytes.
+        | StdType::Process(_)
         // An empty stream, a variant, or what no value of exists.
         | StdType::ProcMacro(_)
         | StdType::WriterPanicked

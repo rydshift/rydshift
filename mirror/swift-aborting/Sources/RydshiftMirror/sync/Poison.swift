@@ -94,6 +94,21 @@ public enum TryLockError<T> {
             }
         }
     }
+    /// `Error` of it, which has no source, but whose deprecated cause is the `PoisonError` it holds,
+    /// laid out as `Laid` says.
+    public enum Error<Laid: TypeLayoutKind>: ErrorWitness {
+        public typealias Value = TryLockError<T>
+        public typealias Bound0 = TryLockError<T>.Debug
+        public typealias Bound1 = TryLockError<T>.Display
+
+        public static func cause(_ value: TryLockError<T>) -> DynError? {
+            guard case .poisoned(let poisoned) = value else { return nil }
+            return DynError.sourceless(
+                { (formatter: Formatter) -> FmtResult in PoisonError<T>.Display.fmt(poisoned, formatter) },
+                { (formatter: Formatter) -> FmtResult in PoisonError<T>.Debug.fmt(poisoned, formatter) },
+                Laid.rust, .held(DynError.Held(Laid.id(), shared: poisoned)))
+        }
+    }
 }
 
 extension DebugStruct {

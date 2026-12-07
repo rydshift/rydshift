@@ -35,7 +35,7 @@ function compareTuple(left: TupleValue, right: TupleValue, records: readonly Ord
 type PartDrops = readonly (((value: unknown) => void) | undefined)[];
 
 /** What drops each part of a tuple, where it has anything to drop. */
-type TupleDrops<T extends TupleValue> = { readonly [K in keyof T]: ((value: T[K]) => void) | undefined };
+export type TupleDrops<T extends TupleValue> = { readonly [K in keyof T]: ((value: T[K]) => void) | undefined };
 
 /**
  * Each part cloned in order. When one panics, the parts already cloned are dropped, the last

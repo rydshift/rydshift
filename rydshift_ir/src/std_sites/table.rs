@@ -2610,6 +2610,71 @@ pub fn location(site: StdPanicSite) -> (SiteFile, u32, u32) {
             125,
             37,
         ),
+        StdPanicSite::Iterators(IteratorsSite::CollectFromIter) => (
+            SiteFile::Library("library/core/src/iter/traits/iterator.rs"),
+            2100,
+            9,
+        ),
+        StdPanicSite::Iterators(IteratorsSite::SumSum) => (
+            SiteFile::Library("library/core/src/iter/traits/iterator.rs"),
+            3694,
+            9,
+        ),
+        StdPanicSite::Iterators(IteratorsSite::ProductProduct) => (
+            SiteFile::Library("library/core/src/iter/traits/iterator.rs"),
+            3726,
+            9,
+        ),
+        StdPanicSite::Iterators(IteratorsSite::ExtendOneExtend) => (
+            SiteFile::Library("library/core/src/iter/traits/collect.rs"),
+            421,
+            14,
+        ),
+        StdPanicSite::Iterators(IteratorsSite::PartitionExtendOneLeft) => (
+            SiteFile::Library("library/core/src/iter/traits/iterator.rs"),
+            2295,
+            26,
+        ),
+        StdPanicSite::Iterators(IteratorsSite::PartitionExtendOneRight) => (
+            SiteFile::Library("library/core/src/iter/traits/iterator.rs"),
+            2297,
+            27,
+        ),
+        StdPanicSite::Iterators(IteratorsSite::TupleExtendOne) => (
+            SiteFile::Library("library/core/src/iter/traits/collect.rs"),
+            658,
+            1,
+        ),
+        StdPanicSite::Iterators(IteratorsSite::ExtendOneUncheckedExtendOne) => (
+            SiteFile::Library("library/core/src/iter/traits/collect.rs"),
+            449,
+            14,
+        ),
+        StdPanicSite::Iterators(IteratorsSite::TupleExtendReserve) => (
+            SiteFile::Library("library/core/src/iter/traits/collect.rs"),
+            658,
+            1,
+        ),
+        StdPanicSite::Iterators(IteratorsSite::SingleExtendExtend) => (
+            SiteFile::Library("library/core/src/iter/traits/collect.rs"),
+            491,
+            16,
+        ),
+        StdPanicSite::Iterators(IteratorsSite::SingleExtendOne) => (
+            SiteFile::Library("library/core/src/iter/traits/collect.rs"),
+            495,
+            16,
+        ),
+        StdPanicSite::Iterators(IteratorsSite::SingleExtendReserve) => (
+            SiteFile::Library("library/core/src/iter/traits/collect.rs"),
+            499,
+            16,
+        ),
+        StdPanicSite::Iterators(IteratorsSite::SingleFromIterExtend) => (
+            SiteFile::Library("library/core/src/iter/traits/collect.rs"),
+            536,
+            13,
+        ),
         StdPanicSite::Iterators(IteratorsSite::CycleClone) => (
             SiteFile::Library("library/core/src/iter/adapters/cycle.rs"),
             12,

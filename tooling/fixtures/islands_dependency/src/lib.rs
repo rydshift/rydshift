@@ -54,6 +54,12 @@ pub fn stamped(label: &'static str) -> usize {
     label.len()
 }
 
+/// Names the system allocator, which nothing translated has: the function cannot be translated,
+/// so a crate that calls it calls it from its island, where this crate is compiled as it is.
+pub fn allocator(word: &str) -> String {
+    format!("{word} {:?}", std::alloc::System)
+}
+
 /// A receipt whose stamp only this crate can name: a crate that hands one to its own island
 /// writes its codec into this crate's island, beside this crate's own island functions.
 #[derive(Debug, Clone, PartialEq)]

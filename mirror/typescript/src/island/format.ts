@@ -1,6 +1,7 @@
-import { FmtError, type FmtResult, type FormatSpec, type Formatter, writeStrFormatter } from "../fmt/fmt.ts";
+import { FmtError, type FmtResult, type FormatSpec, Formatter, StringSink, writeStrFormatter } from "../fmt/fmt.ts";
 import { char } from "./codec.ts";
-import { type Encoder, type Wire, type Writer, writeU16, writeU8 } from "./wire.ts";
+import { readSpec } from "./host-errors.ts";
+import { type Encoder, type Reader, text, type Wire, type Writer, writeU16, writeU8 } from "./wire.ts";
 
 /** The number an alignment crosses as, after 0 for none. */
 function alignment(align: FormatSpec["align"]): number {
@@ -56,6 +57,23 @@ export const formatter: Encoder<Formatter> = {
 		count(writer, spec.width);
 		count(writer, spec.precision);
 		writeU8(writer, debugHex(spec.debugHex));
+	},
+};
+
+/**
+ * A formatter the island lends the program for a call it forwards: one of the island's options,
+ * which writes into text that goes back after the answer, for the island to write where its own
+ * formatter writes.
+ */
+export const lentFormatter = {
+	decode(reader: Reader): Formatter {
+		return new Formatter(readSpec(reader), new StringSink());
+	},
+	encode(writer: Writer, value: Formatter): undefined {
+		if (!(value.sink instanceof StringSink)) {
+			throw new Error("a formatter the island lent writes into text of its own");
+		}
+		text.encode(writer, value.sink.text);
 	},
 };
 

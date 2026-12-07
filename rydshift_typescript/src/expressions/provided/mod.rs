@@ -22,6 +22,7 @@ use crate::calls::records::members::runtime_dictionary;
 #[derive(Clone, Copy)]
 struct Site<'s> {
     provided: &'s ProvidedCall,
+    /// What the impl's own of a method is handed, as the method takes it.
     arguments: &'s [Expression],
     span: SpanId,
 }
@@ -48,7 +49,7 @@ impl<'a> TsCodegen<'_, 'a> {
         }
         let site = Site {
             provided,
-            arguments,
+            arguments: &provided.operands,
             span,
         };
         let js = &self.js;

@@ -17,9 +17,10 @@ use rydshift_ir::symbol::{SpanId, SymbolId};
 use rydshift_ir::types::{ArrayLength, IntType, Type};
 
 use crate::SwiftCodegen;
-use crate::runtime::Runtime;
 use crate::runtime::island::{Codec, IslandMember};
+use crate::runtime::{IslandType, Runtime};
 use crate::swift::{Argument, Expression, Statement};
+use crate::types::stepped;
 
 /// The field of a value that stays in an island: the handle it is held by.
 pub(crate) const HANDLE: &str = "_handle";
@@ -29,7 +30,9 @@ const CODEC: &str = "_islandCodec";
 
 /// `IslandCodecs.<codec>`.
 pub(crate) fn codecs(codec: Codec) -> Expression {
-    Runtime::IslandCodecs.value().member(codec.as_str())
+    Runtime::Island(IslandType::Codecs)
+        .value()
+        .member(codec.as_str())
 }
 
 /// `&name`: a variable handed to be changed.
@@ -79,6 +82,16 @@ impl SwiftCodegen<'_> {
         if let Some(scalar) = Scalar::of(ty) {
             return Some(codecs(Codec::Scalar(scalar)));
         }
+        // A value of a slot crosses as its entry, by the holder of the slot's values.
+        let held = self
+            .slot_codecs
+            .borrow()
+            .iter()
+            .find(|(slot, _, _)| slot == ty)
+            .map(|(_, holder, member)| (holder.clone(), *member));
+        if let Some((holder, member)) = held {
+            return Some(Expression::name(&holder).member(member));
+        }
         let applied = |codec: Codec, parts: &[Type]| -> Option<Expression> {
             let parts = parts
                 .iter()
@@ -88,6 +101,7 @@ impl SwiftCodegen<'_> {
         };
         match ty {
             Type::Unit => Some(codecs(Codec::Unit)),
+            Type::Std(StdType::PhantomData, _) => Some(codecs(Codec::PhantomData)),
             Type::Str => Some(codecs(Codec::Text)),
             Type::Std(StdType::String, _) => Some(codecs(Codec::String)),
             Type::Std(StdType::FmtError, _) => Some(codecs(Codec::FmtError)),
@@ -108,7 +122,17 @@ impl SwiftCodegen<'_> {
                 Some(codecs(Codec::HandleElements))
             }
             Type::Slice(_) if self.kept_elements(ty) => Some(codecs(Codec::HandleElements)),
-            // What is borrowed crosses as what it borrows, which a shared borrow is in Swift.
+            // What is borrowed crosses as what it borrows, which a shared borrow is in Swift, and
+            // an allocation shared with the island inside it is lent for the call.
+            Type::Reference {
+                mutable: false,
+                pointee,
+            } if rydshift_ir::island::shared::holds_shared(pointee, &|symbol| {
+                self.context.index.adt(symbol).and_then(|adt| adt.fields())
+            }) =>
+            {
+                Some(codecs(Codec::Lending).call(vec![self.island_codec(pointee, span)?]))
+            }
             Type::Reference {
                 mutable: false,
                 pointee,
@@ -125,6 +149,22 @@ impl SwiftCodegen<'_> {
             Type::Std(StdType::Option, arguments) => match arguments.first() {
                 Some(payload) => applied(Codec::Option, std::slice::from_ref(payload)),
                 None => self.uncrossed(span, "an option of nothing"),
+            },
+            // One allocation the program and the island share, reached through its entries.
+            Type::Std(StdType::Rc, arguments) => match arguments.first() {
+                Some(value) => {
+                    self.import_island()?;
+                    Some(
+                        codecs(Codec::Shared)
+                            .call(vec![self.island_entries(), self.island_codec(value, span)?]),
+                    )
+                }
+                None => self.uncrossed(span, "an `Rc` of nothing"),
+            },
+            // A number that is never zero is held as its integer, and crosses as one.
+            Type::Std(StdType::NonZero, arguments) => match arguments.first() {
+                Some(integer) => self.island_codec(integer, span),
+                None => self.uncrossed(span, "a number that is never zero of no integer"),
             },
             // An owned path is the vector of its bytes, and a borrowed one those bytes.
             Type::Std(StdType::Path(PathType::OsString | PathType::PathBuf), _) => {
@@ -151,14 +191,25 @@ impl SwiftCodegen<'_> {
                 parts.push(Expression::Metatype(self.key_ord_witness(key, span)?));
                 Some(codecs(codec).call(parts))
             }
+            Type::Std(StdType::Ordering, _) => Some(codecs(Codec::Ordering)),
+            Type::Std(StdType::ExitCode, _) => Some(codecs(Codec::ExitCode)),
+            // A range is its ends, as the runtime holds it: stepped or as a value.
+            Type::Std(StdType::Range, arguments) => match arguments.as_slice() {
+                [bound] if stepped(bound) => applied(Codec::Range, arguments),
+                [_] => applied(Codec::ValueRange, arguments),
+                _ => self.uncrossed(span, "a range of other than one type"),
+            },
             Type::Std(StdType::Cow, arguments) => match arguments.as_slice() {
                 [_, _] => applied(Codec::Cow, arguments),
                 _ => self.uncrossed(span, "a `Cow` without what it borrows and owns"),
             },
-            Type::Std(StdType::Result, arguments) => match arguments.as_slice() {
-                [_, _] => applied(Codec::Result, arguments),
-                _ => self.uncrossed(span, "a result of other than two types"),
-            },
+            // The IR holds a `ControlFlow` as a result, what continues first.
+            Type::Std(StdType::Result | StdType::ControlFlow, arguments) => {
+                match arguments.as_slice() {
+                    [_, _] => applied(Codec::Result, arguments),
+                    _ => self.uncrossed(span, "a result of other than two types"),
+                }
+            }
             Type::Array {
                 element,
                 length: ArrayLength::Constant(length),
@@ -213,8 +264,11 @@ impl SwiftCodegen<'_> {
     /// that crosses as its value does, or a field of a type that does.
     fn crosses(&self, symbol: SymbolId) -> bool {
         let mut found = BTreeSet::new();
-        for (payload, _) in &self.context.krate.island_payloads {
-            self.crossing_types(&Type::Adt(*payload, Vec::new(), Box::default()), &mut found);
+        for payload in &self.context.krate.island_payloads {
+            self.crossing_types(
+                &Type::Adt(payload.symbol, Vec::new(), Box::default()),
+                &mut found,
+            );
         }
         let mut signature = |function: &Function| {
             if let Code::Island(island) = &function.code {
@@ -222,6 +276,14 @@ impl SwiftCodegen<'_> {
                     self.crossing_types(&param.ty, &mut found);
                 }
                 self.crossing_types(&function.output, &mut found);
+                // What the island hands the program's methods through a proxy, and what they
+                // give back, crosses too.
+                for method in island.proxied.iter().flat_map(|proxied| &proxied.methods) {
+                    for (ty, _) in &method.inputs {
+                        self.crossing_types(ty, &mut found);
+                    }
+                    self.crossing_types(&method.output, &mut found);
+                }
             }
         };
         for item in self

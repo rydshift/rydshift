@@ -17,6 +17,7 @@ mod viewed;
 pub(crate) use c_text::CText;
 pub(crate) use concurrency::Concurrency;
 pub(crate) use conversion::Conversion;
+pub(crate) use island::IslandType;
 pub(crate) use layouts::LayoutName;
 pub(crate) use programs::{Arithmetic, Form, ProgramName, SideHolder, SideMember, SideOf};
 pub(crate) use reading::Reading;
@@ -174,6 +175,11 @@ pub(crate) enum Runtime {
     FsDirBuilder,
     FsFileTimes,
     FsTryLockError,
+    /// `std::process`'s command, streams, wait status and finished output.
+    ProcessCommand,
+    ProcessStdio,
+    ProcessExitStatus,
+    ProcessOutput,
     NormalizeError,
     BytesSide,
     CowSide,
@@ -241,6 +247,8 @@ pub(crate) enum Runtime {
     BorrowMutError,
     PartialEqWitness,
     EqPartialEq,
+    AssertedPartialEq,
+    EqWitness,
     PartialOrdWitness,
     Peekable,
     Piece,
@@ -295,6 +303,8 @@ pub(crate) enum Runtime {
     TupleDebug,
     TupleExtend,
     ExtendedField,
+    SingleExtend,
+    SingleFromIterator,
     ExtendCloned,
     ExtendCopied,
     ExtendMapped,
@@ -477,18 +487,8 @@ pub(crate) enum Runtime {
     StdLocations,
     Location,
     OwnedProvided,
-    Island,
-    IslandCodec,
-    IslandCodecs,
-    IslandEntries,
-    IslandHandle,
-    /// A slice of values that stay in an island, by where its elements are and how many.
-    IslandElements,
-    IslandKept,
-    /// What makes an error object whose value crosses to an island as itself.
-    IslandPayloads,
-    IslandReader,
-    IslandWriter,
+    /// A declaration of the runtime's for islands.
+    Island(IslandType),
     PanicHookInfo,
     IoError,
 }

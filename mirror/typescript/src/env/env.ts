@@ -53,6 +53,11 @@ function variables(): Map<string, [OsBytes, OsBytes]> {
 	return environment;
 }
 
+/** The environment's names and values, in its order, as a child that inherits it is given them. */
+export function environmentPairs(): readonly (readonly [OsBytes, OsBytes])[] {
+	return [...variables().values()];
+}
+
 /** What `setenv` and `unsetenv` refuse a name for: none, `=` in it, `EINVAL`. */
 function refusedName(key: readonly number[]): IoError | undefined {
 	if (key.includes(0)) return interiorNul();

@@ -11,7 +11,7 @@ extension VecDeque {
         public typealias Value = VecDeque<T>
         public typealias A = T
 
-        public static func fromIter<I, Witness0: IntoIteratorWitness>(_ iterable: I, _ witness0: Witness0.Type)-> VecDeque<T> where Witness0.Value == I, Witness0.Item == T
+        public static func fromIter<I, Witness0: IntoIteratorWitness>(_ iterable: I, _ witness0: Witness0.Type, at location: Location)-> VecDeque<T> where Witness0.Value == I, Witness0.Item == T
         {
             VecDeque<T>.gathered(madeIterator(iterable, witness0), VecGrowth(Items.self))
         }
@@ -28,7 +28,7 @@ extension BinaryHeap {
         public typealias A = T
 
         public static func fromIter<I, Witness0: IntoIteratorWitness>(
-            _ iterable: I, _ witness0: Witness0.Type
+            _ iterable: I, _ witness0: Witness0.Type, at location: Location
         ) -> BinaryHeap<T> where Witness0.Value == I, Witness0.Item == T {
             BinaryHeap.from(
                 madeIterator(iterable, witness0), Ordered.self, VecGrowth(Items.self), Glue.drop)
@@ -44,7 +44,7 @@ extension BTreeSet {
         public typealias Value = BTreeSet<T>
         public typealias A = T
 
-        public static func fromIter<I, Witness0: IntoIteratorWitness>(_ iterable: I, _ witness0: Witness0.Type)-> BTreeSet<T> where Witness0.Value == I, Witness0.Item == T
+        public static func fromIter<I, Witness0: IntoIteratorWitness>(_ iterable: I, _ witness0: Witness0.Type, at location: Location)-> BTreeSet<T> where Witness0.Value == I, Witness0.Item == T
         {
             BTreeSet<T>.gathered(madeIterator(iterable, witness0), Ordered.self, Comparing.self, Layout.layout)
         }
@@ -59,7 +59,7 @@ extension BTreeMap {
         public typealias Value = BTreeMap<K, V>
         public typealias A = (K, V)
 
-        public static func fromIter<I, Witness0: IntoIteratorWitness>(_ iterable: I, _ witness0: Witness0.Type)-> BTreeMap<K, V> where Witness0.Value == I, Witness0.Item == (K, V)
+        public static func fromIter<I, Witness0: IntoIteratorWitness>(_ iterable: I, _ witness0: Witness0.Type, at location: Location)-> BTreeMap<K, V> where Witness0.Value == I, Witness0.Item == (K, V)
         {
             BTreeMap<K, V>.gathered(
                 madeIterator(iterable, witness0), Ordered.self, Comparing.self, Layout.layout)
@@ -82,7 +82,7 @@ extension HashSet {
         public typealias Value = HashSet<T, S>
         public typealias A = T
 
-        public static func fromIter<I, Witness0: IntoIteratorWitness>(_ iterable: I, _ witness0: Witness0.Type)-> HashSet<T, S> where Witness0.Value == I, Witness0.Item == T
+        public static func fromIter<I, Witness0: IntoIteratorWitness>(_ iterable: I, _ witness0: Witness0.Type, at location: Location)-> HashSet<T, S> where Witness0.Value == I, Witness0.Item == T
         {
             let state = Making.default()
             let items: Iter<T>
@@ -110,7 +110,7 @@ extension HashMap {
         public typealias Value = HashMap<K, V, S>
         public typealias A = (K, V)
 
-        public static func fromIter<I, Witness0: IntoIteratorWitness>(_ iterable: I, _ witness0: Witness0.Type)-> HashMap<K, V, S> where Witness0.Value == I, Witness0.Item == (K, V)
+        public static func fromIter<I, Witness0: IntoIteratorWitness>(_ iterable: I, _ witness0: Witness0.Type, at location: Location)-> HashMap<K, V, S> where Witness0.Value == I, Witness0.Item == (K, V)
         {
             let state = Making.default()
             let items: Iter<(K, V)>
@@ -126,33 +126,34 @@ extension HashMap {
 
 extension Option {
     /// `FromIterator<Option<A>>` of `Option<V>`, where `Inner` is `V`'s `FromIterator<A>`: what
-    /// `Inner` builds of the payloads, until one is a `None`. Generic code is handed it only for
-    /// items without a destructor, so what it built drops nothing.
-    public enum FromIterator<Inner: FromIteratorWitness>: FromIteratorWitness where Inner.Value == T {
+    /// `Inner` builds of the payloads, until one is a `None`, when `Glue` drops what it built.
+    public enum FromIterator<Inner: FromIteratorWitness, Glue: DropGlue>: FromIteratorWitness
+    where Inner.Value == T, Glue.Value == T {
         public typealias Value = T?
         public typealias A = Inner.A?
 
-        public static func fromIter<Given, Witness0: IntoIteratorWitness>(_ iterable: Given, _ witness0: Witness0.Type)-> T? where Witness0.Value == Given, Witness0.Item == Inner.A?
+        public static func fromIter<Given, Witness0: IntoIteratorWitness>(_ iterable: Given, _ witness0: Witness0.Type, at location: Location)-> T? where Witness0.Value == Given, Witness0.Item == Inner.A?
         {
             madeIterator(iterable, witness0).collectOption({ (payloads: Iter<Inner.A>) -> T in
-                Inner.fromIter(payloads, Iterable<Iterating<Inner.A>>.self)
-            }, nil)
+                Inner.fromIter(payloads, Iterable<Iterating<Inner.A>>.self, at: StdLocations.current.iterators.collectFromIter)
+            }, { (made: T) in Glue.drop(made) })
         }
     }
 }
 
 extension RustResult {
     /// `FromIterator<Result<A, E>>` of `Result<V, E>`: what `Inner` builds of what is `Ok`, until
-    /// one is an `Err`.
-    public enum FromIterator<Inner: FromIteratorWitness>: FromIteratorWitness where Inner.Value == T {
+    /// one is an `Err`, when `Glue` drops what it built.
+    public enum FromIterator<Inner: FromIteratorWitness, Glue: DropGlue>: FromIteratorWitness
+    where Inner.Value == T, Glue.Value == T {
         public typealias Value = RustResult<T, E>
         public typealias A = RustResult<Inner.A, E>
 
-        public static func fromIter<Given, Witness0: IntoIteratorWitness>(_ iterable: Given, _ witness0: Witness0.Type)-> RustResult<T, E> where Witness0.Value == Given, Witness0.Item == RustResult<Inner.A, E>
+        public static func fromIter<Given, Witness0: IntoIteratorWitness>(_ iterable: Given, _ witness0: Witness0.Type, at location: Location)-> RustResult<T, E> where Witness0.Value == Given, Witness0.Item == RustResult<Inner.A, E>
         {
             madeIterator(iterable, witness0).collectResult({ (payloads: Iter<Inner.A>) -> T in
-                Inner.fromIter(payloads, Iterable<Iterating<Inner.A>>.self)
-            }, nil)
+                Inner.fromIter(payloads, Iterable<Iterating<Inner.A>>.self, at: StdLocations.current.iterators.collectFromIter)
+            }, { (made: T) in Glue.drop(made) })
         }
     }
 }

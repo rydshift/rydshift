@@ -9,6 +9,7 @@ use rustc_middle::ty::{GenericParamDefKind, TyCtxt};
 use rydshift_ir::island::path::{Forced, ItemPath};
 use rydshift_ir::symbol::SymbolId;
 
+use super::crossing::proxies::values::is_values_module;
 use crate::resolve::Resolver;
 
 /// What `[island]` sets aside of a crate, and what is wrong with what it names.
@@ -78,6 +79,16 @@ fn unaddressable(tcx: TyCtxt<'_>, def: LocalDefId) -> Option<&'static str> {
 pub(super) fn forced_items(resolver: &Resolver<'_>, forced: &Forced) -> ForcedItems {
     let tcx = resolver.tcx;
     let mut items = ForcedItems::default();
+    // Every function the driver wrote for the island values is an island function, generic or
+    // not; the methods of their impls are the program's.
+    for def in tcx.hir_crate_items(()).definitions() {
+        let in_values = tcx
+            .opt_local_parent(def)
+            .is_some_and(|parent| is_values_module(tcx, parent));
+        if in_values && tcx.def_kind(def) == DefKind::Fn {
+            items.symbols.extend(resolver.symbol_of(def.to_def_id()));
+        }
+    }
     if forced.is_empty() {
         return items;
     }

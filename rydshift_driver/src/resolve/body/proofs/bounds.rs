@@ -35,38 +35,46 @@ impl<'tcx> ProofCx<'_, 'tcx> {
         let trait_def = tcx.trait_of_assoc(associated_def)?;
         let parent = RustTraitRef::from_assoc(tcx, trait_def, alias.args);
         let associated = associated_type_id(self.resolver, associated_def)?;
+        // The bound itself is taken before one that only implies it, as a standard record holds
+        // none of its supertraits, which the type's bounds hold beside it.
+        let mut chosen = None;
         for (bound_index, (clause, _, _)) in self
             .associated_runtime_clauses(associated_def, alias.args)
             .into_iter()
             .enumerate()
         {
-            let Some(supertraits) = self.supertrait_steps(clause, selected, span) else {
+            let Some(steps) = self.supertrait_steps(clause, selected, span) else {
                 continue;
             };
-            // What the impl's proofs of the type's bounds need of its own parameters, the use
-            // hands the record's member of the bound (`layouts/associated.rs`).
-            let layouts = (self.resolver.is_user(associated_def)
-                && generic_over_values(tcx, associated_def))
-            .then(|| {
-                self.resolver.layout_site(
-                    self.owner,
-                    span,
-                    DemandKind::Requirement {
-                        method: associated_def,
-                        arguments: alias.args,
-                    },
-                )
-            });
-            return Some(ProofSource::AssociatedTypeBound {
-                source: Box::new(self.selected_proof(parent, span)),
-                associated,
-                bound_index,
-                supertraits,
-                own: self.associated_own_proofs(associated_def, alias.args, span),
-                layouts,
-            });
+            if steps.is_empty() {
+                chosen = Some((bound_index, steps));
+                break;
+            }
+            chosen.get_or_insert((bound_index, steps));
         }
-        None
+        let (bound_index, supertraits) = chosen?;
+        // What the impl's proofs of the type's bounds need of its own parameters, the use hands
+        // the record's member of the bound (`layouts/associated.rs`).
+        let layouts = (self.resolver.is_user(associated_def)
+            && generic_over_values(tcx, associated_def))
+        .then(|| {
+            self.resolver.layout_site(
+                self.owner,
+                span,
+                DemandKind::Requirement {
+                    method: associated_def,
+                    arguments: alias.args,
+                },
+            )
+        });
+        Some(ProofSource::AssociatedTypeBound {
+            source: Box::new(self.selected_proof(parent, span)),
+            associated,
+            bound_index,
+            supertraits,
+            own: self.associated_own_proofs(associated_def, alias.args, span),
+            layouts,
+        })
     }
 
     pub(super) fn associated_runtime_clauses(

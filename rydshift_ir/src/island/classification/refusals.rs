@@ -29,7 +29,7 @@ pub enum CannotCross {
     /// Its impl is not source the export could name it through.
     ImplFromMacro,
     /// Its impl names its type or its trait by a path that starts from the impl's own
-    /// module somewhere other than its beginning, or with a lifetime.
+    /// module somewhere other than its beginning.
     ImplNamedFromWithin,
     /// It asks where it was called from, and the export is nowhere in the program.
     TrackCaller,
@@ -52,6 +52,177 @@ pub enum CannotCross {
         analysed: u32,
         island: u32,
     },
+    /// A type parameter no host proxy can stand for, as the program calls the function.
+    Unproxied {
+        parameter: String,
+        why: Box<Unproxied>,
+    },
+}
+
+/// What keeps a type parameter of a generic function from being instantiated at a host proxy.
+#[derive(Clone, PartialEq, Eq, Debug)]
+pub enum Unproxied {
+    /// A const parameter, which no value of the program's stands for.
+    Const,
+    /// A bound that requires something of another type, which names the parameter.
+    OtherBound { bound: String },
+    /// A trait with an associated constant, which an impl states before any value exists.
+    AssociatedConstant { trait_name: String, name: String },
+    /// An associated type the bound leaves to the impl, which no proxy stands for as `why`
+    /// says.
+    Associated {
+        trait_name: String,
+        name: String,
+        why: Box<Unproxied>,
+    },
+    /// An associated type whose bounds ask for the same associated type of it again, which no
+    /// finite set of proxies stands for.
+    Recursive { trait_name: String, name: String },
+    /// An associated type that is generic.
+    GenericAssociatedType { trait_name: String, name: String },
+    /// A method that is generic, `async`, or takes its receiver as no proxy holds it.
+    Method {
+        trait_name: String,
+        name: String,
+        why: Box<UnproxiedMethod>,
+    },
+    /// `Copy`, which no proxy that lets the program drop its value is.
+    Copy,
+    /// A function trait, which no proxy implements outside the standard library.
+    FunctionTrait { trait_name: String },
+    /// A trait only the compiler implements.
+    Builtin { trait_name: String },
+    /// A parameter none of the function's arguments names, where another is an `impl Trait`
+    /// in an argument's place, so the export can neither name it nor have rustc infer it.
+    Uninferred,
+}
+
+/// What keeps a method of a trait from being forwarded by a host proxy.
+#[derive(Clone, PartialEq, Eq, Debug)]
+pub enum UnproxiedMethod {
+    /// A const parameter of its own.
+    Constant {
+        name: String,
+    },
+    /// A type parameter of its own that no island value stands for, and why.
+    IslandValue {
+        parameter: String,
+        why: Box<Unproxied>,
+    },
+    /// A type parameter of its own whose bound names a type of the program's.
+    Mentions {
+        parameter: String,
+        bound: String,
+    },
+    /// A signature the driver could not read, which is a fault of the driver's: what of it.
+    Unreadable {
+        what: String,
+    },
+    /// A type its signature names that no path from the crate's root reaches.
+    Unnameable {
+        ty: String,
+    },
+    Async,
+    /// It returns an `impl Trait`, whose type an impl leaves unnamed and no proxy states.
+    Opaque,
+    Receiver {
+        ty: String,
+    },
+    Parameter {
+        ty: Uncrossed,
+    },
+    Output {
+        ty: Uncrossed,
+    },
+}
+
+impl fmt::Display for UnproxiedMethod {
+    fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
+        match self {
+            UnproxiedMethod::Constant { name } => {
+                write!(formatter, "is generic over the constant `{name}`")
+            }
+            UnproxiedMethod::IslandValue { parameter, why } => {
+                write!(formatter, "is generic over `{parameter}`, which {why}")
+            }
+            UnproxiedMethod::Mentions { parameter, bound } => write!(
+                formatter,
+                "is generic over `{parameter}`, whose bound `{bound}` names a type of the program's"
+            ),
+            UnproxiedMethod::Unreadable { what } => write!(
+                formatter,
+                "has a signature rydshift could not read, at `{what}`; this is a bug in rydshift"
+            ),
+            UnproxiedMethod::Unnameable { ty } => {
+                write!(
+                    formatter,
+                    "names `{ty}`, which no path from the crate's root reaches"
+                )
+            }
+            UnproxiedMethod::Async => formatter.write_str("is `async`"),
+            UnproxiedMethod::Opaque => formatter.write_str(
+                "returns an `impl Trait`, whose type an impl leaves unnamed and no proxy states",
+            ),
+            UnproxiedMethod::Receiver { ty } => {
+                write!(formatter, "takes its receiver as a `{ty}`")
+            }
+            UnproxiedMethod::Parameter { ty } => write!(formatter, "takes {ty}"),
+            UnproxiedMethod::Output { ty } => write!(formatter, "returns {ty}"),
+        }
+    }
+}
+
+impl fmt::Display for Unproxied {
+    fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
+        match self {
+            Unproxied::Const => formatter.write_str("is a const parameter"),
+            Unproxied::OtherBound { bound } => {
+                write!(formatter, "is named by the bound `{bound}` of another type")
+            }
+            Unproxied::AssociatedConstant { trait_name, name } => write!(
+                formatter,
+                "is bound by `{trait_name}`, whose associated constant `{name}` an impl states before any value exists"
+            ),
+            Unproxied::Associated {
+                trait_name,
+                name,
+                why,
+            } => write!(
+                formatter,
+                "is bound by `{trait_name}`, whose associated type `{name}` {why}"
+            ),
+            Unproxied::Recursive { trait_name, name } => write!(
+                formatter,
+                "is bound by `{trait_name}`, whose associated type `{name}` is bound by it again, so no finite set of proxies stands for it"
+            ),
+            Unproxied::GenericAssociatedType { trait_name, name } => write!(
+                formatter,
+                "is bound by `{trait_name}`, whose associated type `{name}` is generic"
+            ),
+            Unproxied::Method {
+                trait_name,
+                name,
+                why,
+            } => write!(
+                formatter,
+                "is bound by `{trait_name}`, whose method `{name}` {why}"
+            ),
+            Unproxied::Copy => formatter.write_str(
+                "is bound by `Copy`, and a value of the program's is dropped by the program",
+            ),
+            Unproxied::FunctionTrait { trait_name } => write!(
+                formatter,
+                "is bound by the function trait `{trait_name}`"
+            ),
+            Unproxied::Builtin { trait_name } => write!(
+                formatter,
+                "is bound by `{trait_name}`, which only the compiler implements"
+            ),
+            Unproxied::Uninferred => formatter.write_str(
+                "is named by none of its arguments, and another is an `impl Trait` in an argument's place, so the export can neither name it nor infer it",
+            ),
+        }
+    }
 }
 
 impl CannotCross {
@@ -72,7 +243,8 @@ impl CannotCross {
             | CannotCross::ImplNamedFromWithin
             | CannotCross::TrackCaller
             | CannotCross::Translated { .. }
-            | CannotCross::Width { .. } => None,
+            | CannotCross::Width { .. }
+            | CannotCross::Unproxied { .. } => None,
         }
     }
 }
@@ -103,7 +275,7 @@ impl fmt::Display for CannotCross {
             ),
             CannotCross::ImplFromMacro => formatter.write_str("its impl is written by a macro"),
             CannotCross::ImplNamedFromWithin => formatter.write_str(
-                "its impl names a type or a trait with a lifetime, or by a path that starts from its own module inside the name",
+                "its impl names a type or a trait by a path that starts from its own module inside the name",
             ),
             CannotCross::TrackCaller => formatter.write_str("it is `#[track_caller]`"),
             CannotCross::Parameter { name, ty } => {
@@ -121,6 +293,10 @@ impl fmt::Display for CannotCross {
             } => write!(
                 formatter,
                 "a `{ty}` is {analysed} bits where the crate is analysed and {island} in the island"
+            ),
+            CannotCross::Unproxied { parameter, why } => write!(
+                formatter,
+                "it is generic, and its type parameter `{parameter}` {why}"
             ),
         }
     }
@@ -155,8 +331,12 @@ pub enum Why {
     OwnedInBorrow,
     /// An array whose length is a parameter.
     UnknownLength,
-    /// A value of it stays in an island, and the handle to it crosses only by itself.
+    /// A value of it stays in an island, and the handle to it crosses only by itself, or in
+    /// what is lent behind a shared reference.
     Held,
+    /// A value of it stays in an island and may change through a shared reference, which the
+    /// copy of it a value lent behind one holds would not.
+    Interior,
     /// It borrows for as long as the program runs, and what an export lends lives for the
     /// call.
     Static,
@@ -169,9 +349,25 @@ pub enum Why {
     /// It is a linked crate's type whose fields the crate cannot all name, or cannot build a
     /// value of from them.
     Sealed,
-    /// It is the key of an ordered collection, and is compared by code of the program, which
-    /// rebuilding the collection on the other side would call where the program does not.
+    /// It is the key of an ordered or a hashed collection, and is compared or hashed by code of
+    /// the program, which rebuilding the collection on the other side would call where the
+    /// program does not.
     ComparedKey,
+    /// It is a hash map or set whose entries an island keeps where their hashes put them, and a
+    /// copy of its entries rebuilt on the other side puts elsewhere.
+    HashedPlaces,
+    /// It is the standard library's `RandomState`, which hands over the keys it hashes with only
+    /// in an island whose standard library rydshift compiles.
+    HiddenKeys,
+    /// It is the value of an allocation the program and the island share, and may change
+    /// through a shared reference, which the other side's copy would not.
+    SharedInterior,
+    /// It is inside the value of an allocation the program and the island share, whose copy on
+    /// each side would hold it.
+    SharedWithin,
+    /// It is an element of a slice the program and the island share, and its destructor runs
+    /// code of the program, which the copy of the side that does not drop it would run too.
+    SharedDestructor,
 }
 
 impl fmt::Display for Why {
@@ -183,9 +379,12 @@ impl fmt::Display for Why {
             Why::LongTuple => formatter.write_str("has more than eight fields"),
             Why::OwnedInBorrow => formatter.write_str("is owned beside what is borrowed"),
             Why::UnknownLength => formatter.write_str("has a length that is not known"),
-            Why::Held => {
-                formatter.write_str("stays in the island, and no value that crosses can hold it")
-            }
+            Why::Held => formatter.write_str(
+                "stays in the island, and no value that crosses but one lent behind a shared reference can hold it",
+            ),
+            Why::Interior => formatter.write_str(
+                "stays in the island and may change through a shared reference, which the copy lent in its place would not",
+            ),
             Why::Static => formatter.write_str("borrows for as long as the program runs"),
             Why::BorrowsLent => formatter.write_str(
                 "stays in the island, and may borrow a parameter the island holds for the call alone",
@@ -197,7 +396,22 @@ impl fmt::Display for Why {
                 formatter.write_str("is a type of another crate that this crate cannot build")
             }
             Why::ComparedKey => formatter.write_str(
-                "is compared by code of the program, which rebuilding the collection on the other side would call again",
+                "is compared or hashed by code of the program, which rebuilding the collection on the other side would call again",
+            ),
+            Why::HashedPlaces => formatter.write_str(
+                "keeps its entries where their hashes put them, and a copy rebuilt on the other side puts them elsewhere",
+            ),
+            Why::HiddenKeys => formatter.write_str(
+                "hides the keys it hashes with, which only an island's standard library that rydshift compiles hands over",
+            ),
+            Why::SharedInterior => formatter.write_str(
+                "is shared by the program and the island, and may change through a shared reference, which the other side's copy would not",
+            ),
+            Why::SharedWithin => formatter.write_str(
+                "is inside a value the program and the island share, whose copy on each side would hold it",
+            ),
+            Why::SharedDestructor => formatter.write_str(
+                "is an element of a slice the program and the island share, and has a destructor of the program's, which each side's copy would run",
             ),
         }
     }

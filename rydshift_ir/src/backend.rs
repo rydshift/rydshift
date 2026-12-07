@@ -103,11 +103,45 @@ pub enum IslandSupport {
 }
 
 impl IslandSupport {
-    /// Whether the islands it hosts share the program's memory, where the build has them.
-    pub fn memory(&self) -> Option<IslandMemory> {
+    /// What decides what crosses to the islands it hosts, where the build has them.
+    pub fn crossing(&self) -> Option<IslandCrossing> {
         match self {
             IslandSupport::OptIn(_) => None,
-            IslandSupport::Enabled(host) => Some(host.memory),
+            IslandSupport::Enabled(host) => Some(IslandCrossing {
+                memory: host.memory,
+                tables: host.tables(),
+            }),
+        }
+    }
+}
+
+/// What of a back end's islands decides what crosses to them.
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub struct IslandCrossing {
+    pub memory: IslandMemory,
+    pub tables: IslandTables,
+}
+
+/// How the hash maps of the standard library's `RandomState` keep their entries in an island.
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub enum IslandTables {
+    /// In the order they were inserted, as a translated map of that hasher keeps them, so a map
+    /// crosses as its entries and is the same map on the other side.
+    InsertionOrdered,
+    /// Where their hashes put them, which a map's keys rebuilt on the other side with the same
+    /// keys of the hasher put elsewhere.
+    Hashed,
+}
+
+impl IslandHost {
+    /// How an island's maps keep their entries: the driver compiles the standard library of a
+    /// target it widens from sources of its own, whose maps of `RandomState` keep insertion
+    /// order, and every other island has rustc's.
+    pub fn tables(&self) -> IslandTables {
+        if self.target.widens.is_some() && self.threaded.widens.is_some() {
+            IslandTables::InsertionOrdered
+        } else {
+            IslandTables::Hashed
         }
     }
 }

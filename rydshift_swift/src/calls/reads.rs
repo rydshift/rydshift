@@ -129,11 +129,14 @@ impl<'ir> Lowering<'ir, '_> {
             | StdTraitMethodName::ExtendOne
             | StdTraitMethodName::ExtendReserve
             | StdTraitMethodName::Source
+            | StdTraitMethodName::Description
+            | StdTraitMethodName::Cause
             | StdTraitMethodName::Write(_)
             | StdTraitMethodName::IoWrite(_)
             | StdTraitMethodName::RangeBounds(_)
             | StdTraitMethodName::Report
             | StdTraitMethodName::BuildHasher
+            | StdTraitMethodName::HashOne
             | StdTraitMethodName::Hash
             | StdTraitMethodName::Format(_)
             | StdTraitMethodName::TypeId

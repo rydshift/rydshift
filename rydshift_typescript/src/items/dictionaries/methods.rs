@@ -1,19 +1,162 @@
 //! The signature of a method of a trait's record type.
 
-use oxc_ast::ast::TSSignature;
-use rydshift_ir::generics::GenericParamId;
-use rydshift_ir::generics::TraitRef;
+use oxc_ast::ast::{TSSignature, TSType};
+use rydshift_ir::call::{Call, TraitId};
+use rydshift_ir::generics::{GenericParamId, GenericParamKind, TraitRef};
 use rydshift_ir::item::{Trait, TraitMethod as TraitMethodDeclaration};
+use rydshift_ir::symbol::SymbolId;
 use rydshift_ir::types::Type;
 
 use super::super::super::TsCodegen;
 use super::super::super::js::Param as JsParam;
 use super::super::super::names::value_case;
+use super::super::super::runtime::types::RuntimeType;
 use super::super::substitutions::{
     at_bound, renamed, renamed_apart, substitute_trait_ref, substitute_trait_type,
 };
 
 impl<'a> TsCodegen<'_, 'a> {
+    /// The parameters a bound names, which the own parameters of a method of its record must not
+    /// hide: in its type and arguments, and in what the scope knows its associated types as, as
+    /// `G: Parser<I, Output = O2>` names `O2`.
+    pub(super) fn bound_parameters(&self, bound: &TraitRef) -> Vec<GenericParamId> {
+        let mut outer = Vec::new();
+        bound.self_ty.collect_parameters(&mut outer);
+        for argument in bound.types() {
+            argument.collect_parameters(&mut outer);
+        }
+        for (key, value) in self.projections.borrow().iter() {
+            if matches!(key, Type::Projection { trait_ref, .. } if **trait_ref == *bound) {
+                value.collect_parameters(&mut outer);
+            }
+        }
+        outer
+    }
+
+    /// Whether the method `method` of the trait `trait_id` gives a type that names a parameter of
+    /// its own standing for a callable, which its record writes as its signature
+    /// (`own_callables`): what a call through the record gives is then of the signature, where the
+    /// program's type is of the callable the call hands.
+    pub(crate) fn record_output_widened(&self, trait_id: TraitId, method: SymbolId) -> bool {
+        let Some(trait_item) = self.index.user_trait(trait_id) else {
+            return false;
+        };
+        let Some(declared) = trait_item
+            .methods
+            .iter()
+            .find(|declared| declared.symbol == method)
+        else {
+            return false;
+        };
+        let mut named = Vec::new();
+        declared.output.collect_parameters(&mut named);
+        self.own_callables(Some(&trait_item.generics), &declared.generics)
+            .iter()
+            .any(|(parameter, _)| named.contains(parameter))
+    }
+
+    /// The type arguments of `call`, a call through the record of `bound` of the method `method`
+    /// of the trait `trait_id`, where the method declares a type parameter for an associated type
+    /// generic over types of its own, which TypeScript cannot infer from what the call hands: its
+    /// own type parameters, then those of its associated types, as `dictionary_method` declares
+    /// them. None where it declares no such parameter, or a type the call cannot write, and the
+    /// call infers them.
+    pub(crate) fn record_method_type_arguments(
+        &self,
+        trait_id: TraitId,
+        method: SymbolId,
+        bound: &TraitRef,
+        call: &Call,
+    ) -> Vec<TSType<'a>> {
+        let Some(trait_item) = self.index.user_trait(trait_id) else {
+            return Vec::new();
+        };
+        let Some(declared) = trait_item
+            .methods
+            .iter()
+            .find(|declared| declared.symbol == method)
+        else {
+            return Vec::new();
+        };
+        let (generics, renaming) = renamed_apart(&declared.generics, &self.bound_parameters(bound));
+        let signature: Vec<Type> = declared
+            .params
+            .iter()
+            .chain(std::iter::once(&declared.output))
+            .map(|ty| substitute_trait_type(&renamed(ty, &renaming), trait_item, bound))
+            .collect();
+        let (before, associated) =
+            self.bind_own_projections(&at_bound(&generics, trait_item, bound), signature.iter());
+        let keys: Vec<Type> = associated
+            .iter()
+            .filter_map(|name| {
+                self.projection_names
+                    .borrow()
+                    .iter()
+                    .find(|(_, bound_name)| *bound_name == name)
+                    .map(|(key, _)| key.clone())
+            })
+            .collect();
+        let families = keys.iter().any(|key| self.is_family(key));
+        self.restore_projections(before);
+        if !families || keys.len() != associated.len() {
+            return Vec::new();
+        }
+        // The method's own type arguments follow the trait's, `Self` first, in the call's.
+        let inherited = trait_item
+            .generics
+            .params
+            .iter()
+            .filter(|param| matches!(param.kind, GenericParamKind::Type))
+            .count();
+        let own: Vec<(&GenericParamId, Option<&Type>)> = generics
+            .params
+            .iter()
+            .filter(|param| matches!(param.kind, GenericParamKind::Type))
+            .enumerate()
+            .map(|(index, param)| {
+                (
+                    &param.id,
+                    call.type_arguments.get(inherited.saturating_add(index)),
+                )
+            })
+            .collect();
+        let instantiated = |ty: &Type| {
+            ty.with_parameters(&|parameter| {
+                own.iter()
+                    .find(|(id, _)| *id == parameter)
+                    .and_then(|(_, argument)| argument.cloned())
+            })
+        };
+        let callables = self.own_callables(Some(&trait_item.generics), &generics);
+        let type_arguments: Option<Vec<TSType<'a>>> = own
+            .iter()
+            .filter(|(id, _)| !callables.iter().any(|(callable, _)| callable == *id))
+            .map(|(_, argument)| argument.map(|argument| self.generic_argument_type(argument)))
+            .collect();
+        let associated: Option<Vec<TSType<'a>>> = keys
+            .iter()
+            .map(|key| {
+                let key = self.projection_key(&instantiated(key));
+                if self.is_family(&key) {
+                    return Some(
+                        self.family_argument(&key, &call.proofs)
+                            .unwrap_or_else(|| self.runtime_type(RuntimeType::TypeLambda)),
+                    );
+                }
+                self.proved_argument(&key, &call.proofs)
+                    .map(|value| self.generic_argument_type(&value))
+            })
+            .collect();
+        match (type_arguments, associated) {
+            (Some(mut type_arguments), Some(associated)) => {
+                type_arguments.extend(associated);
+                type_arguments
+            }
+            (None, _) | (_, None) => Vec::new(),
+        }
+    }
+
     /// The signature `method` of `trait_item` has in the record type of `bound`, its own
     /// parameters renamed apart from `outer`, those the bound names.
     pub(super) fn dictionary_method(

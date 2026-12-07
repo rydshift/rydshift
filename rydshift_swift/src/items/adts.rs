@@ -6,7 +6,7 @@
 //! after each case's fields, which `_destructor` reads. A value that stays in an island is a
 //! struct of its handle.
 
-use rydshift_ir::adt::{Adt, AdtKind, Field, Opaque, Representation, Variant};
+use rydshift_ir::adt::{Adt, AdtKind, Field, Opaque, Pointer, Representation, Variant};
 use rydshift_ir::types::IntType;
 
 use crate::SwiftCodegen;
@@ -16,7 +16,7 @@ use crate::generics::type_params;
 use crate::island::header::c_function;
 use crate::island::wire::HANDLE;
 use crate::items::projected::projected_parameters;
-use crate::runtime::Runtime;
+use crate::runtime::{IslandType, Runtime};
 use crate::swift::{
     Argument, Case, Declaration, Expression, Literal, Param, Requirement, Statement,
     Type as SwiftType,
@@ -97,8 +97,9 @@ impl<'ir> SwiftCodegen<'ir> {
             Representation::Opaque(Opaque {
                 drop: Some(release),
                 copy: Some(_),
+                ..
             }) => self.kept(name, generics, requirements, release)?,
-            Representation::Opaque(_) => held(name, generics, requirements),
+            Representation::Opaque(opaque) => held(name, generics, requirements, opaque.pointer),
             Representation::Fields(fields) => match fields.kind {
                 AdtKind::Struct => {
                     let Some(variant) = fields.variants.first() else {
@@ -315,8 +316,8 @@ impl SwiftCodegen<'_> {
         release: &str,
     ) -> Option<Declaration> {
         self.import_island()?;
-        let handle = Runtime::IslandHandle.ty(Vec::new());
-        let kept = Runtime::IslandKept.ty(Vec::new());
+        let handle = Runtime::Island(IslandType::Handle).ty(Vec::new());
+        let kept = Runtime::Island(IslandType::Kept).ty(Vec::new());
         Some(Declaration::Struct {
             name,
             generics,
@@ -331,7 +332,7 @@ impl SwiftCodegen<'_> {
                     name: HANDLE.to_owned(),
                     ty: handle.clone(),
                     get: vec![Statement::Return(Some(
-                        Expression::SelfValue.member(KEPT).member(HANDLE),
+                        Expression::SelfValue.member(KEPT).member(KEPT_HANDLE),
                     ))],
                     set: None,
                 },
@@ -345,7 +346,7 @@ impl SwiftCodegen<'_> {
                     }],
                     body: vec![Statement::Assign {
                         target: Expression::SelfValue.member(KEPT),
-                        value: Runtime::IslandKept.value().call(vec![
+                        value: Runtime::Island(IslandType::Kept).value().call(vec![
                             self.island_entries(),
                             Expression::name(HANDLE),
                             Expression::Name(c_function(release)),
@@ -360,9 +361,32 @@ impl SwiftCodegen<'_> {
 /// What holds a value of a `Copy` type that stays in an island.
 const KEPT: &str = "kept";
 
-/// A type whose values stay in an island: a struct of the handle generated code holds each by.
-fn held(name: String, generics: Vec<String>, requirements: Vec<Requirement>) -> Declaration {
-    let ty = Runtime::IslandHandle.ty(Vec::new());
+/// What a value of the opaque type `opaque`, `value`, hands a call that reads it in the island:
+/// what holds it where it is of a `Copy` type, which the call holds until the island has read
+/// it, and otherwise its handle.
+pub(crate) fn held_for_call(opaque: &Opaque, value: Expression) -> Expression {
+    match opaque {
+        Opaque {
+            drop: Some(_),
+            copy: Some(_),
+            ..
+        } => value.member(KEPT),
+        Opaque { .. } => value.member(HANDLE),
+    }
+}
+
+/// The handle an `IslandKept` holds.
+const KEPT_HANDLE: &str = "handle";
+
+/// A type whose values stay in an island: a struct of the handle generated code holds each by,
+/// which holds a pointer's metadata where only that knows a value's size.
+fn held(
+    name: String,
+    generics: Vec<String>,
+    requirements: Vec<Requirement>,
+    pointer: Pointer,
+) -> Declaration {
+    let ty = Runtime::Island(handle_type(pointer)).ty(Vec::new());
     Declaration::Struct {
         name,
         generics,
@@ -444,4 +468,12 @@ fn field_accessor(variant: &Variant, index: usize, ty: SwiftType, held: usize) -
 /// Where a value would be of no variant, which Rust has checked never happens.
 fn unmatched() -> Statement {
     Statement::Expression(Runtime::Panics.value().member("unmatched").call(Vec::new()))
+}
+
+/// The runtime's type of the handle of a value a pointer of the kind `pointer` reaches.
+const fn handle_type(pointer: Pointer) -> IslandType {
+    match pointer {
+        Pointer::Thin => IslandType::Handle,
+        Pointer::Wide => IslandType::WideHandle,
+    }
 }

@@ -9,6 +9,11 @@ use serde::Deserialize;
 
 use super::super::super::toolchain::Toolchain;
 use super::super::panics::flags;
+use super::tables::GROUP_CFG;
+
+/// The crate the sysroot is compiled for: `proc_macro`, which stands on `std`, so the sysroot
+/// holds both, as Rust's own does.
+pub(super) const SYSROOT_ROOT: &str = "proc_macro";
 
 /// What cargo says of a crate it compiled, of which the files are kept.
 #[derive(Deserialize)]
@@ -31,7 +36,7 @@ pub(super) struct CompiledFor<'target> {
 pub(super) fn build_sysroot(
     toolchain: &Toolchain,
     library: &Path,
-    target: &CompiledFor<'_>,
+    (target, table_group): (&CompiledFor<'_>, &str),
     panics: Panics,
     work: &Path,
     sysroot: &Path,
@@ -44,12 +49,15 @@ pub(super) fn build_sysroot(
     let mut rust_flags = vec![
         "-Zforce-unstable-if-unmarked".to_owned(),
         format!("-Lnative={}", native.display()),
+        // The island's hashbrown reads the groups the crate's target reads.
+        "--cfg".to_owned(),
+        format!("{GROUP_CFG}=\"{table_group}\""),
     ];
     rust_flags.extend(flags(panics).iter().map(|flag| (*flag).to_owned()));
     let mut cargo = toolchain.cargo();
     // The library's own configuration replaces crates.io with its vendored crates, and cargo
-    // reads it from where it runs. A target without dynamic linking has no `dylib`, so `std` is
-    // compiled as the rlib alone, as `-Zbuild-std` compiles it.
+    // reads it from where it runs. A target without dynamic linking has no `dylib`, so the root
+    // is compiled as the rlib alone, as `-Zbuild-std` compiles it.
     cargo
         .current_dir(library)
         .args([
@@ -57,7 +65,7 @@ pub(super) fn build_sysroot(
             "--offline",
             "--release",
             "-p",
-            "std",
+            SYSROOT_ROOT,
             "--crate-type",
             "rlib",
         ])
@@ -78,7 +86,7 @@ pub(super) fn build_sysroot(
         .env_remove("RUSTC_WORKSPACE_WRAPPER")
         .stderr(Stdio::inherit());
     if panics == Panics::Throw {
-        cargo.args(["--features", "panic-unwind"]);
+        cargo.args(["--features", "std/panic-unwind"]);
     }
     let output = cargo.output().map_err(|error| {
         format!("rydshift: cannot run cargo to build the island's standard library: {error}")

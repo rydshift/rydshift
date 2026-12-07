@@ -18,6 +18,9 @@ use super::super::runtime::RuntimeValue;
 use super::super::runtime::records::HasherForwarding;
 use super::super::runtime::trait_records::{TraitMethod, TraitRecordMember};
 
+/// The runtime's `BuildHasher::hash_one`, of its `Hasher` namespace.
+const HASH_ONE: &str = "hashOne";
+
 /// The function of the runtime's `Hasher` namespace a method of `Hasher` is.
 const fn hasher_function(method: HasherMethod) -> &'static str {
     match method {
@@ -136,6 +139,33 @@ impl<'a> TsCodegen<'_, 'a> {
         }
         self.js
             .call(self.js.member(record, TraitMethod::Hash.as_str()), values)
+    }
+
+    /// A call of `BuildHasher::hash_one`, handed the proof of the `BuildHasher` and then of the
+    /// `Hash` of what it hashes: the runtime's takes the record's own where it has one.
+    pub(super) fn hash_one_call(
+        &self,
+        proofs: &[Proof],
+        arguments: &[&Expression],
+        span: SpanId,
+    ) -> JsExpression<'a> {
+        let [building, hashing] = proofs else {
+            return self.rejected(
+                span,
+                "rydshift: a `hash_one` call without the proofs of its `BuildHasher` and its `Hash`",
+            );
+        };
+        let (Some(building), Some(hashing)) = (
+            self.trait_record(building, span),
+            self.trait_record(hashing, span),
+        ) else {
+            return self.js.undefined();
+        };
+        let mut values = vec![building];
+        values.extend(self.operands(arguments));
+        values.push(hashing);
+        self.js
+            .call(self.runtime_member(RuntimeValue::Hasher, HASH_ONE), values)
     }
 
     /// The argument `value` of a call of the crate's `callee`, which declares the parameter

@@ -89,26 +89,34 @@ fn declared_function(
 }
 
 /// The member that meets `ExtendWitness`'s `extendOne`, which is handed what drops the item where
-/// Rust's default leaves it, for `adapter`, an impl's own `extend_one`, which takes the item.
+/// Rust's default leaves it, for `adapter`, an impl's own `extend_one`, which takes the item: the
+/// drop goes before the location an impl that tracks takes.
 pub(super) fn dropping_overload(adapter: &Declaration) -> Option<Declaration> {
     let (function, wrapped) = declared_function(adapter)?;
     let arguments = forwarded(&function.params);
     let item = function.params.get(1)?.ty.clone();
     let mut params = function.params.clone();
-    params.push(Param {
-        escaping: true,
-        label: None,
-        name: "dropItem".to_owned(),
-        ty: Type::Named {
-            path: vec!["Swift".to_owned(), "Optional".to_owned()],
-            arguments: vec![Type::Function {
-                params: vec![item],
-                throws: Some(Box::new(panic_type())),
-                output: Box::new(Type::unit()),
-            }],
+    let at = params
+        .iter()
+        .position(|param| param.label.as_deref() == Some("at"))
+        .unwrap_or(params.len());
+    params.insert(
+        at,
+        Param {
+            escaping: true,
+            label: None,
+            name: "dropItem".to_owned(),
+            ty: Type::Named {
+                path: vec!["Swift".to_owned(), "Optional".to_owned()],
+                arguments: vec![Type::Function {
+                    params: vec![item],
+                    throws: Some(Box::new(panic_type())),
+                    output: Box::new(Type::unit()),
+                }],
+            },
+            inout: false,
         },
-        inout: false,
-    });
+    );
     Some(wrapped(forwarding(
         function,
         function.name.clone(),

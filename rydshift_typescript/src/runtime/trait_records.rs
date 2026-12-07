@@ -183,6 +183,11 @@ pub enum TraitMethod {
     TryFrom,
     TryInto,
     Source,
+    Description,
+    Cause,
+    /// `Eq::assert_receiver_is_total_eq`, which a record of `PartialEq` carries where the
+    /// program's impl of `Eq` writes its own.
+    AssertReceiverIsTotalEq,
     WriteStr,
     WriteChar,
     WriteFmt,
@@ -274,6 +279,9 @@ impl TraitMethod {
             Self::TryFrom => "tryFrom",
             Self::TryInto => "tryInto",
             Self::Source => "source",
+            Self::Description => "description",
+            Self::Cause => "cause",
+            Self::AssertReceiverIsTotalEq => "assertReceiverIsTotalEq",
             Self::WriteStr => "writeStr",
             Self::WriteChar => "writeChar",
             Self::WriteFmt => "writeFmt",

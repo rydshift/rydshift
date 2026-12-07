@@ -7,8 +7,10 @@ import {
   fullIndices,
   insertNoGrow,
   reserve,
+  shrinkTo,
   withCapacity,
 } from "../src/collections/hash-map/raw/table.ts";
+import { InsertedStore } from "../src/collections/hash-map/store/inserted.ts";
 import { bucketsFor } from "../src/collections/hash-map/raw/capacity.ts";
 
 /** A hash whose `h1` is `at` and whose tag is `tag`. */
@@ -100,5 +102,17 @@ describe("a table's buckets, as hashbrown fills and frees them", () => {
     expect(dropped).toEqual([5, 7, 9, 11, 13, 15, 17, 19, 21, 23]);
     expect(fullIndices(table)).toEqual([0, 1, 3]);
     expect([table.items, table.growthLeft]).toEqual([3, 25]);
+  });
+});
+
+describe("shrinking a table, as hashbrown's shrink_to does", () => {
+  it("leaves a table alone when the room asked for cannot be counted", () => {
+    const table = withCapacity<number>(28, WIDE, 8);
+    insertNoGrow(table, hashOf(1), 1);
+    shrinkTo(table, 2 ** 64, () => 0n);
+    expect(capacity(table)).toBe(28);
+    const store = new InsertedStore<number, number>(WIDE, 8, true, 31, 28);
+    store.shrinkTo(2 ** 64, () => 0n);
+    expect(store.capacity()).toBe(28);
   });
 });

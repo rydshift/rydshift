@@ -1,7 +1,8 @@
 //! A call of a method of a standard trait, through the proof of the impl it selects.
 
 use rustc_hir::def_id::DefId;
-use rustc_middle::ty::{GenericArgsRef, TraitRef as RustTraitRef, TyKind};
+use rustc_middle::ty::{GenericArgsRef, TraitRef as RustTraitRef, Ty, TyKind};
+use rustc_span::Span;
 use rustc_span::sym;
 use rydshift_ir::call::std_methods::{RangeBoundsMethod, StdTraitMethod, StdTraitMethodName};
 use rydshift_ir::call::{Call, CallItem, Proof, ProofSource, TraitId, TraitMethodId};
@@ -19,6 +20,28 @@ use super::non_zero::non_zero_function;
 use super::site::{CallOperands, CallSite};
 
 impl<'tcx> BodyResolver<'_, 'tcx> {
+    /// What an impl of `FromIterator` into `output` keeps of its bounds where the standard
+    /// library builds no collection of it: for an option or a result, the impl of what it holds,
+    /// which gathers the items' payloads; nothing for any other. `collect` is proved for its
+    /// iterator, so the impl is selected here for `item`, what is gathered.
+    fn held_gathering(&self, output: Ty<'tcx>, item: Option<Ty<'tcx>>, span: Span) -> Box<[Proof]> {
+        let tcx = self.resolver.tcx;
+        let TyKind::Adt(adt, _) = output.kind() else {
+            return Box::new([]);
+        };
+        let (true, Some(from_iterator), Some(item)) = (
+            [sym::Option, sym::Result]
+                .into_iter()
+                .any(|residual| tcx.is_diagnostic_item(residual, adt.did())),
+            tcx.get_diagnostic_item(sym::FromIterator),
+            item,
+        ) else {
+            return Box::new([]);
+        };
+        self.selected_proof(RustTraitRef::new(tcx, from_iterator, [output, item]), span)
+            .nested
+    }
+
     /// Whether `method` is one of `fmt::Write` on a `String` or a `Formatter`, or of `io::Write`
     /// on a standard stream or its lock: a writer of the standard library's, which is a function
     /// of its own rather than a call through the impl a bound or the crate hands.
@@ -109,6 +132,9 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                 == self.resolver.tcx.get_diagnostic_item(sym::Iterator))
         .then(|| self.iterator_item(self_ty, self.typing_env))
         .flatten();
+        // What `FromIterator` gathers: the item `collect`'s iterator yields, or `from_iter`'s
+        // argument of the trait.
+        let gathered_item = collected_item.or_else(|| generic_args.types().nth(1));
         let self_ty = match method.method {
             StdTraitMethodName::From | StdTraitMethodName::FromIterator => {
                 self.ty(site.output, span)
@@ -134,6 +160,8 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             | StdTraitMethodName::ExtendReserve
             | StdTraitMethodName::TypeId
             | StdTraitMethodName::Source
+            | StdTraitMethodName::Description
+            | StdTraitMethodName::Cause
             | StdTraitMethodName::Hasher(_)
             | StdTraitMethodName::Write(_)
             | StdTraitMethodName::IoWrite(_)
@@ -142,13 +170,16 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             | StdTraitMethodName::Seek(_)
             | StdTraitMethodName::RangeBounds(_)
             | StdTraitMethodName::Report
-            | StdTraitMethodName::BuildHasher => self.ty(self_ty, span),
+            | StdTraitMethodName::BuildHasher
+            | StdTraitMethodName::HashOne => self.ty(self_ty, span),
         };
         let trait_ref = TraitRef::of_types(
             TraitId::Std(method.trait_id),
             self_ty,
             match collected_item {
                 Some(item) => vec![self.ty(item, span)],
+                // What `hash_one` hashes is its own parameter, no argument of the trait.
+                None if method.method == StdTraitMethodName::HashOne => Vec::new(),
                 None => types.map(|ty| self.ty(ty, span)).collect(),
             },
         );
@@ -187,7 +218,9 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                     .collection_impls(CollectionFunction::Collect(kind), collection, span)
                     .into_boxed_slice();
             }
-            (StdTraitMethodName::FromIterator, None) => proof.nested = Box::new([]),
+            (StdTraitMethodName::FromIterator, None) => {
+                proof.nested = self.held_gathering(site.output, gathered_item, span);
+            }
             (
                 StdTraitMethodName::From
                 | StdTraitMethodName::Into
@@ -211,6 +244,8 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                 | StdTraitMethodName::ExtendReserve
                 | StdTraitMethodName::TypeId
                 | StdTraitMethodName::Source
+                | StdTraitMethodName::Description
+                | StdTraitMethodName::Cause
                 | StdTraitMethodName::Hasher(_)
                 | StdTraitMethodName::Write(_)
                 | StdTraitMethodName::IoWrite(_)
@@ -219,7 +254,8 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                 | StdTraitMethodName::Seek(_)
                 | StdTraitMethodName::RangeBounds(_)
                 | StdTraitMethodName::Report
-                | StdTraitMethodName::BuildHasher,
+                | StdTraitMethodName::BuildHasher
+                | StdTraitMethodName::HashOne,
                 _,
             ) => {}
         }
@@ -248,6 +284,11 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             .then(|| generic_args.types().nth(1))
             .flatten()
             .map(|hasher| self.prove(StdTrait::Hasher, hasher, &[], span));
+        // `hash_one` is handed the `Hash` of what it hashes.
+        let hashed = (method.method == StdTraitMethodName::HashOne)
+            .then(|| generic_args.types().nth(1))
+            .flatten();
+        let hashing = hashed.map(|hashed| self.prove(StdTrait::Hash, hashed, &[], span));
         Ok(ExpressionKind::Call {
             call: Call {
                 item: CallItem::TraitMethod {
@@ -256,12 +297,14 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                 },
                 type_arguments: std::iter::once(trait_ref.self_ty.clone())
                     .chain(trait_ref.types().cloned())
+                    .chain(hashed.map(|hashed| self.ty(hashed, span)))
                     .collect(),
                 selected_self_ty: None,
                 const_arguments: self.resolver.const_arguments(generic_args, span),
                 proofs: std::iter::once(proof)
                     .chain(yields)
                     .chain(hasher)
+                    .chain(hashing)
                     .chain(comparisons)
                     .collect(),
                 layouts,

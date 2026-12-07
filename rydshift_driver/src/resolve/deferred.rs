@@ -124,7 +124,7 @@ impl Resolver<'_> {
         )
     }
 
-    fn def_id_of(&self, symbol: SymbolId) -> Option<DefId> {
+    pub(super) fn def_id_of(&self, symbol: SymbolId) -> Option<DefId> {
         self.def_ids.borrow().get(&symbol).copied()
     }
 
@@ -322,6 +322,11 @@ impl Resolver<'_> {
             }
             failed.extend(newly);
         }
+    }
+
+    /// Whether `symbol` is an item of a linked crate that could not be translated.
+    pub(in crate::resolve) fn is_linked_failure(&self, symbol: SymbolId) -> bool {
+        self.linked_failures.contains_key(&symbol)
     }
 
     /// The failure of a linked crate `symbol` is one of the items of.

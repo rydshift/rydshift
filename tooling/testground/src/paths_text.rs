@@ -1,7 +1,7 @@
 //! Covers: fixtures::os_paths.
-//! Operating-system text and paths apart from the file system: built, taken apart into components
-//! and ancestors, joined, given extensions, stripped, compared across their kinds, hashed and
-//! written, invalid UTF-8 among them, and each panic their methods raise.
+//! Operating-system text and paths apart from the file system: built, boxed, taken apart into
+//! components and ancestors, joined, given extensions, stripped, compared across their kinds,
+//! hashed and written, invalid UTF-8 among them, and each panic their methods raise.
 
 use std::collections::hash_map::DefaultHasher;
 use std::ffi::{OsStr, OsString};
@@ -116,6 +116,9 @@ fn built() {
     extended.extend(["x", "y"]);
     println!("{extended:?}");
     println!("{:?}", extended.into_os_string());
+    let boxed: Box<Path> = Path::new("a/b").into();
+    let boxed_text: Box<OsStr> = OsStr::new("os").into();
+    println!("{:?} {:?}", boxed.clone(), boxed_text.clone());
 }
 
 fn compared() {

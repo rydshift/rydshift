@@ -117,9 +117,9 @@ public enum RecastFromIterator<Handed: FromIteratorWitness, A>: FromIteratorWitn
     public typealias Value = Handed.Value
 
     public static func fromIter<I, Witness0: IntoIteratorWitness>(
-        _ iterable: I, _ witness0: Witness0.Type
+        _ iterable: I, _ witness0: Witness0.Type, at location: Location
     ) throws(Panic) -> Value where Witness0.Value == I, Witness0.Item == A {
-        try Handed.fromIter(iterable, RecastIntoIteratorItems<Witness0, Handed.A>.self)
+        try Handed.fromIter(iterable, RecastIntoIteratorItems<Witness0, Handed.A>.self, at: location)
     }
 }
 
@@ -128,22 +128,22 @@ public enum RecastExtend<Handed: ExtendWitness, A>: ExtendWitness {
     public typealias Value = Handed.Value
 
     public static func extend<I, Witness0: IntoIteratorWitness>(
-        _ value: MutRef<Value>, _ iterable: I, _ witness0: Witness0.Type
+        _ value: MutRef<Value>, _ iterable: I, _ witness0: Witness0.Type, at location: Location
     ) throws(Panic) where Witness0.Value == I, Witness0.Item == A {
-        try Handed.extend(value, iterable, RecastIntoIteratorItems<Witness0, Handed.A>.self)
+        try Handed.extend(value, iterable, RecastIntoIteratorItems<Witness0, Handed.A>.self, at: location)
     }
 
     public static func extendOne(
-        _ value: MutRef<Value>, _ item: A, _ dropItem: ((A) throws(Panic) -> Void)?
+        _ value: MutRef<Value>, _ item: A, _ dropItem: ((A) throws(Panic) -> Void)?, at location: Location
     ) throws(Panic) {
         guard let dropItem else {
-            return try Handed.extendOne(value, item as! Handed.A, nil)
+            return try Handed.extendOne(value, item as! Handed.A, nil, at: location)
         }
-        try Handed.extendOne(value, item as! Handed.A, recastDrop(dropItem, Handed.A.self))
+        try Handed.extendOne(value, item as! Handed.A, recastDrop(dropItem, Handed.A.self), at: location)
     }
 
-    public static func extendReserve(_ value: MutRef<Value>, _ additional: Swift.UInt) throws(Panic) {
-        try Handed.extendReserve(value, additional)
+    public static func extendReserve(_ value: MutRef<Value>, _ additional: Swift.UInt, at location: Location) throws(Panic) {
+        try Handed.extendReserve(value, additional, at: location)
     }
 }
 
@@ -159,9 +159,9 @@ public enum RecastSum<Handed: SumWitness, A>: SumWitness {
     public typealias Value = Handed.Value
 
     public static func sum<I, Witness0: IteratorWitness>(
-        _ iterator: I, _ witness0: Witness0.Type
+        _ iterator: I, _ witness0: Witness0.Type, at location: Location
     ) throws(Panic) -> Value where Witness0.Value == I, Witness0.Item == A {
-        try Handed.sum(iterator, RecastItems<Witness0, Handed.A>.self)
+        try Handed.sum(iterator, RecastItems<Witness0, Handed.A>.self, at: location)
     }
 }
 
@@ -170,8 +170,8 @@ public enum RecastProduct<Handed: ProductWitness, A>: ProductWitness {
     public typealias Value = Handed.Value
 
     public static func product<I, Witness0: IteratorWitness>(
-        _ iterator: I, _ witness0: Witness0.Type
+        _ iterator: I, _ witness0: Witness0.Type, at location: Location
     ) throws(Panic) -> Value where Witness0.Value == I, Witness0.Item == A {
-        try Handed.product(iterator, RecastItems<Witness0, Handed.A>.self)
+        try Handed.product(iterator, RecastItems<Witness0, Handed.A>.self, at: location)
     }
 }

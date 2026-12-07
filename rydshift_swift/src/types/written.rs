@@ -1,17 +1,12 @@
 //! The Swift type each of Rust's types is written as.
 
 use crate::SwiftCodegen;
-use crate::runtime::{CText, Runtime};
+use crate::runtime::{IslandType, Runtime};
 use crate::swift::Type as SwiftType;
 use rydshift_ir::call::TraitId;
 use rydshift_ir::host::HostType;
-use rydshift_ir::std_item::c_str::CStrType;
-use rydshift_ir::std_item::env::EnvType;
 use rydshift_ir::std_item::fmt::FmtTrait;
-use rydshift_ir::std_item::fs::FsType;
 use rydshift_ir::std_item::iterator_type::{Lender, StdIterator};
-use rydshift_ir::std_item::path::PathType;
-use rydshift_ir::std_item::proc_macro::ProcMacroType;
 use rydshift_ir::std_item::{EntryVariant, StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::{Captures, IntType, Type};
@@ -22,6 +17,9 @@ use super::{float, integer, runtime_future_output, stepped};
 use rydshift_ir::types::{AssociatedTypeId, StdAssociatedType};
 
 mod named;
+mod system;
+
+use system::{c_text_type, env_type, fs_type, path_type, proc_macro_type, process_type};
 
 impl SwiftCodegen<'_> {
     /// The Swift type of `ty`, or `None` once what it cannot write is reported at `span`.
@@ -34,12 +32,16 @@ impl SwiftCodegen<'_> {
             Type::Str => Runtime::Str.ty(Vec::new()),
             Type::Int(int) => integer(*int),
             Type::Float(float_type) => float(*float_type),
-            // A slice of values that stay in an island stays there with them, however it is
-            // borrowed.
-            Type::Reference { pointee, .. } if self.kept_elements(pointee) => {
-                Runtime::IslandElements.ty(Vec::new())
+            // A slice of values that stay in an island, as an island function lends or gives
+            // it, stays there with them, however it is borrowed.
+            Type::Reference { pointee, .. }
+                if self.island_signature.get() && self.kept_elements(pointee) =>
+            {
+                Runtime::Island(IslandType::Elements).ty(Vec::new())
             }
-            Type::Slice(_) if self.kept_elements(ty) => Runtime::IslandElements.ty(Vec::new()),
+            Type::Slice(_) if self.island_signature.get() && self.kept_elements(ty) => {
+                Runtime::Island(IslandType::Elements).ty(Vec::new())
+            }
             // A shared reference is the value it refers to: Rust keeps that from changing while
             // it is borrowed.
             Type::Reference {
@@ -109,67 +111,12 @@ impl SwiftCodegen<'_> {
             },
             Type::Std(StdType::Formatter, _) => Runtime::Formatter.ty(Vec::new()),
             Type::Std(StdType::String, _) => Runtime::RustString.ty(Vec::new()),
-            // Operating-system text and a path are the runtime's vector of their bytes, and what a
-            // path is made of the runtime's enums and struct.
-            Type::Std(StdType::Path(path), _) => match path {
-                PathType::OsStr
-                | PathType::OsString
-                | PathType::Path
-                | PathType::PathBuf
-                | PathType::Display => Runtime::Vec.ty(vec![integer(IntType::U8)]),
-                PathType::Component => Runtime::PathComponent.ty(Vec::new()),
-                PathType::Prefix => Runtime::PathPrefix.ty(Vec::new()),
-                PathType::PrefixComponent => Runtime::PrefixComponent.ty(Vec::new()),
-                PathType::StripPrefixError => Runtime::StripPrefixError.ty(Vec::new()),
-                PathType::NormalizeError => Runtime::NormalizeError.ty(Vec::new()),
-            },
-            // A C string is the runtime's vector of its bytes, its nul last, and an error of
-            // making one the runtime's struct or enum.
-            Type::Std(StdType::CStr(text), _) => match text {
-                CStrType::CStr | CStrType::CString | CStrType::Display => {
-                    Runtime::Vec.ty(vec![integer(IntType::U8)])
-                }
-                CStrType::NulError => CText::NulError.ty(Vec::new()),
-                CStrType::FromVecWithNulError => CText::FromVecWithNulError.ty(Vec::new()),
-                CStrType::IntoStringError => CText::IntoStringError.ty(Vec::new()),
-                CStrType::FromBytesWithNulError => CText::FromBytesWithNulError.ty(Vec::new()),
-                CStrType::FromBytesUntilNulError => CText::FromBytesUntilNulError.ty(Vec::new()),
-            },
-            Type::Std(StdType::Fs(fs), _) => match fs {
-                FsType::File => Runtime::FsFile.ty(Vec::new()),
-                FsType::OpenOptions => Runtime::FsOpenOptions.ty(Vec::new()),
-                FsType::Metadata => Runtime::FsMetadata.ty(Vec::new()),
-                FsType::FileType => Runtime::FsFileType.ty(Vec::new()),
-                FsType::Permissions => Runtime::FsPermissions.ty(Vec::new()),
-                FsType::DirEntry => Runtime::FsDirEntry.ty(Vec::new()),
-                FsType::DirBuilder => Runtime::FsDirBuilder.ty(Vec::new()),
-                FsType::FileTimes => Runtime::FsFileTimes.ty(Vec::new()),
-                FsType::TryLockError => Runtime::FsTryLockError.ty(Vec::new()),
-            },
-            Type::Std(StdType::Env(env), _) => match env {
-                EnvType::VarError => Runtime::VarError.ty(Vec::new()),
-                EnvType::JoinPathsError => Runtime::JoinPathsError.ty(Vec::new()),
-            },
-            // A stream is the runtime's empty one, and its trees the runtime's iterator of none;
-            // a `Delimiter` and a `Spacing` are their variants' names; no value of any other
-            // exists.
-            Type::Std(StdType::ProcMacro(held), _) => match held {
-                ProcMacroType::TokenStream => Runtime::TokenStream.ty(Vec::new()),
-                ProcMacroType::TokenStreamIntoIter => {
-                    Runtime::Iter.ty(vec![SwiftType::named("Swift", &["Never"])])
-                }
-                ProcMacroType::ExpandError => Runtime::ExpandError.ty(Vec::new()),
-                ProcMacroType::Delimiter | ProcMacroType::Spacing => {
-                    SwiftType::named("Swift", &["String"])
-                }
-                ProcMacroType::Span
-                | ProcMacroType::Group
-                | ProcMacroType::Punct
-                | ProcMacroType::Ident
-                | ProcMacroType::Literal
-                | ProcMacroType::TokenTree
-                | ProcMacroType::LexError => SwiftType::named("Swift", &["Never"]),
-            },
+            Type::Std(StdType::Path(path), _) => path_type(*path),
+            Type::Std(StdType::CStr(text), _) => c_text_type(*text),
+            Type::Std(StdType::Fs(fs), _) => fs_type(*fs),
+            Type::Std(StdType::Env(env), _) => env_type(*env),
+            Type::Std(StdType::Process(process), _) => process_type(*process),
+            Type::Std(StdType::ProcMacro(held), _) => proc_macro_type(*held),
             // A buffer of vectored io is the slice of bytes it views.
             Type::Std(standard @ (StdType::IoSlice | StdType::IoSliceMut), _) => self.swift_type(
                 &Type::Reference {

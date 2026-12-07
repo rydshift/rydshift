@@ -171,6 +171,9 @@ pub(crate) struct SwiftCodegen<'ir> {
     pub(crate) bounds: RefCell<Vec<(usize, rydshift_ir::generics::TraitRef)>>,
     /// What the bounds of the item being generated pin each projection they name to.
     pub(crate) pinned: RefCell<Vec<rydshift_ir::generics::ProjectionEquality>>,
+    /// Whether an island function's binding is written, whose slice of values the island keeps
+    /// is where they are rather than a slice of handles.
+    pub(crate) island_signature: Cell<bool>,
     /// The proofs of the bounds of associated types generic over parameters of their own whose
     /// associated types the values of the bodies generated are of, each with where its body is:
     /// the witness a projection of one is the associated type of (`Body::erased`).
@@ -178,6 +181,8 @@ pub(crate) struct SwiftCodegen<'ir> {
     /// The type parameters of the function being generated whose values it may drop, each with
     /// its glue metatype parameter, which its caller hands it.
     pub(crate) dropping: RefCell<Vec<(rydshift_ir::generics::GenericParamId, String)>>,
+    /// While a proxy's method is forwarded, each slot's type and its holder's codec, by member.
+    pub(crate) slot_codecs: RefCell<Vec<(Type, String, &'static str)>>,
     /// What the bounds of the code being generated give, each with how its glue is reached
     /// (`drops/projected.rs`).
     pub(crate) projected: RefCell<Vec<drops::projected::Projected>>,
@@ -298,12 +303,14 @@ impl<'ir> SwiftCodegen<'ir> {
             witnessing_declared: std::cell::Cell::new(false),
             bounds: RefCell::new(Vec::new()),
             dropping: RefCell::new(Vec::new()),
+            slot_codecs: RefCell::new(Vec::new()),
             projected: RefCell::new(Vec::new()),
             consts: RefCell::new(Vec::new()),
             const_values: RefCell::new(Vec::new()),
             held_glues: RefCell::new(Vec::new()),
             held_projections: RefCell::new(Vec::new()),
             pinned: RefCell::new(Vec::new()),
+            island_signature: Cell::new(false),
             erased_proofs: RefCell::new(Vec::new()),
             drop_glues: RefCell::new(Vec::new()),
             writing_records: RefCell::new(Vec::new()),
@@ -350,6 +357,13 @@ impl<'ir> SwiftCodegen<'ir> {
                 }
             }
         }
+        // The root's island entries register what the island may give back, whose layouts and
+        // witnesses the module declares with the rest of what its code names.
+        let island_entries = if self.module.path.is_empty() {
+            self.island_entries_declaration()
+        } else {
+            None
+        };
         members.extend(self.isolated_glues());
         members.extend(self.const_value_declarations());
         members.extend(self.called_view_declarations());
@@ -373,6 +387,7 @@ impl<'ir> SwiftCodegen<'ir> {
         let declaration = match namespace.split_last() {
             Some((name, [])) => {
                 members.extend(std_locations);
+                members.extend(island_entries);
                 Declaration::Namespace {
                     name: name.clone(),
                     members,
@@ -433,6 +448,17 @@ impl<'ir> SwiftCodegen<'ir> {
             // Rust expands an alias wherever it is named, so every type the crate writes is the
             // one it stands for, and Swift names none.
             Item::TypeAlias(_) => Some(Vec::new()),
+            // An unnamed constant is evaluated where it is compiled, and nothing can name it.
+            Item::Constant(constant)
+                if self
+                    .context
+                    .krate
+                    .symbols
+                    .get(constant.symbol)
+                    .is_some_and(|symbol| symbol.name == "_") =>
+            {
+                Some(Vec::new())
+            }
             Item::Constant(constant) => self
                 .constant(constant)
                 .map(|constant| vec![Placed::Member(constant)]),

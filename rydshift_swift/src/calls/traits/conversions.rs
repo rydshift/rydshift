@@ -148,10 +148,13 @@ impl<'ir> Lowering<'ir, '_> {
             | StdTraitMethodName::Hash
             | StdTraitMethodName::Hasher(_)
             | StdTraitMethodName::Source
+            | StdTraitMethodName::Description
+            | StdTraitMethodName::Cause
             | StdTraitMethodName::TypeId
             | StdTraitMethodName::RangeBounds(_)
             | StdTraitMethodName::Report
-            | StdTraitMethodName::BuildHasher => {
+            | StdTraitMethodName::BuildHasher
+            | StdTraitMethodName::HashOne => {
                 self.module
                     .error(span, "rydshift: a conversion lowered for another method");
                 None

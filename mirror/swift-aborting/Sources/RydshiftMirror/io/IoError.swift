@@ -75,6 +75,12 @@ public struct IoError: @unchecked Sendable {
         return nil
     }
 
+    /// `get_mut`: the place of the custom error, in the box the error holds it in.
+    public static func getMut(_ error: MutRef<IoError>) -> MutRef<DynError>? {
+        guard case .custom(_, let inner) = error.value.repr else { return nil }
+        return MutRef(get: { inner.value }, set: { inner.value = $0 })
+    }
+
     public static func intoInner(_ error: IoError) -> Box<DynError>? {
         if case .custom(_, let inner) = error.repr { return inner }
         return nil
@@ -180,6 +186,12 @@ public struct IoError: @unchecked Sendable {
         public static func source(_ value: IoError) -> DynError? {
             guard case .custom(_, let error) = value.repr else { return nil }
             return error.value.source()
+        }
+
+        /// The custom error's own, which it may write apart from its source.
+        public static func cause(_ value: IoError) -> DynError? {
+            guard case .custom(_, let error) = value.repr else { return nil }
+            return error.value.cause()
         }
     }
 

@@ -27,10 +27,10 @@ pub fn payload_module(record: &Record, identity: TypeIdentity) -> String {
     let [is, decode, give, forget] = FUNCTIONS.map(|function| exported(identity, function));
     format!(
         "mod __rydshift_payload_{identity} {{ \
-         #[unsafe(export_name = \"{is}\")] fn is(payload: &(dyn ::std::error::Error + 'static)) -> bool {{ payload.is::<{ty}>() }} \
-         #[unsafe(export_name = \"{decode}\")] fn decode(input: &mut {wire}::Input<'_>) -> ::core::result::Result<{boxed}, {wire}::Malformed> {{ ::core::result::Result::Ok(::std::boxed::Box::new(<{ty} as {wire}::Decode>::decode(input)?)) }} \
-         #[unsafe(export_name = \"{give}\")] fn give(payload: {boxed}, output: &mut ::std::vec::Vec<u8>) -> ::core::result::Result<::core::result::Result<(), {wire}::TooLong>, {boxed}> {{ payload.downcast::<{ty}>().map(|value| {wire}::Give::give(*value, output)) }} \
-         #[unsafe(export_name = \"{forget}\")] fn forget(payload: {boxed}) -> ::core::result::Result<(), {boxed}> {{ payload.downcast::<{ty}>().map(|value| {wire}::Forget::forget(*value)) }} \
+         #[unsafe(export_name = \"{is}\")] fn is(payload: &(dyn crate::__rydshift_extern_std::error::Error + 'static)) -> bool {{ payload.is::<{ty}>() }} \
+         #[unsafe(export_name = \"{decode}\")] fn decode(input: &mut {wire}::Input<'_>) -> crate::__rydshift_extern_core::result::Result<{boxed}, {wire}::Malformed> {{ crate::__rydshift_extern_core::result::Result::Ok(crate::__rydshift_extern_std::boxed::Box::new(<{ty} as {wire}::Decode>::decode(input)?)) }} \
+         #[unsafe(export_name = \"{give}\")] fn give(payload: {boxed}, output: &mut crate::__rydshift_extern_std::vec::Vec<u8>) -> crate::__rydshift_extern_core::result::Result<crate::__rydshift_extern_core::result::Result<(), {wire}::TooLong>, {boxed}> {{ payload.downcast::<{ty}>().map(|value| {wire}::Give::give(*value, output)) }} \
+         #[unsafe(export_name = \"{forget}\")] fn forget(payload: {boxed}) -> crate::__rydshift_extern_core::result::Result<(), {boxed}> {{ payload.downcast::<{ty}>().map(|value| {wire}::Forget::forget(*value)) }} \
          }}"
     )
 }
@@ -47,10 +47,10 @@ pub fn payloads_module(identities: &[TypeIdentity]) -> String {
             let [is, decode, give, forget] =
                 FUNCTIONS.map(|function| exported(*identity, function));
             format!(
-                "#[link_name = \"{is}\"] safe fn is{index}(payload: &(dyn ::std::error::Error + 'static)) -> bool; \
-                 #[link_name = \"{decode}\"] safe fn decode{index}(input: &mut {wire}::Input<'_>) -> ::core::result::Result<{boxed}, {wire}::Malformed>; \
-                 #[link_name = \"{give}\"] safe fn give{index}(payload: {boxed}, output: &mut ::std::vec::Vec<u8>) -> ::core::result::Result<::core::result::Result<(), {wire}::TooLong>, {boxed}>; \
-                 #[link_name = \"{forget}\"] safe fn forget{index}(payload: {boxed}) -> ::core::result::Result<(), {boxed}>; "
+                "#[link_name = \"{is}\"] safe fn is{index}(payload: &(dyn crate::__rydshift_extern_std::error::Error + 'static)) -> bool; \
+                 #[link_name = \"{decode}\"] safe fn decode{index}(input: &mut {wire}::Input<'_>) -> crate::__rydshift_extern_core::result::Result<{boxed}, {wire}::Malformed>; \
+                 #[link_name = \"{give}\"] safe fn give{index}(payload: {boxed}, output: &mut crate::__rydshift_extern_std::vec::Vec<u8>) -> crate::__rydshift_extern_core::result::Result<crate::__rydshift_extern_core::result::Result<(), {wire}::TooLong>, {boxed}>; \
+                 #[link_name = \"{forget}\"] safe fn forget{index}(payload: {boxed}) -> crate::__rydshift_extern_core::result::Result<(), {boxed}>; "
             )
         })
         .collect();

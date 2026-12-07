@@ -308,7 +308,9 @@ impl Naming {
                             member: None,
                         },
                     );
-                    if reachable {
+                    // The crates that link a library name its private items too, as the glue
+                    // that drops a public type names the private types it holds.
+                    if reachable || matches!(krate.kind, CrateKind::Library) {
                         naming.exports.insert(id);
                     }
                 }

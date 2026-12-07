@@ -5,9 +5,11 @@ use std::collections::{BTreeMap, BTreeSet};
 
 use super::super::classification::crossing::{Crossing, Given, Lend};
 use super::super::classification::refusals::CannotCross;
-use super::super::classification::{Audience, Candidate, Classification, Owner, Reach};
+use super::super::classification::{Candidate, Classification, Owner, Reach};
 use super::Rejection;
-use crate::backend::{Capabilities, IslandSupport};
+use super::choose::crossed;
+use super::choose::instantiated_by_crates;
+use crate::backend::{Capabilities, IslandHost, IslandSupport};
 use crate::symbol::{SymbolId, SymbolTable};
 
 /// Moves every caller of a set-aside item that cannot be an island function into the island
@@ -15,12 +17,26 @@ use crate::symbol::{SymbolId, SymbolTable};
 /// code, rustc monomorphizes it inside the island, and no generic value crosses its boundary;
 /// of anything else, it is called there as Rust calls it, and only what the caller takes and
 /// gives crosses. A dependency's public one is reached the same way by the crates that name it
-/// (`instantiated`).
-pub(super) fn promote_callers(classification: &Classification, set_aside: &mut BTreeSet<SymbolId>) {
+/// (`instantiated`). One whose pointer-sized value is not the same value in the island `host`
+/// hosts is no island function either, and its callers stand in for it the same way.
+pub(super) fn promote_callers(
+    classification: &Classification,
+    host: &IslandHost,
+    set_aside: &mut BTreeSet<SymbolId>,
+) {
+    let analysed = classification.session.pointer_width;
     loop {
         let promoted: BTreeSet<SymbolId> = set_aside
             .iter()
-            .filter(|symbol| matches!(classification.candidates.get(symbol), Some(Err(_))))
+            // A generic function the program calls at host proxies is an island function.
+            .filter(
+                |symbol| match crossed(classification, **symbol, set_aside) {
+                    Ok(candidate) => {
+                        candidate.pointer_sized.is_some() && host.target.pointer_width != analysed
+                    }
+                    Err(_) => true,
+                },
+            )
             .filter_map(|symbol| match classification.reach.get(symbol) {
                 Some(Reach::Named(owners) | Reach::Public(owners)) if only_items(owners) => {
                     Some(owners)
@@ -32,7 +48,9 @@ pub(super) fn promote_callers(classification: &Classification, set_aside: &mut B
                 Owner::Item(symbol) => Some(*symbol),
                 Owner::Module(_) => None,
             })
-            .filter(|symbol| !set_aside.contains(symbol))
+            .filter(|symbol| {
+                !set_aside.contains(symbol) && !classification.anchored.contains(symbol)
+            })
             .collect();
         if promoted.is_empty() {
             return;
@@ -72,9 +90,14 @@ fn lends_rows(crossing: &Crossing) -> bool {
             Given::ShownElements => true,
             Given::Option(inner) => gives(inner),
             Given::Result(success, failure) => gives(success) || gives(failure),
+            Given::ControlFlow(broken, continued) => gives(broken) || gives(continued),
             Given::Tuple(fields) => fields.iter().any(gives),
             Given::Vec(inner) | Given::Box(inner) | Given::Array(inner) => gives(inner),
-            Given::Encoded | Given::ShownError | Given::Handle | Given::Shown => false,
+            Given::Encoded
+            | Given::ShownError
+            | Given::Handle
+            | Given::Shown
+            | Given::Proxy { .. } => false,
         }
     }
     match crossing {
@@ -137,17 +160,9 @@ pub(super) fn instantiated(
     refused: &mut BTreeMap<SymbolId, CannotCross>,
     set_aside: &BTreeSet<SymbolId>,
 ) -> BTreeMap<SymbolId, CannotCross> {
-    if classification.session.audience == Audience::Program {
-        return BTreeMap::new();
-    }
     let (found, kept) = std::mem::take(refused)
         .into_iter()
-        .partition(|(symbol, _)| match classification.reach.get(symbol) {
-            Some(Reach::Public(owners)) => owners
-                .iter()
-                .all(|owner| matches!(owner, Owner::Item(item) if set_aside.contains(item))),
-            Some(Reach::Named(_) | Reach::Everywhere) | None => false,
-        });
+        .partition(|(symbol, _)| instantiated_by_crates(classification, *symbol, set_aside));
     *refused = kept;
     found
 }

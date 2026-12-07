@@ -2,12 +2,14 @@
 //! out, which a temporary would drop as its statement ends.
 
 use rydshift_ir::constructor::{StdConstructor, TaggedVariant};
+use rydshift_ir::expression::StdField;
 use rydshift_ir::pattern::{BindingRead, Pattern};
 use rydshift_ir::std_item::{EntryVariant, StdType};
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::{IntType, Type};
 
 use crate::body::Lowering;
+use crate::body::adts::process_output::output_field_type;
 use crate::body::adts::standard::entry_held;
 
 impl Lowering<'_, '_> {
@@ -61,6 +63,23 @@ impl Lowering<'_, '_> {
                 } else {
                     &[]
                 };
+                // An `Output` leaves each field its pattern does not move out.
+                if *constructor == StdConstructor::ProcessOutput {
+                    for index in 0..3 {
+                        let Some(part) = StdField::of_output(index).and_then(output_field_type)
+                        else {
+                            return glue();
+                        };
+                        let left = match fields.iter().find(|(field, _)| *field == index) {
+                            Some((_, field)) => self.leaves_glue(field, &part, span)?,
+                            None => self.module.has_glue(&part, span)?,
+                        };
+                        if left {
+                            return Some(true);
+                        }
+                    }
+                    return Some(false);
+                }
                 // What the variant holds, which is all it may hold with glue: a borrowed `Cow`
                 // holds a borrow, and an entry's variant the entry, as its variant's type.
                 let payload = match constructor {
@@ -138,7 +157,8 @@ impl Lowering<'_, '_> {
                     | StdConstructor::AssertNe
                     | StdConstructor::AssertMatch
                     | StdConstructor::RangeFull
-                    | StdConstructor::FmtError => return glue(),
+                    | StdConstructor::FmtError
+                    | StdConstructor::ProcessOutput => return glue(),
                 };
                 match (payload, fields.first()) {
                     (Some(payload), Some((_, field))) => self.leaves_glue(field, &payload, span)?,

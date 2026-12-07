@@ -5,12 +5,14 @@ use rustc_middle::thir::{ExprId, ExprKind};
 use rustc_middle::ty::{self, TraitRef as RustTraitRef, Ty, TyKind};
 use rustc_span::Span;
 use rustc_span::sym;
+use rustc_type_ir::Interner;
 use rydshift_ir::coercion::{CoercionKind, ObjectCopy};
 use rydshift_ir::std_item::{StdTrait, StdType};
 
 use super::super::body::BodyResolver;
 use super::super::host::web::messages::{Handed, Messages};
 use super::super::paths::std_path;
+use super::super::selection::std_trait_def;
 
 impl<'tcx> BodyResolver<'_, 'tcx> {
     /// Whether `id` is an element of an array: a macro that hands objects of a standard trait
@@ -149,7 +151,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
         }
     }
 
-    pub(super) fn trait_object_coercion(
+    pub(in crate::resolve) fn trait_object_coercion(
         &self,
         source: Ty<'tcx>,
         target: Ty<'tcx>,
@@ -174,9 +176,20 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             );
             return CoercionKind::Unsize;
         };
-        let layout =
+        // An object of `Error`, or of a trait that stands on it, keeps the identity of its value
+        // with its layout, which a downcast of the error reads.
+        let error = std_trait_def(self.resolver.tcx, StdTrait::Error);
+        let layout = if predicates.principal_def_id().is_some_and(|principal| {
             self.resolver
-                .layout_site(self.owner, span, DemandKind::Standard(vec![concrete]));
+                .tcx
+                .supertrait_def_ids(principal)
+                .any(|supertrait| Some(supertrait) == error)
+        }) {
+            self.resolver.identity_site(self.owner, span, concrete)
+        } else {
+            self.resolver
+                .layout_site(self.owner, span, DemandKind::Standard(vec![concrete]))
+        };
         // An object of auto traits alone is only dropped: its vtable holds the drop glue.
         let Some(principal) = predicates.principal() else {
             let Some(auto) = predicates.auto_traits().next() else {
@@ -284,7 +297,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                     }
                     Some(_) | None => principal.with_self_ty(self.resolver.tcx, concrete),
                 };
-                let proof = self.selected_proof(selected, span);
+                let proof = self.object_proof(selected, span);
                 return CoercionKind::TraitObject {
                     trait_id: proof.trait_ref.trait_id,
                     proof: Box::new(proof),
@@ -303,7 +316,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             return CoercionKind::Unsize;
         }
         let selected = principal.with_self_ty(self.resolver.tcx, concrete);
-        let proof = self.selected_proof(selected, span);
+        let proof = self.object_proof(selected, span);
         CoercionKind::TraitObject {
             trait_id: proof.trait_ref.trait_id,
             proof: Box::new(proof),

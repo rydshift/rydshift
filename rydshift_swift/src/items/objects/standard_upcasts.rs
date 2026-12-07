@@ -7,18 +7,18 @@ use rydshift_ir::std_item::StdTrait;
 use rydshift_ir::std_item::traits::ViewTrait;
 use rydshift_ir::symbol::SpanId;
 
-use super::ERROR_SOURCE;
 use super::layout::LAYOUT;
 use super::shape::Formatted;
 use super::standard_kinds::Standard;
+use super::{ERROR_HELD, ErrorMethod};
 use crate::body::Lowering;
 use crate::runtime::Runtime;
 use crate::runtime::thrown::panics;
 use crate::swift::{Expression as SwiftExpression, Statement, Type as SwiftType};
 
 impl Lowering<'_, '_> {
-    /// The `dyn Error` of `object`, written and sourced as the object is, retaining `glue` where
-    /// an owning object is upcast and otherwise dropping nothing.
+    /// The `dyn Error` of `object`, written, sourced, described and caused as the object is,
+    /// retaining `glue` where an owning object is upcast and otherwise dropping nothing.
     pub(super) fn error_supertrait(
         &mut self,
         object: SwiftExpression,
@@ -41,28 +41,39 @@ impl Lowering<'_, '_> {
         };
         let display = render(self, "Display_fmt");
         let debug = render(self, "Debug_fmt");
-        let source = SwiftExpression::Closure {
+        let given = |method: ErrorMethod| SwiftExpression::Closure {
             params: Vec::new(),
             throws: Some(panics()),
-            output: SwiftType::Named {
-                path: vec!["Swift".to_owned(), "Optional".to_owned()],
-                arguments: vec![Runtime::DynError.ty(Vec::new())],
-            },
+            output: method.output(),
             body: vec![Statement::Return(Some(
-                object.clone().member(ERROR_SOURCE).call(Vec::new()).tried(),
+                object
+                    .clone()
+                    .member(method.requirement())
+                    .call(Vec::new())
+                    .tried(),
             ))],
         };
+        let [source, description, cause] = ErrorMethod::ALL.map(given);
         let glue = glue.unwrap_or(SwiftExpression::Closure {
             params: Vec::new(),
             throws: Some(panics()),
             output: SwiftType::unit(),
             body: Vec::new(),
         });
-        // The layout of what the object was made of, which the error's object keeps.
-        let layout = object.member(LAYOUT).call(Vec::new());
-        Runtime::DynError
-            .value()
-            .call(vec![display, debug, source, glue, layout])
+        // The layout of what the object was made of, and what a downcast reads of it, which the
+        // error's object keeps.
+        let layout = object.clone().member(LAYOUT).call(Vec::new());
+        let held = object.member(ERROR_HELD).call(Vec::new());
+        Runtime::DynError.value().call(vec![
+            display,
+            debug,
+            source,
+            description,
+            cause,
+            glue,
+            layout,
+            held,
+        ])
     }
 
     /// The formatting supertrait object of `object`, retaining `glue` where an owning object is

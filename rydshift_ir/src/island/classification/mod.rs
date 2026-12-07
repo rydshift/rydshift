@@ -12,6 +12,7 @@ use crate::translation::Panics;
 pub mod crossing;
 pub mod handles;
 pub mod homes;
+pub mod proxies;
 pub mod records;
 pub mod refusals;
 
@@ -49,6 +50,10 @@ pub struct Classification {
     /// For each item that has a need, and each item one is written in: what it would be as
     /// an island, or why it cannot be one.
     pub candidates: BTreeMap<SymbolId, Result<Candidate, CannotCross>>,
+    /// For each generic function, what it would be as an island instantiated at host proxies,
+    /// or why it cannot be: the export the program calls where no caller in the island stands
+    /// in its place.
+    pub proxied: BTreeMap<SymbolId, Result<Candidate, CannotCross>>,
     /// For each item of the crate, what can reach it.
     pub reach: BTreeMap<SymbolId, Reach>,
     /// Each static that holds state, and what names it.
@@ -84,6 +89,10 @@ pub struct Classification {
     /// The functions and methods the build's configuration sets aside by name, whatever they
     /// need.
     pub forced: BTreeSet<SymbolId>,
+    /// The items the driver writes for the program's half of island values, which stay
+    /// translated: an island function one calls that cannot be one is the error, and calling
+    /// it from the island would call the island from itself.
+    pub anchored: BTreeSet<SymbolId>,
     /// What names a linked crate's function that only an island runs, generic code another
     /// crate instantiates in its own island, with the first such function and where it is
     /// named: each is set aside with it.
@@ -98,6 +107,11 @@ pub struct Classification {
     pub foreign: Vec<ForeignImport>,
     /// For each item whose body calls or names a host binding, the first it does.
     pub platform: BTreeMap<SymbolId, PlatformCall>,
+    /// The island's module of the crate's island values, where it has any
+    /// (`docs/whitepaper/generic-islands.md`).
+    pub island_values: Option<crate::island::shim::values::IslandModule>,
+    /// The paths of the crate's items the code written into each module names them by.
+    pub renamed: crate::island::renamed::Renamed,
     pub session: Session,
 }
 
@@ -122,6 +136,8 @@ pub struct Session {
     pub pointer_width: u32,
     /// How many bits the widest atomic is, which `target_has_atomic` answers by.
     pub atomic_width: u64,
+    /// How the target's hash tables read their control bytes, which the island's do as well.
+    pub table_group: crate::TableGroup,
     pub overflow_checks: bool,
     pub debug_assertions: bool,
     /// What a panic does, which the island does as the rest of the program does.
@@ -178,4 +194,6 @@ pub struct Candidate {
     pub records: BTreeSet<RecordKey>,
     /// The types whose values it takes or gives by their handles.
     pub handles: BTreeSet<SymbolId>,
+    /// Each type parameter, instantiated at a host proxy, where the function is generic.
+    pub proxies: proxies::Proxies,
 }
