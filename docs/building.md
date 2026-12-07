@@ -169,8 +169,9 @@ with `--emit=link=<file>`: its Rust `main` is then a function nothing calls, and
 writes a package around the file under `RYDSHIFT_COMPILE_DIR` (by default
 `rydshift/compile` in the user's cache directory, never a directory other users can write
 to), one for each file, back end and output directory, so compilations of one file run at once
-apart, and builds the island from it the same way, with one target directory for every file, so
-the standard library for the island's target is compiled once.
+apart, and builds the island from it the same way, in a target directory of the package's own:
+building an island empties the directory of its target first, which no other compilation may
+be building in.
 
 A library crate's root module is `<dir>/index.ts` and its module `a::b` is `<dir>/a/b.ts`.
 A binary crate's is `<dir>/bin/<name>.ts`, which ends by running `main` through the runtime's

@@ -33,15 +33,15 @@ fn user_cache_dir() -> Option<PathBuf> {
 }
 
 /// A file compiled alone, as a crate, and the package its island is built from: one written
-/// around the file, under a directory every such build shares, so that the standard library
-/// for the island's target is compiled once.
+/// around the file, under a directory every such build shares, with a target directory of its
+/// own, as building an island empties the target's directory first.
 pub(in crate::driver) struct FileCrate {
     pub file: PathBuf,
     pub crate_name: String,
     kind: CrateKind,
     /// The directory of the package written around the file.
     package: PathBuf,
-    /// The directory every file's package and target directory are under.
+    /// The directory every file's package is under, and the target specifications they share.
     shared: PathBuf,
 }
 
@@ -137,7 +137,7 @@ impl FileCrate {
         let cargo_toml = self.package.join("Cargo.toml");
         std::fs::write(&cargo_toml, self.cargo_manifest()?)
             .map_err(|error| format!("cannot write {}: {error}", cargo_toml.display()))?;
-        let target_dir = self.shared.join("target");
+        let target_dir = self.package.join("target");
         let targets = self.shared.join("targets");
         let common = vec![
             "-p".to_string(),
